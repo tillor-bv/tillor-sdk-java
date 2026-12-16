@@ -20,20 +20,21 @@ jobs:
     steps:
       - name: Checkout
         uses: actions/checkout@v7
-      - name: Setup Node.js (codegen)
-        uses: actions/setup-node@v7
-        with:
-          node-version: "22"
-      - name: Setup Java
-        uses: actions/setup-java@v5
-        with:
-          distribution: temurin
-          java-version: "17"
-          cache: maven
+      - name: Node.js from the job image
+        run: node --version && npm --version
+      - name: Install Temurin 17 (no root needed)
+        run: |
+          mkdir -p "$RUNNER_TEMP/jdk"
+          curl -fsSL "https://api.adoptium.net/v3/binary/latest/17/ga/linux/x64/jdk/hotspot/normal/eclipse" | tar xz -C "$RUNNER_TEMP/jdk" --strip-components 1
+          echo "JAVA_HOME=$RUNNER_TEMP/jdk" >> "$GITHUB_ENV"
+          echo "$RUNNER_TEMP/jdk/bin" >> "$GITHUB_PATH"
       - name: Build and smoke tests
         run: ./mvnw -B -ntp verify
       - name: Generated code matches the committed spec
         run: |
           node codegen/generate.mjs --lang java --spec openapi/openapi.json
-          git status --porcelain -- src openapi
-          git diff --quiet -- src openapi || { echo "::error::Generated code is out of date: run node codegen/generate.mjs --lang java --spec openapi/openapi.json and commit."; exit 1; }
+          if [ -n "$(git status --porcelain -- src openapi)" ]; then
+            git status --short -- src openapi | head -20
+            echo "::error::Generated code is out of date: run node codegen/generate.mjs --lang java --spec openapi/openapi.json and commit."
+            exit 1
+          fi
