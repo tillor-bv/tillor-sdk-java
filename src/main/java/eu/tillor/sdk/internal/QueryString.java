@@ -24,11 +24,18 @@ import java.util.Map;
 public final class QueryString {
     private QueryString() {}
 
+    // Lists that choose what the response contains rather than which rows match: an empty one asks for nothing
+    // extra, so it is left out. An empty filter list still throws, because leaving a filter out widens the result.
+    private static final java.util.Set<String> OMIT_WHEN_EMPTY = java.util.Set.of("include", "fields");
+
     /** The encoded query string (without {@code ?}), or {@code null} when nothing is set. */
     public static String encode(String operation, Map<String, Object> params) {
         StringBuilder out = new StringBuilder();
         params.forEach((name, value) -> {
-            if (value != null) write(operation, out, encodeKey(operation, name, name), value, true);
+            if (value == null) return;
+            List<Object> list = OMIT_WHEN_EMPTY.contains(name) ? asList(value) : null;
+            if (list != null && list.isEmpty()) return;
+            write(operation, out, encodeKey(operation, name, name), value, true);
         });
         return out.length() == 0 ? null : out.toString();
     }

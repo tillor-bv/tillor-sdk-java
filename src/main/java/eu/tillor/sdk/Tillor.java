@@ -4,6 +4,7 @@ import com.microsoft.kiota.authentication.AnonymousAuthenticationProvider;
 import com.microsoft.kiota.bundle.DefaultRequestAdapter;
 import com.microsoft.kiota.http.KiotaClientFactory;
 import com.microsoft.kiota.http.middleware.ParametersNameDecodingHandler;
+import com.microsoft.kiota.http.middleware.HeadersInspectionHandler;
 import com.microsoft.kiota.http.middleware.RedirectHandler;
 import eu.tillor.sdk.internal.ClientContext;
 import eu.tillor.sdk.internal.TillorInterceptor;
@@ -24,10 +25,14 @@ import okhttp3.OkHttpClient;
  */
 public final class Tillor extends TillorResources {
     public static final String DEFAULT_BASE_URL = "https://api.tillor.eu";
-    public static final String VERSION = "0.3.0";
+    public static final String VERSION = "0.3.1";
 
     private Tillor(ClientContext ctx) {
         super(ctx);
+    }
+
+    ClientContext context() {
+        return ctx;
     }
 
     public static Builder builder() {
@@ -91,22 +96,26 @@ public final class Tillor extends TillorResources {
             if (creds.isEmpty()) throw new TillorConfigurationException("Set apiKey, accessToken or credentials on Tillor.builder().");
             String ua = "tillor-sdk-java/" + VERSION + " java/" + System.getProperty("java.version") + (appInfo == null ? "" : " " + appInfo);
             String base = normalizeBaseUrl(baseUrl);
-            Interceptor[] interceptors = {new ParametersNameDecodingHandler(), new RedirectHandler(), new TillorInterceptor(retry, timeout, ua, hooks, base)};
+            Interceptor[] interceptors = {new ParametersNameDecodingHandler(), new HeadersInspectionHandler(), new RedirectHandler(), new TillorInterceptor(retry, timeout, ua, hooks, base)};
             OkHttpClient.Builder http = httpClient == null ? KiotaClientFactory.create(interceptors) : httpClient.newBuilder();
             if (httpClient != null) for (Interceptor i : interceptors) http.addInterceptor(i);
+            // RedirectHandler follows redirects and keeps credentials on the API host; OkHttp's own would not.
+            http.followRedirects(false).followSslRedirects(false);
             http.callTimeout(Duration.ZERO);
             DefaultRequestAdapter adapter = new DefaultRequestAdapter(new AnonymousAuthenticationProvider(), null, null, http.build());
             adapter.setBaseUrl(base);
             return new Tillor(new ClientContext(adapter, organization, creds));
         }
 
-        private static String normalizeBaseUrl(String baseUrl) {
+        static String normalizeBaseUrl(String baseUrl) {
             String base = baseUrl == null ? "" : baseUrl.trim().replaceAll("/+$", "");
             okhttp3.HttpUrl url = okhttp3.HttpUrl.parse(base);
             if (url == null || url.encodedQuery() != null || url.encodedFragment() != null) {
                 throw new TillorConfigurationException("baseUrl must be an http(s) URL without query, like https://api.tillor.eu or https://tillor.eu/api; got " + baseUrl);
             }
-            return base;
+            // The API root as given; only the bare tillor.eu site gets the /api it serves the API under.
+            boolean site = url.host().equals("tillor.eu") || url.host().equals("www.tillor.eu");
+            return site && "/".equals(url.encodedPath()) ? base + "/api" : base;
         }
     }
 }

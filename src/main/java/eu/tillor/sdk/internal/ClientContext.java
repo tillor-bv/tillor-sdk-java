@@ -1,10 +1,13 @@
 package eu.tillor.sdk.internal;
 
+import com.microsoft.kiota.ApiException;
 import com.microsoft.kiota.BaseRequestConfiguration;
 import com.microsoft.kiota.RequestAdapter;
 import com.microsoft.kiota.MultipartBody;
 import com.microsoft.kiota.RequestInformation;
 import com.microsoft.kiota.serialization.Parsable;
+import com.microsoft.kiota.http.middleware.options.HeadersInspectionOption;
+import com.microsoft.kiota.http.middleware.options.RedirectHandlerOption;
 import com.microsoft.kiota.serialization.ParsableFactory;
 import eu.tillor.sdk.FileInput;
 import eu.tillor.sdk.Page;
@@ -84,6 +87,37 @@ public final class ClientContext {
     public InputStream file(RequestInformation info, HashMap<String, ParsableFactory<? extends Parsable>> errorMapping) {
         InputStream stream = adapter.sendPrimitive(info, errorMapping, InputStream.class);
         return stream == null ? InputStream.nullInputStream() : stream;
+    }
+
+    /**
+     * Sends the request without following its redirect and returns the URL it points at (a page for a browser).
+     * An error status throws as usual; an answer without a redirect throws too.
+     */
+    public String location(RequestInformation info, HashMap<String, ParsableFactory<? extends Parsable>> errorMapping) {
+        HeadersInspectionOption headers = new HeadersInspectionOption(false, true);
+        info.addRequestOptions(List.<com.microsoft.kiota.RequestOption>of(new RedirectHandlerOption(RedirectHandlerOption.DEFAULT_MAX_REDIRECTS, response -> false), headers));
+        String location;
+        try {
+            adapter.sendPrimitive(info, errorMapping, Void.class);
+            location = first(headers.getResponseHeaders(), "Location");
+        } catch (ApiException e) {
+            location = e.getResponseStatusCode() >= 300 && e.getResponseStatusCode() < 400 ? first(e.getResponseHeaders(), "Location") : null;
+            if (location == null) throw e;
+        }
+        if (location == null) throw new ApiException("The API answered without the redirect this operation returns.");
+        try {
+            return info.getUri().resolve(location).toString();
+        } catch (java.net.URISyntaxException e) {
+            throw new ApiException("The API redirected to an invalid URL: " + location, e);
+        }
+    }
+
+    private static String first(Map<String, java.util.Set<String>> headers, String name) {
+        for (Map.Entry<String, java.util.Set<String>> e : headers.entrySet()) {
+            if (!e.getKey().equalsIgnoreCase(name)) continue;
+            for (String v : e.getValue()) if (v != null && !v.isEmpty()) return v;
+        }
+        return null;
     }
 
     /** An error mapping from status code and factory pairs, as the generated builders build it. */

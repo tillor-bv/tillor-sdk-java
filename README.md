@@ -25,9 +25,14 @@ Tillor tillor = Tillor.builder().apiKey(System.getenv("TILLOR_API_KEY")).organiz
 var page = tillor.customers().page(q -> { q.search = "Peeters"; q.limit = 25; });
 ```
 
-`organization` takes the organization's id or its slug. The base URL defaults to
-`https://api.tillor.eu`; `https://tillor.eu/api` (or any base with a path, with or without a
-trailing slash) works the same: `Tillor.builder().baseUrl("https://tillor.eu/api")`.
+`organization` takes the organization's id or its slug.
+
+`baseUrl` is the API root, the part of the URL before `/orgs/...`. It defaults to
+`https://api.tillor.eu`; `https://tillor.eu/api` works too. For any other host (staging, a local
+server, a proxy) pass the whole root including its path, e.g. `Tillor.builder().baseUrl("https://tillor.test/api")`: the SDK adds nothing to it, so
+`https://tillor.test` calls `https://tillor.test/orgs/...`. The one shortcut is the bare
+`https://tillor.eu`, which gets the `/api` the site serves the API under. A trailing slash is ignored;
+a query or fragment is refused.
 
 ## Organizations and credentials
 
@@ -84,9 +89,10 @@ tillor.customers().page(q -> q.lastName = Filter.contains("peet").with("mode", "
 tillor.paymentGroups().page(q -> q.invoiceId = Filter.isNull());   // ?invoiceId=null
 ```
 
-A value the query string cannot carry (an empty list, a key with `[` or `]`, NaN, an object the
-SDK does not know) throws `TillorConfigurationException` before the request; nothing is left out
-silently.
+A value the query string cannot carry (an empty filter list, a key with `[` or `]`, NaN, an object
+the SDK does not know) throws `TillorConfigurationException` before the request; nothing is left out
+silently. An empty `include` or `fields` list is left out, since it only asks for nothing extra; an
+empty filter list throws, because leaving a filter out would widen the result.
 
 Free-form JSON fields (`metadata`, `customFields`, ...) come back as plain Java values: a
 `Map<String, Object>` for an object, `List<Object>` for an array, `String`, `Long` or `Double`,
@@ -122,7 +128,8 @@ tillor.payments().create(body, RequestOptions.builder().idempotencyKey(UUID.rand
 
 An operation the API answers with a redirect (a document's PDF or download) follows it and returns
 the file: `try (InputStream pdf = tillor.documents().getPdf(documentId)) { … }`. Credentials go only to the API's own host, never to the host a
-redirect points at (signed download URLs).
+redirect points at (signed download URLs). An operation whose redirect leads to a page meant for a browser (marked `x-tillor-sdk.redirect: "location"` in the spec) is not followed: it returns the URL the redirect points at, as a string. The SDK follows redirects
+itself and turns OkHttp's own redirect following off, also on an `OkHttpClient` you pass in.
 
 Building from source needs about 6 GB for the compiler: the generated client is large.
 

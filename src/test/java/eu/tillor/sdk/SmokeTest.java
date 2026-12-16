@@ -10,6 +10,7 @@ import com.sun.net.httpserver.HttpExchange;
 import com.sun.net.httpserver.HttpServer;
 import eu.tillor.sdk.generated.orgs.item.customers.CustomersPostRequestBody;
 import eu.tillor.sdk.generated.models.PaymentGroupWithRelations;
+import eu.tillor.sdk.internal.ClientContext;
 import eu.tillor.sdk.resources.InvoicesResource;
 import eu.tillor.sdk.resources.PaymentGroupsResource;
 import eu.tillor.sdk.generated.orgs.item.paymentgroups.PaymentGroupsPostRequestBody;
@@ -282,12 +283,17 @@ class SmokeTest {
             String location = "http://127.0.0.1:" + storage.getAddress().getPort() + "/doc_1.pdf?sig=abc";
             handler = s -> new Answer(307, "", Map.of("Location", location));
             Tillor tillor = Tillor.builder().apiKey("secret_key").organization("o").baseUrl(baseUrl).retry(FAST).build();
-            try (java.io.InputStream file = tillor.documents().getPdf("doc_1")) {
-                assertEquals("%PDF-1.7", new String(file.readAllBytes(), StandardCharsets.UTF_8));
+            Tillor ownClient = Tillor.builder().apiKey("secret_key").organization("o").baseUrl(baseUrl).retry(FAST).httpClient(new okhttp3.OkHttpClient()).build();
+            for (Tillor t : List.of(tillor, ownClient)) {
+                try (java.io.InputStream file = t.documents().getPdf("doc_1")) {
+                    assertEquals("%PDF-1.7", new String(file.readAllBytes(), StandardCharsets.UTF_8));
+                }
             }
             assertEquals("secret_key", seen.get(0).header("x-api-key"));
-            assertEquals(1, storageSeen.size());
-            assertTrue(storageSeen.get(0).keySet().stream().noneMatch(k -> k.equalsIgnoreCase("x-api-key") || k.equalsIgnoreCase("Authorization")));
+            assertEquals(2, storageSeen.size());
+            for (Map<String, List<String>> hop : storageSeen) {
+                assertTrue(hop.keySet().stream().noneMatch(k -> k.equalsIgnoreCase("x-api-key") || k.equalsIgnoreCase("Authorization")), hop.toString());
+            }
         } finally {
             storage.stop(0);
         }
@@ -327,12 +333,54 @@ class SmokeTest {
 
     @Test
     void refusesAQueryValueItCannotSendInsteadOfDroppingIt() {
-        TillorConfigurationException empty = assertThrows(TillorConfigurationException.class, () -> client("o").paymentGroups().page(q -> q.include = List.of()));
-        assertTrue(empty.getMessage().contains("include"), empty.getMessage());
+        TillorConfigurationException empty = assertThrows(TillorConfigurationException.class, () -> client("o").paymentGroups().page(q -> q.status = Filter.of(Map.of("in", List.of()))));
+        assertTrue(empty.getMessage().contains("status"), empty.getMessage());
         assertThrows(TillorConfigurationException.class, () -> client("o").paymentGroups().page(q -> q.metadata = Map.of("a[b]", "x")));
         assertThrows(TillorConfigurationException.class, () -> client("o").paymentGroups().page(q -> q.metadata = Map.of("n", Double.NaN)));
         assertThrows(TillorConfigurationException.class, () -> client("o").paymentGroups().page(q -> q.metadata = Map.of("o", new Object())));
         assertEquals(0, seen.size());
+    }
+
+    @Test
+    void leavesOutAnEmptyIncludeList() {
+        handler = s -> Answer.json(200, "{\"items\":[],\"meta\":" + meta(1, 1) + "}");
+        client("o").paymentGroups().page(q -> {
+            q.include = List.of();
+            q.limit = 5;
+        });
+        assertEquals("limit=5", seen.get(0).rawQuery());
+    }
+
+    @Test
+    void returnsTheRedirectTargetOfALocationOperationWithoutFollowingIt() {
+        ClientContext ctx = client("o").context();
+        ClientContext.Operation op = new ClientContext.Operation("walletPass.google", "GET", true, true, new String[] {"id"}, "organizationId");
+        java.util.function.Function<String, String> run = id -> ctx.send(op, new String[] {id},
+                (a, p) -> new eu.tillor.sdk.generated.orgs.item.walletpass.accessmethods.item.google.GoogleRequestBuilder(p, a),
+                (b, c) -> ctx.location(b.toGetRequestInformation(rc -> c.accept(rc)), ClientContext.errors("404", (com.microsoft.kiota.serialization.ParsableFactory<?>) eu.tillor.sdk.generated.models.TillorError::createFromDiscriminatorValue)),
+                null, null);
+
+        handler = s -> new Answer(302, "", Map.of("Location", "https://pay.google.com/gp/v/save/eyJhbGciOi"));
+        assertEquals("https://pay.google.com/gp/v/save/eyJhbGciOi", run.apply("am_1"));
+        assertEquals(1, seen.size());
+        assertEquals("/orgs/o/wallet-pass/access-methods/am_1/google", seen.get(0).path());
+
+        handler = s -> new Answer(302, "", Map.of("Location", "/api/wallet/landing?x=1"));
+        assertEquals(baseUrl + "/api/wallet/landing?x=1", run.apply("am_1"));
+
+        handler = s -> Answer.json(404, error(404, "NOT_FOUND", "No such pass", "ACCESS_METHOD_NOT_FOUND", ""));
+        TillorApiException e = assertThrows(TillorApiException.class, () -> run.apply("am_x"));
+        assertEquals(404, e.getStatusCode());
+        assertEquals("ACCESS_METHOD_NOT_FOUND", e.getDomainCode());
+    }
+
+    @Test
+    void takesTheBaseUrlAsTheApiRoot() {
+        assertEquals("https://api.tillor.eu", Tillor.Builder.normalizeBaseUrl("https://api.tillor.eu/"));
+        assertEquals("https://tillor.eu/api", Tillor.Builder.normalizeBaseUrl("https://tillor.eu/api/"));
+        assertEquals("https://tillor.eu/api", Tillor.Builder.normalizeBaseUrl("https://tillor.eu"));
+        assertEquals("https://staging.tillor.eu/api", Tillor.Builder.normalizeBaseUrl("https://staging.tillor.eu/api"));
+        assertEquals("https://tillor.test", Tillor.Builder.normalizeBaseUrl("https://tillor.test"));
     }
 
     @Test
