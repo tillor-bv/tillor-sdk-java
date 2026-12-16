@@ -197,7 +197,7 @@ public final class ControllerTariffPlansResource {
      * Lists the tariff plans that set what a start on a controller costs.
      */
     public eu.tillor.sdk.Page<eu.tillor.sdk.generated.orgs.item.controllertariffplans.ControllerTariffPlansGetResponseItems> page(Consumer<ListQuery> options, RequestOptions request) {
-        return ctx.page(Ops.O328, new String[] {}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.controllertariffplans.ControllerTariffPlansRequestBuilder(p, a), (b, c) -> b.get(rc -> c.accept(rc)), r -> r.getItems(), r -> r.getMeta(), ClientContext.query(new ListQuery(), options), request);
+        return ctx.page(Ops.O331, new String[] {}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.controllertariffplans.ControllerTariffPlansRequestBuilder(p, a), (b, c) -> b.get(rc -> c.accept(rc)), r -> r.getItems(), r -> r.getMeta(), ClientContext.query(new ListQuery(), options), request);
     }
 
     /**
@@ -224,7 +224,7 @@ public final class ControllerTariffPlansResource {
      * Lists the tariff plans that set what a start on a controller costs.
      */
     public eu.tillor.sdk.PageIterable<eu.tillor.sdk.generated.orgs.item.controllertariffplans.ControllerTariffPlansGetResponseItems> iterate(Consumer<ListQuery> options, RequestOptions request) {
-        return ctx.iterate(Ops.O328, new String[] {}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.controllertariffplans.ControllerTariffPlansRequestBuilder(p, a), (b, c) -> b.get(rc -> c.accept(rc)), r -> r.getItems(), r -> r.getMeta(), ClientContext.query(new ListQuery(), options), request);
+        return ctx.iterate(Ops.O331, new String[] {}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.controllertariffplans.ControllerTariffPlansRequestBuilder(p, a), (b, c) -> b.get(rc -> c.accept(rc)), r -> r.getItems(), r -> r.getMeta(), ClientContext.query(new ListQuery(), options), request);
     }
 
     /**
@@ -251,7 +251,7 @@ public final class ControllerTariffPlansResource {
      * Creates a tariff plan with the price of one start.
      */
     public eu.tillor.sdk.generated.orgs.item.controllertariffplans.ControllerTariffPlansPostResponse create(eu.tillor.sdk.generated.orgs.item.controllertariffplans.ControllerTariffPlansPostRequestBody body, RequestOptions request) {
-        return ctx.send(Ops.O329, new String[] {}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.controllertariffplans.ControllerTariffPlansRequestBuilder(p, a), (b, c) -> b.post(body, rc -> c.accept(rc)), null, request);
+        return ctx.send(Ops.O332, new String[] {}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.controllertariffplans.ControllerTariffPlansRequestBuilder(p, a), (b, c) -> b.post(body, rc -> c.accept(rc)), null, request);
     }
 
     /**
@@ -303,7 +303,7 @@ public final class ControllerTariffPlansResource {
      * Gets a controller tariff plan by its ID.
      */
     public eu.tillor.sdk.generated.orgs.item.controllertariffplans.item.ControllerTariffPlansGetResponse get(String id, Consumer<GetQuery> options, RequestOptions request) {
-        return ctx.send(Ops.O330, new String[] {id}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.controllertariffplans.item.ControllerTariffPlansItemRequestBuilder(p, a), (b, c) -> b.get(rc -> c.accept(rc)), ClientContext.query(new GetQuery(), options), request);
+        return ctx.send(Ops.O333, new String[] {id}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.controllertariffplans.item.ControllerTariffPlansItemRequestBuilder(p, a), (b, c) -> b.get(rc -> c.accept(rc)), ClientContext.query(new GetQuery(), options), request);
     }
 
     /**
@@ -330,7 +330,7 @@ public final class ControllerTariffPlansResource {
      * Deletes a tariff plan. Controllers on it lose their price and can no longer be paid for until they get another plan.
      */
     public eu.tillor.sdk.generated.orgs.item.controllertariffplans.item.ControllerTariffPlansDeleteResponse delete(String id, RequestOptions request) {
-        return ctx.send(Ops.O331, new String[] {id}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.controllertariffplans.item.ControllerTariffPlansItemRequestBuilder(p, a), (b, c) -> b.delete(rc -> c.accept(rc)), null, request);
+        return ctx.send(Ops.O334, new String[] {id}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.controllertariffplans.item.ControllerTariffPlansItemRequestBuilder(p, a), (b, c) -> b.delete(rc -> c.accept(rc)), null, request);
     }
 
     /**
@@ -348,7 +348,7 @@ public final class ControllerTariffPlansResource {
      * Updates a tariff plan. Controllers on the plan are asked to fetch the new price.
      */
     public eu.tillor.sdk.generated.orgs.item.controllertariffplans.item.ControllerTariffPlansPatchResponse update(String id, eu.tillor.sdk.generated.orgs.item.controllertariffplans.item.ControllerTariffPlansPatchRequestBody body, RequestOptions request) {
-        return ctx.send(Ops.O332, new String[] {id}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.controllertariffplans.item.ControllerTariffPlansItemRequestBuilder(p, a), (b, c) -> b.patch(body, rc -> c.accept(rc)), null, request);
+        return ctx.send(Ops.O335, new String[] {id}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.controllertariffplans.item.ControllerTariffPlansItemRequestBuilder(p, a), (b, c) -> b.patch(body, rc -> c.accept(rc)), null, request);
     }
 
     /**

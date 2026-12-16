@@ -270,7 +270,7 @@ public final class ThermostatCommandsResource {
      * Lists a thermostat's commands and how far each is confirmed, newest first.
      */
     public eu.tillor.sdk.Page<eu.tillor.sdk.generated.orgs.item.thermostats.item.commands.CommandsGetResponseItems> page(String id, Consumer<ListQuery> options, RequestOptions request) {
-        return ctx.page(Ops.O353, new String[] {id}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.thermostats.item.commands.CommandsRequestBuilder(p, a), (b, c) -> b.get(rc -> c.accept(rc)), r -> r.getItems(), r -> r.getMeta(), ClientContext.query(new ListQuery(), options), request);
+        return ctx.page(Ops.O358, new String[] {id}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.thermostats.item.commands.CommandsRequestBuilder(p, a), (b, c) -> b.get(rc -> c.accept(rc)), r -> r.getItems(), r -> r.getMeta(), ClientContext.query(new ListQuery(), options), request);
     }
 
     /**
@@ -297,7 +297,7 @@ public final class ThermostatCommandsResource {
      * Lists a thermostat's commands and how far each is confirmed, newest first.
      */
     public eu.tillor.sdk.PageIterable<eu.tillor.sdk.generated.orgs.item.thermostats.item.commands.CommandsGetResponseItems> iterate(String id, Consumer<ListQuery> options, RequestOptions request) {
-        return ctx.iterate(Ops.O353, new String[] {id}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.thermostats.item.commands.CommandsRequestBuilder(p, a), (b, c) -> b.get(rc -> c.accept(rc)), r -> r.getItems(), r -> r.getMeta(), ClientContext.query(new ListQuery(), options), request);
+        return ctx.iterate(Ops.O358, new String[] {id}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.thermostats.item.commands.CommandsRequestBuilder(p, a), (b, c) -> b.get(rc -> c.accept(rc)), r -> r.getItems(), r -> r.getMeta(), ClientContext.query(new ListQuery(), options), request);
     }
 
     /**
@@ -316,41 +316,5 @@ public final class ThermostatCommandsResource {
      */
     public eu.tillor.sdk.PageIterable<eu.tillor.sdk.generated.orgs.item.thermostats.item.commands.CommandsGetResponseItems> iterate(String id) {
         return iterate(id, null, null);
-    }
-
-    /**
-     * Send Thermostat Command
-     *
-     * Saves a command and returns at once; it is sent right away, or once the previous downlink to the device is settled. A setting becomes the desired value, replaces the unconfirmed one before it and is sent again until the device confirms it; an action is sent once. Returns the saved commands: one per schedule slot, plan, button or other entry, and none when a setting is only set back to what the device reports before anything was sent. Commands that touch the installation also need `thermostats:write`.
-     */
-    public java.util.List<eu.tillor.sdk.generated.models.ThermostatCommand> send(String id, eu.tillor.sdk.generated.orgs.item.thermostats.item.commands.CommandsPostRequestBody body, RequestOptions request) {
-        return ctx.send(Ops.O354, new String[] {id}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.thermostats.item.commands.CommandsRequestBuilder(p, a), (b, c) -> b.post(body, rc -> c.accept(rc)), null, request);
-    }
-
-    /**
-     * Send Thermostat Command
-     *
-     * Saves a command and returns at once; it is sent right away, or once the previous downlink to the device is settled. A setting becomes the desired value, replaces the unconfirmed one before it and is sent again until the device confirms it; an action is sent once. Returns the saved commands: one per schedule slot, plan, button or other entry, and none when a setting is only set back to what the device reports before anything was sent. Commands that touch the installation also need `thermostats:write`.
-     */
-    public java.util.List<eu.tillor.sdk.generated.models.ThermostatCommand> send(String id, eu.tillor.sdk.generated.orgs.item.thermostats.item.commands.CommandsPostRequestBody body) {
-        return send(id, body, null);
-    }
-
-    /**
-     * Discard Thermostat Command
-     *
-     * Discards an unconfirmed desired value, which is then no longer sent, or an action that was not sent yet. What the device already received stays. Needs the permissions that sending the command needs.
-     */
-    public eu.tillor.sdk.generated.models.ThermostatCommand cancel(String id, String commandId, RequestOptions request) {
-        return ctx.send(Ops.O355, new String[] {id, commandId}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.thermostats.item.commands.item.cancel.CancelRequestBuilder(p, a), (b, c) -> b.post(rc -> c.accept(rc)), null, request);
-    }
-
-    /**
-     * Discard Thermostat Command
-     *
-     * Discards an unconfirmed desired value, which is then no longer sent, or an action that was not sent yet. What the device already received stays. Needs the permissions that sending the command needs.
-     */
-    public eu.tillor.sdk.generated.models.ThermostatCommand cancel(String id, String commandId) {
-        return cancel(id, commandId, null);
     }
 }

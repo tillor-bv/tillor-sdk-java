@@ -14,13 +14,18 @@ public final class WalletPassResource {
         this.ctx = ctx;
     }
 
+    /** The guest resource. */
+    public WalletPassGuestResource guest() {
+        return ctx.resource("WalletPassGuestResource", WalletPassGuestResource::new);
+    }
+
     /**
      * Wallet pass availability
      *
      * Returns which wallet pass providers are configured for this environment (Apple Wallet today; Google Wallet when enabled).
      */
     public eu.tillor.sdk.generated.orgs.item.walletpass.status.StatusGetResponse getStatus(RequestOptions request) {
-        return ctx.send(Ops.O542, new String[] {}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.walletpass.status.StatusRequestBuilder(p, a), (b, c) -> b.get(rc -> c.accept(rc)), null, request);
+        return ctx.send(Ops.O549, new String[] {}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.walletpass.status.StatusRequestBuilder(p, a), (b, c) -> b.get(rc -> c.accept(rc)), null, request);
     }
 
     /**
@@ -33,127 +38,12 @@ public final class WalletPassResource {
     }
 
     /**
-     * Download QR Apple Wallet pass
-     *
-     * Creates or refreshes a signed .pkpass for a QR_CODE access method. Live updates use the PassKit Web Service routes on this router.
-     */
-    public java.io.InputStream downloadAccessMethod(String id, RequestOptions request) {
-        return ctx.send(Ops.O543, new String[] {id}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.walletpass.accessmethods.item.AccessMethodsItemRequestBuilder(p, a), (b, c) -> b.get(rc -> c.accept(rc)), null, request);
-    }
-
-    /**
-     * Download QR Apple Wallet pass
-     *
-     * Creates or refreshes a signed .pkpass for a QR_CODE access method. Live updates use the PassKit Web Service routes on this router.
-     */
-    public java.io.InputStream downloadAccessMethod(String id) {
-        return downloadAccessMethod(id, null);
-    }
-
-    /**
-     * Save QR pass to Google Wallet (staff)
-     *
-     * Creates or refreshes a Google Wallet Generic pass and redirects to the Save to Google Wallet flow.
-     * &#64;return The URL the API redirects to, to open in a browser. It is not fetched.
-     */
-    public String downloadAccessMethodGoogle(String id, RequestOptions request) {
-        return ctx.send(Ops.O544, new String[] {id}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.walletpass.accessmethods.item.google.GoogleRequestBuilder(p, a), (b, c) -> ctx.location(b.toGetRequestInformation(rc -> c.accept(rc)), ClientContext.errors("400", (com.microsoft.kiota.serialization.ParsableFactory<?>) eu.tillor.sdk.generated.models.TillorError::createFromDiscriminatorValue, "401", (com.microsoft.kiota.serialization.ParsableFactory<?>) eu.tillor.sdk.generated.models.TillorError::createFromDiscriminatorValue, "403", (com.microsoft.kiota.serialization.ParsableFactory<?>) eu.tillor.sdk.generated.models.TillorError::createFromDiscriminatorValue, "404", (com.microsoft.kiota.serialization.ParsableFactory<?>) eu.tillor.sdk.generated.models.TillorError::createFromDiscriminatorValue, "409", (com.microsoft.kiota.serialization.ParsableFactory<?>) eu.tillor.sdk.generated.models.ConflictError::createFromDiscriminatorValue, "410", (com.microsoft.kiota.serialization.ParsableFactory<?>) eu.tillor.sdk.generated.models.TillorError::createFromDiscriminatorValue, "416", (com.microsoft.kiota.serialization.ParsableFactory<?>) eu.tillor.sdk.generated.models.TillorError::createFromDiscriminatorValue, "422", (com.microsoft.kiota.serialization.ParsableFactory<?>) eu.tillor.sdk.generated.models.UnprocessableContentError::createFromDiscriminatorValue, "429", (com.microsoft.kiota.serialization.ParsableFactory<?>) eu.tillor.sdk.generated.models.TooManyRequestsError::createFromDiscriminatorValue, "500", (com.microsoft.kiota.serialization.ParsableFactory<?>) eu.tillor.sdk.generated.models.TillorError::createFromDiscriminatorValue, "503", (com.microsoft.kiota.serialization.ParsableFactory<?>) eu.tillor.sdk.generated.models.TillorError::createFromDiscriminatorValue)), null, request);
-    }
-
-    /**
-     * Save QR pass to Google Wallet (staff)
-     *
-     * Creates or refreshes a Google Wallet Generic pass and redirects to the Save to Google Wallet flow.
-     */
-    public String downloadAccessMethodGoogle(String id) {
-        return downloadAccessMethodGoogle(id, null);
-    }
-
-    /**
-     * Force sync QR wallet passes
-     *
-     * Bumps every Apple and Google Wallet pass of a QR_CODE access method, even when its content is unchanged, and pushes the update to registered devices.
-     */
-    public eu.tillor.sdk.generated.orgs.item.walletpass.accessmethods.item.sync.SyncPostResponse forceSyncAccessMethod(String id, RequestOptions request) {
-        return ctx.send(Ops.O545, new String[] {id}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.walletpass.accessmethods.item.sync.SyncRequestBuilder(p, a), (b, c) -> b.post(rc -> c.accept(rc)), null, request);
-    }
-
-    /**
-     * Force sync QR wallet passes
-     *
-     * Bumps every Apple and Google Wallet pass of a QR_CODE access method, even when its content is unchanged, and pushes the update to registered devices.
-     */
-    public eu.tillor.sdk.generated.orgs.item.walletpass.accessmethods.item.sync.SyncPostResponse forceSyncAccessMethod(String id) {
-        return forceSyncAccessMethod(id, null);
-    }
-
-    /**
-     * Generate personal access URL
-     *
-     * Returns a customer-facing URL (signed token, no expiry) to preview the QR access method; Apple Wallet download is offered on that page when configured.
-     */
-    public String generateAccessMethodPersonalUrl(String id, RequestOptions request) {
-        return ctx.send(Ops.O546, new String[] {id}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.walletpass.accessmethods.item.personalurl.PersonalUrlRequestBuilder(p, a), (b, c) -> b.post(rc -> c.accept(rc)), null, request);
-    }
-
-    /**
-     * Generate personal access URL
-     *
-     * Returns a customer-facing URL (signed token, no expiry) to preview the QR access method; Apple Wallet download is offered on that page when configured.
-     */
-    public String generateAccessMethodPersonalUrl(String id) {
-        return generateAccessMethodPersonalUrl(id, null);
-    }
-
-    /** Query parameters of {@code walletPass.getPublicAccessMethodInstalled}. Unset fields are not sent. */
-    public static final class GetPublicAccessMethodInstalledQuery implements eu.tillor.sdk.internal.TillorQuery {
-        /**
-         * Accepts: string.
-         */
-        public String v;
-
-        @Override
-        public java.util.LinkedHashMap<String, Object> toQueryMap() {
-            java.util.LinkedHashMap<String, Object> query = new java.util.LinkedHashMap<>();
-            query.put("v", v);
-            return query;
-        }
-    }
-
-    /**
-     * Apple Wallet pass installed (public link)
-     *
-     * Returns whether an Apple Wallet pass for this access method has been added on at least one device (PassKit device registration). Requires a valid personal-view token in query parameter v.
-     */
-    public eu.tillor.sdk.generated.orgs.item.walletpass.publicescaped.accessmethods.item.installed.InstalledGetResponse getPublicAccessMethodInstalled(String id, Consumer<GetPublicAccessMethodInstalledQuery> options, RequestOptions request) {
-        return ctx.send(Ops.O547, new String[] {id}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.walletpass.publicescaped.accessmethods.item.installed.InstalledRequestBuilder(p, a), (b, c) -> b.get(rc -> c.accept(rc)), ClientContext.query(new GetPublicAccessMethodInstalledQuery(), options), request);
-    }
-
-    /**
-     * Apple Wallet pass installed (public link)
-     *
-     * Returns whether an Apple Wallet pass for this access method has been added on at least one device (PassKit device registration). Requires a valid personal-view token in query parameter v.
-     */
-    public eu.tillor.sdk.generated.orgs.item.walletpass.publicescaped.accessmethods.item.installed.InstalledGetResponse getPublicAccessMethodInstalled(String id, Consumer<GetPublicAccessMethodInstalledQuery> options) {
-        return getPublicAccessMethodInstalled(id, options, null);
-    }
-
-    /**
-     * Apple Wallet pass installed (public link)
-     *
-     * Returns whether an Apple Wallet pass for this access method has been added on at least one device (PassKit device registration). Requires a valid personal-view token in query parameter v.
-     */
-    public eu.tillor.sdk.generated.orgs.item.walletpass.publicescaped.accessmethods.item.installed.InstalledGetResponse getPublicAccessMethodInstalled(String id) {
-        return getPublicAccessMethodInstalled(id, null, null);
-    }
-
-    /**
      * Google Wallet pass logo
      *
      * Public PNG logo for Google Wallet passes (org mark on theme background). Fetched by Google when a pass is saved.
      */
     public java.io.InputStream getGoogleBrandingLogo(RequestOptions request) {
-        return ctx.send(Ops.O548, new String[] {}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.walletpass.branding.logopng.LogoPngRequestBuilder(p, a), (b, c) -> b.get(rc -> c.accept(rc)), null, request);
+        return ctx.send(Ops.O550, new String[] {}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.walletpass.branding.logopng.LogoPngRequestBuilder(p, a), (b, c) -> b.get(rc -> c.accept(rc)), null, request);
     }
 
     /**
@@ -171,7 +61,7 @@ public final class WalletPassResource {
      * Public wide gradient banner for Google Wallet passes, matching the Apple Wallet background theme.
      */
     public java.io.InputStream getGoogleBrandingHero(RequestOptions request) {
-        return ctx.send(Ops.O549, new String[] {}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.walletpass.branding.heropng.HeroPngRequestBuilder(p, a), (b, c) -> b.get(rc -> c.accept(rc)), null, request);
+        return ctx.send(Ops.O551, new String[] {}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.walletpass.branding.heropng.HeroPngRequestBuilder(p, a), (b, c) -> b.get(rc -> c.accept(rc)), null, request);
     }
 
     /**
@@ -189,7 +79,7 @@ public final class WalletPassResource {
      * Public 1032×812 hero for virtual NFC tag passes: the organization's Wallet pass background, else the theme gradient. Fetched by Google when a pass is saved or updated.
      */
     public java.io.InputStream getGoogleWalletNfcTagPassBrandingHero(RequestOptions request) {
-        return ctx.send(Ops.O550, new String[] {}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.walletpass.branding.nfctagheropng.NfcTagHeroPngRequestBuilder(p, a), (b, c) -> b.get(rc -> c.accept(rc)), null, request);
+        return ctx.send(Ops.O552, new String[] {}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.walletpass.branding.nfctagheropng.NfcTagHeroPngRequestBuilder(p, a), (b, c) -> b.get(rc -> c.accept(rc)), null, request);
     }
 
     /**
@@ -199,229 +89,5 @@ public final class WalletPassResource {
      */
     public java.io.InputStream getGoogleWalletNfcTagPassBrandingHero() {
         return getGoogleWalletNfcTagPassBrandingHero(null);
-    }
-
-    /** Query parameters of {@code walletPass.downloadAccessMethodPublic}. Unset fields are not sent. */
-    public static final class DownloadAccessMethodPublicQuery implements eu.tillor.sdk.internal.TillorQuery {
-        /**
-         * Accepts: string.
-         */
-        public String v;
-
-        @Override
-        public java.util.LinkedHashMap<String, Object> toQueryMap() {
-            java.util.LinkedHashMap<String, Object> query = new java.util.LinkedHashMap<>();
-            query.put("v", v);
-            return query;
-        }
-    }
-
-    /**
-     * Download Apple Wallet pass (public link)
-     *
-     * Issues a signed .pkpass when the query parameter v contains a valid personal-view token.
-     */
-    public java.io.InputStream downloadAccessMethodPublic(String id, Consumer<DownloadAccessMethodPublicQuery> options, RequestOptions request) {
-        return ctx.send(Ops.O551, new String[] {id}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.walletpass.publicescaped.accessmethods.item.AccessMethodsItemRequestBuilder(p, a), (b, c) -> b.get(rc -> c.accept(rc)), ClientContext.query(new DownloadAccessMethodPublicQuery(), options), request);
-    }
-
-    /**
-     * Download Apple Wallet pass (public link)
-     *
-     * Issues a signed .pkpass when the query parameter v contains a valid personal-view token.
-     */
-    public java.io.InputStream downloadAccessMethodPublic(String id, Consumer<DownloadAccessMethodPublicQuery> options) {
-        return downloadAccessMethodPublic(id, options, null);
-    }
-
-    /**
-     * Download Apple Wallet pass (public link)
-     *
-     * Issues a signed .pkpass when the query parameter v contains a valid personal-view token.
-     */
-    public java.io.InputStream downloadAccessMethodPublic(String id) {
-        return downloadAccessMethodPublic(id, null, null);
-    }
-
-    /** Query parameters of {@code walletPass.downloadAccessMethodGooglePublic}. Unset fields are not sent. */
-    public static final class DownloadAccessMethodGooglePublicQuery implements eu.tillor.sdk.internal.TillorQuery {
-        /**
-         * Accepts: string.
-         */
-        public String v;
-
-        @Override
-        public java.util.LinkedHashMap<String, Object> toQueryMap() {
-            java.util.LinkedHashMap<String, Object> query = new java.util.LinkedHashMap<>();
-            query.put("v", v);
-            return query;
-        }
-    }
-
-    /**
-     * Save Google Wallet pass (public link)
-     *
-     * Issues a Save to Google Wallet JWT when the query parameter v contains a valid personal-view token, then redirects to Google Wallet.
-     * &#64;return The URL the API redirects to, to open in a browser. It is not fetched.
-     */
-    public String downloadAccessMethodGooglePublic(String id, Consumer<DownloadAccessMethodGooglePublicQuery> options, RequestOptions request) {
-        return ctx.send(Ops.O552, new String[] {id}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.walletpass.publicescaped.accessmethods.item.google.GoogleRequestBuilder(p, a), (b, c) -> ctx.location(b.toGetRequestInformation(rc -> c.accept(rc)), ClientContext.errors("400", (com.microsoft.kiota.serialization.ParsableFactory<?>) eu.tillor.sdk.generated.models.TillorError::createFromDiscriminatorValue, "401", (com.microsoft.kiota.serialization.ParsableFactory<?>) eu.tillor.sdk.generated.models.TillorError::createFromDiscriminatorValue, "403", (com.microsoft.kiota.serialization.ParsableFactory<?>) eu.tillor.sdk.generated.models.TillorError::createFromDiscriminatorValue, "404", (com.microsoft.kiota.serialization.ParsableFactory<?>) eu.tillor.sdk.generated.models.TillorError::createFromDiscriminatorValue, "409", (com.microsoft.kiota.serialization.ParsableFactory<?>) eu.tillor.sdk.generated.models.ConflictError::createFromDiscriminatorValue, "410", (com.microsoft.kiota.serialization.ParsableFactory<?>) eu.tillor.sdk.generated.models.TillorError::createFromDiscriminatorValue, "416", (com.microsoft.kiota.serialization.ParsableFactory<?>) eu.tillor.sdk.generated.models.TillorError::createFromDiscriminatorValue, "422", (com.microsoft.kiota.serialization.ParsableFactory<?>) eu.tillor.sdk.generated.models.UnprocessableContentError::createFromDiscriminatorValue, "429", (com.microsoft.kiota.serialization.ParsableFactory<?>) eu.tillor.sdk.generated.models.TooManyRequestsError::createFromDiscriminatorValue, "500", (com.microsoft.kiota.serialization.ParsableFactory<?>) eu.tillor.sdk.generated.models.TillorError::createFromDiscriminatorValue, "503", (com.microsoft.kiota.serialization.ParsableFactory<?>) eu.tillor.sdk.generated.models.TillorError::createFromDiscriminatorValue)), ClientContext.query(new DownloadAccessMethodGooglePublicQuery(), options), request);
-    }
-
-    /**
-     * Save Google Wallet pass (public link)
-     *
-     * Issues a Save to Google Wallet JWT when the query parameter v contains a valid personal-view token, then redirects to Google Wallet.
-     */
-    public String downloadAccessMethodGooglePublic(String id, Consumer<DownloadAccessMethodGooglePublicQuery> options) {
-        return downloadAccessMethodGooglePublic(id, options, null);
-    }
-
-    /**
-     * Save Google Wallet pass (public link)
-     *
-     * Issues a Save to Google Wallet JWT when the query parameter v contains a valid personal-view token, then redirects to Google Wallet.
-     */
-    public String downloadAccessMethodGooglePublic(String id) {
-        return downloadAccessMethodGooglePublic(id, null, null);
-    }
-
-    /**
-     * Virtual NFC tag wallet availability
-     *
-     * Returns which wallets can issue virtual NFC tag passes: Apple needs an NFC-enabled pass type certificate, Google a Smart Tap reader key.
-     */
-    public eu.tillor.sdk.generated.orgs.item.walletpass.nfctags.status.StatusGetResponse getNfcTagStatus(RequestOptions request) {
-        return ctx.send(Ops.O553, new String[] {}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.walletpass.nfctags.status.StatusRequestBuilder(p, a), (b, c) -> b.get(rc -> c.accept(rc)), null, request);
-    }
-
-    /**
-     * Virtual NFC tag wallet availability
-     *
-     * Returns which wallets can issue virtual NFC tag passes: Apple needs an NFC-enabled pass type certificate, Google a Smart Tap reader key.
-     */
-    public eu.tillor.sdk.generated.orgs.item.walletpass.nfctags.status.StatusGetResponse getNfcTagStatus() {
-        return getNfcTagStatus(null);
-    }
-
-    /**
-     * Share links of a virtual NFC tag
-     *
-     * Returns the customer page of a virtual NFC tag (WALLET) and the Add to Apple Wallet / Save to Google Wallet links to share with its customer. A wallet that cannot issue NFC passes here has a null link.
-     */
-    public eu.tillor.sdk.generated.orgs.item.walletpass.nfctags.item.links.LinksGetResponse getNfcTagLinks(String id, RequestOptions request) {
-        return ctx.send(Ops.O554, new String[] {id}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.walletpass.nfctags.item.links.LinksRequestBuilder(p, a), (b, c) -> b.get(rc -> c.accept(rc)), null, request);
-    }
-
-    /**
-     * Share links of a virtual NFC tag
-     *
-     * Returns the customer page of a virtual NFC tag (WALLET) and the Add to Apple Wallet / Save to Google Wallet links to share with its customer. A wallet that cannot issue NFC passes here has a null link.
-     */
-    public eu.tillor.sdk.generated.orgs.item.walletpass.nfctags.item.links.LinksGetResponse getNfcTagLinks(String id) {
-        return getNfcTagLinks(id, null);
-    }
-
-    /**
-     * Wallet activity of a virtual NFC tag
-     *
-     * Whether the Google pass is saved (from Google's save / delete callbacks), how many iPhones are registered for the Apple pass, the devices the Add to Wallet links were opened from (parsed, approximate) and the last tap. The last tap needs nfc-tag-transactions:read.
-     */
-    public eu.tillor.sdk.generated.orgs.item.walletpass.nfctags.item.activity.ActivityGetResponse getNfcTagWalletActivity(String id, RequestOptions request) {
-        return ctx.send(Ops.O555, new String[] {id}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.walletpass.nfctags.item.activity.ActivityRequestBuilder(p, a), (b, c) -> b.get(rc -> c.accept(rc)), null, request);
-    }
-
-    /**
-     * Wallet activity of a virtual NFC tag
-     *
-     * Whether the Google pass is saved (from Google's save / delete callbacks), how many iPhones are registered for the Apple pass, the devices the Add to Wallet links were opened from (parsed, approximate) and the last tap. The last tap needs nfc-tag-transactions:read.
-     */
-    public eu.tillor.sdk.generated.orgs.item.walletpass.nfctags.item.activity.ActivityGetResponse getNfcTagWalletActivity(String id) {
-        return getNfcTagWalletActivity(id, null);
-    }
-
-    /** Query parameters of {@code walletPass.downloadNfcTagPublic}. Unset fields are not sent. */
-    public static final class DownloadNfcTagPublicQuery implements eu.tillor.sdk.internal.TillorQuery {
-        /**
-         * Accepts: string.
-         */
-        public String v;
-
-        @Override
-        public java.util.LinkedHashMap<String, Object> toQueryMap() {
-            java.util.LinkedHashMap<String, Object> query = new java.util.LinkedHashMap<>();
-            query.put("v", v);
-            return query;
-        }
-    }
-
-    /**
-     * Add a virtual NFC tag to Apple Wallet (public link)
-     *
-     * Issues the signed .pkpass of a virtual NFC tag when the query parameter v holds the tag's validation code. One pass per tag: adding it again reinstalls the same pass.
-     */
-    public java.io.InputStream downloadNfcTagPublic(String id, Consumer<DownloadNfcTagPublicQuery> options, RequestOptions request) {
-        return ctx.send(Ops.O556, new String[] {id}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.walletpass.publicescaped.nfctags.item.NfcTagsItemRequestBuilder(p, a), (b, c) -> b.get(rc -> c.accept(rc)), ClientContext.query(new DownloadNfcTagPublicQuery(), options), request);
-    }
-
-    /**
-     * Add a virtual NFC tag to Apple Wallet (public link)
-     *
-     * Issues the signed .pkpass of a virtual NFC tag when the query parameter v holds the tag's validation code. One pass per tag: adding it again reinstalls the same pass.
-     */
-    public java.io.InputStream downloadNfcTagPublic(String id, Consumer<DownloadNfcTagPublicQuery> options) {
-        return downloadNfcTagPublic(id, options, null);
-    }
-
-    /**
-     * Add a virtual NFC tag to Apple Wallet (public link)
-     *
-     * Issues the signed .pkpass of a virtual NFC tag when the query parameter v holds the tag's validation code. One pass per tag: adding it again reinstalls the same pass.
-     */
-    public java.io.InputStream downloadNfcTagPublic(String id) {
-        return downloadNfcTagPublic(id, null, null);
-    }
-
-    /** Query parameters of {@code walletPass.saveNfcTagGooglePublic}. Unset fields are not sent. */
-    public static final class SaveNfcTagGooglePublicQuery implements eu.tillor.sdk.internal.TillorQuery {
-        /**
-         * Accepts: string.
-         */
-        public String v;
-
-        @Override
-        public java.util.LinkedHashMap<String, Object> toQueryMap() {
-            java.util.LinkedHashMap<String, Object> query = new java.util.LinkedHashMap<>();
-            query.put("v", v);
-            return query;
-        }
-    }
-
-    /**
-     * Save a virtual NFC tag to Google Wallet (public link)
-     *
-     * Redirects to Save to Google Wallet for a virtual NFC tag's Smart Tap pass when the query parameter v holds the tag's validation code.
-     * &#64;return The URL the API redirects to, to open in a browser. It is not fetched.
-     */
-    public String saveNfcTagGooglePublic(String id, Consumer<SaveNfcTagGooglePublicQuery> options, RequestOptions request) {
-        return ctx.send(Ops.O557, new String[] {id}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.walletpass.publicescaped.nfctags.item.google.GoogleRequestBuilder(p, a), (b, c) -> ctx.location(b.toGetRequestInformation(rc -> c.accept(rc)), ClientContext.errors("400", (com.microsoft.kiota.serialization.ParsableFactory<?>) eu.tillor.sdk.generated.models.TillorError::createFromDiscriminatorValue, "401", (com.microsoft.kiota.serialization.ParsableFactory<?>) eu.tillor.sdk.generated.models.TillorError::createFromDiscriminatorValue, "403", (com.microsoft.kiota.serialization.ParsableFactory<?>) eu.tillor.sdk.generated.models.TillorError::createFromDiscriminatorValue, "404", (com.microsoft.kiota.serialization.ParsableFactory<?>) eu.tillor.sdk.generated.models.TillorError::createFromDiscriminatorValue, "409", (com.microsoft.kiota.serialization.ParsableFactory<?>) eu.tillor.sdk.generated.models.ConflictError::createFromDiscriminatorValue, "410", (com.microsoft.kiota.serialization.ParsableFactory<?>) eu.tillor.sdk.generated.models.TillorError::createFromDiscriminatorValue, "416", (com.microsoft.kiota.serialization.ParsableFactory<?>) eu.tillor.sdk.generated.models.TillorError::createFromDiscriminatorValue, "422", (com.microsoft.kiota.serialization.ParsableFactory<?>) eu.tillor.sdk.generated.models.UnprocessableContentError::createFromDiscriminatorValue, "429", (com.microsoft.kiota.serialization.ParsableFactory<?>) eu.tillor.sdk.generated.models.TooManyRequestsError::createFromDiscriminatorValue, "500", (com.microsoft.kiota.serialization.ParsableFactory<?>) eu.tillor.sdk.generated.models.TillorError::createFromDiscriminatorValue, "503", (com.microsoft.kiota.serialization.ParsableFactory<?>) eu.tillor.sdk.generated.models.TillorError::createFromDiscriminatorValue)), ClientContext.query(new SaveNfcTagGooglePublicQuery(), options), request);
-    }
-
-    /**
-     * Save a virtual NFC tag to Google Wallet (public link)
-     *
-     * Redirects to Save to Google Wallet for a virtual NFC tag's Smart Tap pass when the query parameter v holds the tag's validation code.
-     */
-    public String saveNfcTagGooglePublic(String id, Consumer<SaveNfcTagGooglePublicQuery> options) {
-        return saveNfcTagGooglePublic(id, options, null);
-    }
-
-    /**
-     * Save a virtual NFC tag to Google Wallet (public link)
-     *
-     * Redirects to Save to Google Wallet for a virtual NFC tag's Smart Tap pass when the query parameter v holds the tag's validation code.
-     */
-    public String saveNfcTagGooglePublic(String id) {
-        return saveNfcTagGooglePublic(id, null, null);
     }
 }

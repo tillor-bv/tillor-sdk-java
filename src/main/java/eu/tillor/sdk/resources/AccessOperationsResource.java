@@ -14,8 +14,8 @@ public final class AccessOperationsResource {
         this.ctx = ctx;
     }
 
-    /** Query parameters of {@code accessOperations.listAccessMethodOperations}. Unset fields are not sent. */
-    public static final class ListAccessMethodOperationsQuery implements eu.tillor.sdk.internal.TillorQuery {
+    /** Query parameters of {@code accessOperations.list}. Unset fields are not sent. */
+    public static final class ListQuery implements eu.tillor.sdk.internal.TillorQuery {
         /**
          * Accepts: integer.
          */
@@ -322,47 +322,47 @@ public final class AccessOperationsResource {
     /**
      * List Access Method Operations
      */
-    public eu.tillor.sdk.Page<eu.tillor.sdk.generated.models.AccessMethodOperationWithRelations> listAccessMethodOperations(Consumer<ListAccessMethodOperationsQuery> options, RequestOptions request) {
-        return ctx.page(Ops.O558, new String[] {}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.accessoperations.AccessOperationsRequestBuilder(p, a), (b, c) -> b.get(rc -> c.accept(rc)), r -> r.getItems(), r -> r.getMeta(), ClientContext.query(new ListAccessMethodOperationsQuery(), options), request);
+    public eu.tillor.sdk.Page<eu.tillor.sdk.generated.models.AccessMethodOperationWithRelations> page(Consumer<ListQuery> options, RequestOptions request) {
+        return ctx.page(Ops.O558, new String[] {}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.accessoperations.AccessOperationsRequestBuilder(p, a), (b, c) -> b.get(rc -> c.accept(rc)), r -> r.getItems(), r -> r.getMeta(), ClientContext.query(new ListQuery(), options), request);
     }
 
     /**
      * List Access Method Operations
      */
-    public eu.tillor.sdk.Page<eu.tillor.sdk.generated.models.AccessMethodOperationWithRelations> listAccessMethodOperations(Consumer<ListAccessMethodOperationsQuery> options) {
-        return listAccessMethodOperations(options, null);
+    public eu.tillor.sdk.Page<eu.tillor.sdk.generated.models.AccessMethodOperationWithRelations> page(Consumer<ListQuery> options) {
+        return page(options, null);
     }
 
     /**
      * List Access Method Operations
      */
-    public eu.tillor.sdk.Page<eu.tillor.sdk.generated.models.AccessMethodOperationWithRelations> listAccessMethodOperations() {
-        return listAccessMethodOperations(null, null);
+    public eu.tillor.sdk.Page<eu.tillor.sdk.generated.models.AccessMethodOperationWithRelations> page() {
+        return page(null, null);
     }
 
     /**
      * List Access Method Operations
      */
-    public eu.tillor.sdk.PageIterable<eu.tillor.sdk.generated.models.AccessMethodOperationWithRelations> iterateAccessMethodOperations(Consumer<ListAccessMethodOperationsQuery> options, RequestOptions request) {
-        return ctx.iterate(Ops.O558, new String[] {}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.accessoperations.AccessOperationsRequestBuilder(p, a), (b, c) -> b.get(rc -> c.accept(rc)), r -> r.getItems(), r -> r.getMeta(), ClientContext.query(new ListAccessMethodOperationsQuery(), options), request);
+    public eu.tillor.sdk.PageIterable<eu.tillor.sdk.generated.models.AccessMethodOperationWithRelations> iterate(Consumer<ListQuery> options, RequestOptions request) {
+        return ctx.iterate(Ops.O558, new String[] {}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.accessoperations.AccessOperationsRequestBuilder(p, a), (b, c) -> b.get(rc -> c.accept(rc)), r -> r.getItems(), r -> r.getMeta(), ClientContext.query(new ListQuery(), options), request);
     }
 
     /**
      * List Access Method Operations
      */
-    public eu.tillor.sdk.PageIterable<eu.tillor.sdk.generated.models.AccessMethodOperationWithRelations> iterateAccessMethodOperations(Consumer<ListAccessMethodOperationsQuery> options) {
-        return iterateAccessMethodOperations(options, null);
+    public eu.tillor.sdk.PageIterable<eu.tillor.sdk.generated.models.AccessMethodOperationWithRelations> iterate(Consumer<ListQuery> options) {
+        return iterate(options, null);
     }
 
     /**
      * List Access Method Operations
      */
-    public eu.tillor.sdk.PageIterable<eu.tillor.sdk.generated.models.AccessMethodOperationWithRelations> iterateAccessMethodOperations() {
-        return iterateAccessMethodOperations(null, null);
+    public eu.tillor.sdk.PageIterable<eu.tillor.sdk.generated.models.AccessMethodOperationWithRelations> iterate() {
+        return iterate(null, null);
     }
 
-    /** Query parameters of {@code accessOperations.getAccessMethodOperation}. Unset fields are not sent. */
-    public static final class GetAccessMethodOperationQuery implements eu.tillor.sdk.internal.TillorQuery {
+    /** Query parameters of {@code accessOperations.get}. Unset fields are not sent. */
+    public static final class GetQuery implements eu.tillor.sdk.internal.TillorQuery {
         /**
          * Accepts: ("accessController" | "accessMethod" | "targetCustomer" | "triggeredBy")[].
          * The values are in {@link Include}.
@@ -399,21 +399,21 @@ public final class AccessOperationsResource {
     /**
      * Get Access Method Operation
      */
-    public eu.tillor.sdk.generated.models.AccessMethodOperationWithRelations getAccessMethodOperation(String id, Consumer<GetAccessMethodOperationQuery> options, RequestOptions request) {
-        return ctx.send(Ops.O559, new String[] {id}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.accessoperations.item.AccessOperationsItemRequestBuilder(p, a), (b, c) -> b.get(rc -> c.accept(rc)), ClientContext.query(new GetAccessMethodOperationQuery(), options), request);
+    public eu.tillor.sdk.generated.models.AccessMethodOperationWithRelations get(String id, Consumer<GetQuery> options, RequestOptions request) {
+        return ctx.send(Ops.O559, new String[] {id}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.accessoperations.item.AccessOperationsItemRequestBuilder(p, a), (b, c) -> b.get(rc -> c.accept(rc)), ClientContext.query(new GetQuery(), options), request);
     }
 
     /**
      * Get Access Method Operation
      */
-    public eu.tillor.sdk.generated.models.AccessMethodOperationWithRelations getAccessMethodOperation(String id, Consumer<GetAccessMethodOperationQuery> options) {
-        return getAccessMethodOperation(id, options, null);
+    public eu.tillor.sdk.generated.models.AccessMethodOperationWithRelations get(String id, Consumer<GetQuery> options) {
+        return get(id, options, null);
     }
 
     /**
      * Get Access Method Operation
      */
-    public eu.tillor.sdk.generated.models.AccessMethodOperationWithRelations getAccessMethodOperation(String id) {
-        return getAccessMethodOperation(id, null, null);
+    public eu.tillor.sdk.generated.models.AccessMethodOperationWithRelations get(String id) {
+        return get(id, null, null);
     }
 }

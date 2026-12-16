@@ -78,7 +78,7 @@ public final class AddressesResource {
      * Completes a partly typed postal address from OpenStreetMap data (Geoapify, or the public Photon instance without a key), nearest to the organization map center first. Returns an empty list when the lookup service is unavailable.
      */
     public eu.tillor.sdk.generated.orgs.item.addresses.suggestions.SuggestionsGetResponse listSuggestions(Consumer<ListSuggestionsQuery> options, RequestOptions request) {
-        return ctx.send(Ops.O413, new String[] {}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.addresses.suggestions.SuggestionsRequestBuilder(p, a), (b, c) -> b.get(rc -> c.accept(rc)), ClientContext.query(new ListSuggestionsQuery(), options), request);
+        return ctx.send(Ops.O416, new String[] {}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.addresses.suggestions.SuggestionsRequestBuilder(p, a), (b, c) -> b.get(rc -> c.accept(rc)), ClientContext.query(new ListSuggestionsQuery(), options), request);
     }
 
     /**

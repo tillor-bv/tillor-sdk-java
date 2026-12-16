@@ -9,7 +9,7 @@ import com.microsoft.kiota.RequestOption;
 import com.microsoft.kiota.serialization.Parsable;
 import com.microsoft.kiota.serialization.ParsableFactory;
 import eu.tillor.sdk.generated.models.ConflictError;
-import eu.tillor.sdk.generated.models.GetOrganizationSettings;
+import eu.tillor.sdk.generated.models.DeleteWalletPassBackground;
 import eu.tillor.sdk.generated.models.TillorError;
 import eu.tillor.sdk.generated.models.TooManyRequestsError;
 import eu.tillor.sdk.generated.models.UnprocessableContentError;
@@ -85,7 +85,7 @@ public class OrganizationSettingsRequestBuilder extends BaseRequestBuilder {
     }
     /**
      * Returns organization settings for the current organization. Requires organization:settings:read or organization:settings:write.
-     * @return a {@link GetOrganizationSettings}
+     * @return a {@link DeleteWalletPassBackground}
      * @throws TillorError When receiving a 400 status code
      * @throws TillorError When receiving a 401 status code
      * @throws TillorError When receiving a 403 status code
@@ -99,13 +99,13 @@ public class OrganizationSettingsRequestBuilder extends BaseRequestBuilder {
      * @throws TillorError When receiving a 503 status code
      */
     @jakarta.annotation.Nullable
-    public GetOrganizationSettings get() {
+    public DeleteWalletPassBackground get() {
         return get(null);
     }
     /**
      * Returns organization settings for the current organization. Requires organization:settings:read or organization:settings:write.
      * @param requestConfiguration Configuration for the request such as headers, query parameters, and middleware options.
-     * @return a {@link GetOrganizationSettings}
+     * @return a {@link DeleteWalletPassBackground}
      * @throws TillorError When receiving a 400 status code
      * @throws TillorError When receiving a 401 status code
      * @throws TillorError When receiving a 403 status code
@@ -119,7 +119,7 @@ public class OrganizationSettingsRequestBuilder extends BaseRequestBuilder {
      * @throws TillorError When receiving a 503 status code
      */
     @jakarta.annotation.Nullable
-    public GetOrganizationSettings get(@jakarta.annotation.Nullable final java.util.function.Consumer<GetRequestConfiguration> requestConfiguration) {
+    public DeleteWalletPassBackground get(@jakarta.annotation.Nullable final java.util.function.Consumer<GetRequestConfiguration> requestConfiguration) {
         final RequestInformation requestInfo = toGetRequestInformation(requestConfiguration);
         final HashMap<String, ParsableFactory<? extends Parsable>> errorMapping = new HashMap<String, ParsableFactory<? extends Parsable>>();
         errorMapping.put("400", TillorError::createFromDiscriminatorValue);
@@ -133,12 +133,12 @@ public class OrganizationSettingsRequestBuilder extends BaseRequestBuilder {
         errorMapping.put("429", TooManyRequestsError::createFromDiscriminatorValue);
         errorMapping.put("500", TillorError::createFromDiscriminatorValue);
         errorMapping.put("503", TillorError::createFromDiscriminatorValue);
-        return this.requestAdapter.send(requestInfo, errorMapping, GetOrganizationSettings::createFromDiscriminatorValue);
+        return this.requestAdapter.send(requestInfo, errorMapping, DeleteWalletPassBackground::createFromDiscriminatorValue);
     }
     /**
      * Partially updates organization settings. Requires organization:settings:write; `terrainTariffFormula` also requires terrain-tariff:write.
      * @param body The request body
-     * @return a {@link GetOrganizationSettings}
+     * @return a {@link DeleteWalletPassBackground}
      * @throws TillorError When receiving a 400 status code
      * @throws TillorError When receiving a 401 status code
      * @throws TillorError When receiving a 403 status code
@@ -152,14 +152,14 @@ public class OrganizationSettingsRequestBuilder extends BaseRequestBuilder {
      * @throws TillorError When receiving a 503 status code
      */
     @jakarta.annotation.Nullable
-    public GetOrganizationSettings patch(@jakarta.annotation.Nonnull final OrganizationSettingsPatchRequestBody body) {
+    public DeleteWalletPassBackground patch(@jakarta.annotation.Nonnull final OrganizationSettingsPatchRequestBody body) {
         return patch(body, null);
     }
     /**
      * Partially updates organization settings. Requires organization:settings:write; `terrainTariffFormula` also requires terrain-tariff:write.
      * @param body The request body
      * @param requestConfiguration Configuration for the request such as headers, query parameters, and middleware options.
-     * @return a {@link GetOrganizationSettings}
+     * @return a {@link DeleteWalletPassBackground}
      * @throws TillorError When receiving a 400 status code
      * @throws TillorError When receiving a 401 status code
      * @throws TillorError When receiving a 403 status code
@@ -173,7 +173,7 @@ public class OrganizationSettingsRequestBuilder extends BaseRequestBuilder {
      * @throws TillorError When receiving a 503 status code
      */
     @jakarta.annotation.Nullable
-    public GetOrganizationSettings patch(@jakarta.annotation.Nonnull final OrganizationSettingsPatchRequestBody body, @jakarta.annotation.Nullable final java.util.function.Consumer<PatchRequestConfiguration> requestConfiguration) {
+    public DeleteWalletPassBackground patch(@jakarta.annotation.Nonnull final OrganizationSettingsPatchRequestBody body, @jakarta.annotation.Nullable final java.util.function.Consumer<PatchRequestConfiguration> requestConfiguration) {
         Objects.requireNonNull(body);
         final RequestInformation requestInfo = toPatchRequestInformation(body, requestConfiguration);
         final HashMap<String, ParsableFactory<? extends Parsable>> errorMapping = new HashMap<String, ParsableFactory<? extends Parsable>>();
@@ -188,7 +188,7 @@ public class OrganizationSettingsRequestBuilder extends BaseRequestBuilder {
         errorMapping.put("429", TooManyRequestsError::createFromDiscriminatorValue);
         errorMapping.put("500", TillorError::createFromDiscriminatorValue);
         errorMapping.put("503", TillorError::createFromDiscriminatorValue);
-        return this.requestAdapter.send(requestInfo, errorMapping, GetOrganizationSettings::createFromDiscriminatorValue);
+        return this.requestAdapter.send(requestInfo, errorMapping, DeleteWalletPassBackground::createFromDiscriminatorValue);
     }
     /**
      * Returns organization settings for the current organization. Requires organization:settings:read or organization:settings:write.

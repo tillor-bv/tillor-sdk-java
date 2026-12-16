@@ -14,8 +14,8 @@ public final class CustomerEventsResource {
         this.ctx = ctx;
     }
 
-    /** Query parameters of {@code customerEvents.listAuditLogs}. Unset fields are not sent. */
-    public static final class ListAuditLogsQuery implements eu.tillor.sdk.internal.TillorQuery {
+    /** Query parameters of {@code customerEvents.list}. Unset fields are not sent. */
+    public static final class ListQuery implements eu.tillor.sdk.internal.TillorQuery {
         /**
          * Accepts: integer.
          */
@@ -1558,8 +1558,8 @@ public final class CustomerEventsResource {
      *
      * Lists audit logs for a customer with filtering, sorting, and pagination.
      */
-    public eu.tillor.sdk.Page<eu.tillor.sdk.generated.models.EventLogWithRelations> listAuditLogs(String customerId, Consumer<ListAuditLogsQuery> options, RequestOptions request) {
-        return ctx.page(Ops.O567, new String[] {customerId}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.customers.item.events.EventsRequestBuilder(p, a), (b, c) -> b.get(rc -> c.accept(rc)), r -> r.getItems(), r -> r.getMeta(), ClientContext.query(new ListAuditLogsQuery(), options), request);
+    public eu.tillor.sdk.Page<eu.tillor.sdk.generated.models.EventLogWithRelations> page(String customerId, Consumer<ListQuery> options, RequestOptions request) {
+        return ctx.page(Ops.O567, new String[] {customerId}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.customers.item.events.EventsRequestBuilder(p, a), (b, c) -> b.get(rc -> c.accept(rc)), r -> r.getItems(), r -> r.getMeta(), ClientContext.query(new ListQuery(), options), request);
     }
 
     /**
@@ -1567,8 +1567,8 @@ public final class CustomerEventsResource {
      *
      * Lists audit logs for a customer with filtering, sorting, and pagination.
      */
-    public eu.tillor.sdk.Page<eu.tillor.sdk.generated.models.EventLogWithRelations> listAuditLogs(String customerId, Consumer<ListAuditLogsQuery> options) {
-        return listAuditLogs(customerId, options, null);
+    public eu.tillor.sdk.Page<eu.tillor.sdk.generated.models.EventLogWithRelations> page(String customerId, Consumer<ListQuery> options) {
+        return page(customerId, options, null);
     }
 
     /**
@@ -1576,8 +1576,8 @@ public final class CustomerEventsResource {
      *
      * Lists audit logs for a customer with filtering, sorting, and pagination.
      */
-    public eu.tillor.sdk.Page<eu.tillor.sdk.generated.models.EventLogWithRelations> listAuditLogs(String customerId) {
-        return listAuditLogs(customerId, null, null);
+    public eu.tillor.sdk.Page<eu.tillor.sdk.generated.models.EventLogWithRelations> page(String customerId) {
+        return page(customerId, null, null);
     }
 
     /**
@@ -1585,8 +1585,8 @@ public final class CustomerEventsResource {
      *
      * Lists audit logs for a customer with filtering, sorting, and pagination.
      */
-    public eu.tillor.sdk.PageIterable<eu.tillor.sdk.generated.models.EventLogWithRelations> iterateAuditLogs(String customerId, Consumer<ListAuditLogsQuery> options, RequestOptions request) {
-        return ctx.iterate(Ops.O567, new String[] {customerId}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.customers.item.events.EventsRequestBuilder(p, a), (b, c) -> b.get(rc -> c.accept(rc)), r -> r.getItems(), r -> r.getMeta(), ClientContext.query(new ListAuditLogsQuery(), options), request);
+    public eu.tillor.sdk.PageIterable<eu.tillor.sdk.generated.models.EventLogWithRelations> iterate(String customerId, Consumer<ListQuery> options, RequestOptions request) {
+        return ctx.iterate(Ops.O567, new String[] {customerId}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.customers.item.events.EventsRequestBuilder(p, a), (b, c) -> b.get(rc -> c.accept(rc)), r -> r.getItems(), r -> r.getMeta(), ClientContext.query(new ListQuery(), options), request);
     }
 
     /**
@@ -1594,8 +1594,8 @@ public final class CustomerEventsResource {
      *
      * Lists audit logs for a customer with filtering, sorting, and pagination.
      */
-    public eu.tillor.sdk.PageIterable<eu.tillor.sdk.generated.models.EventLogWithRelations> iterateAuditLogs(String customerId, Consumer<ListAuditLogsQuery> options) {
-        return iterateAuditLogs(customerId, options, null);
+    public eu.tillor.sdk.PageIterable<eu.tillor.sdk.generated.models.EventLogWithRelations> iterate(String customerId, Consumer<ListQuery> options) {
+        return iterate(customerId, options, null);
     }
 
     /**
@@ -1603,7 +1603,7 @@ public final class CustomerEventsResource {
      *
      * Lists audit logs for a customer with filtering, sorting, and pagination.
      */
-    public eu.tillor.sdk.PageIterable<eu.tillor.sdk.generated.models.EventLogWithRelations> iterateAuditLogs(String customerId) {
-        return iterateAuditLogs(customerId, null, null);
+    public eu.tillor.sdk.PageIterable<eu.tillor.sdk.generated.models.EventLogWithRelations> iterate(String customerId) {
+        return iterate(customerId, null, null);
     }
 }

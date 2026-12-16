@@ -612,7 +612,7 @@ public final class TerrainsResource {
      *
      * Generates an XLSX export of all terrains with their details.
      */
-    public java.io.InputStream generateXlsxExport(RequestOptions request) {
+    public java.io.InputStream export(RequestOptions request) {
         return ctx.send(Ops.O47, new String[] {}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.terrains.export.ExportRequestBuilder(p, a), (b, c) -> b.post(rc -> c.accept(rc)), null, request);
     }
 
@@ -621,8 +621,8 @@ public final class TerrainsResource {
      *
      * Generates an XLSX export of all terrains with their details.
      */
-    public java.io.InputStream generateXlsxExport() {
-        return generateXlsxExport(null);
+    public java.io.InputStream export() {
+        return export(null);
     }
 
     /**
@@ -648,7 +648,7 @@ public final class TerrainsResource {
      *
      * Imports terrain data from an XLSX file and upserts changes. Creates new terrains or updates existing ones based on ID (primary) or name (fallback). Only requires ID or name column, all other fields are optional.
      */
-    public eu.tillor.sdk.generated.models.ImportXlsx importXlsx(java.util.Map<String, ?> body, RequestOptions request) {
+    public eu.tillor.sdk.generated.models.ImportMeters importValue(java.util.Map<String, ?> body, RequestOptions request) {
         return ctx.send(Ops.O49, new String[] {}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.terrains.importescaped.ImportRequestBuilder(p, a), (b, c) -> b.post(ClientContext.multipart(body), rc -> c.accept(rc)), null, request);
     }
 
@@ -657,7 +657,7 @@ public final class TerrainsResource {
      *
      * Imports terrain data from an XLSX file and upserts changes. Creates new terrains or updates existing ones based on ID (primary) or name (fallback). Only requires ID or name column, all other fields are optional.
      */
-    public eu.tillor.sdk.generated.models.ImportXlsx importXlsx(java.util.Map<String, ?> body) {
-        return importXlsx(body, null);
+    public eu.tillor.sdk.generated.models.ImportMeters importValue(java.util.Map<String, ?> body) {
+        return importValue(body, null);
     }
 }

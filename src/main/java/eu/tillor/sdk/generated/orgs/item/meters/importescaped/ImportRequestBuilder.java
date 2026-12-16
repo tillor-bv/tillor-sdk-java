@@ -10,7 +10,7 @@ import com.microsoft.kiota.RequestOption;
 import com.microsoft.kiota.serialization.Parsable;
 import com.microsoft.kiota.serialization.ParsableFactory;
 import eu.tillor.sdk.generated.models.ConflictError;
-import eu.tillor.sdk.generated.models.ImportXlsx;
+import eu.tillor.sdk.generated.models.ImportMeters;
 import eu.tillor.sdk.generated.models.TillorError;
 import eu.tillor.sdk.generated.models.TooManyRequestsError;
 import eu.tillor.sdk.generated.models.UnprocessableContentError;
@@ -42,7 +42,7 @@ public class ImportRequestBuilder extends BaseRequestBuilder {
     /**
      * Imports meter data from an XLSX file and upserts changes. Creates new meters or updates existing ones based on ID (primary) or name+provider (fallback). Only requires name, type, and provider columns. Optional: serial, terrainName, meterCabinetName.
      * @param body The request body
-     * @return a {@link ImportXlsx}
+     * @return a {@link ImportMeters}
      * @throws TillorError When receiving a 400 status code
      * @throws TillorError When receiving a 401 status code
      * @throws TillorError When receiving a 403 status code
@@ -56,14 +56,14 @@ public class ImportRequestBuilder extends BaseRequestBuilder {
      * @throws TillorError When receiving a 503 status code
      */
     @jakarta.annotation.Nullable
-    public ImportXlsx post(@jakarta.annotation.Nonnull final MultipartBody body) {
+    public ImportMeters post(@jakarta.annotation.Nonnull final MultipartBody body) {
         return post(body, null);
     }
     /**
      * Imports meter data from an XLSX file and upserts changes. Creates new meters or updates existing ones based on ID (primary) or name+provider (fallback). Only requires name, type, and provider columns. Optional: serial, terrainName, meterCabinetName.
      * @param body The request body
      * @param requestConfiguration Configuration for the request such as headers, query parameters, and middleware options.
-     * @return a {@link ImportXlsx}
+     * @return a {@link ImportMeters}
      * @throws TillorError When receiving a 400 status code
      * @throws TillorError When receiving a 401 status code
      * @throws TillorError When receiving a 403 status code
@@ -77,7 +77,7 @@ public class ImportRequestBuilder extends BaseRequestBuilder {
      * @throws TillorError When receiving a 503 status code
      */
     @jakarta.annotation.Nullable
-    public ImportXlsx post(@jakarta.annotation.Nonnull final MultipartBody body, @jakarta.annotation.Nullable final java.util.function.Consumer<PostRequestConfiguration> requestConfiguration) {
+    public ImportMeters post(@jakarta.annotation.Nonnull final MultipartBody body, @jakarta.annotation.Nullable final java.util.function.Consumer<PostRequestConfiguration> requestConfiguration) {
         Objects.requireNonNull(body);
         final RequestInformation requestInfo = toPostRequestInformation(body, requestConfiguration);
         final HashMap<String, ParsableFactory<? extends Parsable>> errorMapping = new HashMap<String, ParsableFactory<? extends Parsable>>();
@@ -92,7 +92,7 @@ public class ImportRequestBuilder extends BaseRequestBuilder {
         errorMapping.put("429", TooManyRequestsError::createFromDiscriminatorValue);
         errorMapping.put("500", TillorError::createFromDiscriminatorValue);
         errorMapping.put("503", TillorError::createFromDiscriminatorValue);
-        return this.requestAdapter.send(requestInfo, errorMapping, ImportXlsx::createFromDiscriminatorValue);
+        return this.requestAdapter.send(requestInfo, errorMapping, ImportMeters::createFromDiscriminatorValue);
     }
     /**
      * Imports meter data from an XLSX file and upserts changes. Creates new meters or updates existing ones based on ID (primary) or name+provider (fallback). Only requires name, type, and provider columns. Optional: serial, terrainName, meterCabinetName.

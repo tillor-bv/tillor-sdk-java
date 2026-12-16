@@ -20,7 +20,7 @@ public final class OrgsResource {
      * Returns the organizations the user is a member of (every organization for a super admin). Same result as `GET /organizations`.
      */
     public Object list(RequestOptions request) {
-        return ctx.send(Ops.O2, new String[] {}, (a, p) -> new eu.tillor.sdk.generated.orgs.OrgsRequestBuilder(p, a), (b, c) -> eu.tillor.sdk.internal.Json.toNative(b.get(rc -> c.accept(rc))), null, request);
+        return ctx.send(Ops.O3, new String[] {}, (a, p) -> new eu.tillor.sdk.generated.orgs.OrgsRequestBuilder(p, a), (b, c) -> eu.tillor.sdk.internal.Json.toNative(b.get(rc -> c.accept(rc))), null, request);
     }
 
     /**

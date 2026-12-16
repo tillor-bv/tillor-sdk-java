@@ -195,7 +195,7 @@ public final class IntegrationAlarmsResource {
      * Lists alarms raised by integrated systems, on a meter or on an ICY controller, with pagination, filtering, and sorting. Filter by meter, controller, resolution state, dates, and message. Optional search matches message, external ID, or meter name. Include `meter` or `icyController` for the device the alarm is on; exactly one of `meterId` and `icyControllerId` is set.
      */
     public eu.tillor.sdk.Page<eu.tillor.sdk.generated.models.IntegrationAlarmWithIcyControllerAndMeter> page(Consumer<ListQuery> options, RequestOptions request) {
-        return ctx.page(Ops.O307, new String[] {}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.integrationalarms.IntegrationAlarmsRequestBuilder(p, a), (b, c) -> b.get(rc -> c.accept(rc)), r -> r.getItems(), r -> r.getMeta(), ClientContext.query(new ListQuery(), options), request);
+        return ctx.page(Ops.O311, new String[] {}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.integrationalarms.IntegrationAlarmsRequestBuilder(p, a), (b, c) -> b.get(rc -> c.accept(rc)), r -> r.getItems(), r -> r.getMeta(), ClientContext.query(new ListQuery(), options), request);
     }
 
     /**
@@ -222,7 +222,7 @@ public final class IntegrationAlarmsResource {
      * Lists alarms raised by integrated systems, on a meter or on an ICY controller, with pagination, filtering, and sorting. Filter by meter, controller, resolution state, dates, and message. Optional search matches message, external ID, or meter name. Include `meter` or `icyController` for the device the alarm is on; exactly one of `meterId` and `icyControllerId` is set.
      */
     public eu.tillor.sdk.PageIterable<eu.tillor.sdk.generated.models.IntegrationAlarmWithIcyControllerAndMeter> iterate(Consumer<ListQuery> options, RequestOptions request) {
-        return ctx.iterate(Ops.O307, new String[] {}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.integrationalarms.IntegrationAlarmsRequestBuilder(p, a), (b, c) -> b.get(rc -> c.accept(rc)), r -> r.getItems(), r -> r.getMeta(), ClientContext.query(new ListQuery(), options), request);
+        return ctx.iterate(Ops.O311, new String[] {}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.integrationalarms.IntegrationAlarmsRequestBuilder(p, a), (b, c) -> b.get(rc -> c.accept(rc)), r -> r.getItems(), r -> r.getMeta(), ClientContext.query(new ListQuery(), options), request);
     }
 
     /**
@@ -282,7 +282,7 @@ public final class IntegrationAlarmsResource {
      * Gets an alarm by ID. Use include to load the meter or the ICY controller the alarm is on.
      */
     public eu.tillor.sdk.generated.models.IntegrationAlarmWithIcyControllerAndMeter get(String id, Consumer<GetQuery> options, RequestOptions request) {
-        return ctx.send(Ops.O308, new String[] {id}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.integrationalarms.item.IntegrationAlarmsItemRequestBuilder(p, a), (b, c) -> b.get(rc -> c.accept(rc)), ClientContext.query(new GetQuery(), options), request);
+        return ctx.send(Ops.O312, new String[] {id}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.integrationalarms.item.IntegrationAlarmsItemRequestBuilder(p, a), (b, c) -> b.get(rc -> c.accept(rc)), ClientContext.query(new GetQuery(), options), request);
     }
 
     /**

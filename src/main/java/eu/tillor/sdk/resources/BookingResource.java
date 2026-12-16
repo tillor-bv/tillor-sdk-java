@@ -14,13 +14,48 @@ public final class BookingResource {
         this.ctx = ctx;
     }
 
+    /** The accommodations resource. */
+    public BookingAccommodationsResource accommodations() {
+        return ctx.resource("BookingAccommodationsResource", BookingAccommodationsResource::new);
+    }
+
+    /** The rates resource. */
+    public BookingRatesResource rates() {
+        return ctx.resource("BookingRatesResource", BookingRatesResource::new);
+    }
+
+    /** The extras resource. */
+    public BookingExtrasResource extras() {
+        return ctx.resource("BookingExtrasResource", BookingExtrasResource::new);
+    }
+
+    /** The promoCodes resource. */
+    public BookingPromoCodesResource promoCodes() {
+        return ctx.resource("BookingPromoCodesResource", BookingPromoCodesResource::new);
+    }
+
+    /** The closures resource. */
+    public BookingClosuresResource closures() {
+        return ctx.resource("BookingClosuresResource", BookingClosuresResource::new);
+    }
+
+    /** The requests resource. */
+    public BookingRequestsResource requests() {
+        return ctx.resource("BookingRequestsResource", BookingRequestsResource::new);
+    }
+
+    /** The reservations resource. */
+    public BookingReservationsResource reservations() {
+        return ctx.resource("BookingReservationsResource", BookingReservationsResource::new);
+    }
+
     /**
      * Get booking widget embed snippet
      *
      * Returns the public widget key, the hosted booking page URL and the script snippet that embeds the booking widget on an external site.
      */
     public eu.tillor.sdk.generated.orgs.item.booking.embed.EmbedGetResponse getEmbed(RequestOptions request) {
-        return ctx.send(Ops.O387, new String[] {}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.booking.embed.EmbedRequestBuilder(p, a), (b, c) -> b.get(rc -> c.accept(rc)), null, request);
+        return ctx.send(Ops.O390, new String[] {}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.booking.embed.EmbedRequestBuilder(p, a), (b, c) -> b.get(rc -> c.accept(rc)), null, request);
     }
 
     /**
@@ -38,7 +73,7 @@ public final class BookingResource {
      * Accommodation types with their online-booking settings, rates, extras, promo codes and closures.
      */
     public eu.tillor.sdk.generated.orgs.item.booking.catalog.CatalogGetResponse getCatalog(RequestOptions request) {
-        return ctx.send(Ops.O388, new String[] {}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.booking.catalog.CatalogRequestBuilder(p, a), (b, c) -> b.get(rc -> c.accept(rc)), null, request);
+        return ctx.send(Ops.O391, new String[] {}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.booking.catalog.CatalogRequestBuilder(p, a), (b, c) -> b.get(rc -> c.accept(rc)), null, request);
     }
 
     /**
@@ -48,470 +83,5 @@ public final class BookingResource {
      */
     public eu.tillor.sdk.generated.orgs.item.booking.catalog.CatalogGetResponse getCatalog() {
         return getCatalog(null);
-    }
-
-    /**
-     * Update accommodation booking settings
-     *
-     * How a terrain type is offered online: visibility, capacity, prices, nights, photos and amenities.
-     */
-    public eu.tillor.sdk.generated.models.TerrainType updateTerrainTypeSettings(String id, eu.tillor.sdk.generated.orgs.item.booking.accommodations.item.AccommodationsPutRequestBody body, RequestOptions request) {
-        return ctx.send(Ops.O389, new String[] {id}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.booking.accommodations.item.AccommodationsItemRequestBuilder(p, a), (b, c) -> b.put(body, rc -> c.accept(rc)), null, request);
-    }
-
-    /**
-     * Update accommodation booking settings
-     *
-     * How a terrain type is offered online: visibility, capacity, prices, nights, photos and amenities.
-     */
-    public eu.tillor.sdk.generated.models.TerrainType updateTerrainTypeSettings(String id, eu.tillor.sdk.generated.orgs.item.booking.accommodations.item.AccommodationsPutRequestBody body) {
-        return updateTerrainTypeSettings(id, body, null);
-    }
-
-    /**
-     * Create booking rate
-     *
-     * Adds a seasonal price per night for an accommodation type.
-     */
-    public eu.tillor.sdk.generated.models.BookingRateWithType createRate(eu.tillor.sdk.generated.orgs.item.booking.rates.RatesPostRequestBody body, RequestOptions request) {
-        return ctx.send(Ops.O390, new String[] {}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.booking.rates.RatesRequestBuilder(p, a), (b, c) -> b.post(body, rc -> c.accept(rc)), null, request);
-    }
-
-    /**
-     * Create booking rate
-     *
-     * Adds a seasonal price per night for an accommodation type.
-     */
-    public eu.tillor.sdk.generated.models.BookingRateWithType createRate(eu.tillor.sdk.generated.orgs.item.booking.rates.RatesPostRequestBody body) {
-        return createRate(body, null);
-    }
-
-    /**
-     * Update booking rate
-     *
-     * Changes a seasonal rate.
-     */
-    public eu.tillor.sdk.generated.models.BookingRateWithType updateRate(String id, eu.tillor.sdk.generated.orgs.item.booking.rates.item.RatesPutRequestBody body, RequestOptions request) {
-        return ctx.send(Ops.O391, new String[] {id}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.booking.rates.item.RatesItemRequestBuilder(p, a), (b, c) -> b.put(body, rc -> c.accept(rc)), null, request);
-    }
-
-    /**
-     * Update booking rate
-     *
-     * Changes a seasonal rate.
-     */
-    public eu.tillor.sdk.generated.models.BookingRateWithType updateRate(String id, eu.tillor.sdk.generated.orgs.item.booking.rates.item.RatesPutRequestBody body) {
-        return updateRate(id, body, null);
-    }
-
-    /**
-     * Delete booking rate
-     *
-     * Removes a seasonal rate.
-     */
-    public eu.tillor.sdk.generated.models.BookingRateWithType deleteRate(String id, RequestOptions request) {
-        return ctx.send(Ops.O392, new String[] {id}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.booking.rates.item.RatesItemRequestBuilder(p, a), (b, c) -> b.delete(rc -> c.accept(rc)), null, request);
-    }
-
-    /**
-     * Delete booking rate
-     *
-     * Removes a seasonal rate.
-     */
-    public eu.tillor.sdk.generated.models.BookingRateWithType deleteRate(String id) {
-        return deleteRate(id, null);
-    }
-
-    /**
-     * Create booking extra
-     *
-     * Adds an optional add-on guests can pick while booking.
-     */
-    public eu.tillor.sdk.generated.models.CreateBookingExtra createExtra(eu.tillor.sdk.generated.orgs.item.booking.extras.ExtrasPostRequestBody body, RequestOptions request) {
-        return ctx.send(Ops.O393, new String[] {}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.booking.extras.ExtrasRequestBuilder(p, a), (b, c) -> b.post(body, rc -> c.accept(rc)), null, request);
-    }
-
-    /**
-     * Create booking extra
-     *
-     * Adds an optional add-on guests can pick while booking.
-     */
-    public eu.tillor.sdk.generated.models.CreateBookingExtra createExtra(eu.tillor.sdk.generated.orgs.item.booking.extras.ExtrasPostRequestBody body) {
-        return createExtra(body, null);
-    }
-
-    /**
-     * Update booking extra
-     *
-     * Changes an add-on.
-     */
-    public eu.tillor.sdk.generated.models.CreateBookingExtra updateExtra(String id, eu.tillor.sdk.generated.orgs.item.booking.extras.item.ExtrasPutRequestBody body, RequestOptions request) {
-        return ctx.send(Ops.O394, new String[] {id}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.booking.extras.item.ExtrasItemRequestBuilder(p, a), (b, c) -> b.put(body, rc -> c.accept(rc)), null, request);
-    }
-
-    /**
-     * Update booking extra
-     *
-     * Changes an add-on.
-     */
-    public eu.tillor.sdk.generated.models.CreateBookingExtra updateExtra(String id, eu.tillor.sdk.generated.orgs.item.booking.extras.item.ExtrasPutRequestBody body) {
-        return updateExtra(id, body, null);
-    }
-
-    /**
-     * Delete booking extra
-     *
-     * Removes an add-on.
-     */
-    public eu.tillor.sdk.generated.models.CreateBookingExtra deleteExtra(String id, RequestOptions request) {
-        return ctx.send(Ops.O395, new String[] {id}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.booking.extras.item.ExtrasItemRequestBuilder(p, a), (b, c) -> b.delete(rc -> c.accept(rc)), null, request);
-    }
-
-    /**
-     * Delete booking extra
-     *
-     * Removes an add-on.
-     */
-    public eu.tillor.sdk.generated.models.CreateBookingExtra deleteExtra(String id) {
-        return deleteExtra(id, null);
-    }
-
-    /**
-     * Create promo code
-     *
-     * Adds a discount code for the booking widget.
-     */
-    public eu.tillor.sdk.generated.models.CreateBookingPromoCode createPromoCode(eu.tillor.sdk.generated.orgs.item.booking.promocodes.PromoCodesPostRequestBody body, RequestOptions request) {
-        return ctx.send(Ops.O396, new String[] {}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.booking.promocodes.PromoCodesRequestBuilder(p, a), (b, c) -> b.post(body, rc -> c.accept(rc)), null, request);
-    }
-
-    /**
-     * Create promo code
-     *
-     * Adds a discount code for the booking widget.
-     */
-    public eu.tillor.sdk.generated.models.CreateBookingPromoCode createPromoCode(eu.tillor.sdk.generated.orgs.item.booking.promocodes.PromoCodesPostRequestBody body) {
-        return createPromoCode(body, null);
-    }
-
-    /**
-     * Update promo code
-     *
-     * Changes a discount code.
-     */
-    public eu.tillor.sdk.generated.models.CreateBookingPromoCode updatePromoCode(String id, eu.tillor.sdk.generated.orgs.item.booking.promocodes.item.PromoCodesPutRequestBody body, RequestOptions request) {
-        return ctx.send(Ops.O397, new String[] {id}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.booking.promocodes.item.PromoCodesItemRequestBuilder(p, a), (b, c) -> b.put(body, rc -> c.accept(rc)), null, request);
-    }
-
-    /**
-     * Update promo code
-     *
-     * Changes a discount code.
-     */
-    public eu.tillor.sdk.generated.models.CreateBookingPromoCode updatePromoCode(String id, eu.tillor.sdk.generated.orgs.item.booking.promocodes.item.PromoCodesPutRequestBody body) {
-        return updatePromoCode(id, body, null);
-    }
-
-    /**
-     * Delete promo code
-     *
-     * Removes a discount code.
-     */
-    public eu.tillor.sdk.generated.models.CreateBookingPromoCode deletePromoCode(String id, RequestOptions request) {
-        return ctx.send(Ops.O398, new String[] {id}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.booking.promocodes.item.PromoCodesItemRequestBuilder(p, a), (b, c) -> b.delete(rc -> c.accept(rc)), null, request);
-    }
-
-    /**
-     * Delete promo code
-     *
-     * Removes a discount code.
-     */
-    public eu.tillor.sdk.generated.models.CreateBookingPromoCode deletePromoCode(String id) {
-        return deletePromoCode(id, null);
-    }
-
-    /**
-     * Create booking closure
-     *
-     * Blocks online bookings for a period, for one accommodation type or the whole park.
-     */
-    public eu.tillor.sdk.generated.orgs.item.booking.closures.ClosuresPostResponse createClosure(eu.tillor.sdk.generated.orgs.item.booking.closures.ClosuresPostRequestBody body, RequestOptions request) {
-        return ctx.send(Ops.O399, new String[] {}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.booking.closures.ClosuresRequestBuilder(p, a), (b, c) -> b.post(body, rc -> c.accept(rc)), null, request);
-    }
-
-    /**
-     * Create booking closure
-     *
-     * Blocks online bookings for a period, for one accommodation type or the whole park.
-     */
-    public eu.tillor.sdk.generated.orgs.item.booking.closures.ClosuresPostResponse createClosure(eu.tillor.sdk.generated.orgs.item.booking.closures.ClosuresPostRequestBody body) {
-        return createClosure(body, null);
-    }
-
-    /**
-     * Update booking closure
-     *
-     * Changes a closure.
-     */
-    public eu.tillor.sdk.generated.orgs.item.booking.closures.item.ClosuresPutResponse updateClosure(String id, eu.tillor.sdk.generated.orgs.item.booking.closures.item.ClosuresPutRequestBody body, RequestOptions request) {
-        return ctx.send(Ops.O400, new String[] {id}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.booking.closures.item.ClosuresItemRequestBuilder(p, a), (b, c) -> b.put(body, rc -> c.accept(rc)), null, request);
-    }
-
-    /**
-     * Update booking closure
-     *
-     * Changes a closure.
-     */
-    public eu.tillor.sdk.generated.orgs.item.booking.closures.item.ClosuresPutResponse updateClosure(String id, eu.tillor.sdk.generated.orgs.item.booking.closures.item.ClosuresPutRequestBody body) {
-        return updateClosure(id, body, null);
-    }
-
-    /**
-     * Delete booking closure
-     *
-     * Removes a closure.
-     */
-    public eu.tillor.sdk.generated.orgs.item.booking.closures.item.ClosuresDeleteResponse deleteClosure(String id, RequestOptions request) {
-        return ctx.send(Ops.O401, new String[] {id}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.booking.closures.item.ClosuresItemRequestBuilder(p, a), (b, c) -> b.delete(rc -> c.accept(rc)), null, request);
-    }
-
-    /**
-     * Delete booking closure
-     *
-     * Removes a closure.
-     */
-    public eu.tillor.sdk.generated.orgs.item.booking.closures.item.ClosuresDeleteResponse deleteClosure(String id) {
-        return deleteClosure(id, null);
-    }
-
-    /** Query parameters of {@code booking.listRequests}. Unset fields are not sent. */
-    public static final class ListRequestsQuery implements eu.tillor.sdk.internal.TillorQuery {
-        /**
-         * Accepts: "REQUESTED" | "PENDING_PAYMENT" | "BOOKED" | "CHECKED_IN" | "CHECKED_OUT" | "CANCELED".
-         * The values are in {@link Status}.
-         */
-        public Status status;
-        /**
-         * Accepts: integer.
-         */
-        public Integer limit;
-
-        /** Values the API accepts for {@code status}. */
-        public enum Status implements com.microsoft.kiota.serialization.ValuedEnum {
-            REQUESTED("REQUESTED"),
-            PENDING_PAYMENT("PENDING_PAYMENT"),
-            BOOKED("BOOKED"),
-            CHECKED_IN("CHECKED_IN"),
-            CHECKED_OUT("CHECKED_OUT"),
-            CANCELED("CANCELED");
-
-            private final String value;
-
-            Status(String value) {
-                this.value = value;
-            }
-
-            @Override
-            public String getValue() {
-                return value;
-            }
-        }
-
-        @Override
-        public java.util.LinkedHashMap<String, Object> toQueryMap() {
-            java.util.LinkedHashMap<String, Object> query = new java.util.LinkedHashMap<>();
-            query.put("status", status);
-            query.put("limit", limit);
-            return query;
-        }
-    }
-
-    /**
-     * List website bookings
-     *
-     * Reservations that came in through the website, newest first; filter by status to see open requests.
-     */
-    public eu.tillor.sdk.generated.orgs.item.booking.requests.RequestsGetResponse listRequests(Consumer<ListRequestsQuery> options, RequestOptions request) {
-        return ctx.send(Ops.O402, new String[] {}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.booking.requests.RequestsRequestBuilder(p, a), (b, c) -> b.get(rc -> c.accept(rc)), ClientContext.query(new ListRequestsQuery(), options), request);
-    }
-
-    /**
-     * List website bookings
-     *
-     * Reservations that came in through the website, newest first; filter by status to see open requests.
-     */
-    public eu.tillor.sdk.generated.orgs.item.booking.requests.RequestsGetResponse listRequests(Consumer<ListRequestsQuery> options) {
-        return listRequests(options, null);
-    }
-
-    /**
-     * List website bookings
-     *
-     * Reservations that came in through the website, newest first; filter by status to see open requests.
-     */
-    public eu.tillor.sdk.generated.orgs.item.booking.requests.RequestsGetResponse listRequests() {
-        return listRequests(null, null);
-    }
-
-    /**
-     * Price a reservation
-     *
-     * The stay priced like the widget does: nightly rates of the terrain's type, person surcharges per night, extras and tourist tax. Null when the terrain has no priced type.
-     */
-    public eu.tillor.sdk.generated.orgs.item.booking.reservations.item.quote.QuoteGetResponse getReservationQuote(String reservationId, RequestOptions request) {
-        return ctx.send(Ops.O403, new String[] {reservationId}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.booking.reservations.item.quote.QuoteRequestBuilder(p, a), (b, c) -> b.get(rc -> c.accept(rc)), null, request);
-    }
-
-    /**
-     * Price a reservation
-     *
-     * The stay priced like the widget does: nightly rates of the terrain's type, person surcharges per night, extras and tourist tax. Null when the terrain has no priced type.
-     */
-    public eu.tillor.sdk.generated.orgs.item.booking.reservations.item.quote.QuoteGetResponse getReservationQuote(String reservationId) {
-        return getReservationQuote(reservationId, null);
-    }
-
-    /**
-     * Apply a promo code to a reservation
-     *
-     * Checks the code's conditions against the stay and the guest, ties it to the reservation and returns the new price. A stay holds one code; applying another replaces it.
-     */
-    public eu.tillor.sdk.generated.orgs.item.booking.reservations.item.promocode.PromoCodePostResponse applyReservationPromoCode(String reservationId, eu.tillor.sdk.generated.orgs.item.booking.reservations.item.promocode.PromoCodePostRequestBody body, RequestOptions request) {
-        return ctx.send(Ops.O404, new String[] {reservationId}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.booking.reservations.item.promocode.PromoCodeRequestBuilder(p, a), (b, c) -> b.post(body, rc -> c.accept(rc)), null, request);
-    }
-
-    /**
-     * Apply a promo code to a reservation
-     *
-     * Checks the code's conditions against the stay and the guest, ties it to the reservation and returns the new price. A stay holds one code; applying another replaces it.
-     */
-    public eu.tillor.sdk.generated.orgs.item.booking.reservations.item.promocode.PromoCodePostResponse applyReservationPromoCode(String reservationId, eu.tillor.sdk.generated.orgs.item.booking.reservations.item.promocode.PromoCodePostRequestBody body) {
-        return applyReservationPromoCode(reservationId, body, null);
-    }
-
-    /**
-     * Remove the promo code from a reservation
-     *
-     * Releases the code's use and returns the price without it.
-     */
-    public eu.tillor.sdk.generated.orgs.item.booking.reservations.item.promocode.PromoCodeDeleteResponse removeReservationPromoCode(String reservationId, RequestOptions request) {
-        return ctx.send(Ops.O405, new String[] {reservationId}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.booking.reservations.item.promocode.PromoCodeRequestBuilder(p, a), (b, c) -> b.delete(rc -> c.accept(rc)), null, request);
-    }
-
-    /**
-     * Remove the promo code from a reservation
-     *
-     * Releases the code's use and returns the price without it.
-     */
-    public eu.tillor.sdk.generated.orgs.item.booking.reservations.item.promocode.PromoCodeDeleteResponse removeReservationPromoCode(String reservationId) {
-        return removeReservationPromoCode(reservationId, null);
-    }
-
-    /**
-     * List promo code redemptions
-     *
-     * The reservations that used a code, newest first.
-     */
-    public java.util.List<eu.tillor.sdk.generated.orgs.item.booking.promocodes.item.redemptions.Redemptions> listPromoCodeRedemptions(String id, RequestOptions request) {
-        return ctx.send(Ops.O406, new String[] {id}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.booking.promocodes.item.redemptions.RedemptionsRequestBuilder(p, a), (b, c) -> b.get(rc -> c.accept(rc)), null, request);
-    }
-
-    /**
-     * List promo code redemptions
-     *
-     * The reservations that used a code, newest first.
-     */
-    public java.util.List<eu.tillor.sdk.generated.orgs.item.booking.promocodes.item.redemptions.Redemptions> listPromoCodeRedemptions(String id) {
-        return listPromoCodeRedemptions(id, null);
-    }
-
-    /**
-     * Create a draft invoice for a reservation
-     *
-     * Puts the reservation's price lines on a new draft invoice; a group booking gets one invoice with every stay's lines.
-     */
-    public eu.tillor.sdk.generated.orgs.item.booking.reservations.item.invoice.InvoicePostResponse createReservationInvoice(String reservationId, eu.tillor.sdk.generated.orgs.item.booking.reservations.item.invoice.InvoicePostRequestBody body, RequestOptions request) {
-        return ctx.send(Ops.O407, new String[] {reservationId}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.booking.reservations.item.invoice.InvoiceRequestBuilder(p, a), (b, c) -> b.post(body, rc -> c.accept(rc)), null, request);
-    }
-
-    /**
-     * Create a draft invoice for a reservation
-     *
-     * Puts the reservation's price lines on a new draft invoice; a group booking gets one invoice with every stay's lines.
-     */
-    public eu.tillor.sdk.generated.orgs.item.booking.reservations.item.invoice.InvoicePostResponse createReservationInvoice(String reservationId, eu.tillor.sdk.generated.orgs.item.booking.reservations.item.invoice.InvoicePostRequestBody body) {
-        return createReservationInvoice(reservationId, body, null);
-    }
-
-    /**
-     * Invoice a reservation's price change
-     *
-     * Compares the reservation's current price lines with everything already invoiced for it and bills the difference: a draft extra invoice when the price went up, a draft credit note on the original invoice when it went down. An unpaid draft invoice gets its lines replaced instead.
-     */
-    public eu.tillor.sdk.generated.orgs.item.booking.reservations.item.invoiceadjustment.InvoiceAdjustmentPostResponse createReservationInvoiceAdjustment(String reservationId, RequestOptions request) {
-        return ctx.send(Ops.O408, new String[] {reservationId}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.booking.reservations.item.invoiceadjustment.InvoiceAdjustmentRequestBuilder(p, a), (b, c) -> b.post(rc -> c.accept(rc)), null, request);
-    }
-
-    /**
-     * Invoice a reservation's price change
-     *
-     * Compares the reservation's current price lines with everything already invoiced for it and bills the difference: a draft extra invoice when the price went up, a draft credit note on the original invoice when it went down. An unpaid draft invoice gets its lines replaced instead.
-     */
-    public eu.tillor.sdk.generated.orgs.item.booking.reservations.item.invoiceadjustment.InvoiceAdjustmentPostResponse createReservationInvoiceAdjustment(String reservationId) {
-        return createReservationInvoiceAdjustment(reservationId, null);
-    }
-
-    /**
-     * Confirm website booking
-     *
-     * Accepts a requested stay: the terrain is checked again, the reservation is booked and the guest gets a confirmation.
-     */
-    public eu.tillor.sdk.generated.models.ReservationWithCustomer confirmRequest(String id, RequestOptions request) {
-        return ctx.send(Ops.O409, new String[] {id}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.booking.requests.item.confirm.ConfirmRequestBuilder(p, a), (b, c) -> b.post(rc -> c.accept(rc)), null, request);
-    }
-
-    /**
-     * Confirm website booking
-     *
-     * Accepts a requested stay: the terrain is checked again, the reservation is booked and the guest gets a confirmation.
-     */
-    public eu.tillor.sdk.generated.models.ReservationWithCustomer confirmRequest(String id) {
-        return confirmRequest(id, null);
-    }
-
-    /**
-     * Decline website booking
-     *
-     * Cancels a requested or unpaid stay and tells the guest, with an optional message.
-     */
-    public eu.tillor.sdk.generated.models.ReservationWithCustomer declineRequest(String id, eu.tillor.sdk.generated.orgs.item.booking.requests.item.decline.DeclinePostRequestBody body, RequestOptions request) {
-        return ctx.send(Ops.O410, new String[] {id}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.booking.requests.item.decline.DeclineRequestBuilder(p, a), (b, c) -> b.post(body, rc -> c.accept(rc)), null, request);
-    }
-
-    /**
-     * Decline website booking
-     *
-     * Cancels a requested or unpaid stay and tells the guest, with an optional message.
-     */
-    public eu.tillor.sdk.generated.models.ReservationWithCustomer declineRequest(String id, eu.tillor.sdk.generated.orgs.item.booking.requests.item.decline.DeclinePostRequestBody body) {
-        return declineRequest(id, body, null);
-    }
-
-    /**
-     * Keep a website booking after a cancellation request
-     *
-     * Declines the guest's cancellation request: the booking stays, the request is closed and the guest is told by e-mail (when confirmation e-mails are on), with an optional message.
-     */
-    public eu.tillor.sdk.generated.models.ReservationWithCustomer declineCancellationRequest(String id, eu.tillor.sdk.generated.orgs.item.booking.requests.item.cancellationrequest.decline.DeclinePostRequestBody body, RequestOptions request) {
-        return ctx.send(Ops.O411, new String[] {id}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.booking.requests.item.cancellationrequest.decline.DeclineRequestBuilder(p, a), (b, c) -> b.post(body, rc -> c.accept(rc)), null, request);
-    }
-
-    /**
-     * Keep a website booking after a cancellation request
-     *
-     * Declines the guest's cancellation request: the booking stays, the request is closed and the guest is told by e-mail (when confirmation e-mails are on), with an optional message.
-     */
-    public eu.tillor.sdk.generated.models.ReservationWithCustomer declineCancellationRequest(String id, eu.tillor.sdk.generated.orgs.item.booking.requests.item.cancellationrequest.decline.DeclinePostRequestBody body) {
-        return declineCancellationRequest(id, body, null);
     }
 }

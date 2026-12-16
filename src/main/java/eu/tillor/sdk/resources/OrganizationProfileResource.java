@@ -14,13 +14,18 @@ public final class OrganizationProfileResource {
         this.ctx = ctx;
     }
 
+    /** The assets resource. */
+    public OrganizationProfileAssetsResource assets() {
+        return ctx.resource("OrganizationProfileAssetsResource", OrganizationProfileAssetsResource::new);
+    }
+
     /**
      * Get Organization
      *
      * Returns an organization by ID if the user has access. Same result as `GET /organizations/{id}`.
      */
     public eu.tillor.sdk.generated.orgs.item.WithOrganizationGetResponse get(RequestOptions request) {
-        return ctx.send(Ops.O3, new String[] {}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.WithOrganizationItemRequestBuilder(p, a), (b, c) -> b.get(rc -> c.accept(rc)), null, request);
+        return ctx.send(Ops.O4, new String[] {}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.WithOrganizationItemRequestBuilder(p, a), (b, c) -> b.get(rc -> c.accept(rc)), null, request);
     }
 
     /**
@@ -38,7 +43,7 @@ public final class OrganizationProfileResource {
      * Returns legal and contact details for the current organization. Requires organization:settings:read or organization:settings:write.
      */
     public eu.tillor.sdk.generated.orgs.item.organization.profile.ProfileGetResponse getProfile(RequestOptions request) {
-        return ctx.send(Ops.O4, new String[] {}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.organization.profile.ProfileRequestBuilder(p, a), (b, c) -> b.get(rc -> c.accept(rc)), null, request);
+        return ctx.send(Ops.O5, new String[] {}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.organization.profile.ProfileRequestBuilder(p, a), (b, c) -> b.get(rc -> c.accept(rc)), null, request);
     }
 
     /**
@@ -56,7 +61,7 @@ public final class OrganizationProfileResource {
      * Updates the current organization's profile. Members with organization:settings:write can change IBAN and address. Super-admins can change all profile fields except maintenance mode, which is toggled from /orgs.
      */
     public eu.tillor.sdk.generated.orgs.item.organization.OrganizationPatchResponse update(eu.tillor.sdk.generated.orgs.item.organization.OrganizationPatchRequestBody body, RequestOptions request) {
-        return ctx.send(Ops.O5, new String[] {}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.organization.OrganizationRequestBuilder(p, a), (b, c) -> b.patch(body, rc -> c.accept(rc)), null, request);
+        return ctx.send(Ops.O6, new String[] {}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.organization.OrganizationRequestBuilder(p, a), (b, c) -> b.patch(body, rc -> c.accept(rc)), null, request);
     }
 
     /**
@@ -66,41 +71,5 @@ public final class OrganizationProfileResource {
      */
     public eu.tillor.sdk.generated.orgs.item.organization.OrganizationPatchResponse update(eu.tillor.sdk.generated.orgs.item.organization.OrganizationPatchRequestBody body) {
         return update(body, null);
-    }
-
-    /**
-     * Upload organization logo or background
-     *
-     * Uploads the organization logo (PNG, JPEG, WebP or SVG; stored as PNG) or the public-page background photo (stored as WebP). Each upload gets a new content-hashed public URL that is cached for a year.
-     */
-    public eu.tillor.sdk.generated.orgs.item.organization.assets.item.WithKindPostResponse uploadAsset(String kind, java.util.Map<String, ?> body, RequestOptions request) {
-        return ctx.send(Ops.O6, new String[] {kind}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.organization.assets.item.WithKindItemRequestBuilder(p, a), (b, c) -> b.post(ClientContext.multipart(body), rc -> c.accept(rc)), null, request);
-    }
-
-    /**
-     * Upload organization logo or background
-     *
-     * Uploads the organization logo (PNG, JPEG, WebP or SVG; stored as PNG) or the public-page background photo (stored as WebP). Each upload gets a new content-hashed public URL that is cached for a year.
-     */
-    public eu.tillor.sdk.generated.orgs.item.organization.assets.item.WithKindPostResponse uploadAsset(String kind, java.util.Map<String, ?> body) {
-        return uploadAsset(kind, body, null);
-    }
-
-    /**
-     * Remove organization logo or background
-     *
-     * Falls back to the Tillor mark (logo) or the default public-page background.
-     */
-    public eu.tillor.sdk.generated.orgs.item.organization.assets.item.WithKindDeleteResponse removeAsset(String kind, RequestOptions request) {
-        return ctx.send(Ops.O7, new String[] {kind}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.organization.assets.item.WithKindItemRequestBuilder(p, a), (b, c) -> b.delete(rc -> c.accept(rc)), null, request);
-    }
-
-    /**
-     * Remove organization logo or background
-     *
-     * Falls back to the Tillor mark (logo) or the default public-page background.
-     */
-    public eu.tillor.sdk.generated.orgs.item.organization.assets.item.WithKindDeleteResponse removeAsset(String kind) {
-        return removeAsset(kind, null);
     }
 }

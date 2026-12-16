@@ -200,7 +200,7 @@ public final class ControllerGroupsResource {
      * Lists controller groups with pagination, filtering, and sorting.
      */
     public eu.tillor.sdk.Page<eu.tillor.sdk.generated.models.ControllerGroupWithRelations> page(Consumer<ListQuery> options, RequestOptions request) {
-        return ctx.page(Ops.O323, new String[] {}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.controllergroups.ControllerGroupsRequestBuilder(p, a), (b, c) -> b.get(rc -> c.accept(rc)), r -> r.getItems(), r -> r.getMeta(), ClientContext.query(new ListQuery(), options), request);
+        return ctx.page(Ops.O326, new String[] {}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.controllergroups.ControllerGroupsRequestBuilder(p, a), (b, c) -> b.get(rc -> c.accept(rc)), r -> r.getItems(), r -> r.getMeta(), ClientContext.query(new ListQuery(), options), request);
     }
 
     /**
@@ -227,7 +227,7 @@ public final class ControllerGroupsResource {
      * Lists controller groups with pagination, filtering, and sorting.
      */
     public eu.tillor.sdk.PageIterable<eu.tillor.sdk.generated.models.ControllerGroupWithRelations> iterate(Consumer<ListQuery> options, RequestOptions request) {
-        return ctx.iterate(Ops.O323, new String[] {}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.controllergroups.ControllerGroupsRequestBuilder(p, a), (b, c) -> b.get(rc -> c.accept(rc)), r -> r.getItems(), r -> r.getMeta(), ClientContext.query(new ListQuery(), options), request);
+        return ctx.iterate(Ops.O326, new String[] {}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.controllergroups.ControllerGroupsRequestBuilder(p, a), (b, c) -> b.get(rc -> c.accept(rc)), r -> r.getItems(), r -> r.getMeta(), ClientContext.query(new ListQuery(), options), request);
     }
 
     /**
@@ -254,7 +254,7 @@ public final class ControllerGroupsResource {
      * Creates a controller group used for NFC authorized-groups and controller assignment.
      */
     public eu.tillor.sdk.generated.orgs.item.controllergroups.ControllerGroupsPostResponse create(eu.tillor.sdk.generated.orgs.item.controllergroups.ControllerGroupsPostRequestBody body, RequestOptions request) {
-        return ctx.send(Ops.O324, new String[] {}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.controllergroups.ControllerGroupsRequestBuilder(p, a), (b, c) -> b.post(body, rc -> c.accept(rc)), null, request);
+        return ctx.send(Ops.O327, new String[] {}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.controllergroups.ControllerGroupsRequestBuilder(p, a), (b, c) -> b.post(body, rc -> c.accept(rc)), null, request);
     }
 
     /**
@@ -307,7 +307,7 @@ public final class ControllerGroupsResource {
      * Gets a controller group by its ID.
      */
     public eu.tillor.sdk.generated.models.ControllerGroupWithRelations get(String id, Consumer<GetQuery> options, RequestOptions request) {
-        return ctx.send(Ops.O325, new String[] {id}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.controllergroups.item.ControllerGroupsItemRequestBuilder(p, a), (b, c) -> b.get(rc -> c.accept(rc)), ClientContext.query(new GetQuery(), options), request);
+        return ctx.send(Ops.O328, new String[] {id}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.controllergroups.item.ControllerGroupsItemRequestBuilder(p, a), (b, c) -> b.get(rc -> c.accept(rc)), ClientContext.query(new GetQuery(), options), request);
     }
 
     /**
@@ -334,7 +334,7 @@ public final class ControllerGroupsResource {
      * Deletes a controller group. Controllers in the group are unassigned, not deleted.
      */
     public eu.tillor.sdk.generated.orgs.item.controllergroups.item.ControllerGroupsDeleteResponse delete(String id, RequestOptions request) {
-        return ctx.send(Ops.O326, new String[] {id}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.controllergroups.item.ControllerGroupsItemRequestBuilder(p, a), (b, c) -> b.delete(rc -> c.accept(rc)), null, request);
+        return ctx.send(Ops.O329, new String[] {id}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.controllergroups.item.ControllerGroupsItemRequestBuilder(p, a), (b, c) -> b.delete(rc -> c.accept(rc)), null, request);
     }
 
     /**
@@ -352,7 +352,7 @@ public final class ControllerGroupsResource {
      * Updates a controller group's name.
      */
     public eu.tillor.sdk.generated.orgs.item.controllergroups.item.ControllerGroupsPatchResponse update(String id, eu.tillor.sdk.generated.orgs.item.controllergroups.item.ControllerGroupsPatchRequestBody body, RequestOptions request) {
-        return ctx.send(Ops.O327, new String[] {id}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.controllergroups.item.ControllerGroupsItemRequestBuilder(p, a), (b, c) -> b.patch(body, rc -> c.accept(rc)), null, request);
+        return ctx.send(Ops.O330, new String[] {id}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.controllergroups.item.ControllerGroupsItemRequestBuilder(p, a), (b, c) -> b.patch(body, rc -> c.accept(rc)), null, request);
     }
 
     /**

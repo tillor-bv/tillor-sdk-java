@@ -400,7 +400,7 @@ public final class CustomerMandatesResource {
      * Lists mandates with pagination, filtering, and sorting. Scoped to the customer in the path.
      */
     public eu.tillor.sdk.Page<eu.tillor.sdk.generated.orgs.item.customers.item.mandates.MandatesGetResponseItems> page(String customerId, Consumer<ListQuery> options, RequestOptions request) {
-        return ctx.page(Ops.O457, new String[] {customerId}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.customers.item.mandates.MandatesRequestBuilder(p, a), (b, c) -> b.get(rc -> c.accept(rc)), r -> r.getItems(), r -> r.getMeta(), ClientContext.query(new ListQuery(), options), request);
+        return ctx.page(Ops.O460, new String[] {customerId}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.customers.item.mandates.MandatesRequestBuilder(p, a), (b, c) -> b.get(rc -> c.accept(rc)), r -> r.getItems(), r -> r.getMeta(), ClientContext.query(new ListQuery(), options), request);
     }
 
     /**
@@ -427,7 +427,7 @@ public final class CustomerMandatesResource {
      * Lists mandates with pagination, filtering, and sorting. Scoped to the customer in the path.
      */
     public eu.tillor.sdk.PageIterable<eu.tillor.sdk.generated.orgs.item.customers.item.mandates.MandatesGetResponseItems> iterate(String customerId, Consumer<ListQuery> options, RequestOptions request) {
-        return ctx.iterate(Ops.O457, new String[] {customerId}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.customers.item.mandates.MandatesRequestBuilder(p, a), (b, c) -> b.get(rc -> c.accept(rc)), r -> r.getItems(), r -> r.getMeta(), ClientContext.query(new ListQuery(), options), request);
+        return ctx.iterate(Ops.O460, new String[] {customerId}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.customers.item.mandates.MandatesRequestBuilder(p, a), (b, c) -> b.get(rc -> c.accept(rc)), r -> r.getItems(), r -> r.getMeta(), ClientContext.query(new ListQuery(), options), request);
     }
 
     /**
@@ -454,7 +454,7 @@ public final class CustomerMandatesResource {
      * Creates a new mandate for a customer.
      */
     public eu.tillor.sdk.generated.orgs.item.customers.item.mandates.MandatesRequestBuilder.MandatesPostResponse create(String customerId, eu.tillor.sdk.generated.orgs.item.customers.item.mandates.MandatesPostRequestBody body, RequestOptions request) {
-        return ctx.send(Ops.O458, new String[] {customerId}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.customers.item.mandates.MandatesRequestBuilder(p, a), (b, c) -> b.post(body, rc -> c.accept(rc)), null, request);
+        return ctx.send(Ops.O461, new String[] {customerId}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.customers.item.mandates.MandatesRequestBuilder(p, a), (b, c) -> b.post(body, rc -> c.accept(rc)), null, request);
     }
 
     /**

@@ -1177,8 +1177,8 @@ public final class CommentsResource {
         return listAsTree(null, null);
     }
 
-    /** Query parameters of {@code comments.exportPdf}. Unset fields are not sent. */
-    public static final class ExportPdfQuery implements eu.tillor.sdk.internal.TillorQuery {
+    /** Query parameters of {@code comments.getPdf}. Unset fields are not sent. */
+    public static final class GetPdfQuery implements eu.tillor.sdk.internal.TillorQuery {
         /**
          * Accepts: string | string[] | null.
          * Build it with {@link eu.tillor.sdk.Filter}.
@@ -1245,8 +1245,8 @@ public final class CommentsResource {
      *
      * Generates a PDF with organization header, author avatars, and threaded comments for the given entity. Optionally restrict to a single root comment thread via rootCommentId.
      */
-    public java.io.InputStream exportPdf(Consumer<ExportPdfQuery> options, RequestOptions request) {
-        return ctx.send(Ops.O583, new String[] {}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.comments.pdf.PdfRequestBuilder(p, a), (b, c) -> b.get(rc -> c.accept(rc)), ClientContext.query(new ExportPdfQuery(), options), request);
+    public java.io.InputStream getPdf(Consumer<GetPdfQuery> options, RequestOptions request) {
+        return ctx.send(Ops.O583, new String[] {}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.comments.pdf.PdfRequestBuilder(p, a), (b, c) -> b.get(rc -> c.accept(rc)), ClientContext.query(new GetPdfQuery(), options), request);
     }
 
     /**
@@ -1254,8 +1254,8 @@ public final class CommentsResource {
      *
      * Generates a PDF with organization header, author avatars, and threaded comments for the given entity. Optionally restrict to a single root comment thread via rootCommentId.
      */
-    public java.io.InputStream exportPdf(Consumer<ExportPdfQuery> options) {
-        return exportPdf(options, null);
+    public java.io.InputStream getPdf(Consumer<GetPdfQuery> options) {
+        return getPdf(options, null);
     }
 
     /**
@@ -1263,8 +1263,8 @@ public final class CommentsResource {
      *
      * Generates a PDF with organization header, author avatars, and threaded comments for the given entity. Optionally restrict to a single root comment thread via rootCommentId.
      */
-    public java.io.InputStream exportPdf() {
-        return exportPdf(null, null);
+    public java.io.InputStream getPdf() {
+        return getPdf(null, null);
     }
 
     /** Query parameters of {@code comments.previewPdf}. Unset fields are not sent. */

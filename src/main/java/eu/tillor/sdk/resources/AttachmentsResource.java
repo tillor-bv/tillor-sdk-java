@@ -516,7 +516,7 @@ public final class AttachmentsResource {
      *
      * Adds an https link (a SharePoint or OneDrive file, any web page) as an orphan attachment, to pass in a task's or comment's attachmentIds. Only the URL is stored: Tillor never fetches it, so download and preview refuse it and readers open `linkUrl`. Purpose `task` needs `tasks:write` and a visible task. Without a name, the file name in the URL or else its host is used.
      */
-    public eu.tillor.sdk.generated.orgs.item.attachments.link.LinkPostResponse addLink(eu.tillor.sdk.generated.orgs.item.attachments.link.LinkPostRequestBody body, RequestOptions request) {
+    public eu.tillor.sdk.generated.orgs.item.attachments.link.LinkPostResponse createLink(eu.tillor.sdk.generated.orgs.item.attachments.link.LinkPostRequestBody body, RequestOptions request) {
         return ctx.send(Ops.O573, new String[] {}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.attachments.link.LinkRequestBuilder(p, a), (b, c) -> b.post(body, rc -> c.accept(rc)), null, request);
     }
 
@@ -525,8 +525,8 @@ public final class AttachmentsResource {
      *
      * Adds an https link (a SharePoint or OneDrive file, any web page) as an orphan attachment, to pass in a task's or comment's attachmentIds. Only the URL is stored: Tillor never fetches it, so download and preview refuse it and readers open `linkUrl`. Purpose `task` needs `tasks:write` and a visible task. Without a name, the file name in the URL or else its host is used.
      */
-    public eu.tillor.sdk.generated.orgs.item.attachments.link.LinkPostResponse addLink(eu.tillor.sdk.generated.orgs.item.attachments.link.LinkPostRequestBody body) {
-        return addLink(body, null);
+    public eu.tillor.sdk.generated.orgs.item.attachments.link.LinkPostResponse createLink(eu.tillor.sdk.generated.orgs.item.attachments.link.LinkPostRequestBody body) {
+        return createLink(body, null);
     }
 
     /**

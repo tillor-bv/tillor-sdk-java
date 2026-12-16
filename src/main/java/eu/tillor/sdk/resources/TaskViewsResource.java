@@ -14,6 +14,21 @@ public final class TaskViewsResource {
         this.ctx = ctx;
     }
 
+    /** The allTasks resource. */
+    public TaskViewsAllTasksResource allTasks() {
+        return ctx.resource("TaskViewsAllTasksResource", TaskViewsAllTasksResource::new);
+    }
+
+    /** The groups resource. */
+    public TaskViewsGroupsResource groups() {
+        return ctx.resource("TaskViewsGroupsResource", TaskViewsGroupsResource::new);
+    }
+
+    /** The tasks resource. */
+    public TaskViewsTasksResource tasks() {
+        return ctx.resource("TaskViewsTasksResource", TaskViewsTasksResource::new);
+    }
+
     /**
      * List Followed Task Views
      *
@@ -519,42 +534,6 @@ public final class TaskViewsResource {
         return setFavorite(body, null);
     }
 
-    /**
-     * Get All Tasks View
-     *
-     * Returns the saved filter, grouping and layout of the built-in view of every task, shared by the organization.
-     */
-    public eu.tillor.sdk.generated.models.GetAllTasksView getAllTasksView(RequestOptions request) {
-        return ctx.send(Ops.O84, new String[] {}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.taskviews.all.AllRequestBuilder(p, a), (b, c) -> b.get(rc -> c.accept(rc)), null, request);
-    }
-
-    /**
-     * Get All Tasks View
-     *
-     * Returns the saved filter, grouping and layout of the built-in view of every task, shared by the organization.
-     */
-    public eu.tillor.sdk.generated.models.GetAllTasksView getAllTasksView() {
-        return getAllTasksView(null);
-    }
-
-    /**
-     * Save All Tasks View
-     *
-     * Saves the filter, grouping and layout of the built-in view of every task for the whole organization.
-     */
-    public eu.tillor.sdk.generated.models.GetAllTasksView replaceAllTasksView(eu.tillor.sdk.generated.orgs.item.taskviews.all.AllPutRequestBody body, RequestOptions request) {
-        return ctx.send(Ops.O85, new String[] {}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.taskviews.all.AllRequestBuilder(p, a), (b, c) -> b.put(body, rc -> c.accept(rc)), null, request);
-    }
-
-    /**
-     * Save All Tasks View
-     *
-     * Saves the filter, grouping and layout of the built-in view of every task for the whole organization.
-     */
-    public eu.tillor.sdk.generated.models.GetAllTasksView replaceAllTasksView(eu.tillor.sdk.generated.orgs.item.taskviews.all.AllPutRequestBody body) {
-        return replaceAllTasksView(body, null);
-    }
-
     /** Query parameters of {@code taskViews.get}. Unset fields are not sent. */
     public static final class GetQuery implements eu.tillor.sdk.internal.TillorQuery {
         /**
@@ -601,7 +580,7 @@ public final class TaskViewsResource {
      * Gets a task view by its ID.
      */
     public eu.tillor.sdk.generated.models.TaskViewWithRelations get(String id, Consumer<GetQuery> options, RequestOptions request) {
-        return ctx.send(Ops.O86, new String[] {id}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.taskviews.item.ItemRequestBuilder(p, a), (b, c) -> b.get(rc -> c.accept(rc)), ClientContext.query(new GetQuery(), options), request);
+        return ctx.send(Ops.O84, new String[] {id}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.taskviews.item.ItemRequestBuilder(p, a), (b, c) -> b.get(rc -> c.accept(rc)), ClientContext.query(new GetQuery(), options), request);
     }
 
     /**
@@ -628,7 +607,7 @@ public final class TaskViewsResource {
      * Deletes a task view. Its tasks are kept and simply lose this membership.
      */
     public eu.tillor.sdk.generated.models.TaskView delete(String id, RequestOptions request) {
-        return ctx.send(Ops.O87, new String[] {id}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.taskviews.item.ItemRequestBuilder(p, a), (b, c) -> b.delete(rc -> c.accept(rc)), null, request);
+        return ctx.send(Ops.O85, new String[] {id}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.taskviews.item.ItemRequestBuilder(p, a), (b, c) -> b.delete(rc -> c.accept(rc)), null, request);
     }
 
     /**
@@ -646,7 +625,7 @@ public final class TaskViewsResource {
      * Updates a task view's name, appearance, scope, or definition.
      */
     public eu.tillor.sdk.generated.models.TaskView update(String id, eu.tillor.sdk.generated.orgs.item.taskviews.item.PatchRequestBody body, RequestOptions request) {
-        return ctx.send(Ops.O88, new String[] {id}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.taskviews.item.ItemRequestBuilder(p, a), (b, c) -> b.patch(body, rc -> c.accept(rc)), null, request);
+        return ctx.send(Ops.O86, new String[] {id}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.taskviews.item.ItemRequestBuilder(p, a), (b, c) -> b.patch(body, rc -> c.accept(rc)), null, request);
     }
 
     /**
@@ -658,100 +637,13 @@ public final class TaskViewsResource {
         return update(id, body, null);
     }
 
-    /** Query parameters of {@code taskViews.listTaskGroups}. Unset fields are not sent. */
-    public static final class ListTaskGroupsQuery implements eu.tillor.sdk.internal.TillorQuery {
-        /**
-         * Accepts: string.
-         */
-        public String viewId;
-        /**
-         * Accepts: {version, filter, groupBy, lanes, sortBy, sortDir, layout, columns, showUnassigned, showCompleted}.
-         */
-        public java.util.Map<String, Object> definition;
-        /**
-         * Accepts: string.
-         */
-        public String search;
-        /**
-         * Accepts: string.
-         */
-        public String poolSearch;
-        /**
-         * Accepts: integer.
-         */
-        public Integer limit;
-        /**
-         * Accepts: integer.
-         */
-        public Integer page;
-        /**
-         * Accepts: string.
-         */
-        public String groupKey;
-        /**
-         * Accepts: boolean.
-         */
-        public Boolean includeTaskPool;
-        /**
-         * Accepts: date-time.
-         */
-        public java.time.OffsetDateTime dueFrom;
-        /**
-         * Accepts: date-time.
-         */
-        public java.time.OffsetDateTime dueTo;
-
-        @Override
-        public java.util.LinkedHashMap<String, Object> toQueryMap() {
-            java.util.LinkedHashMap<String, Object> query = new java.util.LinkedHashMap<>();
-            query.put("viewId", viewId);
-            query.put("definition", definition);
-            query.put("search", search);
-            query.put("poolSearch", poolSearch);
-            query.put("limit", limit);
-            query.put("page", page);
-            query.put("groupKey", groupKey);
-            query.put("includeTaskPool", includeTaskPool);
-            query.put("dueFrom", dueFrom);
-            query.put("dueTo", dueTo);
-            return query;
-        }
-    }
-
-    /**
-     * Resolve Task View
-     *
-     * Resolves a saved view or an unsaved draft definition into grouped, paginated tasks.
-     */
-    public eu.tillor.sdk.generated.orgs.item.taskviews.groups.GroupsGetResponse listTaskGroups(Consumer<ListTaskGroupsQuery> options, RequestOptions request) {
-        return ctx.send(Ops.O89, new String[] {}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.taskviews.groups.GroupsRequestBuilder(p, a), (b, c) -> b.get(rc -> c.accept(rc)), ClientContext.query(new ListTaskGroupsQuery(), options), request);
-    }
-
-    /**
-     * Resolve Task View
-     *
-     * Resolves a saved view or an unsaved draft definition into grouped, paginated tasks.
-     */
-    public eu.tillor.sdk.generated.orgs.item.taskviews.groups.GroupsGetResponse listTaskGroups(Consumer<ListTaskGroupsQuery> options) {
-        return listTaskGroups(options, null);
-    }
-
-    /**
-     * Resolve Task View
-     *
-     * Resolves a saved view or an unsaved draft definition into grouped, paginated tasks.
-     */
-    public eu.tillor.sdk.generated.orgs.item.taskviews.groups.GroupsGetResponse listTaskGroups() {
-        return listTaskGroups(null, null);
-    }
-
     /**
      * Reorder Task Views
      *
      * Persists a new display order for task views.
      */
     public java.io.InputStream reorder(eu.tillor.sdk.generated.orgs.item.taskviews.reorder.ReorderPostRequestBody body, RequestOptions request) {
-        return ctx.send(Ops.O90, new String[] {}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.taskviews.reorder.ReorderRequestBuilder(p, a), (b, c) -> b.post(body, rc -> c.accept(rc)), null, request);
+        return ctx.send(Ops.O87, new String[] {}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.taskviews.reorder.ReorderRequestBuilder(p, a), (b, c) -> b.post(body, rc -> c.accept(rc)), null, request);
     }
 
     /**
@@ -769,7 +661,7 @@ public final class TaskViewsResource {
      * Copies a view under a new name, including its filter, its columns and the tasks placed in them.
      */
     public eu.tillor.sdk.generated.models.TaskView duplicate(String id, eu.tillor.sdk.generated.orgs.item.taskviews.item.duplicate.DuplicatePostRequestBody body, RequestOptions request) {
-        return ctx.send(Ops.O91, new String[] {id}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.taskviews.item.duplicate.DuplicateRequestBuilder(p, a), (b, c) -> b.post(body, rc -> c.accept(rc)), null, request);
+        return ctx.send(Ops.O88, new String[] {id}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.taskviews.item.duplicate.DuplicateRequestBuilder(p, a), (b, c) -> b.post(body, rc -> c.accept(rc)), null, request);
     }
 
     /**
@@ -779,41 +671,5 @@ public final class TaskViewsResource {
      */
     public eu.tillor.sdk.generated.models.TaskView duplicate(String id, eu.tillor.sdk.generated.orgs.item.taskviews.item.duplicate.DuplicatePostRequestBody body) {
         return duplicate(id, body, null);
-    }
-
-    /**
-     * Add Tasks To View
-     *
-     * Adds tasks to a manual view without changing anything else about them.
-     */
-    public java.io.InputStream addTasksTo(String viewId, eu.tillor.sdk.generated.orgs.item.taskviews.item.tasks.TasksPostRequestBody body, RequestOptions request) {
-        return ctx.send(Ops.O92, new String[] {viewId}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.taskviews.item.tasks.TasksRequestBuilder(p, a), (b, c) -> b.post(body, rc -> c.accept(rc)), null, request);
-    }
-
-    /**
-     * Add Tasks To View
-     *
-     * Adds tasks to a manual view without changing anything else about them.
-     */
-    public java.io.InputStream addTasksTo(String viewId, eu.tillor.sdk.generated.orgs.item.taskviews.item.tasks.TasksPostRequestBody body) {
-        return addTasksTo(viewId, body, null);
-    }
-
-    /**
-     * Remove Tasks From View
-     *
-     * Removes tasks from a manual view. The tasks themselves are kept.
-     */
-    public java.io.InputStream removeTasksFrom(String viewId, eu.tillor.sdk.generated.orgs.item.taskviews.item.tasks.TasksDeleteRequestBody body, RequestOptions request) {
-        return ctx.send(Ops.O93, new String[] {viewId}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.taskviews.item.tasks.TasksRequestBuilder(p, a), (b, c) -> b.delete(body, rc -> c.accept(rc)), null, request);
-    }
-
-    /**
-     * Remove Tasks From View
-     *
-     * Removes tasks from a manual view. The tasks themselves are kept.
-     */
-    public java.io.InputStream removeTasksFrom(String viewId, eu.tillor.sdk.generated.orgs.item.taskviews.item.tasks.TasksDeleteRequestBody body) {
-        return removeTasksFrom(viewId, body, null);
     }
 }

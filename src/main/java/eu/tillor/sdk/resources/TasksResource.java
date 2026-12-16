@@ -14,154 +14,24 @@ public final class TasksResource {
         this.ctx = ctx;
     }
 
-    /** Query parameters of {@code tasks.listShares}. Unset fields are not sent. */
-    public static final class ListSharesQuery implements eu.tillor.sdk.internal.TillorQuery {
-        /**
-         * Accepts: string.
-         */
-        public String viewId;
-
-        @Override
-        public java.util.LinkedHashMap<String, Object> toQueryMap() {
-            java.util.LinkedHashMap<String, Object> query = new java.util.LinkedHashMap<>();
-            query.put("viewId", viewId);
-            return query;
-        }
+    /** The shares resource. */
+    public TasksSharesResource shares() {
+        return ctx.resource("TasksSharesResource", TasksSharesResource::new);
     }
 
-    /**
-     * List Task Shares
-     *
-     * Lists this user's share links for their assigned tasks, or for one saved view, including links that have been invalidated.
-     */
-    public java.util.List<eu.tillor.sdk.generated.models.TaskShareLink> listShares(Consumer<ListSharesQuery> options, RequestOptions request) {
-        return ctx.send(Ops.O55, new String[] {}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.tasks.shares.SharesRequestBuilder(p, a), (b, c) -> b.get(rc -> c.accept(rc)), ClientContext.query(new ListSharesQuery(), options), request);
+    /** The timeEntries resource. */
+    public TasksTimeEntriesResource timeEntries() {
+        return ctx.resource("TasksTimeEntriesResource", TasksTimeEntriesResource::new);
     }
 
-    /**
-     * List Task Shares
-     *
-     * Lists this user's share links for their assigned tasks, or for one saved view, including links that have been invalidated.
-     */
-    public java.util.List<eu.tillor.sdk.generated.models.TaskShareLink> listShares(Consumer<ListSharesQuery> options) {
-        return listShares(options, null);
+    /** The timeTrackers resource. */
+    public TasksTimeTrackersResource timeTrackers() {
+        return ctx.resource("TasksTimeTrackersResource", TasksTimeTrackersResource::new);
     }
 
-    /**
-     * List Task Shares
-     *
-     * Lists this user's share links for their assigned tasks, or for one saved view, including links that have been invalidated.
-     */
-    public java.util.List<eu.tillor.sdk.generated.models.TaskShareLink> listShares() {
-        return listShares(null, null);
-    }
-
-    /**
-     * Create Task Share
-     *
-     * Creates a new private link, either a view-only task board or an ICS subscription. Earlier links keep working until they are invalidated.
-     */
-    public eu.tillor.sdk.generated.models.TaskShareLink createShare(eu.tillor.sdk.generated.orgs.item.tasks.shares.SharesPostRequestBody body, RequestOptions request) {
-        return ctx.send(Ops.O56, new String[] {}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.tasks.shares.SharesRequestBuilder(p, a), (b, c) -> b.post(body, rc -> c.accept(rc)), null, request);
-    }
-
-    /**
-     * Create Task Share
-     *
-     * Creates a new private link, either a view-only task board or an ICS subscription. Earlier links keep working until they are invalidated.
-     */
-    public eu.tillor.sdk.generated.models.TaskShareLink createShare(eu.tillor.sdk.generated.orgs.item.tasks.shares.SharesPostRequestBody body) {
-        return createShare(body, null);
-    }
-
-    /**
-     * Revoke Task Share
-     *
-     * Invalidates one of this user's share links. Other links are left as they are.
-     */
-    public eu.tillor.sdk.generated.models.TaskShareLink revokeShare(String id, RequestOptions request) {
-        return ctx.send(Ops.O57, new String[] {id}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.tasks.shares.item.revoke.RevokeRequestBuilder(p, a), (b, c) -> b.post(rc -> c.accept(rc)), null, request);
-    }
-
-    /**
-     * Revoke Task Share
-     *
-     * Invalidates one of this user's share links. Other links are left as they are.
-     */
-    public eu.tillor.sdk.generated.models.TaskShareLink revokeShare(String id) {
-        return revokeShare(id, null);
-    }
-
-    /**
-     * List Task Time Entries
-     *
-     * Lists the time logged on a task, newest day first.
-     */
-    public java.util.List<eu.tillor.sdk.generated.models.TaskTimeEntryWithUser> listTimeEntries(String taskId, RequestOptions request) {
-        return ctx.send(Ops.O58, new String[] {taskId}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.tasks.item.timeentries.TimeEntriesRequestBuilder(p, a), (b, c) -> b.get(rc -> c.accept(rc)), null, request);
-    }
-
-    /**
-     * List Task Time Entries
-     *
-     * Lists the time logged on a task, newest day first.
-     */
-    public java.util.List<eu.tillor.sdk.generated.models.TaskTimeEntryWithUser> listTimeEntries(String taskId) {
-        return listTimeEntries(taskId, null);
-    }
-
-    /**
-     * Log Time On Task
-     *
-     * Logs time the current user spent on a task on a given day.
-     */
-    public eu.tillor.sdk.generated.models.TaskTimeEntryWithUser createTimeEntry(String taskId, eu.tillor.sdk.generated.orgs.item.tasks.item.timeentries.TimeEntriesPostRequestBody body, RequestOptions request) {
-        return ctx.send(Ops.O59, new String[] {taskId}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.tasks.item.timeentries.TimeEntriesRequestBuilder(p, a), (b, c) -> b.post(body, rc -> c.accept(rc)), null, request);
-    }
-
-    /**
-     * Log Time On Task
-     *
-     * Logs time the current user spent on a task on a given day.
-     */
-    public eu.tillor.sdk.generated.models.TaskTimeEntryWithUser createTimeEntry(String taskId, eu.tillor.sdk.generated.orgs.item.tasks.item.timeentries.TimeEntriesPostRequestBody body) {
-        return createTimeEntry(taskId, body, null);
-    }
-
-    /**
-     * Delete Task Time Entry
-     *
-     * Deletes a time entry the current user logged.
-     */
-    public eu.tillor.sdk.generated.models.TaskTimeEntry deleteTimeEntry(String id, RequestOptions request) {
-        return ctx.send(Ops.O60, new String[] {id}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.tasks.timeentries.item.TimeEntriesItemRequestBuilder(p, a), (b, c) -> b.delete(rc -> c.accept(rc)), null, request);
-    }
-
-    /**
-     * Delete Task Time Entry
-     *
-     * Deletes a time entry the current user logged.
-     */
-    public eu.tillor.sdk.generated.models.TaskTimeEntry deleteTimeEntry(String id) {
-        return deleteTimeEntry(id, null);
-    }
-
-    /**
-     * List Pending Task Timers
-     *
-     * Lists in-progress timers on a task, so colleagues can see who is working.
-     */
-    public java.util.List<eu.tillor.sdk.generated.models.TaskTimeTrackerWithUser> listTimeTrackers(String taskId, RequestOptions request) {
-        return ctx.send(Ops.O61, new String[] {taskId}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.tasks.item.timetrackers.TimeTrackersRequestBuilder(p, a), (b, c) -> b.get(rc -> c.accept(rc)), null, request);
-    }
-
-    /**
-     * List Pending Task Timers
-     *
-     * Lists in-progress timers on a task, so colleagues can see who is working.
-     */
-    public java.util.List<eu.tillor.sdk.generated.models.TaskTimeTrackerWithUser> listTimeTrackers(String taskId) {
-        return listTimeTrackers(taskId, null);
+    /** The subtasks resource. */
+    public TasksSubtasksResource subtasks() {
+        return ctx.resource("TasksSubtasksResource", TasksSubtasksResource::new);
     }
 
     /**
@@ -170,7 +40,7 @@ public final class TasksResource {
      * Stores the current user's in-progress timer so colleagues can see it.
      */
     public eu.tillor.sdk.generated.models.TaskTimeTrackerWithUser syncTimeTracker(eu.tillor.sdk.generated.orgs.item.tasks.timetracker.TimeTrackerPutRequestBody body, RequestOptions request) {
-        return ctx.send(Ops.O62, new String[] {}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.tasks.timetracker.TimeTrackerRequestBuilder(p, a), (b, c) -> b.put(body, rc -> c.accept(rc)), null, request);
+        return ctx.send(Ops.O55, new String[] {}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.tasks.timetracker.TimeTrackerRequestBuilder(p, a), (b, c) -> b.put(body, rc -> c.accept(rc)), null, request);
     }
 
     /**
@@ -188,7 +58,7 @@ public final class TasksResource {
      * Removes the current user's in-progress timer.
      */
     public eu.tillor.sdk.generated.orgs.item.tasks.timetracker.TimeTrackerDeleteResponse clearTimeTracker(RequestOptions request) {
-        return ctx.send(Ops.O63, new String[] {}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.tasks.timetracker.TimeTrackerRequestBuilder(p, a), (b, c) -> b.delete(rc -> c.accept(rc)), null, request);
+        return ctx.send(Ops.O56, new String[] {}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.tasks.timetracker.TimeTrackerRequestBuilder(p, a), (b, c) -> b.delete(rc -> c.accept(rc)), null, request);
     }
 
     /**
@@ -1001,7 +871,7 @@ public final class TasksResource {
      * Lists tasks with pagination, filtering, and sorting.
      */
     public eu.tillor.sdk.Page<eu.tillor.sdk.generated.models.TaskWithRelationsForGetTaskById> page(Consumer<ListQuery> options, RequestOptions request) {
-        return ctx.page(Ops.O64, new String[] {}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.tasks.TasksRequestBuilder(p, a), (b, c) -> b.get(rc -> c.accept(rc)), r -> r.getItems(), r -> r.getMeta(), ClientContext.query(new ListQuery(), options), request);
+        return ctx.page(Ops.O57, new String[] {}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.tasks.TasksRequestBuilder(p, a), (b, c) -> b.get(rc -> c.accept(rc)), r -> r.getItems(), r -> r.getMeta(), ClientContext.query(new ListQuery(), options), request);
     }
 
     /**
@@ -1028,7 +898,7 @@ public final class TasksResource {
      * Lists tasks with pagination, filtering, and sorting.
      */
     public eu.tillor.sdk.PageIterable<eu.tillor.sdk.generated.models.TaskWithRelationsForGetTaskById> iterate(Consumer<ListQuery> options, RequestOptions request) {
-        return ctx.iterate(Ops.O64, new String[] {}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.tasks.TasksRequestBuilder(p, a), (b, c) -> b.get(rc -> c.accept(rc)), r -> r.getItems(), r -> r.getMeta(), ClientContext.query(new ListQuery(), options), request);
+        return ctx.iterate(Ops.O57, new String[] {}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.tasks.TasksRequestBuilder(p, a), (b, c) -> b.get(rc -> c.accept(rc)), r -> r.getItems(), r -> r.getMeta(), ClientContext.query(new ListQuery(), options), request);
     }
 
     /**
@@ -1055,7 +925,7 @@ public final class TasksResource {
      * Creates a new task.
      */
     public eu.tillor.sdk.generated.models.TaskWithRelations create(eu.tillor.sdk.generated.orgs.item.tasks.TasksPostRequestBody body, RequestOptions request) {
-        return ctx.send(Ops.O65, new String[] {}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.tasks.TasksRequestBuilder(p, a), (b, c) -> b.post(body, rc -> c.accept(rc)), null, request);
+        return ctx.send(Ops.O58, new String[] {}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.tasks.TasksRequestBuilder(p, a), (b, c) -> b.post(body, rc -> c.accept(rc)), null, request);
     }
 
     /**
@@ -1067,8 +937,8 @@ public final class TasksResource {
         return create(body, null);
     }
 
-    /** Query parameters of {@code tasks.listOpenEntity}. Unset fields are not sent. */
-    public static final class ListOpenEntityQuery implements eu.tillor.sdk.internal.TillorQuery {
+    /** Query parameters of {@code tasks.listOpen}. Unset fields are not sent. */
+    public static final class ListOpenQuery implements eu.tillor.sdk.internal.TillorQuery {
         /**
          * Accepts: string.
          */
@@ -1112,8 +982,8 @@ public final class TasksResource {
      *
      * Lists the open tasks linked to one customer, terrain, meter, invoice, reservation or product, in the same order as List Tasks.
      */
-    public java.util.List<eu.tillor.sdk.generated.models.TaskWithRelations> listOpenEntity(Consumer<ListOpenEntityQuery> options, RequestOptions request) {
-        return ctx.send(Ops.O66, new String[] {}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.tasks.open.OpenRequestBuilder(p, a), (b, c) -> b.get(rc -> c.accept(rc)), ClientContext.query(new ListOpenEntityQuery(), options), request);
+    public java.util.List<eu.tillor.sdk.generated.models.TaskWithRelations> listOpen(Consumer<ListOpenQuery> options, RequestOptions request) {
+        return ctx.send(Ops.O59, new String[] {}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.tasks.open.OpenRequestBuilder(p, a), (b, c) -> b.get(rc -> c.accept(rc)), ClientContext.query(new ListOpenQuery(), options), request);
     }
 
     /**
@@ -1121,8 +991,8 @@ public final class TasksResource {
      *
      * Lists the open tasks linked to one customer, terrain, meter, invoice, reservation or product, in the same order as List Tasks.
      */
-    public java.util.List<eu.tillor.sdk.generated.models.TaskWithRelations> listOpenEntity(Consumer<ListOpenEntityQuery> options) {
-        return listOpenEntity(options, null);
+    public java.util.List<eu.tillor.sdk.generated.models.TaskWithRelations> listOpen(Consumer<ListOpenQuery> options) {
+        return listOpen(options, null);
     }
 
     /**
@@ -1130,8 +1000,8 @@ public final class TasksResource {
      *
      * Lists the open tasks linked to one customer, terrain, meter, invoice, reservation or product, in the same order as List Tasks.
      */
-    public java.util.List<eu.tillor.sdk.generated.models.TaskWithRelations> listOpenEntity() {
-        return listOpenEntity(null, null);
+    public java.util.List<eu.tillor.sdk.generated.models.TaskWithRelations> listOpen() {
+        return listOpen(null, null);
     }
 
     /** Query parameters of {@code tasks.listAssigned}. Unset fields are not sent. */
@@ -1165,7 +1035,7 @@ public final class TasksResource {
      * Lists tasks assigned to the current user, ordered by their personal order. `openOnly` leaves out completed tasks, `limit` returns only the first ones.
      */
     public java.util.List<eu.tillor.sdk.generated.models.TaskWithRelations> listAssigned(Consumer<ListAssignedQuery> options, RequestOptions request) {
-        return ctx.send(Ops.O67, new String[] {}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.tasks.assigned.AssignedRequestBuilder(p, a), (b, c) -> b.get(rc -> c.accept(rc)), ClientContext.query(new ListAssignedQuery(), options), request);
+        return ctx.send(Ops.O60, new String[] {}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.tasks.assigned.AssignedRequestBuilder(p, a), (b, c) -> b.get(rc -> c.accept(rc)), ClientContext.query(new ListAssignedQuery(), options), request);
     }
 
     /**
@@ -1192,7 +1062,7 @@ public final class TasksResource {
      * Persists the current user's personal order for their assigned tasks.
      */
     public java.io.InputStream reorderAssigned(eu.tillor.sdk.generated.orgs.item.tasks.assigned.reorder.ReorderPostRequestBody body, RequestOptions request) {
-        return ctx.send(Ops.O68, new String[] {}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.tasks.assigned.reorder.ReorderRequestBuilder(p, a), (b, c) -> b.post(body, rc -> c.accept(rc)), null, request);
+        return ctx.send(Ops.O61, new String[] {}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.tasks.assigned.reorder.ReorderRequestBuilder(p, a), (b, c) -> b.post(body, rc -> c.accept(rc)), null, request);
     }
 
     /**
@@ -1202,24 +1072,6 @@ public final class TasksResource {
      */
     public java.io.InputStream reorderAssigned(eu.tillor.sdk.generated.orgs.item.tasks.assigned.reorder.ReorderPostRequestBody body) {
         return reorderAssigned(body, null);
-    }
-
-    /**
-     * Reorder Subtasks
-     *
-     * Persists the order of a task's subtasks.
-     */
-    public java.io.InputStream reorderSub(String parentId, eu.tillor.sdk.generated.orgs.item.tasks.item.subtasks.reorder.ReorderPostRequestBody body, RequestOptions request) {
-        return ctx.send(Ops.O69, new String[] {parentId}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.tasks.item.subtasks.reorder.ReorderRequestBuilder(p, a), (b, c) -> b.post(body, rc -> c.accept(rc)), null, request);
-    }
-
-    /**
-     * Reorder Subtasks
-     *
-     * Persists the order of a task's subtasks.
-     */
-    public java.io.InputStream reorderSub(String parentId, eu.tillor.sdk.generated.orgs.item.tasks.item.subtasks.reorder.ReorderPostRequestBody body) {
-        return reorderSub(parentId, body, null);
     }
 
     /** Query parameters of {@code tasks.get}. Unset fields are not sent. */
@@ -1290,7 +1142,7 @@ public final class TasksResource {
      * Gets a task by its ID.
      */
     public eu.tillor.sdk.generated.models.TaskWithRelationsForGetTaskById get(String id, Consumer<GetQuery> options, RequestOptions request) {
-        return ctx.send(Ops.O70, new String[] {id}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.tasks.item.ItemRequestBuilder(p, a), (b, c) -> b.get(rc -> c.accept(rc)), ClientContext.query(new GetQuery(), options), request);
+        return ctx.send(Ops.O62, new String[] {id}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.tasks.item.ItemRequestBuilder(p, a), (b, c) -> b.get(rc -> c.accept(rc)), ClientContext.query(new GetQuery(), options), request);
     }
 
     /**
@@ -1317,7 +1169,7 @@ public final class TasksResource {
      * Deletes a task by its ID. Needs tasks:delete, which no preset grants. Deleting a task its automation locked fails the automation run waiting on it.
      */
     public eu.tillor.sdk.generated.models.Task delete(String id, RequestOptions request) {
-        return ctx.send(Ops.O71, new String[] {id}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.tasks.item.ItemRequestBuilder(p, a), (b, c) -> b.delete(rc -> c.accept(rc)), null, request);
+        return ctx.send(Ops.O63, new String[] {id}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.tasks.item.ItemRequestBuilder(p, a), (b, c) -> b.delete(rc -> c.accept(rc)), null, request);
     }
 
     /**
@@ -1335,7 +1187,7 @@ public final class TasksResource {
      * Updates a task's fields, assignees, and labels.
      */
     public eu.tillor.sdk.generated.models.Task update(String id, eu.tillor.sdk.generated.orgs.item.tasks.item.PatchRequestBody body, RequestOptions request) {
-        return ctx.send(Ops.O72, new String[] {id}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.tasks.item.ItemRequestBuilder(p, a), (b, c) -> b.patch(body, rc -> c.accept(rc)), null, request);
+        return ctx.send(Ops.O64, new String[] {id}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.tasks.item.ItemRequestBuilder(p, a), (b, c) -> b.patch(body, rc -> c.accept(rc)), null, request);
     }
 
     /**
@@ -1415,7 +1267,7 @@ public final class TasksResource {
      * Gets a task with every relation the task card and dialog render.
      */
     public eu.tillor.sdk.generated.orgs.item.tasks.item.card.CardGetResponse getCard(String id, Consumer<GetCardQuery> options, RequestOptions request) {
-        return ctx.send(Ops.O73, new String[] {id}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.tasks.item.card.CardRequestBuilder(p, a), (b, c) -> b.get(rc -> c.accept(rc)), ClientContext.query(new GetCardQuery(), options), request);
+        return ctx.send(Ops.O65, new String[] {id}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.tasks.item.card.CardRequestBuilder(p, a), (b, c) -> b.get(rc -> c.accept(rc)), ClientContext.query(new GetCardQuery(), options), request);
     }
 
     /**
@@ -1442,7 +1294,7 @@ public final class TasksResource {
      * Moves a task to a column and position on a grouped board, as used by drag and drop.
      */
     public eu.tillor.sdk.generated.models.Task move(String id, eu.tillor.sdk.generated.orgs.item.tasks.item.move.MovePostRequestBody body, RequestOptions request) {
-        return ctx.send(Ops.O74, new String[] {id}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.tasks.item.move.MoveRequestBuilder(p, a), (b, c) -> b.post(body, rc -> c.accept(rc)), null, request);
+        return ctx.send(Ops.O66, new String[] {id}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.tasks.item.move.MoveRequestBuilder(p, a), (b, c) -> b.post(body, rc -> c.accept(rc)), null, request);
     }
 
     /**
@@ -1460,7 +1312,7 @@ public final class TasksResource {
      * Renders the task as an A4 PDF and returns a preview URL for the browser.
      */
     public String getPdf(String id, RequestOptions request) {
-        return ctx.send(Ops.O75, new String[] {id}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.tasks.item.pdf.PdfRequestBuilder(p, a), (b, c) -> b.get(rc -> c.accept(rc)), null, request);
+        return ctx.send(Ops.O67, new String[] {id}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.tasks.item.pdf.PdfRequestBuilder(p, a), (b, c) -> b.get(rc -> c.accept(rc)), null, request);
     }
 
     /**
@@ -1477,8 +1329,8 @@ public final class TasksResource {
      *
      * Enqueues a task print job for the A4 network printer or the POS/thermal printer.
      */
-    public java.io.InputStream sendPdfToPrinter(String id, eu.tillor.sdk.generated.orgs.item.tasks.item.printpdf.PrintPdfPostRequestBody body, RequestOptions request) {
-        return ctx.send(Ops.O76, new String[] {id}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.tasks.item.printpdf.PrintPdfRequestBuilder(p, a), (b, c) -> b.post(body, rc -> c.accept(rc)), null, request);
+    public java.io.InputStream printPdf(String id, eu.tillor.sdk.generated.orgs.item.tasks.item.printpdf.PrintPdfPostRequestBody body, RequestOptions request) {
+        return ctx.send(Ops.O68, new String[] {id}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.tasks.item.printpdf.PrintPdfRequestBuilder(p, a), (b, c) -> b.post(body, rc -> c.accept(rc)), null, request);
     }
 
     /**
@@ -1486,7 +1338,7 @@ public final class TasksResource {
      *
      * Enqueues a task print job for the A4 network printer or the POS/thermal printer.
      */
-    public java.io.InputStream sendPdfToPrinter(String id, eu.tillor.sdk.generated.orgs.item.tasks.item.printpdf.PrintPdfPostRequestBody body) {
-        return sendPdfToPrinter(id, body, null);
+    public java.io.InputStream printPdf(String id, eu.tillor.sdk.generated.orgs.item.tasks.item.printpdf.PrintPdfPostRequestBody body) {
+        return printPdf(id, body, null);
     }
 }

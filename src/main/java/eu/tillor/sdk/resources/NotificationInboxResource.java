@@ -14,8 +14,8 @@ public final class NotificationInboxResource {
         this.ctx = ctx;
     }
 
-    /** Query parameters of {@code notificationInbox.listItems}. Unset fields are not sent. */
-    public static final class ListItemsQuery implements eu.tillor.sdk.internal.TillorQuery {
+    /** Query parameters of {@code notificationInbox.list}. Unset fields are not sent. */
+    public static final class ListQuery implements eu.tillor.sdk.internal.TillorQuery {
         /**
          * Accepts: integer.
          */
@@ -438,8 +438,8 @@ public final class NotificationInboxResource {
      *
      * Lists the notifications sent to the caller, newest first, one item per notification whatever the number of channels. Pass unread=true for unread items only.
      */
-    public eu.tillor.sdk.Page<eu.tillor.sdk.generated.orgs.item.notificationinbox.NotificationInboxGetResponseItems> listItems(Consumer<ListItemsQuery> options, RequestOptions request) {
-        return ctx.page(Ops.O655, new String[] {}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.notificationinbox.NotificationInboxRequestBuilder(p, a), (b, c) -> b.get(rc -> c.accept(rc)), r -> r.getItems(), r -> r.getMeta(), ClientContext.query(new ListItemsQuery(), options), request);
+    public eu.tillor.sdk.Page<eu.tillor.sdk.generated.orgs.item.notificationinbox.NotificationInboxGetResponseItems> page(Consumer<ListQuery> options, RequestOptions request) {
+        return ctx.page(Ops.O655, new String[] {}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.notificationinbox.NotificationInboxRequestBuilder(p, a), (b, c) -> b.get(rc -> c.accept(rc)), r -> r.getItems(), r -> r.getMeta(), ClientContext.query(new ListQuery(), options), request);
     }
 
     /**
@@ -447,8 +447,8 @@ public final class NotificationInboxResource {
      *
      * Lists the notifications sent to the caller, newest first, one item per notification whatever the number of channels. Pass unread=true for unread items only.
      */
-    public eu.tillor.sdk.Page<eu.tillor.sdk.generated.orgs.item.notificationinbox.NotificationInboxGetResponseItems> listItems(Consumer<ListItemsQuery> options) {
-        return listItems(options, null);
+    public eu.tillor.sdk.Page<eu.tillor.sdk.generated.orgs.item.notificationinbox.NotificationInboxGetResponseItems> page(Consumer<ListQuery> options) {
+        return page(options, null);
     }
 
     /**
@@ -456,8 +456,8 @@ public final class NotificationInboxResource {
      *
      * Lists the notifications sent to the caller, newest first, one item per notification whatever the number of channels. Pass unread=true for unread items only.
      */
-    public eu.tillor.sdk.Page<eu.tillor.sdk.generated.orgs.item.notificationinbox.NotificationInboxGetResponseItems> listItems() {
-        return listItems(null, null);
+    public eu.tillor.sdk.Page<eu.tillor.sdk.generated.orgs.item.notificationinbox.NotificationInboxGetResponseItems> page() {
+        return page(null, null);
     }
 
     /**
@@ -465,8 +465,8 @@ public final class NotificationInboxResource {
      *
      * Lists the notifications sent to the caller, newest first, one item per notification whatever the number of channels. Pass unread=true for unread items only.
      */
-    public eu.tillor.sdk.PageIterable<eu.tillor.sdk.generated.orgs.item.notificationinbox.NotificationInboxGetResponseItems> iterateItems(Consumer<ListItemsQuery> options, RequestOptions request) {
-        return ctx.iterate(Ops.O655, new String[] {}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.notificationinbox.NotificationInboxRequestBuilder(p, a), (b, c) -> b.get(rc -> c.accept(rc)), r -> r.getItems(), r -> r.getMeta(), ClientContext.query(new ListItemsQuery(), options), request);
+    public eu.tillor.sdk.PageIterable<eu.tillor.sdk.generated.orgs.item.notificationinbox.NotificationInboxGetResponseItems> iterate(Consumer<ListQuery> options, RequestOptions request) {
+        return ctx.iterate(Ops.O655, new String[] {}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.notificationinbox.NotificationInboxRequestBuilder(p, a), (b, c) -> b.get(rc -> c.accept(rc)), r -> r.getItems(), r -> r.getMeta(), ClientContext.query(new ListQuery(), options), request);
     }
 
     /**
@@ -474,8 +474,8 @@ public final class NotificationInboxResource {
      *
      * Lists the notifications sent to the caller, newest first, one item per notification whatever the number of channels. Pass unread=true for unread items only.
      */
-    public eu.tillor.sdk.PageIterable<eu.tillor.sdk.generated.orgs.item.notificationinbox.NotificationInboxGetResponseItems> iterateItems(Consumer<ListItemsQuery> options) {
-        return iterateItems(options, null);
+    public eu.tillor.sdk.PageIterable<eu.tillor.sdk.generated.orgs.item.notificationinbox.NotificationInboxGetResponseItems> iterate(Consumer<ListQuery> options) {
+        return iterate(options, null);
     }
 
     /**
@@ -483,8 +483,8 @@ public final class NotificationInboxResource {
      *
      * Lists the notifications sent to the caller, newest first, one item per notification whatever the number of channels. Pass unread=true for unread items only.
      */
-    public eu.tillor.sdk.PageIterable<eu.tillor.sdk.generated.orgs.item.notificationinbox.NotificationInboxGetResponseItems> iterateItems() {
-        return iterateItems(null, null);
+    public eu.tillor.sdk.PageIterable<eu.tillor.sdk.generated.orgs.item.notificationinbox.NotificationInboxGetResponseItems> iterate() {
+        return iterate(null, null);
     }
 
     /**
@@ -510,7 +510,7 @@ public final class NotificationInboxResource {
      *
      * Retrieves one notification sent to the caller, with the email that was sent for it when there is one.
      */
-    public eu.tillor.sdk.generated.orgs.item.notificationinbox.item.NotificationInboxGetResponse getItem(String id, RequestOptions request) {
+    public eu.tillor.sdk.generated.orgs.item.notificationinbox.item.NotificationInboxGetResponse get(String id, RequestOptions request) {
         return ctx.send(Ops.O657, new String[] {id}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.notificationinbox.item.NotificationInboxItemRequestBuilder(p, a), (b, c) -> b.get(rc -> c.accept(rc)), null, request);
     }
 
@@ -519,8 +519,8 @@ public final class NotificationInboxResource {
      *
      * Retrieves one notification sent to the caller, with the email that was sent for it when there is one.
      */
-    public eu.tillor.sdk.generated.orgs.item.notificationinbox.item.NotificationInboxGetResponse getItem(String id) {
-        return getItem(id, null);
+    public eu.tillor.sdk.generated.orgs.item.notificationinbox.item.NotificationInboxGetResponse get(String id) {
+        return get(id, null);
     }
 
     /**
@@ -528,7 +528,7 @@ public final class NotificationInboxResource {
      *
      * Marks the given notifications of the caller as read, or every unread one when ids is null.
      */
-    public eu.tillor.sdk.generated.orgs.item.notificationinbox.markread.MarkReadPostResponse markItemsRead(eu.tillor.sdk.generated.orgs.item.notificationinbox.markread.MarkReadPostRequestBody body, RequestOptions request) {
+    public eu.tillor.sdk.generated.orgs.item.notificationinbox.markread.MarkReadPostResponse markRead(eu.tillor.sdk.generated.orgs.item.notificationinbox.markread.MarkReadPostRequestBody body, RequestOptions request) {
         return ctx.send(Ops.O658, new String[] {}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.notificationinbox.markread.MarkReadRequestBuilder(p, a), (b, c) -> b.post(body, rc -> c.accept(rc)), null, request);
     }
 
@@ -537,8 +537,8 @@ public final class NotificationInboxResource {
      *
      * Marks the given notifications of the caller as read, or every unread one when ids is null.
      */
-    public eu.tillor.sdk.generated.orgs.item.notificationinbox.markread.MarkReadPostResponse markItemsRead(eu.tillor.sdk.generated.orgs.item.notificationinbox.markread.MarkReadPostRequestBody body) {
-        return markItemsRead(body, null);
+    public eu.tillor.sdk.generated.orgs.item.notificationinbox.markread.MarkReadPostResponse markRead(eu.tillor.sdk.generated.orgs.item.notificationinbox.markread.MarkReadPostRequestBody body) {
+        return markRead(body, null);
     }
 
     /**
@@ -546,7 +546,7 @@ public final class NotificationInboxResource {
      *
      * Marks the given notifications of the caller as unread again.
      */
-    public eu.tillor.sdk.generated.orgs.item.notificationinbox.markunread.MarkUnreadPostResponse markItemsUnread(eu.tillor.sdk.generated.orgs.item.notificationinbox.markunread.MarkUnreadPostRequestBody body, RequestOptions request) {
+    public eu.tillor.sdk.generated.orgs.item.notificationinbox.markunread.MarkUnreadPostResponse markUnread(eu.tillor.sdk.generated.orgs.item.notificationinbox.markunread.MarkUnreadPostRequestBody body, RequestOptions request) {
         return ctx.send(Ops.O659, new String[] {}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.notificationinbox.markunread.MarkUnreadRequestBuilder(p, a), (b, c) -> b.post(body, rc -> c.accept(rc)), null, request);
     }
 
@@ -555,7 +555,7 @@ public final class NotificationInboxResource {
      *
      * Marks the given notifications of the caller as unread again.
      */
-    public eu.tillor.sdk.generated.orgs.item.notificationinbox.markunread.MarkUnreadPostResponse markItemsUnread(eu.tillor.sdk.generated.orgs.item.notificationinbox.markunread.MarkUnreadPostRequestBody body) {
-        return markItemsUnread(body, null);
+    public eu.tillor.sdk.generated.orgs.item.notificationinbox.markunread.MarkUnreadPostResponse markUnread(eu.tillor.sdk.generated.orgs.item.notificationinbox.markunread.MarkUnreadPostRequestBody body) {
+        return markUnread(body, null);
     }
 }

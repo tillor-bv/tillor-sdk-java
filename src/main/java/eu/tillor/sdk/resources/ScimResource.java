@@ -14,6 +14,11 @@ public final class ScimResource {
         this.ctx = ctx;
     }
 
+    /** The setup resource. */
+    public ScimSetupResource setup() {
+        return ctx.resource("ScimSetupResource", ScimSetupResource::new);
+    }
+
     /**
      * Entra group provisioning
      *
@@ -84,41 +89,5 @@ public final class ScimResource {
      */
     public eu.tillor.sdk.generated.orgs.item.scim.groups.details.DetailsPostResponse setDirectoryGroupDetails(eu.tillor.sdk.generated.orgs.item.scim.groups.details.DetailsPostRequestBody body) {
         return setDirectoryGroupDetails(body, null);
-    }
-
-    /**
-     * Latest guided Entra setup run
-     *
-     * The last setup run while it runs and for an hour after it finished, with a read-only token to follow it. Null when there is none.
-     */
-    public eu.tillor.sdk.generated.orgs.item.scim.setup.SetupGetResponse getEntraSetupRun(RequestOptions request) {
-        return ctx.send(Ops.O122, new String[] {}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.scim.setup.SetupRequestBuilder(p, a), (b, c) -> b.get(rc -> c.accept(rc)), null, request);
-    }
-
-    /**
-     * Latest guided Entra setup run
-     *
-     * The last setup run while it runs and for an hour after it finished, with a read-only token to follow it. Null when there is none.
-     */
-    public eu.tillor.sdk.generated.orgs.item.scim.setup.SetupGetResponse getEntraSetupRun() {
-        return getEntraSetupRun(null);
-    }
-
-    /**
-     * Start the guided Entra setup
-     *
-     * Starts a background run that creates the Entra enterprise app, configures provisioning and pushes groups, with the admin's delegated Microsoft Graph token. Returns the run with a read-only token to follow it over Trigger.dev realtime.
-     */
-    public eu.tillor.sdk.generated.orgs.item.scim.setup.SetupPostResponse startEntraSetup(eu.tillor.sdk.generated.orgs.item.scim.setup.SetupPostRequestBody body, RequestOptions request) {
-        return ctx.send(Ops.O123, new String[] {}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.scim.setup.SetupRequestBuilder(p, a), (b, c) -> b.post(body, rc -> c.accept(rc)), null, request);
-    }
-
-    /**
-     * Start the guided Entra setup
-     *
-     * Starts a background run that creates the Entra enterprise app, configures provisioning and pushes groups, with the admin's delegated Microsoft Graph token. Returns the run with a read-only token to follow it over Trigger.dev realtime.
-     */
-    public eu.tillor.sdk.generated.orgs.item.scim.setup.SetupPostResponse startEntraSetup(eu.tillor.sdk.generated.orgs.item.scim.setup.SetupPostRequestBody body) {
-        return startEntraSetup(body, null);
     }
 }

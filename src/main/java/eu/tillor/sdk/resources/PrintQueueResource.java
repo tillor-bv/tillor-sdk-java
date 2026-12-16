@@ -14,8 +14,8 @@ public final class PrintQueueResource {
         this.ctx = ctx;
     }
 
-    /** Query parameters of {@code printQueue.listJobs}. Unset fields are not sent. */
-    public static final class ListJobsQuery implements eu.tillor.sdk.internal.TillorQuery {
+    /** Query parameters of {@code printQueue.list}. Unset fields are not sent. */
+    public static final class ListQuery implements eu.tillor.sdk.internal.TillorQuery {
         /**
          * Accepts: integer.
          */
@@ -334,8 +334,8 @@ public final class PrintQueueResource {
      *
      * Lists print queue jobs with pagination, filtering, and sorting. Use status and type filters to monitor pending, processing, completed, or failed jobs.
      */
-    public eu.tillor.sdk.Page<eu.tillor.sdk.generated.models.PrintQueueJobWithRelations> listJobs(Consumer<ListJobsQuery> options, RequestOptions request) {
-        return ctx.page(Ops.O628, new String[] {}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.printqueue.PrintQueueRequestBuilder(p, a), (b, c) -> b.get(rc -> c.accept(rc)), r -> r.getItems(), r -> r.getMeta(), ClientContext.query(new ListJobsQuery(), options), request);
+    public eu.tillor.sdk.Page<eu.tillor.sdk.generated.models.PrintQueueJobWithRelations> page(Consumer<ListQuery> options, RequestOptions request) {
+        return ctx.page(Ops.O628, new String[] {}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.printqueue.PrintQueueRequestBuilder(p, a), (b, c) -> b.get(rc -> c.accept(rc)), r -> r.getItems(), r -> r.getMeta(), ClientContext.query(new ListQuery(), options), request);
     }
 
     /**
@@ -343,8 +343,8 @@ public final class PrintQueueResource {
      *
      * Lists print queue jobs with pagination, filtering, and sorting. Use status and type filters to monitor pending, processing, completed, or failed jobs.
      */
-    public eu.tillor.sdk.Page<eu.tillor.sdk.generated.models.PrintQueueJobWithRelations> listJobs(Consumer<ListJobsQuery> options) {
-        return listJobs(options, null);
+    public eu.tillor.sdk.Page<eu.tillor.sdk.generated.models.PrintQueueJobWithRelations> page(Consumer<ListQuery> options) {
+        return page(options, null);
     }
 
     /**
@@ -352,8 +352,8 @@ public final class PrintQueueResource {
      *
      * Lists print queue jobs with pagination, filtering, and sorting. Use status and type filters to monitor pending, processing, completed, or failed jobs.
      */
-    public eu.tillor.sdk.Page<eu.tillor.sdk.generated.models.PrintQueueJobWithRelations> listJobs() {
-        return listJobs(null, null);
+    public eu.tillor.sdk.Page<eu.tillor.sdk.generated.models.PrintQueueJobWithRelations> page() {
+        return page(null, null);
     }
 
     /**
@@ -361,8 +361,8 @@ public final class PrintQueueResource {
      *
      * Lists print queue jobs with pagination, filtering, and sorting. Use status and type filters to monitor pending, processing, completed, or failed jobs.
      */
-    public eu.tillor.sdk.PageIterable<eu.tillor.sdk.generated.models.PrintQueueJobWithRelations> iterateJobs(Consumer<ListJobsQuery> options, RequestOptions request) {
-        return ctx.iterate(Ops.O628, new String[] {}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.printqueue.PrintQueueRequestBuilder(p, a), (b, c) -> b.get(rc -> c.accept(rc)), r -> r.getItems(), r -> r.getMeta(), ClientContext.query(new ListJobsQuery(), options), request);
+    public eu.tillor.sdk.PageIterable<eu.tillor.sdk.generated.models.PrintQueueJobWithRelations> iterate(Consumer<ListQuery> options, RequestOptions request) {
+        return ctx.iterate(Ops.O628, new String[] {}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.printqueue.PrintQueueRequestBuilder(p, a), (b, c) -> b.get(rc -> c.accept(rc)), r -> r.getItems(), r -> r.getMeta(), ClientContext.query(new ListQuery(), options), request);
     }
 
     /**
@@ -370,8 +370,8 @@ public final class PrintQueueResource {
      *
      * Lists print queue jobs with pagination, filtering, and sorting. Use status and type filters to monitor pending, processing, completed, or failed jobs.
      */
-    public eu.tillor.sdk.PageIterable<eu.tillor.sdk.generated.models.PrintQueueJobWithRelations> iterateJobs(Consumer<ListJobsQuery> options) {
-        return iterateJobs(options, null);
+    public eu.tillor.sdk.PageIterable<eu.tillor.sdk.generated.models.PrintQueueJobWithRelations> iterate(Consumer<ListQuery> options) {
+        return iterate(options, null);
     }
 
     /**
@@ -379,8 +379,8 @@ public final class PrintQueueResource {
      *
      * Lists print queue jobs with pagination, filtering, and sorting. Use status and type filters to monitor pending, processing, completed, or failed jobs.
      */
-    public eu.tillor.sdk.PageIterable<eu.tillor.sdk.generated.models.PrintQueueJobWithRelations> iterateJobs() {
-        return iterateJobs(null, null);
+    public eu.tillor.sdk.PageIterable<eu.tillor.sdk.generated.models.PrintQueueJobWithRelations> iterate() {
+        return iterate(null, null);
     }
 
     /**
@@ -419,8 +419,8 @@ public final class PrintQueueResource {
         return setPaused(body, null);
     }
 
-    /** Query parameters of {@code printQueue.getJob}. Unset fields are not sent. */
-    public static final class GetJobQuery implements eu.tillor.sdk.internal.TillorQuery {
+    /** Query parameters of {@code printQueue.get}. Unset fields are not sent. */
+    public static final class GetQuery implements eu.tillor.sdk.internal.TillorQuery {
         /**
          * Accepts: ("invoice" | "paymentReport" | "accessMethod" | "identityDocumentScan" | "task" | "document")[].
          * The values are in {@link Include}.
@@ -461,8 +461,8 @@ public final class PrintQueueResource {
      *
      * Retrieves a print queue job by its ID.
      */
-    public eu.tillor.sdk.generated.models.PrintQueueJobWithRelations getJob(String id, Consumer<GetJobQuery> options, RequestOptions request) {
-        return ctx.send(Ops.O631, new String[] {id}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.printqueue.item.PrintQueueItemRequestBuilder(p, a), (b, c) -> b.get(rc -> c.accept(rc)), ClientContext.query(new GetJobQuery(), options), request);
+    public eu.tillor.sdk.generated.models.PrintQueueJobWithRelations get(String id, Consumer<GetQuery> options, RequestOptions request) {
+        return ctx.send(Ops.O631, new String[] {id}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.printqueue.item.PrintQueueItemRequestBuilder(p, a), (b, c) -> b.get(rc -> c.accept(rc)), ClientContext.query(new GetQuery(), options), request);
     }
 
     /**
@@ -470,8 +470,8 @@ public final class PrintQueueResource {
      *
      * Retrieves a print queue job by its ID.
      */
-    public eu.tillor.sdk.generated.models.PrintQueueJobWithRelations getJob(String id, Consumer<GetJobQuery> options) {
-        return getJob(id, options, null);
+    public eu.tillor.sdk.generated.models.PrintQueueJobWithRelations get(String id, Consumer<GetQuery> options) {
+        return get(id, options, null);
     }
 
     /**
@@ -479,8 +479,8 @@ public final class PrintQueueResource {
      *
      * Retrieves a print queue job by its ID.
      */
-    public eu.tillor.sdk.generated.models.PrintQueueJobWithRelations getJob(String id) {
-        return getJob(id, null, null);
+    public eu.tillor.sdk.generated.models.PrintQueueJobWithRelations get(String id) {
+        return get(id, null, null);
     }
 
     /**
@@ -488,7 +488,7 @@ public final class PrintQueueResource {
      *
      * Resets a failed print queue job to pending, clears attempt count and last error, and triggers a queue flush.
      */
-    public eu.tillor.sdk.generated.models.PrintQueueJobWithRelationsForCancelPrintQueueJob retryJob(String id, RequestOptions request) {
+    public eu.tillor.sdk.generated.models.PrintQueueJobWithRelationsForCancel retry(String id, RequestOptions request) {
         return ctx.send(Ops.O632, new String[] {id}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.printqueue.item.retry.RetryRequestBuilder(p, a), (b, c) -> b.post(rc -> c.accept(rc)), null, request);
     }
 
@@ -497,8 +497,8 @@ public final class PrintQueueResource {
      *
      * Resets a failed print queue job to pending, clears attempt count and last error, and triggers a queue flush.
      */
-    public eu.tillor.sdk.generated.models.PrintQueueJobWithRelationsForCancelPrintQueueJob retryJob(String id) {
-        return retryJob(id, null);
+    public eu.tillor.sdk.generated.models.PrintQueueJobWithRelationsForCancel retry(String id) {
+        return retry(id, null);
     }
 
     /**
@@ -506,7 +506,7 @@ public final class PrintQueueResource {
      *
      * Cancels a pending, scheduled, or failed print queue job so it will not be printed.
      */
-    public eu.tillor.sdk.generated.models.PrintQueueJobWithRelationsForCancelPrintQueueJob cancelJob(String id, RequestOptions request) {
+    public eu.tillor.sdk.generated.models.PrintQueueJobWithRelationsForCancel cancel(String id, RequestOptions request) {
         return ctx.send(Ops.O633, new String[] {id}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.printqueue.item.cancel.CancelRequestBuilder(p, a), (b, c) -> b.post(rc -> c.accept(rc)), null, request);
     }
 
@@ -515,8 +515,8 @@ public final class PrintQueueResource {
      *
      * Cancels a pending, scheduled, or failed print queue job so it will not be printed.
      */
-    public eu.tillor.sdk.generated.models.PrintQueueJobWithRelationsForCancelPrintQueueJob cancelJob(String id) {
-        return cancelJob(id, null);
+    public eu.tillor.sdk.generated.models.PrintQueueJobWithRelationsForCancel cancel(String id) {
+        return cancel(id, null);
     }
 
     /**

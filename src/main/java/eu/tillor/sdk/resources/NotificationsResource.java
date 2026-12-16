@@ -14,8 +14,8 @@ public final class NotificationsResource {
         this.ctx = ctx;
     }
 
-    /** Query parameters of {@code notifications.listDeliveries}. Unset fields are not sent. */
-    public static final class ListDeliveriesQuery implements eu.tillor.sdk.internal.TillorQuery {
+    /** Query parameters of {@code notifications.list}. Unset fields are not sent. */
+    public static final class ListQuery implements eu.tillor.sdk.internal.TillorQuery {
         /**
          * Accepts: integer.
          */
@@ -533,8 +533,8 @@ public final class NotificationsResource {
      *
      * Lists notification deliveries with pagination, filtering, sorting, and includes. Use overviewAttemptFilter for card-specific status scopes, deliveryChannel to filter by channel (EMAIL, SMS, POST, WHATSAPP, PUSH), and include for relations.
      */
-    public eu.tillor.sdk.Page<eu.tillor.sdk.generated.models.NotificationDeliveryWithRelations> listDeliveries(Consumer<ListDeliveriesQuery> options, RequestOptions request) {
-        return ctx.page(Ops.O650, new String[] {}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.notifications.NotificationsRequestBuilder(p, a), (b, c) -> b.get(rc -> c.accept(rc)), r -> r.getItems(), r -> r.getMeta(), ClientContext.query(new ListDeliveriesQuery(), options), request);
+    public eu.tillor.sdk.Page<eu.tillor.sdk.generated.models.NotificationDeliveryWithRelations> page(Consumer<ListQuery> options, RequestOptions request) {
+        return ctx.page(Ops.O650, new String[] {}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.notifications.NotificationsRequestBuilder(p, a), (b, c) -> b.get(rc -> c.accept(rc)), r -> r.getItems(), r -> r.getMeta(), ClientContext.query(new ListQuery(), options), request);
     }
 
     /**
@@ -542,8 +542,8 @@ public final class NotificationsResource {
      *
      * Lists notification deliveries with pagination, filtering, sorting, and includes. Use overviewAttemptFilter for card-specific status scopes, deliveryChannel to filter by channel (EMAIL, SMS, POST, WHATSAPP, PUSH), and include for relations.
      */
-    public eu.tillor.sdk.Page<eu.tillor.sdk.generated.models.NotificationDeliveryWithRelations> listDeliveries(Consumer<ListDeliveriesQuery> options) {
-        return listDeliveries(options, null);
+    public eu.tillor.sdk.Page<eu.tillor.sdk.generated.models.NotificationDeliveryWithRelations> page(Consumer<ListQuery> options) {
+        return page(options, null);
     }
 
     /**
@@ -551,8 +551,8 @@ public final class NotificationsResource {
      *
      * Lists notification deliveries with pagination, filtering, sorting, and includes. Use overviewAttemptFilter for card-specific status scopes, deliveryChannel to filter by channel (EMAIL, SMS, POST, WHATSAPP, PUSH), and include for relations.
      */
-    public eu.tillor.sdk.Page<eu.tillor.sdk.generated.models.NotificationDeliveryWithRelations> listDeliveries() {
-        return listDeliveries(null, null);
+    public eu.tillor.sdk.Page<eu.tillor.sdk.generated.models.NotificationDeliveryWithRelations> page() {
+        return page(null, null);
     }
 
     /**
@@ -560,8 +560,8 @@ public final class NotificationsResource {
      *
      * Lists notification deliveries with pagination, filtering, sorting, and includes. Use overviewAttemptFilter for card-specific status scopes, deliveryChannel to filter by channel (EMAIL, SMS, POST, WHATSAPP, PUSH), and include for relations.
      */
-    public eu.tillor.sdk.PageIterable<eu.tillor.sdk.generated.models.NotificationDeliveryWithRelations> iterateDeliveries(Consumer<ListDeliveriesQuery> options, RequestOptions request) {
-        return ctx.iterate(Ops.O650, new String[] {}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.notifications.NotificationsRequestBuilder(p, a), (b, c) -> b.get(rc -> c.accept(rc)), r -> r.getItems(), r -> r.getMeta(), ClientContext.query(new ListDeliveriesQuery(), options), request);
+    public eu.tillor.sdk.PageIterable<eu.tillor.sdk.generated.models.NotificationDeliveryWithRelations> iterate(Consumer<ListQuery> options, RequestOptions request) {
+        return ctx.iterate(Ops.O650, new String[] {}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.notifications.NotificationsRequestBuilder(p, a), (b, c) -> b.get(rc -> c.accept(rc)), r -> r.getItems(), r -> r.getMeta(), ClientContext.query(new ListQuery(), options), request);
     }
 
     /**
@@ -569,8 +569,8 @@ public final class NotificationsResource {
      *
      * Lists notification deliveries with pagination, filtering, sorting, and includes. Use overviewAttemptFilter for card-specific status scopes, deliveryChannel to filter by channel (EMAIL, SMS, POST, WHATSAPP, PUSH), and include for relations.
      */
-    public eu.tillor.sdk.PageIterable<eu.tillor.sdk.generated.models.NotificationDeliveryWithRelations> iterateDeliveries(Consumer<ListDeliveriesQuery> options) {
-        return iterateDeliveries(options, null);
+    public eu.tillor.sdk.PageIterable<eu.tillor.sdk.generated.models.NotificationDeliveryWithRelations> iterate(Consumer<ListQuery> options) {
+        return iterate(options, null);
     }
 
     /**
@@ -578,12 +578,12 @@ public final class NotificationsResource {
      *
      * Lists notification deliveries with pagination, filtering, sorting, and includes. Use overviewAttemptFilter for card-specific status scopes, deliveryChannel to filter by channel (EMAIL, SMS, POST, WHATSAPP, PUSH), and include for relations.
      */
-    public eu.tillor.sdk.PageIterable<eu.tillor.sdk.generated.models.NotificationDeliveryWithRelations> iterateDeliveries() {
-        return iterateDeliveries(null, null);
+    public eu.tillor.sdk.PageIterable<eu.tillor.sdk.generated.models.NotificationDeliveryWithRelations> iterate() {
+        return iterate(null, null);
     }
 
-    /** Query parameters of {@code notifications.getDelivery}. Unset fields are not sent. */
-    public static final class GetDeliveryQuery implements eu.tillor.sdk.internal.TillorQuery {
+    /** Query parameters of {@code notifications.get}. Unset fields are not sent. */
+    public static final class GetQuery implements eu.tillor.sdk.internal.TillorQuery {
         /**
          * Accepts: ("customer" | "invoice" | "payment" | "triggeredByUser" | "emailDeliveries" | "smsDeliveries" | "postDeliveries" | "whatsappDeliveries" | "pushDeliveries" | "voiceDeliveries")[].
          * The values are in {@link Include}.
@@ -628,8 +628,8 @@ public final class NotificationsResource {
      *
      * Retrieves a notification delivery by its ID. Use include for relations.
      */
-    public eu.tillor.sdk.generated.models.NotificationDeliveryWithRelations getDelivery(String id, Consumer<GetDeliveryQuery> options, RequestOptions request) {
-        return ctx.send(Ops.O651, new String[] {id}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.notifications.item.NotificationsItemRequestBuilder(p, a), (b, c) -> b.get(rc -> c.accept(rc)), ClientContext.query(new GetDeliveryQuery(), options), request);
+    public eu.tillor.sdk.generated.models.NotificationDeliveryWithRelations get(String id, Consumer<GetQuery> options, RequestOptions request) {
+        return ctx.send(Ops.O651, new String[] {id}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.notifications.item.NotificationsItemRequestBuilder(p, a), (b, c) -> b.get(rc -> c.accept(rc)), ClientContext.query(new GetQuery(), options), request);
     }
 
     /**
@@ -637,8 +637,8 @@ public final class NotificationsResource {
      *
      * Retrieves a notification delivery by its ID. Use include for relations.
      */
-    public eu.tillor.sdk.generated.models.NotificationDeliveryWithRelations getDelivery(String id, Consumer<GetDeliveryQuery> options) {
-        return getDelivery(id, options, null);
+    public eu.tillor.sdk.generated.models.NotificationDeliveryWithRelations get(String id, Consumer<GetQuery> options) {
+        return get(id, options, null);
     }
 
     /**
@@ -646,8 +646,8 @@ public final class NotificationsResource {
      *
      * Retrieves a notification delivery by its ID. Use include for relations.
      */
-    public eu.tillor.sdk.generated.models.NotificationDeliveryWithRelations getDelivery(String id) {
-        return getDelivery(id, null, null);
+    public eu.tillor.sdk.generated.models.NotificationDeliveryWithRelations get(String id) {
+        return get(id, null, null);
     }
 
     /**

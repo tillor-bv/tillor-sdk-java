@@ -418,7 +418,7 @@ public final class ProductsResource {
      * Lists all products with optional filtering and sorting. Filter by configured side-effect type via `configuredActionType` (include `null` for products without actions).
      */
     public eu.tillor.sdk.Page<eu.tillor.sdk.generated.models.ProductWithRelations> page(Consumer<ListQuery> options, RequestOptions request) {
-        return ctx.page(Ops.O340, new String[] {}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.products.ProductsRequestBuilder(p, a), (b, c) -> b.get(rc -> c.accept(rc)), r -> r.getItems(), r -> r.getMeta(), ClientContext.query(new ListQuery(), options), request);
+        return ctx.page(Ops.O343, new String[] {}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.products.ProductsRequestBuilder(p, a), (b, c) -> b.get(rc -> c.accept(rc)), r -> r.getItems(), r -> r.getMeta(), ClientContext.query(new ListQuery(), options), request);
     }
 
     /**
@@ -445,7 +445,7 @@ public final class ProductsResource {
      * Lists all products with optional filtering and sorting. Filter by configured side-effect type via `configuredActionType` (include `null` for products without actions).
      */
     public eu.tillor.sdk.PageIterable<eu.tillor.sdk.generated.models.ProductWithRelations> iterate(Consumer<ListQuery> options, RequestOptions request) {
-        return ctx.iterate(Ops.O340, new String[] {}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.products.ProductsRequestBuilder(p, a), (b, c) -> b.get(rc -> c.accept(rc)), r -> r.getItems(), r -> r.getMeta(), ClientContext.query(new ListQuery(), options), request);
+        return ctx.iterate(Ops.O343, new String[] {}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.products.ProductsRequestBuilder(p, a), (b, c) -> b.get(rc -> c.accept(rc)), r -> r.getItems(), r -> r.getMeta(), ClientContext.query(new ListQuery(), options), request);
     }
 
     /**
@@ -472,7 +472,7 @@ public final class ProductsResource {
      * Creates a new product.
      */
     public eu.tillor.sdk.generated.models.Product create(eu.tillor.sdk.generated.orgs.item.products.ProductsPostRequestBody body, RequestOptions request) {
-        return ctx.send(Ops.O341, new String[] {}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.products.ProductsRequestBuilder(p, a), (b, c) -> b.post(body, rc -> c.accept(rc)), null, request);
+        return ctx.send(Ops.O344, new String[] {}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.products.ProductsRequestBuilder(p, a), (b, c) -> b.post(body, rc -> c.accept(rc)), null, request);
     }
 
     /**
@@ -528,7 +528,7 @@ public final class ProductsResource {
      * Retrieves a product by its ID.
      */
     public eu.tillor.sdk.generated.models.ProductWithRelations get(String id, Consumer<GetQuery> options, RequestOptions request) {
-        return ctx.send(Ops.O342, new String[] {id}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.products.item.ItemRequestBuilder(p, a), (b, c) -> b.get(rc -> c.accept(rc)), ClientContext.query(new GetQuery(), options), request);
+        return ctx.send(Ops.O345, new String[] {id}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.products.item.ItemRequestBuilder(p, a), (b, c) -> b.get(rc -> c.accept(rc)), ClientContext.query(new GetQuery(), options), request);
     }
 
     /**
@@ -555,7 +555,7 @@ public final class ProductsResource {
      * Updates an existing product.
      */
     public eu.tillor.sdk.generated.models.Product update(String id, eu.tillor.sdk.generated.orgs.item.products.item.PutRequestBody body, RequestOptions request) {
-        return ctx.send(Ops.O343, new String[] {id}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.products.item.ItemRequestBuilder(p, a), (b, c) -> b.put(body, rc -> c.accept(rc)), null, request);
+        return ctx.send(Ops.O346, new String[] {id}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.products.item.ItemRequestBuilder(p, a), (b, c) -> b.put(body, rc -> c.accept(rc)), null, request);
     }
 
     /**
@@ -573,7 +573,7 @@ public final class ProductsResource {
      * Deletes a product by its ID.
      */
     public eu.tillor.sdk.generated.models.Product delete(String id, RequestOptions request) {
-        return ctx.send(Ops.O344, new String[] {id}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.products.item.ItemRequestBuilder(p, a), (b, c) -> b.delete(rc -> c.accept(rc)), null, request);
+        return ctx.send(Ops.O347, new String[] {id}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.products.item.ItemRequestBuilder(p, a), (b, c) -> b.delete(rc -> c.accept(rc)), null, request);
     }
 
     /**

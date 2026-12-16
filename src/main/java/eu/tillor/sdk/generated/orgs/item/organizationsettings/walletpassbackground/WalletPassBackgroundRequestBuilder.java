@@ -10,7 +10,7 @@ import com.microsoft.kiota.RequestOption;
 import com.microsoft.kiota.serialization.Parsable;
 import com.microsoft.kiota.serialization.ParsableFactory;
 import eu.tillor.sdk.generated.models.ConflictError;
-import eu.tillor.sdk.generated.models.GetOrganizationSettings;
+import eu.tillor.sdk.generated.models.DeleteWalletPassBackground;
 import eu.tillor.sdk.generated.models.TillorError;
 import eu.tillor.sdk.generated.models.TooManyRequestsError;
 import eu.tillor.sdk.generated.models.UnprocessableContentError;
@@ -51,7 +51,7 @@ public class WalletPassBackgroundRequestBuilder extends BaseRequestBuilder {
     /**
      * Removes the custom Apple Wallet background and restores the default gradient.
      * @param body The request body
-     * @return a {@link GetOrganizationSettings}
+     * @return a {@link DeleteWalletPassBackground}
      * @throws TillorError When receiving a 400 status code
      * @throws TillorError When receiving a 401 status code
      * @throws TillorError When receiving a 403 status code
@@ -65,14 +65,14 @@ public class WalletPassBackgroundRequestBuilder extends BaseRequestBuilder {
      * @throws TillorError When receiving a 503 status code
      */
     @jakarta.annotation.Nullable
-    public GetOrganizationSettings delete(@jakarta.annotation.Nonnull final WalletPassBackgroundDeleteRequestBody body) {
+    public DeleteWalletPassBackground delete(@jakarta.annotation.Nonnull final WalletPassBackgroundDeleteRequestBody body) {
         return delete(body, null);
     }
     /**
      * Removes the custom Apple Wallet background and restores the default gradient.
      * @param body The request body
      * @param requestConfiguration Configuration for the request such as headers, query parameters, and middleware options.
-     * @return a {@link GetOrganizationSettings}
+     * @return a {@link DeleteWalletPassBackground}
      * @throws TillorError When receiving a 400 status code
      * @throws TillorError When receiving a 401 status code
      * @throws TillorError When receiving a 403 status code
@@ -86,7 +86,7 @@ public class WalletPassBackgroundRequestBuilder extends BaseRequestBuilder {
      * @throws TillorError When receiving a 503 status code
      */
     @jakarta.annotation.Nullable
-    public GetOrganizationSettings delete(@jakarta.annotation.Nonnull final WalletPassBackgroundDeleteRequestBody body, @jakarta.annotation.Nullable final java.util.function.Consumer<DeleteRequestConfiguration> requestConfiguration) {
+    public DeleteWalletPassBackground delete(@jakarta.annotation.Nonnull final WalletPassBackgroundDeleteRequestBody body, @jakarta.annotation.Nullable final java.util.function.Consumer<DeleteRequestConfiguration> requestConfiguration) {
         Objects.requireNonNull(body);
         final RequestInformation requestInfo = toDeleteRequestInformation(body, requestConfiguration);
         final HashMap<String, ParsableFactory<? extends Parsable>> errorMapping = new HashMap<String, ParsableFactory<? extends Parsable>>();
@@ -101,7 +101,7 @@ public class WalletPassBackgroundRequestBuilder extends BaseRequestBuilder {
         errorMapping.put("429", TooManyRequestsError::createFromDiscriminatorValue);
         errorMapping.put("500", TillorError::createFromDiscriminatorValue);
         errorMapping.put("503", TillorError::createFromDiscriminatorValue);
-        return this.requestAdapter.send(requestInfo, errorMapping, GetOrganizationSettings::createFromDiscriminatorValue);
+        return this.requestAdapter.send(requestInfo, errorMapping, DeleteWalletPassBackground::createFromDiscriminatorValue);
     }
     /**
      * Returns whether a custom Apple Wallet Poster Generic background is configured.
@@ -158,7 +158,7 @@ public class WalletPassBackgroundRequestBuilder extends BaseRequestBuilder {
     /**
      * Uploads a custom background image for Apple Wallet Poster Generic passes (JPEG, PNG, or WebP). Large images are downscaled server-side to a 4 @3x master before storage.
      * @param body The request body
-     * @return a {@link GetOrganizationSettings}
+     * @return a {@link DeleteWalletPassBackground}
      * @throws TillorError When receiving a 400 status code
      * @throws TillorError When receiving a 401 status code
      * @throws TillorError When receiving a 403 status code
@@ -172,14 +172,14 @@ public class WalletPassBackgroundRequestBuilder extends BaseRequestBuilder {
      * @throws TillorError When receiving a 503 status code
      */
     @jakarta.annotation.Nullable
-    public GetOrganizationSettings post(@jakarta.annotation.Nonnull final MultipartBody body) {
+    public DeleteWalletPassBackground post(@jakarta.annotation.Nonnull final MultipartBody body) {
         return post(body, null);
     }
     /**
      * Uploads a custom background image for Apple Wallet Poster Generic passes (JPEG, PNG, or WebP). Large images are downscaled server-side to a 4 @3x master before storage.
      * @param body The request body
      * @param requestConfiguration Configuration for the request such as headers, query parameters, and middleware options.
-     * @return a {@link GetOrganizationSettings}
+     * @return a {@link DeleteWalletPassBackground}
      * @throws TillorError When receiving a 400 status code
      * @throws TillorError When receiving a 401 status code
      * @throws TillorError When receiving a 403 status code
@@ -193,7 +193,7 @@ public class WalletPassBackgroundRequestBuilder extends BaseRequestBuilder {
      * @throws TillorError When receiving a 503 status code
      */
     @jakarta.annotation.Nullable
-    public GetOrganizationSettings post(@jakarta.annotation.Nonnull final MultipartBody body, @jakarta.annotation.Nullable final java.util.function.Consumer<PostRequestConfiguration> requestConfiguration) {
+    public DeleteWalletPassBackground post(@jakarta.annotation.Nonnull final MultipartBody body, @jakarta.annotation.Nullable final java.util.function.Consumer<PostRequestConfiguration> requestConfiguration) {
         Objects.requireNonNull(body);
         final RequestInformation requestInfo = toPostRequestInformation(body, requestConfiguration);
         final HashMap<String, ParsableFactory<? extends Parsable>> errorMapping = new HashMap<String, ParsableFactory<? extends Parsable>>();
@@ -208,7 +208,7 @@ public class WalletPassBackgroundRequestBuilder extends BaseRequestBuilder {
         errorMapping.put("429", TooManyRequestsError::createFromDiscriminatorValue);
         errorMapping.put("500", TillorError::createFromDiscriminatorValue);
         errorMapping.put("503", TillorError::createFromDiscriminatorValue);
-        return this.requestAdapter.send(requestInfo, errorMapping, GetOrganizationSettings::createFromDiscriminatorValue);
+        return this.requestAdapter.send(requestInfo, errorMapping, DeleteWalletPassBackground::createFromDiscriminatorValue);
     }
     /**
      * Removes the custom Apple Wallet background and restores the default gradient.

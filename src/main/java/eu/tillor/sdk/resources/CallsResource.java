@@ -14,8 +14,8 @@ public final class CallsResource {
         this.ctx = ctx;
     }
 
-    /** Query parameters of {@code calls.listVoip}. Unset fields are not sent. */
-    public static final class ListVoipQuery implements eu.tillor.sdk.internal.TillorQuery {
+    /** Query parameters of {@code calls.list}. Unset fields are not sent. */
+    public static final class ListQuery implements eu.tillor.sdk.internal.TillorQuery {
         /**
          * Accepts: integer.
          */
@@ -349,8 +349,8 @@ public final class CallsResource {
      *
      * Lists VOIP calls with filtering, sorting, and pagination
      */
-    public eu.tillor.sdk.Page<eu.tillor.sdk.generated.models.VoipCallWithRelations> listVoip(Consumer<ListVoipQuery> options, RequestOptions request) {
-        return ctx.page(Ops.O164, new String[] {}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.calls.CallsRequestBuilder(p, a), (b, c) -> b.get(rc -> c.accept(rc)), r -> r.getItems(), r -> r.getMeta(), ClientContext.query(new ListVoipQuery(), options), request);
+    public eu.tillor.sdk.Page<eu.tillor.sdk.generated.models.VoipCallWithRelations> page(Consumer<ListQuery> options, RequestOptions request) {
+        return ctx.page(Ops.O167, new String[] {}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.calls.CallsRequestBuilder(p, a), (b, c) -> b.get(rc -> c.accept(rc)), r -> r.getItems(), r -> r.getMeta(), ClientContext.query(new ListQuery(), options), request);
     }
 
     /**
@@ -358,8 +358,8 @@ public final class CallsResource {
      *
      * Lists VOIP calls with filtering, sorting, and pagination
      */
-    public eu.tillor.sdk.Page<eu.tillor.sdk.generated.models.VoipCallWithRelations> listVoip(Consumer<ListVoipQuery> options) {
-        return listVoip(options, null);
+    public eu.tillor.sdk.Page<eu.tillor.sdk.generated.models.VoipCallWithRelations> page(Consumer<ListQuery> options) {
+        return page(options, null);
     }
 
     /**
@@ -367,8 +367,8 @@ public final class CallsResource {
      *
      * Lists VOIP calls with filtering, sorting, and pagination
      */
-    public eu.tillor.sdk.Page<eu.tillor.sdk.generated.models.VoipCallWithRelations> listVoip() {
-        return listVoip(null, null);
+    public eu.tillor.sdk.Page<eu.tillor.sdk.generated.models.VoipCallWithRelations> page() {
+        return page(null, null);
     }
 
     /**
@@ -376,8 +376,8 @@ public final class CallsResource {
      *
      * Lists VOIP calls with filtering, sorting, and pagination
      */
-    public eu.tillor.sdk.PageIterable<eu.tillor.sdk.generated.models.VoipCallWithRelations> iterateVoip(Consumer<ListVoipQuery> options, RequestOptions request) {
-        return ctx.iterate(Ops.O164, new String[] {}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.calls.CallsRequestBuilder(p, a), (b, c) -> b.get(rc -> c.accept(rc)), r -> r.getItems(), r -> r.getMeta(), ClientContext.query(new ListVoipQuery(), options), request);
+    public eu.tillor.sdk.PageIterable<eu.tillor.sdk.generated.models.VoipCallWithRelations> iterate(Consumer<ListQuery> options, RequestOptions request) {
+        return ctx.iterate(Ops.O167, new String[] {}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.calls.CallsRequestBuilder(p, a), (b, c) -> b.get(rc -> c.accept(rc)), r -> r.getItems(), r -> r.getMeta(), ClientContext.query(new ListQuery(), options), request);
     }
 
     /**
@@ -385,8 +385,8 @@ public final class CallsResource {
      *
      * Lists VOIP calls with filtering, sorting, and pagination
      */
-    public eu.tillor.sdk.PageIterable<eu.tillor.sdk.generated.models.VoipCallWithRelations> iterateVoip(Consumer<ListVoipQuery> options) {
-        return iterateVoip(options, null);
+    public eu.tillor.sdk.PageIterable<eu.tillor.sdk.generated.models.VoipCallWithRelations> iterate(Consumer<ListQuery> options) {
+        return iterate(options, null);
     }
 
     /**
@@ -394,8 +394,8 @@ public final class CallsResource {
      *
      * Lists VOIP calls with filtering, sorting, and pagination
      */
-    public eu.tillor.sdk.PageIterable<eu.tillor.sdk.generated.models.VoipCallWithRelations> iterateVoip() {
-        return iterateVoip(null, null);
+    public eu.tillor.sdk.PageIterable<eu.tillor.sdk.generated.models.VoipCallWithRelations> iterate() {
+        return iterate(null, null);
     }
 
     /**
@@ -403,8 +403,8 @@ public final class CallsResource {
      *
      * Initiates a new VOIP call between two phone numbers.
      */
-    public java.io.InputStream initiate(eu.tillor.sdk.generated.orgs.item.calls.CallsPostRequestBody body, RequestOptions request) {
-        return ctx.send(Ops.O165, new String[] {}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.calls.CallsRequestBuilder(p, a), (b, c) -> b.post(body, rc -> c.accept(rc)), null, request);
+    public java.io.InputStream create(eu.tillor.sdk.generated.orgs.item.calls.CallsPostRequestBody body, RequestOptions request) {
+        return ctx.send(Ops.O168, new String[] {}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.calls.CallsRequestBuilder(p, a), (b, c) -> b.post(body, rc -> c.accept(rc)), null, request);
     }
 
     /**
@@ -412,12 +412,12 @@ public final class CallsResource {
      *
      * Initiates a new VOIP call between two phone numbers.
      */
-    public java.io.InputStream initiate(eu.tillor.sdk.generated.orgs.item.calls.CallsPostRequestBody body) {
-        return initiate(body, null);
+    public java.io.InputStream create(eu.tillor.sdk.generated.orgs.item.calls.CallsPostRequestBody body) {
+        return create(body, null);
     }
 
-    /** Query parameters of {@code calls.getVoip}. Unset fields are not sent. */
-    public static final class GetVoipQuery implements eu.tillor.sdk.internal.TillorQuery {
+    /** Query parameters of {@code calls.get}. Unset fields are not sent. */
+    public static final class GetQuery implements eu.tillor.sdk.internal.TillorQuery {
         /**
          * Accepts: ("customer" | "contact" | "logs" | "tasks" | "currentTranscription" | "transcriptions")[].
          * The values are in {@link Include}.
@@ -458,8 +458,8 @@ public final class CallsResource {
      *
      * Gets a VOIP call by ID with optional includes
      */
-    public eu.tillor.sdk.generated.models.VoipCallWithRelations getVoip(String id, Consumer<GetVoipQuery> options, RequestOptions request) {
-        return ctx.send(Ops.O166, new String[] {id}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.calls.item.CallItemRequestBuilder(p, a), (b, c) -> b.get(rc -> c.accept(rc)), ClientContext.query(new GetVoipQuery(), options), request);
+    public eu.tillor.sdk.generated.models.VoipCallWithRelations get(String id, Consumer<GetQuery> options, RequestOptions request) {
+        return ctx.send(Ops.O169, new String[] {id}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.calls.item.CallItemRequestBuilder(p, a), (b, c) -> b.get(rc -> c.accept(rc)), ClientContext.query(new GetQuery(), options), request);
     }
 
     /**
@@ -467,8 +467,8 @@ public final class CallsResource {
      *
      * Gets a VOIP call by ID with optional includes
      */
-    public eu.tillor.sdk.generated.models.VoipCallWithRelations getVoip(String id, Consumer<GetVoipQuery> options) {
-        return getVoip(id, options, null);
+    public eu.tillor.sdk.generated.models.VoipCallWithRelations get(String id, Consumer<GetQuery> options) {
+        return get(id, options, null);
     }
 
     /**
@@ -476,8 +476,8 @@ public final class CallsResource {
      *
      * Gets a VOIP call by ID with optional includes
      */
-    public eu.tillor.sdk.generated.models.VoipCallWithRelations getVoip(String id) {
-        return getVoip(id, null, null);
+    public eu.tillor.sdk.generated.models.VoipCallWithRelations get(String id) {
+        return get(id, null, null);
     }
 
     /**
@@ -486,7 +486,7 @@ public final class CallsResource {
      * Force a new transcription using the currently configured provider and model
      */
     public eu.tillor.sdk.generated.orgs.item.calls.item.retranscribe.RetranscribePostResponse retranscribe(String callId, RequestOptions request) {
-        return ctx.send(Ops.O167, new String[] {callId}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.calls.item.retranscribe.RetranscribeRequestBuilder(p, a), (b, c) -> b.post(rc -> c.accept(rc)), null, request);
+        return ctx.send(Ops.O170, new String[] {callId}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.calls.item.retranscribe.RetranscribeRequestBuilder(p, a), (b, c) -> b.post(rc -> c.accept(rc)), null, request);
     }
 
     /**
@@ -504,7 +504,7 @@ public final class CallsResource {
      * Force a new summary using the currently configured provider and model
      */
     public eu.tillor.sdk.generated.orgs.item.calls.item.resummarize.ResummarizePostResponse resummarize(String callId, RequestOptions request) {
-        return ctx.send(Ops.O168, new String[] {callId}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.calls.item.resummarize.ResummarizeRequestBuilder(p, a), (b, c) -> b.post(rc -> c.accept(rc)), null, request);
+        return ctx.send(Ops.O171, new String[] {callId}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.calls.item.resummarize.ResummarizeRequestBuilder(p, a), (b, c) -> b.post(rc -> c.accept(rc)), null, request);
     }
 
     /**
@@ -521,8 +521,8 @@ public final class CallsResource {
      *
      * Downloads the recording for a specific call
      */
-    public java.io.InputStream downloadRecording(String callId, RequestOptions request) {
-        return ctx.send(Ops.O169, new String[] {callId}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.calls.item.recording.RecordingRequestBuilder(p, a), (b, c) -> b.get(rc -> c.accept(rc)), null, request);
+    public java.io.InputStream getRecording(String callId, RequestOptions request) {
+        return ctx.send(Ops.O172, new String[] {callId}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.calls.item.recording.RecordingRequestBuilder(p, a), (b, c) -> b.get(rc -> c.accept(rc)), null, request);
     }
 
     /**
@@ -530,8 +530,8 @@ public final class CallsResource {
      *
      * Downloads the recording for a specific call
      */
-    public java.io.InputStream downloadRecording(String callId) {
-        return downloadRecording(callId, null);
+    public java.io.InputStream getRecording(String callId) {
+        return getRecording(callId, null);
     }
 
     /**
@@ -540,7 +540,7 @@ public final class CallsResource {
      * Sends organization details to the caller via SMS with a shortURL
      */
     public eu.tillor.sdk.generated.orgs.item.calls.item.sendorganizationdetails.SendOrganizationDetailsPostResponse sendOrganizationDetails(String callId, eu.tillor.sdk.generated.orgs.item.calls.item.sendorganizationdetails.SendOrganizationDetailsPostRequestBody body, RequestOptions request) {
-        return ctx.send(Ops.O170, new String[] {callId}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.calls.item.sendorganizationdetails.SendOrganizationDetailsRequestBuilder(p, a), (b, c) -> b.post(body, rc -> c.accept(rc)), null, request);
+        return ctx.send(Ops.O173, new String[] {callId}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.calls.item.sendorganizationdetails.SendOrganizationDetailsRequestBuilder(p, a), (b, c) -> b.post(body, rc -> c.accept(rc)), null, request);
     }
 
     /**

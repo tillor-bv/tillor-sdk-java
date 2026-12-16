@@ -14,6 +14,11 @@ public final class SignatureRequestsResource {
         this.ctx = ctx;
     }
 
+    /** The signers resource. */
+    public SignatureRequestsSignersResource signers() {
+        return ctx.resource("SignatureRequestsSignersResource", SignatureRequestsSignersResource::new);
+    }
+
     /** Query parameters of {@code signatureRequests.list}. Unset fields are not sent. */
     public static final class ListQuery implements eu.tillor.sdk.internal.TillorQuery {
         /**
@@ -360,7 +365,7 @@ public final class SignatureRequestsResource {
      * Lists signature requests with pagination, filtering (e.g. `customerId`, `status`), search on the title or customer name and sorting.
      */
     public eu.tillor.sdk.Page<eu.tillor.sdk.generated.models.SignatureRequestWithRelations> page(Consumer<ListQuery> options, RequestOptions request) {
-        return ctx.page(Ops.O426, new String[] {}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.signaturerequests.SignatureRequestsRequestBuilder(p, a), (b, c) -> b.get(rc -> c.accept(rc)), r -> r.getItems(), r -> r.getMeta(), ClientContext.query(new ListQuery(), options), request);
+        return ctx.page(Ops.O429, new String[] {}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.signaturerequests.SignatureRequestsRequestBuilder(p, a), (b, c) -> b.get(rc -> c.accept(rc)), r -> r.getItems(), r -> r.getMeta(), ClientContext.query(new ListQuery(), options), request);
     }
 
     /**
@@ -387,7 +392,7 @@ public final class SignatureRequestsResource {
      * Lists signature requests with pagination, filtering (e.g. `customerId`, `status`), search on the title or customer name and sorting.
      */
     public eu.tillor.sdk.PageIterable<eu.tillor.sdk.generated.models.SignatureRequestWithRelations> iterate(Consumer<ListQuery> options, RequestOptions request) {
-        return ctx.iterate(Ops.O426, new String[] {}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.signaturerequests.SignatureRequestsRequestBuilder(p, a), (b, c) -> b.get(rc -> c.accept(rc)), r -> r.getItems(), r -> r.getMeta(), ClientContext.query(new ListQuery(), options), request);
+        return ctx.iterate(Ops.O429, new String[] {}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.signaturerequests.SignatureRequestsRequestBuilder(p, a), (b, c) -> b.get(rc -> c.accept(rc)), r -> r.getItems(), r -> r.getMeta(), ClientContext.query(new ListQuery(), options), request);
     }
 
     /**
@@ -414,7 +419,7 @@ public final class SignatureRequestsResource {
      * Starts a draft signature request for a customer from an uploaded PDF (stored on the customer) or from one of the customer's PDF documents.
      */
     public eu.tillor.sdk.generated.models.SignatureRequest create(java.util.Map<String, ?> body, RequestOptions request) {
-        return ctx.send(Ops.O427, new String[] {}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.signaturerequests.SignatureRequestsRequestBuilder(p, a), (b, c) -> b.post(ClientContext.multipart(body), rc -> c.accept(rc)), null, request);
+        return ctx.send(Ops.O430, new String[] {}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.signaturerequests.SignatureRequestsRequestBuilder(p, a), (b, c) -> b.post(ClientContext.multipart(body), rc -> c.accept(rc)), null, request);
     }
 
     /**
@@ -470,7 +475,7 @@ public final class SignatureRequestsResource {
      * Returns one signature request, optionally with its customer, documents, signers or fields.
      */
     public eu.tillor.sdk.generated.models.SignatureRequestWithRelations get(String requestId, Consumer<GetQuery> options, RequestOptions request) {
-        return ctx.send(Ops.O428, new String[] {requestId}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.signaturerequests.item.WithRequestItemRequestBuilder(p, a), (b, c) -> b.get(rc -> c.accept(rc)), ClientContext.query(new GetQuery(), options), request);
+        return ctx.send(Ops.O431, new String[] {requestId}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.signaturerequests.item.WithRequestItemRequestBuilder(p, a), (b, c) -> b.get(rc -> c.accept(rc)), ClientContext.query(new GetQuery(), options), request);
     }
 
     /**
@@ -496,8 +501,8 @@ public final class SignatureRequestsResource {
      *
      * Deletes a draft that was never sent. The uploaded PDF stays on the customer. Sent requests are evidence: cancel them instead.
      */
-    public java.io.InputStream deleteDraft(String requestId, RequestOptions request) {
-        return ctx.send(Ops.O429, new String[] {requestId}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.signaturerequests.item.WithRequestItemRequestBuilder(p, a), (b, c) -> b.delete(rc -> c.accept(rc)), null, request);
+    public java.io.InputStream delete(String requestId, RequestOptions request) {
+        return ctx.send(Ops.O432, new String[] {requestId}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.signaturerequests.item.WithRequestItemRequestBuilder(p, a), (b, c) -> b.delete(rc -> c.accept(rc)), null, request);
     }
 
     /**
@@ -505,8 +510,8 @@ public final class SignatureRequestsResource {
      *
      * Deletes a draft that was never sent. The uploaded PDF stays on the customer. Sent requests are evidence: cancel them instead.
      */
-    public java.io.InputStream deleteDraft(String requestId) {
-        return deleteDraft(requestId, null);
+    public java.io.InputStream delete(String requestId) {
+        return delete(requestId, null);
     }
 
     /**
@@ -514,8 +519,8 @@ public final class SignatureRequestsResource {
      *
      * Replaces the title, message, expiry, signers (in signing order) and signature fields of a draft. Sent requests cannot be edited.
      */
-    public eu.tillor.sdk.generated.models.SignatureRequestWithCustomerAndFieldsAndSigners updateDraft(String requestId, eu.tillor.sdk.generated.orgs.item.signaturerequests.item.WithRequestPatchRequestBody body, RequestOptions request) {
-        return ctx.send(Ops.O430, new String[] {requestId}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.signaturerequests.item.WithRequestItemRequestBuilder(p, a), (b, c) -> b.patch(body, rc -> c.accept(rc)), null, request);
+    public eu.tillor.sdk.generated.models.SignatureRequestWithCustomerAndFieldsAndSigners update(String requestId, eu.tillor.sdk.generated.orgs.item.signaturerequests.item.WithRequestPatchRequestBody body, RequestOptions request) {
+        return ctx.send(Ops.O433, new String[] {requestId}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.signaturerequests.item.WithRequestItemRequestBuilder(p, a), (b, c) -> b.patch(body, rc -> c.accept(rc)), null, request);
     }
 
     /**
@@ -523,8 +528,8 @@ public final class SignatureRequestsResource {
      *
      * Replaces the title, message, expiry, signers (in signing order) and signature fields of a draft. Sent requests cannot be edited.
      */
-    public eu.tillor.sdk.generated.models.SignatureRequestWithCustomerAndFieldsAndSigners updateDraft(String requestId, eu.tillor.sdk.generated.orgs.item.signaturerequests.item.WithRequestPatchRequestBody body) {
-        return updateDraft(requestId, body, null);
+    public eu.tillor.sdk.generated.models.SignatureRequestWithCustomerAndFieldsAndSigners update(String requestId, eu.tillor.sdk.generated.orgs.item.signaturerequests.item.WithRequestPatchRequestBody body) {
+        return update(requestId, body, null);
     }
 
     /**
@@ -533,7 +538,7 @@ public final class SignatureRequestsResource {
      * Sends a draft: the first signer gets their signing link, the next ones follow in order as each signs.
      */
     public eu.tillor.sdk.generated.models.SignatureRequest send(String requestId, RequestOptions request) {
-        return ctx.send(Ops.O431, new String[] {requestId}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.signaturerequests.item.send.SendRequestBuilder(p, a), (b, c) -> b.post(rc -> c.accept(rc)), null, request);
+        return ctx.send(Ops.O434, new String[] {requestId}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.signaturerequests.item.send.SendRequestBuilder(p, a), (b, c) -> b.post(rc -> c.accept(rc)), null, request);
     }
 
     /**
@@ -551,7 +556,7 @@ public final class SignatureRequestsResource {
      * Takes a sent request back to the editor while nobody signed, or when the only signature is the current user's own. Every signer starts over and links already sent stop working.
      */
     public eu.tillor.sdk.generated.models.SignatureRequest revertToDraft(String requestId, RequestOptions request) {
-        return ctx.send(Ops.O432, new String[] {requestId}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.signaturerequests.item.reverttodraft.RevertToDraftRequestBuilder(p, a), (b, c) -> b.post(rc -> c.accept(rc)), null, request);
+        return ctx.send(Ops.O435, new String[] {requestId}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.signaturerequests.item.reverttodraft.RevertToDraftRequestBuilder(p, a), (b, c) -> b.post(rc -> c.accept(rc)), null, request);
     }
 
     /**
@@ -569,7 +574,7 @@ public final class SignatureRequestsResource {
      * Withdraws a request that has not completed; its signing links stop working.
      */
     public eu.tillor.sdk.generated.models.SignatureRequest cancel(String requestId, RequestOptions request) {
-        return ctx.send(Ops.O433, new String[] {requestId}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.signaturerequests.item.cancel.CancelRequestBuilder(p, a), (b, c) -> b.post(rc -> c.accept(rc)), null, request);
+        return ctx.send(Ops.O436, new String[] {requestId}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.signaturerequests.item.cancel.CancelRequestBuilder(p, a), (b, c) -> b.post(rc -> c.accept(rc)), null, request);
     }
 
     /**
@@ -579,59 +584,5 @@ public final class SignatureRequestsResource {
      */
     public eu.tillor.sdk.generated.models.SignatureRequest cancel(String requestId) {
         return cancel(requestId, null);
-    }
-
-    /**
-     * Remind Signer
-     *
-     * Sends the signer whose turn it is a new signing link; the previous link stops working.
-     */
-    public java.io.InputStream remindSigner(String signerId, RequestOptions request) {
-        return ctx.send(Ops.O434, new String[] {signerId}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.signaturerequests.signers.item.remind.RemindRequestBuilder(p, a), (b, c) -> b.post(rc -> c.accept(rc)), null, request);
-    }
-
-    /**
-     * Remind Signer
-     *
-     * Sends the signer whose turn it is a new signing link; the previous link stops working.
-     */
-    public java.io.InputStream remindSigner(String signerId) {
-        return remindSigner(signerId, null);
-    }
-
-    /**
-     * Send Signer to Tablet
-     *
-     * Opens the signing page of the signer whose turn it is on the on-site tablets of the organization. With `skipVerification` the staff member vouches for the signer's identity and no code is asked.
-     */
-    public java.io.InputStream sendSignerToTablet(String signerId, eu.tillor.sdk.generated.orgs.item.signaturerequests.signers.item.sendtotablet.SendToTabletPostRequestBody body, RequestOptions request) {
-        return ctx.send(Ops.O435, new String[] {signerId}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.signaturerequests.signers.item.sendtotablet.SendToTabletRequestBuilder(p, a), (b, c) -> b.post(body, rc -> c.accept(rc)), null, request);
-    }
-
-    /**
-     * Send Signer to Tablet
-     *
-     * Opens the signing page of the signer whose turn it is on the on-site tablets of the organization. With `skipVerification` the staff member vouches for the signer's identity and no code is asked.
-     */
-    public java.io.InputStream sendSignerToTablet(String signerId, eu.tillor.sdk.generated.orgs.item.signaturerequests.signers.item.sendtotablet.SendToTabletPostRequestBody body) {
-        return sendSignerToTablet(signerId, body, null);
-    }
-
-    /**
-     * Start Tablet Signing Session
-     *
-     * What the on-site tablet opens for a signer: their signing page, marked as on-site for the device user, plus the name to show. The signer still confirms with a verification code.
-     */
-    public eu.tillor.sdk.generated.orgs.item.signaturerequests.signers.item.tabletsession.TabletSessionPostResponse startTabletSigningSession(String signerId, RequestOptions request) {
-        return ctx.send(Ops.O436, new String[] {signerId}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.signaturerequests.signers.item.tabletsession.TabletSessionRequestBuilder(p, a), (b, c) -> b.post(rc -> c.accept(rc)), null, request);
-    }
-
-    /**
-     * Start Tablet Signing Session
-     *
-     * What the on-site tablet opens for a signer: their signing page, marked as on-site for the device user, plus the name to show. The signer still confirms with a verification code.
-     */
-    public eu.tillor.sdk.generated.orgs.item.signaturerequests.signers.item.tabletsession.TabletSessionPostResponse startTabletSigningSession(String signerId) {
-        return startTabletSigningSession(signerId, null);
     }
 }

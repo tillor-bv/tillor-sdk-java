@@ -19,8 +19,8 @@ public final class AccessControllersResource {
      *
      * Creates SYSTEM controller operations (CBLADALL) for each active Koole KC80 whose access method types include NFC or QR_CODE, then pings the connector via operation-sync MQTT to claim and execute them immediately (no full access-control sync).
      */
-    public eu.tillor.sdk.generated.orgs.item.accesscontrollers.clearapblist.ClearApbListPostResponse clearApbListOn(eu.tillor.sdk.generated.orgs.item.accesscontrollers.clearapblist.ClearApbListPostRequestBody body, RequestOptions request) {
-        return ctx.send(Ops.O523, new String[] {}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.accesscontrollers.clearapblist.ClearApbListRequestBuilder(p, a), (b, c) -> b.post(body, rc -> c.accept(rc)), null, request);
+    public eu.tillor.sdk.generated.orgs.item.accesscontrollers.clearapblist.ClearApbListPostResponse clearApbList(eu.tillor.sdk.generated.orgs.item.accesscontrollers.clearapblist.ClearApbListPostRequestBody body, RequestOptions request) {
+        return ctx.send(Ops.O526, new String[] {}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.accesscontrollers.clearapblist.ClearApbListRequestBuilder(p, a), (b, c) -> b.post(body, rc -> c.accept(rc)), null, request);
     }
 
     /**
@@ -28,8 +28,8 @@ public final class AccessControllersResource {
      *
      * Creates SYSTEM controller operations (CBLADALL) for each active Koole KC80 whose access method types include NFC or QR_CODE, then pings the connector via operation-sync MQTT to claim and execute them immediately (no full access-control sync).
      */
-    public eu.tillor.sdk.generated.orgs.item.accesscontrollers.clearapblist.ClearApbListPostResponse clearApbListOn(eu.tillor.sdk.generated.orgs.item.accesscontrollers.clearapblist.ClearApbListPostRequestBody body) {
-        return clearApbListOn(body, null);
+    public eu.tillor.sdk.generated.orgs.item.accesscontrollers.clearapblist.ClearApbListPostResponse clearApbList(eu.tillor.sdk.generated.orgs.item.accesscontrollers.clearapblist.ClearApbListPostRequestBody body) {
+        return clearApbList(body, null);
     }
 
     /** Query parameters of {@code accessControllers.list}. Unset fields are not sent. */
@@ -241,7 +241,7 @@ public final class AccessControllersResource {
      * List Access Controllers
      */
     public eu.tillor.sdk.Page<eu.tillor.sdk.generated.models.AccessControllerWithRelations> page(Consumer<ListQuery> options, RequestOptions request) {
-        return ctx.page(Ops.O524, new String[] {}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.accesscontrollers.AccessControllersRequestBuilder(p, a), (b, c) -> b.get(rc -> c.accept(rc)), r -> r.getItems(), r -> r.getMeta(), ClientContext.query(new ListQuery(), options), request);
+        return ctx.page(Ops.O527, new String[] {}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.accesscontrollers.AccessControllersRequestBuilder(p, a), (b, c) -> b.get(rc -> c.accept(rc)), r -> r.getItems(), r -> r.getMeta(), ClientContext.query(new ListQuery(), options), request);
     }
 
     /**
@@ -262,7 +262,7 @@ public final class AccessControllersResource {
      * List Access Controllers
      */
     public eu.tillor.sdk.PageIterable<eu.tillor.sdk.generated.models.AccessControllerWithRelations> iterate(Consumer<ListQuery> options, RequestOptions request) {
-        return ctx.iterate(Ops.O524, new String[] {}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.accesscontrollers.AccessControllersRequestBuilder(p, a), (b, c) -> b.get(rc -> c.accept(rc)), r -> r.getItems(), r -> r.getMeta(), ClientContext.query(new ListQuery(), options), request);
+        return ctx.iterate(Ops.O527, new String[] {}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.accesscontrollers.AccessControllersRequestBuilder(p, a), (b, c) -> b.get(rc -> c.accept(rc)), r -> r.getItems(), r -> r.getMeta(), ClientContext.query(new ListQuery(), options), request);
     }
 
     /**
@@ -285,7 +285,7 @@ public final class AccessControllersResource {
      * Creates an access controller (for example a KC80). Optional accessPointLinks attach entrance/exit points.
      */
     public eu.tillor.sdk.generated.models.AccessController create(eu.tillor.sdk.generated.orgs.item.accesscontrollers.AccessControllersPostRequestBody body, RequestOptions request) {
-        return ctx.send(Ops.O525, new String[] {}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.accesscontrollers.AccessControllersRequestBuilder(p, a), (b, c) -> b.post(body, rc -> c.accept(rc)), null, request);
+        return ctx.send(Ops.O528, new String[] {}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.accesscontrollers.AccessControllersRequestBuilder(p, a), (b, c) -> b.post(body, rc -> c.accept(rc)), null, request);
     }
 
     /**
@@ -336,7 +336,7 @@ public final class AccessControllersResource {
      * Get Access Controller
      */
     public eu.tillor.sdk.generated.models.AccessControllerWithRelations get(String id, Consumer<GetQuery> options, RequestOptions request) {
-        return ctx.send(Ops.O526, new String[] {id}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.accesscontrollers.item.AccessControllersItemRequestBuilder(p, a), (b, c) -> b.get(rc -> c.accept(rc)), ClientContext.query(new GetQuery(), options), request);
+        return ctx.send(Ops.O529, new String[] {id}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.accesscontrollers.item.AccessControllersItemRequestBuilder(p, a), (b, c) -> b.get(rc -> c.accept(rc)), ClientContext.query(new GetQuery(), options), request);
     }
 
     /**
@@ -359,7 +359,7 @@ public final class AccessControllersResource {
      * Deletes an access controller and its access-point links.
      */
     public eu.tillor.sdk.generated.models.AccessController delete(String id, RequestOptions request) {
-        return ctx.send(Ops.O527, new String[] {id}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.accesscontrollers.item.AccessControllersItemRequestBuilder(p, a), (b, c) -> b.delete(rc -> c.accept(rc)), null, request);
+        return ctx.send(Ops.O530, new String[] {id}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.accesscontrollers.item.AccessControllersItemRequestBuilder(p, a), (b, c) -> b.delete(rc -> c.accept(rc)), null, request);
     }
 
     /**
@@ -377,7 +377,7 @@ public final class AccessControllersResource {
      * Updates an access controller. When accessPointLinks is sent, it replaces the existing links.
      */
     public eu.tillor.sdk.generated.models.AccessController update(String id, eu.tillor.sdk.generated.orgs.item.accesscontrollers.item.AccessControllersPatchRequestBody body, RequestOptions request) {
-        return ctx.send(Ops.O528, new String[] {id}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.accesscontrollers.item.AccessControllersItemRequestBuilder(p, a), (b, c) -> b.patch(body, rc -> c.accept(rc)), null, request);
+        return ctx.send(Ops.O531, new String[] {id}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.accesscontrollers.item.AccessControllersItemRequestBuilder(p, a), (b, c) -> b.patch(body, rc -> c.accept(rc)), null, request);
     }
 
     /**

@@ -440,7 +440,7 @@ public final class MandateAgreementsResource {
      * Lists mandate agreements with pagination, filtering (e.g. `customerId`, `status`) and sorting.
      */
     public eu.tillor.sdk.Page<eu.tillor.sdk.generated.models.MandateAgreementWithCustomerAndMandateAndSignedDocument> page(Consumer<ListQuery> options, RequestOptions request) {
-        return ctx.page(Ops.O463, new String[] {}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.mandateagreements.MandateAgreementsRequestBuilder(p, a), (b, c) -> b.get(rc -> c.accept(rc)), r -> r.getItems(), r -> r.getMeta(), ClientContext.query(new ListQuery(), options), request);
+        return ctx.page(Ops.O466, new String[] {}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.mandateagreements.MandateAgreementsRequestBuilder(p, a), (b, c) -> b.get(rc -> c.accept(rc)), r -> r.getItems(), r -> r.getMeta(), ClientContext.query(new ListQuery(), options), request);
     }
 
     /**
@@ -467,7 +467,7 @@ public final class MandateAgreementsResource {
      * Lists mandate agreements with pagination, filtering (e.g. `customerId`, `status`) and sorting.
      */
     public eu.tillor.sdk.PageIterable<eu.tillor.sdk.generated.models.MandateAgreementWithCustomerAndMandateAndSignedDocument> iterate(Consumer<ListQuery> options, RequestOptions request) {
-        return ctx.iterate(Ops.O463, new String[] {}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.mandateagreements.MandateAgreementsRequestBuilder(p, a), (b, c) -> b.get(rc -> c.accept(rc)), r -> r.getItems(), r -> r.getMeta(), ClientContext.query(new ListQuery(), options), request);
+        return ctx.iterate(Ops.O466, new String[] {}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.mandateagreements.MandateAgreementsRequestBuilder(p, a), (b, c) -> b.get(rc -> c.accept(rc)), r -> r.getItems(), r -> r.getMeta(), ClientContext.query(new ListQuery(), options), request);
     }
 
     /**
@@ -494,7 +494,7 @@ public final class MandateAgreementsResource {
      * Generates a SEPA mandate for the customer (IBAN optional) and sends it to sign: by email link, or on the reception iPad. The provider mandate is created once it is signed. Signed agreements are legal evidence, so there is no update or delete; use cancel or revoke.
      */
     public eu.tillor.sdk.generated.models.MandateAgreement create(eu.tillor.sdk.generated.orgs.item.mandateagreements.MandateAgreementsPostRequestBody body, RequestOptions request) {
-        return ctx.send(Ops.O464, new String[] {}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.mandateagreements.MandateAgreementsRequestBuilder(p, a), (b, c) -> b.post(body, rc -> c.accept(rc)), null, request);
+        return ctx.send(Ops.O467, new String[] {}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.mandateagreements.MandateAgreementsRequestBuilder(p, a), (b, c) -> b.post(body, rc -> c.accept(rc)), null, request);
     }
 
     /**
@@ -546,7 +546,7 @@ public final class MandateAgreementsResource {
      * Returns one mandate agreement, optionally with its customer, mandate or document.
      */
     public eu.tillor.sdk.generated.models.MandateAgreementWithCustomerAndMandateAndSignedDocument get(String id, Consumer<GetQuery> options, RequestOptions request) {
-        return ctx.send(Ops.O465, new String[] {id}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.mandateagreements.item.AgreementItemRequestBuilder(p, a), (b, c) -> b.get(rc -> c.accept(rc)), ClientContext.query(new GetQuery(), options), request);
+        return ctx.send(Ops.O468, new String[] {id}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.mandateagreements.item.AgreementItemRequestBuilder(p, a), (b, c) -> b.get(rc -> c.accept(rc)), ClientContext.query(new GetQuery(), options), request);
     }
 
     /**
@@ -573,7 +573,7 @@ public final class MandateAgreementsResource {
      * Issues a fresh signing link for an agreement that is still unsigned or expired.
      */
     public eu.tillor.sdk.generated.models.MandateAgreement resend(String agreementId, RequestOptions request) {
-        return ctx.send(Ops.O466, new String[] {agreementId}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.mandateagreements.item.resend.ResendRequestBuilder(p, a), (b, c) -> b.post(rc -> c.accept(rc)), null, request);
+        return ctx.send(Ops.O469, new String[] {agreementId}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.mandateagreements.item.resend.ResendRequestBuilder(p, a), (b, c) -> b.post(rc -> c.accept(rc)), null, request);
     }
 
     /**
@@ -591,7 +591,7 @@ public final class MandateAgreementsResource {
      * Emails another signing reminder for an agreement that is still waiting, without extending the expiry date.
      */
     public eu.tillor.sdk.generated.models.MandateAgreement sendReminder(String agreementId, RequestOptions request) {
-        return ctx.send(Ops.O467, new String[] {agreementId}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.mandateagreements.item.remind.RemindRequestBuilder(p, a), (b, c) -> b.post(rc -> c.accept(rc)), null, request);
+        return ctx.send(Ops.O470, new String[] {agreementId}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.mandateagreements.item.remind.RemindRequestBuilder(p, a), (b, c) -> b.post(rc -> c.accept(rc)), null, request);
     }
 
     /**
@@ -609,7 +609,7 @@ public final class MandateAgreementsResource {
      * Withdraws a mandate request the customer has not signed.
      */
     public eu.tillor.sdk.generated.models.MandateAgreement cancel(String agreementId, RequestOptions request) {
-        return ctx.send(Ops.O468, new String[] {agreementId}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.mandateagreements.item.cancel.CancelRequestBuilder(p, a), (b, c) -> b.post(rc -> c.accept(rc)), null, request);
+        return ctx.send(Ops.O471, new String[] {agreementId}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.mandateagreements.item.cancel.CancelRequestBuilder(p, a), (b, c) -> b.post(rc -> c.accept(rc)), null, request);
     }
 
     /**
@@ -627,7 +627,7 @@ public final class MandateAgreementsResource {
      * Revokes the active mandate behind a signed agreement at the provider. The agreement keeps its signed document (archived) and the customer is notified.
      */
     public eu.tillor.sdk.generated.models.MandateAgreement revoke(String agreementId, RequestOptions request) {
-        return ctx.send(Ops.O469, new String[] {agreementId}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.mandateagreements.item.revoke.RevokeRequestBuilder(p, a), (b, c) -> b.post(rc -> c.accept(rc)), null, request);
+        return ctx.send(Ops.O472, new String[] {agreementId}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.mandateagreements.item.revoke.RevokeRequestBuilder(p, a), (b, c) -> b.post(rc -> c.accept(rc)), null, request);
     }
 
     /**
@@ -645,7 +645,7 @@ public final class MandateAgreementsResource {
      * Returns a link to the signed mandate PDF, or null while it is unsigned.
      */
     public eu.tillor.sdk.generated.orgs.item.mandateagreements.item.signeddocumenturl.SignedDocumentUrlGetResponse getSignedDocumentUrl(String agreementId, RequestOptions request) {
-        return ctx.send(Ops.O470, new String[] {agreementId}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.mandateagreements.item.signeddocumenturl.SignedDocumentUrlRequestBuilder(p, a), (b, c) -> b.get(rc -> c.accept(rc)), null, request);
+        return ctx.send(Ops.O473, new String[] {agreementId}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.mandateagreements.item.signeddocumenturl.SignedDocumentUrlRequestBuilder(p, a), (b, c) -> b.get(rc -> c.accept(rc)), null, request);
     }
 
     /**
@@ -662,8 +662,8 @@ public final class MandateAgreementsResource {
      *
      * Whether a reception iPad (Tillor app) of this organization is online, so mandates can be signed there.
      */
-    public eu.tillor.sdk.generated.orgs.item.mandateagreements.signingdevice.SigningDeviceGetResponse signingDeviceAvailable(RequestOptions request) {
-        return ctx.send(Ops.O471, new String[] {}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.mandateagreements.signingdevice.SigningDeviceRequestBuilder(p, a), (b, c) -> b.get(rc -> c.accept(rc)), null, request);
+    public eu.tillor.sdk.generated.orgs.item.mandateagreements.signingdevice.SigningDeviceGetResponse getSigningDeviceAvailability(RequestOptions request) {
+        return ctx.send(Ops.O474, new String[] {}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.mandateagreements.signingdevice.SigningDeviceRequestBuilder(p, a), (b, c) -> b.get(rc -> c.accept(rc)), null, request);
     }
 
     /**
@@ -671,8 +671,8 @@ public final class MandateAgreementsResource {
      *
      * Whether a reception iPad (Tillor app) of this organization is online, so mandates can be signed there.
      */
-    public eu.tillor.sdk.generated.orgs.item.mandateagreements.signingdevice.SigningDeviceGetResponse signingDeviceAvailable() {
-        return signingDeviceAvailable(null);
+    public eu.tillor.sdk.generated.orgs.item.mandateagreements.signingdevice.SigningDeviceGetResponse getSigningDeviceAvailability() {
+        return getSigningDeviceAvailability(null);
     }
 
     /**
@@ -681,7 +681,7 @@ public final class MandateAgreementsResource {
      * Shows an unsigned mandate on the reception iPad so the customer signs it there.
      */
     public java.io.InputStream sendToDevice(String agreementId, RequestOptions request) {
-        return ctx.send(Ops.O472, new String[] {agreementId}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.mandateagreements.item.sendtodevice.SendToDeviceRequestBuilder(p, a), (b, c) -> b.post(rc -> c.accept(rc)), null, request);
+        return ctx.send(Ops.O475, new String[] {agreementId}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.mandateagreements.item.sendtodevice.SendToDeviceRequestBuilder(p, a), (b, c) -> b.post(rc -> c.accept(rc)), null, request);
     }
 
     /**
@@ -699,7 +699,7 @@ public final class MandateAgreementsResource {
      * What the reception iPad shows while a customer signs: mandate details, creditor, masked IBAN, first-payment methods and the SMS code state.
      */
     public eu.tillor.sdk.generated.orgs.item.mandateagreements.item.device.DeviceGetResponse getForDevice(String agreementId, RequestOptions request) {
-        return ctx.send(Ops.O473, new String[] {agreementId}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.mandateagreements.item.device.DeviceRequestBuilder(p, a), (b, c) -> b.get(rc -> c.accept(rc)), null, request);
+        return ctx.send(Ops.O476, new String[] {agreementId}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.mandateagreements.item.device.DeviceRequestBuilder(p, a), (b, c) -> b.get(rc -> c.accept(rc)), null, request);
     }
 
     /**
@@ -717,7 +717,7 @@ public final class MandateAgreementsResource {
      * Texts the customer the code that confirms an IBAN mandate signed on the iPad.
      */
     public eu.tillor.sdk.generated.orgs.item.mandateagreements.item.device.verificationcode.VerificationCodePostResponse sendDeviceVerificationCode(String agreementId, RequestOptions request) {
-        return ctx.send(Ops.O474, new String[] {agreementId}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.mandateagreements.item.device.verificationcode.VerificationCodeRequestBuilder(p, a), (b, c) -> b.post(rc -> c.accept(rc)), null, request);
+        return ctx.send(Ops.O477, new String[] {agreementId}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.mandateagreements.item.device.verificationcode.VerificationCodeRequestBuilder(p, a), (b, c) -> b.post(rc -> c.accept(rc)), null, request);
     }
 
     /**
@@ -735,7 +735,7 @@ public final class MandateAgreementsResource {
      * Signs an IBAN mandate on the reception iPad with the SMS code and the drawn signature; the signed PDF records the device user.
      */
     public eu.tillor.sdk.generated.orgs.item.mandateagreements.item.device.sign.SignPostResponse signOnDevice(String agreementId, eu.tillor.sdk.generated.orgs.item.mandateagreements.item.device.sign.SignPostRequestBody body, RequestOptions request) {
-        return ctx.send(Ops.O475, new String[] {agreementId}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.mandateagreements.item.device.sign.SignRequestBuilder(p, a), (b, c) -> b.post(body, rc -> c.accept(rc)), null, request);
+        return ctx.send(Ops.O478, new String[] {agreementId}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.mandateagreements.item.device.sign.SignRequestBuilder(p, a), (b, c) -> b.post(body, rc -> c.accept(rc)), null, request);
     }
 
     /**
@@ -753,7 +753,7 @@ public final class MandateAgreementsResource {
      * Signs the mandate on the reception iPad (unless already signed) and starts the first payment; the response always carries a QR the customer scans to pay on their phone.
      */
     public eu.tillor.sdk.generated.orgs.item.mandateagreements.item.device.checkout.CheckoutPostResponse startDeviceCheckout(String agreementId, eu.tillor.sdk.generated.orgs.item.mandateagreements.item.device.checkout.CheckoutPostRequestBody body, RequestOptions request) {
-        return ctx.send(Ops.O476, new String[] {agreementId}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.mandateagreements.item.device.checkout.CheckoutRequestBuilder(p, a), (b, c) -> b.post(body, rc -> c.accept(rc)), null, request);
+        return ctx.send(Ops.O479, new String[] {agreementId}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.mandateagreements.item.device.checkout.CheckoutRequestBuilder(p, a), (b, c) -> b.post(body, rc -> c.accept(rc)), null, request);
     }
 
     /**
@@ -771,7 +771,7 @@ public final class MandateAgreementsResource {
      * Where a first payment started from the reception iPad stands.
      */
     public eu.tillor.sdk.generated.orgs.item.mandateagreements.item.device.checkout.item.WithPaymentGetResponse getDeviceCheckoutState(String agreementId, String paymentId, RequestOptions request) {
-        return ctx.send(Ops.O477, new String[] {agreementId, paymentId}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.mandateagreements.item.device.checkout.item.WithPaymentItemRequestBuilder(p, a), (b, c) -> b.get(rc -> c.accept(rc)), null, request);
+        return ctx.send(Ops.O480, new String[] {agreementId, paymentId}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.mandateagreements.item.device.checkout.item.WithPaymentItemRequestBuilder(p, a), (b, c) -> b.get(rc -> c.accept(rc)), null, request);
     }
 
     /**

@@ -327,7 +327,7 @@ public final class ControllersResource {
      * Lists controllers with pagination, filtering, and sorting.
      */
     public eu.tillor.sdk.Page<eu.tillor.sdk.generated.models.ControllerWithRelations> page(Consumer<ListQuery> options, RequestOptions request) {
-        return ctx.page(Ops.O319, new String[] {}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.controllers.ControllersRequestBuilder(p, a), (b, c) -> b.get(rc -> c.accept(rc)), r -> r.getItems(), r -> r.getMeta(), ClientContext.query(new ListQuery(), options), request);
+        return ctx.page(Ops.O322, new String[] {}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.controllers.ControllersRequestBuilder(p, a), (b, c) -> b.get(rc -> c.accept(rc)), r -> r.getItems(), r -> r.getMeta(), ClientContext.query(new ListQuery(), options), request);
     }
 
     /**
@@ -354,7 +354,7 @@ public final class ControllersResource {
      * Lists controllers with pagination, filtering, and sorting.
      */
     public eu.tillor.sdk.PageIterable<eu.tillor.sdk.generated.models.ControllerWithRelations> iterate(Consumer<ListQuery> options, RequestOptions request) {
-        return ctx.iterate(Ops.O319, new String[] {}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.controllers.ControllersRequestBuilder(p, a), (b, c) -> b.get(rc -> c.accept(rc)), r -> r.getItems(), r -> r.getMeta(), ClientContext.query(new ListQuery(), options), request);
+        return ctx.iterate(Ops.O322, new String[] {}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.controllers.ControllersRequestBuilder(p, a), (b, c) -> b.get(rc -> c.accept(rc)), r -> r.getItems(), r -> r.getMeta(), ClientContext.query(new ListQuery(), options), request);
     }
 
     /**
@@ -419,7 +419,7 @@ public final class ControllersResource {
      * Gets a controller by its ID. Use include parameter to include relations like controllerGroup, settings.
      */
     public eu.tillor.sdk.generated.models.ControllerWithRelations get(String id, Consumer<GetQuery> options, RequestOptions request) {
-        return ctx.send(Ops.O320, new String[] {id}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.controllers.item.ControllersItemRequestBuilder(p, a), (b, c) -> b.get(rc -> c.accept(rc)), ClientContext.query(new GetQuery(), options), request);
+        return ctx.send(Ops.O323, new String[] {id}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.controllers.item.ControllersItemRequestBuilder(p, a), (b, c) -> b.get(rc -> c.accept(rc)), ClientContext.query(new GetQuery(), options), request);
     }
 
     /**
@@ -446,7 +446,7 @@ public final class ControllersResource {
      * Updates a controller's properties. settings.targetVersion is only applied for super admins.
      */
     public eu.tillor.sdk.generated.orgs.item.controllers.item.ControllersPutResponse update(String id, eu.tillor.sdk.generated.orgs.item.controllers.item.ControllersPutRequestBody body, RequestOptions request) {
-        return ctx.send(Ops.O321, new String[] {id}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.controllers.item.ControllersItemRequestBuilder(p, a), (b, c) -> b.put(body, rc -> c.accept(rc)), null, request);
+        return ctx.send(Ops.O324, new String[] {id}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.controllers.item.ControllersItemRequestBuilder(p, a), (b, c) -> b.put(body, rc -> c.accept(rc)), null, request);
     }
 
     /**
@@ -464,7 +464,7 @@ public final class ControllersResource {
      * Deletes a controller. The controller can request adoption again to be re-added.
      */
     public eu.tillor.sdk.generated.orgs.item.controllers.item.ControllersDeleteResponse delete(String id, RequestOptions request) {
-        return ctx.send(Ops.O322, new String[] {id}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.controllers.item.ControllersItemRequestBuilder(p, a), (b, c) -> b.delete(rc -> c.accept(rc)), null, request);
+        return ctx.send(Ops.O325, new String[] {id}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.controllers.item.ControllersItemRequestBuilder(p, a), (b, c) -> b.delete(rc -> c.accept(rc)), null, request);
     }
 
     /**

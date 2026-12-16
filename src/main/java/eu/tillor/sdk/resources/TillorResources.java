@@ -26,11 +26,6 @@ public abstract class TillorResources {
         return ctx.resource("OrganizationProfileResource", OrganizationProfileResource::new);
     }
 
-    /** The organizationUsers resource. */
-    public OrganizationUsersResource organizationUsers() {
-        return ctx.resource("OrganizationUsersResource", OrganizationUsersResource::new);
-    }
-
     /** The account resource. */
     public AccountResource account() {
         return ctx.resource("AccountResource", AccountResource::new);
@@ -136,11 +131,6 @@ public abstract class TillorResources {
         return ctx.resource("CustomerNfcTagsResource", CustomerNfcTagsResource::new);
     }
 
-    /** The nfcTagAssign resource. */
-    public NfcTagAssignResource nfcTagAssign() {
-        return ctx.resource("NfcTagAssignResource", NfcTagAssignResource::new);
-    }
-
     /** The nfcTagTransactions resource. */
     public NfcTagTransactionsResource nfcTagTransactions() {
         return ctx.resource("NfcTagTransactionsResource", NfcTagTransactionsResource::new);
@@ -216,11 +206,6 @@ public abstract class TillorResources {
         return ctx.resource("MetersResource", MetersResource::new);
     }
 
-    /** The meterAssign resource. */
-    public MeterAssignResource meterAssign() {
-        return ctx.resource("MeterAssignResource", MeterAssignResource::new);
-    }
-
     /** The integrationAlarms resource. */
     public IntegrationAlarmsResource integrationAlarms() {
         return ctx.resource("IntegrationAlarmsResource", IntegrationAlarmsResource::new);
@@ -229,11 +214,6 @@ public abstract class TillorResources {
     /** The consumption resource. */
     public ConsumptionResource consumption() {
         return ctx.resource("ConsumptionResource", ConsumptionResource::new);
-    }
-
-    /** The customerMeters resource. */
-    public CustomerMetersResource customerMeters() {
-        return ctx.resource("CustomerMetersResource", CustomerMetersResource::new);
     }
 
     /** The occupations resource. */
@@ -319,11 +299,6 @@ public abstract class TillorResources {
     /** The reservationGroups resource. */
     public ReservationGroupsResource reservationGroups() {
         return ctx.resource("ReservationGroupsResource", ReservationGroupsResource::new);
-    }
-
-    /** The reservationGroupStays resource. */
-    public ReservationGroupStaysResource reservationGroupStays() {
-        return ctx.resource("ReservationGroupStaysResource", ReservationGroupStaysResource::new);
     }
 
     /** The holidays resource. */
@@ -419,11 +394,6 @@ public abstract class TillorResources {
     /** The identityDocumentScans resource. */
     public IdentityDocumentScansResource identityDocumentScans() {
         return ctx.resource("IdentityDocumentScansResource", IdentityDocumentScansResource::new);
-    }
-
-    /** The identityDocumentScanRaster resource. */
-    public IdentityDocumentScanRasterResource identityDocumentScanRaster() {
-        return ctx.resource("IdentityDocumentScanRasterResource", IdentityDocumentScanRasterResource::new);
     }
 
     /** The identityDocumentReader resource. */
@@ -564,11 +534,6 @@ public abstract class TillorResources {
     /** The emailNotificationDeliveries resource. */
     public EmailNotificationDeliveriesResource emailNotificationDeliveries() {
         return ctx.resource("EmailNotificationDeliveriesResource", EmailNotificationDeliveriesResource::new);
-    }
-
-    /** The emailNotificationDeliveryAttachments resource. */
-    public EmailNotificationDeliveryAttachmentsResource emailNotificationDeliveryAttachments() {
-        return ctx.resource("EmailNotificationDeliveryAttachmentsResource", EmailNotificationDeliveryAttachmentsResource::new);
     }
 
     /** The smsNotificationDeliveries resource. */

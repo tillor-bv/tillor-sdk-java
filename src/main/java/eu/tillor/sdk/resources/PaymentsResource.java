@@ -20,7 +20,7 @@ public final class PaymentsResource {
      * Payment methods the provider is currently reporting problems with. Returns an empty list when the provider status source is unavailable.
      */
     public java.util.List<eu.tillor.sdk.generated.orgs.item.payments.methodstatuses.MethodStatuses> listMethodStatuses(RequestOptions request) {
-        return ctx.send(Ops.O438, new String[] {}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.payments.methodstatuses.MethodStatusesRequestBuilder(p, a), (b, c) -> b.get(rc -> c.accept(rc)), null, request);
+        return ctx.send(Ops.O441, new String[] {}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.payments.methodstatuses.MethodStatusesRequestBuilder(p, a), (b, c) -> b.get(rc -> c.accept(rc)), null, request);
     }
 
     /**
@@ -38,7 +38,7 @@ public final class PaymentsResource {
      * Generates an in-memory PDF with organization header, payment details, and bank transfer evidence when available.
      */
     public java.io.InputStream getPdf(String id, RequestOptions request) {
-        return ctx.send(Ops.O439, new String[] {id}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.payments.item.pdf.PdfRequestBuilder(p, a), (b, c) -> b.get(rc -> c.accept(rc)), null, request);
+        return ctx.send(Ops.O442, new String[] {id}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.payments.item.pdf.PdfRequestBuilder(p, a), (b, c) -> b.get(rc -> c.accept(rc)), null, request);
     }
 
     /**
@@ -56,7 +56,7 @@ public final class PaymentsResource {
      * Generates the payment evidence PDF and sends it to iPad devices.
      */
     public eu.tillor.sdk.generated.orgs.item.payments.item.sendpdftoipad.SendPdfToIpadPostResponse sendPdfToIpad(String id, RequestOptions request) {
-        return ctx.send(Ops.O440, new String[] {id}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.payments.item.sendpdftoipad.SendPdfToIpadRequestBuilder(p, a), (b, c) -> b.post(rc -> c.accept(rc)), null, request);
+        return ctx.send(Ops.O443, new String[] {id}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.payments.item.sendpdftoipad.SendPdfToIpadRequestBuilder(p, a), (b, c) -> b.post(rc -> c.accept(rc)), null, request);
     }
 
     /**
@@ -74,7 +74,7 @@ public final class PaymentsResource {
      * Emails the customer that their bank transfer was matched to the invoice by hand and asks them to use the invoice's structured communication next time. The payment must be a bank transfer linked to a booked invoice (not a credit note) whose customer has an email address and which has a structured communication.
      */
     public java.io.InputStream sendManualBankTransferReminder(String id, RequestOptions request) {
-        return ctx.send(Ops.O441, new String[] {id}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.payments.item.sendmanualbanktransferreminder.SendManualBankTransferReminderRequestBuilder(p, a), (b, c) -> b.post(rc -> c.accept(rc)), null, request);
+        return ctx.send(Ops.O444, new String[] {id}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.payments.item.sendmanualbanktransferreminder.SendManualBankTransferReminderRequestBuilder(p, a), (b, c) -> b.post(rc -> c.accept(rc)), null, request);
     }
 
     /**
@@ -682,7 +682,7 @@ public final class PaymentsResource {
      * Lists payments with filtering, sorting, pagination, optional includes, and relation-exists filters (`has{Relation}` style). Search matches Tillor payment IDs, references, descriptions, customers, and invoices. Use `cardFingerprint` for an exact match on Mollie `channelInfo.details.cardFingerprint`, `maskedNumber` for an exact match on `channelInfo.details.maskedNumber` or `cardMaskedNumber`, or pass the same values via `search`. Json path filters such as `channelInfo.details.maskedNumber` are also supported.
      */
     public eu.tillor.sdk.Page<eu.tillor.sdk.generated.models.PaymentWithRelations> page(Consumer<ListQuery> options, RequestOptions request) {
-        return ctx.page(Ops.O442, new String[] {}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.payments.PaymentsRequestBuilder(p, a), (b, c) -> b.get(rc -> c.accept(rc)), r -> r.getItems(), r -> r.getMeta(), ClientContext.query(new ListQuery(), options), request);
+        return ctx.page(Ops.O445, new String[] {}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.payments.PaymentsRequestBuilder(p, a), (b, c) -> b.get(rc -> c.accept(rc)), r -> r.getItems(), r -> r.getMeta(), ClientContext.query(new ListQuery(), options), request);
     }
 
     /**
@@ -709,7 +709,7 @@ public final class PaymentsResource {
      * Lists payments with filtering, sorting, pagination, optional includes, and relation-exists filters (`has{Relation}` style). Search matches Tillor payment IDs, references, descriptions, customers, and invoices. Use `cardFingerprint` for an exact match on Mollie `channelInfo.details.cardFingerprint`, `maskedNumber` for an exact match on `channelInfo.details.maskedNumber` or `cardMaskedNumber`, or pass the same values via `search`. Json path filters such as `channelInfo.details.maskedNumber` are also supported.
      */
     public eu.tillor.sdk.PageIterable<eu.tillor.sdk.generated.models.PaymentWithRelations> iterate(Consumer<ListQuery> options, RequestOptions request) {
-        return ctx.iterate(Ops.O442, new String[] {}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.payments.PaymentsRequestBuilder(p, a), (b, c) -> b.get(rc -> c.accept(rc)), r -> r.getItems(), r -> r.getMeta(), ClientContext.query(new ListQuery(), options), request);
+        return ctx.iterate(Ops.O445, new String[] {}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.payments.PaymentsRequestBuilder(p, a), (b, c) -> b.get(rc -> c.accept(rc)), r -> r.getItems(), r -> r.getMeta(), ClientContext.query(new ListQuery(), options), request);
     }
 
     /**
@@ -780,7 +780,7 @@ public final class PaymentsResource {
      * Returns a single payment by ID with optional relation includes (e.g. customer, invoice).
      */
     public eu.tillor.sdk.generated.models.PaymentWithRelations get(String id, Consumer<GetQuery> options, RequestOptions request) {
-        return ctx.send(Ops.O443, new String[] {id}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.payments.item.ItemRequestBuilder(p, a), (b, c) -> b.get(rc -> c.accept(rc)), ClientContext.query(new GetQuery(), options), request);
+        return ctx.send(Ops.O446, new String[] {id}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.payments.item.ItemRequestBuilder(p, a), (b, c) -> b.get(rc -> c.accept(rc)), ClientContext.query(new GetQuery(), options), request);
     }
 
     /**
@@ -822,7 +822,7 @@ public final class PaymentsResource {
      * Builds an EPC QR code that pays a booked credit note of the same customer back to the IBAN of this bank transfer. The structured communication is the credit note's, so the outgoing transfer can be matched when the bank syncs it.
      */
     public eu.tillor.sdk.generated.orgs.item.payments.item.creditrefundepcqr.CreditRefundEpcQrGetResponse getCreditRefundEpcQr(String paymentId, Consumer<GetCreditRefundEpcQrQuery> options, RequestOptions request) {
-        return ctx.send(Ops.O444, new String[] {paymentId}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.payments.item.creditrefundepcqr.CreditRefundEpcQrRequestBuilder(p, a), (b, c) -> b.get(rc -> c.accept(rc)), ClientContext.query(new GetCreditRefundEpcQrQuery(), options), request);
+        return ctx.send(Ops.O447, new String[] {paymentId}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.payments.item.creditrefundepcqr.CreditRefundEpcQrRequestBuilder(p, a), (b, c) -> b.get(rc -> c.accept(rc)), ClientContext.query(new GetCreditRefundEpcQrQuery(), options), request);
     }
 
     /**
@@ -849,7 +849,7 @@ public final class PaymentsResource {
      * For a Tillor payment backed by a supported provider, fetches latest state from the provider and reapplies webhook-equivalent processing. The server derives the provider transaction id from stored payment fields.
      */
     public java.io.InputStream sync(String paymentId, RequestOptions request) {
-        return ctx.send(Ops.O445, new String[] {paymentId}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.payments.item.sync.SyncRequestBuilder(p, a), (b, c) -> b.post(rc -> c.accept(rc)), null, request);
+        return ctx.send(Ops.O448, new String[] {paymentId}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.payments.item.sync.SyncRequestBuilder(p, a), (b, c) -> b.post(rc -> c.accept(rc)), null, request);
     }
 
     /**
@@ -867,7 +867,7 @@ public final class PaymentsResource {
      * Provider-discriminated ingest. `MOLLIE`: returns an existing Tillor payment when `channelInfo.externalId` matches `paymentId`, otherwise fetches from Mollie using `paymentId` + `profileId`. `MANUAL`: upserts a PAID transferrable payment by `externalId` and assigns it to an OPEN PaymentGroup (`paymentGroupName` / `paymentGroupExternalId`). Requires invoice correction permission.
      */
     public eu.tillor.sdk.generated.orgs.item.payments.ingestexternal.IngestExternalPostResponse ingestExternal(eu.tillor.sdk.generated.orgs.item.payments.ingestexternal.IngestExternalRequestBuilder.IngestExternalPostRequestBody body, RequestOptions request) {
-        return ctx.send(Ops.O446, new String[] {}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.payments.ingestexternal.IngestExternalRequestBuilder(p, a), (b, c) -> b.post(body, rc -> c.accept(rc)), null, request);
+        return ctx.send(Ops.O449, new String[] {}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.payments.ingestexternal.IngestExternalRequestBuilder(p, a), (b, c) -> b.post(body, rc -> c.accept(rc)), null, request);
     }
 
     /**
@@ -885,7 +885,7 @@ public final class PaymentsResource {
      * Deletes a transferrable MANUAL payment previously ingested via `POST /payments/ingest-external` when `channelInfo.externalId` matches. No-ops with `deleted: false` when missing. Requires invoice correction permission.
      */
     public eu.tillor.sdk.generated.orgs.item.payments.external.item.WithExternalDeleteResponse deleteExternal(String externalId, RequestOptions request) {
-        return ctx.send(Ops.O447, new String[] {externalId}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.payments.external.item.WithExternalItemRequestBuilder(p, a), (b, c) -> b.delete(rc -> c.accept(rc)), null, request);
+        return ctx.send(Ops.O450, new String[] {externalId}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.payments.external.item.WithExternalItemRequestBuilder(p, a), (b, c) -> b.delete(rc -> c.accept(rc)), null, request);
     }
 
     /**
@@ -923,7 +923,7 @@ public final class PaymentsResource {
      * Lists payments that can be assigned to an invoice. Returns transferrable payments (Mollie synced, Ponto transactions, external MANUAL) in PAID status that have no invoice assigned.
      */
     public java.util.List<eu.tillor.sdk.generated.orgs.item.payments.unassigned.Unassigned> listUnassigned(Consumer<ListUnassignedQuery> options, RequestOptions request) {
-        return ctx.send(Ops.O448, new String[] {}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.payments.unassigned.UnassignedRequestBuilder(p, a), (b, c) -> b.get(rc -> c.accept(rc)), ClientContext.query(new ListUnassignedQuery(), options), request);
+        return ctx.send(Ops.O451, new String[] {}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.payments.unassigned.UnassignedRequestBuilder(p, a), (b, c) -> b.get(rc -> c.accept(rc)), ClientContext.query(new ListUnassignedQuery(), options), request);
     }
 
     /**
@@ -950,7 +950,7 @@ public final class PaymentsResource {
      * Updates the invoice assignment for a transferrable payment. When an invoice is assigned, the payment's customerId is automatically set from the invoice. Passing invoiceId null unassigns the payment. Payments that belong to a payment group cannot be changed here. With force: true, super admins may reassign non-transferrable Mollie payments.
      */
     public eu.tillor.sdk.generated.models.Payment updateInvoiceAssignment(String paymentId, eu.tillor.sdk.generated.orgs.item.payments.item.invoice.InvoicePatchRequestBody body, RequestOptions request) {
-        return ctx.send(Ops.O449, new String[] {paymentId}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.payments.item.invoice.InvoiceRequestBuilder(p, a), (b, c) -> b.patch(body, rc -> c.accept(rc)), null, request);
+        return ctx.send(Ops.O452, new String[] {paymentId}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.payments.item.invoice.InvoiceRequestBuilder(p, a), (b, c) -> b.patch(body, rc -> c.accept(rc)), null, request);
     }
 
     /**
@@ -968,7 +968,7 @@ public final class PaymentsResource {
      * Creates a new manual payment.
      */
     public eu.tillor.sdk.generated.models.Payment create(eu.tillor.sdk.generated.orgs.item.payments.manual.ManualPostRequestBody body, RequestOptions request) {
-        return ctx.send(Ops.O450, new String[] {}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.payments.manual.ManualRequestBuilder(p, a), (b, c) -> b.post(body, rc -> c.accept(rc)), null, request);
+        return ctx.send(Ops.O453, new String[] {}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.payments.manual.ManualRequestBuilder(p, a), (b, c) -> b.post(body, rc -> c.accept(rc)), null, request);
     }
 
     /**
@@ -986,7 +986,7 @@ public final class PaymentsResource {
      * Deletes a manual payment.
      */
     public eu.tillor.sdk.generated.models.Payment delete(String id, RequestOptions request) {
-        return ctx.send(Ops.O451, new String[] {id}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.payments.manual.item.ManualItemRequestBuilder(p, a), (b, c) -> b.delete(rc -> c.accept(rc)), null, request);
+        return ctx.send(Ops.O454, new String[] {id}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.payments.manual.item.ManualItemRequestBuilder(p, a), (b, c) -> b.delete(rc -> c.accept(rc)), null, request);
     }
 
     /**
@@ -1004,7 +1004,7 @@ public final class PaymentsResource {
      * Sends a delayed mandate payment to the bank immediately.
      */
     public eu.tillor.sdk.generated.models.Payment skipDelay(String paymentId, RequestOptions request) {
-        return ctx.send(Ops.O452, new String[] {paymentId}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.payments.item.skipdelay.SkipDelayRequestBuilder(p, a), (b, c) -> b.post(rc -> c.accept(rc)), null, request);
+        return ctx.send(Ops.O455, new String[] {paymentId}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.payments.item.skipdelay.SkipDelayRequestBuilder(p, a), (b, c) -> b.post(rc -> c.accept(rc)), null, request);
     }
 
     /**

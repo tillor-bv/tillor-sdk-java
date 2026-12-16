@@ -9,7 +9,7 @@ import com.microsoft.kiota.RequestOption;
 import com.microsoft.kiota.serialization.Parsable;
 import com.microsoft.kiota.serialization.ParsableFactory;
 import eu.tillor.sdk.generated.models.ConflictError;
-import eu.tillor.sdk.generated.models.PrintQueueJobWithRelationsForCancelPrintQueueJob;
+import eu.tillor.sdk.generated.models.PrintQueueJobWithRelationsForCancel;
 import eu.tillor.sdk.generated.models.TillorError;
 import eu.tillor.sdk.generated.models.TooManyRequestsError;
 import eu.tillor.sdk.generated.models.UnprocessableContentError;
@@ -40,7 +40,7 @@ public class CancelRequestBuilder extends BaseRequestBuilder {
     }
     /**
      * Cancels a pending, scheduled, or failed print queue job so it will not be printed.
-     * @return a {@link PrintQueueJobWithRelationsForCancelPrintQueueJob}
+     * @return a {@link PrintQueueJobWithRelationsForCancel}
      * @throws TillorError When receiving a 400 status code
      * @throws TillorError When receiving a 401 status code
      * @throws TillorError When receiving a 403 status code
@@ -54,13 +54,13 @@ public class CancelRequestBuilder extends BaseRequestBuilder {
      * @throws TillorError When receiving a 503 status code
      */
     @jakarta.annotation.Nullable
-    public PrintQueueJobWithRelationsForCancelPrintQueueJob post() {
+    public PrintQueueJobWithRelationsForCancel post() {
         return post(null);
     }
     /**
      * Cancels a pending, scheduled, or failed print queue job so it will not be printed.
      * @param requestConfiguration Configuration for the request such as headers, query parameters, and middleware options.
-     * @return a {@link PrintQueueJobWithRelationsForCancelPrintQueueJob}
+     * @return a {@link PrintQueueJobWithRelationsForCancel}
      * @throws TillorError When receiving a 400 status code
      * @throws TillorError When receiving a 401 status code
      * @throws TillorError When receiving a 403 status code
@@ -74,7 +74,7 @@ public class CancelRequestBuilder extends BaseRequestBuilder {
      * @throws TillorError When receiving a 503 status code
      */
     @jakarta.annotation.Nullable
-    public PrintQueueJobWithRelationsForCancelPrintQueueJob post(@jakarta.annotation.Nullable final java.util.function.Consumer<PostRequestConfiguration> requestConfiguration) {
+    public PrintQueueJobWithRelationsForCancel post(@jakarta.annotation.Nullable final java.util.function.Consumer<PostRequestConfiguration> requestConfiguration) {
         final RequestInformation requestInfo = toPostRequestInformation(requestConfiguration);
         final HashMap<String, ParsableFactory<? extends Parsable>> errorMapping = new HashMap<String, ParsableFactory<? extends Parsable>>();
         errorMapping.put("400", TillorError::createFromDiscriminatorValue);
@@ -88,7 +88,7 @@ public class CancelRequestBuilder extends BaseRequestBuilder {
         errorMapping.put("429", TooManyRequestsError::createFromDiscriminatorValue);
         errorMapping.put("500", TillorError::createFromDiscriminatorValue);
         errorMapping.put("503", TillorError::createFromDiscriminatorValue);
-        return this.requestAdapter.send(requestInfo, errorMapping, PrintQueueJobWithRelationsForCancelPrintQueueJob::createFromDiscriminatorValue);
+        return this.requestAdapter.send(requestInfo, errorMapping, PrintQueueJobWithRelationsForCancel::createFromDiscriminatorValue);
     }
     /**
      * Cancels a pending, scheduled, or failed print queue job so it will not be printed.

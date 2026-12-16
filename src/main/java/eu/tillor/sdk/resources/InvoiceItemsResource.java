@@ -340,7 +340,7 @@ public final class InvoiceItemsResource {
      * Lists invoice line items with pagination, sorting, and filters. Optional `search` matches line description, invoice display id, product name, and numeric quantity or amounts. Default sort follows display sequence.
      */
     public eu.tillor.sdk.Page<eu.tillor.sdk.generated.models.InvoiceItemWithRelations> page(Consumer<ListQuery> options, RequestOptions request) {
-        return ctx.page(Ops.O274, new String[] {}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.invoiceitems.InvoiceItemsRequestBuilder(p, a), (b, c) -> b.get(rc -> c.accept(rc)), r -> r.getItems(), r -> r.getMeta(), ClientContext.query(new ListQuery(), options), request);
+        return ctx.page(Ops.O278, new String[] {}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.invoiceitems.InvoiceItemsRequestBuilder(p, a), (b, c) -> b.get(rc -> c.accept(rc)), r -> r.getItems(), r -> r.getMeta(), ClientContext.query(new ListQuery(), options), request);
     }
 
     /**
@@ -367,7 +367,7 @@ public final class InvoiceItemsResource {
      * Lists invoice line items with pagination, sorting, and filters. Optional `search` matches line description, invoice display id, product name, and numeric quantity or amounts. Default sort follows display sequence.
      */
     public eu.tillor.sdk.PageIterable<eu.tillor.sdk.generated.models.InvoiceItemWithRelations> iterate(Consumer<ListQuery> options, RequestOptions request) {
-        return ctx.iterate(Ops.O274, new String[] {}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.invoiceitems.InvoiceItemsRequestBuilder(p, a), (b, c) -> b.get(rc -> c.accept(rc)), r -> r.getItems(), r -> r.getMeta(), ClientContext.query(new ListQuery(), options), request);
+        return ctx.iterate(Ops.O278, new String[] {}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.invoiceitems.InvoiceItemsRequestBuilder(p, a), (b, c) -> b.get(rc -> c.accept(rc)), r -> r.getItems(), r -> r.getMeta(), ClientContext.query(new ListQuery(), options), request);
     }
 
     /**
@@ -431,7 +431,7 @@ public final class InvoiceItemsResource {
      * Returns a single invoice line item by ID. Optional includes: invoice, product.
      */
     public eu.tillor.sdk.generated.models.InvoiceItemWithRelations get(String id, Consumer<GetQuery> options, RequestOptions request) {
-        return ctx.send(Ops.O275, new String[] {id}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.invoiceitems.item.InvoiceItemsItemRequestBuilder(p, a), (b, c) -> b.get(rc -> c.accept(rc)), ClientContext.query(new GetQuery(), options), request);
+        return ctx.send(Ops.O279, new String[] {id}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.invoiceitems.item.InvoiceItemsItemRequestBuilder(p, a), (b, c) -> b.get(rc -> c.accept(rc)), ClientContext.query(new GetQuery(), options), request);
     }
 
     /**

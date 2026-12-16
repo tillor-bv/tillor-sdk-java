@@ -14,6 +14,16 @@ public final class NfcTagsResource {
         this.ctx = ctx;
     }
 
+    /** The posTopUps resource. */
+    public NfcTagsPosTopUpsResource posTopUps() {
+        return ctx.resource("NfcTagsPosTopUpsResource", NfcTagsPosTopUpsResource::new);
+    }
+
+    /** The walletPass resource. */
+    public NfcTagsWalletPassResource walletPass() {
+        return ctx.resource("NfcTagsWalletPassResource", NfcTagsWalletPassResource::new);
+    }
+
     /** Query parameters of {@code nfcTags.list}. Unset fields are not sent. */
     public static final class ListQuery implements eu.tillor.sdk.internal.TillorQuery {
         /**
@@ -512,7 +522,7 @@ public final class NfcTagsResource {
      *
      * Returns the diversified Ultralight C key for one card UID under the organization's current master, plus the keys a card may still carry (NXP factory key, card keys under older masters) so a provisioning session can re-key it.
      */
-    public eu.tillor.sdk.generated.orgs.item.nfctags.cardkey.CardKeyPostResponse getNfcCardKey(eu.tillor.sdk.generated.orgs.item.nfctags.cardkey.CardKeyPostRequestBody body, RequestOptions request) {
+    public eu.tillor.sdk.generated.orgs.item.nfctags.cardkey.CardKeyPostResponse getCardKey(eu.tillor.sdk.generated.orgs.item.nfctags.cardkey.CardKeyPostRequestBody body, RequestOptions request) {
         return ctx.send(Ops.O127, new String[] {}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.nfctags.cardkey.CardKeyRequestBuilder(p, a), (b, c) -> b.post(body, rc -> c.accept(rc)), null, request);
     }
 
@@ -521,8 +531,8 @@ public final class NfcTagsResource {
      *
      * Returns the diversified Ultralight C key for one card UID under the organization's current master, plus the keys a card may still carry (NXP factory key, card keys under older masters) so a provisioning session can re-key it.
      */
-    public eu.tillor.sdk.generated.orgs.item.nfctags.cardkey.CardKeyPostResponse getNfcCardKey(eu.tillor.sdk.generated.orgs.item.nfctags.cardkey.CardKeyPostRequestBody body) {
-        return getNfcCardKey(body, null);
+    public eu.tillor.sdk.generated.orgs.item.nfctags.cardkey.CardKeyPostResponse getCardKey(eu.tillor.sdk.generated.orgs.item.nfctags.cardkey.CardKeyPostRequestBody body) {
+        return getCardKey(body, null);
     }
 
     /**
@@ -566,7 +576,7 @@ public final class NfcTagsResource {
      *
      * Reserve an NFC POS tap. amount is required in euros (negative = charge, positive = top-up). Requires nfc-tags:pos:charge or nfc-tags:pos:top-up matching the sign.
      */
-    public eu.tillor.sdk.generated.models.NfcTapResult reserveNfcTap(eu.tillor.sdk.generated.orgs.item.nfctags.tap.TapPostRequestBody body, RequestOptions request) {
+    public eu.tillor.sdk.generated.models.NfcTapResult reserveTap(eu.tillor.sdk.generated.orgs.item.nfctags.tap.TapPostRequestBody body, RequestOptions request) {
         return ctx.send(Ops.O130, new String[] {}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.nfctags.tap.TapRequestBuilder(p, a), (b, c) -> b.post(body, rc -> c.accept(rc)), null, request);
     }
 
@@ -575,8 +585,8 @@ public final class NfcTagsResource {
      *
      * Reserve an NFC POS tap. amount is required in euros (negative = charge, positive = top-up). Requires nfc-tags:pos:charge or nfc-tags:pos:top-up matching the sign.
      */
-    public eu.tillor.sdk.generated.models.NfcTapResult reserveNfcTap(eu.tillor.sdk.generated.orgs.item.nfctags.tap.TapPostRequestBody body) {
-        return reserveNfcTap(body, null);
+    public eu.tillor.sdk.generated.models.NfcTapResult reserveTap(eu.tillor.sdk.generated.orgs.item.nfctags.tap.TapPostRequestBody body) {
+        return reserveTap(body, null);
     }
 
     /**
@@ -584,7 +594,7 @@ public final class NfcTagsResource {
      *
      * Records the balance observed on the tag and the outcome of any corrective write. Pass ndefUrl (the URL read from the card, null when it has none); personalUrl in the answer is the URL that belongs on the card: rewrite the card's NDEF URL when they differ.
      */
-    public eu.tillor.sdk.generated.orgs.item.nfctags.physicalcheck.PhysicalCheckPostResponse reportNfcPhysicalCheck(eu.tillor.sdk.generated.orgs.item.nfctags.physicalcheck.PhysicalCheckPostRequestBody body, RequestOptions request) {
+    public eu.tillor.sdk.generated.orgs.item.nfctags.physicalcheck.PhysicalCheckPostResponse reportPhysicalCheck(eu.tillor.sdk.generated.orgs.item.nfctags.physicalcheck.PhysicalCheckPostRequestBody body, RequestOptions request) {
         return ctx.send(Ops.O131, new String[] {}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.nfctags.physicalcheck.PhysicalCheckRequestBuilder(p, a), (b, c) -> b.post(body, rc -> c.accept(rc)), null, request);
     }
 
@@ -593,8 +603,8 @@ public final class NfcTagsResource {
      *
      * Records the balance observed on the tag and the outcome of any corrective write. Pass ndefUrl (the URL read from the card, null when it has none); personalUrl in the answer is the URL that belongs on the card: rewrite the card's NDEF URL when they differ.
      */
-    public eu.tillor.sdk.generated.orgs.item.nfctags.physicalcheck.PhysicalCheckPostResponse reportNfcPhysicalCheck(eu.tillor.sdk.generated.orgs.item.nfctags.physicalcheck.PhysicalCheckPostRequestBody body) {
-        return reportNfcPhysicalCheck(body, null);
+    public eu.tillor.sdk.generated.orgs.item.nfctags.physicalcheck.PhysicalCheckPostResponse reportPhysicalCheck(eu.tillor.sdk.generated.orgs.item.nfctags.physicalcheck.PhysicalCheckPostRequestBody body) {
+        return reportPhysicalCheck(body, null);
     }
 
     /**
@@ -602,7 +612,7 @@ public final class NfcTagsResource {
      *
      * Confirm or cancel a reserved NFC POS tap.
      */
-    public eu.tillor.sdk.generated.models.NfcConfirmResult confirmNfcTap(eu.tillor.sdk.generated.orgs.item.nfctags.tap.confirm.ConfirmPostRequestBody body, RequestOptions request) {
+    public eu.tillor.sdk.generated.models.NfcConfirmResult confirmTap(eu.tillor.sdk.generated.orgs.item.nfctags.tap.confirm.ConfirmPostRequestBody body, RequestOptions request) {
         return ctx.send(Ops.O132, new String[] {}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.nfctags.tap.confirm.ConfirmRequestBuilder(p, a), (b, c) -> b.post(body, rc -> c.accept(rc)), null, request);
     }
 
@@ -611,8 +621,8 @@ public final class NfcTagsResource {
      *
      * Confirm or cancel a reserved NFC POS tap.
      */
-    public eu.tillor.sdk.generated.models.NfcConfirmResult confirmNfcTap(eu.tillor.sdk.generated.orgs.item.nfctags.tap.confirm.ConfirmPostRequestBody body) {
-        return confirmNfcTap(body, null);
+    public eu.tillor.sdk.generated.models.NfcConfirmResult confirmTap(eu.tillor.sdk.generated.orgs.item.nfctags.tap.confirm.ConfirmPostRequestBody body) {
+        return confirmTap(body, null);
     }
 
     /**
@@ -638,7 +648,7 @@ public final class NfcTagsResource {
      *
      * Generates a personal URL for accessing NFC tag information.
      */
-    public String generatePersonalUrl(String id, RequestOptions request) {
+    public String createPersonalUrl(String id, RequestOptions request) {
         return ctx.send(Ops.O134, new String[] {id}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.nfctags.item.personalurl.PersonalUrlRequestBuilder(p, a), (b, c) -> b.post(rc -> c.accept(rc)), null, request);
     }
 
@@ -647,8 +657,8 @@ public final class NfcTagsResource {
      *
      * Generates a personal URL for accessing NFC tag information.
      */
-    public String generatePersonalUrl(String id) {
-        return generatePersonalUrl(id, null);
+    public String createPersonalUrl(String id) {
+        return createPersonalUrl(id, null);
     }
 
     /**
@@ -735,12 +745,21 @@ public final class NfcTagsResource {
     }
 
     /**
-     * Unassign from Customer
+     * Assign to Customer
      *
-     * Removes the customer assignment from an NFC tag.
+     * Assigns an NFC tag to a customer.
      */
-    public eu.tillor.sdk.generated.orgs.item.nfctags.item.unassign.UnassignPostResponse unassignFromCustomer(String id, RequestOptions request) {
-        return ctx.send(Ops.O137, new String[] {id}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.nfctags.item.unassign.UnassignRequestBuilder(p, a), (b, c) -> b.post(rc -> c.accept(rc)), null, request);
+    public eu.tillor.sdk.generated.orgs.item.nfctags.item.assign.item.WithCustomerPostResponse assignToCustomer(String id, String customerId, RequestOptions request) {
+        return ctx.send(Ops.O137, new String[] {id, customerId}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.nfctags.item.assign.item.WithCustomerItemRequestBuilder(p, a), (b, c) -> b.post(rc -> c.accept(rc)), null, request);
+    }
+
+    /**
+     * Assign to Customer
+     *
+     * Assigns an NFC tag to a customer.
+     */
+    public eu.tillor.sdk.generated.orgs.item.nfctags.item.assign.item.WithCustomerPostResponse assignToCustomer(String id, String customerId) {
+        return assignToCustomer(id, customerId, null);
     }
 
     /**
@@ -748,8 +767,17 @@ public final class NfcTagsResource {
      *
      * Removes the customer assignment from an NFC tag.
      */
-    public eu.tillor.sdk.generated.orgs.item.nfctags.item.unassign.UnassignPostResponse unassignFromCustomer(String id) {
-        return unassignFromCustomer(id, null);
+    public eu.tillor.sdk.generated.orgs.item.nfctags.item.unassign.UnassignPostResponse unassign(String id, RequestOptions request) {
+        return ctx.send(Ops.O138, new String[] {id}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.nfctags.item.unassign.UnassignRequestBuilder(p, a), (b, c) -> b.post(rc -> c.accept(rc)), null, request);
+    }
+
+    /**
+     * Unassign from Customer
+     *
+     * Removes the customer assignment from an NFC tag.
+     */
+    public eu.tillor.sdk.generated.orgs.item.nfctags.item.unassign.UnassignPostResponse unassign(String id) {
+        return unassign(id, null);
     }
 
     /**
@@ -758,7 +786,7 @@ public final class NfcTagsResource {
      * Adds balance to an NFC tag.
      */
     public eu.tillor.sdk.generated.orgs.item.nfctags.item.balance.add.AddPostResponse topUp(String id, eu.tillor.sdk.generated.orgs.item.nfctags.item.balance.add.AddPostRequestBody body, RequestOptions request) {
-        return ctx.send(Ops.O138, new String[] {id}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.nfctags.item.balance.add.AddRequestBuilder(p, a), (b, c) -> b.post(body, rc -> c.accept(rc)), null, request);
+        return ctx.send(Ops.O139, new String[] {id}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.nfctags.item.balance.add.AddRequestBuilder(p, a), (b, c) -> b.post(body, rc -> c.accept(rc)), null, request);
     }
 
     /**
@@ -776,7 +804,7 @@ public final class NfcTagsResource {
      * Sets the balance of an NFC tag to a specific value. Negative balances are allowed (admin force).
      */
     public eu.tillor.sdk.generated.orgs.item.nfctags.item.balance.BalancePutResponse setBalance(String id, eu.tillor.sdk.generated.orgs.item.nfctags.item.balance.BalancePutRequestBody body, RequestOptions request) {
-        return ctx.send(Ops.O139, new String[] {id}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.nfctags.item.balance.BalanceRequestBuilder(p, a), (b, c) -> b.put(body, rc -> c.accept(rc)), null, request);
+        return ctx.send(Ops.O140, new String[] {id}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.nfctags.item.balance.BalanceRequestBuilder(p, a), (b, c) -> b.put(body, rc -> c.accept(rc)), null, request);
     }
 
     /**
@@ -794,7 +822,7 @@ public final class NfcTagsResource {
      * Updates the list of groups authorized to use this NFC tag.
      */
     public java.io.InputStream updateAuthorizedGroups(String id, eu.tillor.sdk.generated.orgs.item.nfctags.item.authorizedgroups.AuthorizedGroupsPutRequestBody body, RequestOptions request) {
-        return ctx.send(Ops.O140, new String[] {id}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.nfctags.item.authorizedgroups.AuthorizedGroupsRequestBuilder(p, a), (b, c) -> b.put(body, rc -> c.accept(rc)), null, request);
+        return ctx.send(Ops.O141, new String[] {id}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.nfctags.item.authorizedgroups.AuthorizedGroupsRequestBuilder(p, a), (b, c) -> b.put(body, rc -> c.accept(rc)), null, request);
     }
 
     /**
@@ -812,7 +840,7 @@ public final class NfcTagsResource {
      * Sets whether an NFC tag is blocked or unblocked.
      */
     public eu.tillor.sdk.generated.models.NfcTag setBlocked(String id, eu.tillor.sdk.generated.orgs.item.nfctags.item.blocked.BlockedPutRequestBody body, RequestOptions request) {
-        return ctx.send(Ops.O141, new String[] {id}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.nfctags.item.blocked.BlockedRequestBuilder(p, a), (b, c) -> b.put(body, rc -> c.accept(rc)), null, request);
+        return ctx.send(Ops.O142, new String[] {id}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.nfctags.item.blocked.BlockedRequestBuilder(p, a), (b, c) -> b.put(body, rc -> c.accept(rc)), null, request);
     }
 
     /**
@@ -825,66 +853,12 @@ public final class NfcTagsResource {
     }
 
     /**
-     * Start NFC Top-up (POS)
-     *
-     * Takes the money for a top-up of an NFC tag at the POS: cash is recorded and credited at once, a terminal payment is sent to the terminal set for the device and credited when it is paid. The invoice is made once the payment is paid. Repeating a request with the same topupId returns the first attempt.
-     */
-    public eu.tillor.sdk.generated.models.NfcPosTopUpState createPosTopUp(eu.tillor.sdk.generated.orgs.item.nfctags.postopups.PosTopUpsPostRequestBody body, RequestOptions request) {
-        return ctx.send(Ops.O142, new String[] {}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.nfctags.postopups.PosTopUpsRequestBuilder(p, a), (b, c) -> b.post(body, rc -> c.accept(rc)), null, request);
-    }
-
-    /**
-     * Start NFC Top-up (POS)
-     *
-     * Takes the money for a top-up of an NFC tag at the POS: cash is recorded and credited at once, a terminal payment is sent to the terminal set for the device and credited when it is paid. The invoice is made once the payment is paid. Repeating a request with the same topupId returns the first attempt.
-     */
-    public eu.tillor.sdk.generated.models.NfcPosTopUpState createPosTopUp(eu.tillor.sdk.generated.orgs.item.nfctags.postopups.PosTopUpsPostRequestBody body) {
-        return createPosTopUp(body, null);
-    }
-
-    /**
-     * Get NFC Top-up (POS)
-     *
-     * State of a POS top-up: the payment's status, whether the tag is credited, and the tag's balance.
-     */
-    public eu.tillor.sdk.generated.models.NfcPosTopUpState getPosTopUp(String topupId, RequestOptions request) {
-        return ctx.send(Ops.O143, new String[] {topupId}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.nfctags.postopups.item.WithTopupItemRequestBuilder(p, a), (b, c) -> b.get(rc -> c.accept(rc)), null, request);
-    }
-
-    /**
-     * Get NFC Top-up (POS)
-     *
-     * State of a POS top-up: the payment's status, whether the tag is credited, and the tag's balance.
-     */
-    public eu.tillor.sdk.generated.models.NfcPosTopUpState getPosTopUp(String topupId) {
-        return getPosTopUp(topupId, null);
-    }
-
-    /**
-     * Cancel NFC Top-up (POS)
-     *
-     * Cancels a terminal payment that is not paid yet. A top-up that is already paid stays as it is. A terminal payment the provider will not cancel answers 409 (NFC_POS_TOP_UP_NOT_CANCELABLE): stop it on the terminal.
-     */
-    public eu.tillor.sdk.generated.models.NfcPosTopUpState cancelPosTopUp(String topupId, RequestOptions request) {
-        return ctx.send(Ops.O144, new String[] {topupId}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.nfctags.postopups.item.WithTopupItemRequestBuilder(p, a), (b, c) -> b.delete(rc -> c.accept(rc)), null, request);
-    }
-
-    /**
-     * Cancel NFC Top-up (POS)
-     *
-     * Cancels a terminal payment that is not paid yet. A top-up that is already paid stays as it is. A terminal payment the provider will not cancel answers 409 (NFC_POS_TOP_UP_NOT_CANCELABLE): stop it on the terminal.
-     */
-    public eu.tillor.sdk.generated.models.NfcPosTopUpState cancelPosTopUp(String topupId) {
-        return cancelPosTopUp(topupId, null);
-    }
-
-    /**
      * Create Top-up Invoice
      *
      * Creates an invoice for topping up an NFC tag.
      */
     public eu.tillor.sdk.generated.orgs.item.nfctags.item.topup.TopUpRequestBuilder.TopUpPostResponse createTopUpInvoice(String nfcTagId, eu.tillor.sdk.generated.orgs.item.nfctags.item.topup.TopUpPostRequestBody body, RequestOptions request) {
-        return ctx.send(Ops.O145, new String[] {nfcTagId}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.nfctags.item.topup.TopUpRequestBuilder(p, a), (b, c) -> b.post(body, rc -> c.accept(rc)), null, request);
+        return ctx.send(Ops.O143, new String[] {nfcTagId}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.nfctags.item.topup.TopUpRequestBuilder(p, a), (b, c) -> b.post(body, rc -> c.accept(rc)), null, request);
     }
 
     /**
@@ -901,8 +875,8 @@ public final class NfcTagsResource {
      *
      * Sets whether an NFC tag is blocked or unblocked.
      */
-    public eu.tillor.sdk.generated.models.NfcTag nfcTagSelfServiceSetBlocked(String nfcTagId, eu.tillor.sdk.generated.orgs.item.nfctags.item.selfservice.blocked.BlockedPutRequestBody body, RequestOptions request) {
-        return ctx.send(Ops.O146, new String[] {nfcTagId}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.nfctags.item.selfservice.blocked.BlockedRequestBuilder(p, a), (b, c) -> b.put(body, rc -> c.accept(rc)), null, request);
+    public eu.tillor.sdk.generated.models.NfcTag setSelfServiceBlocked(String nfcTagId, eu.tillor.sdk.generated.orgs.item.nfctags.item.selfservice.blocked.BlockedPutRequestBody body, RequestOptions request) {
+        return ctx.send(Ops.O144, new String[] {nfcTagId}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.nfctags.item.selfservice.blocked.BlockedRequestBuilder(p, a), (b, c) -> b.put(body, rc -> c.accept(rc)), null, request);
     }
 
     /**
@@ -910,7 +884,7 @@ public final class NfcTagsResource {
      *
      * Sets whether an NFC tag is blocked or unblocked.
      */
-    public eu.tillor.sdk.generated.models.NfcTag nfcTagSelfServiceSetBlocked(String nfcTagId, eu.tillor.sdk.generated.orgs.item.nfctags.item.selfservice.blocked.BlockedPutRequestBody body) {
-        return nfcTagSelfServiceSetBlocked(nfcTagId, body, null);
+    public eu.tillor.sdk.generated.models.NfcTag setSelfServiceBlocked(String nfcTagId, eu.tillor.sdk.generated.orgs.item.nfctags.item.selfservice.blocked.BlockedPutRequestBody body) {
+        return setSelfServiceBlocked(nfcTagId, body, null);
     }
 }

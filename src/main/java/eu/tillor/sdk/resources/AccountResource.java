@@ -14,12 +14,17 @@ public final class AccountResource {
         this.ctx = ctx;
     }
 
+    /** The sessions resource. */
+    public AccountSessionsResource sessions() {
+        return ctx.resource("AccountSessionsResource", AccountSessionsResource::new);
+    }
+
     /**
      * Get Current User
      *
      * Returns the current user's session information
      */
-    public eu.tillor.sdk.generated.account.me.MeGetResponse me(RequestOptions request) {
+    public eu.tillor.sdk.generated.account.me.MeGetResponse get(RequestOptions request) {
         return ctx.send(Ops.O9, new String[] {}, (a, p) -> new eu.tillor.sdk.generated.account.me.MeRequestBuilder(p, a), (b, c) -> b.get(rc -> c.accept(rc)), null, request);
     }
 
@@ -28,8 +33,8 @@ public final class AccountResource {
      *
      * Returns the current user's session information
      */
-    public eu.tillor.sdk.generated.account.me.MeGetResponse me() {
-        return me(null);
+    public eu.tillor.sdk.generated.account.me.MeGetResponse get() {
+        return get(null);
     }
 
     /**
@@ -73,7 +78,7 @@ public final class AccountResource {
      *
      * Returns the authenticated user's own app settings, with defaults filled in
      */
-    public eu.tillor.sdk.generated.account.settings.SettingsGetResponse settings(RequestOptions request) {
+    public eu.tillor.sdk.generated.account.settings.SettingsGetResponse getSettings(RequestOptions request) {
         return ctx.send(Ops.O12, new String[] {}, (a, p) -> new eu.tillor.sdk.generated.account.settings.SettingsRequestBuilder(p, a), (b, c) -> b.get(rc -> c.accept(rc)), null, request);
     }
 
@@ -82,8 +87,8 @@ public final class AccountResource {
      *
      * Returns the authenticated user's own app settings, with defaults filled in
      */
-    public eu.tillor.sdk.generated.account.settings.SettingsGetResponse settings() {
-        return settings(null);
+    public eu.tillor.sdk.generated.account.settings.SettingsGetResponse getSettings() {
+        return getSettings(null);
     }
 
     /**
@@ -120,41 +125,5 @@ public final class AccountResource {
      */
     public eu.tillor.sdk.generated.account.user.item.UserItemRequestBuilder.UserGetResponse getUser(String id) {
         return getUser(id, null);
-    }
-
-    /**
-     * List Sessions
-     *
-     * Returns all active sessions for the current user (without session tokens), including app metadata when available.
-     */
-    public java.util.List<eu.tillor.sdk.generated.account.sessions.Sessions> listSessions(RequestOptions request) {
-        return ctx.send(Ops.O15, new String[] {}, (a, p) -> new eu.tillor.sdk.generated.account.sessions.SessionsRequestBuilder(p, a), (b, c) -> b.get(rc -> c.accept(rc)), null, request);
-    }
-
-    /**
-     * List Sessions
-     *
-     * Returns all active sessions for the current user (without session tokens), including app metadata when available.
-     */
-    public java.util.List<eu.tillor.sdk.generated.account.sessions.Sessions> listSessions() {
-        return listSessions(null);
-    }
-
-    /**
-     * Revoke Session
-     *
-     * Deletes an active session for the current user. Does not return session tokens.
-     */
-    public eu.tillor.sdk.generated.account.revokesession.RevokeSessionPostResponse revokeSession(eu.tillor.sdk.generated.account.revokesession.RevokeSessionPostRequestBody body, RequestOptions request) {
-        return ctx.send(Ops.O16, new String[] {}, (a, p) -> new eu.tillor.sdk.generated.account.revokesession.RevokeSessionRequestBuilder(p, a), (b, c) -> b.post(body, rc -> c.accept(rc)), null, request);
-    }
-
-    /**
-     * Revoke Session
-     *
-     * Deletes an active session for the current user. Does not return session tokens.
-     */
-    public eu.tillor.sdk.generated.account.revokesession.RevokeSessionPostResponse revokeSession(eu.tillor.sdk.generated.account.revokesession.RevokeSessionPostRequestBody body) {
-        return revokeSession(body, null);
     }
 }

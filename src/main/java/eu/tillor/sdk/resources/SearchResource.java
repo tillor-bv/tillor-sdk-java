@@ -86,7 +86,7 @@ public final class SearchResource {
      * Searches across multiple resources.
      */
     public eu.tillor.sdk.generated.orgs.item.search.SearchGetResponse search(Consumer<SearchQuery> options, RequestOptions request) {
-        return ctx.send(Ops.O208, new String[] {}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.search.SearchRequestBuilder(p, a), (b, c) -> b.get(rc -> c.accept(rc)), ClientContext.query(new SearchQuery(), options), request);
+        return ctx.send(Ops.O211, new String[] {}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.search.SearchRequestBuilder(p, a), (b, c) -> b.get(rc -> c.accept(rc)), ClientContext.query(new SearchQuery(), options), request);
     }
 
     /**

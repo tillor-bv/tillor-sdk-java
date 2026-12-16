@@ -14,6 +14,11 @@ public final class OrganizationsResource {
         this.ctx = ctx;
     }
 
+    /** The users resource. */
+    public OrganizationsUsersResource users() {
+        return ctx.resource("OrganizationsUsersResource", OrganizationsUsersResource::new);
+    }
+
     /**
      * List Organizations
      *

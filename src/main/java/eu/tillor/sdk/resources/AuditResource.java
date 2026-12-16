@@ -14,8 +14,8 @@ public final class AuditResource {
         this.ctx = ctx;
     }
 
-    /** Query parameters of {@code audit.listLogs}. Unset fields are not sent. */
-    public static final class ListLogsQuery implements eu.tillor.sdk.internal.TillorQuery {
+    /** Query parameters of {@code audit.list}. Unset fields are not sent. */
+    public static final class ListQuery implements eu.tillor.sdk.internal.TillorQuery {
         /**
          * Accepts: integer.
          */
@@ -1574,8 +1574,8 @@ public final class AuditResource {
      *
      * Lists audit logs with filtering, sorting, and pagination. A list filtered on an entity (customerId, invoiceId, taskId, …) needs read access to that entity's area; any other list, including one filtered only on userId, organizationMembershipId or oauthClientId, needs `audit-logs:read`.
      */
-    public eu.tillor.sdk.Page<eu.tillor.sdk.generated.models.EventLogWithRelations> listLogs(Consumer<ListLogsQuery> options, RequestOptions request) {
-        return ctx.page(Ops.O562, new String[] {}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.audit.AuditRequestBuilder(p, a), (b, c) -> b.get(rc -> c.accept(rc)), r -> r.getItems(), r -> r.getMeta(), ClientContext.query(new ListLogsQuery(), options), request);
+    public eu.tillor.sdk.Page<eu.tillor.sdk.generated.models.EventLogWithRelations> page(Consumer<ListQuery> options, RequestOptions request) {
+        return ctx.page(Ops.O562, new String[] {}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.audit.AuditRequestBuilder(p, a), (b, c) -> b.get(rc -> c.accept(rc)), r -> r.getItems(), r -> r.getMeta(), ClientContext.query(new ListQuery(), options), request);
     }
 
     /**
@@ -1583,8 +1583,8 @@ public final class AuditResource {
      *
      * Lists audit logs with filtering, sorting, and pagination. A list filtered on an entity (customerId, invoiceId, taskId, …) needs read access to that entity's area; any other list, including one filtered only on userId, organizationMembershipId or oauthClientId, needs `audit-logs:read`.
      */
-    public eu.tillor.sdk.Page<eu.tillor.sdk.generated.models.EventLogWithRelations> listLogs(Consumer<ListLogsQuery> options) {
-        return listLogs(options, null);
+    public eu.tillor.sdk.Page<eu.tillor.sdk.generated.models.EventLogWithRelations> page(Consumer<ListQuery> options) {
+        return page(options, null);
     }
 
     /**
@@ -1592,8 +1592,8 @@ public final class AuditResource {
      *
      * Lists audit logs with filtering, sorting, and pagination. A list filtered on an entity (customerId, invoiceId, taskId, …) needs read access to that entity's area; any other list, including one filtered only on userId, organizationMembershipId or oauthClientId, needs `audit-logs:read`.
      */
-    public eu.tillor.sdk.Page<eu.tillor.sdk.generated.models.EventLogWithRelations> listLogs() {
-        return listLogs(null, null);
+    public eu.tillor.sdk.Page<eu.tillor.sdk.generated.models.EventLogWithRelations> page() {
+        return page(null, null);
     }
 
     /**
@@ -1601,8 +1601,8 @@ public final class AuditResource {
      *
      * Lists audit logs with filtering, sorting, and pagination. A list filtered on an entity (customerId, invoiceId, taskId, …) needs read access to that entity's area; any other list, including one filtered only on userId, organizationMembershipId or oauthClientId, needs `audit-logs:read`.
      */
-    public eu.tillor.sdk.PageIterable<eu.tillor.sdk.generated.models.EventLogWithRelations> iterateLogs(Consumer<ListLogsQuery> options, RequestOptions request) {
-        return ctx.iterate(Ops.O562, new String[] {}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.audit.AuditRequestBuilder(p, a), (b, c) -> b.get(rc -> c.accept(rc)), r -> r.getItems(), r -> r.getMeta(), ClientContext.query(new ListLogsQuery(), options), request);
+    public eu.tillor.sdk.PageIterable<eu.tillor.sdk.generated.models.EventLogWithRelations> iterate(Consumer<ListQuery> options, RequestOptions request) {
+        return ctx.iterate(Ops.O562, new String[] {}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.audit.AuditRequestBuilder(p, a), (b, c) -> b.get(rc -> c.accept(rc)), r -> r.getItems(), r -> r.getMeta(), ClientContext.query(new ListQuery(), options), request);
     }
 
     /**
@@ -1610,8 +1610,8 @@ public final class AuditResource {
      *
      * Lists audit logs with filtering, sorting, and pagination. A list filtered on an entity (customerId, invoiceId, taskId, …) needs read access to that entity's area; any other list, including one filtered only on userId, organizationMembershipId or oauthClientId, needs `audit-logs:read`.
      */
-    public eu.tillor.sdk.PageIterable<eu.tillor.sdk.generated.models.EventLogWithRelations> iterateLogs(Consumer<ListLogsQuery> options) {
-        return iterateLogs(options, null);
+    public eu.tillor.sdk.PageIterable<eu.tillor.sdk.generated.models.EventLogWithRelations> iterate(Consumer<ListQuery> options) {
+        return iterate(options, null);
     }
 
     /**
@@ -1619,12 +1619,12 @@ public final class AuditResource {
      *
      * Lists audit logs with filtering, sorting, and pagination. A list filtered on an entity (customerId, invoiceId, taskId, …) needs read access to that entity's area; any other list, including one filtered only on userId, organizationMembershipId or oauthClientId, needs `audit-logs:read`.
      */
-    public eu.tillor.sdk.PageIterable<eu.tillor.sdk.generated.models.EventLogWithRelations> iterateLogs() {
-        return iterateLogs(null, null);
+    public eu.tillor.sdk.PageIterable<eu.tillor.sdk.generated.models.EventLogWithRelations> iterate() {
+        return iterate(null, null);
     }
 
-    /** Query parameters of {@code audit.exportLogs}. Unset fields are not sent. */
-    public static final class ExportLogsQuery implements eu.tillor.sdk.internal.TillorQuery {
+    /** Query parameters of {@code audit.export}. Unset fields are not sent. */
+    public static final class ExportQuery implements eu.tillor.sdk.internal.TillorQuery {
         /**
          * Accepts: date-time.
          */
@@ -1671,8 +1671,8 @@ public final class AuditResource {
      *
      * Exports every audit log entry in the period as a ZIP archive with the data file (CSV or JSON Lines, UTC timestamps), a manifest with its SHA-256 checksum, row count and exporter, and a sha256sum-compatible checksum file. The export is itself recorded in the audit log with the same checksum.
      */
-    public java.io.InputStream exportLogs(Consumer<ExportLogsQuery> options, RequestOptions request) {
-        return ctx.send(Ops.O563, new String[] {}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.audit.export.ExportRequestBuilder(p, a), (b, c) -> b.get(rc -> c.accept(rc)), ClientContext.query(new ExportLogsQuery(), options), request);
+    public java.io.InputStream export(Consumer<ExportQuery> options, RequestOptions request) {
+        return ctx.send(Ops.O563, new String[] {}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.audit.export.ExportRequestBuilder(p, a), (b, c) -> b.get(rc -> c.accept(rc)), ClientContext.query(new ExportQuery(), options), request);
     }
 
     /**
@@ -1680,8 +1680,8 @@ public final class AuditResource {
      *
      * Exports every audit log entry in the period as a ZIP archive with the data file (CSV or JSON Lines, UTC timestamps), a manifest with its SHA-256 checksum, row count and exporter, and a sha256sum-compatible checksum file. The export is itself recorded in the audit log with the same checksum.
      */
-    public java.io.InputStream exportLogs(Consumer<ExportLogsQuery> options) {
-        return exportLogs(options, null);
+    public java.io.InputStream export(Consumer<ExportQuery> options) {
+        return export(options, null);
     }
 
     /**
@@ -1689,8 +1689,8 @@ public final class AuditResource {
      *
      * Exports every audit log entry in the period as a ZIP archive with the data file (CSV or JSON Lines, UTC timestamps), a manifest with its SHA-256 checksum, row count and exporter, and a sha256sum-compatible checksum file. The export is itself recorded in the audit log with the same checksum.
      */
-    public java.io.InputStream exportLogs() {
-        return exportLogs(null, null);
+    public java.io.InputStream export() {
+        return export(null, null);
     }
 
     /**
@@ -1698,7 +1698,7 @@ public final class AuditResource {
      *
      * Returns the state of the audit log hash chain: how many entries are chained, how many still wait for the hourly chain run, the last RFC 3161 timestamped checkpoint and the result of the last full verification, including the first broken entry when one was found.
      */
-    public eu.tillor.sdk.generated.orgs.item.audit.integrity.IntegrityGetResponse getLogIntegrity(RequestOptions request) {
+    public eu.tillor.sdk.generated.orgs.item.audit.integrity.IntegrityGetResponse getIntegrity(RequestOptions request) {
         return ctx.send(Ops.O564, new String[] {}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.audit.integrity.IntegrityRequestBuilder(p, a), (b, c) -> b.get(rc -> c.accept(rc)), null, request);
     }
 
@@ -1707,8 +1707,8 @@ public final class AuditResource {
      *
      * Returns the state of the audit log hash chain: how many entries are chained, how many still wait for the hourly chain run, the last RFC 3161 timestamped checkpoint and the result of the last full verification, including the first broken entry when one was found.
      */
-    public eu.tillor.sdk.generated.orgs.item.audit.integrity.IntegrityGetResponse getLogIntegrity() {
-        return getLogIntegrity(null);
+    public eu.tillor.sdk.generated.orgs.item.audit.integrity.IntegrityGetResponse getIntegrity() {
+        return getIntegrity(null);
     }
 
     /**
@@ -1716,7 +1716,7 @@ public final class AuditResource {
      *
      * Returns one audit log entry's place in the hash chain: its sequence, content and chain hash, the first RFC 3161 timestamped checkpoint that covers it and how long after the entry that came. An entry sealed more than three hours after it was written is reported as sealed late: its state before the seal is not proven.
      */
-    public eu.tillor.sdk.generated.orgs.item.audit.entries.item.integrity.IntegrityGetResponse getLogEntryIntegrity(String auditLogId, RequestOptions request) {
+    public eu.tillor.sdk.generated.orgs.item.audit.entries.item.integrity.IntegrityGetResponse getEntryIntegrity(String auditLogId, RequestOptions request) {
         return ctx.send(Ops.O565, new String[] {auditLogId}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.audit.entries.item.integrity.IntegrityRequestBuilder(p, a), (b, c) -> b.get(rc -> c.accept(rc)), null, request);
     }
 
@@ -1725,12 +1725,12 @@ public final class AuditResource {
      *
      * Returns one audit log entry's place in the hash chain: its sequence, content and chain hash, the first RFC 3161 timestamped checkpoint that covers it and how long after the entry that came. An entry sealed more than three hours after it was written is reported as sealed late: its state before the seal is not proven.
      */
-    public eu.tillor.sdk.generated.orgs.item.audit.entries.item.integrity.IntegrityGetResponse getLogEntryIntegrity(String auditLogId) {
-        return getLogEntryIntegrity(auditLogId, null);
+    public eu.tillor.sdk.generated.orgs.item.audit.entries.item.integrity.IntegrityGetResponse getEntryIntegrity(String auditLogId) {
+        return getEntryIntegrity(auditLogId, null);
     }
 
-    /** Query parameters of {@code audit.getLog}. Unset fields are not sent. */
-    public static final class GetLogQuery implements eu.tillor.sdk.internal.TillorQuery {
+    /** Query parameters of {@code audit.get}. Unset fields are not sent. */
+    public static final class GetQuery implements eu.tillor.sdk.internal.TillorQuery {
         /**
          * Accepts: ("invoice" | "payment" | "paymentReport" | "triggeredBy" | "user" | "customer" | "occupation" | "terrain" | "meter" | "meterReading" | "reservation" | "product" | "task" | "comment" | "accessMethod" | "contact" | "customerInvoicingSettings" | "nfcTag" | "identityDocumentScan" | "document" | "mandate" | "signatureRequest" | "paymentGroup" | "controller" | "accessPoint" | "accessController" | "webhook" | "automation" | "staffGroup" | "terrainType" | "meterCabinet" | "thermostat" | "controllerGroup" | "controllerTariffPlan" | "controllerPaymentPoint" | "customFieldDefinition" | "customEnum" | "customerCommunicationSettings" | "taskLabel" | "inboxTag" | "taskView" | "customerLedgerOpeningBalance" | "bookingRate" | "bookingExtra" | "bookingPromoCode" | "bookingClosure" | "tillieKnowledgeSource" | "tillieInstruction" | "tillieMcpServer" | "nfcTagDisplayName" | "attachments" | "auditLog")[].
          * The values are in {@link Include}.
@@ -1817,8 +1817,8 @@ public final class AuditResource {
      *
      * Gets a specific audit log by its ID with optional includes. Needs `audit-logs:read`, or read access to an entity the entry belongs to (a customer, invoice, visible task, …).
      */
-    public eu.tillor.sdk.generated.models.EventLogWithRelations getLog(String id, Consumer<GetLogQuery> options, RequestOptions request) {
-        return ctx.send(Ops.O566, new String[] {id}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.audit.item.AuditItemRequestBuilder(p, a), (b, c) -> b.get(rc -> c.accept(rc)), ClientContext.query(new GetLogQuery(), options), request);
+    public eu.tillor.sdk.generated.models.EventLogWithRelations get(String id, Consumer<GetQuery> options, RequestOptions request) {
+        return ctx.send(Ops.O566, new String[] {id}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.audit.item.AuditItemRequestBuilder(p, a), (b, c) -> b.get(rc -> c.accept(rc)), ClientContext.query(new GetQuery(), options), request);
     }
 
     /**
@@ -1826,8 +1826,8 @@ public final class AuditResource {
      *
      * Gets a specific audit log by its ID with optional includes. Needs `audit-logs:read`, or read access to an entity the entry belongs to (a customer, invoice, visible task, …).
      */
-    public eu.tillor.sdk.generated.models.EventLogWithRelations getLog(String id, Consumer<GetLogQuery> options) {
-        return getLog(id, options, null);
+    public eu.tillor.sdk.generated.models.EventLogWithRelations get(String id, Consumer<GetQuery> options) {
+        return get(id, options, null);
     }
 
     /**
@@ -1835,7 +1835,7 @@ public final class AuditResource {
      *
      * Gets a specific audit log by its ID with optional includes. Needs `audit-logs:read`, or read access to an entity the entry belongs to (a customer, invoice, visible task, …).
      */
-    public eu.tillor.sdk.generated.models.EventLogWithRelations getLog(String id) {
-        return getLog(id, null, null);
+    public eu.tillor.sdk.generated.models.EventLogWithRelations get(String id) {
+        return get(id, null, null);
     }
 }

@@ -433,7 +433,7 @@ public final class PaymentReportsResource {
      *
      * Sends the payment report PDF to a printer.
      */
-    public eu.tillor.sdk.generated.orgs.item.paymentreports.item.print.PrintPostResponse sendToPrinter(String id, RequestOptions request) {
+    public eu.tillor.sdk.generated.orgs.item.paymentreports.item.print.PrintPostResponse print(String id, RequestOptions request) {
         return ctx.send(Ops.O591, new String[] {id}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.paymentreports.item.print.PrintRequestBuilder(p, a), (b, c) -> b.post(rc -> c.accept(rc)), null, request);
     }
 
@@ -442,8 +442,8 @@ public final class PaymentReportsResource {
      *
      * Sends the payment report PDF to a printer.
      */
-    public eu.tillor.sdk.generated.orgs.item.paymentreports.item.print.PrintPostResponse sendToPrinter(String id) {
-        return sendToPrinter(id, null);
+    public eu.tillor.sdk.generated.orgs.item.paymentreports.item.print.PrintPostResponse print(String id) {
+        return print(id, null);
     }
 
     /**
@@ -451,7 +451,7 @@ public final class PaymentReportsResource {
      *
      * Starts a background run that exports the payment report to the organization's installed accounting integration. Returns the run with a read-only token to follow it over Trigger.dev realtime.
      */
-    public eu.tillor.sdk.generated.orgs.item.paymentreports.item.exporttoaccounting.ExportToAccountingPostResponse export(String id, RequestOptions request) {
+    public eu.tillor.sdk.generated.orgs.item.paymentreports.item.exporttoaccounting.ExportToAccountingPostResponse exportToAccounting(String id, RequestOptions request) {
         return ctx.send(Ops.O592, new String[] {id}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.paymentreports.item.exporttoaccounting.ExportToAccountingRequestBuilder(p, a), (b, c) -> b.post(rc -> c.accept(rc)), null, request);
     }
 
@@ -460,12 +460,12 @@ public final class PaymentReportsResource {
      *
      * Starts a background run that exports the payment report to the organization's installed accounting integration. Returns the run with a read-only token to follow it over Trigger.dev realtime.
      */
-    public eu.tillor.sdk.generated.orgs.item.paymentreports.item.exporttoaccounting.ExportToAccountingPostResponse export(String id) {
-        return export(id, null);
+    public eu.tillor.sdk.generated.orgs.item.paymentreports.item.exporttoaccounting.ExportToAccountingPostResponse exportToAccounting(String id) {
+        return exportToAccounting(id, null);
     }
 
-    /** Query parameters of {@code paymentReports.downloadMonthlyExport}. Unset fields are not sent. */
-    public static final class DownloadMonthlyExportQuery implements eu.tillor.sdk.internal.TillorQuery {
+    /** Query parameters of {@code paymentReports.getMonthlyExport}. Unset fields are not sent. */
+    public static final class GetMonthlyExportQuery implements eu.tillor.sdk.internal.TillorQuery {
         /**
          * Accepts: integer.
          */
@@ -494,8 +494,8 @@ public final class PaymentReportsResource {
      *
      * Returns one merged export file for payment reports in the selected range. Use year + month (1-12) for the Brussels calendar month of each report's settlement date, or year + period (0-12) for the Admisol book period (period 0 = 1 January book date; 1-12 = remaining calendar months). Format depends on the active accounting integration.
      */
-    public java.io.InputStream downloadMonthlyExport(Consumer<DownloadMonthlyExportQuery> options, RequestOptions request) {
-        return ctx.send(Ops.O593, new String[] {}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.paymentreports.export.monthly.MonthlyRequestBuilder(p, a), (b, c) -> b.get(rc -> c.accept(rc)), ClientContext.query(new DownloadMonthlyExportQuery(), options), request);
+    public java.io.InputStream getMonthlyExport(Consumer<GetMonthlyExportQuery> options, RequestOptions request) {
+        return ctx.send(Ops.O593, new String[] {}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.paymentreports.export.monthly.MonthlyRequestBuilder(p, a), (b, c) -> b.get(rc -> c.accept(rc)), ClientContext.query(new GetMonthlyExportQuery(), options), request);
     }
 
     /**
@@ -503,8 +503,8 @@ public final class PaymentReportsResource {
      *
      * Returns one merged export file for payment reports in the selected range. Use year + month (1-12) for the Brussels calendar month of each report's settlement date, or year + period (0-12) for the Admisol book period (period 0 = 1 January book date; 1-12 = remaining calendar months). Format depends on the active accounting integration.
      */
-    public java.io.InputStream downloadMonthlyExport(Consumer<DownloadMonthlyExportQuery> options) {
-        return downloadMonthlyExport(options, null);
+    public java.io.InputStream getMonthlyExport(Consumer<GetMonthlyExportQuery> options) {
+        return getMonthlyExport(options, null);
     }
 
     /**
@@ -512,8 +512,8 @@ public final class PaymentReportsResource {
      *
      * Returns one merged export file for payment reports in the selected range. Use year + month (1-12) for the Brussels calendar month of each report's settlement date, or year + period (0-12) for the Admisol book period (period 0 = 1 January book date; 1-12 = remaining calendar months). Format depends on the active accounting integration.
      */
-    public java.io.InputStream downloadMonthlyExport() {
-        return downloadMonthlyExport(null, null);
+    public java.io.InputStream getMonthlyExport() {
+        return getMonthlyExport(null, null);
     }
 
     /**

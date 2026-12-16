@@ -20,7 +20,7 @@ public final class ViesResource {
      * Validates a VAT number using the VIES system.
      */
     public eu.tillor.sdk.generated.orgs.item.vies.validate.ValidatePostResponse validateVatNumber(eu.tillor.sdk.generated.orgs.item.vies.validate.ValidatePostRequestBody body, RequestOptions request) {
-        return ctx.send(Ops.O437, new String[] {}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.vies.validate.ValidateRequestBuilder(p, a), (b, c) -> b.post(body, rc -> c.accept(rc)), null, request);
+        return ctx.send(Ops.O440, new String[] {}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.vies.validate.ValidateRequestBuilder(p, a), (b, c) -> b.post(body, rc -> c.accept(rc)), null, request);
     }
 
     /**

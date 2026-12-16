@@ -14,39 +14,8 @@ public final class ConsumptionResource {
         this.ctx = ctx;
     }
 
-    /**
-     * Mark Batch as Invoiced
-     *
-     * Marks a consumption batch as invoiced without creating an invoice.
-     */
-    public eu.tillor.sdk.generated.orgs.item.consumption.batches.item.markinvoiced.MarkInvoicedPostResponse markBatchAsInvoiced(String batchId, RequestOptions request) {
-        return ctx.send(Ops.O309, new String[] {batchId}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.consumption.batches.item.markinvoiced.MarkInvoicedRequestBuilder(p, a), (b, c) -> b.post(rc -> c.accept(rc)), null, request);
-    }
-
-    /**
-     * Mark Batch as Invoiced
-     *
-     * Marks a consumption batch as invoiced without creating an invoice.
-     */
-    public eu.tillor.sdk.generated.orgs.item.consumption.batches.item.markinvoiced.MarkInvoicedPostResponse markBatchAsInvoiced(String batchId) {
-        return markBatchAsInvoiced(batchId, null);
-    }
-
-    /**
-     * Mark Batch as Not Invoiced
-     *
-     * Marks a consumption batch as not invoiced. Only works for manually marked batches without an invoice.
-     */
-    public eu.tillor.sdk.generated.orgs.item.consumption.batches.item.marknotinvoiced.MarkNotInvoicedPostResponse markBatchAsNotInvoiced(String batchId, RequestOptions request) {
-        return ctx.send(Ops.O310, new String[] {batchId}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.consumption.batches.item.marknotinvoiced.MarkNotInvoicedRequestBuilder(p, a), (b, c) -> b.post(rc -> c.accept(rc)), null, request);
-    }
-
-    /**
-     * Mark Batch as Not Invoiced
-     *
-     * Marks a consumption batch as not invoiced. Only works for manually marked batches without an invoice.
-     */
-    public eu.tillor.sdk.generated.orgs.item.consumption.batches.item.marknotinvoiced.MarkNotInvoicedPostResponse markBatchAsNotInvoiced(String batchId) {
-        return markBatchAsNotInvoiced(batchId, null);
+    /** The batches resource. */
+    public ConsumptionBatchesResource batches() {
+        return ctx.resource("ConsumptionBatchesResource", ConsumptionBatchesResource::new);
     }
 }

@@ -14,6 +14,21 @@ public final class CustomersResource {
         this.ctx = ctx;
     }
 
+    /** The contacts resource. */
+    public CustomersContactsResource contacts() {
+        return ctx.resource("CustomersContactsResource", CustomersContactsResource::new);
+    }
+
+    /** The ledgerOpeningBalances resource. */
+    public CustomersLedgerOpeningBalancesResource ledgerOpeningBalances() {
+        return ctx.resource("CustomersLedgerOpeningBalancesResource", CustomersLedgerOpeningBalancesResource::new);
+    }
+
+    /** The meters resource. */
+    public CustomersMetersResource meters() {
+        return ctx.resource("CustomersMetersResource", CustomersMetersResource::new);
+    }
+
     /** Query parameters of {@code customers.list}. Unset fields are not sent. */
     public static final class ListQuery implements eu.tillor.sdk.internal.TillorQuery {
         /**
@@ -798,7 +813,7 @@ public final class CustomersResource {
      * Lists customers with pagination, filtering, sorting, and includes. Supports virtual fields (terrains, meters, consumption), filtering by id, status, customerType, displayId, and text search.
      */
     public eu.tillor.sdk.Page<eu.tillor.sdk.generated.orgs.item.customers.CustomersGetResponseItems> page(Consumer<ListQuery> options, RequestOptions request) {
-        return ctx.page(Ops.O209, new String[] {}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.customers.CustomersRequestBuilder(p, a), (b, c) -> b.get(rc -> c.accept(rc)), r -> r.getItems(), r -> r.getMeta(), ClientContext.query(new ListQuery(), options), request);
+        return ctx.page(Ops.O212, new String[] {}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.customers.CustomersRequestBuilder(p, a), (b, c) -> b.get(rc -> c.accept(rc)), r -> r.getItems(), r -> r.getMeta(), ClientContext.query(new ListQuery(), options), request);
     }
 
     /**
@@ -825,7 +840,7 @@ public final class CustomersResource {
      * Lists customers with pagination, filtering, sorting, and includes. Supports virtual fields (terrains, meters, consumption), filtering by id, status, customerType, displayId, and text search.
      */
     public eu.tillor.sdk.PageIterable<eu.tillor.sdk.generated.orgs.item.customers.CustomersGetResponseItems> iterate(Consumer<ListQuery> options, RequestOptions request) {
-        return ctx.iterate(Ops.O209, new String[] {}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.customers.CustomersRequestBuilder(p, a), (b, c) -> b.get(rc -> c.accept(rc)), r -> r.getItems(), r -> r.getMeta(), ClientContext.query(new ListQuery(), options), request);
+        return ctx.iterate(Ops.O212, new String[] {}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.customers.CustomersRequestBuilder(p, a), (b, c) -> b.get(rc -> c.accept(rc)), r -> r.getItems(), r -> r.getMeta(), ClientContext.query(new ListQuery(), options), request);
     }
 
     /**
@@ -852,7 +867,7 @@ public final class CustomersResource {
      * Creates a new customer with the provided data. Optional `displayId` keeps a customer number from another system: it must be unused and not above the highest number in use (409 when taken, 400 when too high); without it the next number is assigned. Optional `identityDocumentScanId` links an unassigned (pending) identity document scan to the new customer in the same atomic transaction.
      */
     public eu.tillor.sdk.generated.models.Customer create(eu.tillor.sdk.generated.orgs.item.customers.CustomersPostRequestBody body, RequestOptions request) {
-        return ctx.send(Ops.O210, new String[] {}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.customers.CustomersRequestBuilder(p, a), (b, c) -> b.post(body, rc -> c.accept(rc)), null, request);
+        return ctx.send(Ops.O213, new String[] {}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.customers.CustomersRequestBuilder(p, a), (b, c) -> b.post(body, rc -> c.accept(rc)), null, request);
     }
 
     /**
@@ -936,7 +951,7 @@ public final class CustomersResource {
      * Retrieves a customer by their ID. Supports virtual fields: terrains, meters, consumption (same as list endpoint).
      */
     public eu.tillor.sdk.generated.orgs.item.customers.item.CustomerGetResponse get(String id, Consumer<GetQuery> options, RequestOptions request) {
-        return ctx.send(Ops.O211, new String[] {id}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.customers.item.CustomerItemRequestBuilder(p, a), (b, c) -> b.get(rc -> c.accept(rc)), ClientContext.query(new GetQuery(), options), request);
+        return ctx.send(Ops.O214, new String[] {id}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.customers.item.CustomerItemRequestBuilder(p, a), (b, c) -> b.get(rc -> c.accept(rc)), ClientContext.query(new GetQuery(), options), request);
     }
 
     /**
@@ -963,7 +978,7 @@ public final class CustomersResource {
      * Deletes a customer by their ID.
      */
     public eu.tillor.sdk.generated.models.Customer delete(String id, RequestOptions request) {
-        return ctx.send(Ops.O212, new String[] {id}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.customers.item.CustomerItemRequestBuilder(p, a), (b, c) -> b.delete(rc -> c.accept(rc)), null, request);
+        return ctx.send(Ops.O215, new String[] {id}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.customers.item.CustomerItemRequestBuilder(p, a), (b, c) -> b.delete(rc -> c.accept(rc)), null, request);
     }
 
     /**
@@ -981,7 +996,7 @@ public final class CustomersResource {
      * Updates an existing customer with partial data. Omitted fields stay unchanged; `null` or an empty string clears a nullable field.
      */
     public eu.tillor.sdk.generated.models.Customer update(String id, eu.tillor.sdk.generated.orgs.item.customers.item.CustomerPatchRequestBody body, RequestOptions request) {
-        return ctx.send(Ops.O213, new String[] {id}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.customers.item.CustomerItemRequestBuilder(p, a), (b, c) -> b.patch(body, rc -> c.accept(rc)), null, request);
+        return ctx.send(Ops.O216, new String[] {id}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.customers.item.CustomerItemRequestBuilder(p, a), (b, c) -> b.patch(body, rc -> c.accept(rc)), null, request);
     }
 
     /**
@@ -999,7 +1014,7 @@ public final class CustomersResource {
      * Checks if a customer already exists by first name + last name or phone number. Used to prevent duplicate creation.
      */
     public eu.tillor.sdk.generated.orgs.item.customers.checkexists.CheckExistsPostResponse checkExists(eu.tillor.sdk.generated.orgs.item.customers.checkexists.CheckExistsPostRequestBody body, RequestOptions request) {
-        return ctx.send(Ops.O214, new String[] {}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.customers.checkexists.CheckExistsRequestBuilder(p, a), (b, c) -> b.post(body, rc -> c.accept(rc)), null, request);
+        return ctx.send(Ops.O217, new String[] {}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.customers.checkexists.CheckExistsRequestBuilder(p, a), (b, c) -> b.post(body, rc -> c.accept(rc)), null, request);
     }
 
     /**
@@ -1017,7 +1032,7 @@ public final class CustomersResource {
      * Retrieves the invoicing settings for a customer.
      */
     public eu.tillor.sdk.generated.orgs.item.customers.item.invoices.InvoicesGetResponse getInvoicingSettings(String id, RequestOptions request) {
-        return ctx.send(Ops.O215, new String[] {id}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.customers.item.invoices.InvoicesRequestBuilder(p, a), (b, c) -> b.get(rc -> c.accept(rc)), null, request);
+        return ctx.send(Ops.O218, new String[] {id}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.customers.item.invoices.InvoicesRequestBuilder(p, a), (b, c) -> b.get(rc -> c.accept(rc)), null, request);
     }
 
     /**
@@ -1035,7 +1050,7 @@ public final class CustomersResource {
      * Updates the invoicing settings for a customer.
      */
     public eu.tillor.sdk.generated.orgs.item.customers.item.invoices.InvoicesPatchResponse updateInvoicingSettings(String id, eu.tillor.sdk.generated.orgs.item.customers.item.invoices.InvoicesPatchRequestBody body, RequestOptions request) {
-        return ctx.send(Ops.O216, new String[] {id}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.customers.item.invoices.InvoicesRequestBuilder(p, a), (b, c) -> b.patch(body, rc -> c.accept(rc)), null, request);
+        return ctx.send(Ops.O219, new String[] {id}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.customers.item.invoices.InvoicesRequestBuilder(p, a), (b, c) -> b.patch(body, rc -> c.accept(rc)), null, request);
     }
 
     /**
@@ -1053,7 +1068,7 @@ public final class CustomersResource {
      * Retrieves the communication settings for a customer.
      */
     public eu.tillor.sdk.generated.orgs.item.customers.item.communicationsettings.CommunicationSettingsGetResponse getCommunicationSettings(String id, RequestOptions request) {
-        return ctx.send(Ops.O217, new String[] {id}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.customers.item.communicationsettings.CommunicationSettingsRequestBuilder(p, a), (b, c) -> b.get(rc -> c.accept(rc)), null, request);
+        return ctx.send(Ops.O220, new String[] {id}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.customers.item.communicationsettings.CommunicationSettingsRequestBuilder(p, a), (b, c) -> b.get(rc -> c.accept(rc)), null, request);
     }
 
     /**
@@ -1071,7 +1086,7 @@ public final class CustomersResource {
      * Updates the communication settings for a customer, e.g. auto-voicemail or static call routing.
      */
     public eu.tillor.sdk.generated.orgs.item.customers.item.communicationsettings.CommunicationSettingsPatchResponse updateCommunicationSettings(String id, eu.tillor.sdk.generated.orgs.item.customers.item.communicationsettings.CommunicationSettingsPatchRequestBody body, RequestOptions request) {
-        return ctx.send(Ops.O218, new String[] {id}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.customers.item.communicationsettings.CommunicationSettingsRequestBuilder(p, a), (b, c) -> b.patch(body, rc -> c.accept(rc)), null, request);
+        return ctx.send(Ops.O221, new String[] {id}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.customers.item.communicationsettings.CommunicationSettingsRequestBuilder(p, a), (b, c) -> b.patch(body, rc -> c.accept(rc)), null, request);
     }
 
     /**
@@ -1089,7 +1104,7 @@ public final class CustomersResource {
      * Retrieves all communications for a specific customer.
      */
     public java.util.List<eu.tillor.sdk.generated.models.VoipCall> getCommunication(String customerId, RequestOptions request) {
-        return ctx.send(Ops.O219, new String[] {customerId}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.customers.item.communication.CommunicationRequestBuilder(p, a), (b, c) -> b.get(rc -> c.accept(rc)), null, request);
+        return ctx.send(Ops.O222, new String[] {customerId}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.customers.item.communication.CommunicationRequestBuilder(p, a), (b, c) -> b.get(rc -> c.accept(rc)), null, request);
     }
 
     /**
@@ -1107,7 +1122,7 @@ public final class CustomersResource {
      * Returns the customer, their communication settings and the call plan features. Used by the active-call card UI.
      */
     public eu.tillor.sdk.generated.orgs.item.customers.item.callcard.CallCardGetResponse getCallCard(String customerId, RequestOptions request) {
-        return ctx.send(Ops.O220, new String[] {customerId}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.customers.item.callcard.CallCardRequestBuilder(p, a), (b, c) -> b.get(rc -> c.accept(rc)), null, request);
+        return ctx.send(Ops.O223, new String[] {customerId}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.customers.item.callcard.CallCardRequestBuilder(p, a), (b, c) -> b.get(rc -> c.accept(rc)), null, request);
     }
 
     /**
@@ -1125,7 +1140,7 @@ public final class CustomersResource {
      * Returns what the customer page and the call card show at a glance: checked-in and upcoming reservations, and meters that are 'on' (switchState=true) with an unresolved alarm.
      */
     public eu.tillor.sdk.generated.orgs.item.customers.item.keyinfo.KeyInfoGetResponse getKeyInfo(String customerId, RequestOptions request) {
-        return ctx.send(Ops.O221, new String[] {customerId}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.customers.item.keyinfo.KeyInfoRequestBuilder(p, a), (b, c) -> b.get(rc -> c.accept(rc)), null, request);
+        return ctx.send(Ops.O224, new String[] {customerId}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.customers.item.keyinfo.KeyInfoRequestBuilder(p, a), (b, c) -> b.get(rc -> c.accept(rc)), null, request);
     }
 
     /**
@@ -1143,7 +1158,7 @@ public final class CustomersResource {
      * Returns the latest customer-level identity document scan metadata for rendering a face portrait.
      */
     public eu.tillor.sdk.generated.orgs.item.customers.item.faceportrait.FacePortraitGetResponse getFacePortrait(String customerId, RequestOptions request) {
-        return ctx.send(Ops.O222, new String[] {customerId}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.customers.item.faceportrait.FacePortraitRequestBuilder(p, a), (b, c) -> b.get(rc -> c.accept(rc)), null, request);
+        return ctx.send(Ops.O225, new String[] {customerId}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.customers.item.faceportrait.FacePortraitRequestBuilder(p, a), (b, c) -> b.get(rc -> c.accept(rc)), null, request);
     }
 
     /**
@@ -1160,8 +1175,8 @@ public final class CustomersResource {
      *
      * Generates an XLSX export of customers with insurance documents.
      */
-    public java.io.InputStream generateXlsxExport(RequestOptions request) {
-        return ctx.send(Ops.O223, new String[] {}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.customers.export.ExportRequestBuilder(p, a), (b, c) -> b.post(rc -> c.accept(rc)), null, request);
+    public java.io.InputStream export(RequestOptions request) {
+        return ctx.send(Ops.O226, new String[] {}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.customers.export.ExportRequestBuilder(p, a), (b, c) -> b.post(rc -> c.accept(rc)), null, request);
     }
 
     /**
@@ -1169,8 +1184,8 @@ public final class CustomersResource {
      *
      * Generates an XLSX export of customers with insurance documents.
      */
-    public java.io.InputStream generateXlsxExport() {
-        return generateXlsxExport(null);
+    public java.io.InputStream export() {
+        return export(null);
     }
 
     /**
@@ -1179,7 +1194,7 @@ public final class CustomersResource {
      * Generates an in-memory PDF with organization header, booked invoices (totals, invoice date, due date), and connected PAID payments.
      */
     public java.io.InputStream getInvoiceOverviewPdf(String id, RequestOptions request) {
-        return ctx.send(Ops.O224, new String[] {id}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.customers.item.invoiceoverviewpdf.InvoiceOverviewPdfRequestBuilder(p, a), (b, c) -> b.get(rc -> c.accept(rc)), null, request);
+        return ctx.send(Ops.O227, new String[] {id}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.customers.item.invoiceoverviewpdf.InvoiceOverviewPdfRequestBuilder(p, a), (b, c) -> b.get(rc -> c.accept(rc)), null, request);
     }
 
     /**
@@ -1197,7 +1212,7 @@ public final class CustomersResource {
      * Generates an XLSX with booked invoices (totals, invoice date, due date) and connected PAID payments.
      */
     public java.io.InputStream getInvoiceOverviewXlsx(String id, RequestOptions request) {
-        return ctx.send(Ops.O225, new String[] {id}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.customers.item.invoiceoverviewxlsx.InvoiceOverviewXlsxRequestBuilder(p, a), (b, c) -> b.get(rc -> c.accept(rc)), null, request);
+        return ctx.send(Ops.O228, new String[] {id}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.customers.item.invoiceoverviewxlsx.InvoiceOverviewXlsxRequestBuilder(p, a), (b, c) -> b.get(rc -> c.accept(rc)), null, request);
     }
 
     /**
@@ -1215,7 +1230,7 @@ public final class CustomersResource {
      * Generates the customer invoice overview PDF and sends it to iPad devices.
      */
     public eu.tillor.sdk.generated.orgs.item.customers.item.sendinvoiceoverviewpdftoipad.SendInvoiceOverviewPdfToIpadPostResponse sendInvoiceOverviewPdfToIpad(String id, RequestOptions request) {
-        return ctx.send(Ops.O226, new String[] {id}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.customers.item.sendinvoiceoverviewpdftoipad.SendInvoiceOverviewPdfToIpadRequestBuilder(p, a), (b, c) -> b.post(rc -> c.accept(rc)), null, request);
+        return ctx.send(Ops.O229, new String[] {id}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.customers.item.sendinvoiceoverviewpdftoipad.SendInvoiceOverviewPdfToIpadRequestBuilder(p, a), (b, c) -> b.post(rc -> c.accept(rc)), null, request);
     }
 
     /**
@@ -1232,8 +1247,8 @@ public final class CustomersResource {
      *
      * Sends the customer address to the organization's installed accounting integration.
      */
-    public eu.tillor.sdk.generated.orgs.item.customers.item.exporttoaccounting.ExportToAccountingPostResponse export(String id, RequestOptions request) {
-        return ctx.send(Ops.O227, new String[] {id}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.customers.item.exporttoaccounting.ExportToAccountingRequestBuilder(p, a), (b, c) -> b.post(rc -> c.accept(rc)), null, request);
+    public eu.tillor.sdk.generated.orgs.item.customers.item.exporttoaccounting.ExportToAccountingPostResponse exportToAccounting(String id, RequestOptions request) {
+        return ctx.send(Ops.O230, new String[] {id}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.customers.item.exporttoaccounting.ExportToAccountingRequestBuilder(p, a), (b, c) -> b.post(rc -> c.accept(rc)), null, request);
     }
 
     /**
@@ -1241,26 +1256,8 @@ public final class CustomersResource {
      *
      * Sends the customer address to the organization's installed accounting integration.
      */
-    public eu.tillor.sdk.generated.orgs.item.customers.item.exporttoaccounting.ExportToAccountingPostResponse export(String id) {
-        return export(id, null);
-    }
-
-    /**
-     * List Contacts
-     *
-     * Lists all contacts for a customer.
-     */
-    public java.util.List<eu.tillor.sdk.generated.models.Contact> listContacts(String customerId, RequestOptions request) {
-        return ctx.send(Ops.O228, new String[] {customerId}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.customers.item.contacts.ContactsRequestBuilder(p, a), (b, c) -> b.get(rc -> c.accept(rc)), null, request);
-    }
-
-    /**
-     * List Contacts
-     *
-     * Lists all contacts for a customer.
-     */
-    public java.util.List<eu.tillor.sdk.generated.models.Contact> listContacts(String customerId) {
-        return listContacts(customerId, null);
+    public eu.tillor.sdk.generated.orgs.item.customers.item.exporttoaccounting.ExportToAccountingPostResponse exportToAccounting(String id) {
+        return exportToAccounting(id, null);
     }
 
     /**
@@ -1269,7 +1266,7 @@ public final class CustomersResource {
      * Lists the customer's booked balance on every ledger that a product guards. Drafts do not count.
      */
     public java.util.List<eu.tillor.sdk.generated.orgs.item.customers.item.invoices.guardedledgerbalances.GuardedLedgerBalances> listGuardedLedgerBalances(String customerId, RequestOptions request) {
-        return ctx.send(Ops.O229, new String[] {customerId}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.customers.item.invoices.guardedledgerbalances.GuardedLedgerBalancesRequestBuilder(p, a), (b, c) -> b.get(rc -> c.accept(rc)), null, request);
+        return ctx.send(Ops.O231, new String[] {customerId}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.customers.item.invoices.guardedledgerbalances.GuardedLedgerBalancesRequestBuilder(p, a), (b, c) -> b.get(rc -> c.accept(rc)), null, request);
     }
 
     /**
@@ -1287,7 +1284,7 @@ public final class CustomersResource {
      * Lists every ledger the customer has booked invoice lines on, with the booked balance, the products booked on it and whether a product guards it. Drafts do not count.
      */
     public java.util.List<eu.tillor.sdk.generated.orgs.item.customers.item.invoices.ledgeraccounts.LedgerAccounts> listLedgerAccounts(String customerId, RequestOptions request) {
-        return ctx.send(Ops.O230, new String[] {customerId}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.customers.item.invoices.ledgeraccounts.LedgerAccountsRequestBuilder(p, a), (b, c) -> b.get(rc -> c.accept(rc)), null, request);
+        return ctx.send(Ops.O232, new String[] {customerId}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.customers.item.invoices.ledgeraccounts.LedgerAccountsRequestBuilder(p, a), (b, c) -> b.get(rc -> c.accept(rc)), null, request);
     }
 
     /**
@@ -1305,7 +1302,7 @@ public final class CustomersResource {
      * Lists the newest booked invoices with lines on the ledger, each with its amount and the customer's running balance, plus how many there are in all. The running balance includes older invoices.
      */
     public eu.tillor.sdk.generated.orgs.item.customers.item.invoices.ledgeraccounts.item.entries.EntriesGetResponse listLedgerAccountEntries(String customerId, String ledger, RequestOptions request) {
-        return ctx.send(Ops.O231, new String[] {customerId, ledger}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.customers.item.invoices.ledgeraccounts.item.entries.EntriesRequestBuilder(p, a), (b, c) -> b.get(rc -> c.accept(rc)), null, request);
+        return ctx.send(Ops.O233, new String[] {customerId, ledger}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.customers.item.invoices.ledgeraccounts.item.entries.EntriesRequestBuilder(p, a), (b, c) -> b.get(rc -> c.accept(rc)), null, request);
     }
 
     /**
@@ -1322,8 +1319,8 @@ public final class CustomersResource {
      *
      * Gets the total outstanding balance for a customer's invoices.
      */
-    public Double getOustandingBalance(String customerId, RequestOptions request) {
-        return ctx.send(Ops.O232, new String[] {customerId}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.customers.item.invoices.balance.BalanceRequestBuilder(p, a), (b, c) -> b.get(rc -> c.accept(rc)), null, request);
+    public Double getOutstandingBalance(String customerId, RequestOptions request) {
+        return ctx.send(Ops.O234, new String[] {customerId}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.customers.item.invoices.balance.BalanceRequestBuilder(p, a), (b, c) -> b.get(rc -> c.accept(rc)), null, request);
     }
 
     /**
@@ -1331,8 +1328,8 @@ public final class CustomersResource {
      *
      * Gets the total outstanding balance for a customer's invoices.
      */
-    public Double getOustandingBalance(String customerId) {
-        return getOustandingBalance(customerId, null);
+    public Double getOutstandingBalance(String customerId) {
+        return getOutstandingBalance(customerId, null);
     }
 
     /**
@@ -1341,7 +1338,7 @@ public final class CustomersResource {
      * Gets the distinct products that have been used in a customer's invoices.
      */
     public java.util.List<eu.tillor.sdk.generated.models.Product> getProducts(String customerId, RequestOptions request) {
-        return ctx.send(Ops.O233, new String[] {customerId}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.customers.item.invoices.products.ProductsRequestBuilder(p, a), (b, c) -> b.get(rc -> c.accept(rc)), null, request);
+        return ctx.send(Ops.O235, new String[] {customerId}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.customers.item.invoices.products.ProductsRequestBuilder(p, a), (b, c) -> b.get(rc -> c.accept(rc)), null, request);
     }
 
     /**
@@ -1379,7 +1376,7 @@ public final class CustomersResource {
      * Lists the customer's booked extend-occupation lines on a terrain that a credit line can credit, with unit price, VAT and the quantity and amount still creditable.
      */
     public java.util.List<eu.tillor.sdk.generated.orgs.item.customers.item.invoices.extendoccupationcreditsources.ExtendOccupationCreditSources> listExtendOccupationCreditSources(String customerId, Consumer<ListExtendOccupationCreditSourcesQuery> options, RequestOptions request) {
-        return ctx.send(Ops.O234, new String[] {customerId}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.customers.item.invoices.extendoccupationcreditsources.ExtendOccupationCreditSourcesRequestBuilder(p, a), (b, c) -> b.get(rc -> c.accept(rc)), ClientContext.query(new ListExtendOccupationCreditSourcesQuery(), options), request);
+        return ctx.send(Ops.O236, new String[] {customerId}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.customers.item.invoices.extendoccupationcreditsources.ExtendOccupationCreditSourcesRequestBuilder(p, a), (b, c) -> b.get(rc -> c.accept(rc)), ClientContext.query(new ListExtendOccupationCreditSourcesQuery(), options), request);
     }
 
     /**
@@ -1398,42 +1395,6 @@ public final class CustomersResource {
      */
     public java.util.List<eu.tillor.sdk.generated.orgs.item.customers.item.invoices.extendoccupationcreditsources.ExtendOccupationCreditSources> listExtendOccupationCreditSources(String customerId) {
         return listExtendOccupationCreditSources(customerId, null, null);
-    }
-
-    /**
-     * List Ledger Opening Balances
-     *
-     * Lists the customer's opening balances from before Tillor, by ledger and date. They count in the customer's ledger balances.
-     */
-    public java.util.List<eu.tillor.sdk.generated.models.CustomerLedgerOpeningBalance> listLedgerOpeningBalances(String customerId, RequestOptions request) {
-        return ctx.send(Ops.O235, new String[] {customerId}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.customers.item.ledgeropeningbalances.LedgerOpeningBalancesRequestBuilder(p, a), (b, c) -> b.get(rc -> c.accept(rc)), null, request);
-    }
-
-    /**
-     * List Ledger Opening Balances
-     *
-     * Lists the customer's opening balances from before Tillor, by ledger and date. They count in the customer's ledger balances.
-     */
-    public java.util.List<eu.tillor.sdk.generated.models.CustomerLedgerOpeningBalance> listLedgerOpeningBalances(String customerId) {
-        return listLedgerOpeningBalances(customerId, null);
-    }
-
-    /**
-     * Create Ledger Opening Balance
-     *
-     * Adds an opening balance on a ledger for a customer. A negative amount that takes a guarded ledger below zero is refused (409, `INVOICE_LEDGER_BALANCE_EXCEEDED`); a reference the customer already has on that ledger is refused (409, `LEDGER_OPENING_BALANCE_REFERENCE_EXISTS`). With `ledgerBalanceOverride`, users with invoicing:override-ledger-balance may take a guarded ledger below zero; the motivation and the violations are recorded on the customer's timeline.
-     */
-    public eu.tillor.sdk.generated.models.CustomerLedgerOpeningBalance createLedgerOpeningBalance(String customerId, eu.tillor.sdk.generated.orgs.item.customers.item.ledgeropeningbalances.LedgerOpeningBalancesPostRequestBody body, RequestOptions request) {
-        return ctx.send(Ops.O236, new String[] {customerId}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.customers.item.ledgeropeningbalances.LedgerOpeningBalancesRequestBuilder(p, a), (b, c) -> b.post(body, rc -> c.accept(rc)), null, request);
-    }
-
-    /**
-     * Create Ledger Opening Balance
-     *
-     * Adds an opening balance on a ledger for a customer. A negative amount that takes a guarded ledger below zero is refused (409, `INVOICE_LEDGER_BALANCE_EXCEEDED`); a reference the customer already has on that ledger is refused (409, `LEDGER_OPENING_BALANCE_REFERENCE_EXISTS`). With `ledgerBalanceOverride`, users with invoicing:override-ledger-balance may take a guarded ledger below zero; the motivation and the violations are recorded on the customer's timeline.
-     */
-    public eu.tillor.sdk.generated.models.CustomerLedgerOpeningBalance createLedgerOpeningBalance(String customerId, eu.tillor.sdk.generated.orgs.item.customers.item.ledgeropeningbalances.LedgerOpeningBalancesPostRequestBody body) {
-        return createLedgerOpeningBalance(customerId, body, null);
     }
 
     /** Query parameters of {@code customers.listOutstandingConsumption}. Unset fields are not sent. */

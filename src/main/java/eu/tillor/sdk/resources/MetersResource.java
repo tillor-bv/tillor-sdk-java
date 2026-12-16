@@ -14,6 +14,11 @@ public final class MetersResource {
         this.ctx = ctx;
     }
 
+    /** The readings resource. */
+    public MetersReadingsResource readings() {
+        return ctx.resource("MetersReadingsResource", MetersReadingsResource::new);
+    }
+
     /** Query parameters of {@code meters.list}. Unset fields are not sent. */
     public static final class ListQuery implements eu.tillor.sdk.internal.TillorQuery {
         /**
@@ -408,7 +413,7 @@ public final class MetersResource {
      * Lists meters with pagination, filtering, and sorting. Supports filtering by type, provider, terrain, and search. Can include relations like terrain (with nested occupations and customer), lastReading, alarms, and metadata. Use 'customer' or 'occupation' in include to fetch nested data through terrain.
      */
     public eu.tillor.sdk.Page<eu.tillor.sdk.generated.orgs.item.meters.MetersGetResponseItems> page(Consumer<ListQuery> options, RequestOptions request) {
-        return ctx.page(Ops.O282, new String[] {}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.meters.MetersRequestBuilder(p, a), (b, c) -> b.get(rc -> c.accept(rc)), r -> r.getItems(), r -> r.getMeta(), ClientContext.query(new ListQuery(), options), request);
+        return ctx.page(Ops.O286, new String[] {}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.meters.MetersRequestBuilder(p, a), (b, c) -> b.get(rc -> c.accept(rc)), r -> r.getItems(), r -> r.getMeta(), ClientContext.query(new ListQuery(), options), request);
     }
 
     /**
@@ -435,7 +440,7 @@ public final class MetersResource {
      * Lists meters with pagination, filtering, and sorting. Supports filtering by type, provider, terrain, and search. Can include relations like terrain (with nested occupations and customer), lastReading, alarms, and metadata. Use 'customer' or 'occupation' in include to fetch nested data through terrain.
      */
     public eu.tillor.sdk.PageIterable<eu.tillor.sdk.generated.orgs.item.meters.MetersGetResponseItems> iterate(Consumer<ListQuery> options, RequestOptions request) {
-        return ctx.iterate(Ops.O282, new String[] {}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.meters.MetersRequestBuilder(p, a), (b, c) -> b.get(rc -> c.accept(rc)), r -> r.getItems(), r -> r.getMeta(), ClientContext.query(new ListQuery(), options), request);
+        return ctx.iterate(Ops.O286, new String[] {}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.meters.MetersRequestBuilder(p, a), (b, c) -> b.get(rc -> c.accept(rc)), r -> r.getItems(), r -> r.getMeta(), ClientContext.query(new ListQuery(), options), request);
     }
 
     /**
@@ -462,7 +467,7 @@ public final class MetersResource {
      * Creates a new meter with the provided data.
      */
     public eu.tillor.sdk.generated.models.Meter create(eu.tillor.sdk.generated.orgs.item.meters.MetersRequestBuilder.MetersPostRequestBody body, RequestOptions request) {
-        return ctx.send(Ops.O283, new String[] {}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.meters.MetersRequestBuilder(p, a), (b, c) -> b.post(body, rc -> c.accept(rc)), null, request);
+        return ctx.send(Ops.O287, new String[] {}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.meters.MetersRequestBuilder(p, a), (b, c) -> b.post(body, rc -> c.accept(rc)), null, request);
     }
 
     /**
@@ -528,7 +533,7 @@ public final class MetersResource {
      * Gets a meter by its ID. Supports virtual fields: customer, occupation (same as list endpoint). Use include parameter to include relations like terrain, lastReading.
      */
     public eu.tillor.sdk.generated.orgs.item.meters.item.WithMeterGetResponse get(String meterId, Consumer<GetQuery> options, RequestOptions request) {
-        return ctx.send(Ops.O284, new String[] {meterId}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.meters.item.WithMeterItemRequestBuilder(p, a), (b, c) -> b.get(rc -> c.accept(rc)), ClientContext.query(new GetQuery(), options), request);
+        return ctx.send(Ops.O288, new String[] {meterId}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.meters.item.WithMeterItemRequestBuilder(p, a), (b, c) -> b.get(rc -> c.accept(rc)), ClientContext.query(new GetQuery(), options), request);
     }
 
     /**
@@ -555,7 +560,7 @@ public final class MetersResource {
      * Deletes a meter.
      */
     public eu.tillor.sdk.generated.orgs.item.meters.item.WithMeterDeleteResponse delete(String meterId, RequestOptions request) {
-        return ctx.send(Ops.O285, new String[] {meterId}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.meters.item.WithMeterItemRequestBuilder(p, a), (b, c) -> b.delete(rc -> c.accept(rc)), null, request);
+        return ctx.send(Ops.O289, new String[] {meterId}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.meters.item.WithMeterItemRequestBuilder(p, a), (b, c) -> b.delete(rc -> c.accept(rc)), null, request);
     }
 
     /**
@@ -573,7 +578,7 @@ public final class MetersResource {
      * Updates a meter with the provided data.
      */
     public eu.tillor.sdk.generated.models.Meter update(String meterId, eu.tillor.sdk.generated.orgs.item.meters.item.WithMeterPatchRequestBody body, RequestOptions request) {
-        return ctx.send(Ops.O286, new String[] {meterId}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.meters.item.WithMeterItemRequestBuilder(p, a), (b, c) -> b.patch(body, rc -> c.accept(rc)), null, request);
+        return ctx.send(Ops.O290, new String[] {meterId}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.meters.item.WithMeterItemRequestBuilder(p, a), (b, c) -> b.patch(body, rc -> c.accept(rc)), null, request);
     }
 
     /**
@@ -591,7 +596,7 @@ public final class MetersResource {
      * Gets the capabilities for a meter.
      */
     public eu.tillor.sdk.generated.orgs.item.meters.item.capabilities.CapabilitiesGetResponse getCapabilities(String meterId, RequestOptions request) {
-        return ctx.send(Ops.O287, new String[] {meterId}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.meters.item.capabilities.CapabilitiesRequestBuilder(p, a), (b, c) -> b.get(rc -> c.accept(rc)), null, request);
+        return ctx.send(Ops.O291, new String[] {meterId}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.meters.item.capabilities.CapabilitiesRequestBuilder(p, a), (b, c) -> b.get(rc -> c.accept(rc)), null, request);
     }
 
     /**
@@ -654,7 +659,7 @@ public final class MetersResource {
      * Lists external meters from a specific provider.
      */
     public java.util.List<eu.tillor.sdk.generated.orgs.item.meters.external.External> listExternal(Consumer<ListExternalQuery> options, RequestOptions request) {
-        return ctx.send(Ops.O288, new String[] {}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.meters.external.ExternalRequestBuilder(p, a), (b, c) -> b.get(rc -> c.accept(rc)), ClientContext.query(new ListExternalQuery(), options), request);
+        return ctx.send(Ops.O292, new String[] {}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.meters.external.ExternalRequestBuilder(p, a), (b, c) -> b.get(rc -> c.accept(rc)), ClientContext.query(new ListExternalQuery(), options), request);
     }
 
     /**
@@ -681,7 +686,7 @@ public final class MetersResource {
      * Gets the name of an external meter.
      */
     public String getExternalName(String meterId, RequestOptions request) {
-        return ctx.send(Ops.O289, new String[] {meterId}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.meters.item.externalname.ExternalNameRequestBuilder(p, a), (b, c) -> b.get(rc -> c.accept(rc)), null, request);
+        return ctx.send(Ops.O293, new String[] {meterId}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.meters.item.externalname.ExternalNameRequestBuilder(p, a), (b, c) -> b.get(rc -> c.accept(rc)), null, request);
     }
 
     /**
@@ -698,8 +703,8 @@ public final class MetersResource {
      *
      * Synchronizes a meter with its external provider. With `requestDevice: true` the provider asks the device for a fresh reading (iCY), which can take up to a minute.
      */
-    public eu.tillor.sdk.generated.models.Meter synchronize(String meterId, eu.tillor.sdk.generated.orgs.item.meters.item.sync.SyncPostRequestBody body, RequestOptions request) {
-        return ctx.send(Ops.O290, new String[] {meterId}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.meters.item.sync.SyncRequestBuilder(p, a), (b, c) -> b.post(body, rc -> c.accept(rc)), null, request);
+    public eu.tillor.sdk.generated.models.Meter sync(String meterId, eu.tillor.sdk.generated.orgs.item.meters.item.sync.SyncPostRequestBody body, RequestOptions request) {
+        return ctx.send(Ops.O294, new String[] {meterId}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.meters.item.sync.SyncRequestBuilder(p, a), (b, c) -> b.post(body, rc -> c.accept(rc)), null, request);
     }
 
     /**
@@ -707,8 +712,8 @@ public final class MetersResource {
      *
      * Synchronizes a meter with its external provider. With `requestDevice: true` the provider asks the device for a fresh reading (iCY), which can take up to a minute.
      */
-    public eu.tillor.sdk.generated.models.Meter synchronize(String meterId, eu.tillor.sdk.generated.orgs.item.meters.item.sync.SyncPostRequestBody body) {
-        return synchronize(meterId, body, null);
+    public eu.tillor.sdk.generated.models.Meter sync(String meterId, eu.tillor.sdk.generated.orgs.item.meters.item.sync.SyncPostRequestBody body) {
+        return sync(meterId, body, null);
     }
 
     /**
@@ -716,8 +721,8 @@ public final class MetersResource {
      *
      * Generates an XLSX export of meters grouped by provider with provider-specific sheets.
      */
-    public java.io.InputStream generateXlsxExport(RequestOptions request) {
-        return ctx.send(Ops.O291, new String[] {}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.meters.export.ExportRequestBuilder(p, a), (b, c) -> b.post(rc -> c.accept(rc)), null, request);
+    public java.io.InputStream export(RequestOptions request) {
+        return ctx.send(Ops.O295, new String[] {}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.meters.export.ExportRequestBuilder(p, a), (b, c) -> b.post(rc -> c.accept(rc)), null, request);
     }
 
     /**
@@ -725,8 +730,8 @@ public final class MetersResource {
      *
      * Generates an XLSX export of meters grouped by provider with provider-specific sheets.
      */
-    public java.io.InputStream generateXlsxExport() {
-        return generateXlsxExport(null);
+    public java.io.InputStream export() {
+        return export(null);
     }
 
     /**
@@ -734,8 +739,8 @@ public final class MetersResource {
      *
      * Imports meter data from an XLSX file and upserts changes. Creates new meters or updates existing ones based on ID (primary) or name+provider (fallback). Only requires name, type, and provider columns. Optional: serial, terrainName, meterCabinetName.
      */
-    public eu.tillor.sdk.generated.models.ImportXlsx importXlsx(java.util.Map<String, ?> body, RequestOptions request) {
-        return ctx.send(Ops.O292, new String[] {}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.meters.importescaped.ImportRequestBuilder(p, a), (b, c) -> b.post(ClientContext.multipart(body), rc -> c.accept(rc)), null, request);
+    public eu.tillor.sdk.generated.models.ImportMeters importValue(java.util.Map<String, ?> body, RequestOptions request) {
+        return ctx.send(Ops.O296, new String[] {}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.meters.importescaped.ImportRequestBuilder(p, a), (b, c) -> b.post(ClientContext.multipart(body), rc -> c.accept(rc)), null, request);
     }
 
     /**
@@ -743,8 +748,8 @@ public final class MetersResource {
      *
      * Imports meter data from an XLSX file and upserts changes. Creates new meters or updates existing ones based on ID (primary) or name+provider (fallback). Only requires name, type, and provider columns. Optional: serial, terrainName, meterCabinetName.
      */
-    public eu.tillor.sdk.generated.models.ImportXlsx importXlsx(java.util.Map<String, ?> body) {
-        return importXlsx(body, null);
+    public eu.tillor.sdk.generated.models.ImportMeters importValue(java.util.Map<String, ?> body) {
+        return importValue(body, null);
     }
 
     /**
@@ -753,7 +758,7 @@ public final class MetersResource {
      * Sets the switch state of a meter.
      */
     public Boolean setSwitchState(String meterId, eu.tillor.sdk.generated.orgs.item.meters.item.switchescaped.SwitchPutRequestBody body, RequestOptions request) {
-        return ctx.send(Ops.O293, new String[] {meterId}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.meters.item.switchescaped.SwitchRequestBuilder(p, a), (b, c) -> b.put(body, rc -> c.accept(rc)), null, request);
+        return ctx.send(Ops.O297, new String[] {meterId}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.meters.item.switchescaped.SwitchRequestBuilder(p, a), (b, c) -> b.put(body, rc -> c.accept(rc)), null, request);
     }
 
     /**
@@ -771,7 +776,7 @@ public final class MetersResource {
      * Lists the amperage steps configured for this organization's iCY branch.
      */
     public java.util.List<Double> listAmperageOptions(RequestOptions request) {
-        return ctx.send(Ops.O294, new String[] {}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.meters.amperageoptions.AmperageOptionsRequestBuilder(p, a), (b, c) -> b.get(rc -> c.accept(rc)), null, request);
+        return ctx.send(Ops.O298, new String[] {}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.meters.amperageoptions.AmperageOptionsRequestBuilder(p, a), (b, c) -> b.get(rc -> c.accept(rc)), null, request);
     }
 
     /**
@@ -789,7 +794,7 @@ public final class MetersResource {
      * Sets the current amperage of a meter.
      */
     public Boolean setCurrentAmperage(String meterId, eu.tillor.sdk.generated.orgs.item.meters.item.amperage.AmperagePutRequestBody body, RequestOptions request) {
-        return ctx.send(Ops.O295, new String[] {meterId}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.meters.item.amperage.AmperageRequestBuilder(p, a), (b, c) -> b.put(body, rc -> c.accept(rc)), null, request);
+        return ctx.send(Ops.O299, new String[] {meterId}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.meters.item.amperage.AmperageRequestBuilder(p, a), (b, c) -> b.put(body, rc -> c.accept(rc)), null, request);
     }
 
     /**
@@ -802,12 +807,30 @@ public final class MetersResource {
     }
 
     /**
+     * Assign Meter
+     *
+     * Assigns a meter to a terrain.
+     */
+    public eu.tillor.sdk.generated.models.Meter assignToTerrain(String meterId, String terrainId, RequestOptions request) {
+        return ctx.send(Ops.O300, new String[] {meterId, terrainId}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.meters.item.assign.item.WithTerrainItemRequestBuilder(p, a), (b, c) -> b.put(rc -> c.accept(rc)), null, request);
+    }
+
+    /**
+     * Assign Meter
+     *
+     * Assigns a meter to a terrain.
+     */
+    public eu.tillor.sdk.generated.models.Meter assignToTerrain(String meterId, String terrainId) {
+        return assignToTerrain(meterId, terrainId, null);
+    }
+
+    /**
      * Unassign Meter
      *
      * Unassigns a meter from its terrain.
      */
     public eu.tillor.sdk.generated.models.Meter unassign(String meterId, RequestOptions request) {
-        return ctx.send(Ops.O296, new String[] {meterId}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.meters.item.unassign.UnassignRequestBuilder(p, a), (b, c) -> b.put(rc -> c.accept(rc)), null, request);
+        return ctx.send(Ops.O301, new String[] {meterId}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.meters.item.unassign.UnassignRequestBuilder(p, a), (b, c) -> b.put(rc -> c.accept(rc)), null, request);
     }
 
     /**
@@ -825,7 +848,7 @@ public final class MetersResource {
      * Clears all alarms for a meter.
      */
     public java.io.InputStream clearAlarms(String meterId, RequestOptions request) {
-        return ctx.send(Ops.O297, new String[] {meterId}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.meters.item.alarms.clear.ClearRequestBuilder(p, a), (b, c) -> b.post(rc -> c.accept(rc)), null, request);
+        return ctx.send(Ops.O302, new String[] {meterId}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.meters.item.alarms.clear.ClearRequestBuilder(p, a), (b, c) -> b.post(rc -> c.accept(rc)), null, request);
     }
 
     /**
@@ -842,8 +865,8 @@ public final class MetersResource {
      *
      * Resets the amperage warning notification count for a meter.
      */
-    public Boolean resetAmperageWarningNotificationCount(String meterId, RequestOptions request) {
-        return ctx.send(Ops.O298, new String[] {meterId}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.meters.item.amperagewarnings.reset.ResetRequestBuilder(p, a), (b, c) -> b.post(rc -> c.accept(rc)), null, request);
+    public Boolean resetAmperageWarnings(String meterId, RequestOptions request) {
+        return ctx.send(Ops.O303, new String[] {meterId}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.meters.item.amperagewarnings.reset.ResetRequestBuilder(p, a), (b, c) -> b.post(rc -> c.accept(rc)), null, request);
     }
 
     /**
@@ -851,88 +874,8 @@ public final class MetersResource {
      *
      * Resets the amperage warning notification count for a meter.
      */
-    public Boolean resetAmperageWarningNotificationCount(String meterId) {
-        return resetAmperageWarningNotificationCount(meterId, null);
-    }
-
-    /** Query parameters of {@code meters.getReadings}. Unset fields are not sent. */
-    public static final class GetReadingsQuery implements eu.tillor.sdk.internal.TillorQuery {
-        /**
-         * Accepts: date-time.
-         */
-        public java.time.OffsetDateTime start;
-        /**
-         * Accepts: date-time.
-         */
-        public java.time.OffsetDateTime end;
-        /**
-         * Accepts: date-time.
-         */
-        public java.time.OffsetDateTime targetDate;
-        /**
-         * Accepts: boolean.
-         */
-        public Boolean includeClosestFallback;
-        /**
-         * Accepts: boolean.
-         */
-        public Boolean raw;
-
-        @Override
-        public java.util.LinkedHashMap<String, Object> toQueryMap() {
-            java.util.LinkedHashMap<String, Object> query = new java.util.LinkedHashMap<>();
-            query.put("start", start);
-            query.put("end", end);
-            query.put("targetDate", targetDate);
-            query.put("includeClosestFallback", includeClosestFallback);
-            query.put("raw", raw);
-            return query;
-        }
-    }
-
-    /**
-     * Get Meter Readings
-     *
-     * Gets readings for a meter within an optional date range.
-     */
-    public java.util.List<eu.tillor.sdk.generated.orgs.item.meters.item.readings.Readings> getReadings(String meterId, Consumer<GetReadingsQuery> options, RequestOptions request) {
-        return ctx.send(Ops.O299, new String[] {meterId}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.meters.item.readings.ReadingsRequestBuilder(p, a), (b, c) -> b.get(rc -> c.accept(rc)), ClientContext.query(new GetReadingsQuery(), options), request);
-    }
-
-    /**
-     * Get Meter Readings
-     *
-     * Gets readings for a meter within an optional date range.
-     */
-    public java.util.List<eu.tillor.sdk.generated.orgs.item.meters.item.readings.Readings> getReadings(String meterId, Consumer<GetReadingsQuery> options) {
-        return getReadings(meterId, options, null);
-    }
-
-    /**
-     * Get Meter Readings
-     *
-     * Gets readings for a meter within an optional date range.
-     */
-    public java.util.List<eu.tillor.sdk.generated.orgs.item.meters.item.readings.Readings> getReadings(String meterId) {
-        return getReadings(meterId, null, null);
-    }
-
-    /**
-     * Add Meter Readings
-     *
-     * Adds readings for a meter.
-     */
-    public eu.tillor.sdk.generated.models.MeterWithLastReading addReading(String meterId, eu.tillor.sdk.generated.orgs.item.meters.item.readings.ReadingsPostRequestBody body, RequestOptions request) {
-        return ctx.send(Ops.O300, new String[] {meterId}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.meters.item.readings.ReadingsRequestBuilder(p, a), (b, c) -> b.post(body, rc -> c.accept(rc)), null, request);
-    }
-
-    /**
-     * Add Meter Readings
-     *
-     * Adds readings for a meter.
-     */
-    public eu.tillor.sdk.generated.models.MeterWithLastReading addReading(String meterId, eu.tillor.sdk.generated.orgs.item.meters.item.readings.ReadingsPostRequestBody body) {
-        return addReading(meterId, body, null);
+    public Boolean resetAmperageWarnings(String meterId) {
+        return resetAmperageWarnings(meterId, null);
     }
 
     /** Query parameters of {@code meters.getConsumptionTrends}. Unset fields are not sent. */
@@ -984,7 +927,7 @@ public final class MetersResource {
      * Returns per-day (and, with granularity=hour, per-hour) consumption derived from this meter's readings, plus weekly totals, a trailing baseline, and an elevated-usage signal.
      */
     public eu.tillor.sdk.generated.orgs.item.meters.item.consumptiontrends.ConsumptionTrendsGetResponse getConsumptionTrends(String meterId, Consumer<GetConsumptionTrendsQuery> options, RequestOptions request) {
-        return ctx.send(Ops.O301, new String[] {meterId}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.meters.item.consumptiontrends.ConsumptionTrendsRequestBuilder(p, a), (b, c) -> b.get(rc -> c.accept(rc)), ClientContext.query(new GetConsumptionTrendsQuery(), options), request);
+        return ctx.send(Ops.O304, new String[] {meterId}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.meters.item.consumptiontrends.ConsumptionTrendsRequestBuilder(p, a), (b, c) -> b.get(rc -> c.accept(rc)), ClientContext.query(new GetConsumptionTrendsQuery(), options), request);
     }
 
     /**
@@ -1103,7 +1046,7 @@ public final class MetersResource {
      * Returns park-wide consumption trends grouped per meter type, derived from meter readings, optionally narrowed by meter type and provider.
      */
     public eu.tillor.sdk.generated.orgs.item.meters.consumptiontrends.ConsumptionTrendsGetResponse getParkConsumptionTrends(Consumer<GetParkConsumptionTrendsQuery> options, RequestOptions request) {
-        return ctx.send(Ops.O302, new String[] {}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.meters.consumptiontrends.ConsumptionTrendsRequestBuilder(p, a), (b, c) -> b.get(rc -> c.accept(rc)), ClientContext.query(new GetParkConsumptionTrendsQuery(), options), request);
+        return ctx.send(Ops.O305, new String[] {}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.meters.consumptiontrends.ConsumptionTrendsRequestBuilder(p, a), (b, c) -> b.get(rc -> c.accept(rc)), ClientContext.query(new GetParkConsumptionTrendsQuery(), options), request);
     }
 
     /**
@@ -1125,39 +1068,12 @@ public final class MetersResource {
     }
 
     /**
-     * Delete Meter Reading
+     * Get Meter Batches
      *
-     * Deletes a reading for a meter.
+     * Gets all consumption batches for a meter across all customers.
      */
-    public eu.tillor.sdk.generated.models.MeterReading deleteReading(String id, RequestOptions request) {
-        return ctx.send(Ops.O303, new String[] {id}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.meters.readings.item.ReadingsItemRequestBuilder(p, a), (b, c) -> b.delete(rc -> c.accept(rc)), null, request);
-    }
-
-    /**
-     * Delete Meter Reading
-     *
-     * Deletes a reading for a meter.
-     */
-    public eu.tillor.sdk.generated.models.MeterReading deleteReading(String id) {
-        return deleteReading(id, null);
-    }
-
-    /**
-     * Get Last Meter Reading
-     *
-     * Gets the last reading for a meter.
-     */
-    public eu.tillor.sdk.generated.orgs.item.meters.item.readings.last.LastGetResponse getLastReading(String meterId, RequestOptions request) {
-        return ctx.send(Ops.O304, new String[] {meterId}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.meters.item.readings.last.LastRequestBuilder(p, a), (b, c) -> b.get(rc -> c.accept(rc)), null, request);
-    }
-
-    /**
-     * Get Last Meter Reading
-     *
-     * Gets the last reading for a meter.
-     */
-    public eu.tillor.sdk.generated.orgs.item.meters.item.readings.last.LastGetResponse getLastReading(String meterId) {
-        return getLastReading(meterId, null);
+    public java.util.List<eu.tillor.sdk.generated.orgs.item.meters.item.batches.Batches> listBatches(String meterId, RequestOptions request) {
+        return ctx.send(Ops.O306, new String[] {meterId}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.meters.item.batches.BatchesRequestBuilder(p, a), (b, c) -> b.get(rc -> c.accept(rc)), null, request);
     }
 
     /**
@@ -1165,16 +1081,7 @@ public final class MetersResource {
      *
      * Gets all consumption batches for a meter across all customers.
      */
-    public java.util.List<eu.tillor.sdk.generated.orgs.item.meters.item.batches.Batches> getBatchesBy(String meterId, RequestOptions request) {
-        return ctx.send(Ops.O305, new String[] {meterId}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.meters.item.batches.BatchesRequestBuilder(p, a), (b, c) -> b.get(rc -> c.accept(rc)), null, request);
-    }
-
-    /**
-     * Get Meter Batches
-     *
-     * Gets all consumption batches for a meter across all customers.
-     */
-    public java.util.List<eu.tillor.sdk.generated.orgs.item.meters.item.batches.Batches> getBatchesBy(String meterId) {
-        return getBatchesBy(meterId, null);
+    public java.util.List<eu.tillor.sdk.generated.orgs.item.meters.item.batches.Batches> listBatches(String meterId) {
+        return listBatches(meterId, null);
     }
 }

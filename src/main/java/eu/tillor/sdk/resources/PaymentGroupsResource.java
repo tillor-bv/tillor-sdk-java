@@ -14,6 +14,11 @@ public final class PaymentGroupsResource {
         this.ctx = ctx;
     }
 
+    /** The payments resource. */
+    public PaymentGroupsPaymentsResource payments() {
+        return ctx.resource("PaymentGroupsPaymentsResource", PaymentGroupsPaymentsResource::new);
+    }
+
     /** Query parameters of {@code paymentGroups.list}. Unset fields are not sent. */
     public static final class ListQuery implements eu.tillor.sdk.internal.TillorQuery {
         /**
@@ -420,39 +425,12 @@ public final class PaymentGroupsResource {
     }
 
     /**
-     * Add Payments to Payment Group
+     * Assign Payment Group to Invoice
      *
-     * Adds one or more payments to an OPEN payment group. Each payment must be PAID, transferrable (synced Mollie / Ponto), unassigned to an invoice, and not already in another group.
+     * Bulk-assigns all member payments to a BOOKED invoice in one operation. Each payment receives the invoice's customerId and a description derived from the invoice displayId; PaymentUpdatedEvent is emitted per payment so existing handlers (Mollie metadata sync, invoice payment recalc, payment report sync) run as usual. The group is marked ASSIGNED.
      */
-    public eu.tillor.sdk.generated.models.PaymentGroup addPaymentsToGroup(String id, eu.tillor.sdk.generated.orgs.item.paymentgroups.item.payments.PaymentsPostRequestBody body, RequestOptions request) {
-        return ctx.send(Ops.O600, new String[] {id}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.paymentgroups.item.payments.PaymentsRequestBuilder(p, a), (b, c) -> b.post(body, rc -> c.accept(rc)), null, request);
-    }
-
-    /**
-     * Add Payments to Payment Group
-     *
-     * Adds one or more payments to an OPEN payment group. Each payment must be PAID, transferrable (synced Mollie / Ponto), unassigned to an invoice, and not already in another group.
-     */
-    public eu.tillor.sdk.generated.models.PaymentGroup addPaymentsToGroup(String id, eu.tillor.sdk.generated.orgs.item.paymentgroups.item.payments.PaymentsPostRequestBody body) {
-        return addPaymentsToGroup(id, body, null);
-    }
-
-    /**
-     * Remove Payments from Payment Group
-     *
-     * Unlinks one or more payments from an OPEN payment group.
-     */
-    public eu.tillor.sdk.generated.models.PaymentGroup removePaymentsFromGroup(String id, eu.tillor.sdk.generated.orgs.item.paymentgroups.item.payments.PaymentsDeleteRequestBody body, RequestOptions request) {
-        return ctx.send(Ops.O601, new String[] {id}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.paymentgroups.item.payments.PaymentsRequestBuilder(p, a), (b, c) -> b.delete(body, rc -> c.accept(rc)), null, request);
-    }
-
-    /**
-     * Remove Payments from Payment Group
-     *
-     * Unlinks one or more payments from an OPEN payment group.
-     */
-    public eu.tillor.sdk.generated.models.PaymentGroup removePaymentsFromGroup(String id, eu.tillor.sdk.generated.orgs.item.paymentgroups.item.payments.PaymentsDeleteRequestBody body) {
-        return removePaymentsFromGroup(id, body, null);
+    public eu.tillor.sdk.generated.models.PaymentGroup assignToInvoice(String id, eu.tillor.sdk.generated.orgs.item.paymentgroups.item.assigntoinvoice.AssignToInvoicePostRequestBody body, RequestOptions request) {
+        return ctx.send(Ops.O600, new String[] {id}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.paymentgroups.item.assigntoinvoice.AssignToInvoiceRequestBuilder(p, a), (b, c) -> b.post(body, rc -> c.accept(rc)), null, request);
     }
 
     /**
@@ -460,17 +438,8 @@ public final class PaymentGroupsResource {
      *
      * Bulk-assigns all member payments to a BOOKED invoice in one operation. Each payment receives the invoice's customerId and a description derived from the invoice displayId; PaymentUpdatedEvent is emitted per payment so existing handlers (Mollie metadata sync, invoice payment recalc, payment report sync) run as usual. The group is marked ASSIGNED.
      */
-    public eu.tillor.sdk.generated.models.PaymentGroup assignGroupToInvoice(String id, eu.tillor.sdk.generated.orgs.item.paymentgroups.item.assigntoinvoice.AssignToInvoicePostRequestBody body, RequestOptions request) {
-        return ctx.send(Ops.O602, new String[] {id}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.paymentgroups.item.assigntoinvoice.AssignToInvoiceRequestBuilder(p, a), (b, c) -> b.post(body, rc -> c.accept(rc)), null, request);
-    }
-
-    /**
-     * Assign Payment Group to Invoice
-     *
-     * Bulk-assigns all member payments to a BOOKED invoice in one operation. Each payment receives the invoice's customerId and a description derived from the invoice displayId; PaymentUpdatedEvent is emitted per payment so existing handlers (Mollie metadata sync, invoice payment recalc, payment report sync) run as usual. The group is marked ASSIGNED.
-     */
-    public eu.tillor.sdk.generated.models.PaymentGroup assignGroupToInvoice(String id, eu.tillor.sdk.generated.orgs.item.paymentgroups.item.assigntoinvoice.AssignToInvoicePostRequestBody body) {
-        return assignGroupToInvoice(id, body, null);
+    public eu.tillor.sdk.generated.models.PaymentGroup assignToInvoice(String id, eu.tillor.sdk.generated.orgs.item.paymentgroups.item.assigntoinvoice.AssignToInvoicePostRequestBody body) {
+        return assignToInvoice(id, body, null);
     }
 
     /**
@@ -478,8 +447,8 @@ public final class PaymentGroupsResource {
      *
      * Reverses an assignment: clears invoiceId/customerId on each member payment that is still pointing at the group's invoice, and flips the group back to OPEN.
      */
-    public eu.tillor.sdk.generated.models.PaymentGroup unassignGroupFromInvoice(String id, RequestOptions request) {
-        return ctx.send(Ops.O603, new String[] {id}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.paymentgroups.item.unassignfrominvoice.UnassignFromInvoiceRequestBuilder(p, a), (b, c) -> b.post(rc -> c.accept(rc)), null, request);
+    public eu.tillor.sdk.generated.models.PaymentGroup unassignFromInvoice(String id, RequestOptions request) {
+        return ctx.send(Ops.O601, new String[] {id}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.paymentgroups.item.unassignfrominvoice.UnassignFromInvoiceRequestBuilder(p, a), (b, c) -> b.post(rc -> c.accept(rc)), null, request);
     }
 
     /**
@@ -487,8 +456,8 @@ public final class PaymentGroupsResource {
      *
      * Reverses an assignment: clears invoiceId/customerId on each member payment that is still pointing at the group's invoice, and flips the group back to OPEN.
      */
-    public eu.tillor.sdk.generated.models.PaymentGroup unassignGroupFromInvoice(String id) {
-        return unassignGroupFromInvoice(id, null);
+    public eu.tillor.sdk.generated.models.PaymentGroup unassignFromInvoice(String id) {
+        return unassignFromInvoice(id, null);
     }
 
     /**
@@ -497,7 +466,7 @@ public final class PaymentGroupsResource {
      * Loads all Tillor payments in the payment group by `id`, then refreshes each from the backing provider where supported (Mollie webhook-equivalent pathway). Non-applicable payments are skipped; failures are aggregated without stopping the remainder.
      */
     public eu.tillor.sdk.generated.orgs.item.paymentgroups.item.syncpayments.SyncPaymentsPostResponse syncPayments(String id, RequestOptions request) {
-        return ctx.send(Ops.O604, new String[] {id}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.paymentgroups.item.syncpayments.SyncPaymentsRequestBuilder(p, a), (b, c) -> b.post(rc -> c.accept(rc)), null, request);
+        return ctx.send(Ops.O602, new String[] {id}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.paymentgroups.item.syncpayments.SyncPaymentsRequestBuilder(p, a), (b, c) -> b.post(rc -> c.accept(rc)), null, request);
     }
 
     /**

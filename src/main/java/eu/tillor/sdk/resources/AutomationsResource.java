@@ -510,8 +510,8 @@ public final class AutomationsResource {
         return requestStep(body, null);
     }
 
-    /** Query parameters of {@code automations.searchTestRecords}. Unset fields are not sent. */
-    public static final class SearchTestRecordsQuery implements eu.tillor.sdk.internal.TillorQuery {
+    /** Query parameters of {@code automations.listTestRecords}. Unset fields are not sent. */
+    public static final class ListTestRecordsQuery implements eu.tillor.sdk.internal.TillorQuery {
         /**
          * Accepts: string.
          */
@@ -540,8 +540,8 @@ public final class AutomationsResource {
      *
      * Finds records of one kind the trigger hands to a flow, to test the flow with. Needs automations:write.
      */
-    public java.util.List<eu.tillor.sdk.generated.orgs.item.automations.testrecords.TestRecords> searchTestRecords(Consumer<SearchTestRecordsQuery> options, RequestOptions request) {
-        return ctx.send(Ops.O620, new String[] {}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.automations.testrecords.TestRecordsRequestBuilder(p, a), (b, c) -> b.get(rc -> c.accept(rc)), ClientContext.query(new SearchTestRecordsQuery(), options), request);
+    public java.util.List<eu.tillor.sdk.generated.orgs.item.automations.testrecords.TestRecords> listTestRecords(Consumer<ListTestRecordsQuery> options, RequestOptions request) {
+        return ctx.send(Ops.O620, new String[] {}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.automations.testrecords.TestRecordsRequestBuilder(p, a), (b, c) -> b.get(rc -> c.accept(rc)), ClientContext.query(new ListTestRecordsQuery(), options), request);
     }
 
     /**
@@ -549,8 +549,8 @@ public final class AutomationsResource {
      *
      * Finds records of one kind the trigger hands to a flow, to test the flow with. Needs automations:write.
      */
-    public java.util.List<eu.tillor.sdk.generated.orgs.item.automations.testrecords.TestRecords> searchTestRecords(Consumer<SearchTestRecordsQuery> options) {
-        return searchTestRecords(options, null);
+    public java.util.List<eu.tillor.sdk.generated.orgs.item.automations.testrecords.TestRecords> listTestRecords(Consumer<ListTestRecordsQuery> options) {
+        return listTestRecords(options, null);
     }
 
     /**
@@ -558,8 +558,8 @@ public final class AutomationsResource {
      *
      * Finds records of one kind the trigger hands to a flow, to test the flow with. Needs automations:write.
      */
-    public java.util.List<eu.tillor.sdk.generated.orgs.item.automations.testrecords.TestRecords> searchTestRecords() {
-        return searchTestRecords(null, null);
+    public java.util.List<eu.tillor.sdk.generated.orgs.item.automations.testrecords.TestRecords> listTestRecords() {
+        return listTestRecords(null, null);
     }
 
     /**

@@ -370,7 +370,7 @@ public final class CustomerNfcTagsResource {
      * Lists NFC tags for a customer with pagination, filtering, and sorting.
      */
     public eu.tillor.sdk.Page<eu.tillor.sdk.generated.models.NfcTagWithRelations> page(String customerId, Consumer<ListQuery> options, RequestOptions request) {
-        return ctx.page(Ops.O147, new String[] {customerId}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.customers.item.nfctags.NfcTagsRequestBuilder(p, a), (b, c) -> b.get(rc -> c.accept(rc)), r -> r.getItems(), r -> r.getMeta(), ClientContext.query(new ListQuery(), options), request);
+        return ctx.page(Ops.O151, new String[] {customerId}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.customers.item.nfctags.NfcTagsRequestBuilder(p, a), (b, c) -> b.get(rc -> c.accept(rc)), r -> r.getItems(), r -> r.getMeta(), ClientContext.query(new ListQuery(), options), request);
     }
 
     /**
@@ -397,7 +397,7 @@ public final class CustomerNfcTagsResource {
      * Lists NFC tags for a customer with pagination, filtering, and sorting.
      */
     public eu.tillor.sdk.PageIterable<eu.tillor.sdk.generated.models.NfcTagWithRelations> iterate(String customerId, Consumer<ListQuery> options, RequestOptions request) {
-        return ctx.iterate(Ops.O147, new String[] {customerId}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.customers.item.nfctags.NfcTagsRequestBuilder(p, a), (b, c) -> b.get(rc -> c.accept(rc)), r -> r.getItems(), r -> r.getMeta(), ClientContext.query(new ListQuery(), options), request);
+        return ctx.iterate(Ops.O151, new String[] {customerId}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.customers.item.nfctags.NfcTagsRequestBuilder(p, a), (b, c) -> b.get(rc -> c.accept(rc)), r -> r.getItems(), r -> r.getMeta(), ClientContext.query(new ListQuery(), options), request);
     }
 
     /**
