@@ -1,0 +1,29 @@
+package eu.tillor.sdk.generated.models;
+
+import com.microsoft.kiota.serialization.ValuedEnum;
+import java.util.Objects;
+
+@jakarta.annotation.Generated("com.microsoft.kiota")
+public enum CustomFieldDefinitionDateRulesMember2Operator implements ValuedEnum {
+    After("after"),
+    Before("before"),
+    OnOrAfter("onOrAfter"),
+    OnOrBefore("onOrBefore");
+    public final String value;
+    CustomFieldDefinitionDateRulesMember2Operator(final String value) {
+        this.value = value;
+    }
+    @jakarta.annotation.Nonnull
+    public String getValue() { return this.value; }
+    @jakarta.annotation.Nullable
+    public static CustomFieldDefinitionDateRulesMember2Operator forValue(@jakarta.annotation.Nonnull final String searchValue) {
+        Objects.requireNonNull(searchValue);
+        switch(searchValue) {
+            case "after": return After;
+            case "before": return Before;
+            case "onOrAfter": return OnOrAfter;
+            case "onOrBefore": return OnOrBefore;
+            default: return null;
+        }
+    }
+}

@@ -1,0 +1,717 @@
+package eu.tillor.sdk.generated.models;
+
+import com.microsoft.kiota.serialization.AdditionalDataHolder;
+import com.microsoft.kiota.serialization.Parsable;
+import com.microsoft.kiota.serialization.ParseNode;
+import com.microsoft.kiota.serialization.SerializationWriter;
+import com.microsoft.kiota.serialization.UntypedNode;
+import java.time.OffsetDateTime;
+import java.util.HashMap;
+import java.util.Map;
+import java.util.Objects;
+@jakarta.annotation.Generated("com.microsoft.kiota")
+public class InboxThread implements AdditionalDataHolder, Parsable {
+    /**
+     * Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.
+     */
+    private Map<String, Object> additionalData;
+    /**
+     * The aiAssistantMode property
+     */
+    private InboxThreadAiAssistantMode aiAssistantMode;
+    /**
+     * The aiAssistantPausedUntil property
+     */
+    private OffsetDateTime aiAssistantPausedUntil;
+    /**
+     * The channel property
+     */
+    private InboxThreadChannel channel;
+    /**
+     * The contactId property
+     */
+    private String contactId;
+    /**
+     * The createdAt property
+     */
+    private OffsetDateTime createdAt;
+    /**
+     * The customerId property
+     */
+    private String customerId;
+    /**
+     * The externalThreadId property
+     */
+    private String externalThreadId;
+    /**
+     * The hasUnread property
+     */
+    private Boolean hasUnread;
+    /**
+     * The id property
+     */
+    private String id;
+    /**
+     * The lastMessageAt property
+     */
+    private OffsetDateTime lastMessageAt;
+    /**
+     * The lastMessageDirection property
+     */
+    private InboxThreadLastMessageDirection lastMessageDirection;
+    /**
+     * The lastMessagePreview property
+     */
+    private String lastMessagePreview;
+    /**
+     * The participantAvatarS3Folder property
+     */
+    private String participantAvatarS3Folder;
+    /**
+     * The participantAvatarS3Key property
+     */
+    private String participantAvatarS3Key;
+    /**
+     * The participantCurrentPageUrl property
+     */
+    private String participantCurrentPageUrl;
+    /**
+     * The participantCustomFields property
+     */
+    private UntypedNode participantCustomFields;
+    /**
+     * The participantDisplayName property
+     */
+    private String participantDisplayName;
+    /**
+     * The participantEmail property
+     */
+    private String participantEmail;
+    /**
+     * The participantExternalId property
+     */
+    private String participantExternalId;
+    /**
+     * The participantIpAddress property
+     */
+    private String participantIpAddress;
+    /**
+     * The participantLastSeenAt property
+     */
+    private OffsetDateTime participantLastSeenAt;
+    /**
+     * The participantLocale property
+     */
+    private String participantLocale;
+    /**
+     * The participantPhone property
+     */
+    private String participantPhone;
+    /**
+     * The participantTracingData property
+     */
+    private UntypedNode participantTracingData;
+    /**
+     * The participantTypingExpiresAt property
+     */
+    private OffsetDateTime participantTypingExpiresAt;
+    /**
+     * The participantUnreadFollowupEmailSentAt property
+     */
+    private OffsetDateTime participantUnreadFollowupEmailSentAt;
+    /**
+     * The participantUserAgent property
+     */
+    private String participantUserAgent;
+    /**
+     * The pinnedAt property
+     */
+    private OffsetDateTime pinnedAt;
+    /**
+     * The staffTypingExpiresAt property
+     */
+    private OffsetDateTime staffTypingExpiresAt;
+    /**
+     * The status property
+     */
+    private InboxThreadStatus status;
+    /**
+     * The updatedAt property
+     */
+    private OffsetDateTime updatedAt;
+    /**
+     * Instantiates a new {@link InboxThread} and sets the default values.
+     */
+    public InboxThread() {
+        this.setAdditionalData(new HashMap<>());
+    }
+    /**
+     * Creates a new instance of the appropriate class based on discriminator value
+     * @param parseNode The parse node to use to read the discriminator value and create the object
+     * @return a {@link InboxThread}
+     */
+    @jakarta.annotation.Nonnull
+    public static InboxThread createFromDiscriminatorValue(@jakarta.annotation.Nonnull final ParseNode parseNode) {
+        Objects.requireNonNull(parseNode);
+        return new InboxThread();
+    }
+    /**
+     * Gets the AdditionalData property value. Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.
+     * @return a {@link Map<String, Object>}
+     */
+    @jakarta.annotation.Nonnull
+    public Map<String, Object> getAdditionalData() {
+        return this.additionalData;
+    }
+    /**
+     * Gets the aiAssistantMode property value. The aiAssistantMode property
+     * @return a {@link InboxThreadAiAssistantMode}
+     */
+    @jakarta.annotation.Nullable
+    public InboxThreadAiAssistantMode getAiAssistantMode() {
+        return this.aiAssistantMode;
+    }
+    /**
+     * Gets the aiAssistantPausedUntil property value. The aiAssistantPausedUntil property
+     * @return a {@link OffsetDateTime}
+     */
+    @jakarta.annotation.Nullable
+    public OffsetDateTime getAiAssistantPausedUntil() {
+        return this.aiAssistantPausedUntil;
+    }
+    /**
+     * Gets the channel property value. The channel property
+     * @return a {@link InboxThreadChannel}
+     */
+    @jakarta.annotation.Nullable
+    public InboxThreadChannel getChannel() {
+        return this.channel;
+    }
+    /**
+     * Gets the contactId property value. The contactId property
+     * @return a {@link String}
+     */
+    @jakarta.annotation.Nullable
+    public String getContactId() {
+        return this.contactId;
+    }
+    /**
+     * Gets the createdAt property value. The createdAt property
+     * @return a {@link OffsetDateTime}
+     */
+    @jakarta.annotation.Nullable
+    public OffsetDateTime getCreatedAt() {
+        return this.createdAt;
+    }
+    /**
+     * Gets the customerId property value. The customerId property
+     * @return a {@link String}
+     */
+    @jakarta.annotation.Nullable
+    public String getCustomerId() {
+        return this.customerId;
+    }
+    /**
+     * Gets the externalThreadId property value. The externalThreadId property
+     * @return a {@link String}
+     */
+    @jakarta.annotation.Nullable
+    public String getExternalThreadId() {
+        return this.externalThreadId;
+    }
+    /**
+     * The deserialization information for the current model
+     * @return a {@link Map<String, java.util.function.Consumer<ParseNode>>}
+     */
+    @jakarta.annotation.Nonnull
+    public Map<String, java.util.function.Consumer<ParseNode>> getFieldDeserializers() {
+        final HashMap<String, java.util.function.Consumer<ParseNode>> deserializerMap = new HashMap<String, java.util.function.Consumer<ParseNode>>(31);
+        deserializerMap.put("aiAssistantMode", (n) -> { this.setAiAssistantMode(n.getEnumValue(InboxThreadAiAssistantMode::forValue)); });
+        deserializerMap.put("aiAssistantPausedUntil", (n) -> { this.setAiAssistantPausedUntil(n.getOffsetDateTimeValue()); });
+        deserializerMap.put("channel", (n) -> { this.setChannel(n.getEnumValue(InboxThreadChannel::forValue)); });
+        deserializerMap.put("contactId", (n) -> { this.setContactId(n.getStringValue()); });
+        deserializerMap.put("createdAt", (n) -> { this.setCreatedAt(n.getOffsetDateTimeValue()); });
+        deserializerMap.put("customerId", (n) -> { this.setCustomerId(n.getStringValue()); });
+        deserializerMap.put("externalThreadId", (n) -> { this.setExternalThreadId(n.getStringValue()); });
+        deserializerMap.put("hasUnread", (n) -> { this.setHasUnread(n.getBooleanValue()); });
+        deserializerMap.put("id", (n) -> { this.setId(n.getStringValue()); });
+        deserializerMap.put("lastMessageAt", (n) -> { this.setLastMessageAt(n.getOffsetDateTimeValue()); });
+        deserializerMap.put("lastMessageDirection", (n) -> { this.setLastMessageDirection(n.getEnumValue(InboxThreadLastMessageDirection::forValue)); });
+        deserializerMap.put("lastMessagePreview", (n) -> { this.setLastMessagePreview(n.getStringValue()); });
+        deserializerMap.put("participantAvatarS3Folder", (n) -> { this.setParticipantAvatarS3Folder(n.getStringValue()); });
+        deserializerMap.put("participantAvatarS3Key", (n) -> { this.setParticipantAvatarS3Key(n.getStringValue()); });
+        deserializerMap.put("participantCurrentPageUrl", (n) -> { this.setParticipantCurrentPageUrl(n.getStringValue()); });
+        deserializerMap.put("participantCustomFields", (n) -> { this.setParticipantCustomFields(n.getObjectValue(UntypedNode::createFromDiscriminatorValue)); });
+        deserializerMap.put("participantDisplayName", (n) -> { this.setParticipantDisplayName(n.getStringValue()); });
+        deserializerMap.put("participantEmail", (n) -> { this.setParticipantEmail(n.getStringValue()); });
+        deserializerMap.put("participantExternalId", (n) -> { this.setParticipantExternalId(n.getStringValue()); });
+        deserializerMap.put("participantIpAddress", (n) -> { this.setParticipantIpAddress(n.getStringValue()); });
+        deserializerMap.put("participantLastSeenAt", (n) -> { this.setParticipantLastSeenAt(n.getOffsetDateTimeValue()); });
+        deserializerMap.put("participantLocale", (n) -> { this.setParticipantLocale(n.getStringValue()); });
+        deserializerMap.put("participantPhone", (n) -> { this.setParticipantPhone(n.getStringValue()); });
+        deserializerMap.put("participantTracingData", (n) -> { this.setParticipantTracingData(n.getObjectValue(UntypedNode::createFromDiscriminatorValue)); });
+        deserializerMap.put("participantTypingExpiresAt", (n) -> { this.setParticipantTypingExpiresAt(n.getOffsetDateTimeValue()); });
+        deserializerMap.put("participantUnreadFollowupEmailSentAt", (n) -> { this.setParticipantUnreadFollowupEmailSentAt(n.getOffsetDateTimeValue()); });
+        deserializerMap.put("participantUserAgent", (n) -> { this.setParticipantUserAgent(n.getStringValue()); });
+        deserializerMap.put("pinnedAt", (n) -> { this.setPinnedAt(n.getOffsetDateTimeValue()); });
+        deserializerMap.put("staffTypingExpiresAt", (n) -> { this.setStaffTypingExpiresAt(n.getOffsetDateTimeValue()); });
+        deserializerMap.put("status", (n) -> { this.setStatus(n.getEnumValue(InboxThreadStatus::forValue)); });
+        deserializerMap.put("updatedAt", (n) -> { this.setUpdatedAt(n.getOffsetDateTimeValue()); });
+        return deserializerMap;
+    }
+    /**
+     * Gets the hasUnread property value. The hasUnread property
+     * @return a {@link Boolean}
+     */
+    @jakarta.annotation.Nullable
+    public Boolean getHasUnread() {
+        return this.hasUnread;
+    }
+    /**
+     * Gets the id property value. The id property
+     * @return a {@link String}
+     */
+    @jakarta.annotation.Nullable
+    public String getId() {
+        return this.id;
+    }
+    /**
+     * Gets the lastMessageAt property value. The lastMessageAt property
+     * @return a {@link OffsetDateTime}
+     */
+    @jakarta.annotation.Nullable
+    public OffsetDateTime getLastMessageAt() {
+        return this.lastMessageAt;
+    }
+    /**
+     * Gets the lastMessageDirection property value. The lastMessageDirection property
+     * @return a {@link InboxThreadLastMessageDirection}
+     */
+    @jakarta.annotation.Nullable
+    public InboxThreadLastMessageDirection getLastMessageDirection() {
+        return this.lastMessageDirection;
+    }
+    /**
+     * Gets the lastMessagePreview property value. The lastMessagePreview property
+     * @return a {@link String}
+     */
+    @jakarta.annotation.Nullable
+    public String getLastMessagePreview() {
+        return this.lastMessagePreview;
+    }
+    /**
+     * Gets the participantAvatarS3Folder property value. The participantAvatarS3Folder property
+     * @return a {@link String}
+     */
+    @jakarta.annotation.Nullable
+    public String getParticipantAvatarS3Folder() {
+        return this.participantAvatarS3Folder;
+    }
+    /**
+     * Gets the participantAvatarS3Key property value. The participantAvatarS3Key property
+     * @return a {@link String}
+     */
+    @jakarta.annotation.Nullable
+    public String getParticipantAvatarS3Key() {
+        return this.participantAvatarS3Key;
+    }
+    /**
+     * Gets the participantCurrentPageUrl property value. The participantCurrentPageUrl property
+     * @return a {@link String}
+     */
+    @jakarta.annotation.Nullable
+    public String getParticipantCurrentPageUrl() {
+        return this.participantCurrentPageUrl;
+    }
+    /**
+     * Gets the participantCustomFields property value. The participantCustomFields property
+     * @return a {@link UntypedNode}
+     */
+    @jakarta.annotation.Nullable
+    public UntypedNode getParticipantCustomFields() {
+        return this.participantCustomFields;
+    }
+    /**
+     * Gets the participantDisplayName property value. The participantDisplayName property
+     * @return a {@link String}
+     */
+    @jakarta.annotation.Nullable
+    public String getParticipantDisplayName() {
+        return this.participantDisplayName;
+    }
+    /**
+     * Gets the participantEmail property value. The participantEmail property
+     * @return a {@link String}
+     */
+    @jakarta.annotation.Nullable
+    public String getParticipantEmail() {
+        return this.participantEmail;
+    }
+    /**
+     * Gets the participantExternalId property value. The participantExternalId property
+     * @return a {@link String}
+     */
+    @jakarta.annotation.Nullable
+    public String getParticipantExternalId() {
+        return this.participantExternalId;
+    }
+    /**
+     * Gets the participantIpAddress property value. The participantIpAddress property
+     * @return a {@link String}
+     */
+    @jakarta.annotation.Nullable
+    public String getParticipantIpAddress() {
+        return this.participantIpAddress;
+    }
+    /**
+     * Gets the participantLastSeenAt property value. The participantLastSeenAt property
+     * @return a {@link OffsetDateTime}
+     */
+    @jakarta.annotation.Nullable
+    public OffsetDateTime getParticipantLastSeenAt() {
+        return this.participantLastSeenAt;
+    }
+    /**
+     * Gets the participantLocale property value. The participantLocale property
+     * @return a {@link String}
+     */
+    @jakarta.annotation.Nullable
+    public String getParticipantLocale() {
+        return this.participantLocale;
+    }
+    /**
+     * Gets the participantPhone property value. The participantPhone property
+     * @return a {@link String}
+     */
+    @jakarta.annotation.Nullable
+    public String getParticipantPhone() {
+        return this.participantPhone;
+    }
+    /**
+     * Gets the participantTracingData property value. The participantTracingData property
+     * @return a {@link UntypedNode}
+     */
+    @jakarta.annotation.Nullable
+    public UntypedNode getParticipantTracingData() {
+        return this.participantTracingData;
+    }
+    /**
+     * Gets the participantTypingExpiresAt property value. The participantTypingExpiresAt property
+     * @return a {@link OffsetDateTime}
+     */
+    @jakarta.annotation.Nullable
+    public OffsetDateTime getParticipantTypingExpiresAt() {
+        return this.participantTypingExpiresAt;
+    }
+    /**
+     * Gets the participantUnreadFollowupEmailSentAt property value. The participantUnreadFollowupEmailSentAt property
+     * @return a {@link OffsetDateTime}
+     */
+    @jakarta.annotation.Nullable
+    public OffsetDateTime getParticipantUnreadFollowupEmailSentAt() {
+        return this.participantUnreadFollowupEmailSentAt;
+    }
+    /**
+     * Gets the participantUserAgent property value. The participantUserAgent property
+     * @return a {@link String}
+     */
+    @jakarta.annotation.Nullable
+    public String getParticipantUserAgent() {
+        return this.participantUserAgent;
+    }
+    /**
+     * Gets the pinnedAt property value. The pinnedAt property
+     * @return a {@link OffsetDateTime}
+     */
+    @jakarta.annotation.Nullable
+    public OffsetDateTime getPinnedAt() {
+        return this.pinnedAt;
+    }
+    /**
+     * Gets the staffTypingExpiresAt property value. The staffTypingExpiresAt property
+     * @return a {@link OffsetDateTime}
+     */
+    @jakarta.annotation.Nullable
+    public OffsetDateTime getStaffTypingExpiresAt() {
+        return this.staffTypingExpiresAt;
+    }
+    /**
+     * Gets the status property value. The status property
+     * @return a {@link InboxThreadStatus}
+     */
+    @jakarta.annotation.Nullable
+    public InboxThreadStatus getStatus() {
+        return this.status;
+    }
+    /**
+     * Gets the updatedAt property value. The updatedAt property
+     * @return a {@link OffsetDateTime}
+     */
+    @jakarta.annotation.Nullable
+    public OffsetDateTime getUpdatedAt() {
+        return this.updatedAt;
+    }
+    /**
+     * Serializes information the current object
+     * @param writer Serialization writer to use to serialize this model
+     */
+    public void serialize(@jakarta.annotation.Nonnull final SerializationWriter writer) {
+        Objects.requireNonNull(writer);
+        writer.writeEnumValue("aiAssistantMode", this.getAiAssistantMode());
+        writer.writeOffsetDateTimeValue("aiAssistantPausedUntil", this.getAiAssistantPausedUntil());
+        writer.writeEnumValue("channel", this.getChannel());
+        writer.writeStringValue("contactId", this.getContactId());
+        writer.writeOffsetDateTimeValue("createdAt", this.getCreatedAt());
+        writer.writeStringValue("customerId", this.getCustomerId());
+        writer.writeStringValue("externalThreadId", this.getExternalThreadId());
+        writer.writeBooleanValue("hasUnread", this.getHasUnread());
+        writer.writeStringValue("id", this.getId());
+        writer.writeOffsetDateTimeValue("lastMessageAt", this.getLastMessageAt());
+        writer.writeEnumValue("lastMessageDirection", this.getLastMessageDirection());
+        writer.writeStringValue("lastMessagePreview", this.getLastMessagePreview());
+        writer.writeStringValue("participantAvatarS3Folder", this.getParticipantAvatarS3Folder());
+        writer.writeStringValue("participantAvatarS3Key", this.getParticipantAvatarS3Key());
+        writer.writeStringValue("participantCurrentPageUrl", this.getParticipantCurrentPageUrl());
+        writer.writeObjectValue("participantCustomFields", this.getParticipantCustomFields());
+        writer.writeStringValue("participantDisplayName", this.getParticipantDisplayName());
+        writer.writeStringValue("participantEmail", this.getParticipantEmail());
+        writer.writeStringValue("participantExternalId", this.getParticipantExternalId());
+        writer.writeStringValue("participantIpAddress", this.getParticipantIpAddress());
+        writer.writeOffsetDateTimeValue("participantLastSeenAt", this.getParticipantLastSeenAt());
+        writer.writeStringValue("participantLocale", this.getParticipantLocale());
+        writer.writeStringValue("participantPhone", this.getParticipantPhone());
+        writer.writeObjectValue("participantTracingData", this.getParticipantTracingData());
+        writer.writeOffsetDateTimeValue("participantTypingExpiresAt", this.getParticipantTypingExpiresAt());
+        writer.writeOffsetDateTimeValue("participantUnreadFollowupEmailSentAt", this.getParticipantUnreadFollowupEmailSentAt());
+        writer.writeStringValue("participantUserAgent", this.getParticipantUserAgent());
+        writer.writeOffsetDateTimeValue("pinnedAt", this.getPinnedAt());
+        writer.writeOffsetDateTimeValue("staffTypingExpiresAt", this.getStaffTypingExpiresAt());
+        writer.writeEnumValue("status", this.getStatus());
+        writer.writeOffsetDateTimeValue("updatedAt", this.getUpdatedAt());
+        writer.writeAdditionalData(this.getAdditionalData());
+    }
+    /**
+     * Sets the AdditionalData property value. Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.
+     * @param value Value to set for the AdditionalData property.
+     */
+    public void setAdditionalData(@jakarta.annotation.Nullable final Map<String, Object> value) {
+        this.additionalData = value;
+    }
+    /**
+     * Sets the aiAssistantMode property value. The aiAssistantMode property
+     * @param value Value to set for the aiAssistantMode property.
+     */
+    public void setAiAssistantMode(@jakarta.annotation.Nullable final InboxThreadAiAssistantMode value) {
+        this.aiAssistantMode = value;
+    }
+    /**
+     * Sets the aiAssistantPausedUntil property value. The aiAssistantPausedUntil property
+     * @param value Value to set for the aiAssistantPausedUntil property.
+     */
+    public void setAiAssistantPausedUntil(@jakarta.annotation.Nullable final OffsetDateTime value) {
+        this.aiAssistantPausedUntil = value;
+    }
+    /**
+     * Sets the channel property value. The channel property
+     * @param value Value to set for the channel property.
+     */
+    public void setChannel(@jakarta.annotation.Nullable final InboxThreadChannel value) {
+        this.channel = value;
+    }
+    /**
+     * Sets the contactId property value. The contactId property
+     * @param value Value to set for the contactId property.
+     */
+    public void setContactId(@jakarta.annotation.Nullable final String value) {
+        this.contactId = value;
+    }
+    /**
+     * Sets the createdAt property value. The createdAt property
+     * @param value Value to set for the createdAt property.
+     */
+    public void setCreatedAt(@jakarta.annotation.Nullable final OffsetDateTime value) {
+        this.createdAt = value;
+    }
+    /**
+     * Sets the customerId property value. The customerId property
+     * @param value Value to set for the customerId property.
+     */
+    public void setCustomerId(@jakarta.annotation.Nullable final String value) {
+        this.customerId = value;
+    }
+    /**
+     * Sets the externalThreadId property value. The externalThreadId property
+     * @param value Value to set for the externalThreadId property.
+     */
+    public void setExternalThreadId(@jakarta.annotation.Nullable final String value) {
+        this.externalThreadId = value;
+    }
+    /**
+     * Sets the hasUnread property value. The hasUnread property
+     * @param value Value to set for the hasUnread property.
+     */
+    public void setHasUnread(@jakarta.annotation.Nullable final Boolean value) {
+        this.hasUnread = value;
+    }
+    /**
+     * Sets the id property value. The id property
+     * @param value Value to set for the id property.
+     */
+    public void setId(@jakarta.annotation.Nullable final String value) {
+        this.id = value;
+    }
+    /**
+     * Sets the lastMessageAt property value. The lastMessageAt property
+     * @param value Value to set for the lastMessageAt property.
+     */
+    public void setLastMessageAt(@jakarta.annotation.Nullable final OffsetDateTime value) {
+        this.lastMessageAt = value;
+    }
+    /**
+     * Sets the lastMessageDirection property value. The lastMessageDirection property
+     * @param value Value to set for the lastMessageDirection property.
+     */
+    public void setLastMessageDirection(@jakarta.annotation.Nullable final InboxThreadLastMessageDirection value) {
+        this.lastMessageDirection = value;
+    }
+    /**
+     * Sets the lastMessagePreview property value. The lastMessagePreview property
+     * @param value Value to set for the lastMessagePreview property.
+     */
+    public void setLastMessagePreview(@jakarta.annotation.Nullable final String value) {
+        this.lastMessagePreview = value;
+    }
+    /**
+     * Sets the participantAvatarS3Folder property value. The participantAvatarS3Folder property
+     * @param value Value to set for the participantAvatarS3Folder property.
+     */
+    public void setParticipantAvatarS3Folder(@jakarta.annotation.Nullable final String value) {
+        this.participantAvatarS3Folder = value;
+    }
+    /**
+     * Sets the participantAvatarS3Key property value. The participantAvatarS3Key property
+     * @param value Value to set for the participantAvatarS3Key property.
+     */
+    public void setParticipantAvatarS3Key(@jakarta.annotation.Nullable final String value) {
+        this.participantAvatarS3Key = value;
+    }
+    /**
+     * Sets the participantCurrentPageUrl property value. The participantCurrentPageUrl property
+     * @param value Value to set for the participantCurrentPageUrl property.
+     */
+    public void setParticipantCurrentPageUrl(@jakarta.annotation.Nullable final String value) {
+        this.participantCurrentPageUrl = value;
+    }
+    /**
+     * Sets the participantCustomFields property value. The participantCustomFields property
+     * @param value Value to set for the participantCustomFields property.
+     */
+    public void setParticipantCustomFields(@jakarta.annotation.Nullable final UntypedNode value) {
+        this.participantCustomFields = value;
+    }
+    /**
+     * Sets the participantDisplayName property value. The participantDisplayName property
+     * @param value Value to set for the participantDisplayName property.
+     */
+    public void setParticipantDisplayName(@jakarta.annotation.Nullable final String value) {
+        this.participantDisplayName = value;
+    }
+    /**
+     * Sets the participantEmail property value. The participantEmail property
+     * @param value Value to set for the participantEmail property.
+     */
+    public void setParticipantEmail(@jakarta.annotation.Nullable final String value) {
+        this.participantEmail = value;
+    }
+    /**
+     * Sets the participantExternalId property value. The participantExternalId property
+     * @param value Value to set for the participantExternalId property.
+     */
+    public void setParticipantExternalId(@jakarta.annotation.Nullable final String value) {
+        this.participantExternalId = value;
+    }
+    /**
+     * Sets the participantIpAddress property value. The participantIpAddress property
+     * @param value Value to set for the participantIpAddress property.
+     */
+    public void setParticipantIpAddress(@jakarta.annotation.Nullable final String value) {
+        this.participantIpAddress = value;
+    }
+    /**
+     * Sets the participantLastSeenAt property value. The participantLastSeenAt property
+     * @param value Value to set for the participantLastSeenAt property.
+     */
+    public void setParticipantLastSeenAt(@jakarta.annotation.Nullable final OffsetDateTime value) {
+        this.participantLastSeenAt = value;
+    }
+    /**
+     * Sets the participantLocale property value. The participantLocale property
+     * @param value Value to set for the participantLocale property.
+     */
+    public void setParticipantLocale(@jakarta.annotation.Nullable final String value) {
+        this.participantLocale = value;
+    }
+    /**
+     * Sets the participantPhone property value. The participantPhone property
+     * @param value Value to set for the participantPhone property.
+     */
+    public void setParticipantPhone(@jakarta.annotation.Nullable final String value) {
+        this.participantPhone = value;
+    }
+    /**
+     * Sets the participantTracingData property value. The participantTracingData property
+     * @param value Value to set for the participantTracingData property.
+     */
+    public void setParticipantTracingData(@jakarta.annotation.Nullable final UntypedNode value) {
+        this.participantTracingData = value;
+    }
+    /**
+     * Sets the participantTypingExpiresAt property value. The participantTypingExpiresAt property
+     * @param value Value to set for the participantTypingExpiresAt property.
+     */
+    public void setParticipantTypingExpiresAt(@jakarta.annotation.Nullable final OffsetDateTime value) {
+        this.participantTypingExpiresAt = value;
+    }
+    /**
+     * Sets the participantUnreadFollowupEmailSentAt property value. The participantUnreadFollowupEmailSentAt property
+     * @param value Value to set for the participantUnreadFollowupEmailSentAt property.
+     */
+    public void setParticipantUnreadFollowupEmailSentAt(@jakarta.annotation.Nullable final OffsetDateTime value) {
+        this.participantUnreadFollowupEmailSentAt = value;
+    }
+    /**
+     * Sets the participantUserAgent property value. The participantUserAgent property
+     * @param value Value to set for the participantUserAgent property.
+     */
+    public void setParticipantUserAgent(@jakarta.annotation.Nullable final String value) {
+        this.participantUserAgent = value;
+    }
+    /**
+     * Sets the pinnedAt property value. The pinnedAt property
+     * @param value Value to set for the pinnedAt property.
+     */
+    public void setPinnedAt(@jakarta.annotation.Nullable final OffsetDateTime value) {
+        this.pinnedAt = value;
+    }
+    /**
+     * Sets the staffTypingExpiresAt property value. The staffTypingExpiresAt property
+     * @param value Value to set for the staffTypingExpiresAt property.
+     */
+    public void setStaffTypingExpiresAt(@jakarta.annotation.Nullable final OffsetDateTime value) {
+        this.staffTypingExpiresAt = value;
+    }
+    /**
+     * Sets the status property value. The status property
+     * @param value Value to set for the status property.
+     */
+    public void setStatus(@jakarta.annotation.Nullable final InboxThreadStatus value) {
+        this.status = value;
+    }
+    /**
+     * Sets the updatedAt property value. The updatedAt property
+     * @param value Value to set for the updatedAt property.
+     */
+    public void setUpdatedAt(@jakarta.annotation.Nullable final OffsetDateTime value) {
+        this.updatedAt = value;
+    }
+}

@@ -1,0 +1,212 @@
+package eu.tillor.sdk.generated.orgs.item.accesspoints;
+
+import com.microsoft.kiota.serialization.AdditionalDataHolder;
+import com.microsoft.kiota.serialization.Parsable;
+import com.microsoft.kiota.serialization.ParseNode;
+import com.microsoft.kiota.serialization.SerializationWriter;
+import com.microsoft.kiota.serialization.UntypedNode;
+import java.util.HashMap;
+import java.util.Map;
+import java.util.Objects;
+@jakarta.annotation.Generated("com.microsoft.kiota")
+public class AccessPointsPostRequestBody implements AdditionalDataHolder, Parsable {
+    /**
+     * The actuatorType property
+     */
+    private AccessPointsPostRequestBodyActuatorType actuatorType;
+    /**
+     * Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.
+     */
+    private Map<String, Object> additionalData;
+    /**
+     * The closeConfig property
+     */
+    private UntypedNode closeConfig;
+    /**
+     * The description property
+     */
+    private String description;
+    /**
+     * The dialPinCodes property
+     */
+    private AccessPointsPostRequestBodyDialPinCodes dialPinCodes;
+    /**
+     * The name property
+     */
+    private String name;
+    /**
+     * The openConfig property
+     */
+    private UntypedNode openConfig;
+    /**
+     * The type property
+     */
+    private AccessPointsPostRequestBodyType type;
+    /**
+     * Instantiates a new {@link AccessPointsPostRequestBody} and sets the default values.
+     */
+    public AccessPointsPostRequestBody() {
+        this.setAdditionalData(new HashMap<>());
+    }
+    /**
+     * Creates a new instance of the appropriate class based on discriminator value
+     * @param parseNode The parse node to use to read the discriminator value and create the object
+     * @return a {@link AccessPointsPostRequestBody}
+     */
+    @jakarta.annotation.Nonnull
+    public static AccessPointsPostRequestBody createFromDiscriminatorValue(@jakarta.annotation.Nonnull final ParseNode parseNode) {
+        Objects.requireNonNull(parseNode);
+        return new AccessPointsPostRequestBody();
+    }
+    /**
+     * Gets the actuatorType property value. The actuatorType property
+     * @return a {@link AccessPointsPostRequestBodyActuatorType}
+     */
+    @jakarta.annotation.Nullable
+    public AccessPointsPostRequestBodyActuatorType getActuatorType() {
+        return this.actuatorType;
+    }
+    /**
+     * Gets the AdditionalData property value. Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.
+     * @return a {@link Map<String, Object>}
+     */
+    @jakarta.annotation.Nonnull
+    public Map<String, Object> getAdditionalData() {
+        return this.additionalData;
+    }
+    /**
+     * Gets the closeConfig property value. The closeConfig property
+     * @return a {@link UntypedNode}
+     */
+    @jakarta.annotation.Nullable
+    public UntypedNode getCloseConfig() {
+        return this.closeConfig;
+    }
+    /**
+     * Gets the description property value. The description property
+     * @return a {@link String}
+     */
+    @jakarta.annotation.Nullable
+    public String getDescription() {
+        return this.description;
+    }
+    /**
+     * Gets the dialPinCodes property value. The dialPinCodes property
+     * @return a {@link AccessPointsPostRequestBodyDialPinCodes}
+     */
+    @jakarta.annotation.Nullable
+    public AccessPointsPostRequestBodyDialPinCodes getDialPinCodes() {
+        return this.dialPinCodes;
+    }
+    /**
+     * The deserialization information for the current model
+     * @return a {@link Map<String, java.util.function.Consumer<ParseNode>>}
+     */
+    @jakarta.annotation.Nonnull
+    public Map<String, java.util.function.Consumer<ParseNode>> getFieldDeserializers() {
+        final HashMap<String, java.util.function.Consumer<ParseNode>> deserializerMap = new HashMap<String, java.util.function.Consumer<ParseNode>>(7);
+        deserializerMap.put("actuatorType", (n) -> { this.setActuatorType(n.getEnumValue(AccessPointsPostRequestBodyActuatorType::forValue)); });
+        deserializerMap.put("closeConfig", (n) -> { this.setCloseConfig(n.getObjectValue(UntypedNode::createFromDiscriminatorValue)); });
+        deserializerMap.put("description", (n) -> { this.setDescription(n.getStringValue()); });
+        deserializerMap.put("dialPinCodes", (n) -> { this.setDialPinCodes(n.getObjectValue(AccessPointsPostRequestBodyDialPinCodes::createFromDiscriminatorValue)); });
+        deserializerMap.put("name", (n) -> { this.setName(n.getStringValue()); });
+        deserializerMap.put("openConfig", (n) -> { this.setOpenConfig(n.getObjectValue(UntypedNode::createFromDiscriminatorValue)); });
+        deserializerMap.put("type", (n) -> { this.setType(n.getEnumValue(AccessPointsPostRequestBodyType::forValue)); });
+        return deserializerMap;
+    }
+    /**
+     * Gets the name property value. The name property
+     * @return a {@link String}
+     */
+    @jakarta.annotation.Nullable
+    public String getName() {
+        return this.name;
+    }
+    /**
+     * Gets the openConfig property value. The openConfig property
+     * @return a {@link UntypedNode}
+     */
+    @jakarta.annotation.Nullable
+    public UntypedNode getOpenConfig() {
+        return this.openConfig;
+    }
+    /**
+     * Gets the type property value. The type property
+     * @return a {@link AccessPointsPostRequestBodyType}
+     */
+    @jakarta.annotation.Nullable
+    public AccessPointsPostRequestBodyType getType() {
+        return this.type;
+    }
+    /**
+     * Serializes information the current object
+     * @param writer Serialization writer to use to serialize this model
+     */
+    public void serialize(@jakarta.annotation.Nonnull final SerializationWriter writer) {
+        Objects.requireNonNull(writer);
+        writer.writeEnumValue("actuatorType", this.getActuatorType());
+        writer.writeObjectValue("closeConfig", this.getCloseConfig());
+        writer.writeStringValue("description", this.getDescription());
+        writer.writeObjectValue("dialPinCodes", this.getDialPinCodes());
+        writer.writeStringValue("name", this.getName());
+        writer.writeObjectValue("openConfig", this.getOpenConfig());
+        writer.writeEnumValue("type", this.getType());
+        writer.writeAdditionalData(this.getAdditionalData());
+    }
+    /**
+     * Sets the actuatorType property value. The actuatorType property
+     * @param value Value to set for the actuatorType property.
+     */
+    public void setActuatorType(@jakarta.annotation.Nullable final AccessPointsPostRequestBodyActuatorType value) {
+        this.actuatorType = value;
+    }
+    /**
+     * Sets the AdditionalData property value. Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.
+     * @param value Value to set for the AdditionalData property.
+     */
+    public void setAdditionalData(@jakarta.annotation.Nullable final Map<String, Object> value) {
+        this.additionalData = value;
+    }
+    /**
+     * Sets the closeConfig property value. The closeConfig property
+     * @param value Value to set for the closeConfig property.
+     */
+    public void setCloseConfig(@jakarta.annotation.Nullable final UntypedNode value) {
+        this.closeConfig = value;
+    }
+    /**
+     * Sets the description property value. The description property
+     * @param value Value to set for the description property.
+     */
+    public void setDescription(@jakarta.annotation.Nullable final String value) {
+        this.description = value;
+    }
+    /**
+     * Sets the dialPinCodes property value. The dialPinCodes property
+     * @param value Value to set for the dialPinCodes property.
+     */
+    public void setDialPinCodes(@jakarta.annotation.Nullable final AccessPointsPostRequestBodyDialPinCodes value) {
+        this.dialPinCodes = value;
+    }
+    /**
+     * Sets the name property value. The name property
+     * @param value Value to set for the name property.
+     */
+    public void setName(@jakarta.annotation.Nullable final String value) {
+        this.name = value;
+    }
+    /**
+     * Sets the openConfig property value. The openConfig property
+     * @param value Value to set for the openConfig property.
+     */
+    public void setOpenConfig(@jakarta.annotation.Nullable final UntypedNode value) {
+        this.openConfig = value;
+    }
+    /**
+     * Sets the type property value. The type property
+     * @param value Value to set for the type property.
+     */
+    public void setType(@jakarta.annotation.Nullable final AccessPointsPostRequestBodyType value) {
+        this.type = value;
+    }
+}

@@ -1,0 +1,92 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project xmlns="http://maven.apache.org/POM/4.0.0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 https://maven.apache.org/xsd/maven-4.0.0.xsd">
+  <modelVersion>4.0.0</modelVersion>
+  <groupId>eu.tillor</groupId>
+  <artifactId>tillor-java</artifactId>
+  <version>0.1.0</version>
+  <packaging>jar</packaging>
+  <name>Tillor SDK for Java</name>
+  <description>Official Tillor API SDK for Java</description>
+  <url>https://github.com/tillor-bv/tillor-sdk-java</url>
+  <licenses><license><name>MIT</name><url>https://opensource.org/licenses/MIT</url></license></licenses>
+  <developers><developer><name>Tillor BV</name><organization>Tillor BV</organization><organizationUrl>https://tillor.eu</organizationUrl></developer></developers>
+  <scm>
+    <url>https://github.com/tillor-bv/tillor-sdk-java</url>
+    <connection>scm:git:https://github.com/tillor-bv/tillor-sdk-java.git</connection>
+  </scm>
+
+  <properties>
+    <maven.compiler.release>17</maven.compiler.release>
+    <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
+    <kiota.version>1.11.1</kiota.version>
+  </properties>
+
+  <dependencies>
+    <dependency><groupId>com.microsoft.kiota</groupId><artifactId>microsoft-kiota-abstractions</artifactId><version>${kiota.version}</version></dependency>
+    <dependency><groupId>com.microsoft.kiota</groupId><artifactId>microsoft-kiota-http-okHttp</artifactId><version>${kiota.version}</version></dependency>
+    <dependency><groupId>com.microsoft.kiota</groupId><artifactId>microsoft-kiota-bundle</artifactId><version>${kiota.version}</version></dependency>
+    <!-- The bundle has these on runtime scope; the generated client references them at compile time. -->
+    <dependency><groupId>com.microsoft.kiota</groupId><artifactId>microsoft-kiota-serialization-json</artifactId><version>${kiota.version}</version></dependency>
+    <dependency><groupId>com.microsoft.kiota</groupId><artifactId>microsoft-kiota-serialization-text</artifactId><version>${kiota.version}</version></dependency>
+    <dependency><groupId>com.microsoft.kiota</groupId><artifactId>microsoft-kiota-serialization-form</artifactId><version>${kiota.version}</version></dependency>
+    <dependency><groupId>com.microsoft.kiota</groupId><artifactId>microsoft-kiota-serialization-multipart</artifactId><version>${kiota.version}</version></dependency>
+    <dependency><groupId>jakarta.annotation</groupId><artifactId>jakarta.annotation-api</artifactId><version>2.1.1</version></dependency>
+    <dependency><groupId>org.junit.jupiter</groupId><artifactId>junit-jupiter</artifactId><version>5.13.4</version><scope>test</scope></dependency>
+  </dependencies>
+
+  <build>
+    <plugins>
+      <plugin>
+        <artifactId>maven-compiler-plugin</artifactId>
+        <version>3.14.1</version>
+        <configuration>
+          <fork>true</fork>
+          <meminitial>1g</meminitial>
+          <maxmem>6g</maxmem>
+          <compilerArgs><arg>-Xlint:-deprecation</arg></compilerArgs>
+        </configuration>
+      </plugin>
+      <plugin>
+        <artifactId>maven-surefire-plugin</artifactId>
+        <version>3.5.4</version>
+      </plugin>
+    </plugins>
+  </build>
+
+  <profiles>
+    <!-- mvn -P release deploy: sources, javadoc, signatures, upload to Maven Central (needs the secrets in README). -->
+    <profile>
+      <id>release</id>
+      <build>
+        <plugins>
+          <plugin>
+            <artifactId>maven-source-plugin</artifactId>
+            <version>3.3.1</version>
+            <executions><execution><id>attach-sources</id><goals><goal>jar-no-fork</goal></goals></execution></executions>
+          </plugin>
+          <plugin>
+            <artifactId>maven-javadoc-plugin</artifactId>
+            <version>3.12.0</version>
+            <configuration><doclint>none</doclint><quiet>true</quiet></configuration>
+            <executions><execution><id>attach-javadocs</id><goals><goal>jar</goal></goals></execution></executions>
+          </plugin>
+          <plugin>
+            <artifactId>maven-gpg-plugin</artifactId>
+            <version>3.2.8</version>
+            <configuration><gpgArguments><arg>--pinentry-mode</arg><arg>loopback</arg></gpgArguments></configuration>
+            <executions><execution><id>sign-artifacts</id><phase>verify</phase><goals><goal>sign</goal></goals></execution></executions>
+          </plugin>
+          <plugin>
+            <groupId>org.sonatype.central</groupId>
+            <artifactId>central-publishing-maven-plugin</artifactId>
+            <version>0.9.0</version>
+            <extensions>true</extensions>
+            <!-- Uploads and validates; the owner presses Publish on central.sonatype.com. -->
+            <configuration><publishingServerId>central</publishingServerId><autoPublish>false</autoPublish><waitUntil>validated</waitUntil></configuration>
+          </plugin>
+        </plugins>
+      </build>
+    </profile>
+  </profiles>
+</project>
