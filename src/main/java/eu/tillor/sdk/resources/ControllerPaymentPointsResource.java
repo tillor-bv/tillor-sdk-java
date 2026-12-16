@@ -190,7 +190,7 @@ public final class ControllerPaymentPointsResource {
      * Lists the payment points: places where a guest scans one QR code and picks a controller (a laundry room).
      */
     public eu.tillor.sdk.Page<eu.tillor.sdk.generated.orgs.item.controllerpaymentpoints.ControllerPaymentPointsGetResponseItems> page(Consumer<ListQuery> options, RequestOptions request) {
-        return ctx.page(Ops.O336, new String[] {}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.controllerpaymentpoints.ControllerPaymentPointsRequestBuilder(p, a), (b, c) -> b.get(rc -> c.accept(rc)), r -> r.getItems(), r -> r.getMeta(), ClientContext.query(new ListQuery(), options), request);
+        return ctx.page(Ops.O337, new String[] {}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.controllerpaymentpoints.ControllerPaymentPointsRequestBuilder(p, a), (b, c) -> b.get(rc -> c.accept(rc)), r -> r.getItems(), r -> r.getMeta(), ClientContext.query(new ListQuery(), options), request);
     }
 
     /**
@@ -217,7 +217,7 @@ public final class ControllerPaymentPointsResource {
      * Lists the payment points: places where a guest scans one QR code and picks a controller (a laundry room).
      */
     public eu.tillor.sdk.PageIterable<eu.tillor.sdk.generated.orgs.item.controllerpaymentpoints.ControllerPaymentPointsGetResponseItems> iterate(Consumer<ListQuery> options, RequestOptions request) {
-        return ctx.iterate(Ops.O336, new String[] {}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.controllerpaymentpoints.ControllerPaymentPointsRequestBuilder(p, a), (b, c) -> b.get(rc -> c.accept(rc)), r -> r.getItems(), r -> r.getMeta(), ClientContext.query(new ListQuery(), options), request);
+        return ctx.iterate(Ops.O337, new String[] {}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.controllerpaymentpoints.ControllerPaymentPointsRequestBuilder(p, a), (b, c) -> b.get(rc -> c.accept(rc)), r -> r.getItems(), r -> r.getMeta(), ClientContext.query(new ListQuery(), options), request);
     }
 
     /**
@@ -244,7 +244,7 @@ public final class ControllerPaymentPointsResource {
      * Creates a payment point with the controllers a guest can pick from. A controller sits on one payment point at most.
      */
     public eu.tillor.sdk.generated.orgs.item.controllerpaymentpoints.ControllerPaymentPointsPostResponse create(eu.tillor.sdk.generated.orgs.item.controllerpaymentpoints.ControllerPaymentPointsPostRequestBody body, RequestOptions request) {
-        return ctx.send(Ops.O337, new String[] {}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.controllerpaymentpoints.ControllerPaymentPointsRequestBuilder(p, a), (b, c) -> b.post(body, rc -> c.accept(rc)), null, request);
+        return ctx.send(Ops.O338, new String[] {}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.controllerpaymentpoints.ControllerPaymentPointsRequestBuilder(p, a), (b, c) -> b.post(body, rc -> c.accept(rc)), null, request);
     }
 
     /**
@@ -296,7 +296,7 @@ public final class ControllerPaymentPointsResource {
      * Gets a controller payment point by its ID.
      */
     public eu.tillor.sdk.generated.orgs.item.controllerpaymentpoints.item.ControllerPaymentPointsGetResponse get(String id, Consumer<GetQuery> options, RequestOptions request) {
-        return ctx.send(Ops.O338, new String[] {id}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.controllerpaymentpoints.item.ControllerPaymentPointsItemRequestBuilder(p, a), (b, c) -> b.get(rc -> c.accept(rc)), ClientContext.query(new GetQuery(), options), request);
+        return ctx.send(Ops.O339, new String[] {id}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.controllerpaymentpoints.item.ControllerPaymentPointsItemRequestBuilder(p, a), (b, c) -> b.get(rc -> c.accept(rc)), ClientContext.query(new GetQuery(), options), request);
     }
 
     /**
@@ -323,7 +323,7 @@ public final class ControllerPaymentPointsResource {
      * Deletes a payment point. Its controllers keep working and keep their own QR code; the payment point's QR code stops working.
      */
     public eu.tillor.sdk.generated.orgs.item.controllerpaymentpoints.item.ControllerPaymentPointsDeleteResponse delete(String id, RequestOptions request) {
-        return ctx.send(Ops.O339, new String[] {id}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.controllerpaymentpoints.item.ControllerPaymentPointsItemRequestBuilder(p, a), (b, c) -> b.delete(rc -> c.accept(rc)), null, request);
+        return ctx.send(Ops.O340, new String[] {id}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.controllerpaymentpoints.item.ControllerPaymentPointsItemRequestBuilder(p, a), (b, c) -> b.delete(rc -> c.accept(rc)), null, request);
     }
 
     /**
@@ -341,7 +341,7 @@ public final class ControllerPaymentPointsResource {
      * Updates a payment point's name and controllers. Its QR code and short link stay the same.
      */
     public eu.tillor.sdk.generated.orgs.item.controllerpaymentpoints.item.ControllerPaymentPointsPatchResponse update(String id, eu.tillor.sdk.generated.orgs.item.controllerpaymentpoints.item.ControllerPaymentPointsPatchRequestBody body, RequestOptions request) {
-        return ctx.send(Ops.O340, new String[] {id}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.controllerpaymentpoints.item.ControllerPaymentPointsItemRequestBuilder(p, a), (b, c) -> b.patch(body, rc -> c.accept(rc)), null, request);
+        return ctx.send(Ops.O341, new String[] {id}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.controllerpaymentpoints.item.ControllerPaymentPointsItemRequestBuilder(p, a), (b, c) -> b.patch(body, rc -> c.accept(rc)), null, request);
     }
 
     /**

@@ -40,7 +40,7 @@ public final class WeatherResource {
      * Returns stored daily weather for the organization map center between two calendar dates (org timezone). Data is populated by scheduled sync tasks.
      */
     public eu.tillor.sdk.generated.orgs.item.weather.WeatherGetResponse listDaily(Consumer<ListDailyQuery> options, RequestOptions request) {
-        return ctx.send(Ops.O415, new String[] {}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.weather.WeatherRequestBuilder(p, a), (b, c) -> b.get(rc -> c.accept(rc)), ClientContext.query(new ListDailyQuery(), options), request);
+        return ctx.send(Ops.O416, new String[] {}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.weather.WeatherRequestBuilder(p, a), (b, c) -> b.get(rc -> c.accept(rc)), ClientContext.query(new ListDailyQuery(), options), request);
     }
 
     /**

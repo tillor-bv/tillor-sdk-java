@@ -20,7 +20,7 @@ public final class BookingExtrasResource {
      * Adds an optional add-on guests can pick while booking.
      */
     public eu.tillor.sdk.generated.models.CreateBookingExtra create(eu.tillor.sdk.generated.orgs.item.booking.extras.ExtrasPostRequestBody body, RequestOptions request) {
-        return ctx.send(Ops.O396, new String[] {}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.booking.extras.ExtrasRequestBuilder(p, a), (b, c) -> b.post(body, rc -> c.accept(rc)), null, request);
+        return ctx.send(Ops.O397, new String[] {}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.booking.extras.ExtrasRequestBuilder(p, a), (b, c) -> b.post(body, rc -> c.accept(rc)), null, request);
     }
 
     /**
@@ -38,7 +38,7 @@ public final class BookingExtrasResource {
      * Changes an add-on.
      */
     public eu.tillor.sdk.generated.models.CreateBookingExtra update(String id, eu.tillor.sdk.generated.orgs.item.booking.extras.item.ExtrasPutRequestBody body, RequestOptions request) {
-        return ctx.send(Ops.O397, new String[] {id}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.booking.extras.item.ExtrasItemRequestBuilder(p, a), (b, c) -> b.put(body, rc -> c.accept(rc)), null, request);
+        return ctx.send(Ops.O398, new String[] {id}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.booking.extras.item.ExtrasItemRequestBuilder(p, a), (b, c) -> b.put(body, rc -> c.accept(rc)), null, request);
     }
 
     /**
@@ -56,7 +56,7 @@ public final class BookingExtrasResource {
      * Removes an add-on.
      */
     public eu.tillor.sdk.generated.models.CreateBookingExtra delete(String id, RequestOptions request) {
-        return ctx.send(Ops.O398, new String[] {id}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.booking.extras.item.ExtrasItemRequestBuilder(p, a), (b, c) -> b.delete(rc -> c.accept(rc)), null, request);
+        return ctx.send(Ops.O399, new String[] {id}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.booking.extras.item.ExtrasItemRequestBuilder(p, a), (b, c) -> b.delete(rc -> c.accept(rc)), null, request);
     }
 
     /**

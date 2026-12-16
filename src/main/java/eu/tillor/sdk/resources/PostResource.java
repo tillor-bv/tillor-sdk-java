@@ -42,7 +42,7 @@ public final class PostResource {
      * Returns Pingen postage quotes for a destination country: standard post cost and, when available, the extra cost for registered mail with receipt confirmation.
      */
     public eu.tillor.sdk.generated.orgs.item.post.registeredquote.RegisteredQuoteGetResponse getRegisteredQuote(Consumer<GetRegisteredQuoteQuery> options, RequestOptions request) {
-        return ctx.send(Ops.O671, new String[] {}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.post.registeredquote.RegisteredQuoteRequestBuilder(p, a), (b, c) -> b.get(rc -> c.accept(rc)), ClientContext.query(new GetRegisteredQuoteQuery(), options), request);
+        return ctx.send(Ops.O672, new String[] {}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.post.registeredquote.RegisteredQuoteRequestBuilder(p, a), (b, c) -> b.get(rc -> c.accept(rc)), ClientContext.query(new GetRegisteredQuoteQuery(), options), request);
     }
 
     /**

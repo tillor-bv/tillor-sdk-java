@@ -20,7 +20,7 @@ public final class InboxMessagesResource {
      * Sends an outbound message in an existing inbox thread.
      */
     public eu.tillor.sdk.generated.models.InboxThreadWithRelations send(eu.tillor.sdk.generated.orgs.item.inbox.messages.MessagesPostRequestBody body, RequestOptions request) {
-        return ctx.send(Ops.O208, new String[] {}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.inbox.messages.MessagesRequestBuilder(p, a), (b, c) -> b.post(body, rc -> c.accept(rc)), null, request);
+        return ctx.send(Ops.O209, new String[] {}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.inbox.messages.MessagesRequestBuilder(p, a), (b, c) -> b.post(body, rc -> c.accept(rc)), null, request);
     }
 
     /**
@@ -38,7 +38,7 @@ public final class InboxMessagesResource {
      * Removes an outbound message on channels that support it. Website inbox messages are soft-deleted in Tillor only. Staff can remove their own messages with inbox:write; other staff or AI messages require inbox:messages:manage-others.
      */
     public eu.tillor.sdk.generated.models.InboxThreadWithRelations delete(String id, RequestOptions request) {
-        return ctx.send(Ops.O209, new String[] {id}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.inbox.messages.item.delete.DeleteRequestBuilder(p, a), (b, c) -> b.post(rc -> c.accept(rc)), null, request);
+        return ctx.send(Ops.O210, new String[] {id}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.inbox.messages.item.delete.DeleteRequestBuilder(p, a), (b, c) -> b.post(rc -> c.accept(rc)), null, request);
     }
 
     /**
@@ -56,7 +56,7 @@ public final class InboxMessagesResource {
      * Updates the text and attachments of an outbound message on channels that support it. Website inbox messages are updated in Tillor only. Staff can edit their own messages with inbox:write; other staff messages require inbox:messages:manage-others; AI assistant messages require inbox:messages:edit-ai.
      */
     public eu.tillor.sdk.generated.models.InboxThreadWithRelations update(String id, eu.tillor.sdk.generated.orgs.item.inbox.messages.item.MessagesPatchRequestBody body, RequestOptions request) {
-        return ctx.send(Ops.O210, new String[] {id}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.inbox.messages.item.MessagesItemRequestBuilder(p, a), (b, c) -> b.patch(body, rc -> c.accept(rc)), null, request);
+        return ctx.send(Ops.O211, new String[] {id}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.inbox.messages.item.MessagesItemRequestBuilder(p, a), (b, c) -> b.patch(body, rc -> c.accept(rc)), null, request);
     }
 
     /**

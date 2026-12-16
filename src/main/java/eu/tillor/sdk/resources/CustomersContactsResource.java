@@ -20,7 +20,7 @@ public final class CustomersContactsResource {
      * Lists all contacts for a customer.
      */
     public java.util.List<eu.tillor.sdk.generated.models.Contact> list(String customerId, RequestOptions request) {
-        return ctx.send(Ops.O241, new String[] {customerId}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.customers.item.contacts.ContactsRequestBuilder(p, a), (b, c) -> b.get(rc -> c.accept(rc)), null, request);
+        return ctx.send(Ops.O242, new String[] {customerId}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.customers.item.contacts.ContactsRequestBuilder(p, a), (b, c) -> b.get(rc -> c.accept(rc)), null, request);
     }
 
     /**

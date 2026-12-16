@@ -25,7 +25,7 @@ public final class MqttResource {
      * Generates JWT credentials for MQTT client connections. Tokens allow publish and subscribe under tillor/{env}/{orgId}/integration/# (or a narrower topic prefix). A clientId of your own must start with tillor-{orgId}-.
      */
     public eu.tillor.sdk.generated.orgs.item.mqtt.credentials.CredentialsPostResponse createCredentials(eu.tillor.sdk.generated.orgs.item.mqtt.credentials.CredentialsPostRequestBody body, RequestOptions request) {
-        return ctx.send(Ops.O486, new String[] {}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.mqtt.credentials.CredentialsRequestBuilder(p, a), (b, c) -> b.post(body, rc -> c.accept(rc)), null, request);
+        return ctx.send(Ops.O487, new String[] {}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.mqtt.credentials.CredentialsRequestBuilder(p, a), (b, c) -> b.post(body, rc -> c.accept(rc)), null, request);
     }
 
     /**

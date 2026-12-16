@@ -20,7 +20,7 @@ public final class TerminalsPaymentsResource {
      * Cancels a terminal payment.
      */
     public eu.tillor.sdk.generated.models.Payment cancel(String paymentId, RequestOptions request) {
-        return ctx.send(Ops.O459, new String[] {paymentId}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.terminals.payments.item.WithPaymentItemRequestBuilder(p, a), (b, c) -> b.delete(rc -> c.accept(rc)), null, request);
+        return ctx.send(Ops.O460, new String[] {paymentId}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.terminals.payments.item.WithPaymentItemRequestBuilder(p, a), (b, c) -> b.delete(rc -> c.accept(rc)), null, request);
     }
 
     /**

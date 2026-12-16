@@ -40,7 +40,7 @@ public final class TerminalsResource {
      * Lists all payment terminals.
      */
     public java.util.List<eu.tillor.sdk.generated.orgs.item.terminals.Terminals> list(Consumer<ListQuery> options, RequestOptions request) {
-        return ctx.send(Ops.O456, new String[] {}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.terminals.TerminalsRequestBuilder(p, a), (b, c) -> b.get(rc -> c.accept(rc)), ClientContext.query(new ListQuery(), options), request);
+        return ctx.send(Ops.O457, new String[] {}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.terminals.TerminalsRequestBuilder(p, a), (b, c) -> b.get(rc -> c.accept(rc)), ClientContext.query(new ListQuery(), options), request);
     }
 
     /**
@@ -67,7 +67,7 @@ public final class TerminalsResource {
      * Executes a payment using a terminal.
      */
     public eu.tillor.sdk.generated.models.Payment executePayment(String terminalId, eu.tillor.sdk.generated.orgs.item.terminals.item.payments.PaymentsPostRequestBody body, RequestOptions request) {
-        return ctx.send(Ops.O457, new String[] {terminalId}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.terminals.item.payments.PaymentsRequestBuilder(p, a), (b, c) -> b.post(body, rc -> c.accept(rc)), null, request);
+        return ctx.send(Ops.O458, new String[] {terminalId}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.terminals.item.payments.PaymentsRequestBuilder(p, a), (b, c) -> b.post(body, rc -> c.accept(rc)), null, request);
     }
 
     /**
@@ -85,7 +85,7 @@ public final class TerminalsResource {
      * Prints the invoice on A4 and/or mails it once the terminal payment succeeds, even if the client disconnects.
      */
     public eu.tillor.sdk.generated.orgs.item.terminals.payments.item.followups.FollowUpsPutResponse setPaymentFollowUps(String paymentId, eu.tillor.sdk.generated.orgs.item.terminals.payments.item.followups.FollowUpsPutRequestBody body, RequestOptions request) {
-        return ctx.send(Ops.O458, new String[] {paymentId}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.terminals.payments.item.followups.FollowUpsRequestBuilder(p, a), (b, c) -> b.put(body, rc -> c.accept(rc)), null, request);
+        return ctx.send(Ops.O459, new String[] {paymentId}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.terminals.payments.item.followups.FollowUpsRequestBuilder(p, a), (b, c) -> b.put(body, rc -> c.accept(rc)), null, request);
     }
 
     /**

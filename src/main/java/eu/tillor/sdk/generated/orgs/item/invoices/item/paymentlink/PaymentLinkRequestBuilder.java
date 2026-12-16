@@ -38,7 +38,7 @@ public class PaymentLinkRequestBuilder extends BaseRequestBuilder {
         super(requestAdapter, "{+baseurl}/orgs/{organizationId}/invoices/{%2Did}/payment-link", rawUrl);
     }
     /**
-     * Creates a payment link for an invoice.
+     * Returns the link to the invoice&apos;s payment page, where the customer picks a method in Tillor&apos;s checkout. Pass amount for a part payment; without it the link asks for the whole open balance. Pass method to skip the checkout: the payment is created at once and the link goes straight to the payment provider for that method.
      * @param body The request body
      * @return a {@link String}
      * @throws TillorError When receiving a 400 status code
@@ -58,7 +58,7 @@ public class PaymentLinkRequestBuilder extends BaseRequestBuilder {
         return post(body, null);
     }
     /**
-     * Creates a payment link for an invoice.
+     * Returns the link to the invoice&apos;s payment page, where the customer picks a method in Tillor&apos;s checkout. Pass amount for a part payment; without it the link asks for the whole open balance. Pass method to skip the checkout: the payment is created at once and the link goes straight to the payment provider for that method.
      * @param body The request body
      * @param requestConfiguration Configuration for the request such as headers, query parameters, and middleware options.
      * @return a {@link String}
@@ -93,7 +93,7 @@ public class PaymentLinkRequestBuilder extends BaseRequestBuilder {
         return this.requestAdapter.sendPrimitive(requestInfo, errorMapping, String.class);
     }
     /**
-     * Creates a payment link for an invoice.
+     * Returns the link to the invoice&apos;s payment page, where the customer picks a method in Tillor&apos;s checkout. Pass amount for a part payment; without it the link asks for the whole open balance. Pass method to skip the checkout: the payment is created at once and the link goes straight to the payment provider for that method.
      * @param body The request body
      * @return a {@link RequestInformation}
      */
@@ -102,7 +102,7 @@ public class PaymentLinkRequestBuilder extends BaseRequestBuilder {
         return toPostRequestInformation(body, null);
     }
     /**
-     * Creates a payment link for an invoice.
+     * Returns the link to the invoice&apos;s payment page, where the customer picks a method in Tillor&apos;s checkout. Pass amount for a part payment; without it the link asks for the whole open balance. Pass method to skip the checkout: the payment is created at once and the link goes straight to the payment provider for that method.
      * @param body The request body
      * @param requestConfiguration Configuration for the request such as headers, query parameters, and middleware options.
      * @return a {@link RequestInformation}

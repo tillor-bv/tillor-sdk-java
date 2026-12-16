@@ -853,30 +853,12 @@ public final class NfcTagsResource {
     }
 
     /**
-     * Create Top-up Invoice
-     *
-     * Creates an invoice for topping up an NFC tag.
-     */
-    public eu.tillor.sdk.generated.orgs.item.nfctags.item.topup.TopUpRequestBuilder.TopUpPostResponse createTopUpInvoice(String nfcTagId, eu.tillor.sdk.generated.orgs.item.nfctags.item.topup.TopUpPostRequestBody body, RequestOptions request) {
-        return ctx.send(Ops.O143, new String[] {nfcTagId}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.nfctags.item.topup.TopUpRequestBuilder(p, a), (b, c) -> b.post(body, rc -> c.accept(rc)), null, request);
-    }
-
-    /**
-     * Create Top-up Invoice
-     *
-     * Creates an invoice for topping up an NFC tag.
-     */
-    public eu.tillor.sdk.generated.orgs.item.nfctags.item.topup.TopUpRequestBuilder.TopUpPostResponse createTopUpInvoice(String nfcTagId, eu.tillor.sdk.generated.orgs.item.nfctags.item.topup.TopUpPostRequestBody body) {
-        return createTopUpInvoice(nfcTagId, body, null);
-    }
-
-    /**
      * Set NFC Tag Block Status
      *
      * Sets whether an NFC tag is blocked or unblocked.
      */
     public eu.tillor.sdk.generated.models.NfcTag setSelfServiceBlocked(String nfcTagId, eu.tillor.sdk.generated.orgs.item.nfctags.item.selfservice.blocked.BlockedPutRequestBody body, RequestOptions request) {
-        return ctx.send(Ops.O144, new String[] {nfcTagId}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.nfctags.item.selfservice.blocked.BlockedRequestBuilder(p, a), (b, c) -> b.put(body, rc -> c.accept(rc)), null, request);
+        return ctx.send(Ops.O143, new String[] {nfcTagId}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.nfctags.item.selfservice.blocked.BlockedRequestBuilder(p, a), (b, c) -> b.put(body, rc -> c.accept(rc)), null, request);
     }
 
     /**

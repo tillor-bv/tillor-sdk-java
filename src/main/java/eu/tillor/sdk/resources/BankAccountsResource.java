@@ -20,7 +20,7 @@ public final class BankAccountsResource {
      * Lists the bank accounts linked through the Bank Accounts integration, with the bank, the state of its consent and how many transactions Tillor imported for each.
      */
     public java.util.List<eu.tillor.sdk.generated.orgs.item.bankaccounts.BankAccounts> list(RequestOptions request) {
-        return ctx.send(Ops.O485, new String[] {}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.bankaccounts.BankAccountsRequestBuilder(p, a), (b, c) -> b.get(rc -> c.accept(rc)), null, request);
+        return ctx.send(Ops.O486, new String[] {}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.bankaccounts.BankAccountsRequestBuilder(p, a), (b, c) -> b.get(rc -> c.accept(rc)), null, request);
     }
 
     /**

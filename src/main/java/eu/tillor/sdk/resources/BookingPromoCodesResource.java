@@ -25,7 +25,7 @@ public final class BookingPromoCodesResource {
      * Adds a discount code for the booking widget.
      */
     public eu.tillor.sdk.generated.models.CreateBookingPromoCode create(eu.tillor.sdk.generated.orgs.item.booking.promocodes.PromoCodesPostRequestBody body, RequestOptions request) {
-        return ctx.send(Ops.O399, new String[] {}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.booking.promocodes.PromoCodesRequestBuilder(p, a), (b, c) -> b.post(body, rc -> c.accept(rc)), null, request);
+        return ctx.send(Ops.O400, new String[] {}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.booking.promocodes.PromoCodesRequestBuilder(p, a), (b, c) -> b.post(body, rc -> c.accept(rc)), null, request);
     }
 
     /**
@@ -43,7 +43,7 @@ public final class BookingPromoCodesResource {
      * Changes a discount code.
      */
     public eu.tillor.sdk.generated.models.CreateBookingPromoCode update(String id, eu.tillor.sdk.generated.orgs.item.booking.promocodes.item.PromoCodesPutRequestBody body, RequestOptions request) {
-        return ctx.send(Ops.O400, new String[] {id}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.booking.promocodes.item.PromoCodesItemRequestBuilder(p, a), (b, c) -> b.put(body, rc -> c.accept(rc)), null, request);
+        return ctx.send(Ops.O401, new String[] {id}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.booking.promocodes.item.PromoCodesItemRequestBuilder(p, a), (b, c) -> b.put(body, rc -> c.accept(rc)), null, request);
     }
 
     /**
@@ -61,7 +61,7 @@ public final class BookingPromoCodesResource {
      * Removes a discount code.
      */
     public eu.tillor.sdk.generated.models.CreateBookingPromoCode delete(String id, RequestOptions request) {
-        return ctx.send(Ops.O401, new String[] {id}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.booking.promocodes.item.PromoCodesItemRequestBuilder(p, a), (b, c) -> b.delete(rc -> c.accept(rc)), null, request);
+        return ctx.send(Ops.O402, new String[] {id}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.booking.promocodes.item.PromoCodesItemRequestBuilder(p, a), (b, c) -> b.delete(rc -> c.accept(rc)), null, request);
     }
 
     /**

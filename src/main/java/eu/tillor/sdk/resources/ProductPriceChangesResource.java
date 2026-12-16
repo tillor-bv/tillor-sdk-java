@@ -20,7 +20,7 @@ public final class ProductPriceChangesResource {
      * Lists the queued and applied price changes of a product, newest date first. `effectiveFrom` is a date in the organization's time zone; `appliedAt` is set once the price was copied onto the product.
      */
     public java.util.List<eu.tillor.sdk.generated.models.ProductPriceChange> list(String productId, RequestOptions request) {
-        return ctx.send(Ops.O348, new String[] {productId}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.products.item.pricechanges.PriceChangesRequestBuilder(p, a), (b, c) -> b.get(rc -> c.accept(rc)), null, request);
+        return ctx.send(Ops.O349, new String[] {productId}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.products.item.pricechanges.PriceChangesRequestBuilder(p, a), (b, c) -> b.get(rc -> c.accept(rc)), null, request);
     }
 
     /**
@@ -38,7 +38,7 @@ public final class ProductPriceChangesResource {
      * Queues a new price (including VAT) and optionally a new VAT rate for a product, starting on `effectiveFrom` (yyyy-MM-dd, organization time zone, today or later). Replaces a pending change on the same date; a change for today is applied immediately.
      */
     public eu.tillor.sdk.generated.models.ProductPriceChange create(String productId, eu.tillor.sdk.generated.orgs.item.products.item.pricechanges.PriceChangesPostRequestBody body, RequestOptions request) {
-        return ctx.send(Ops.O349, new String[] {productId}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.products.item.pricechanges.PriceChangesRequestBuilder(p, a), (b, c) -> b.post(body, rc -> c.accept(rc)), null, request);
+        return ctx.send(Ops.O350, new String[] {productId}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.products.item.pricechanges.PriceChangesRequestBuilder(p, a), (b, c) -> b.post(body, rc -> c.accept(rc)), null, request);
     }
 
     /**
@@ -56,7 +56,7 @@ public final class ProductPriceChangesResource {
      * Removes a pending price change. Applied changes are history and cannot be deleted, except by a super admin with `force`.
      */
     public eu.tillor.sdk.generated.models.ProductPriceChange delete(String productId, String id, eu.tillor.sdk.generated.orgs.item.products.item.pricechanges.item.PriceChangesDeleteRequestBody body, RequestOptions request) {
-        return ctx.send(Ops.O350, new String[] {productId, id}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.products.item.pricechanges.item.PriceChangesItemRequestBuilder(p, a), (b, c) -> b.delete(body, rc -> c.accept(rc)), null, request);
+        return ctx.send(Ops.O351, new String[] {productId, id}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.products.item.pricechanges.item.PriceChangesItemRequestBuilder(p, a), (b, c) -> b.delete(body, rc -> c.accept(rc)), null, request);
     }
 
     /**

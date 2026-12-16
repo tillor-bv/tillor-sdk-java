@@ -18,6 +18,14 @@ public class TopUpPostRequestBody implements AdditionalDataHolder, Parsable {
      */
     private Double amount;
     /**
+     * The method property
+     */
+    private TopUpPostRequestBodyMethod method;
+    /**
+     * The topupId property
+     */
+    private String topupId;
+    /**
      * The verificationCode property
      */
     private String verificationCode;
@@ -59,10 +67,28 @@ public class TopUpPostRequestBody implements AdditionalDataHolder, Parsable {
      */
     @jakarta.annotation.Nonnull
     public Map<String, java.util.function.Consumer<ParseNode>> getFieldDeserializers() {
-        final HashMap<String, java.util.function.Consumer<ParseNode>> deserializerMap = new HashMap<String, java.util.function.Consumer<ParseNode>>(2);
+        final HashMap<String, java.util.function.Consumer<ParseNode>> deserializerMap = new HashMap<String, java.util.function.Consumer<ParseNode>>(4);
         deserializerMap.put("amount", (n) -> { this.setAmount(n.getDoubleValue()); });
+        deserializerMap.put("method", (n) -> { this.setMethod(n.getEnumValue(TopUpPostRequestBodyMethod::forValue)); });
+        deserializerMap.put("topupId", (n) -> { this.setTopupId(n.getStringValue()); });
         deserializerMap.put("verificationCode", (n) -> { this.setVerificationCode(n.getStringValue()); });
         return deserializerMap;
+    }
+    /**
+     * Gets the method property value. The method property
+     * @return a {@link TopUpPostRequestBodyMethod}
+     */
+    @jakarta.annotation.Nullable
+    public TopUpPostRequestBodyMethod getMethod() {
+        return this.method;
+    }
+    /**
+     * Gets the topupId property value. The topupId property
+     * @return a {@link String}
+     */
+    @jakarta.annotation.Nullable
+    public String getTopupId() {
+        return this.topupId;
     }
     /**
      * Gets the verificationCode property value. The verificationCode property
@@ -79,6 +105,8 @@ public class TopUpPostRequestBody implements AdditionalDataHolder, Parsable {
     public void serialize(@jakarta.annotation.Nonnull final SerializationWriter writer) {
         Objects.requireNonNull(writer);
         writer.writeDoubleValue("amount", this.getAmount());
+        writer.writeEnumValue("method", this.getMethod());
+        writer.writeStringValue("topupId", this.getTopupId());
         writer.writeStringValue("verificationCode", this.getVerificationCode());
         writer.writeAdditionalData(eu.tillor.sdk.internal.Json.nodeValues(this.getAdditionalData()));
     }
@@ -95,6 +123,20 @@ public class TopUpPostRequestBody implements AdditionalDataHolder, Parsable {
      */
     public void setAmount(@jakarta.annotation.Nullable final Double value) {
         this.amount = value;
+    }
+    /**
+     * Sets the method property value. The method property
+     * @param value Value to set for the method property.
+     */
+    public void setMethod(@jakarta.annotation.Nullable final TopUpPostRequestBodyMethod value) {
+        this.method = value;
+    }
+    /**
+     * Sets the topupId property value. The topupId property
+     * @param value Value to set for the topupId property.
+     */
+    public void setTopupId(@jakarta.annotation.Nullable final String value) {
+        this.topupId = value;
     }
     /**
      * Sets the verificationCode property value. The verificationCode property

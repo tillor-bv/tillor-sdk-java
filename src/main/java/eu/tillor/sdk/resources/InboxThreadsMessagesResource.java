@@ -309,7 +309,7 @@ public final class InboxThreadsMessagesResource {
      * Returns paginated messages for an inbox thread in chronological order. Omit page to load the latest page first; use previousPage to load older messages.
      */
     public eu.tillor.sdk.Page<eu.tillor.sdk.generated.orgs.item.inbox.threads.item.messages.MessagesGetResponseItems> page(String threadId, Consumer<ListQuery> options, RequestOptions request) {
-        return ctx.page(Ops.O202, new String[] {threadId}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.inbox.threads.item.messages.MessagesRequestBuilder(p, a), (b, c) -> b.get(rc -> c.accept(rc)), r -> r.getItems(), r -> r.getMeta(), ClientContext.query(new ListQuery(), options), request);
+        return ctx.page(Ops.O203, new String[] {threadId}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.inbox.threads.item.messages.MessagesRequestBuilder(p, a), (b, c) -> b.get(rc -> c.accept(rc)), r -> r.getItems(), r -> r.getMeta(), ClientContext.query(new ListQuery(), options), request);
     }
 
     /**
@@ -336,7 +336,7 @@ public final class InboxThreadsMessagesResource {
      * Returns paginated messages for an inbox thread in chronological order. Omit page to load the latest page first; use previousPage to load older messages.
      */
     public eu.tillor.sdk.PageIterable<eu.tillor.sdk.generated.orgs.item.inbox.threads.item.messages.MessagesGetResponseItems> iterate(String threadId, Consumer<ListQuery> options, RequestOptions request) {
-        return ctx.iterate(Ops.O202, new String[] {threadId}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.inbox.threads.item.messages.MessagesRequestBuilder(p, a), (b, c) -> b.get(rc -> c.accept(rc)), r -> r.getItems(), r -> r.getMeta(), ClientContext.query(new ListQuery(), options), request);
+        return ctx.iterate(Ops.O203, new String[] {threadId}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.inbox.threads.item.messages.MessagesRequestBuilder(p, a), (b, c) -> b.get(rc -> c.accept(rc)), r -> r.getItems(), r -> r.getMeta(), ClientContext.query(new ListQuery(), options), request);
     }
 
     /**

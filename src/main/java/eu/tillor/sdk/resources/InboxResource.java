@@ -35,7 +35,7 @@ public final class InboxResource {
      * Returns the public widget key and HTML snippet to embed the Tillor website chat on an external site.
      */
     public eu.tillor.sdk.generated.orgs.item.inbox.website.embed.EmbedGetResponse getWebsiteEmbed(RequestOptions request) {
-        return ctx.send(Ops.O176, new String[] {}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.inbox.website.embed.EmbedRequestBuilder(p, a), (b, c) -> b.get(rc -> c.accept(rc)), null, request);
+        return ctx.send(Ops.O177, new String[] {}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.inbox.website.embed.EmbedRequestBuilder(p, a), (b, c) -> b.get(rc -> c.accept(rc)), null, request);
     }
 
     /**
@@ -53,7 +53,7 @@ public final class InboxResource {
      * Returns which messaging channel integrations are installed for this organization.
      */
     public eu.tillor.sdk.generated.orgs.item.inbox.channelavailability.ChannelAvailabilityGetResponse getChannelAvailability(RequestOptions request) {
-        return ctx.send(Ops.O177, new String[] {}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.inbox.channelavailability.ChannelAvailabilityRequestBuilder(p, a), (b, c) -> b.get(rc -> c.accept(rc)), null, request);
+        return ctx.send(Ops.O178, new String[] {}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.inbox.channelavailability.ChannelAvailabilityRequestBuilder(p, a), (b, c) -> b.get(rc -> c.accept(rc)), null, request);
     }
 
     /**
@@ -71,7 +71,7 @@ public final class InboxResource {
      * Returns the number of open inbox threads with unread inbound messages (not yet opened in the inbox).
      */
     public eu.tillor.sdk.generated.orgs.item.inbox.unreadcount.UnreadCountGetResponse getUnreadCount(RequestOptions request) {
-        return ctx.send(Ops.O178, new String[] {}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.inbox.unreadcount.UnreadCountRequestBuilder(p, a), (b, c) -> b.get(rc -> c.accept(rc)), null, request);
+        return ctx.send(Ops.O179, new String[] {}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.inbox.unreadcount.UnreadCountRequestBuilder(p, a), (b, c) -> b.get(rc -> c.accept(rc)), null, request);
     }
 
     /**
@@ -89,7 +89,7 @@ public final class InboxResource {
      * Schedules a background job to import recent messages from all Messenger conversations on the connected Facebook Page.
      */
     public eu.tillor.sdk.generated.orgs.item.inbox.syncmessengerconversations.SyncMessengerConversationsPostResponse syncMessengerConversations(RequestOptions request) {
-        return ctx.send(Ops.O179, new String[] {}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.inbox.syncmessengerconversations.SyncMessengerConversationsRequestBuilder(p, a), (b, c) -> b.post(rc -> c.accept(rc)), null, request);
+        return ctx.send(Ops.O180, new String[] {}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.inbox.syncmessengerconversations.SyncMessengerConversationsRequestBuilder(p, a), (b, c) -> b.post(rc -> c.accept(rc)), null, request);
     }
 
     /**
@@ -107,7 +107,7 @@ public final class InboxResource {
      * Returns whether language detection can run for this organization.
      */
     public eu.tillor.sdk.generated.orgs.item.inbox.translationsettings.TranslationSettingsGetResponse getTranslationSettings(RequestOptions request) {
-        return ctx.send(Ops.O180, new String[] {}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.inbox.translationsettings.TranslationSettingsRequestBuilder(p, a), (b, c) -> b.get(rc -> c.accept(rc)), null, request);
+        return ctx.send(Ops.O181, new String[] {}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.inbox.translationsettings.TranslationSettingsRequestBuilder(p, a), (b, c) -> b.get(rc -> c.accept(rc)), null, request);
     }
 
     /**

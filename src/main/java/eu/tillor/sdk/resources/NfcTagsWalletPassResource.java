@@ -20,7 +20,7 @@ public final class NfcTagsWalletPassResource {
      * Returns which wallets can issue virtual NFC tag passes: Apple needs an NFC-enabled pass type certificate, Google a Smart Tap reader key.
      */
     public eu.tillor.sdk.generated.orgs.item.walletpass.nfctags.status.StatusGetResponse getStatus(RequestOptions request) {
-        return ctx.send(Ops.O148, new String[] {}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.walletpass.nfctags.status.StatusRequestBuilder(p, a), (b, c) -> b.get(rc -> c.accept(rc)), null, request);
+        return ctx.send(Ops.O147, new String[] {}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.walletpass.nfctags.status.StatusRequestBuilder(p, a), (b, c) -> b.get(rc -> c.accept(rc)), null, request);
     }
 
     /**
@@ -38,7 +38,7 @@ public final class NfcTagsWalletPassResource {
      * Returns the customer page of a virtual NFC tag (WALLET) and the Add to Apple Wallet / Save to Google Wallet links to share with its customer. A wallet that cannot issue NFC passes here has a null link.
      */
     public eu.tillor.sdk.generated.orgs.item.walletpass.nfctags.item.links.LinksGetResponse listLinks(String id, RequestOptions request) {
-        return ctx.send(Ops.O149, new String[] {id}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.walletpass.nfctags.item.links.LinksRequestBuilder(p, a), (b, c) -> b.get(rc -> c.accept(rc)), null, request);
+        return ctx.send(Ops.O148, new String[] {id}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.walletpass.nfctags.item.links.LinksRequestBuilder(p, a), (b, c) -> b.get(rc -> c.accept(rc)), null, request);
     }
 
     /**
@@ -56,7 +56,7 @@ public final class NfcTagsWalletPassResource {
      * Whether the Google pass is saved (from Google's save / delete callbacks), how many iPhones are registered for the Apple pass, the devices the Add to Wallet links were opened from (parsed, approximate) and the last tap. The last tap needs nfc-tag-transactions:read.
      */
     public eu.tillor.sdk.generated.orgs.item.walletpass.nfctags.item.activity.ActivityGetResponse getActivity(String id, RequestOptions request) {
-        return ctx.send(Ops.O150, new String[] {id}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.walletpass.nfctags.item.activity.ActivityRequestBuilder(p, a), (b, c) -> b.get(rc -> c.accept(rc)), null, request);
+        return ctx.send(Ops.O149, new String[] {id}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.walletpass.nfctags.item.activity.ActivityRequestBuilder(p, a), (b, c) -> b.get(rc -> c.accept(rc)), null, request);
     }
 
     /**

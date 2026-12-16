@@ -20,7 +20,7 @@ public final class ReservationGroupsStaysResource {
      * Creates another reservation (own terrain, dates and guests) in the group.
      */
     public eu.tillor.sdk.generated.models.ReservationGroupWithInvoiceAndLeadCustomerAndReservations add(String reservationGroupId, eu.tillor.sdk.generated.orgs.item.reservationgroups.item.stays.StaysPostRequestBody body, RequestOptions request) {
-        return ctx.send(Ops.O386, new String[] {reservationGroupId}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.reservationgroups.item.stays.StaysRequestBuilder(p, a), (b, c) -> b.post(body, rc -> c.accept(rc)), null, request);
+        return ctx.send(Ops.O387, new String[] {reservationGroupId}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.reservationgroups.item.stays.StaysRequestBuilder(p, a), (b, c) -> b.post(body, rc -> c.accept(rc)), null, request);
     }
 
     /**
@@ -38,7 +38,7 @@ public final class ReservationGroupsStaysResource {
      * Adds a reservation of any customer to the group; it keeps its own customer, so every stay can pay its own part.
      */
     public eu.tillor.sdk.generated.models.ReservationGroupWithInvoiceAndLeadCustomerAndReservations link(String reservationGroupId, String reservationId, RequestOptions request) {
-        return ctx.send(Ops.O387, new String[] {reservationGroupId, reservationId}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.reservationgroups.item.stays.item.link.LinkRequestBuilder(p, a), (b, c) -> b.post(rc -> c.accept(rc)), null, request);
+        return ctx.send(Ops.O388, new String[] {reservationGroupId, reservationId}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.reservationgroups.item.stays.item.link.LinkRequestBuilder(p, a), (b, c) -> b.post(rc -> c.accept(rc)), null, request);
     }
 
     /**
@@ -56,7 +56,7 @@ public final class ReservationGroupsStaysResource {
      * The reservation stays; an emptied group is removed.
      */
     public eu.tillor.sdk.generated.orgs.item.reservationgroups.item.stays.item.WithReservationDeleteResponse remove(String reservationGroupId, String reservationId, RequestOptions request) {
-        return ctx.send(Ops.O388, new String[] {reservationGroupId, reservationId}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.reservationgroups.item.stays.item.WithReservationItemRequestBuilder(p, a), (b, c) -> b.delete(rc -> c.accept(rc)), null, request);
+        return ctx.send(Ops.O389, new String[] {reservationGroupId, reservationId}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.reservationgroups.item.stays.item.WithReservationItemRequestBuilder(p, a), (b, c) -> b.delete(rc -> c.accept(rc)), null, request);
     }
 
     /**

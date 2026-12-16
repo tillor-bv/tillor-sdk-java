@@ -20,7 +20,7 @@ public final class NativeDevicesSlidesResource {
      * Stores a photo (JPEG, PNG or WebP; kept as WebP) and returns the public path to use as a slide in a device's slideshow.
      */
     public eu.tillor.sdk.generated.orgs.item.nativedevices.slides.SlidesPostResponse upload(java.util.Map<String, ?> body, RequestOptions request) {
-        return ctx.send(Ops.O161, new String[] {}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.nativedevices.slides.SlidesRequestBuilder(p, a), (b, c) -> b.post(ClientContext.multipart(body), rc -> c.accept(rc)), null, request);
+        return ctx.send(Ops.O162, new String[] {}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.nativedevices.slides.SlidesRequestBuilder(p, a), (b, c) -> b.post(ClientContext.multipart(body), rc -> c.accept(rc)), null, request);
     }
 
     /**

@@ -335,7 +335,7 @@ public final class PrintQueueResource {
      * Lists print queue jobs with pagination, filtering, and sorting. Use status and type filters to monitor pending, processing, completed, or failed jobs.
      */
     public eu.tillor.sdk.Page<eu.tillor.sdk.generated.models.PrintQueueJobWithRelations> page(Consumer<ListQuery> options, RequestOptions request) {
-        return ctx.page(Ops.O628, new String[] {}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.printqueue.PrintQueueRequestBuilder(p, a), (b, c) -> b.get(rc -> c.accept(rc)), r -> r.getItems(), r -> r.getMeta(), ClientContext.query(new ListQuery(), options), request);
+        return ctx.page(Ops.O629, new String[] {}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.printqueue.PrintQueueRequestBuilder(p, a), (b, c) -> b.get(rc -> c.accept(rc)), r -> r.getItems(), r -> r.getMeta(), ClientContext.query(new ListQuery(), options), request);
     }
 
     /**
@@ -362,7 +362,7 @@ public final class PrintQueueResource {
      * Lists print queue jobs with pagination, filtering, and sorting. Use status and type filters to monitor pending, processing, completed, or failed jobs.
      */
     public eu.tillor.sdk.PageIterable<eu.tillor.sdk.generated.models.PrintQueueJobWithRelations> iterate(Consumer<ListQuery> options, RequestOptions request) {
-        return ctx.iterate(Ops.O628, new String[] {}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.printqueue.PrintQueueRequestBuilder(p, a), (b, c) -> b.get(rc -> c.accept(rc)), r -> r.getItems(), r -> r.getMeta(), ClientContext.query(new ListQuery(), options), request);
+        return ctx.iterate(Ops.O629, new String[] {}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.printqueue.PrintQueueRequestBuilder(p, a), (b, c) -> b.get(rc -> c.accept(rc)), r -> r.getItems(), r -> r.getMeta(), ClientContext.query(new ListQuery(), options), request);
     }
 
     /**
@@ -389,7 +389,7 @@ public final class PrintQueueResource {
      * Returns whether printing is paused for the organization, and until when. While paused, instant and delayed print jobs stay queued and are not processed.
      */
     public eu.tillor.sdk.generated.orgs.item.printqueue.control.ControlGetResponse getControl(RequestOptions request) {
-        return ctx.send(Ops.O629, new String[] {}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.printqueue.control.ControlRequestBuilder(p, a), (b, c) -> b.get(rc -> c.accept(rc)), null, request);
+        return ctx.send(Ops.O630, new String[] {}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.printqueue.control.ControlRequestBuilder(p, a), (b, c) -> b.get(rc -> c.accept(rc)), null, request);
     }
 
     /**
@@ -407,7 +407,7 @@ public final class PrintQueueResource {
      * Pauses printing for a duration (15m, 1h, 4h, 6h, 1d, or until resumed) or resumes it. Jobs keep queueing while paused. Timed pauses schedule a flush when they expire; resuming flushes due jobs immediately.
      */
     public eu.tillor.sdk.generated.orgs.item.printqueue.pause.PausePostResponse setPaused(eu.tillor.sdk.generated.orgs.item.printqueue.pause.PausePostRequestBody body, RequestOptions request) {
-        return ctx.send(Ops.O630, new String[] {}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.printqueue.pause.PauseRequestBuilder(p, a), (b, c) -> b.post(body, rc -> c.accept(rc)), null, request);
+        return ctx.send(Ops.O631, new String[] {}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.printqueue.pause.PauseRequestBuilder(p, a), (b, c) -> b.post(body, rc -> c.accept(rc)), null, request);
     }
 
     /**
@@ -462,7 +462,7 @@ public final class PrintQueueResource {
      * Retrieves a print queue job by its ID.
      */
     public eu.tillor.sdk.generated.models.PrintQueueJobWithRelations get(String id, Consumer<GetQuery> options, RequestOptions request) {
-        return ctx.send(Ops.O631, new String[] {id}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.printqueue.item.PrintQueueItemRequestBuilder(p, a), (b, c) -> b.get(rc -> c.accept(rc)), ClientContext.query(new GetQuery(), options), request);
+        return ctx.send(Ops.O632, new String[] {id}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.printqueue.item.PrintQueueItemRequestBuilder(p, a), (b, c) -> b.get(rc -> c.accept(rc)), ClientContext.query(new GetQuery(), options), request);
     }
 
     /**
@@ -489,7 +489,7 @@ public final class PrintQueueResource {
      * Resets a failed print queue job to pending, clears attempt count and last error, and triggers a queue flush.
      */
     public eu.tillor.sdk.generated.models.PrintQueueJobWithRelationsForCancel retry(String id, RequestOptions request) {
-        return ctx.send(Ops.O632, new String[] {id}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.printqueue.item.retry.RetryRequestBuilder(p, a), (b, c) -> b.post(rc -> c.accept(rc)), null, request);
+        return ctx.send(Ops.O633, new String[] {id}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.printqueue.item.retry.RetryRequestBuilder(p, a), (b, c) -> b.post(rc -> c.accept(rc)), null, request);
     }
 
     /**
@@ -507,7 +507,7 @@ public final class PrintQueueResource {
      * Cancels a pending, scheduled, or failed print queue job so it will not be printed.
      */
     public eu.tillor.sdk.generated.models.PrintQueueJobWithRelationsForCancel cancel(String id, RequestOptions request) {
-        return ctx.send(Ops.O633, new String[] {id}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.printqueue.item.cancel.CancelRequestBuilder(p, a), (b, c) -> b.post(rc -> c.accept(rc)), null, request);
+        return ctx.send(Ops.O634, new String[] {id}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.printqueue.item.cancel.CancelRequestBuilder(p, a), (b, c) -> b.post(rc -> c.accept(rc)), null, request);
     }
 
     /**
@@ -525,7 +525,7 @@ public final class PrintQueueResource {
      * Promotes all scheduled print queue jobs to pending (due now), then schedules an immediate background run to process pending and due jobs for the organization. No-ops while printing is paused.
      */
     public eu.tillor.sdk.generated.orgs.item.printqueue.flush.FlushPostResponse flush(eu.tillor.sdk.generated.orgs.item.printqueue.flush.FlushPostRequestBody body, RequestOptions request) {
-        return ctx.send(Ops.O634, new String[] {}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.printqueue.flush.FlushRequestBuilder(p, a), (b, c) -> b.post(body, rc -> c.accept(rc)), null, request);
+        return ctx.send(Ops.O635, new String[] {}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.printqueue.flush.FlushRequestBuilder(p, a), (b, c) -> b.post(body, rc -> c.accept(rc)), null, request);
     }
 
     /**

@@ -131,6 +131,11 @@ public abstract class TillorResources {
         return ctx.resource("CustomerNfcTagsResource", CustomerNfcTagsResource::new);
     }
 
+    /** The nfcTagTopUp resource. */
+    public NfcTagTopUpResource nfcTagTopUp() {
+        return ctx.resource("NfcTagTopUpResource", NfcTagTopUpResource::new);
+    }
+
     /** The nfcTagTransactions resource. */
     public NfcTagTransactionsResource nfcTagTransactions() {
         return ctx.resource("NfcTagTransactionsResource", NfcTagTransactionsResource::new);

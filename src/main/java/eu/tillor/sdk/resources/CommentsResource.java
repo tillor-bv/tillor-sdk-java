@@ -69,7 +69,7 @@ public final class CommentsResource {
      * Retrieves a comment by its ID.
      */
     public eu.tillor.sdk.generated.models.CommentWithRelations get(String id, Consumer<GetQuery> options, RequestOptions request) {
-        return ctx.send(Ops.O577, new String[] {id}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.comments.item.CommentsItemRequestBuilder(p, a), (b, c) -> b.get(rc -> c.accept(rc)), ClientContext.query(new GetQuery(), options), request);
+        return ctx.send(Ops.O578, new String[] {id}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.comments.item.CommentsItemRequestBuilder(p, a), (b, c) -> b.get(rc -> c.accept(rc)), ClientContext.query(new GetQuery(), options), request);
     }
 
     /**
@@ -96,7 +96,7 @@ public final class CommentsResource {
      * Deletes a comment. Users can only delete their own comments unless they are a super admin.
      */
     public eu.tillor.sdk.generated.models.Comment delete(String id, RequestOptions request) {
-        return ctx.send(Ops.O578, new String[] {id}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.comments.item.CommentsItemRequestBuilder(p, a), (b, c) -> b.delete(rc -> c.accept(rc)), null, request);
+        return ctx.send(Ops.O579, new String[] {id}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.comments.item.CommentsItemRequestBuilder(p, a), (b, c) -> b.delete(rc -> c.accept(rc)), null, request);
     }
 
     /**
@@ -114,7 +114,7 @@ public final class CommentsResource {
      * Updates an existing comment with partial data. Users can only update their own comments unless they are a super admin.
      */
     public eu.tillor.sdk.generated.models.CommentWithRelationsForCreateComment update(String id, eu.tillor.sdk.generated.orgs.item.comments.item.CommentsPatchRequestBody body, RequestOptions request) {
-        return ctx.send(Ops.O579, new String[] {id}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.comments.item.CommentsItemRequestBuilder(p, a), (b, c) -> b.patch(body, rc -> c.accept(rc)), null, request);
+        return ctx.send(Ops.O580, new String[] {id}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.comments.item.CommentsItemRequestBuilder(p, a), (b, c) -> b.patch(body, rc -> c.accept(rc)), null, request);
     }
 
     /**
@@ -608,7 +608,7 @@ public final class CommentsResource {
      * Lists comments with filtering, sorting, and pagination.
      */
     public eu.tillor.sdk.Page<eu.tillor.sdk.generated.models.CommentWithRelations> page(Consumer<ListQuery> options, RequestOptions request) {
-        return ctx.page(Ops.O580, new String[] {}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.comments.CommentsRequestBuilder(p, a), (b, c) -> b.get(rc -> c.accept(rc)), r -> r.getItems(), r -> r.getMeta(), ClientContext.query(new ListQuery(), options), request);
+        return ctx.page(Ops.O581, new String[] {}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.comments.CommentsRequestBuilder(p, a), (b, c) -> b.get(rc -> c.accept(rc)), r -> r.getItems(), r -> r.getMeta(), ClientContext.query(new ListQuery(), options), request);
     }
 
     /**
@@ -635,7 +635,7 @@ public final class CommentsResource {
      * Lists comments with filtering, sorting, and pagination.
      */
     public eu.tillor.sdk.PageIterable<eu.tillor.sdk.generated.models.CommentWithRelations> iterate(Consumer<ListQuery> options, RequestOptions request) {
-        return ctx.iterate(Ops.O580, new String[] {}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.comments.CommentsRequestBuilder(p, a), (b, c) -> b.get(rc -> c.accept(rc)), r -> r.getItems(), r -> r.getMeta(), ClientContext.query(new ListQuery(), options), request);
+        return ctx.iterate(Ops.O581, new String[] {}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.comments.CommentsRequestBuilder(p, a), (b, c) -> b.get(rc -> c.accept(rc)), r -> r.getItems(), r -> r.getMeta(), ClientContext.query(new ListQuery(), options), request);
     }
 
     /**
@@ -662,7 +662,7 @@ public final class CommentsResource {
      * Creates a new comment with the provided data.
      */
     public eu.tillor.sdk.generated.models.CommentWithRelationsForCreateComment create(eu.tillor.sdk.generated.orgs.item.comments.CommentsPostRequestBody body, RequestOptions request) {
-        return ctx.send(Ops.O581, new String[] {}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.comments.CommentsRequestBuilder(p, a), (b, c) -> b.post(body, rc -> c.accept(rc)), null, request);
+        return ctx.send(Ops.O582, new String[] {}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.comments.CommentsRequestBuilder(p, a), (b, c) -> b.post(body, rc -> c.accept(rc)), null, request);
     }
 
     /**
@@ -1156,7 +1156,7 @@ public final class CommentsResource {
      * Lists comments as a tree structure with nested replies. Filter by customerId, invoiceId, terrainId, etc.
      */
     public java.util.List<eu.tillor.sdk.generated.orgs.item.comments.tree.Tree> listAsTree(Consumer<ListAsTreeQuery> options, RequestOptions request) {
-        return ctx.send(Ops.O582, new String[] {}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.comments.tree.TreeRequestBuilder(p, a), (b, c) -> b.get(rc -> c.accept(rc)), ClientContext.query(new ListAsTreeQuery(), options), request);
+        return ctx.send(Ops.O583, new String[] {}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.comments.tree.TreeRequestBuilder(p, a), (b, c) -> b.get(rc -> c.accept(rc)), ClientContext.query(new ListAsTreeQuery(), options), request);
     }
 
     /**
@@ -1246,7 +1246,7 @@ public final class CommentsResource {
      * Generates a PDF with organization header, author avatars, and threaded comments for the given entity. Optionally restrict to a single root comment thread via rootCommentId.
      */
     public java.io.InputStream getPdf(Consumer<GetPdfQuery> options, RequestOptions request) {
-        return ctx.send(Ops.O583, new String[] {}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.comments.pdf.PdfRequestBuilder(p, a), (b, c) -> b.get(rc -> c.accept(rc)), ClientContext.query(new GetPdfQuery(), options), request);
+        return ctx.send(Ops.O584, new String[] {}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.comments.pdf.PdfRequestBuilder(p, a), (b, c) -> b.get(rc -> c.accept(rc)), ClientContext.query(new GetPdfQuery(), options), request);
     }
 
     /**
@@ -1336,7 +1336,7 @@ public final class CommentsResource {
      * Builds the same PDF as export, stores it temporarily, and returns a signed `/api/storage/preview/...` URL (like comment attachments).
      */
     public String previewPdf(Consumer<PreviewPdfQuery> options, RequestOptions request) {
-        return ctx.send(Ops.O584, new String[] {}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.comments.pdf.preview.PreviewRequestBuilder(p, a), (b, c) -> b.get(rc -> c.accept(rc)), ClientContext.query(new PreviewPdfQuery(), options), request);
+        return ctx.send(Ops.O585, new String[] {}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.comments.pdf.preview.PreviewRequestBuilder(p, a), (b, c) -> b.get(rc -> c.accept(rc)), ClientContext.query(new PreviewPdfQuery(), options), request);
     }
 
     /**
@@ -1363,7 +1363,7 @@ public final class CommentsResource {
      * Pins or unpins a comment. Any authenticated user can pin/unpin comments.
      */
     public eu.tillor.sdk.generated.models.CommentWithRelationsForCreateComment pin(String id, eu.tillor.sdk.generated.orgs.item.comments.item.pin.PinPatchRequestBody body, RequestOptions request) {
-        return ctx.send(Ops.O585, new String[] {id}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.comments.item.pin.PinRequestBuilder(p, a), (b, c) -> b.patch(body, rc -> c.accept(rc)), null, request);
+        return ctx.send(Ops.O586, new String[] {id}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.comments.item.pin.PinRequestBuilder(p, a), (b, c) -> b.patch(body, rc -> c.accept(rc)), null, request);
     }
 
     /**
@@ -1381,7 +1381,7 @@ public final class CommentsResource {
      * Resolves or unresolves a comment. Any authenticated user can resolve/unresolve comments.
      */
     public eu.tillor.sdk.generated.models.CommentWithRelationsForCreateComment resolve(String id, eu.tillor.sdk.generated.orgs.item.comments.item.resolve.ResolvePatchRequestBody body, RequestOptions request) {
-        return ctx.send(Ops.O586, new String[] {id}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.comments.item.resolve.ResolveRequestBuilder(p, a), (b, c) -> b.patch(body, rc -> c.accept(rc)), null, request);
+        return ctx.send(Ops.O587, new String[] {id}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.comments.item.resolve.ResolveRequestBuilder(p, a), (b, c) -> b.patch(body, rc -> c.accept(rc)), null, request);
     }
 
     /**

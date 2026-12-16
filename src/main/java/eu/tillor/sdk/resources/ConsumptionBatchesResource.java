@@ -20,7 +20,7 @@ public final class ConsumptionBatchesResource {
      * Marks a consumption batch as invoiced without creating an invoice.
      */
     public eu.tillor.sdk.generated.orgs.item.consumption.batches.item.markinvoiced.MarkInvoicedPostResponse markInvoiced(String batchId, RequestOptions request) {
-        return ctx.send(Ops.O313, new String[] {batchId}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.consumption.batches.item.markinvoiced.MarkInvoicedRequestBuilder(p, a), (b, c) -> b.post(rc -> c.accept(rc)), null, request);
+        return ctx.send(Ops.O314, new String[] {batchId}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.consumption.batches.item.markinvoiced.MarkInvoicedRequestBuilder(p, a), (b, c) -> b.post(rc -> c.accept(rc)), null, request);
     }
 
     /**
@@ -38,7 +38,7 @@ public final class ConsumptionBatchesResource {
      * Marks a consumption batch as not invoiced. Only works for manually marked batches without an invoice.
      */
     public eu.tillor.sdk.generated.orgs.item.consumption.batches.item.marknotinvoiced.MarkNotInvoicedPostResponse markNotInvoiced(String batchId, RequestOptions request) {
-        return ctx.send(Ops.O314, new String[] {batchId}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.consumption.batches.item.marknotinvoiced.MarkNotInvoicedRequestBuilder(p, a), (b, c) -> b.post(rc -> c.accept(rc)), null, request);
+        return ctx.send(Ops.O315, new String[] {batchId}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.consumption.batches.item.marknotinvoiced.MarkNotInvoicedRequestBuilder(p, a), (b, c) -> b.post(rc -> c.accept(rc)), null, request);
     }
 
     /**

@@ -25,7 +25,7 @@ import okhttp3.OkHttpClient;
  */
 public final class Tillor extends TillorResources {
     public static final String DEFAULT_BASE_URL = "https://api.tillor.eu";
-    public static final String VERSION = "0.5.0";
+    public static final String VERSION = "0.6.0";
 
     private Tillor(ClientContext ctx) {
         super(ctx);

@@ -20,7 +20,7 @@ public final class IdentityDocumentReaderCertificatesResource {
      * Issues a client certificate and private key for one ID-card reader, signed by the organization's reader certificate authority (created on first use). Returns a zip with the authority certificate, the client certificate and its private key, as PEM files. The private key is not stored.
      */
     public java.io.InputStream create(eu.tillor.sdk.generated.orgs.item.identitydocumentreader.certificates.CertificatesPostRequestBody body, RequestOptions request) {
-        return ctx.send(Ops.O509, new String[] {}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.identitydocumentreader.certificates.CertificatesRequestBuilder(p, a), (b, c) -> b.post(body, rc -> c.accept(rc)), null, request);
+        return ctx.send(Ops.O510, new String[] {}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.identitydocumentreader.certificates.CertificatesRequestBuilder(p, a), (b, c) -> b.post(body, rc -> c.accept(rc)), null, request);
     }
 
     /**

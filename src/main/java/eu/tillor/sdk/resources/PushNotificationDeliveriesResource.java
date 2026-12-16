@@ -171,7 +171,7 @@ public final class PushNotificationDeliveriesResource {
      * Lists push notification deliveries with pagination, filtering, sorting, and includes. Use include for relations.
      */
     public eu.tillor.sdk.Page<eu.tillor.sdk.generated.models.PushNotificationDeliveryWithNotificationDelivery> page(Consumer<ListQuery> options, RequestOptions request) {
-        return ctx.page(Ops.O667, new String[] {}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.pushnotificationdeliveries.PushNotificationDeliveriesRequestBuilder(p, a), (b, c) -> b.get(rc -> c.accept(rc)), r -> r.getItems(), r -> r.getMeta(), ClientContext.query(new ListQuery(), options), request);
+        return ctx.page(Ops.O668, new String[] {}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.pushnotificationdeliveries.PushNotificationDeliveriesRequestBuilder(p, a), (b, c) -> b.get(rc -> c.accept(rc)), r -> r.getItems(), r -> r.getMeta(), ClientContext.query(new ListQuery(), options), request);
     }
 
     /**
@@ -198,7 +198,7 @@ public final class PushNotificationDeliveriesResource {
      * Lists push notification deliveries with pagination, filtering, sorting, and includes. Use include for relations.
      */
     public eu.tillor.sdk.PageIterable<eu.tillor.sdk.generated.models.PushNotificationDeliveryWithNotificationDelivery> iterate(Consumer<ListQuery> options, RequestOptions request) {
-        return ctx.iterate(Ops.O667, new String[] {}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.pushnotificationdeliveries.PushNotificationDeliveriesRequestBuilder(p, a), (b, c) -> b.get(rc -> c.accept(rc)), r -> r.getItems(), r -> r.getMeta(), ClientContext.query(new ListQuery(), options), request);
+        return ctx.iterate(Ops.O668, new String[] {}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.pushnotificationdeliveries.PushNotificationDeliveriesRequestBuilder(p, a), (b, c) -> b.get(rc -> c.accept(rc)), r -> r.getItems(), r -> r.getMeta(), ClientContext.query(new ListQuery(), options), request);
     }
 
     /**
@@ -257,7 +257,7 @@ public final class PushNotificationDeliveriesResource {
      * Retrieves a push notification delivery by its ID. Use include for relations.
      */
     public eu.tillor.sdk.generated.models.PushNotificationDeliveryWithNotificationDelivery get(String id, Consumer<GetQuery> options, RequestOptions request) {
-        return ctx.send(Ops.O668, new String[] {id}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.pushnotificationdeliveries.item.PushNotificationDeliveriesItemRequestBuilder(p, a), (b, c) -> b.get(rc -> c.accept(rc)), ClientContext.query(new GetQuery(), options), request);
+        return ctx.send(Ops.O669, new String[] {id}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.pushnotificationdeliveries.item.PushNotificationDeliveriesItemRequestBuilder(p, a), (b, c) -> b.get(rc -> c.accept(rc)), ClientContext.query(new GetQuery(), options), request);
     }
 
     /**
@@ -284,7 +284,7 @@ public final class PushNotificationDeliveriesResource {
      * Sends a new push attempt to the original recipient's current subscriptions.
      */
     public eu.tillor.sdk.generated.orgs.item.pushnotificationdeliveries.item.resend.ResendPostResponse resend(String id, RequestOptions request) {
-        return ctx.send(Ops.O669, new String[] {id}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.pushnotificationdeliveries.item.resend.ResendRequestBuilder(p, a), (b, c) -> b.post(rc -> c.accept(rc)), null, request);
+        return ctx.send(Ops.O670, new String[] {id}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.pushnotificationdeliveries.item.resend.ResendRequestBuilder(p, a), (b, c) -> b.post(rc -> c.accept(rc)), null, request);
     }
 
     /**

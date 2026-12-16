@@ -20,7 +20,7 @@ public final class LedgerOpeningBalancesResource {
      * Removes an opening balance. Refused (409, `INVOICE_LEDGER_BALANCE_EXCEEDED`) when the customer's guarded ledger would go below zero, for example when the deposit was refunded since. With `ledgerBalanceOverride`, users with invoicing:override-ledger-balance may take a guarded ledger below zero; the motivation and the violations are recorded on the customer's timeline.
      */
     public eu.tillor.sdk.generated.models.CustomerLedgerOpeningBalance delete(String id, eu.tillor.sdk.generated.orgs.item.ledgeropeningbalances.item.LedgerOpeningBalancesDeleteRequestBody body, RequestOptions request) {
-        return ctx.send(Ops.O280, new String[] {id}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.ledgeropeningbalances.item.LedgerOpeningBalancesItemRequestBuilder(p, a), (b, c) -> b.delete(body, rc -> c.accept(rc)), null, request);
+        return ctx.send(Ops.O281, new String[] {id}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.ledgeropeningbalances.item.LedgerOpeningBalancesItemRequestBuilder(p, a), (b, c) -> b.delete(body, rc -> c.accept(rc)), null, request);
     }
 
     /**
@@ -38,7 +38,7 @@ public final class LedgerOpeningBalancesResource {
      * Changes an opening balance. Lowering it below what the customer's guarded ledger still holds is refused (409, `INVOICE_LEDGER_BALANCE_EXCEEDED`). With `ledgerBalanceOverride`, users with invoicing:override-ledger-balance may take a guarded ledger below zero; the motivation and the violations are recorded on the customer's timeline.
      */
     public eu.tillor.sdk.generated.models.CustomerLedgerOpeningBalance update(String id, eu.tillor.sdk.generated.orgs.item.ledgeropeningbalances.item.LedgerOpeningBalancesPatchRequestBody body, RequestOptions request) {
-        return ctx.send(Ops.O281, new String[] {id}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.ledgeropeningbalances.item.LedgerOpeningBalancesItemRequestBuilder(p, a), (b, c) -> b.patch(body, rc -> c.accept(rc)), null, request);
+        return ctx.send(Ops.O282, new String[] {id}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.ledgeropeningbalances.item.LedgerOpeningBalancesItemRequestBuilder(p, a), (b, c) -> b.patch(body, rc -> c.accept(rc)), null, request);
     }
 
     /**
@@ -56,7 +56,7 @@ public final class LedgerOpeningBalancesResource {
      * Matches each row to a customer (Tillor customer number or id) and an existing opening balance (same ledger and reference), without writing anything. Returns the status per row and the total per ledger.
      */
     public eu.tillor.sdk.generated.orgs.item.ledgeropeningbalances.importescaped.preview.PreviewPostResponse previewImport(eu.tillor.sdk.generated.orgs.item.ledgeropeningbalances.importescaped.preview.PreviewPostRequestBody body, RequestOptions request) {
-        return ctx.send(Ops.O282, new String[] {}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.ledgeropeningbalances.importescaped.preview.PreviewRequestBuilder(p, a), (b, c) -> b.post(body, rc -> c.accept(rc)), null, request);
+        return ctx.send(Ops.O283, new String[] {}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.ledgeropeningbalances.importescaped.preview.PreviewRequestBuilder(p, a), (b, c) -> b.post(body, rc -> c.accept(rc)), null, request);
     }
 
     /**
@@ -74,7 +74,7 @@ public final class LedgerOpeningBalancesResource {
      * Creates opening balances and updates the ones whose reference already exists; rows without a matching customer or repeated in the file are skipped. Refused as a whole (409, `INVOICE_LEDGER_BALANCE_EXCEEDED`) when a row would take a guarded ledger below zero. With `ledgerBalanceOverride`, users with invoicing:override-ledger-balance may take a guarded ledger below zero; the motivation and the violations are recorded on the customer's timeline.
      */
     public eu.tillor.sdk.generated.orgs.item.ledgeropeningbalances.importescaped.ImportPostResponse importValue(eu.tillor.sdk.generated.orgs.item.ledgeropeningbalances.importescaped.ImportPostRequestBody body, RequestOptions request) {
-        return ctx.send(Ops.O283, new String[] {}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.ledgeropeningbalances.importescaped.ImportRequestBuilder(p, a), (b, c) -> b.post(body, rc -> c.accept(rc)), null, request);
+        return ctx.send(Ops.O284, new String[] {}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.ledgeropeningbalances.importescaped.ImportRequestBuilder(p, a), (b, c) -> b.post(body, rc -> c.accept(rc)), null, request);
     }
 
     /**

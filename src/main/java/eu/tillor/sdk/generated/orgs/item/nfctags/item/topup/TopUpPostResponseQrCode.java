@@ -4,39 +4,42 @@ import com.microsoft.kiota.serialization.AdditionalDataHolder;
 import com.microsoft.kiota.serialization.Parsable;
 import com.microsoft.kiota.serialization.ParseNode;
 import com.microsoft.kiota.serialization.SerializationWriter;
-import eu.tillor.sdk.generated.models.InvoiceWithItems;
 import java.util.HashMap;
 import java.util.Map;
 import java.util.Objects;
 @jakarta.annotation.Generated("com.microsoft.kiota")
-public class TopUpPostResponseMember2 implements AdditionalDataHolder, Parsable {
+public class TopUpPostResponseQrCode implements AdditionalDataHolder, Parsable {
     /**
      * Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.
      */
     private Map<String, Object> additionalData;
     /**
-     * The invoice property
+     * The height property
      */
-    private InvoiceWithItems invoice;
+    private Double height;
     /**
-     * The paymentLink property
+     * The src property
      */
-    private String paymentLink;
+    private String src;
     /**
-     * Instantiates a new {@link TopUpPostResponseMember2} and sets the default values.
+     * The width property
      */
-    public TopUpPostResponseMember2() {
+    private Double width;
+    /**
+     * Instantiates a new {@link TopUpPostResponseQrCode} and sets the default values.
+     */
+    public TopUpPostResponseQrCode() {
         this.setAdditionalData(new HashMap<>());
     }
     /**
      * Creates a new instance of the appropriate class based on discriminator value
      * @param parseNode The parse node to use to read the discriminator value and create the object
-     * @return a {@link TopUpPostResponseMember2}
+     * @return a {@link TopUpPostResponseQrCode}
      */
     @jakarta.annotation.Nonnull
-    public static TopUpPostResponseMember2 createFromDiscriminatorValue(@jakarta.annotation.Nonnull final ParseNode parseNode) {
+    public static TopUpPostResponseQrCode createFromDiscriminatorValue(@jakarta.annotation.Nonnull final ParseNode parseNode) {
         Objects.requireNonNull(parseNode);
-        return new TopUpPostResponseMember2();
+        return new TopUpPostResponseQrCode();
     }
     /**
      * Gets the AdditionalData property value. Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.
@@ -52,26 +55,35 @@ public class TopUpPostResponseMember2 implements AdditionalDataHolder, Parsable 
      */
     @jakarta.annotation.Nonnull
     public Map<String, java.util.function.Consumer<ParseNode>> getFieldDeserializers() {
-        final HashMap<String, java.util.function.Consumer<ParseNode>> deserializerMap = new HashMap<String, java.util.function.Consumer<ParseNode>>(2);
-        deserializerMap.put("invoice", (n) -> { this.setInvoice(n.getObjectValue(InvoiceWithItems::createFromDiscriminatorValue)); });
-        deserializerMap.put("paymentLink", (n) -> { this.setPaymentLink(n.getStringValue()); });
+        final HashMap<String, java.util.function.Consumer<ParseNode>> deserializerMap = new HashMap<String, java.util.function.Consumer<ParseNode>>(3);
+        deserializerMap.put("height", (n) -> { this.setHeight(n.getDoubleValue()); });
+        deserializerMap.put("src", (n) -> { this.setSrc(n.getStringValue()); });
+        deserializerMap.put("width", (n) -> { this.setWidth(n.getDoubleValue()); });
         return deserializerMap;
     }
     /**
-     * Gets the invoice property value. The invoice property
-     * @return a {@link InvoiceWithItems}
+     * Gets the height property value. The height property
+     * @return a {@link Double}
      */
     @jakarta.annotation.Nullable
-    public InvoiceWithItems getInvoice() {
-        return this.invoice;
+    public Double getHeight() {
+        return this.height;
     }
     /**
-     * Gets the paymentLink property value. The paymentLink property
+     * Gets the src property value. The src property
      * @return a {@link String}
      */
     @jakarta.annotation.Nullable
-    public String getPaymentLink() {
-        return this.paymentLink;
+    public String getSrc() {
+        return this.src;
+    }
+    /**
+     * Gets the width property value. The width property
+     * @return a {@link Double}
+     */
+    @jakarta.annotation.Nullable
+    public Double getWidth() {
+        return this.width;
     }
     /**
      * Serializes information the current object
@@ -79,8 +91,9 @@ public class TopUpPostResponseMember2 implements AdditionalDataHolder, Parsable 
      */
     public void serialize(@jakarta.annotation.Nonnull final SerializationWriter writer) {
         Objects.requireNonNull(writer);
-        writer.writeObjectValue("invoice", this.getInvoice());
-        writer.writeStringValue("paymentLink", this.getPaymentLink());
+        writer.writeDoubleValue("height", this.getHeight());
+        writer.writeStringValue("src", this.getSrc());
+        writer.writeDoubleValue("width", this.getWidth());
         writer.writeAdditionalData(eu.tillor.sdk.internal.Json.nodeValues(this.getAdditionalData()));
     }
     /**
@@ -91,17 +104,24 @@ public class TopUpPostResponseMember2 implements AdditionalDataHolder, Parsable 
         this.additionalData = value;
     }
     /**
-     * Sets the invoice property value. The invoice property
-     * @param value Value to set for the invoice property.
+     * Sets the height property value. The height property
+     * @param value Value to set for the height property.
      */
-    public void setInvoice(@jakarta.annotation.Nullable final InvoiceWithItems value) {
-        this.invoice = value;
+    public void setHeight(@jakarta.annotation.Nullable final Double value) {
+        this.height = value;
     }
     /**
-     * Sets the paymentLink property value. The paymentLink property
-     * @param value Value to set for the paymentLink property.
+     * Sets the src property value. The src property
+     * @param value Value to set for the src property.
      */
-    public void setPaymentLink(@jakarta.annotation.Nullable final String value) {
-        this.paymentLink = value;
+    public void setSrc(@jakarta.annotation.Nullable final String value) {
+        this.src = value;
+    }
+    /**
+     * Sets the width property value. The width property
+     * @param value Value to set for the width property.
+     */
+    public void setWidth(@jakarta.annotation.Nullable final Double value) {
+        this.width = value;
     }
 }

@@ -20,7 +20,7 @@ public final class CustomersLedgerOpeningBalancesResource {
      * Lists the customer's opening balances from before Tillor, by ledger and date. They count in the customer's ledger balances.
      */
     public java.util.List<eu.tillor.sdk.generated.models.CustomerLedgerOpeningBalance> list(String customerId, RequestOptions request) {
-        return ctx.send(Ops.O242, new String[] {customerId}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.customers.item.ledgeropeningbalances.LedgerOpeningBalancesRequestBuilder(p, a), (b, c) -> b.get(rc -> c.accept(rc)), null, request);
+        return ctx.send(Ops.O243, new String[] {customerId}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.customers.item.ledgeropeningbalances.LedgerOpeningBalancesRequestBuilder(p, a), (b, c) -> b.get(rc -> c.accept(rc)), null, request);
     }
 
     /**
@@ -38,7 +38,7 @@ public final class CustomersLedgerOpeningBalancesResource {
      * Adds an opening balance on a ledger for a customer. A negative amount that takes a guarded ledger below zero is refused (409, `INVOICE_LEDGER_BALANCE_EXCEEDED`); a reference the customer already has on that ledger is refused (409, `LEDGER_OPENING_BALANCE_REFERENCE_EXISTS`). With `ledgerBalanceOverride`, users with invoicing:override-ledger-balance may take a guarded ledger below zero; the motivation and the violations are recorded on the customer's timeline.
      */
     public eu.tillor.sdk.generated.models.CustomerLedgerOpeningBalance create(String customerId, eu.tillor.sdk.generated.orgs.item.customers.item.ledgeropeningbalances.LedgerOpeningBalancesPostRequestBody body, RequestOptions request) {
-        return ctx.send(Ops.O243, new String[] {customerId}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.customers.item.ledgeropeningbalances.LedgerOpeningBalancesRequestBuilder(p, a), (b, c) -> b.post(body, rc -> c.accept(rc)), null, request);
+        return ctx.send(Ops.O244, new String[] {customerId}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.customers.item.ledgeropeningbalances.LedgerOpeningBalancesRequestBuilder(p, a), (b, c) -> b.post(body, rc -> c.accept(rc)), null, request);
     }
 
     /**

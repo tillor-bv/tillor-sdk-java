@@ -20,7 +20,7 @@ public final class BookingAccommodationsResource {
      * How a terrain type is offered online: visibility, capacity, prices, nights, photos and amenities.
      */
     public eu.tillor.sdk.generated.models.TerrainType update(String id, eu.tillor.sdk.generated.orgs.item.booking.accommodations.item.AccommodationsPutRequestBody body, RequestOptions request) {
-        return ctx.send(Ops.O392, new String[] {id}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.booking.accommodations.item.AccommodationsItemRequestBuilder(p, a), (b, c) -> b.put(body, rc -> c.accept(rc)), null, request);
+        return ctx.send(Ops.O393, new String[] {id}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.booking.accommodations.item.AccommodationsItemRequestBuilder(p, a), (b, c) -> b.put(body, rc -> c.accept(rc)), null, request);
     }
 
     /**

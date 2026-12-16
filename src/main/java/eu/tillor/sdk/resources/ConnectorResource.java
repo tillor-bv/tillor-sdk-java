@@ -35,7 +35,7 @@ public final class ConnectorResource {
      * Returns MQTT broker connection info for the Tillor connector. Authenticate with x-api-key. Revalidate before token expiry.
      */
     public eu.tillor.sdk.generated.orgs.item.connector.credentials.CredentialsGetResponse getCredentials(Consumer<GetCredentialsQuery> options, RequestOptions request) {
-        return ctx.send(Ops.O491, new String[] {}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.connector.credentials.CredentialsRequestBuilder(p, a), (b, c) -> b.get(rc -> c.accept(rc)), ClientContext.query(new GetCredentialsQuery(), options), request);
+        return ctx.send(Ops.O492, new String[] {}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.connector.credentials.CredentialsRequestBuilder(p, a), (b, c) -> b.get(rc -> c.accept(rc)), ClientContext.query(new GetCredentialsQuery(), options), request);
     }
 
     /**
@@ -62,7 +62,7 @@ public final class ConnectorResource {
      * Publishes MQTT so the connector uploads queued access-log entries (e.g. LPR), applies connector controller operations, and polls connected access hardware for pending log lines.
      */
     public eu.tillor.sdk.generated.orgs.item.connector.pendingpush.PendingPushPostResponse requestPendingPush(eu.tillor.sdk.generated.orgs.item.connector.pendingpush.PendingPushPostRequestBody body, RequestOptions request) {
-        return ctx.send(Ops.O492, new String[] {}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.connector.pendingpush.PendingPushRequestBuilder(p, a), (b, c) -> b.post(body, rc -> c.accept(rc)), null, request);
+        return ctx.send(Ops.O493, new String[] {}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.connector.pendingpush.PendingPushRequestBuilder(p, a), (b, c) -> b.post(body, rc -> c.accept(rc)), null, request);
     }
 
     /**
@@ -80,7 +80,7 @@ public final class ConnectorResource {
      * Publishes MQTT so the connector clears its local access-control cache (queued logs, synced methods/points, device logs) and then runs a full sync to rebuild. Intended for debug/ops recovery.
      */
     public eu.tillor.sdk.generated.orgs.item.connector.resetcache.ResetCachePostResponse resetCache(eu.tillor.sdk.generated.orgs.item.connector.resetcache.ResetCachePostRequestBody body, RequestOptions request) {
-        return ctx.send(Ops.O493, new String[] {}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.connector.resetcache.ResetCacheRequestBuilder(p, a), (b, c) -> b.post(body, rc -> c.accept(rc)), null, request);
+        return ctx.send(Ops.O494, new String[] {}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.connector.resetcache.ResetCacheRequestBuilder(p, a), (b, c) -> b.post(body, rc -> c.accept(rc)), null, request);
     }
 
     /**

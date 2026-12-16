@@ -25,7 +25,7 @@ public final class NativeDevicesResource {
      * Tablets and kiosks running the Tillor app for this organization, with their last heartbeat and pushed settings.
      */
     public java.util.List<eu.tillor.sdk.generated.orgs.item.nativedevices.NativeDevices> list(RequestOptions request) {
-        return ctx.send(Ops.O154, new String[] {}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.nativedevices.NativeDevicesRequestBuilder(p, a), (b, c) -> b.get(rc -> c.accept(rc)), null, request);
+        return ctx.send(Ops.O155, new String[] {}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.nativedevices.NativeDevicesRequestBuilder(p, a), (b, c) -> b.get(rc -> c.accept(rc)), null, request);
     }
 
     /**
@@ -43,7 +43,7 @@ public final class NativeDevicesResource {
      * One device with its last heartbeat and pushed settings.
      */
     public eu.tillor.sdk.generated.orgs.item.nativedevices.item.NativeDevicesGetResponse get(String id, RequestOptions request) {
-        return ctx.send(Ops.O155, new String[] {id}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.nativedevices.item.NativeDevicesItemRequestBuilder(p, a), (b, c) -> b.get(rc -> c.accept(rc)), null, request);
+        return ctx.send(Ops.O156, new String[] {id}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.nativedevices.item.NativeDevicesItemRequestBuilder(p, a), (b, c) -> b.get(rc -> c.accept(rc)), null, request);
     }
 
     /**
@@ -61,7 +61,7 @@ public final class NativeDevicesResource {
      * Removes the device from the list. A device that is still in use registers again on its next heartbeat, without pushed settings.
      */
     public eu.tillor.sdk.generated.orgs.item.nativedevices.item.NativeDevicesDeleteResponse delete(String id, RequestOptions request) {
-        return ctx.send(Ops.O156, new String[] {id}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.nativedevices.item.NativeDevicesItemRequestBuilder(p, a), (b, c) -> b.delete(rc -> c.accept(rc)), null, request);
+        return ctx.send(Ops.O157, new String[] {id}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.nativedevices.item.NativeDevicesItemRequestBuilder(p, a), (b, c) -> b.delete(rc -> c.accept(rc)), null, request);
     }
 
     /**
@@ -79,7 +79,7 @@ public final class NativeDevicesResource {
      * Renames the device, changes its kind or replaces its settings, and pushes the settings to the device right away. Settings left out stay the device's own choice.
      */
     public eu.tillor.sdk.generated.models.NativeDevice update(String id, eu.tillor.sdk.generated.orgs.item.nativedevices.item.NativeDevicesPatchRequestBody body, RequestOptions request) {
-        return ctx.send(Ops.O157, new String[] {id}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.nativedevices.item.NativeDevicesItemRequestBuilder(p, a), (b, c) -> b.patch(body, rc -> c.accept(rc)), null, request);
+        return ctx.send(Ops.O158, new String[] {id}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.nativedevices.item.NativeDevicesItemRequestBuilder(p, a), (b, c) -> b.patch(body, rc -> c.accept(rc)), null, request);
     }
 
     /**
@@ -97,7 +97,7 @@ public final class NativeDevicesResource {
      * The screenshot the device uploaded in answer to the last `screenshot` command, or null when it never sent one.
      */
     public eu.tillor.sdk.generated.orgs.item.nativedevices.item.screenshot.ScreenshotGetResponse getScreenshot(String id, RequestOptions request) {
-        return ctx.send(Ops.O158, new String[] {id}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.nativedevices.item.screenshot.ScreenshotRequestBuilder(p, a), (b, c) -> b.get(rc -> c.accept(rc)), null, request);
+        return ctx.send(Ops.O159, new String[] {id}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.nativedevices.item.screenshot.ScreenshotRequestBuilder(p, a), (b, c) -> b.get(rc -> c.accept(rc)), null, request);
     }
 
     /**
@@ -115,7 +115,7 @@ public final class NativeDevicesResource {
      * Copies this device's settings to every other tablet (or kiosk) of the organization and pushes them.
      */
     public java.util.List<eu.tillor.sdk.generated.models.NativeDevice> applyConfigToSameKind(String id, RequestOptions request) {
-        return ctx.send(Ops.O159, new String[] {id}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.nativedevices.item.applytosamekind.ApplyToSameKindRequestBuilder(p, a), (b, c) -> b.post(rc -> c.accept(rc)), null, request);
+        return ctx.send(Ops.O160, new String[] {id}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.nativedevices.item.applytosamekind.ApplyToSameKindRequestBuilder(p, a), (b, c) -> b.post(rc -> c.accept(rc)), null, request);
     }
 
     /**
@@ -133,7 +133,7 @@ public final class NativeDevicesResource {
      * `identify` shows the device's name on its screen; `reload` restarts the app; `playSound` plays the https audio file in `url`. Only reaches devices that are online.
      */
     public eu.tillor.sdk.generated.orgs.item.nativedevices.item.command.CommandPostResponse sendCommand(String id, eu.tillor.sdk.generated.orgs.item.nativedevices.item.command.CommandPostRequestBody body, RequestOptions request) {
-        return ctx.send(Ops.O160, new String[] {id}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.nativedevices.item.command.CommandRequestBuilder(p, a), (b, c) -> b.post(body, rc -> c.accept(rc)), null, request);
+        return ctx.send(Ops.O161, new String[] {id}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.nativedevices.item.command.CommandRequestBuilder(p, a), (b, c) -> b.post(body, rc -> c.accept(rc)), null, request);
     }
 
     /**

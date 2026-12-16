@@ -196,7 +196,7 @@ public final class WebhooksResource {
      * Lists webhooks for the organization.
      */
     public eu.tillor.sdk.Page<eu.tillor.sdk.generated.models.Webhook> page(Consumer<ListQuery> options, RequestOptions request) {
-        return ctx.page(Ops.O605, new String[] {}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.webhooks.WebhooksRequestBuilder(p, a), (b, c) -> b.get(rc -> c.accept(rc)), r -> r.getItems(), r -> r.getMeta(), ClientContext.query(new ListQuery(), options), request);
+        return ctx.page(Ops.O606, new String[] {}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.webhooks.WebhooksRequestBuilder(p, a), (b, c) -> b.get(rc -> c.accept(rc)), r -> r.getItems(), r -> r.getMeta(), ClientContext.query(new ListQuery(), options), request);
     }
 
     /**
@@ -223,7 +223,7 @@ public final class WebhooksResource {
      * Lists webhooks for the organization.
      */
     public eu.tillor.sdk.PageIterable<eu.tillor.sdk.generated.models.Webhook> iterate(Consumer<ListQuery> options, RequestOptions request) {
-        return ctx.iterate(Ops.O605, new String[] {}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.webhooks.WebhooksRequestBuilder(p, a), (b, c) -> b.get(rc -> c.accept(rc)), r -> r.getItems(), r -> r.getMeta(), ClientContext.query(new ListQuery(), options), request);
+        return ctx.iterate(Ops.O606, new String[] {}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.webhooks.WebhooksRequestBuilder(p, a), (b, c) -> b.get(rc -> c.accept(rc)), r -> r.getItems(), r -> r.getMeta(), ClientContext.query(new ListQuery(), options), request);
     }
 
     /**
@@ -250,7 +250,7 @@ public final class WebhooksResource {
      * Creates a new webhook. subscribedEventKeys must only include events the current member is allowed to receive (see organization permissions).
      */
     public eu.tillor.sdk.generated.models.Webhook create(eu.tillor.sdk.generated.orgs.item.webhooks.WebhooksPostRequestBody body, RequestOptions request) {
-        return ctx.send(Ops.O606, new String[] {}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.webhooks.WebhooksRequestBuilder(p, a), (b, c) -> b.post(body, rc -> c.accept(rc)), null, request);
+        return ctx.send(Ops.O607, new String[] {}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.webhooks.WebhooksRequestBuilder(p, a), (b, c) -> b.post(body, rc -> c.accept(rc)), null, request);
     }
 
     /**
@@ -268,7 +268,7 @@ public final class WebhooksResource {
      * Returns counts of webhook deliveries waiting for retry and permanently failed deliveries for the organization, grouped by webhook endpoint.
      */
     public eu.tillor.sdk.generated.orgs.item.webhooks.deliverystats.DeliveryStatsGetResponse getDeliveryStats(RequestOptions request) {
-        return ctx.send(Ops.O607, new String[] {}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.webhooks.deliverystats.DeliveryStatsRequestBuilder(p, a), (b, c) -> b.get(rc -> c.accept(rc)), null, request);
+        return ctx.send(Ops.O608, new String[] {}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.webhooks.deliverystats.DeliveryStatsRequestBuilder(p, a), (b, c) -> b.get(rc -> c.accept(rc)), null, request);
     }
 
     /**
@@ -286,7 +286,7 @@ public final class WebhooksResource {
      * Retries webhook dead-letter deliveries. Use `mode: failed` to re-queue permanently failed deliveries and attempt immediate redelivery (synchronous). Use `mode: force` to retry pending scheduled and permanently failed deliveries immediately in the background, ignoring retry wait times. Pass optional `id` to scope to one enabled webhook; omit `id` for all enabled webhooks.
      */
     public eu.tillor.sdk.generated.orgs.item.webhooks.retrydeliveries.RetryDeliveriesRequestBuilder.RetryDeliveriesPostResponse retryDeliveries(eu.tillor.sdk.generated.orgs.item.webhooks.retrydeliveries.RetryDeliveriesPostRequestBody body, RequestOptions request) {
-        return ctx.send(Ops.O608, new String[] {}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.webhooks.retrydeliveries.RetryDeliveriesRequestBuilder(p, a), (b, c) -> b.post(body, rc -> c.accept(rc)), null, request);
+        return ctx.send(Ops.O609, new String[] {}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.webhooks.retrydeliveries.RetryDeliveriesRequestBuilder(p, a), (b, c) -> b.post(body, rc -> c.accept(rc)), null, request);
     }
 
     /**
@@ -338,7 +338,7 @@ public final class WebhooksResource {
      * Gets a webhook by ID.
      */
     public eu.tillor.sdk.generated.models.Webhook get(String id, Consumer<GetQuery> options, RequestOptions request) {
-        return ctx.send(Ops.O609, new String[] {id}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.webhooks.item.WebhooksItemRequestBuilder(p, a), (b, c) -> b.get(rc -> c.accept(rc)), ClientContext.query(new GetQuery(), options), request);
+        return ctx.send(Ops.O610, new String[] {id}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.webhooks.item.WebhooksItemRequestBuilder(p, a), (b, c) -> b.get(rc -> c.accept(rc)), ClientContext.query(new GetQuery(), options), request);
     }
 
     /**
@@ -365,7 +365,7 @@ public final class WebhooksResource {
      * Deletes a webhook.
      */
     public eu.tillor.sdk.generated.orgs.item.webhooks.item.WebhooksDeleteResponse delete(String id, eu.tillor.sdk.generated.orgs.item.webhooks.item.WebhooksDeleteRequestBody body, RequestOptions request) {
-        return ctx.send(Ops.O610, new String[] {id}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.webhooks.item.WebhooksItemRequestBuilder(p, a), (b, c) -> b.delete(body, rc -> c.accept(rc)), null, request);
+        return ctx.send(Ops.O611, new String[] {id}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.webhooks.item.WebhooksItemRequestBuilder(p, a), (b, c) -> b.delete(body, rc -> c.accept(rc)), null, request);
     }
 
     /**
@@ -383,7 +383,7 @@ public final class WebhooksResource {
      * Updates a webhook. When subscribedEventKeys is set, each key must be allowed for the current member's permissions.
      */
     public eu.tillor.sdk.generated.models.Webhook update(String id, eu.tillor.sdk.generated.orgs.item.webhooks.item.WebhooksPatchRequestBody body, RequestOptions request) {
-        return ctx.send(Ops.O611, new String[] {id}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.webhooks.item.WebhooksItemRequestBuilder(p, a), (b, c) -> b.patch(body, rc -> c.accept(rc)), null, request);
+        return ctx.send(Ops.O612, new String[] {id}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.webhooks.item.WebhooksItemRequestBuilder(p, a), (b, c) -> b.patch(body, rc -> c.accept(rc)), null, request);
     }
 
     /**

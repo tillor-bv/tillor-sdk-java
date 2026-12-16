@@ -20,7 +20,7 @@ public final class PeppolResource {
      * Search Peppol recipients. Backend uses PEPPOL_DIRECTORY_PROVIDER (recommand | eu): Recommand search-peppol-directory API or official EU directory.
      */
     public eu.tillor.sdk.generated.models.PeppolDirectoryResponse lookupDirectory(eu.tillor.sdk.generated.orgs.item.peppol.directory.lookup.LookupPostRequestBody body, RequestOptions request) {
-        return ctx.send(Ops.O284, new String[] {}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.peppol.directory.lookup.LookupRequestBuilder(p, a), (b, c) -> b.post(body, rc -> c.accept(rc)), null, request);
+        return ctx.send(Ops.O285, new String[] {}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.peppol.directory.lookup.LookupRequestBuilder(p, a), (b, c) -> b.post(body, rc -> c.accept(rc)), null, request);
     }
 
     /**
@@ -53,7 +53,7 @@ public final class PeppolResource {
      * Directory lookup by customer VAT (sanitized; FR VAT check digits stripped to SIREN). Provider is selected via PEPPOL_DIRECTORY_PROVIDER.
      */
     public eu.tillor.sdk.generated.models.PeppolDirectoryResponse lookupDirectoryByCustomer(Consumer<LookupDirectoryByCustomerQuery> options, RequestOptions request) {
-        return ctx.send(Ops.O285, new String[] {}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.peppol.directory.lookup.customer.CustomerRequestBuilder(p, a), (b, c) -> b.get(rc -> c.accept(rc)), ClientContext.query(new LookupDirectoryByCustomerQuery(), options), request);
+        return ctx.send(Ops.O286, new String[] {}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.peppol.directory.lookup.customer.CustomerRequestBuilder(p, a), (b, c) -> b.get(rc -> c.accept(rc)), ClientContext.query(new LookupDirectoryByCustomerQuery(), options), request);
     }
 
     /**

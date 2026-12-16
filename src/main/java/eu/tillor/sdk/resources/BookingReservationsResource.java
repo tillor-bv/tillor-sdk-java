@@ -20,7 +20,7 @@ public final class BookingReservationsResource {
      * The stay priced like the widget does: nightly rates of the terrain's type, person surcharges per night, extras and tourist tax. Null when the terrain has no priced type.
      */
     public eu.tillor.sdk.generated.orgs.item.booking.reservations.item.quote.QuoteGetResponse getQuote(String reservationId, RequestOptions request) {
-        return ctx.send(Ops.O410, new String[] {reservationId}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.booking.reservations.item.quote.QuoteRequestBuilder(p, a), (b, c) -> b.get(rc -> c.accept(rc)), null, request);
+        return ctx.send(Ops.O411, new String[] {reservationId}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.booking.reservations.item.quote.QuoteRequestBuilder(p, a), (b, c) -> b.get(rc -> c.accept(rc)), null, request);
     }
 
     /**
@@ -38,7 +38,7 @@ public final class BookingReservationsResource {
      * Checks the code's conditions against the stay and the guest, ties it to the reservation and returns the new price. A stay holds one code; applying another replaces it.
      */
     public eu.tillor.sdk.generated.orgs.item.booking.reservations.item.promocode.PromoCodePostResponse applyPromoCode(String reservationId, eu.tillor.sdk.generated.orgs.item.booking.reservations.item.promocode.PromoCodePostRequestBody body, RequestOptions request) {
-        return ctx.send(Ops.O411, new String[] {reservationId}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.booking.reservations.item.promocode.PromoCodeRequestBuilder(p, a), (b, c) -> b.post(body, rc -> c.accept(rc)), null, request);
+        return ctx.send(Ops.O412, new String[] {reservationId}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.booking.reservations.item.promocode.PromoCodeRequestBuilder(p, a), (b, c) -> b.post(body, rc -> c.accept(rc)), null, request);
     }
 
     /**
@@ -56,7 +56,7 @@ public final class BookingReservationsResource {
      * Releases the code's use and returns the price without it.
      */
     public eu.tillor.sdk.generated.orgs.item.booking.reservations.item.promocode.PromoCodeDeleteResponse removePromoCode(String reservationId, RequestOptions request) {
-        return ctx.send(Ops.O412, new String[] {reservationId}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.booking.reservations.item.promocode.PromoCodeRequestBuilder(p, a), (b, c) -> b.delete(rc -> c.accept(rc)), null, request);
+        return ctx.send(Ops.O413, new String[] {reservationId}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.booking.reservations.item.promocode.PromoCodeRequestBuilder(p, a), (b, c) -> b.delete(rc -> c.accept(rc)), null, request);
     }
 
     /**
@@ -74,7 +74,7 @@ public final class BookingReservationsResource {
      * Puts the reservation's price lines on a new draft invoice; a group booking gets one invoice with every stay's lines.
      */
     public eu.tillor.sdk.generated.orgs.item.booking.reservations.item.invoice.InvoicePostResponse createInvoice(String reservationId, eu.tillor.sdk.generated.orgs.item.booking.reservations.item.invoice.InvoicePostRequestBody body, RequestOptions request) {
-        return ctx.send(Ops.O413, new String[] {reservationId}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.booking.reservations.item.invoice.InvoiceRequestBuilder(p, a), (b, c) -> b.post(body, rc -> c.accept(rc)), null, request);
+        return ctx.send(Ops.O414, new String[] {reservationId}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.booking.reservations.item.invoice.InvoiceRequestBuilder(p, a), (b, c) -> b.post(body, rc -> c.accept(rc)), null, request);
     }
 
     /**
@@ -92,7 +92,7 @@ public final class BookingReservationsResource {
      * Compares the reservation's current price lines with everything already invoiced for it and bills the difference: a draft extra invoice when the price went up, a draft credit note on the original invoice when it went down. An unpaid draft invoice gets its lines replaced instead.
      */
     public eu.tillor.sdk.generated.orgs.item.booking.reservations.item.invoiceadjustment.InvoiceAdjustmentPostResponse createInvoiceAdjustment(String reservationId, RequestOptions request) {
-        return ctx.send(Ops.O414, new String[] {reservationId}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.booking.reservations.item.invoiceadjustment.InvoiceAdjustmentRequestBuilder(p, a), (b, c) -> b.post(rc -> c.accept(rc)), null, request);
+        return ctx.send(Ops.O415, new String[] {reservationId}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.booking.reservations.item.invoiceadjustment.InvoiceAdjustmentRequestBuilder(p, a), (b, c) -> b.post(rc -> c.accept(rc)), null, request);
     }
 
     /**

@@ -20,7 +20,7 @@ public final class PostNotificationDeliveriesResource {
      * Returns a signed preview URL for the immutable PDF snapshot that was sent by post.
      */
     public eu.tillor.sdk.generated.orgs.item.postnotificationdeliveries.item.pdfpreview.PdfPreviewGetResponse getPdfPreview(String id, RequestOptions request) {
-        return ctx.send(Ops.O670, new String[] {id}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.postnotificationdeliveries.item.pdfpreview.PdfPreviewRequestBuilder(p, a), (b, c) -> b.get(rc -> c.accept(rc)), null, request);
+        return ctx.send(Ops.O671, new String[] {id}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.postnotificationdeliveries.item.pdfpreview.PdfPreviewRequestBuilder(p, a), (b, c) -> b.get(rc -> c.accept(rc)), null, request);
     }
 
     /**

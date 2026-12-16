@@ -344,7 +344,7 @@ public final class AttachmentsResource {
      * Lists the attachments the caller may read, with filtering, sorting, and pagination: inbox attachments need `inbox:read`, task attachments `tasks:read` and a visible task, comment attachments `comments:read`, meter reading pictures `meters:read`, event log attachments read access to the entry; an upload not linked to anything yet only its uploader.
      */
     public eu.tillor.sdk.Page<eu.tillor.sdk.generated.models.AttachmentWithRelations> page(Consumer<ListQuery> options, RequestOptions request) {
-        return ctx.page(Ops.O568, new String[] {}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.attachments.AttachmentsRequestBuilder(p, a), (b, c) -> b.get(rc -> c.accept(rc)), r -> r.getItems(), r -> r.getMeta(), ClientContext.query(new ListQuery(), options), request);
+        return ctx.page(Ops.O569, new String[] {}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.attachments.AttachmentsRequestBuilder(p, a), (b, c) -> b.get(rc -> c.accept(rc)), r -> r.getItems(), r -> r.getMeta(), ClientContext.query(new ListQuery(), options), request);
     }
 
     /**
@@ -371,7 +371,7 @@ public final class AttachmentsResource {
      * Lists the attachments the caller may read, with filtering, sorting, and pagination: inbox attachments need `inbox:read`, task attachments `tasks:read` and a visible task, comment attachments `comments:read`, meter reading pictures `meters:read`, event log attachments read access to the entry; an upload not linked to anything yet only its uploader.
      */
     public eu.tillor.sdk.PageIterable<eu.tillor.sdk.generated.models.AttachmentWithRelations> iterate(Consumer<ListQuery> options, RequestOptions request) {
-        return ctx.iterate(Ops.O568, new String[] {}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.attachments.AttachmentsRequestBuilder(p, a), (b, c) -> b.get(rc -> c.accept(rc)), r -> r.getItems(), r -> r.getMeta(), ClientContext.query(new ListQuery(), options), request);
+        return ctx.iterate(Ops.O569, new String[] {}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.attachments.AttachmentsRequestBuilder(p, a), (b, c) -> b.get(rc -> c.accept(rc)), r -> r.getItems(), r -> r.getMeta(), ClientContext.query(new ListQuery(), options), request);
     }
 
     /**
@@ -436,7 +436,7 @@ public final class AttachmentsResource {
      * Retrieves an attachment by its ID. Needs read access to what it belongs to, as for the list.
      */
     public eu.tillor.sdk.generated.models.AttachmentWithRelations get(String id, Consumer<GetQuery> options, RequestOptions request) {
-        return ctx.send(Ops.O569, new String[] {id}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.attachments.item.AttachmentItemRequestBuilder(p, a), (b, c) -> b.get(rc -> c.accept(rc)), ClientContext.query(new GetQuery(), options), request);
+        return ctx.send(Ops.O570, new String[] {id}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.attachments.item.AttachmentItemRequestBuilder(p, a), (b, c) -> b.get(rc -> c.accept(rc)), ClientContext.query(new GetQuery(), options), request);
     }
 
     /**
@@ -463,7 +463,7 @@ public final class AttachmentsResource {
      * Deletes an attachment that is not yet linked to a sent inbox message. A task's attachment needs `tasks:write` and a visible task; any other one its uploader or a super admin.
      */
     public eu.tillor.sdk.generated.models.Attachment delete(String id, RequestOptions request) {
-        return ctx.send(Ops.O570, new String[] {id}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.attachments.item.AttachmentItemRequestBuilder(p, a), (b, c) -> b.delete(rc -> c.accept(rc)), null, request);
+        return ctx.send(Ops.O571, new String[] {id}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.attachments.item.AttachmentItemRequestBuilder(p, a), (b, c) -> b.delete(rc -> c.accept(rc)), null, request);
     }
 
     /**
@@ -481,7 +481,7 @@ public final class AttachmentsResource {
      * Renames an attachment that is not linked to a sent inbox message or event log. A task's attachment needs `tasks:write` and a visible task; any other one its uploader or a super admin.
      */
     public eu.tillor.sdk.generated.models.Attachment update(String id, eu.tillor.sdk.generated.orgs.item.attachments.item.AttachmentPatchRequestBody body, RequestOptions request) {
-        return ctx.send(Ops.O571, new String[] {id}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.attachments.item.AttachmentItemRequestBuilder(p, a), (b, c) -> b.patch(body, rc -> c.accept(rc)), null, request);
+        return ctx.send(Ops.O572, new String[] {id}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.attachments.item.AttachmentItemRequestBuilder(p, a), (b, c) -> b.patch(body, rc -> c.accept(rc)), null, request);
     }
 
     /**
@@ -499,7 +499,7 @@ public final class AttachmentsResource {
      * Uploads a file as an orphan attachment. Pass purpose so inbox uploads require `inbox:write`, task uploads `tasks:write` and a visible task, meter reading pictures `meters:write`. Types a browser could render as markup or script are stored as `application/octet-stream`. With purpose `customField` (plus customFieldEntity and customFieldPath) the file is for a FILE custom field: the field's write access, type and size limits apply; save the returned id as the field's value, an upload no record holds is deleted after a day. Blobs are always encrypted at rest (AES-256-GCM).
      */
     public eu.tillor.sdk.generated.orgs.item.attachments.upload.UploadPostResponse upload(java.util.Map<String, ?> body, RequestOptions request) {
-        return ctx.send(Ops.O572, new String[] {}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.attachments.upload.UploadRequestBuilder(p, a), (b, c) -> b.post(ClientContext.multipart(body), rc -> c.accept(rc)), null, request);
+        return ctx.send(Ops.O573, new String[] {}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.attachments.upload.UploadRequestBuilder(p, a), (b, c) -> b.post(ClientContext.multipart(body), rc -> c.accept(rc)), null, request);
     }
 
     /**
@@ -517,7 +517,7 @@ public final class AttachmentsResource {
      * Adds an https link (a SharePoint or OneDrive file, any web page) as an orphan attachment, to pass in a task's or comment's attachmentIds. Only the URL is stored: Tillor never fetches it, so download and preview refuse it and readers open `linkUrl`. Purpose `task` needs `tasks:write` and a visible task. Without a name, the file name in the URL or else its host is used.
      */
     public eu.tillor.sdk.generated.orgs.item.attachments.link.LinkPostResponse createLink(eu.tillor.sdk.generated.orgs.item.attachments.link.LinkPostRequestBody body, RequestOptions request) {
-        return ctx.send(Ops.O573, new String[] {}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.attachments.link.LinkRequestBuilder(p, a), (b, c) -> b.post(body, rc -> c.accept(rc)), null, request);
+        return ctx.send(Ops.O574, new String[] {}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.attachments.link.LinkRequestBuilder(p, a), (b, c) -> b.post(body, rc -> c.accept(rc)), null, request);
     }
 
     /**
@@ -535,7 +535,7 @@ public final class AttachmentsResource {
      * Downloads an attachment. PDFs, raster images and mp4/webm videos keep their type; every other file is sent as `application/octet-stream`.
      */
     public java.io.InputStream download(String attachmentId, RequestOptions request) {
-        return ctx.send(Ops.O574, new String[] {attachmentId}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.attachments.item.download.DownloadRequestBuilder(p, a), (b, c) -> b.get(rc -> c.accept(rc)), null, request);
+        return ctx.send(Ops.O575, new String[] {attachmentId}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.attachments.item.download.DownloadRequestBuilder(p, a), (b, c) -> b.get(rc -> c.accept(rc)), null, request);
     }
 
     /**
@@ -553,7 +553,7 @@ public final class AttachmentsResource {
      * Returns a signed preview URL for the attachment. Open in a browser to view PDFs/images inline.
      */
     public String preview(String attachmentId, RequestOptions request) {
-        return ctx.send(Ops.O575, new String[] {attachmentId}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.attachments.item.preview.PreviewRequestBuilder(p, a), (b, c) -> b.get(rc -> c.accept(rc)), null, request);
+        return ctx.send(Ops.O576, new String[] {attachmentId}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.attachments.item.preview.PreviewRequestBuilder(p, a), (b, c) -> b.get(rc -> c.accept(rc)), null, request);
     }
 
     /**
@@ -571,7 +571,7 @@ public final class AttachmentsResource {
      * Returns how to show the attachment in a browser (image or PDF rendition). Starts PDF generation for office files and Outlook messages when the rendition is missing; poll while the status is `generating`.
      */
     public eu.tillor.sdk.generated.orgs.item.attachments.item.preview.PreviewPostResponse ensurePreview(String attachmentId, RequestOptions request) {
-        return ctx.send(Ops.O576, new String[] {attachmentId}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.attachments.item.preview.PreviewRequestBuilder(p, a), (b, c) -> b.post(rc -> c.accept(rc)), null, request);
+        return ctx.send(Ops.O577, new String[] {attachmentId}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.attachments.item.preview.PreviewRequestBuilder(p, a), (b, c) -> b.post(rc -> c.accept(rc)), null, request);
     }
 
     /**

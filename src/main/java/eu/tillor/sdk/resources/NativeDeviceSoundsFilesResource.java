@@ -20,7 +20,7 @@ public final class NativeDeviceSoundsFilesResource {
      * The uploaded clip for this organization. The name is a content hash, so a cached copy never has to be revalidated.
      */
     public java.io.InputStream get(String file, RequestOptions request) {
-        return ctx.send(Ops.O165, new String[] {file}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.nativedevicesounds.item.WithFileItemRequestBuilder(p, a), (b, c) -> b.get(rc -> c.accept(rc)), null, request);
+        return ctx.send(Ops.O166, new String[] {file}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.nativedevicesounds.item.WithFileItemRequestBuilder(p, a), (b, c) -> b.get(rc -> c.accept(rc)), null, request);
     }
 
     /**
