@@ -45,17 +45,17 @@ public final class InboxThreadsResource {
          */
         public java.util.List<Include> include;
         /**
-         * Accepts: string | string[] | null.
+         * Accepts: string | null | string[].
          * Build it with {@link eu.tillor.sdk.Filter}.
          */
         public eu.tillor.sdk.Filter externalThreadId;
         /**
-         * Accepts: string | string[] | null.
+         * Accepts: string | null | string[].
          * Build it with {@link eu.tillor.sdk.Filter}.
          */
         public eu.tillor.sdk.Filter customerId;
         /**
-         * Accepts: string | string[] | null.
+         * Accepts: string | null | string[].
          * Build it with {@link eu.tillor.sdk.Filter}.
          */
         public eu.tillor.sdk.Filter contactId;
@@ -84,47 +84,47 @@ public final class InboxThreadsResource {
          */
         public Boolean hasUnread;
         /**
-         * Accepts: {from, to} | null.
+         * Accepts: {from, to}.
          * Build it with {@link eu.tillor.sdk.Filter}.
          */
         public eu.tillor.sdk.Filter participantLastSeenAt;
         /**
-         * Accepts: {from, to} | null.
+         * Accepts: {from, to}.
          * Build it with {@link eu.tillor.sdk.Filter}.
          */
         public eu.tillor.sdk.Filter lastMessageAt;
         /**
-         * Accepts: {from, to} | null.
+         * Accepts: {from, to}.
          * Build it with {@link eu.tillor.sdk.Filter}.
          */
         public eu.tillor.sdk.Filter staffTypingExpiresAt;
         /**
-         * Accepts: {from, to} | null.
+         * Accepts: {from, to}.
          * Build it with {@link eu.tillor.sdk.Filter}.
          */
         public eu.tillor.sdk.Filter participantTypingExpiresAt;
         /**
-         * Accepts: {from, to} | null.
+         * Accepts: {from, to}.
          * Build it with {@link eu.tillor.sdk.Filter}.
          */
         public eu.tillor.sdk.Filter participantUnreadFollowupEmailSentAt;
         /**
-         * Accepts: {from, to} | null.
+         * Accepts: {from, to}.
          * Build it with {@link eu.tillor.sdk.Filter}.
          */
         public eu.tillor.sdk.Filter pinnedAt;
         /**
-         * Accepts: {from, to} | null.
+         * Accepts: {from, to}.
          * Build it with {@link eu.tillor.sdk.Filter}.
          */
         public eu.tillor.sdk.Filter aiAssistantPausedUntil;
         /**
-         * Accepts: {from, to} | null.
+         * Accepts: {from, to}.
          * Build it with {@link eu.tillor.sdk.Filter}.
          */
         public eu.tillor.sdk.Filter createdAt;
         /**
-         * Accepts: {from, to} | null.
+         * Accepts: {from, to}.
          * Build it with {@link eu.tillor.sdk.Filter}.
          */
         public eu.tillor.sdk.Filter updatedAt;

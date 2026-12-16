@@ -1,10 +1,8 @@
 package eu.tillor.sdk.generated.orgs.item.invoices.previewbundlelines;
 
 import com.microsoft.kiota.serialization.AdditionalDataHolder;
-import com.microsoft.kiota.serialization.ComposedTypeWrapper;
 import com.microsoft.kiota.serialization.Parsable;
 import com.microsoft.kiota.serialization.ParseNode;
-import com.microsoft.kiota.serialization.ParseNodeHelper;
 import com.microsoft.kiota.serialization.SerializationWriter;
 import java.util.HashMap;
 import java.util.Map;
@@ -38,7 +36,7 @@ public class PreviewBundleLinesPostRequestBody implements AdditionalDataHolder, 
     /**
      * The invoiceBillingAnchorEndDateIso property
      */
-    private PreviewBundleLinesPostRequestBodyInvoiceBillingAnchorEndDateIso invoiceBillingAnchorEndDateIso;
+    private String invoiceBillingAnchorEndDateIso;
     /**
      * The invoiceItemsForBillOnceContext property
      */
@@ -123,17 +121,17 @@ public class PreviewBundleLinesPostRequestBody implements AdditionalDataHolder, 
         deserializerMap.put("anchorProductId", (n) -> { this.setAnchorProductId(n.getStringValue()); });
         deserializerMap.put("customerId", (n) -> { this.setCustomerId(n.getStringValue()); });
         deserializerMap.put("existingAnchorSnapshots", (n) -> { this.setExistingAnchorSnapshots(n.getCollectionOfObjectValues(PreviewBundleLinesPostRequestBodyExistingAnchorSnapshots::createFromDiscriminatorValue)); });
-        deserializerMap.put("invoiceBillingAnchorEndDateIso", (n) -> { this.setInvoiceBillingAnchorEndDateIso(n.getObjectValue(PreviewBundleLinesPostRequestBodyInvoiceBillingAnchorEndDateIso::createFromDiscriminatorValue)); });
+        deserializerMap.put("invoiceBillingAnchorEndDateIso", (n) -> { this.setInvoiceBillingAnchorEndDateIso(n.getStringValue()); });
         deserializerMap.put("invoiceItemsForBillOnceContext", (n) -> { this.setInvoiceItemsForBillOnceContext(n.getCollectionOfObjectValues(PreviewBundleLinesPostRequestBodyInvoiceItemsForBillOnceContext::createFromDiscriminatorValue)); });
         deserializerMap.put("terrainId", (n) -> { this.setTerrainId(n.getStringValue()); });
         return deserializerMap;
     }
     /**
      * Gets the invoiceBillingAnchorEndDateIso property value. The invoiceBillingAnchorEndDateIso property
-     * @return a {@link PreviewBundleLinesPostRequestBodyInvoiceBillingAnchorEndDateIso}
+     * @return a {@link String}
      */
     @jakarta.annotation.Nullable
-    public PreviewBundleLinesPostRequestBodyInvoiceBillingAnchorEndDateIso getInvoiceBillingAnchorEndDateIso() {
+    public String getInvoiceBillingAnchorEndDateIso() {
         return this.invoiceBillingAnchorEndDateIso;
     }
     /**
@@ -163,7 +161,7 @@ public class PreviewBundleLinesPostRequestBody implements AdditionalDataHolder, 
         writer.writeStringValue("anchorProductId", this.getAnchorProductId());
         writer.writeStringValue("customerId", this.getCustomerId());
         writer.writeCollectionOfObjectValues("existingAnchorSnapshots", this.getExistingAnchorSnapshots());
-        writer.writeObjectValue("invoiceBillingAnchorEndDateIso", this.getInvoiceBillingAnchorEndDateIso());
+        writer.writeStringValue("invoiceBillingAnchorEndDateIso", this.getInvoiceBillingAnchorEndDateIso());
         writer.writeCollectionOfObjectValues("invoiceItemsForBillOnceContext", this.getInvoiceItemsForBillOnceContext());
         writer.writeStringValue("terrainId", this.getTerrainId());
         writer.writeAdditionalData(eu.tillor.sdk.internal.Json.nodeValues(this.getAdditionalData()));
@@ -214,7 +212,7 @@ public class PreviewBundleLinesPostRequestBody implements AdditionalDataHolder, 
      * Sets the invoiceBillingAnchorEndDateIso property value. The invoiceBillingAnchorEndDateIso property
      * @param value Value to set for the invoiceBillingAnchorEndDateIso property.
      */
-    public void setInvoiceBillingAnchorEndDateIso(@jakarta.annotation.Nullable final PreviewBundleLinesPostRequestBodyInvoiceBillingAnchorEndDateIso value) {
+    public void setInvoiceBillingAnchorEndDateIso(@jakarta.annotation.Nullable final String value) {
         this.invoiceBillingAnchorEndDateIso = value;
     }
     /**
@@ -230,88 +228,5 @@ public class PreviewBundleLinesPostRequestBody implements AdditionalDataHolder, 
      */
     public void setTerrainId(@jakarta.annotation.Nullable final String value) {
         this.terrainId = value;
-    }
-    /**
-     * Composed type wrapper for classes {@link PreviewBundleLinesPostRequestBodyInvoiceBillingAnchorEndDateIsoMember1}, {@link String}
-     */
-    @jakarta.annotation.Generated("com.microsoft.kiota")
-    public static class PreviewBundleLinesPostRequestBodyInvoiceBillingAnchorEndDateIso implements ComposedTypeWrapper, Parsable {
-        /**
-         * Composed type representation for type {@link PreviewBundleLinesPostRequestBodyInvoiceBillingAnchorEndDateIsoMember1}
-         */
-        private PreviewBundleLinesPostRequestBodyInvoiceBillingAnchorEndDateIsoMember1 previewBundleLinesPostRequestBodyInvoiceBillingAnchorEndDateIsoMember1;
-        /**
-         * Composed type representation for type {@link String}
-         */
-        private String string;
-        /**
-         * Creates a new instance of the appropriate class based on discriminator value
-         * @param parseNode The parse node to use to read the discriminator value and create the object
-         * @return a {@link PreviewBundleLinesPostRequestBodyInvoiceBillingAnchorEndDateIso}
-         */
-        @jakarta.annotation.Nonnull
-        public static PreviewBundleLinesPostRequestBodyInvoiceBillingAnchorEndDateIso createFromDiscriminatorValue(@jakarta.annotation.Nonnull final ParseNode parseNode) {
-            Objects.requireNonNull(parseNode);
-            final PreviewBundleLinesPostRequestBodyInvoiceBillingAnchorEndDateIso result = new PreviewBundleLinesPostRequestBodyInvoiceBillingAnchorEndDateIso();
-            if (parseNode.getStringValue() != null) {
-                result.setString(parseNode.getStringValue());
-            } else {
-                result.setPreviewBundleLinesPostRequestBodyInvoiceBillingAnchorEndDateIsoMember1(new PreviewBundleLinesPostRequestBodyInvoiceBillingAnchorEndDateIsoMember1());
-            }
-            return result;
-        }
-        /**
-         * The deserialization information for the current model
-         * @return a {@link Map<String, java.util.function.Consumer<ParseNode>>}
-         */
-        @jakarta.annotation.Nonnull
-        public Map<String, java.util.function.Consumer<ParseNode>> getFieldDeserializers() {
-            if (this.getPreviewBundleLinesPostRequestBodyInvoiceBillingAnchorEndDateIsoMember1() != null) {
-                return ParseNodeHelper.mergeDeserializersForIntersectionWrapper(this.getPreviewBundleLinesPostRequestBodyInvoiceBillingAnchorEndDateIsoMember1());
-            }
-            return new HashMap<String, java.util.function.Consumer<ParseNode>>();
-        }
-        /**
-         * Gets the previewBundleLinesPostRequestBody_invoiceBillingAnchorEndDateIsoMember1 property value. Composed type representation for type {@link PreviewBundleLinesPostRequestBodyInvoiceBillingAnchorEndDateIsoMember1}
-         * @return a {@link PreviewBundleLinesPostRequestBodyInvoiceBillingAnchorEndDateIsoMember1}
-         */
-        @jakarta.annotation.Nullable
-        public PreviewBundleLinesPostRequestBodyInvoiceBillingAnchorEndDateIsoMember1 getPreviewBundleLinesPostRequestBodyInvoiceBillingAnchorEndDateIsoMember1() {
-            return this.previewBundleLinesPostRequestBodyInvoiceBillingAnchorEndDateIsoMember1;
-        }
-        /**
-         * Gets the string property value. Composed type representation for type {@link String}
-         * @return a {@link String}
-         */
-        @jakarta.annotation.Nullable
-        public String getString() {
-            return this.string;
-        }
-        /**
-         * Serializes information the current object
-         * @param writer Serialization writer to use to serialize this model
-         */
-        public void serialize(@jakarta.annotation.Nonnull final SerializationWriter writer) {
-            Objects.requireNonNull(writer);
-            if (this.getString() != null) {
-                writer.writeStringValue(null, this.getString());
-            } else {
-                writer.writeObjectValue(null, this.getPreviewBundleLinesPostRequestBodyInvoiceBillingAnchorEndDateIsoMember1());
-            }
-        }
-        /**
-         * Sets the previewBundleLinesPostRequestBody_invoiceBillingAnchorEndDateIsoMember1 property value. Composed type representation for type {@link PreviewBundleLinesPostRequestBodyInvoiceBillingAnchorEndDateIsoMember1}
-         * @param value Value to set for the previewBundleLinesPostRequestBody_invoiceBillingAnchorEndDateIsoMember1 property.
-         */
-        public void setPreviewBundleLinesPostRequestBodyInvoiceBillingAnchorEndDateIsoMember1(@jakarta.annotation.Nullable final PreviewBundleLinesPostRequestBodyInvoiceBillingAnchorEndDateIsoMember1 value) {
-            this.previewBundleLinesPostRequestBodyInvoiceBillingAnchorEndDateIsoMember1 = value;
-        }
-        /**
-         * Sets the string property value. Composed type representation for type {@link String}
-         * @param value Value to set for the string property.
-         */
-        public void setString(@jakarta.annotation.Nullable final String value) {
-            this.string = value;
-        }
     }
 }

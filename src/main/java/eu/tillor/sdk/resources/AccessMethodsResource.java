@@ -45,12 +45,12 @@ public final class AccessMethodsResource {
          */
         public java.util.List<Include> include;
         /**
-         * Accepts: string | string[] | null.
+         * Accepts: string | null | string[].
          * Build it with {@link eu.tillor.sdk.Filter}.
          */
         public eu.tillor.sdk.Filter reservationId;
         /**
-         * Accepts: string | string[] | null.
+         * Accepts: string | null | string[].
          * Build it with {@link eu.tillor.sdk.Filter}.
          */
         public eu.tillor.sdk.Filter lastAccessLogEntryId;
@@ -73,32 +73,32 @@ public final class AccessMethodsResource {
          */
         public Boolean autoConvertToLpr;
         /**
-         * Accepts: {from, to} | null.
+         * Accepts: {from, to}.
          * Build it with {@link eu.tillor.sdk.Filter}.
          */
         public eu.tillor.sdk.Filter periodFrom;
         /**
-         * Accepts: {from, to} | null.
+         * Accepts: {from, to}.
          * Build it with {@link eu.tillor.sdk.Filter}.
          */
         public eu.tillor.sdk.Filter periodTo;
         /**
-         * Accepts: {from, to} | null.
+         * Accepts: {from, to}.
          * Build it with {@link eu.tillor.sdk.Filter}.
          */
         public eu.tillor.sdk.Filter lastSyncedAt;
         /**
-         * Accepts: {from, to} | null.
+         * Accepts: {from, to}.
          * Build it with {@link eu.tillor.sdk.Filter}.
          */
         public eu.tillor.sdk.Filter lastAccessLogAt;
         /**
-         * Accepts: {from, to} | null.
+         * Accepts: {from, to}.
          * Build it with {@link eu.tillor.sdk.Filter}.
          */
         public eu.tillor.sdk.Filter createdAt;
         /**
-         * Accepts: {from, to} | null.
+         * Accepts: {from, to}.
          * Build it with {@link eu.tillor.sdk.Filter}.
          */
         public eu.tillor.sdk.Filter updatedAt;

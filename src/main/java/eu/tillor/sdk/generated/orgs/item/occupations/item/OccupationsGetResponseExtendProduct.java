@@ -1,10 +1,8 @@
 package eu.tillor.sdk.generated.orgs.item.occupations.item;
 
 import com.microsoft.kiota.serialization.AdditionalDataHolder;
-import com.microsoft.kiota.serialization.ComposedTypeWrapper;
 import com.microsoft.kiota.serialization.Parsable;
 import com.microsoft.kiota.serialization.ParseNode;
-import com.microsoft.kiota.serialization.ParseNodeHelper;
 import com.microsoft.kiota.serialization.SerializationWriter;
 import com.microsoft.kiota.serialization.UntypedNode;
 import java.time.OffsetDateTime;
@@ -361,81 +359,5 @@ public class OccupationsGetResponseExtendProduct implements AdditionalDataHolder
      */
     public void setUpdatedAt(@jakarta.annotation.Nullable final OffsetDateTime value) {
         this.updatedAt = value;
-    }
-    /**
-     * Composed type wrapper for classes {@link OccupationsGetResponseExtendProductMetadataMember1}, {@link OccupationsGetResponseExtendProductMetadataMember2}
-     */
-    @jakarta.annotation.Generated("com.microsoft.kiota")
-    public static class OccupationsGetResponseExtendProductMetadata implements ComposedTypeWrapper, Parsable {
-        /**
-         * Composed type representation for type {@link OccupationsGetResponseExtendProductMetadataMember1}
-         */
-        private OccupationsGetResponseExtendProductMetadataMember1 occupationsGetResponseExtendProductMetadataMember1;
-        /**
-         * Composed type representation for type {@link OccupationsGetResponseExtendProductMetadataMember2}
-         */
-        private OccupationsGetResponseExtendProductMetadataMember2 occupationsGetResponseExtendProductMetadataMember2;
-        /**
-         * Creates a new instance of the appropriate class based on discriminator value
-         * @param parseNode The parse node to use to read the discriminator value and create the object
-         * @return a {@link OccupationsGetResponseExtendProductMetadata}
-         */
-        @jakarta.annotation.Nonnull
-        public static OccupationsGetResponseExtendProductMetadata createFromDiscriminatorValue(@jakarta.annotation.Nonnull final ParseNode parseNode) {
-            Objects.requireNonNull(parseNode);
-            final OccupationsGetResponseExtendProductMetadata result = new OccupationsGetResponseExtendProductMetadata();
-            result.setOccupationsGetResponseExtendProductMetadataMember1(new OccupationsGetResponseExtendProductMetadataMember1());
-            result.setOccupationsGetResponseExtendProductMetadataMember2(new OccupationsGetResponseExtendProductMetadataMember2());
-            return result;
-        }
-        /**
-         * The deserialization information for the current model
-         * @return a {@link Map<String, java.util.function.Consumer<ParseNode>>}
-         */
-        @jakarta.annotation.Nonnull
-        public Map<String, java.util.function.Consumer<ParseNode>> getFieldDeserializers() {
-            if (this.getOccupationsGetResponseExtendProductMetadataMember1() != null || this.getOccupationsGetResponseExtendProductMetadataMember2() != null) {
-                return ParseNodeHelper.mergeDeserializersForIntersectionWrapper(this.getOccupationsGetResponseExtendProductMetadataMember1(), this.getOccupationsGetResponseExtendProductMetadataMember2());
-            }
-            return new HashMap<String, java.util.function.Consumer<ParseNode>>();
-        }
-        /**
-         * Gets the OccupationsGetResponse_extendProduct_metadataMember1 property value. Composed type representation for type {@link OccupationsGetResponseExtendProductMetadataMember1}
-         * @return a {@link OccupationsGetResponseExtendProductMetadataMember1}
-         */
-        @jakarta.annotation.Nullable
-        public OccupationsGetResponseExtendProductMetadataMember1 getOccupationsGetResponseExtendProductMetadataMember1() {
-            return this.occupationsGetResponseExtendProductMetadataMember1;
-        }
-        /**
-         * Gets the OccupationsGetResponse_extendProduct_metadataMember2 property value. Composed type representation for type {@link OccupationsGetResponseExtendProductMetadataMember2}
-         * @return a {@link OccupationsGetResponseExtendProductMetadataMember2}
-         */
-        @jakarta.annotation.Nullable
-        public OccupationsGetResponseExtendProductMetadataMember2 getOccupationsGetResponseExtendProductMetadataMember2() {
-            return this.occupationsGetResponseExtendProductMetadataMember2;
-        }
-        /**
-         * Serializes information the current object
-         * @param writer Serialization writer to use to serialize this model
-         */
-        public void serialize(@jakarta.annotation.Nonnull final SerializationWriter writer) {
-            Objects.requireNonNull(writer);
-            writer.writeObjectValue(null, this.getOccupationsGetResponseExtendProductMetadataMember1(), this.getOccupationsGetResponseExtendProductMetadataMember2());
-        }
-        /**
-         * Sets the OccupationsGetResponse_extendProduct_metadataMember1 property value. Composed type representation for type {@link OccupationsGetResponseExtendProductMetadataMember1}
-         * @param value Value to set for the OccupationsGetResponse_extendProduct_metadataMember1 property.
-         */
-        public void setOccupationsGetResponseExtendProductMetadataMember1(@jakarta.annotation.Nullable final OccupationsGetResponseExtendProductMetadataMember1 value) {
-            this.occupationsGetResponseExtendProductMetadataMember1 = value;
-        }
-        /**
-         * Sets the OccupationsGetResponse_extendProduct_metadataMember2 property value. Composed type representation for type {@link OccupationsGetResponseExtendProductMetadataMember2}
-         * @param value Value to set for the OccupationsGetResponse_extendProduct_metadataMember2 property.
-         */
-        public void setOccupationsGetResponseExtendProductMetadataMember2(@jakarta.annotation.Nullable final OccupationsGetResponseExtendProductMetadataMember2 value) {
-            this.occupationsGetResponseExtendProductMetadataMember2 = value;
-        }
     }
 }

@@ -1,10 +1,8 @@
 package eu.tillor.sdk.generated.orgs.item.reservations.item;
 
 import com.microsoft.kiota.serialization.AdditionalDataHolder;
-import com.microsoft.kiota.serialization.ComposedTypeWrapper;
 import com.microsoft.kiota.serialization.Parsable;
 import com.microsoft.kiota.serialization.ParseNode;
-import com.microsoft.kiota.serialization.ParseNodeHelper;
 import com.microsoft.kiota.serialization.SerializationWriter;
 import java.time.OffsetDateTime;
 import java.util.HashMap;
@@ -27,7 +25,7 @@ public class PutRequestBody implements AdditionalDataHolder, Parsable {
     /**
      * The checkOut property
      */
-    private PutRequestBodyCheckOut checkOut;
+    private OffsetDateTime checkOut;
     /**
      * The customer property
      */
@@ -120,10 +118,10 @@ public class PutRequestBody implements AdditionalDataHolder, Parsable {
     }
     /**
      * Gets the checkOut property value. The checkOut property
-     * @return a {@link PutRequestBodyCheckOut}
+     * @return a {@link OffsetDateTime}
      */
     @jakarta.annotation.Nullable
-    public PutRequestBodyCheckOut getCheckOut() {
+    public OffsetDateTime getCheckOut() {
         return this.checkOut;
     }
     /**
@@ -159,7 +157,7 @@ public class PutRequestBody implements AdditionalDataHolder, Parsable {
         final HashMap<String, java.util.function.Consumer<ParseNode>> deserializerMap = new HashMap<String, java.util.function.Consumer<ParseNode>>(15);
         deserializerMap.put("allowOnlinePayments", (n) -> { this.setAllowOnlinePayments(n.getBooleanValue()); });
         deserializerMap.put("checkIn", (n) -> { this.setCheckIn(n.getOffsetDateTimeValue()); });
-        deserializerMap.put("checkOut", (n) -> { this.setCheckOut(n.getObjectValue(PutRequestBodyCheckOut::createFromDiscriminatorValue)); });
+        deserializerMap.put("checkOut", (n) -> { this.setCheckOut(n.getOffsetDateTimeValue()); });
         deserializerMap.put("customFields", (n) -> { this.setCustomFields(n.getObjectValue(PutRequestBodyCustomFields::createFromDiscriminatorValue)); });
         deserializerMap.put("customer", (n) -> { this.setCustomer(n.getObjectValue(PutRequestBodyCustomer::createFromDiscriminatorValue)); });
         deserializerMap.put("customerId", (n) -> { this.setCustomerId(n.getStringValue()); });
@@ -254,7 +252,7 @@ public class PutRequestBody implements AdditionalDataHolder, Parsable {
         Objects.requireNonNull(writer);
         writer.writeBooleanValue("allowOnlinePayments", this.getAllowOnlinePayments());
         writer.writeOffsetDateTimeValue("checkIn", this.getCheckIn());
-        writer.writeObjectValue("checkOut", this.getCheckOut());
+        writer.writeOffsetDateTimeValue("checkOut", this.getCheckOut());
         writer.writeObjectValue("customer", this.getCustomer());
         writer.writeStringValue("customerId", this.getCustomerId());
         writer.writeObjectValue("customFields", this.getCustomFields());
@@ -294,7 +292,7 @@ public class PutRequestBody implements AdditionalDataHolder, Parsable {
      * Sets the checkOut property value. The checkOut property
      * @param value Value to set for the checkOut property.
      */
-    public void setCheckOut(@jakarta.annotation.Nullable final PutRequestBodyCheckOut value) {
+    public void setCheckOut(@jakarta.annotation.Nullable final OffsetDateTime value) {
         this.checkOut = value;
     }
     /**
@@ -380,88 +378,5 @@ public class PutRequestBody implements AdditionalDataHolder, Parsable {
      */
     public void setSendConfirmationEmails(@jakarta.annotation.Nullable final Boolean value) {
         this.sendConfirmationEmails = value;
-    }
-    /**
-     * Composed type wrapper for classes {@link OffsetDateTime}, {@link PutRequestBodyCheckOutMember1}
-     */
-    @jakarta.annotation.Generated("com.microsoft.kiota")
-    public static class PutRequestBodyCheckOut implements ComposedTypeWrapper, Parsable {
-        /**
-         * Composed type representation for type {@link OffsetDateTime}
-         */
-        private OffsetDateTime dateTimeOffset;
-        /**
-         * Composed type representation for type {@link PutRequestBodyCheckOutMember1}
-         */
-        private PutRequestBodyCheckOutMember1 putRequestBodyCheckOutMember1;
-        /**
-         * Creates a new instance of the appropriate class based on discriminator value
-         * @param parseNode The parse node to use to read the discriminator value and create the object
-         * @return a {@link PutRequestBodyCheckOut}
-         */
-        @jakarta.annotation.Nonnull
-        public static PutRequestBodyCheckOut createFromDiscriminatorValue(@jakarta.annotation.Nonnull final ParseNode parseNode) {
-            Objects.requireNonNull(parseNode);
-            final PutRequestBodyCheckOut result = new PutRequestBodyCheckOut();
-            if (parseNode.getOffsetDateTimeValue() != null) {
-                result.setDateTimeOffset(parseNode.getOffsetDateTimeValue());
-            } else {
-                result.setPutRequestBodyCheckOutMember1(new PutRequestBodyCheckOutMember1());
-            }
-            return result;
-        }
-        /**
-         * Gets the DateTimeOffset property value. Composed type representation for type {@link OffsetDateTime}
-         * @return a {@link OffsetDateTime}
-         */
-        @jakarta.annotation.Nullable
-        public OffsetDateTime getDateTimeOffset() {
-            return this.dateTimeOffset;
-        }
-        /**
-         * The deserialization information for the current model
-         * @return a {@link Map<String, java.util.function.Consumer<ParseNode>>}
-         */
-        @jakarta.annotation.Nonnull
-        public Map<String, java.util.function.Consumer<ParseNode>> getFieldDeserializers() {
-            if (this.getPutRequestBodyCheckOutMember1() != null) {
-                return ParseNodeHelper.mergeDeserializersForIntersectionWrapper(this.getPutRequestBodyCheckOutMember1());
-            }
-            return new HashMap<String, java.util.function.Consumer<ParseNode>>();
-        }
-        /**
-         * Gets the PutRequestBody_checkOutMember1 property value. Composed type representation for type {@link PutRequestBodyCheckOutMember1}
-         * @return a {@link PutRequestBodyCheckOutMember1}
-         */
-        @jakarta.annotation.Nullable
-        public PutRequestBodyCheckOutMember1 getPutRequestBodyCheckOutMember1() {
-            return this.putRequestBodyCheckOutMember1;
-        }
-        /**
-         * Serializes information the current object
-         * @param writer Serialization writer to use to serialize this model
-         */
-        public void serialize(@jakarta.annotation.Nonnull final SerializationWriter writer) {
-            Objects.requireNonNull(writer);
-            if (this.getDateTimeOffset() != null) {
-                writer.writeOffsetDateTimeValue(null, this.getDateTimeOffset());
-            } else {
-                writer.writeObjectValue(null, this.getPutRequestBodyCheckOutMember1());
-            }
-        }
-        /**
-         * Sets the DateTimeOffset property value. Composed type representation for type {@link OffsetDateTime}
-         * @param value Value to set for the DateTimeOffset property.
-         */
-        public void setDateTimeOffset(@jakarta.annotation.Nullable final OffsetDateTime value) {
-            this.dateTimeOffset = value;
-        }
-        /**
-         * Sets the PutRequestBody_checkOutMember1 property value. Composed type representation for type {@link PutRequestBodyCheckOutMember1}
-         * @param value Value to set for the PutRequestBody_checkOutMember1 property.
-         */
-        public void setPutRequestBodyCheckOutMember1(@jakarta.annotation.Nullable final PutRequestBodyCheckOutMember1 value) {
-            this.putRequestBodyCheckOutMember1 = value;
-        }
     }
 }

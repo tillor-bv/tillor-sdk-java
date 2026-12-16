@@ -45,7 +45,7 @@ public final class PaymentGroupsResource {
          */
         public java.util.List<Include> include;
         /**
-         * Accepts: string | string[] | null.
+         * Accepts: string | null | string[].
          * Build it with {@link eu.tillor.sdk.Filter}.
          */
         public eu.tillor.sdk.Filter invoiceId;
@@ -55,17 +55,17 @@ public final class PaymentGroupsResource {
          */
         public eu.tillor.sdk.Filter status;
         /**
-         * Accepts: {from, to} | null.
+         * Accepts: {from, to}.
          * Build it with {@link eu.tillor.sdk.Filter}.
          */
         public eu.tillor.sdk.Filter assignedAt;
         /**
-         * Accepts: {from, to} | null.
+         * Accepts: {from, to}.
          * Build it with {@link eu.tillor.sdk.Filter}.
          */
         public eu.tillor.sdk.Filter createdAt;
         /**
-         * Accepts: {from, to} | null.
+         * Accepts: {from, to}.
          * Build it with {@link eu.tillor.sdk.Filter}.
          */
         public eu.tillor.sdk.Filter updatedAt;

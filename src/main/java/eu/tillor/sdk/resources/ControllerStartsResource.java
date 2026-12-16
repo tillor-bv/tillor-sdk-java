@@ -35,7 +35,7 @@ public final class ControllerStartsResource {
          */
         public SortDir sortDir;
         /**
-         * Accepts: {from, to} | null.
+         * Accepts: {from, to}.
          * Build it with {@link eu.tillor.sdk.Filter}.
          */
         public eu.tillor.sdk.Filter occurredAt;

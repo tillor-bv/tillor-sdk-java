@@ -40,27 +40,27 @@ public final class MandateAgreementsResource {
          */
         public java.util.List<Include> include;
         /**
-         * Accepts: string | string[] | null.
+         * Accepts: string | null | string[].
          * Build it with {@link eu.tillor.sdk.Filter}.
          */
         public eu.tillor.sdk.Filter signedDocumentId;
         /**
-         * Accepts: string | string[] | null.
+         * Accepts: string | null | string[].
          * Build it with {@link eu.tillor.sdk.Filter}.
          */
         public eu.tillor.sdk.Filter mandateId;
         /**
-         * Accepts: string | string[] | null.
+         * Accepts: string | null | string[].
          * Build it with {@link eu.tillor.sdk.Filter}.
          */
         public eu.tillor.sdk.Filter setupPaymentId;
         /**
-         * Accepts: string | string[] | null.
+         * Accepts: string | null | string[].
          * Build it with {@link eu.tillor.sdk.Filter}.
          */
         public eu.tillor.sdk.Filter createdById;
         /**
-         * Accepts: string | string[] | null.
+         * Accepts: string | null | string[].
          * Build it with {@link eu.tillor.sdk.Filter}.
          */
         public eu.tillor.sdk.Filter signedOnDeviceById;
@@ -79,42 +79,42 @@ public final class MandateAgreementsResource {
          */
         public Boolean useForUtilityBills;
         /**
-         * Accepts: {from, to} | null.
+         * Accepts: {from, to}.
          * Build it with {@link eu.tillor.sdk.Filter}.
          */
         public eu.tillor.sdk.Filter expiresAt;
         /**
-         * Accepts: {from, to} | null.
+         * Accepts: {from, to}.
          * Build it with {@link eu.tillor.sdk.Filter}.
          */
         public eu.tillor.sdk.Filter signedAt;
         /**
-         * Accepts: {from, to} | null.
+         * Accepts: {from, to}.
          * Build it with {@link eu.tillor.sdk.Filter}.
          */
         public eu.tillor.sdk.Filter codeSentAt;
         /**
-         * Accepts: {from, to} | null.
+         * Accepts: {from, to}.
          * Build it with {@link eu.tillor.sdk.Filter}.
          */
         public eu.tillor.sdk.Filter halfwayReminderSentAt;
         /**
-         * Accepts: {from, to} | null.
+         * Accepts: {from, to}.
          * Build it with {@link eu.tillor.sdk.Filter}.
          */
         public eu.tillor.sdk.Filter twoDayReminderSentAt;
         /**
-         * Accepts: {from, to} | null.
+         * Accepts: {from, to}.
          * Build it with {@link eu.tillor.sdk.Filter}.
          */
         public eu.tillor.sdk.Filter expiryDayReminderSentAt;
         /**
-         * Accepts: {from, to} | null.
+         * Accepts: {from, to}.
          * Build it with {@link eu.tillor.sdk.Filter}.
          */
         public eu.tillor.sdk.Filter createdAt;
         /**
-         * Accepts: {from, to} | null.
+         * Accepts: {from, to}.
          * Build it with {@link eu.tillor.sdk.Filter}.
          */
         public eu.tillor.sdk.Filter updatedAt;

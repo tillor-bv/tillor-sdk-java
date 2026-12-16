@@ -1,10 +1,8 @@
 package eu.tillor.sdk.generated.orgs.item.payments.item.invoice;
 
 import com.microsoft.kiota.serialization.AdditionalDataHolder;
-import com.microsoft.kiota.serialization.ComposedTypeWrapper;
 import com.microsoft.kiota.serialization.Parsable;
 import com.microsoft.kiota.serialization.ParseNode;
-import com.microsoft.kiota.serialization.ParseNodeHelper;
 import com.microsoft.kiota.serialization.SerializationWriter;
 import java.util.HashMap;
 import java.util.Map;
@@ -22,7 +20,7 @@ public class InvoicePatchRequestBody implements AdditionalDataHolder, Parsable {
     /**
      * The invoiceId property
      */
-    private InvoicePatchRequestBodyInvoiceId invoiceId;
+    private String invoiceId;
     /**
      * Instantiates a new {@link InvoicePatchRequestBody} and sets the default values.
      */
@@ -55,7 +53,7 @@ public class InvoicePatchRequestBody implements AdditionalDataHolder, Parsable {
     public Map<String, java.util.function.Consumer<ParseNode>> getFieldDeserializers() {
         final HashMap<String, java.util.function.Consumer<ParseNode>> deserializerMap = new HashMap<String, java.util.function.Consumer<ParseNode>>(2);
         deserializerMap.put("force", (n) -> { this.setForce(n.getBooleanValue()); });
-        deserializerMap.put("invoiceId", (n) -> { this.setInvoiceId(n.getObjectValue(InvoicePatchRequestBodyInvoiceId::createFromDiscriminatorValue)); });
+        deserializerMap.put("invoiceId", (n) -> { this.setInvoiceId(n.getStringValue()); });
         return deserializerMap;
     }
     /**
@@ -68,10 +66,10 @@ public class InvoicePatchRequestBody implements AdditionalDataHolder, Parsable {
     }
     /**
      * Gets the invoiceId property value. The invoiceId property
-     * @return a {@link InvoicePatchRequestBodyInvoiceId}
+     * @return a {@link String}
      */
     @jakarta.annotation.Nullable
-    public InvoicePatchRequestBodyInvoiceId getInvoiceId() {
+    public String getInvoiceId() {
         return this.invoiceId;
     }
     /**
@@ -81,7 +79,7 @@ public class InvoicePatchRequestBody implements AdditionalDataHolder, Parsable {
     public void serialize(@jakarta.annotation.Nonnull final SerializationWriter writer) {
         Objects.requireNonNull(writer);
         writer.writeBooleanValue("force", this.getForce());
-        writer.writeObjectValue("invoiceId", this.getInvoiceId());
+        writer.writeStringValue("invoiceId", this.getInvoiceId());
         writer.writeAdditionalData(eu.tillor.sdk.internal.Json.nodeValues(this.getAdditionalData()));
     }
     /**
@@ -102,90 +100,7 @@ public class InvoicePatchRequestBody implements AdditionalDataHolder, Parsable {
      * Sets the invoiceId property value. The invoiceId property
      * @param value Value to set for the invoiceId property.
      */
-    public void setInvoiceId(@jakarta.annotation.Nullable final InvoicePatchRequestBodyInvoiceId value) {
+    public void setInvoiceId(@jakarta.annotation.Nullable final String value) {
         this.invoiceId = value;
-    }
-    /**
-     * Composed type wrapper for classes {@link InvoicePatchRequestBodyInvoiceIdMember1}, {@link String}
-     */
-    @jakarta.annotation.Generated("com.microsoft.kiota")
-    public static class InvoicePatchRequestBodyInvoiceId implements ComposedTypeWrapper, Parsable {
-        /**
-         * Composed type representation for type {@link InvoicePatchRequestBodyInvoiceIdMember1}
-         */
-        private InvoicePatchRequestBodyInvoiceIdMember1 invoicePatchRequestBodyInvoiceIdMember1;
-        /**
-         * Composed type representation for type {@link String}
-         */
-        private String string;
-        /**
-         * Creates a new instance of the appropriate class based on discriminator value
-         * @param parseNode The parse node to use to read the discriminator value and create the object
-         * @return a {@link InvoicePatchRequestBodyInvoiceId}
-         */
-        @jakarta.annotation.Nonnull
-        public static InvoicePatchRequestBodyInvoiceId createFromDiscriminatorValue(@jakarta.annotation.Nonnull final ParseNode parseNode) {
-            Objects.requireNonNull(parseNode);
-            final InvoicePatchRequestBodyInvoiceId result = new InvoicePatchRequestBodyInvoiceId();
-            if (parseNode.getStringValue() != null) {
-                result.setString(parseNode.getStringValue());
-            } else {
-                result.setInvoicePatchRequestBodyInvoiceIdMember1(new InvoicePatchRequestBodyInvoiceIdMember1());
-            }
-            return result;
-        }
-        /**
-         * The deserialization information for the current model
-         * @return a {@link Map<String, java.util.function.Consumer<ParseNode>>}
-         */
-        @jakarta.annotation.Nonnull
-        public Map<String, java.util.function.Consumer<ParseNode>> getFieldDeserializers() {
-            if (this.getInvoicePatchRequestBodyInvoiceIdMember1() != null) {
-                return ParseNodeHelper.mergeDeserializersForIntersectionWrapper(this.getInvoicePatchRequestBodyInvoiceIdMember1());
-            }
-            return new HashMap<String, java.util.function.Consumer<ParseNode>>();
-        }
-        /**
-         * Gets the invoicePatchRequestBody_invoiceIdMember1 property value. Composed type representation for type {@link InvoicePatchRequestBodyInvoiceIdMember1}
-         * @return a {@link InvoicePatchRequestBodyInvoiceIdMember1}
-         */
-        @jakarta.annotation.Nullable
-        public InvoicePatchRequestBodyInvoiceIdMember1 getInvoicePatchRequestBodyInvoiceIdMember1() {
-            return this.invoicePatchRequestBodyInvoiceIdMember1;
-        }
-        /**
-         * Gets the string property value. Composed type representation for type {@link String}
-         * @return a {@link String}
-         */
-        @jakarta.annotation.Nullable
-        public String getString() {
-            return this.string;
-        }
-        /**
-         * Serializes information the current object
-         * @param writer Serialization writer to use to serialize this model
-         */
-        public void serialize(@jakarta.annotation.Nonnull final SerializationWriter writer) {
-            Objects.requireNonNull(writer);
-            if (this.getString() != null) {
-                writer.writeStringValue(null, this.getString());
-            } else {
-                writer.writeObjectValue(null, this.getInvoicePatchRequestBodyInvoiceIdMember1());
-            }
-        }
-        /**
-         * Sets the invoicePatchRequestBody_invoiceIdMember1 property value. Composed type representation for type {@link InvoicePatchRequestBodyInvoiceIdMember1}
-         * @param value Value to set for the invoicePatchRequestBody_invoiceIdMember1 property.
-         */
-        public void setInvoicePatchRequestBodyInvoiceIdMember1(@jakarta.annotation.Nullable final InvoicePatchRequestBodyInvoiceIdMember1 value) {
-            this.invoicePatchRequestBodyInvoiceIdMember1 = value;
-        }
-        /**
-         * Sets the string property value. Composed type representation for type {@link String}
-         * @param value Value to set for the string property.
-         */
-        public void setString(@jakarta.annotation.Nullable final String value) {
-            this.string = value;
-        }
     }
 }

@@ -40,22 +40,22 @@ public final class AccessOperationsResource {
          */
         public java.util.List<Include> include;
         /**
-         * Accepts: string | string[] | null.
+         * Accepts: string | null | string[].
          * Build it with {@link eu.tillor.sdk.Filter}.
          */
         public eu.tillor.sdk.Filter accessControllerId;
         /**
-         * Accepts: string | string[] | null.
+         * Accepts: string | null | string[].
          * Build it with {@link eu.tillor.sdk.Filter}.
          */
         public eu.tillor.sdk.Filter accessMethodId;
         /**
-         * Accepts: string | string[] | null.
+         * Accepts: string | null | string[].
          * Build it with {@link eu.tillor.sdk.Filter}.
          */
         public eu.tillor.sdk.Filter targetCustomerId;
         /**
-         * Accepts: string | string[] | null.
+         * Accepts: string | null | string[].
          * Build it with {@link eu.tillor.sdk.Filter}.
          */
         public eu.tillor.sdk.Filter triggeredById;
@@ -75,32 +75,32 @@ public final class AccessOperationsResource {
          */
         public eu.tillor.sdk.Filter targetAccessMethodType;
         /**
-         * Accepts: {from, to} | null.
+         * Accepts: {from, to}.
          * Build it with {@link eu.tillor.sdk.Filter}.
          */
         public eu.tillor.sdk.Filter targetPeriodFrom;
         /**
-         * Accepts: {from, to} | null.
+         * Accepts: {from, to}.
          * Build it with {@link eu.tillor.sdk.Filter}.
          */
         public eu.tillor.sdk.Filter targetPeriodTo;
         /**
-         * Accepts: {from, to} | null.
+         * Accepts: {from, to}.
          * Build it with {@link eu.tillor.sdk.Filter}.
          */
         public eu.tillor.sdk.Filter claimedAt;
         /**
-         * Accepts: {from, to} | null.
+         * Accepts: {from, to}.
          * Build it with {@link eu.tillor.sdk.Filter}.
          */
         public eu.tillor.sdk.Filter executedAt;
         /**
-         * Accepts: {from, to} | null.
+         * Accepts: {from, to}.
          * Build it with {@link eu.tillor.sdk.Filter}.
          */
         public eu.tillor.sdk.Filter createdAt;
         /**
-         * Accepts: {from, to} | null.
+         * Accepts: {from, to}.
          * Build it with {@link eu.tillor.sdk.Filter}.
          */
         public eu.tillor.sdk.Filter updatedAt;

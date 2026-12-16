@@ -1,10 +1,8 @@
 package eu.tillor.sdk.generated.orgs.item.nfctags.physicalcheck;
 
 import com.microsoft.kiota.serialization.AdditionalDataHolder;
-import com.microsoft.kiota.serialization.ComposedTypeWrapper;
 import com.microsoft.kiota.serialization.Parsable;
 import com.microsoft.kiota.serialization.ParseNode;
-import com.microsoft.kiota.serialization.ParseNodeHelper;
 import com.microsoft.kiota.serialization.SerializationWriter;
 import java.time.OffsetDateTime;
 import java.util.HashMap;
@@ -27,11 +25,11 @@ public class PhysicalCheckPostResponse implements AdditionalDataHolder, Parsable
     /**
      * The physicalBalance property
      */
-    private PhysicalCheckPostResponsePhysicalBalance physicalBalance;
+    private Double physicalBalance;
     /**
      * The physicalCheckedAt property
      */
-    private PhysicalCheckPostResponsePhysicalCheckedAt physicalCheckedAt;
+    private OffsetDateTime physicalCheckedAt;
     /**
      * Instantiates a new {@link PhysicalCheckPostResponse} and sets the default values.
      */
@@ -73,8 +71,8 @@ public class PhysicalCheckPostResponse implements AdditionalDataHolder, Parsable
         final HashMap<String, java.util.function.Consumer<ParseNode>> deserializerMap = new HashMap<String, java.util.function.Consumer<ParseNode>>(4);
         deserializerMap.put("balance", (n) -> { this.setBalance(n.getDoubleValue()); });
         deserializerMap.put("personalUrl", (n) -> { this.setPersonalUrl(n.getStringValue()); });
-        deserializerMap.put("physicalBalance", (n) -> { this.setPhysicalBalance(n.getObjectValue(PhysicalCheckPostResponsePhysicalBalance::createFromDiscriminatorValue)); });
-        deserializerMap.put("physicalCheckedAt", (n) -> { this.setPhysicalCheckedAt(n.getObjectValue(PhysicalCheckPostResponsePhysicalCheckedAt::createFromDiscriminatorValue)); });
+        deserializerMap.put("physicalBalance", (n) -> { this.setPhysicalBalance(n.getDoubleValue()); });
+        deserializerMap.put("physicalCheckedAt", (n) -> { this.setPhysicalCheckedAt(n.getOffsetDateTimeValue()); });
         return deserializerMap;
     }
     /**
@@ -87,18 +85,18 @@ public class PhysicalCheckPostResponse implements AdditionalDataHolder, Parsable
     }
     /**
      * Gets the physicalBalance property value. The physicalBalance property
-     * @return a {@link PhysicalCheckPostResponsePhysicalBalance}
+     * @return a {@link Double}
      */
     @jakarta.annotation.Nullable
-    public PhysicalCheckPostResponsePhysicalBalance getPhysicalBalance() {
+    public Double getPhysicalBalance() {
         return this.physicalBalance;
     }
     /**
      * Gets the physicalCheckedAt property value. The physicalCheckedAt property
-     * @return a {@link PhysicalCheckPostResponsePhysicalCheckedAt}
+     * @return a {@link OffsetDateTime}
      */
     @jakarta.annotation.Nullable
-    public PhysicalCheckPostResponsePhysicalCheckedAt getPhysicalCheckedAt() {
+    public OffsetDateTime getPhysicalCheckedAt() {
         return this.physicalCheckedAt;
     }
     /**
@@ -109,8 +107,8 @@ public class PhysicalCheckPostResponse implements AdditionalDataHolder, Parsable
         Objects.requireNonNull(writer);
         writer.writeDoubleValue("balance", this.getBalance());
         writer.writeStringValue("personalUrl", this.getPersonalUrl());
-        writer.writeObjectValue("physicalBalance", this.getPhysicalBalance());
-        writer.writeObjectValue("physicalCheckedAt", this.getPhysicalCheckedAt());
+        writer.writeDoubleValue("physicalBalance", this.getPhysicalBalance());
+        writer.writeOffsetDateTimeValue("physicalCheckedAt", this.getPhysicalCheckedAt());
         writer.writeAdditionalData(eu.tillor.sdk.internal.Json.nodeValues(this.getAdditionalData()));
     }
     /**
@@ -138,180 +136,14 @@ public class PhysicalCheckPostResponse implements AdditionalDataHolder, Parsable
      * Sets the physicalBalance property value. The physicalBalance property
      * @param value Value to set for the physicalBalance property.
      */
-    public void setPhysicalBalance(@jakarta.annotation.Nullable final PhysicalCheckPostResponsePhysicalBalance value) {
+    public void setPhysicalBalance(@jakarta.annotation.Nullable final Double value) {
         this.physicalBalance = value;
     }
     /**
      * Sets the physicalCheckedAt property value. The physicalCheckedAt property
      * @param value Value to set for the physicalCheckedAt property.
      */
-    public void setPhysicalCheckedAt(@jakarta.annotation.Nullable final PhysicalCheckPostResponsePhysicalCheckedAt value) {
+    public void setPhysicalCheckedAt(@jakarta.annotation.Nullable final OffsetDateTime value) {
         this.physicalCheckedAt = value;
-    }
-    /**
-     * Composed type wrapper for classes {@link Double}, {@link PhysicalCheckPostResponsePhysicalBalanceMember1}
-     */
-    @jakarta.annotation.Generated("com.microsoft.kiota")
-    public static class PhysicalCheckPostResponsePhysicalBalance implements ComposedTypeWrapper, Parsable {
-        /**
-         * Composed type representation for type {@link Double}
-         */
-        private Double doubleEscaped;
-        /**
-         * Composed type representation for type {@link PhysicalCheckPostResponsePhysicalBalanceMember1}
-         */
-        private PhysicalCheckPostResponsePhysicalBalanceMember1 physicalCheckPostResponsePhysicalBalanceMember1;
-        /**
-         * Creates a new instance of the appropriate class based on discriminator value
-         * @param parseNode The parse node to use to read the discriminator value and create the object
-         * @return a {@link PhysicalCheckPostResponsePhysicalBalance}
-         */
-        @jakarta.annotation.Nonnull
-        public static PhysicalCheckPostResponsePhysicalBalance createFromDiscriminatorValue(@jakarta.annotation.Nonnull final ParseNode parseNode) {
-            Objects.requireNonNull(parseNode);
-            final PhysicalCheckPostResponsePhysicalBalance result = new PhysicalCheckPostResponsePhysicalBalance();
-            if (parseNode.getDoubleValue() != null) {
-                result.setDouble(parseNode.getDoubleValue());
-            } else {
-                result.setPhysicalCheckPostResponsePhysicalBalanceMember1(new PhysicalCheckPostResponsePhysicalBalanceMember1());
-            }
-            return result;
-        }
-        /**
-         * Gets the double property value. Composed type representation for type {@link Double}
-         * @return a {@link Double}
-         */
-        @jakarta.annotation.Nullable
-        public Double getDouble() {
-            return this.doubleEscaped;
-        }
-        /**
-         * The deserialization information for the current model
-         * @return a {@link Map<String, java.util.function.Consumer<ParseNode>>}
-         */
-        @jakarta.annotation.Nonnull
-        public Map<String, java.util.function.Consumer<ParseNode>> getFieldDeserializers() {
-            if (this.getPhysicalCheckPostResponsePhysicalBalanceMember1() != null) {
-                return ParseNodeHelper.mergeDeserializersForIntersectionWrapper(this.getPhysicalCheckPostResponsePhysicalBalanceMember1());
-            }
-            return new HashMap<String, java.util.function.Consumer<ParseNode>>();
-        }
-        /**
-         * Gets the physicalCheckPostResponse_physicalBalanceMember1 property value. Composed type representation for type {@link PhysicalCheckPostResponsePhysicalBalanceMember1}
-         * @return a {@link PhysicalCheckPostResponsePhysicalBalanceMember1}
-         */
-        @jakarta.annotation.Nullable
-        public PhysicalCheckPostResponsePhysicalBalanceMember1 getPhysicalCheckPostResponsePhysicalBalanceMember1() {
-            return this.physicalCheckPostResponsePhysicalBalanceMember1;
-        }
-        /**
-         * Serializes information the current object
-         * @param writer Serialization writer to use to serialize this model
-         */
-        public void serialize(@jakarta.annotation.Nonnull final SerializationWriter writer) {
-            Objects.requireNonNull(writer);
-            if (this.getDouble() != null) {
-                writer.writeDoubleValue(null, this.getDouble());
-            } else {
-                writer.writeObjectValue(null, this.getPhysicalCheckPostResponsePhysicalBalanceMember1());
-            }
-        }
-        /**
-         * Sets the double property value. Composed type representation for type {@link Double}
-         * @param value Value to set for the double property.
-         */
-        public void setDouble(@jakarta.annotation.Nullable final Double value) {
-            this.doubleEscaped = value;
-        }
-        /**
-         * Sets the physicalCheckPostResponse_physicalBalanceMember1 property value. Composed type representation for type {@link PhysicalCheckPostResponsePhysicalBalanceMember1}
-         * @param value Value to set for the physicalCheckPostResponse_physicalBalanceMember1 property.
-         */
-        public void setPhysicalCheckPostResponsePhysicalBalanceMember1(@jakarta.annotation.Nullable final PhysicalCheckPostResponsePhysicalBalanceMember1 value) {
-            this.physicalCheckPostResponsePhysicalBalanceMember1 = value;
-        }
-    }
-    /**
-     * Composed type wrapper for classes {@link OffsetDateTime}, {@link PhysicalCheckPostResponsePhysicalCheckedAtMember1}
-     */
-    @jakarta.annotation.Generated("com.microsoft.kiota")
-    public static class PhysicalCheckPostResponsePhysicalCheckedAt implements ComposedTypeWrapper, Parsable {
-        /**
-         * Composed type representation for type {@link OffsetDateTime}
-         */
-        private OffsetDateTime dateTimeOffset;
-        /**
-         * Composed type representation for type {@link PhysicalCheckPostResponsePhysicalCheckedAtMember1}
-         */
-        private PhysicalCheckPostResponsePhysicalCheckedAtMember1 physicalCheckPostResponsePhysicalCheckedAtMember1;
-        /**
-         * Creates a new instance of the appropriate class based on discriminator value
-         * @param parseNode The parse node to use to read the discriminator value and create the object
-         * @return a {@link PhysicalCheckPostResponsePhysicalCheckedAt}
-         */
-        @jakarta.annotation.Nonnull
-        public static PhysicalCheckPostResponsePhysicalCheckedAt createFromDiscriminatorValue(@jakarta.annotation.Nonnull final ParseNode parseNode) {
-            Objects.requireNonNull(parseNode);
-            final PhysicalCheckPostResponsePhysicalCheckedAt result = new PhysicalCheckPostResponsePhysicalCheckedAt();
-            if (parseNode.getOffsetDateTimeValue() != null) {
-                result.setDateTimeOffset(parseNode.getOffsetDateTimeValue());
-            } else {
-                result.setPhysicalCheckPostResponsePhysicalCheckedAtMember1(new PhysicalCheckPostResponsePhysicalCheckedAtMember1());
-            }
-            return result;
-        }
-        /**
-         * Gets the DateTimeOffset property value. Composed type representation for type {@link OffsetDateTime}
-         * @return a {@link OffsetDateTime}
-         */
-        @jakarta.annotation.Nullable
-        public OffsetDateTime getDateTimeOffset() {
-            return this.dateTimeOffset;
-        }
-        /**
-         * The deserialization information for the current model
-         * @return a {@link Map<String, java.util.function.Consumer<ParseNode>>}
-         */
-        @jakarta.annotation.Nonnull
-        public Map<String, java.util.function.Consumer<ParseNode>> getFieldDeserializers() {
-            if (this.getPhysicalCheckPostResponsePhysicalCheckedAtMember1() != null) {
-                return ParseNodeHelper.mergeDeserializersForIntersectionWrapper(this.getPhysicalCheckPostResponsePhysicalCheckedAtMember1());
-            }
-            return new HashMap<String, java.util.function.Consumer<ParseNode>>();
-        }
-        /**
-         * Gets the physicalCheckPostResponse_physicalCheckedAtMember1 property value. Composed type representation for type {@link PhysicalCheckPostResponsePhysicalCheckedAtMember1}
-         * @return a {@link PhysicalCheckPostResponsePhysicalCheckedAtMember1}
-         */
-        @jakarta.annotation.Nullable
-        public PhysicalCheckPostResponsePhysicalCheckedAtMember1 getPhysicalCheckPostResponsePhysicalCheckedAtMember1() {
-            return this.physicalCheckPostResponsePhysicalCheckedAtMember1;
-        }
-        /**
-         * Serializes information the current object
-         * @param writer Serialization writer to use to serialize this model
-         */
-        public void serialize(@jakarta.annotation.Nonnull final SerializationWriter writer) {
-            Objects.requireNonNull(writer);
-            if (this.getDateTimeOffset() != null) {
-                writer.writeOffsetDateTimeValue(null, this.getDateTimeOffset());
-            } else {
-                writer.writeObjectValue(null, this.getPhysicalCheckPostResponsePhysicalCheckedAtMember1());
-            }
-        }
-        /**
-         * Sets the DateTimeOffset property value. Composed type representation for type {@link OffsetDateTime}
-         * @param value Value to set for the DateTimeOffset property.
-         */
-        public void setDateTimeOffset(@jakarta.annotation.Nullable final OffsetDateTime value) {
-            this.dateTimeOffset = value;
-        }
-        /**
-         * Sets the physicalCheckPostResponse_physicalCheckedAtMember1 property value. Composed type representation for type {@link PhysicalCheckPostResponsePhysicalCheckedAtMember1}
-         * @param value Value to set for the physicalCheckPostResponse_physicalCheckedAtMember1 property.
-         */
-        public void setPhysicalCheckPostResponsePhysicalCheckedAtMember1(@jakarta.annotation.Nullable final PhysicalCheckPostResponsePhysicalCheckedAtMember1 value) {
-            this.physicalCheckPostResponsePhysicalCheckedAtMember1 = value;
-        }
     }
 }

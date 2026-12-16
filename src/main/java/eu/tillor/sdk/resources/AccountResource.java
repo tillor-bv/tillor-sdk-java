@@ -114,7 +114,7 @@ public final class AccountResource {
      *
      * Returns a user by their ID. Only returns profile data if the user shares an organization with the caller.
      */
-    public eu.tillor.sdk.generated.account.user.item.UserItemRequestBuilder.UserGetResponse getUser(String id, RequestOptions request) {
+    public eu.tillor.sdk.generated.account.user.item.UserGetResponse getUser(String id, RequestOptions request) {
         return ctx.send(Ops.O14, new String[] {id}, (a, p) -> new eu.tillor.sdk.generated.account.user.item.UserItemRequestBuilder(p, a), (b, c) -> b.get(rc -> c.accept(rc)), null, request);
     }
 
@@ -123,7 +123,7 @@ public final class AccountResource {
      *
      * Returns a user by their ID. Only returns profile data if the user shares an organization with the caller.
      */
-    public eu.tillor.sdk.generated.account.user.item.UserItemRequestBuilder.UserGetResponse getUser(String id) {
+    public eu.tillor.sdk.generated.account.user.item.UserGetResponse getUser(String id) {
         return getUser(id, null);
     }
 }

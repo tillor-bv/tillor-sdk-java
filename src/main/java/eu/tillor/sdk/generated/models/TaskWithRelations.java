@@ -1,10 +1,8 @@
 package eu.tillor.sdk.generated.models;
 
 import com.microsoft.kiota.serialization.AdditionalDataHolder;
-import com.microsoft.kiota.serialization.ComposedTypeWrapper;
 import com.microsoft.kiota.serialization.Parsable;
 import com.microsoft.kiota.serialization.ParseNode;
-import com.microsoft.kiota.serialization.ParseNodeHelper;
 import com.microsoft.kiota.serialization.SerializationWriter;
 import com.microsoft.kiota.serialization.UntypedNode;
 import java.time.OffsetDateTime;
@@ -1135,81 +1133,5 @@ public class TaskWithRelations implements AdditionalDataHolder, Parsable {
      */
     public void setVoipCalls(@jakarta.annotation.Nullable final java.util.List<TaskVoipCalls> value) {
         this.voipCalls = value;
-    }
-    /**
-     * Composed type wrapper for classes {@link TaskWithRelationsMetadataMember1}, {@link TaskWithRelationsMetadataMember2}
-     */
-    @jakarta.annotation.Generated("com.microsoft.kiota")
-    public static class TaskWithRelationsMetadata implements ComposedTypeWrapper, Parsable {
-        /**
-         * Composed type representation for type {@link TaskWithRelationsMetadataMember1}
-         */
-        private TaskWithRelationsMetadataMember1 taskWithRelationsMetadataMember1;
-        /**
-         * Composed type representation for type {@link TaskWithRelationsMetadataMember2}
-         */
-        private TaskWithRelationsMetadataMember2 taskWithRelationsMetadataMember2;
-        /**
-         * Creates a new instance of the appropriate class based on discriminator value
-         * @param parseNode The parse node to use to read the discriminator value and create the object
-         * @return a {@link TaskWithRelationsMetadata}
-         */
-        @jakarta.annotation.Nonnull
-        public static TaskWithRelationsMetadata createFromDiscriminatorValue(@jakarta.annotation.Nonnull final ParseNode parseNode) {
-            Objects.requireNonNull(parseNode);
-            final TaskWithRelationsMetadata result = new TaskWithRelationsMetadata();
-            result.setTaskWithRelationsMetadataMember1(new TaskWithRelationsMetadataMember1());
-            result.setTaskWithRelationsMetadataMember2(new TaskWithRelationsMetadataMember2());
-            return result;
-        }
-        /**
-         * The deserialization information for the current model
-         * @return a {@link Map<String, java.util.function.Consumer<ParseNode>>}
-         */
-        @jakarta.annotation.Nonnull
-        public Map<String, java.util.function.Consumer<ParseNode>> getFieldDeserializers() {
-            if (this.getTaskWithRelationsMetadataMember1() != null || this.getTaskWithRelationsMetadataMember2() != null) {
-                return ParseNodeHelper.mergeDeserializersForIntersectionWrapper(this.getTaskWithRelationsMetadataMember1(), this.getTaskWithRelationsMetadataMember2());
-            }
-            return new HashMap<String, java.util.function.Consumer<ParseNode>>();
-        }
-        /**
-         * Gets the TaskWithRelations_metadataMember1 property value. Composed type representation for type {@link TaskWithRelationsMetadataMember1}
-         * @return a {@link TaskWithRelationsMetadataMember1}
-         */
-        @jakarta.annotation.Nullable
-        public TaskWithRelationsMetadataMember1 getTaskWithRelationsMetadataMember1() {
-            return this.taskWithRelationsMetadataMember1;
-        }
-        /**
-         * Gets the TaskWithRelations_metadataMember2 property value. Composed type representation for type {@link TaskWithRelationsMetadataMember2}
-         * @return a {@link TaskWithRelationsMetadataMember2}
-         */
-        @jakarta.annotation.Nullable
-        public TaskWithRelationsMetadataMember2 getTaskWithRelationsMetadataMember2() {
-            return this.taskWithRelationsMetadataMember2;
-        }
-        /**
-         * Serializes information the current object
-         * @param writer Serialization writer to use to serialize this model
-         */
-        public void serialize(@jakarta.annotation.Nonnull final SerializationWriter writer) {
-            Objects.requireNonNull(writer);
-            writer.writeObjectValue(null, this.getTaskWithRelationsMetadataMember1(), this.getTaskWithRelationsMetadataMember2());
-        }
-        /**
-         * Sets the TaskWithRelations_metadataMember1 property value. Composed type representation for type {@link TaskWithRelationsMetadataMember1}
-         * @param value Value to set for the TaskWithRelations_metadataMember1 property.
-         */
-        public void setTaskWithRelationsMetadataMember1(@jakarta.annotation.Nullable final TaskWithRelationsMetadataMember1 value) {
-            this.taskWithRelationsMetadataMember1 = value;
-        }
-        /**
-         * Sets the TaskWithRelations_metadataMember2 property value. Composed type representation for type {@link TaskWithRelationsMetadataMember2}
-         * @param value Value to set for the TaskWithRelations_metadataMember2 property.
-         */
-        public void setTaskWithRelationsMetadataMember2(@jakarta.annotation.Nullable final TaskWithRelationsMetadataMember2 value) {
-            this.taskWithRelationsMetadataMember2 = value;
-        }
     }
 }

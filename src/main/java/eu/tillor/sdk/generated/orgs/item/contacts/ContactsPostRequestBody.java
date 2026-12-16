@@ -4,9 +4,7 @@ import com.microsoft.kiota.serialization.AdditionalDataHolder;
 import com.microsoft.kiota.serialization.ComposedTypeWrapper;
 import com.microsoft.kiota.serialization.Parsable;
 import com.microsoft.kiota.serialization.ParseNode;
-import com.microsoft.kiota.serialization.ParseNodeHelper;
 import com.microsoft.kiota.serialization.SerializationWriter;
-import com.microsoft.kiota.serialization.UntypedNode;
 import java.time.OffsetDateTime;
 import java.util.HashMap;
 import java.util.Map;
@@ -20,7 +18,7 @@ public class ContactsPostRequestBody implements AdditionalDataHolder, Parsable {
     /**
      * The address property
      */
-    private ContactsPostRequestBodyAddress address;
+    private String address;
     /**
      * The birthday property
      */
@@ -28,15 +26,15 @@ public class ContactsPostRequestBody implements AdditionalDataHolder, Parsable {
     /**
      * The birthplace property
      */
-    private ContactsPostRequestBodyBirthplace birthplace;
+    private String birthplace;
     /**
      * The comments property
      */
-    private ContactsPostRequestBodyComments comments;
+    private String comments;
     /**
      * The country property
      */
-    private ContactsPostRequestBodyCountry country;
+    private String country;
     /**
      * The customerId property
      */
@@ -44,7 +42,7 @@ public class ContactsPostRequestBody implements AdditionalDataHolder, Parsable {
     /**
      * The email property
      */
-    private Object email;
+    private ContactsPostRequestBodyEmail email;
     /**
      * The firstName property
      */
@@ -60,11 +58,11 @@ public class ContactsPostRequestBody implements AdditionalDataHolder, Parsable {
     /**
      * The lastName property
      */
-    private ContactsPostRequestBodyLastName lastName;
+    private String lastName;
     /**
      * The locale property
      */
-    private ContactsPostRequestBodyLocale locale;
+    private String locale;
     /**
      * The mentionOnInvoice property
      */
@@ -72,11 +70,11 @@ public class ContactsPostRequestBody implements AdditionalDataHolder, Parsable {
     /**
      * The personalNumber property
      */
-    private ContactsPostRequestBodyPersonalNumber personalNumber;
+    private String personalNumber;
     /**
      * The phone property
      */
-    private ContactsPostRequestBodyPhone phone;
+    private String phone;
     /**
      * The portalAccess property
      */
@@ -84,7 +82,7 @@ public class ContactsPostRequestBody implements AdditionalDataHolder, Parsable {
     /**
      * The profession property
      */
-    private ContactsPostRequestBodyProfession profession;
+    private String profession;
     /**
      * The relation property
      */
@@ -92,7 +90,7 @@ public class ContactsPostRequestBody implements AdditionalDataHolder, Parsable {
     /**
      * The relationOther property
      */
-    private ContactsPostRequestBodyRelationOther relationOther;
+    private String relationOther;
     /**
      * Instantiates a new {@link ContactsPostRequestBody} and sets the default values.
      */
@@ -119,10 +117,10 @@ public class ContactsPostRequestBody implements AdditionalDataHolder, Parsable {
     }
     /**
      * Gets the address property value. The address property
-     * @return a {@link ContactsPostRequestBodyAddress}
+     * @return a {@link String}
      */
     @jakarta.annotation.Nullable
-    public ContactsPostRequestBodyAddress getAddress() {
+    public String getAddress() {
         return this.address;
     }
     /**
@@ -135,26 +133,26 @@ public class ContactsPostRequestBody implements AdditionalDataHolder, Parsable {
     }
     /**
      * Gets the birthplace property value. The birthplace property
-     * @return a {@link ContactsPostRequestBodyBirthplace}
+     * @return a {@link String}
      */
     @jakarta.annotation.Nullable
-    public ContactsPostRequestBodyBirthplace getBirthplace() {
+    public String getBirthplace() {
         return this.birthplace;
     }
     /**
      * Gets the comments property value. The comments property
-     * @return a {@link ContactsPostRequestBodyComments}
+     * @return a {@link String}
      */
     @jakarta.annotation.Nullable
-    public ContactsPostRequestBodyComments getComments() {
+    public String getComments() {
         return this.comments;
     }
     /**
      * Gets the country property value. The country property
-     * @return a {@link ContactsPostRequestBodyCountry}
+     * @return a {@link String}
      */
     @jakarta.annotation.Nullable
-    public ContactsPostRequestBodyCountry getCountry() {
+    public String getCountry() {
         return this.country;
     }
     /**
@@ -167,10 +165,10 @@ public class ContactsPostRequestBody implements AdditionalDataHolder, Parsable {
     }
     /**
      * Gets the email property value. The email property
-     * @return a {@link Object}: a Map, List, String, Number, Boolean or null
+     * @return a {@link ContactsPostRequestBodyEmail}
      */
     @jakarta.annotation.Nullable
-    public Object getEmail() {
+    public ContactsPostRequestBodyEmail getEmail() {
         return this.email;
     }
     /**
@@ -180,25 +178,25 @@ public class ContactsPostRequestBody implements AdditionalDataHolder, Parsable {
     @jakarta.annotation.Nonnull
     public Map<String, java.util.function.Consumer<ParseNode>> getFieldDeserializers() {
         final HashMap<String, java.util.function.Consumer<ParseNode>> deserializerMap = new HashMap<String, java.util.function.Consumer<ParseNode>>(19);
-        deserializerMap.put("address", (n) -> { this.setAddress(n.getObjectValue(ContactsPostRequestBodyAddress::createFromDiscriminatorValue)); });
+        deserializerMap.put("address", (n) -> { this.setAddress(n.getStringValue()); });
         deserializerMap.put("birthday", (n) -> { this.setBirthday(n.getOffsetDateTimeValue()); });
-        deserializerMap.put("birthplace", (n) -> { this.setBirthplace(n.getObjectValue(ContactsPostRequestBodyBirthplace::createFromDiscriminatorValue)); });
-        deserializerMap.put("comments", (n) -> { this.setComments(n.getObjectValue(ContactsPostRequestBodyComments::createFromDiscriminatorValue)); });
-        deserializerMap.put("country", (n) -> { this.setCountry(n.getObjectValue(ContactsPostRequestBodyCountry::createFromDiscriminatorValue)); });
+        deserializerMap.put("birthplace", (n) -> { this.setBirthplace(n.getStringValue()); });
+        deserializerMap.put("comments", (n) -> { this.setComments(n.getStringValue()); });
+        deserializerMap.put("country", (n) -> { this.setCountry(n.getStringValue()); });
         deserializerMap.put("customerId", (n) -> { this.setCustomerId(n.getStringValue()); });
-        deserializerMap.put("email", (n) -> { this.setEmail(eu.tillor.sdk.internal.Json.toNative(n.getObjectValue(UntypedNode::createFromDiscriminatorValue))); });
+        deserializerMap.put("email", (n) -> { this.setEmail(n.getObjectValue(ContactsPostRequestBodyEmail::createFromDiscriminatorValue)); });
         deserializerMap.put("firstName", (n) -> { this.setFirstName(n.getStringValue()); });
         deserializerMap.put("identityDocumentScanId", (n) -> { this.setIdentityDocumentScanId(n.getStringValue()); });
         deserializerMap.put("isEmergencyContact", (n) -> { this.setIsEmergencyContact(n.getBooleanValue()); });
-        deserializerMap.put("lastName", (n) -> { this.setLastName(n.getObjectValue(ContactsPostRequestBodyLastName::createFromDiscriminatorValue)); });
-        deserializerMap.put("locale", (n) -> { this.setLocale(n.getObjectValue(ContactsPostRequestBodyLocale::createFromDiscriminatorValue)); });
+        deserializerMap.put("lastName", (n) -> { this.setLastName(n.getStringValue()); });
+        deserializerMap.put("locale", (n) -> { this.setLocale(n.getStringValue()); });
         deserializerMap.put("mentionOnInvoice", (n) -> { this.setMentionOnInvoice(n.getBooleanValue()); });
-        deserializerMap.put("personalNumber", (n) -> { this.setPersonalNumber(n.getObjectValue(ContactsPostRequestBodyPersonalNumber::createFromDiscriminatorValue)); });
-        deserializerMap.put("phone", (n) -> { this.setPhone(n.getObjectValue(ContactsPostRequestBodyPhone::createFromDiscriminatorValue)); });
+        deserializerMap.put("personalNumber", (n) -> { this.setPersonalNumber(n.getStringValue()); });
+        deserializerMap.put("phone", (n) -> { this.setPhone(n.getStringValue()); });
         deserializerMap.put("portalAccess", (n) -> { this.setPortalAccess(n.getBooleanValue()); });
-        deserializerMap.put("profession", (n) -> { this.setProfession(n.getObjectValue(ContactsPostRequestBodyProfession::createFromDiscriminatorValue)); });
+        deserializerMap.put("profession", (n) -> { this.setProfession(n.getStringValue()); });
         deserializerMap.put("relation", (n) -> { this.setRelation(n.getEnumValue(ContactsPostRequestBodyRelation::forValue)); });
-        deserializerMap.put("relationOther", (n) -> { this.setRelationOther(n.getObjectValue(ContactsPostRequestBodyRelationOther::createFromDiscriminatorValue)); });
+        deserializerMap.put("relationOther", (n) -> { this.setRelationOther(n.getStringValue()); });
         return deserializerMap;
     }
     /**
@@ -227,18 +225,18 @@ public class ContactsPostRequestBody implements AdditionalDataHolder, Parsable {
     }
     /**
      * Gets the lastName property value. The lastName property
-     * @return a {@link ContactsPostRequestBodyLastName}
+     * @return a {@link String}
      */
     @jakarta.annotation.Nullable
-    public ContactsPostRequestBodyLastName getLastName() {
+    public String getLastName() {
         return this.lastName;
     }
     /**
      * Gets the locale property value. The locale property
-     * @return a {@link ContactsPostRequestBodyLocale}
+     * @return a {@link String}
      */
     @jakarta.annotation.Nullable
-    public ContactsPostRequestBodyLocale getLocale() {
+    public String getLocale() {
         return this.locale;
     }
     /**
@@ -251,18 +249,18 @@ public class ContactsPostRequestBody implements AdditionalDataHolder, Parsable {
     }
     /**
      * Gets the personalNumber property value. The personalNumber property
-     * @return a {@link ContactsPostRequestBodyPersonalNumber}
+     * @return a {@link String}
      */
     @jakarta.annotation.Nullable
-    public ContactsPostRequestBodyPersonalNumber getPersonalNumber() {
+    public String getPersonalNumber() {
         return this.personalNumber;
     }
     /**
      * Gets the phone property value. The phone property
-     * @return a {@link ContactsPostRequestBodyPhone}
+     * @return a {@link String}
      */
     @jakarta.annotation.Nullable
-    public ContactsPostRequestBodyPhone getPhone() {
+    public String getPhone() {
         return this.phone;
     }
     /**
@@ -275,10 +273,10 @@ public class ContactsPostRequestBody implements AdditionalDataHolder, Parsable {
     }
     /**
      * Gets the profession property value. The profession property
-     * @return a {@link ContactsPostRequestBodyProfession}
+     * @return a {@link String}
      */
     @jakarta.annotation.Nullable
-    public ContactsPostRequestBodyProfession getProfession() {
+    public String getProfession() {
         return this.profession;
     }
     /**
@@ -291,10 +289,10 @@ public class ContactsPostRequestBody implements AdditionalDataHolder, Parsable {
     }
     /**
      * Gets the relationOther property value. The relationOther property
-     * @return a {@link ContactsPostRequestBodyRelationOther}
+     * @return a {@link String}
      */
     @jakarta.annotation.Nullable
-    public ContactsPostRequestBodyRelationOther getRelationOther() {
+    public String getRelationOther() {
         return this.relationOther;
     }
     /**
@@ -303,25 +301,25 @@ public class ContactsPostRequestBody implements AdditionalDataHolder, Parsable {
      */
     public void serialize(@jakarta.annotation.Nonnull final SerializationWriter writer) {
         Objects.requireNonNull(writer);
-        writer.writeObjectValue("address", this.getAddress());
+        writer.writeStringValue("address", this.getAddress());
         writer.writeOffsetDateTimeValue("birthday", this.getBirthday());
-        writer.writeObjectValue("birthplace", this.getBirthplace());
-        writer.writeObjectValue("comments", this.getComments());
-        writer.writeObjectValue("country", this.getCountry());
+        writer.writeStringValue("birthplace", this.getBirthplace());
+        writer.writeStringValue("comments", this.getComments());
+        writer.writeStringValue("country", this.getCountry());
         writer.writeStringValue("customerId", this.getCustomerId());
-        writer.writeObjectValue("email", eu.tillor.sdk.internal.Json.toNode(this.getEmail()));
+        writer.writeObjectValue("email", this.getEmail());
         writer.writeStringValue("firstName", this.getFirstName());
         writer.writeStringValue("identityDocumentScanId", this.getIdentityDocumentScanId());
         writer.writeBooleanValue("isEmergencyContact", this.getIsEmergencyContact());
-        writer.writeObjectValue("lastName", this.getLastName());
-        writer.writeObjectValue("locale", this.getLocale());
+        writer.writeStringValue("lastName", this.getLastName());
+        writer.writeStringValue("locale", this.getLocale());
         writer.writeBooleanValue("mentionOnInvoice", this.getMentionOnInvoice());
-        writer.writeObjectValue("personalNumber", this.getPersonalNumber());
-        writer.writeObjectValue("phone", this.getPhone());
+        writer.writeStringValue("personalNumber", this.getPersonalNumber());
+        writer.writeStringValue("phone", this.getPhone());
         writer.writeBooleanValue("portalAccess", this.getPortalAccess());
-        writer.writeObjectValue("profession", this.getProfession());
+        writer.writeStringValue("profession", this.getProfession());
         writer.writeEnumValue("relation", this.getRelation());
-        writer.writeObjectValue("relationOther", this.getRelationOther());
+        writer.writeStringValue("relationOther", this.getRelationOther());
         writer.writeAdditionalData(eu.tillor.sdk.internal.Json.nodeValues(this.getAdditionalData()));
     }
     /**
@@ -335,7 +333,7 @@ public class ContactsPostRequestBody implements AdditionalDataHolder, Parsable {
      * Sets the address property value. The address property
      * @param value Value to set for the address property.
      */
-    public void setAddress(@jakarta.annotation.Nullable final ContactsPostRequestBodyAddress value) {
+    public void setAddress(@jakarta.annotation.Nullable final String value) {
         this.address = value;
     }
     /**
@@ -349,21 +347,21 @@ public class ContactsPostRequestBody implements AdditionalDataHolder, Parsable {
      * Sets the birthplace property value. The birthplace property
      * @param value Value to set for the birthplace property.
      */
-    public void setBirthplace(@jakarta.annotation.Nullable final ContactsPostRequestBodyBirthplace value) {
+    public void setBirthplace(@jakarta.annotation.Nullable final String value) {
         this.birthplace = value;
     }
     /**
      * Sets the comments property value. The comments property
      * @param value Value to set for the comments property.
      */
-    public void setComments(@jakarta.annotation.Nullable final ContactsPostRequestBodyComments value) {
+    public void setComments(@jakarta.annotation.Nullable final String value) {
         this.comments = value;
     }
     /**
      * Sets the country property value. The country property
      * @param value Value to set for the country property.
      */
-    public void setCountry(@jakarta.annotation.Nullable final ContactsPostRequestBodyCountry value) {
+    public void setCountry(@jakarta.annotation.Nullable final String value) {
         this.country = value;
     }
     /**
@@ -377,7 +375,7 @@ public class ContactsPostRequestBody implements AdditionalDataHolder, Parsable {
      * Sets the email property value. The email property
      * @param value Value to set for the email property.
      */
-    public void setEmail(@jakarta.annotation.Nullable final Object value) {
+    public void setEmail(@jakarta.annotation.Nullable final ContactsPostRequestBodyEmail value) {
         this.email = value;
     }
     /**
@@ -405,14 +403,14 @@ public class ContactsPostRequestBody implements AdditionalDataHolder, Parsable {
      * Sets the lastName property value. The lastName property
      * @param value Value to set for the lastName property.
      */
-    public void setLastName(@jakarta.annotation.Nullable final ContactsPostRequestBodyLastName value) {
+    public void setLastName(@jakarta.annotation.Nullable final String value) {
         this.lastName = value;
     }
     /**
      * Sets the locale property value. The locale property
      * @param value Value to set for the locale property.
      */
-    public void setLocale(@jakarta.annotation.Nullable final ContactsPostRequestBodyLocale value) {
+    public void setLocale(@jakarta.annotation.Nullable final String value) {
         this.locale = value;
     }
     /**
@@ -426,14 +424,14 @@ public class ContactsPostRequestBody implements AdditionalDataHolder, Parsable {
      * Sets the personalNumber property value. The personalNumber property
      * @param value Value to set for the personalNumber property.
      */
-    public void setPersonalNumber(@jakarta.annotation.Nullable final ContactsPostRequestBodyPersonalNumber value) {
+    public void setPersonalNumber(@jakarta.annotation.Nullable final String value) {
         this.personalNumber = value;
     }
     /**
      * Sets the phone property value. The phone property
      * @param value Value to set for the phone property.
      */
-    public void setPhone(@jakarta.annotation.Nullable final ContactsPostRequestBodyPhone value) {
+    public void setPhone(@jakarta.annotation.Nullable final String value) {
         this.phone = value;
     }
     /**
@@ -447,7 +445,7 @@ public class ContactsPostRequestBody implements AdditionalDataHolder, Parsable {
      * Sets the profession property value. The profession property
      * @param value Value to set for the profession property.
      */
-    public void setProfession(@jakarta.annotation.Nullable final ContactsPostRequestBodyProfession value) {
+    public void setProfession(@jakarta.annotation.Nullable final String value) {
         this.profession = value;
     }
     /**
@@ -461,18 +459,14 @@ public class ContactsPostRequestBody implements AdditionalDataHolder, Parsable {
      * Sets the relationOther property value. The relationOther property
      * @param value Value to set for the relationOther property.
      */
-    public void setRelationOther(@jakarta.annotation.Nullable final ContactsPostRequestBodyRelationOther value) {
+    public void setRelationOther(@jakarta.annotation.Nullable final String value) {
         this.relationOther = value;
     }
     /**
-     * Composed type wrapper for classes {@link ContactsPostRequestBodyAddressMember1}, {@link String}
+     * Composed type wrapper for classes {@link String}
      */
     @jakarta.annotation.Generated("com.microsoft.kiota")
-    public static class ContactsPostRequestBodyAddress implements ComposedTypeWrapper, Parsable {
-        /**
-         * Composed type representation for type {@link ContactsPostRequestBodyAddressMember1}
-         */
-        private ContactsPostRequestBodyAddressMember1 contactsPostRequestBodyAddressMember1;
+    public static class ContactsPostRequestBodyEmail implements ComposedTypeWrapper, Parsable {
         /**
          * Composed type representation for type {@link String}
          */
@@ -480,26 +474,16 @@ public class ContactsPostRequestBody implements AdditionalDataHolder, Parsable {
         /**
          * Creates a new instance of the appropriate class based on discriminator value
          * @param parseNode The parse node to use to read the discriminator value and create the object
-         * @return a {@link ContactsPostRequestBodyAddress}
+         * @return a {@link ContactsPostRequestBodyEmail}
          */
         @jakarta.annotation.Nonnull
-        public static ContactsPostRequestBodyAddress createFromDiscriminatorValue(@jakarta.annotation.Nonnull final ParseNode parseNode) {
+        public static ContactsPostRequestBodyEmail createFromDiscriminatorValue(@jakarta.annotation.Nonnull final ParseNode parseNode) {
             Objects.requireNonNull(parseNode);
-            final ContactsPostRequestBodyAddress result = new ContactsPostRequestBodyAddress();
+            final ContactsPostRequestBodyEmail result = new ContactsPostRequestBodyEmail();
             if (parseNode.getStringValue() != null) {
                 result.setString(parseNode.getStringValue());
-            } else {
-                result.setContactsPostRequestBodyAddressMember1(new ContactsPostRequestBodyAddressMember1());
             }
             return result;
-        }
-        /**
-         * Gets the contactsPostRequestBody_addressMember1 property value. Composed type representation for type {@link ContactsPostRequestBodyAddressMember1}
-         * @return a {@link ContactsPostRequestBodyAddressMember1}
-         */
-        @jakarta.annotation.Nullable
-        public ContactsPostRequestBodyAddressMember1 getContactsPostRequestBodyAddressMember1() {
-            return this.contactsPostRequestBodyAddressMember1;
         }
         /**
          * The deserialization information for the current model
@@ -507,9 +491,6 @@ public class ContactsPostRequestBody implements AdditionalDataHolder, Parsable {
          */
         @jakarta.annotation.Nonnull
         public Map<String, java.util.function.Consumer<ParseNode>> getFieldDeserializers() {
-            if (this.getContactsPostRequestBodyAddressMember1() != null) {
-                return ParseNodeHelper.mergeDeserializersForIntersectionWrapper(this.getContactsPostRequestBodyAddressMember1());
-            }
             return new HashMap<String, java.util.function.Consumer<ParseNode>>();
         }
         /**
@@ -528,763 +509,7 @@ public class ContactsPostRequestBody implements AdditionalDataHolder, Parsable {
             Objects.requireNonNull(writer);
             if (this.getString() != null) {
                 writer.writeStringValue(null, this.getString());
-            } else {
-                writer.writeObjectValue(null, this.getContactsPostRequestBodyAddressMember1());
             }
-        }
-        /**
-         * Sets the contactsPostRequestBody_addressMember1 property value. Composed type representation for type {@link ContactsPostRequestBodyAddressMember1}
-         * @param value Value to set for the contactsPostRequestBody_addressMember1 property.
-         */
-        public void setContactsPostRequestBodyAddressMember1(@jakarta.annotation.Nullable final ContactsPostRequestBodyAddressMember1 value) {
-            this.contactsPostRequestBodyAddressMember1 = value;
-        }
-        /**
-         * Sets the string property value. Composed type representation for type {@link String}
-         * @param value Value to set for the string property.
-         */
-        public void setString(@jakarta.annotation.Nullable final String value) {
-            this.string = value;
-        }
-    }
-    /**
-     * Composed type wrapper for classes {@link ContactsPostRequestBodyBirthplaceMember1}, {@link String}
-     */
-    @jakarta.annotation.Generated("com.microsoft.kiota")
-    public static class ContactsPostRequestBodyBirthplace implements ComposedTypeWrapper, Parsable {
-        /**
-         * Composed type representation for type {@link ContactsPostRequestBodyBirthplaceMember1}
-         */
-        private ContactsPostRequestBodyBirthplaceMember1 contactsPostRequestBodyBirthplaceMember1;
-        /**
-         * Composed type representation for type {@link String}
-         */
-        private String string;
-        /**
-         * Creates a new instance of the appropriate class based on discriminator value
-         * @param parseNode The parse node to use to read the discriminator value and create the object
-         * @return a {@link ContactsPostRequestBodyBirthplace}
-         */
-        @jakarta.annotation.Nonnull
-        public static ContactsPostRequestBodyBirthplace createFromDiscriminatorValue(@jakarta.annotation.Nonnull final ParseNode parseNode) {
-            Objects.requireNonNull(parseNode);
-            final ContactsPostRequestBodyBirthplace result = new ContactsPostRequestBodyBirthplace();
-            if (parseNode.getStringValue() != null) {
-                result.setString(parseNode.getStringValue());
-            } else {
-                result.setContactsPostRequestBodyBirthplaceMember1(new ContactsPostRequestBodyBirthplaceMember1());
-            }
-            return result;
-        }
-        /**
-         * Gets the contactsPostRequestBody_birthplaceMember1 property value. Composed type representation for type {@link ContactsPostRequestBodyBirthplaceMember1}
-         * @return a {@link ContactsPostRequestBodyBirthplaceMember1}
-         */
-        @jakarta.annotation.Nullable
-        public ContactsPostRequestBodyBirthplaceMember1 getContactsPostRequestBodyBirthplaceMember1() {
-            return this.contactsPostRequestBodyBirthplaceMember1;
-        }
-        /**
-         * The deserialization information for the current model
-         * @return a {@link Map<String, java.util.function.Consumer<ParseNode>>}
-         */
-        @jakarta.annotation.Nonnull
-        public Map<String, java.util.function.Consumer<ParseNode>> getFieldDeserializers() {
-            if (this.getContactsPostRequestBodyBirthplaceMember1() != null) {
-                return ParseNodeHelper.mergeDeserializersForIntersectionWrapper(this.getContactsPostRequestBodyBirthplaceMember1());
-            }
-            return new HashMap<String, java.util.function.Consumer<ParseNode>>();
-        }
-        /**
-         * Gets the string property value. Composed type representation for type {@link String}
-         * @return a {@link String}
-         */
-        @jakarta.annotation.Nullable
-        public String getString() {
-            return this.string;
-        }
-        /**
-         * Serializes information the current object
-         * @param writer Serialization writer to use to serialize this model
-         */
-        public void serialize(@jakarta.annotation.Nonnull final SerializationWriter writer) {
-            Objects.requireNonNull(writer);
-            if (this.getString() != null) {
-                writer.writeStringValue(null, this.getString());
-            } else {
-                writer.writeObjectValue(null, this.getContactsPostRequestBodyBirthplaceMember1());
-            }
-        }
-        /**
-         * Sets the contactsPostRequestBody_birthplaceMember1 property value. Composed type representation for type {@link ContactsPostRequestBodyBirthplaceMember1}
-         * @param value Value to set for the contactsPostRequestBody_birthplaceMember1 property.
-         */
-        public void setContactsPostRequestBodyBirthplaceMember1(@jakarta.annotation.Nullable final ContactsPostRequestBodyBirthplaceMember1 value) {
-            this.contactsPostRequestBodyBirthplaceMember1 = value;
-        }
-        /**
-         * Sets the string property value. Composed type representation for type {@link String}
-         * @param value Value to set for the string property.
-         */
-        public void setString(@jakarta.annotation.Nullable final String value) {
-            this.string = value;
-        }
-    }
-    /**
-     * Composed type wrapper for classes {@link ContactsPostRequestBodyCommentsMember1}, {@link String}
-     */
-    @jakarta.annotation.Generated("com.microsoft.kiota")
-    public static class ContactsPostRequestBodyComments implements ComposedTypeWrapper, Parsable {
-        /**
-         * Composed type representation for type {@link ContactsPostRequestBodyCommentsMember1}
-         */
-        private ContactsPostRequestBodyCommentsMember1 contactsPostRequestBodyCommentsMember1;
-        /**
-         * Composed type representation for type {@link String}
-         */
-        private String string;
-        /**
-         * Creates a new instance of the appropriate class based on discriminator value
-         * @param parseNode The parse node to use to read the discriminator value and create the object
-         * @return a {@link ContactsPostRequestBodyComments}
-         */
-        @jakarta.annotation.Nonnull
-        public static ContactsPostRequestBodyComments createFromDiscriminatorValue(@jakarta.annotation.Nonnull final ParseNode parseNode) {
-            Objects.requireNonNull(parseNode);
-            final ContactsPostRequestBodyComments result = new ContactsPostRequestBodyComments();
-            if (parseNode.getStringValue() != null) {
-                result.setString(parseNode.getStringValue());
-            } else {
-                result.setContactsPostRequestBodyCommentsMember1(new ContactsPostRequestBodyCommentsMember1());
-            }
-            return result;
-        }
-        /**
-         * Gets the contactsPostRequestBody_commentsMember1 property value. Composed type representation for type {@link ContactsPostRequestBodyCommentsMember1}
-         * @return a {@link ContactsPostRequestBodyCommentsMember1}
-         */
-        @jakarta.annotation.Nullable
-        public ContactsPostRequestBodyCommentsMember1 getContactsPostRequestBodyCommentsMember1() {
-            return this.contactsPostRequestBodyCommentsMember1;
-        }
-        /**
-         * The deserialization information for the current model
-         * @return a {@link Map<String, java.util.function.Consumer<ParseNode>>}
-         */
-        @jakarta.annotation.Nonnull
-        public Map<String, java.util.function.Consumer<ParseNode>> getFieldDeserializers() {
-            if (this.getContactsPostRequestBodyCommentsMember1() != null) {
-                return ParseNodeHelper.mergeDeserializersForIntersectionWrapper(this.getContactsPostRequestBodyCommentsMember1());
-            }
-            return new HashMap<String, java.util.function.Consumer<ParseNode>>();
-        }
-        /**
-         * Gets the string property value. Composed type representation for type {@link String}
-         * @return a {@link String}
-         */
-        @jakarta.annotation.Nullable
-        public String getString() {
-            return this.string;
-        }
-        /**
-         * Serializes information the current object
-         * @param writer Serialization writer to use to serialize this model
-         */
-        public void serialize(@jakarta.annotation.Nonnull final SerializationWriter writer) {
-            Objects.requireNonNull(writer);
-            if (this.getString() != null) {
-                writer.writeStringValue(null, this.getString());
-            } else {
-                writer.writeObjectValue(null, this.getContactsPostRequestBodyCommentsMember1());
-            }
-        }
-        /**
-         * Sets the contactsPostRequestBody_commentsMember1 property value. Composed type representation for type {@link ContactsPostRequestBodyCommentsMember1}
-         * @param value Value to set for the contactsPostRequestBody_commentsMember1 property.
-         */
-        public void setContactsPostRequestBodyCommentsMember1(@jakarta.annotation.Nullable final ContactsPostRequestBodyCommentsMember1 value) {
-            this.contactsPostRequestBodyCommentsMember1 = value;
-        }
-        /**
-         * Sets the string property value. Composed type representation for type {@link String}
-         * @param value Value to set for the string property.
-         */
-        public void setString(@jakarta.annotation.Nullable final String value) {
-            this.string = value;
-        }
-    }
-    /**
-     * Composed type wrapper for classes {@link ContactsPostRequestBodyCountryMember1}, {@link String}
-     */
-    @jakarta.annotation.Generated("com.microsoft.kiota")
-    public static class ContactsPostRequestBodyCountry implements ComposedTypeWrapper, Parsable {
-        /**
-         * Composed type representation for type {@link ContactsPostRequestBodyCountryMember1}
-         */
-        private ContactsPostRequestBodyCountryMember1 contactsPostRequestBodyCountryMember1;
-        /**
-         * Composed type representation for type {@link String}
-         */
-        private String string;
-        /**
-         * Creates a new instance of the appropriate class based on discriminator value
-         * @param parseNode The parse node to use to read the discriminator value and create the object
-         * @return a {@link ContactsPostRequestBodyCountry}
-         */
-        @jakarta.annotation.Nonnull
-        public static ContactsPostRequestBodyCountry createFromDiscriminatorValue(@jakarta.annotation.Nonnull final ParseNode parseNode) {
-            Objects.requireNonNull(parseNode);
-            final ContactsPostRequestBodyCountry result = new ContactsPostRequestBodyCountry();
-            if (parseNode.getStringValue() != null) {
-                result.setString(parseNode.getStringValue());
-            } else {
-                result.setContactsPostRequestBodyCountryMember1(new ContactsPostRequestBodyCountryMember1());
-            }
-            return result;
-        }
-        /**
-         * Gets the contactsPostRequestBody_countryMember1 property value. Composed type representation for type {@link ContactsPostRequestBodyCountryMember1}
-         * @return a {@link ContactsPostRequestBodyCountryMember1}
-         */
-        @jakarta.annotation.Nullable
-        public ContactsPostRequestBodyCountryMember1 getContactsPostRequestBodyCountryMember1() {
-            return this.contactsPostRequestBodyCountryMember1;
-        }
-        /**
-         * The deserialization information for the current model
-         * @return a {@link Map<String, java.util.function.Consumer<ParseNode>>}
-         */
-        @jakarta.annotation.Nonnull
-        public Map<String, java.util.function.Consumer<ParseNode>> getFieldDeserializers() {
-            if (this.getContactsPostRequestBodyCountryMember1() != null) {
-                return ParseNodeHelper.mergeDeserializersForIntersectionWrapper(this.getContactsPostRequestBodyCountryMember1());
-            }
-            return new HashMap<String, java.util.function.Consumer<ParseNode>>();
-        }
-        /**
-         * Gets the string property value. Composed type representation for type {@link String}
-         * @return a {@link String}
-         */
-        @jakarta.annotation.Nullable
-        public String getString() {
-            return this.string;
-        }
-        /**
-         * Serializes information the current object
-         * @param writer Serialization writer to use to serialize this model
-         */
-        public void serialize(@jakarta.annotation.Nonnull final SerializationWriter writer) {
-            Objects.requireNonNull(writer);
-            if (this.getString() != null) {
-                writer.writeStringValue(null, this.getString());
-            } else {
-                writer.writeObjectValue(null, this.getContactsPostRequestBodyCountryMember1());
-            }
-        }
-        /**
-         * Sets the contactsPostRequestBody_countryMember1 property value. Composed type representation for type {@link ContactsPostRequestBodyCountryMember1}
-         * @param value Value to set for the contactsPostRequestBody_countryMember1 property.
-         */
-        public void setContactsPostRequestBodyCountryMember1(@jakarta.annotation.Nullable final ContactsPostRequestBodyCountryMember1 value) {
-            this.contactsPostRequestBodyCountryMember1 = value;
-        }
-        /**
-         * Sets the string property value. Composed type representation for type {@link String}
-         * @param value Value to set for the string property.
-         */
-        public void setString(@jakarta.annotation.Nullable final String value) {
-            this.string = value;
-        }
-    }
-    /**
-     * Composed type wrapper for classes {@link ContactsPostRequestBodyLastNameMember1}, {@link String}
-     */
-    @jakarta.annotation.Generated("com.microsoft.kiota")
-    public static class ContactsPostRequestBodyLastName implements ComposedTypeWrapper, Parsable {
-        /**
-         * Composed type representation for type {@link ContactsPostRequestBodyLastNameMember1}
-         */
-        private ContactsPostRequestBodyLastNameMember1 contactsPostRequestBodyLastNameMember1;
-        /**
-         * Composed type representation for type {@link String}
-         */
-        private String string;
-        /**
-         * Creates a new instance of the appropriate class based on discriminator value
-         * @param parseNode The parse node to use to read the discriminator value and create the object
-         * @return a {@link ContactsPostRequestBodyLastName}
-         */
-        @jakarta.annotation.Nonnull
-        public static ContactsPostRequestBodyLastName createFromDiscriminatorValue(@jakarta.annotation.Nonnull final ParseNode parseNode) {
-            Objects.requireNonNull(parseNode);
-            final ContactsPostRequestBodyLastName result = new ContactsPostRequestBodyLastName();
-            if (parseNode.getStringValue() != null) {
-                result.setString(parseNode.getStringValue());
-            } else {
-                result.setContactsPostRequestBodyLastNameMember1(new ContactsPostRequestBodyLastNameMember1());
-            }
-            return result;
-        }
-        /**
-         * Gets the contactsPostRequestBody_lastNameMember1 property value. Composed type representation for type {@link ContactsPostRequestBodyLastNameMember1}
-         * @return a {@link ContactsPostRequestBodyLastNameMember1}
-         */
-        @jakarta.annotation.Nullable
-        public ContactsPostRequestBodyLastNameMember1 getContactsPostRequestBodyLastNameMember1() {
-            return this.contactsPostRequestBodyLastNameMember1;
-        }
-        /**
-         * The deserialization information for the current model
-         * @return a {@link Map<String, java.util.function.Consumer<ParseNode>>}
-         */
-        @jakarta.annotation.Nonnull
-        public Map<String, java.util.function.Consumer<ParseNode>> getFieldDeserializers() {
-            if (this.getContactsPostRequestBodyLastNameMember1() != null) {
-                return ParseNodeHelper.mergeDeserializersForIntersectionWrapper(this.getContactsPostRequestBodyLastNameMember1());
-            }
-            return new HashMap<String, java.util.function.Consumer<ParseNode>>();
-        }
-        /**
-         * Gets the string property value. Composed type representation for type {@link String}
-         * @return a {@link String}
-         */
-        @jakarta.annotation.Nullable
-        public String getString() {
-            return this.string;
-        }
-        /**
-         * Serializes information the current object
-         * @param writer Serialization writer to use to serialize this model
-         */
-        public void serialize(@jakarta.annotation.Nonnull final SerializationWriter writer) {
-            Objects.requireNonNull(writer);
-            if (this.getString() != null) {
-                writer.writeStringValue(null, this.getString());
-            } else {
-                writer.writeObjectValue(null, this.getContactsPostRequestBodyLastNameMember1());
-            }
-        }
-        /**
-         * Sets the contactsPostRequestBody_lastNameMember1 property value. Composed type representation for type {@link ContactsPostRequestBodyLastNameMember1}
-         * @param value Value to set for the contactsPostRequestBody_lastNameMember1 property.
-         */
-        public void setContactsPostRequestBodyLastNameMember1(@jakarta.annotation.Nullable final ContactsPostRequestBodyLastNameMember1 value) {
-            this.contactsPostRequestBodyLastNameMember1 = value;
-        }
-        /**
-         * Sets the string property value. Composed type representation for type {@link String}
-         * @param value Value to set for the string property.
-         */
-        public void setString(@jakarta.annotation.Nullable final String value) {
-            this.string = value;
-        }
-    }
-    /**
-     * Composed type wrapper for classes {@link ContactsPostRequestBodyLocaleMember1}, {@link String}
-     */
-    @jakarta.annotation.Generated("com.microsoft.kiota")
-    public static class ContactsPostRequestBodyLocale implements ComposedTypeWrapper, Parsable {
-        /**
-         * Composed type representation for type {@link ContactsPostRequestBodyLocaleMember1}
-         */
-        private ContactsPostRequestBodyLocaleMember1 contactsPostRequestBodyLocaleMember1;
-        /**
-         * Composed type representation for type {@link String}
-         */
-        private String string;
-        /**
-         * Creates a new instance of the appropriate class based on discriminator value
-         * @param parseNode The parse node to use to read the discriminator value and create the object
-         * @return a {@link ContactsPostRequestBodyLocale}
-         */
-        @jakarta.annotation.Nonnull
-        public static ContactsPostRequestBodyLocale createFromDiscriminatorValue(@jakarta.annotation.Nonnull final ParseNode parseNode) {
-            Objects.requireNonNull(parseNode);
-            final ContactsPostRequestBodyLocale result = new ContactsPostRequestBodyLocale();
-            if (parseNode.getStringValue() != null) {
-                result.setString(parseNode.getStringValue());
-            } else {
-                result.setContactsPostRequestBodyLocaleMember1(new ContactsPostRequestBodyLocaleMember1());
-            }
-            return result;
-        }
-        /**
-         * Gets the contactsPostRequestBody_localeMember1 property value. Composed type representation for type {@link ContactsPostRequestBodyLocaleMember1}
-         * @return a {@link ContactsPostRequestBodyLocaleMember1}
-         */
-        @jakarta.annotation.Nullable
-        public ContactsPostRequestBodyLocaleMember1 getContactsPostRequestBodyLocaleMember1() {
-            return this.contactsPostRequestBodyLocaleMember1;
-        }
-        /**
-         * The deserialization information for the current model
-         * @return a {@link Map<String, java.util.function.Consumer<ParseNode>>}
-         */
-        @jakarta.annotation.Nonnull
-        public Map<String, java.util.function.Consumer<ParseNode>> getFieldDeserializers() {
-            if (this.getContactsPostRequestBodyLocaleMember1() != null) {
-                return ParseNodeHelper.mergeDeserializersForIntersectionWrapper(this.getContactsPostRequestBodyLocaleMember1());
-            }
-            return new HashMap<String, java.util.function.Consumer<ParseNode>>();
-        }
-        /**
-         * Gets the string property value. Composed type representation for type {@link String}
-         * @return a {@link String}
-         */
-        @jakarta.annotation.Nullable
-        public String getString() {
-            return this.string;
-        }
-        /**
-         * Serializes information the current object
-         * @param writer Serialization writer to use to serialize this model
-         */
-        public void serialize(@jakarta.annotation.Nonnull final SerializationWriter writer) {
-            Objects.requireNonNull(writer);
-            if (this.getString() != null) {
-                writer.writeStringValue(null, this.getString());
-            } else {
-                writer.writeObjectValue(null, this.getContactsPostRequestBodyLocaleMember1());
-            }
-        }
-        /**
-         * Sets the contactsPostRequestBody_localeMember1 property value. Composed type representation for type {@link ContactsPostRequestBodyLocaleMember1}
-         * @param value Value to set for the contactsPostRequestBody_localeMember1 property.
-         */
-        public void setContactsPostRequestBodyLocaleMember1(@jakarta.annotation.Nullable final ContactsPostRequestBodyLocaleMember1 value) {
-            this.contactsPostRequestBodyLocaleMember1 = value;
-        }
-        /**
-         * Sets the string property value. Composed type representation for type {@link String}
-         * @param value Value to set for the string property.
-         */
-        public void setString(@jakarta.annotation.Nullable final String value) {
-            this.string = value;
-        }
-    }
-    /**
-     * Composed type wrapper for classes {@link ContactsPostRequestBodyPersonalNumberMember1}, {@link String}
-     */
-    @jakarta.annotation.Generated("com.microsoft.kiota")
-    public static class ContactsPostRequestBodyPersonalNumber implements ComposedTypeWrapper, Parsable {
-        /**
-         * Composed type representation for type {@link ContactsPostRequestBodyPersonalNumberMember1}
-         */
-        private ContactsPostRequestBodyPersonalNumberMember1 contactsPostRequestBodyPersonalNumberMember1;
-        /**
-         * Composed type representation for type {@link String}
-         */
-        private String string;
-        /**
-         * Creates a new instance of the appropriate class based on discriminator value
-         * @param parseNode The parse node to use to read the discriminator value and create the object
-         * @return a {@link ContactsPostRequestBodyPersonalNumber}
-         */
-        @jakarta.annotation.Nonnull
-        public static ContactsPostRequestBodyPersonalNumber createFromDiscriminatorValue(@jakarta.annotation.Nonnull final ParseNode parseNode) {
-            Objects.requireNonNull(parseNode);
-            final ContactsPostRequestBodyPersonalNumber result = new ContactsPostRequestBodyPersonalNumber();
-            if (parseNode.getStringValue() != null) {
-                result.setString(parseNode.getStringValue());
-            } else {
-                result.setContactsPostRequestBodyPersonalNumberMember1(new ContactsPostRequestBodyPersonalNumberMember1());
-            }
-            return result;
-        }
-        /**
-         * Gets the contactsPostRequestBody_personalNumberMember1 property value. Composed type representation for type {@link ContactsPostRequestBodyPersonalNumberMember1}
-         * @return a {@link ContactsPostRequestBodyPersonalNumberMember1}
-         */
-        @jakarta.annotation.Nullable
-        public ContactsPostRequestBodyPersonalNumberMember1 getContactsPostRequestBodyPersonalNumberMember1() {
-            return this.contactsPostRequestBodyPersonalNumberMember1;
-        }
-        /**
-         * The deserialization information for the current model
-         * @return a {@link Map<String, java.util.function.Consumer<ParseNode>>}
-         */
-        @jakarta.annotation.Nonnull
-        public Map<String, java.util.function.Consumer<ParseNode>> getFieldDeserializers() {
-            if (this.getContactsPostRequestBodyPersonalNumberMember1() != null) {
-                return ParseNodeHelper.mergeDeserializersForIntersectionWrapper(this.getContactsPostRequestBodyPersonalNumberMember1());
-            }
-            return new HashMap<String, java.util.function.Consumer<ParseNode>>();
-        }
-        /**
-         * Gets the string property value. Composed type representation for type {@link String}
-         * @return a {@link String}
-         */
-        @jakarta.annotation.Nullable
-        public String getString() {
-            return this.string;
-        }
-        /**
-         * Serializes information the current object
-         * @param writer Serialization writer to use to serialize this model
-         */
-        public void serialize(@jakarta.annotation.Nonnull final SerializationWriter writer) {
-            Objects.requireNonNull(writer);
-            if (this.getString() != null) {
-                writer.writeStringValue(null, this.getString());
-            } else {
-                writer.writeObjectValue(null, this.getContactsPostRequestBodyPersonalNumberMember1());
-            }
-        }
-        /**
-         * Sets the contactsPostRequestBody_personalNumberMember1 property value. Composed type representation for type {@link ContactsPostRequestBodyPersonalNumberMember1}
-         * @param value Value to set for the contactsPostRequestBody_personalNumberMember1 property.
-         */
-        public void setContactsPostRequestBodyPersonalNumberMember1(@jakarta.annotation.Nullable final ContactsPostRequestBodyPersonalNumberMember1 value) {
-            this.contactsPostRequestBodyPersonalNumberMember1 = value;
-        }
-        /**
-         * Sets the string property value. Composed type representation for type {@link String}
-         * @param value Value to set for the string property.
-         */
-        public void setString(@jakarta.annotation.Nullable final String value) {
-            this.string = value;
-        }
-    }
-    /**
-     * Composed type wrapper for classes {@link ContactsPostRequestBodyPhoneMember1}, {@link String}
-     */
-    @jakarta.annotation.Generated("com.microsoft.kiota")
-    public static class ContactsPostRequestBodyPhone implements ComposedTypeWrapper, Parsable {
-        /**
-         * Composed type representation for type {@link ContactsPostRequestBodyPhoneMember1}
-         */
-        private ContactsPostRequestBodyPhoneMember1 contactsPostRequestBodyPhoneMember1;
-        /**
-         * Composed type representation for type {@link String}
-         */
-        private String string;
-        /**
-         * Creates a new instance of the appropriate class based on discriminator value
-         * @param parseNode The parse node to use to read the discriminator value and create the object
-         * @return a {@link ContactsPostRequestBodyPhone}
-         */
-        @jakarta.annotation.Nonnull
-        public static ContactsPostRequestBodyPhone createFromDiscriminatorValue(@jakarta.annotation.Nonnull final ParseNode parseNode) {
-            Objects.requireNonNull(parseNode);
-            final ContactsPostRequestBodyPhone result = new ContactsPostRequestBodyPhone();
-            if (parseNode.getStringValue() != null) {
-                result.setString(parseNode.getStringValue());
-            } else {
-                result.setContactsPostRequestBodyPhoneMember1(new ContactsPostRequestBodyPhoneMember1());
-            }
-            return result;
-        }
-        /**
-         * Gets the contactsPostRequestBody_phoneMember1 property value. Composed type representation for type {@link ContactsPostRequestBodyPhoneMember1}
-         * @return a {@link ContactsPostRequestBodyPhoneMember1}
-         */
-        @jakarta.annotation.Nullable
-        public ContactsPostRequestBodyPhoneMember1 getContactsPostRequestBodyPhoneMember1() {
-            return this.contactsPostRequestBodyPhoneMember1;
-        }
-        /**
-         * The deserialization information for the current model
-         * @return a {@link Map<String, java.util.function.Consumer<ParseNode>>}
-         */
-        @jakarta.annotation.Nonnull
-        public Map<String, java.util.function.Consumer<ParseNode>> getFieldDeserializers() {
-            if (this.getContactsPostRequestBodyPhoneMember1() != null) {
-                return ParseNodeHelper.mergeDeserializersForIntersectionWrapper(this.getContactsPostRequestBodyPhoneMember1());
-            }
-            return new HashMap<String, java.util.function.Consumer<ParseNode>>();
-        }
-        /**
-         * Gets the string property value. Composed type representation for type {@link String}
-         * @return a {@link String}
-         */
-        @jakarta.annotation.Nullable
-        public String getString() {
-            return this.string;
-        }
-        /**
-         * Serializes information the current object
-         * @param writer Serialization writer to use to serialize this model
-         */
-        public void serialize(@jakarta.annotation.Nonnull final SerializationWriter writer) {
-            Objects.requireNonNull(writer);
-            if (this.getString() != null) {
-                writer.writeStringValue(null, this.getString());
-            } else {
-                writer.writeObjectValue(null, this.getContactsPostRequestBodyPhoneMember1());
-            }
-        }
-        /**
-         * Sets the contactsPostRequestBody_phoneMember1 property value. Composed type representation for type {@link ContactsPostRequestBodyPhoneMember1}
-         * @param value Value to set for the contactsPostRequestBody_phoneMember1 property.
-         */
-        public void setContactsPostRequestBodyPhoneMember1(@jakarta.annotation.Nullable final ContactsPostRequestBodyPhoneMember1 value) {
-            this.contactsPostRequestBodyPhoneMember1 = value;
-        }
-        /**
-         * Sets the string property value. Composed type representation for type {@link String}
-         * @param value Value to set for the string property.
-         */
-        public void setString(@jakarta.annotation.Nullable final String value) {
-            this.string = value;
-        }
-    }
-    /**
-     * Composed type wrapper for classes {@link ContactsPostRequestBodyProfessionMember1}, {@link String}
-     */
-    @jakarta.annotation.Generated("com.microsoft.kiota")
-    public static class ContactsPostRequestBodyProfession implements ComposedTypeWrapper, Parsable {
-        /**
-         * Composed type representation for type {@link ContactsPostRequestBodyProfessionMember1}
-         */
-        private ContactsPostRequestBodyProfessionMember1 contactsPostRequestBodyProfessionMember1;
-        /**
-         * Composed type representation for type {@link String}
-         */
-        private String string;
-        /**
-         * Creates a new instance of the appropriate class based on discriminator value
-         * @param parseNode The parse node to use to read the discriminator value and create the object
-         * @return a {@link ContactsPostRequestBodyProfession}
-         */
-        @jakarta.annotation.Nonnull
-        public static ContactsPostRequestBodyProfession createFromDiscriminatorValue(@jakarta.annotation.Nonnull final ParseNode parseNode) {
-            Objects.requireNonNull(parseNode);
-            final ContactsPostRequestBodyProfession result = new ContactsPostRequestBodyProfession();
-            if (parseNode.getStringValue() != null) {
-                result.setString(parseNode.getStringValue());
-            } else {
-                result.setContactsPostRequestBodyProfessionMember1(new ContactsPostRequestBodyProfessionMember1());
-            }
-            return result;
-        }
-        /**
-         * Gets the contactsPostRequestBody_professionMember1 property value. Composed type representation for type {@link ContactsPostRequestBodyProfessionMember1}
-         * @return a {@link ContactsPostRequestBodyProfessionMember1}
-         */
-        @jakarta.annotation.Nullable
-        public ContactsPostRequestBodyProfessionMember1 getContactsPostRequestBodyProfessionMember1() {
-            return this.contactsPostRequestBodyProfessionMember1;
-        }
-        /**
-         * The deserialization information for the current model
-         * @return a {@link Map<String, java.util.function.Consumer<ParseNode>>}
-         */
-        @jakarta.annotation.Nonnull
-        public Map<String, java.util.function.Consumer<ParseNode>> getFieldDeserializers() {
-            if (this.getContactsPostRequestBodyProfessionMember1() != null) {
-                return ParseNodeHelper.mergeDeserializersForIntersectionWrapper(this.getContactsPostRequestBodyProfessionMember1());
-            }
-            return new HashMap<String, java.util.function.Consumer<ParseNode>>();
-        }
-        /**
-         * Gets the string property value. Composed type representation for type {@link String}
-         * @return a {@link String}
-         */
-        @jakarta.annotation.Nullable
-        public String getString() {
-            return this.string;
-        }
-        /**
-         * Serializes information the current object
-         * @param writer Serialization writer to use to serialize this model
-         */
-        public void serialize(@jakarta.annotation.Nonnull final SerializationWriter writer) {
-            Objects.requireNonNull(writer);
-            if (this.getString() != null) {
-                writer.writeStringValue(null, this.getString());
-            } else {
-                writer.writeObjectValue(null, this.getContactsPostRequestBodyProfessionMember1());
-            }
-        }
-        /**
-         * Sets the contactsPostRequestBody_professionMember1 property value. Composed type representation for type {@link ContactsPostRequestBodyProfessionMember1}
-         * @param value Value to set for the contactsPostRequestBody_professionMember1 property.
-         */
-        public void setContactsPostRequestBodyProfessionMember1(@jakarta.annotation.Nullable final ContactsPostRequestBodyProfessionMember1 value) {
-            this.contactsPostRequestBodyProfessionMember1 = value;
-        }
-        /**
-         * Sets the string property value. Composed type representation for type {@link String}
-         * @param value Value to set for the string property.
-         */
-        public void setString(@jakarta.annotation.Nullable final String value) {
-            this.string = value;
-        }
-    }
-    /**
-     * Composed type wrapper for classes {@link ContactsPostRequestBodyRelationOtherMember1}, {@link String}
-     */
-    @jakarta.annotation.Generated("com.microsoft.kiota")
-    public static class ContactsPostRequestBodyRelationOther implements ComposedTypeWrapper, Parsable {
-        /**
-         * Composed type representation for type {@link ContactsPostRequestBodyRelationOtherMember1}
-         */
-        private ContactsPostRequestBodyRelationOtherMember1 contactsPostRequestBodyRelationOtherMember1;
-        /**
-         * Composed type representation for type {@link String}
-         */
-        private String string;
-        /**
-         * Creates a new instance of the appropriate class based on discriminator value
-         * @param parseNode The parse node to use to read the discriminator value and create the object
-         * @return a {@link ContactsPostRequestBodyRelationOther}
-         */
-        @jakarta.annotation.Nonnull
-        public static ContactsPostRequestBodyRelationOther createFromDiscriminatorValue(@jakarta.annotation.Nonnull final ParseNode parseNode) {
-            Objects.requireNonNull(parseNode);
-            final ContactsPostRequestBodyRelationOther result = new ContactsPostRequestBodyRelationOther();
-            if (parseNode.getStringValue() != null) {
-                result.setString(parseNode.getStringValue());
-            } else {
-                result.setContactsPostRequestBodyRelationOtherMember1(new ContactsPostRequestBodyRelationOtherMember1());
-            }
-            return result;
-        }
-        /**
-         * Gets the contactsPostRequestBody_relationOtherMember1 property value. Composed type representation for type {@link ContactsPostRequestBodyRelationOtherMember1}
-         * @return a {@link ContactsPostRequestBodyRelationOtherMember1}
-         */
-        @jakarta.annotation.Nullable
-        public ContactsPostRequestBodyRelationOtherMember1 getContactsPostRequestBodyRelationOtherMember1() {
-            return this.contactsPostRequestBodyRelationOtherMember1;
-        }
-        /**
-         * The deserialization information for the current model
-         * @return a {@link Map<String, java.util.function.Consumer<ParseNode>>}
-         */
-        @jakarta.annotation.Nonnull
-        public Map<String, java.util.function.Consumer<ParseNode>> getFieldDeserializers() {
-            if (this.getContactsPostRequestBodyRelationOtherMember1() != null) {
-                return ParseNodeHelper.mergeDeserializersForIntersectionWrapper(this.getContactsPostRequestBodyRelationOtherMember1());
-            }
-            return new HashMap<String, java.util.function.Consumer<ParseNode>>();
-        }
-        /**
-         * Gets the string property value. Composed type representation for type {@link String}
-         * @return a {@link String}
-         */
-        @jakarta.annotation.Nullable
-        public String getString() {
-            return this.string;
-        }
-        /**
-         * Serializes information the current object
-         * @param writer Serialization writer to use to serialize this model
-         */
-        public void serialize(@jakarta.annotation.Nonnull final SerializationWriter writer) {
-            Objects.requireNonNull(writer);
-            if (this.getString() != null) {
-                writer.writeStringValue(null, this.getString());
-            } else {
-                writer.writeObjectValue(null, this.getContactsPostRequestBodyRelationOtherMember1());
-            }
-        }
-        /**
-         * Sets the contactsPostRequestBody_relationOtherMember1 property value. Composed type representation for type {@link ContactsPostRequestBodyRelationOtherMember1}
-         * @param value Value to set for the contactsPostRequestBody_relationOtherMember1 property.
-         */
-        public void setContactsPostRequestBodyRelationOtherMember1(@jakarta.annotation.Nullable final ContactsPostRequestBodyRelationOtherMember1 value) {
-            this.contactsPostRequestBodyRelationOtherMember1 = value;
         }
         /**
          * Sets the string property value. Composed type representation for type {@link String}

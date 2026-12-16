@@ -4,6 +4,7 @@ import com.microsoft.kiota.serialization.AdditionalDataHolder;
 import com.microsoft.kiota.serialization.ComposedTypeWrapper;
 import com.microsoft.kiota.serialization.Parsable;
 import com.microsoft.kiota.serialization.ParseNode;
+import com.microsoft.kiota.serialization.ParseNodeHelper;
 import com.microsoft.kiota.serialization.SerializationWriter;
 import com.microsoft.kiota.serialization.UntypedNode;
 import java.util.HashMap;
@@ -18,7 +19,7 @@ public class TerrainsPutRequestBodyGeoJsonMember2 implements AdditionalDataHolde
     /**
      * The geometry property
      */
-    private Object geometry;
+    private TerrainsPutRequestBodyGeoJsonMember2Geometry geometry;
     /**
      * The id property
      */
@@ -62,7 +63,7 @@ public class TerrainsPutRequestBodyGeoJsonMember2 implements AdditionalDataHolde
     @jakarta.annotation.Nonnull
     public Map<String, java.util.function.Consumer<ParseNode>> getFieldDeserializers() {
         final HashMap<String, java.util.function.Consumer<ParseNode>> deserializerMap = new HashMap<String, java.util.function.Consumer<ParseNode>>(4);
-        deserializerMap.put("geometry", (n) -> { this.setGeometry(eu.tillor.sdk.internal.Json.toNative(n.getObjectValue(UntypedNode::createFromDiscriminatorValue))); });
+        deserializerMap.put("geometry", (n) -> { this.setGeometry(n.getObjectValue(TerrainsPutRequestBodyGeoJsonMember2Geometry::createFromDiscriminatorValue)); });
         deserializerMap.put("id", (n) -> { this.setId(n.getObjectValue(TerrainsPutRequestBodyGeoJsonMember2Id::createFromDiscriminatorValue)); });
         deserializerMap.put("properties", (n) -> { this.setProperties(eu.tillor.sdk.internal.Json.toNative(n.getObjectValue(UntypedNode::createFromDiscriminatorValue))); });
         deserializerMap.put("type", (n) -> { this.setType(n.getStringValue()); });
@@ -70,10 +71,10 @@ public class TerrainsPutRequestBodyGeoJsonMember2 implements AdditionalDataHolde
     }
     /**
      * Gets the geometry property value. The geometry property
-     * @return a {@link Object}: a Map, List, String, Number, Boolean or null
+     * @return a {@link TerrainsPutRequestBodyGeoJsonMember2Geometry}
      */
     @jakarta.annotation.Nullable
-    public Object getGeometry() {
+    public TerrainsPutRequestBodyGeoJsonMember2Geometry getGeometry() {
         return this.geometry;
     }
     /**
@@ -106,7 +107,7 @@ public class TerrainsPutRequestBodyGeoJsonMember2 implements AdditionalDataHolde
      */
     public void serialize(@jakarta.annotation.Nonnull final SerializationWriter writer) {
         Objects.requireNonNull(writer);
-        writer.writeObjectValue("geometry", eu.tillor.sdk.internal.Json.toNode(this.getGeometry()));
+        writer.writeObjectValue("geometry", this.getGeometry());
         writer.writeObjectValue("id", this.getId());
         writer.writeObjectValue("properties", eu.tillor.sdk.internal.Json.toNode(this.getProperties()));
         writer.writeStringValue("type", this.getType());
@@ -123,7 +124,7 @@ public class TerrainsPutRequestBodyGeoJsonMember2 implements AdditionalDataHolde
      * Sets the geometry property value. The geometry property
      * @param value Value to set for the geometry property.
      */
-    public void setGeometry(@jakarta.annotation.Nullable final Object value) {
+    public void setGeometry(@jakarta.annotation.Nullable final TerrainsPutRequestBodyGeoJsonMember2Geometry value) {
         this.geometry = value;
     }
     /**
@@ -146,6 +147,182 @@ public class TerrainsPutRequestBodyGeoJsonMember2 implements AdditionalDataHolde
      */
     public void setType(@jakarta.annotation.Nullable final String value) {
         this.type = value;
+    }
+    /**
+     * Composed type wrapper for classes {@link TerrainsPutRequestBodyGeoJsonMember2GeometryMember1}, {@link TerrainsPutRequestBodyGeoJsonMember2GeometryMember2}, {@link TerrainsPutRequestBodyGeoJsonMember2GeometryMember3}, {@link TerrainsPutRequestBodyGeoJsonMember2GeometryMember4}, {@link TerrainsPutRequestBodyGeoJsonMember2GeometryMember5}, {@link TerrainsPutRequestBodyGeoJsonMember2GeometryMember6}, {@link TerrainsPutRequestBodyGeoJsonMember2GeometryMember7}
+     */
+    @jakarta.annotation.Generated("com.microsoft.kiota")
+    public static class TerrainsPutRequestBodyGeoJsonMember2Geometry implements ComposedTypeWrapper, Parsable {
+        /**
+         * Composed type representation for type {@link TerrainsPutRequestBodyGeoJsonMember2GeometryMember1}
+         */
+        private TerrainsPutRequestBodyGeoJsonMember2GeometryMember1 terrainsPutRequestBodyGeoJsonMember2GeometryMember1;
+        /**
+         * Composed type representation for type {@link TerrainsPutRequestBodyGeoJsonMember2GeometryMember2}
+         */
+        private TerrainsPutRequestBodyGeoJsonMember2GeometryMember2 terrainsPutRequestBodyGeoJsonMember2GeometryMember2;
+        /**
+         * Composed type representation for type {@link TerrainsPutRequestBodyGeoJsonMember2GeometryMember3}
+         */
+        private TerrainsPutRequestBodyGeoJsonMember2GeometryMember3 terrainsPutRequestBodyGeoJsonMember2GeometryMember3;
+        /**
+         * Composed type representation for type {@link TerrainsPutRequestBodyGeoJsonMember2GeometryMember4}
+         */
+        private TerrainsPutRequestBodyGeoJsonMember2GeometryMember4 terrainsPutRequestBodyGeoJsonMember2GeometryMember4;
+        /**
+         * Composed type representation for type {@link TerrainsPutRequestBodyGeoJsonMember2GeometryMember5}
+         */
+        private TerrainsPutRequestBodyGeoJsonMember2GeometryMember5 terrainsPutRequestBodyGeoJsonMember2GeometryMember5;
+        /**
+         * Composed type representation for type {@link TerrainsPutRequestBodyGeoJsonMember2GeometryMember6}
+         */
+        private TerrainsPutRequestBodyGeoJsonMember2GeometryMember6 terrainsPutRequestBodyGeoJsonMember2GeometryMember6;
+        /**
+         * Composed type representation for type {@link TerrainsPutRequestBodyGeoJsonMember2GeometryMember7}
+         */
+        private TerrainsPutRequestBodyGeoJsonMember2GeometryMember7 terrainsPutRequestBodyGeoJsonMember2GeometryMember7;
+        /**
+         * Creates a new instance of the appropriate class based on discriminator value
+         * @param parseNode The parse node to use to read the discriminator value and create the object
+         * @return a {@link TerrainsPutRequestBodyGeoJsonMember2Geometry}
+         */
+        @jakarta.annotation.Nonnull
+        public static TerrainsPutRequestBodyGeoJsonMember2Geometry createFromDiscriminatorValue(@jakarta.annotation.Nonnull final ParseNode parseNode) {
+            Objects.requireNonNull(parseNode);
+            final TerrainsPutRequestBodyGeoJsonMember2Geometry result = new TerrainsPutRequestBodyGeoJsonMember2Geometry();
+            result.setTerrainsPutRequestBodyGeoJsonMember2GeometryMember1(new TerrainsPutRequestBodyGeoJsonMember2GeometryMember1());
+            result.setTerrainsPutRequestBodyGeoJsonMember2GeometryMember2(new TerrainsPutRequestBodyGeoJsonMember2GeometryMember2());
+            result.setTerrainsPutRequestBodyGeoJsonMember2GeometryMember3(new TerrainsPutRequestBodyGeoJsonMember2GeometryMember3());
+            result.setTerrainsPutRequestBodyGeoJsonMember2GeometryMember4(new TerrainsPutRequestBodyGeoJsonMember2GeometryMember4());
+            result.setTerrainsPutRequestBodyGeoJsonMember2GeometryMember5(new TerrainsPutRequestBodyGeoJsonMember2GeometryMember5());
+            result.setTerrainsPutRequestBodyGeoJsonMember2GeometryMember6(new TerrainsPutRequestBodyGeoJsonMember2GeometryMember6());
+            result.setTerrainsPutRequestBodyGeoJsonMember2GeometryMember7(new TerrainsPutRequestBodyGeoJsonMember2GeometryMember7());
+            return result;
+        }
+        /**
+         * The deserialization information for the current model
+         * @return a {@link Map<String, java.util.function.Consumer<ParseNode>>}
+         */
+        @jakarta.annotation.Nonnull
+        public Map<String, java.util.function.Consumer<ParseNode>> getFieldDeserializers() {
+            if (this.getTerrainsPutRequestBodyGeoJsonMember2GeometryMember1() != null || this.getTerrainsPutRequestBodyGeoJsonMember2GeometryMember2() != null || this.getTerrainsPutRequestBodyGeoJsonMember2GeometryMember3() != null || this.getTerrainsPutRequestBodyGeoJsonMember2GeometryMember4() != null || this.getTerrainsPutRequestBodyGeoJsonMember2GeometryMember5() != null || this.getTerrainsPutRequestBodyGeoJsonMember2GeometryMember6() != null || this.getTerrainsPutRequestBodyGeoJsonMember2GeometryMember7() != null) {
+                return ParseNodeHelper.mergeDeserializersForIntersectionWrapper(this.getTerrainsPutRequestBodyGeoJsonMember2GeometryMember1(), this.getTerrainsPutRequestBodyGeoJsonMember2GeometryMember2(), this.getTerrainsPutRequestBodyGeoJsonMember2GeometryMember3(), this.getTerrainsPutRequestBodyGeoJsonMember2GeometryMember4(), this.getTerrainsPutRequestBodyGeoJsonMember2GeometryMember5(), this.getTerrainsPutRequestBodyGeoJsonMember2GeometryMember6(), this.getTerrainsPutRequestBodyGeoJsonMember2GeometryMember7());
+            }
+            return new HashMap<String, java.util.function.Consumer<ParseNode>>();
+        }
+        /**
+         * Gets the TerrainsPutRequestBody_geoJsonMember2_geometryMember1 property value. Composed type representation for type {@link TerrainsPutRequestBodyGeoJsonMember2GeometryMember1}
+         * @return a {@link TerrainsPutRequestBodyGeoJsonMember2GeometryMember1}
+         */
+        @jakarta.annotation.Nullable
+        public TerrainsPutRequestBodyGeoJsonMember2GeometryMember1 getTerrainsPutRequestBodyGeoJsonMember2GeometryMember1() {
+            return this.terrainsPutRequestBodyGeoJsonMember2GeometryMember1;
+        }
+        /**
+         * Gets the TerrainsPutRequestBody_geoJsonMember2_geometryMember2 property value. Composed type representation for type {@link TerrainsPutRequestBodyGeoJsonMember2GeometryMember2}
+         * @return a {@link TerrainsPutRequestBodyGeoJsonMember2GeometryMember2}
+         */
+        @jakarta.annotation.Nullable
+        public TerrainsPutRequestBodyGeoJsonMember2GeometryMember2 getTerrainsPutRequestBodyGeoJsonMember2GeometryMember2() {
+            return this.terrainsPutRequestBodyGeoJsonMember2GeometryMember2;
+        }
+        /**
+         * Gets the TerrainsPutRequestBody_geoJsonMember2_geometryMember3 property value. Composed type representation for type {@link TerrainsPutRequestBodyGeoJsonMember2GeometryMember3}
+         * @return a {@link TerrainsPutRequestBodyGeoJsonMember2GeometryMember3}
+         */
+        @jakarta.annotation.Nullable
+        public TerrainsPutRequestBodyGeoJsonMember2GeometryMember3 getTerrainsPutRequestBodyGeoJsonMember2GeometryMember3() {
+            return this.terrainsPutRequestBodyGeoJsonMember2GeometryMember3;
+        }
+        /**
+         * Gets the TerrainsPutRequestBody_geoJsonMember2_geometryMember4 property value. Composed type representation for type {@link TerrainsPutRequestBodyGeoJsonMember2GeometryMember4}
+         * @return a {@link TerrainsPutRequestBodyGeoJsonMember2GeometryMember4}
+         */
+        @jakarta.annotation.Nullable
+        public TerrainsPutRequestBodyGeoJsonMember2GeometryMember4 getTerrainsPutRequestBodyGeoJsonMember2GeometryMember4() {
+            return this.terrainsPutRequestBodyGeoJsonMember2GeometryMember4;
+        }
+        /**
+         * Gets the TerrainsPutRequestBody_geoJsonMember2_geometryMember5 property value. Composed type representation for type {@link TerrainsPutRequestBodyGeoJsonMember2GeometryMember5}
+         * @return a {@link TerrainsPutRequestBodyGeoJsonMember2GeometryMember5}
+         */
+        @jakarta.annotation.Nullable
+        public TerrainsPutRequestBodyGeoJsonMember2GeometryMember5 getTerrainsPutRequestBodyGeoJsonMember2GeometryMember5() {
+            return this.terrainsPutRequestBodyGeoJsonMember2GeometryMember5;
+        }
+        /**
+         * Gets the TerrainsPutRequestBody_geoJsonMember2_geometryMember6 property value. Composed type representation for type {@link TerrainsPutRequestBodyGeoJsonMember2GeometryMember6}
+         * @return a {@link TerrainsPutRequestBodyGeoJsonMember2GeometryMember6}
+         */
+        @jakarta.annotation.Nullable
+        public TerrainsPutRequestBodyGeoJsonMember2GeometryMember6 getTerrainsPutRequestBodyGeoJsonMember2GeometryMember6() {
+            return this.terrainsPutRequestBodyGeoJsonMember2GeometryMember6;
+        }
+        /**
+         * Gets the TerrainsPutRequestBody_geoJsonMember2_geometryMember7 property value. Composed type representation for type {@link TerrainsPutRequestBodyGeoJsonMember2GeometryMember7}
+         * @return a {@link TerrainsPutRequestBodyGeoJsonMember2GeometryMember7}
+         */
+        @jakarta.annotation.Nullable
+        public TerrainsPutRequestBodyGeoJsonMember2GeometryMember7 getTerrainsPutRequestBodyGeoJsonMember2GeometryMember7() {
+            return this.terrainsPutRequestBodyGeoJsonMember2GeometryMember7;
+        }
+        /**
+         * Serializes information the current object
+         * @param writer Serialization writer to use to serialize this model
+         */
+        public void serialize(@jakarta.annotation.Nonnull final SerializationWriter writer) {
+            Objects.requireNonNull(writer);
+            writer.writeObjectValue(null, this.getTerrainsPutRequestBodyGeoJsonMember2GeometryMember1(), this.getTerrainsPutRequestBodyGeoJsonMember2GeometryMember2(), this.getTerrainsPutRequestBodyGeoJsonMember2GeometryMember3(), this.getTerrainsPutRequestBodyGeoJsonMember2GeometryMember4(), this.getTerrainsPutRequestBodyGeoJsonMember2GeometryMember5(), this.getTerrainsPutRequestBodyGeoJsonMember2GeometryMember6(), this.getTerrainsPutRequestBodyGeoJsonMember2GeometryMember7());
+        }
+        /**
+         * Sets the TerrainsPutRequestBody_geoJsonMember2_geometryMember1 property value. Composed type representation for type {@link TerrainsPutRequestBodyGeoJsonMember2GeometryMember1}
+         * @param value Value to set for the TerrainsPutRequestBody_geoJsonMember2_geometryMember1 property.
+         */
+        public void setTerrainsPutRequestBodyGeoJsonMember2GeometryMember1(@jakarta.annotation.Nullable final TerrainsPutRequestBodyGeoJsonMember2GeometryMember1 value) {
+            this.terrainsPutRequestBodyGeoJsonMember2GeometryMember1 = value;
+        }
+        /**
+         * Sets the TerrainsPutRequestBody_geoJsonMember2_geometryMember2 property value. Composed type representation for type {@link TerrainsPutRequestBodyGeoJsonMember2GeometryMember2}
+         * @param value Value to set for the TerrainsPutRequestBody_geoJsonMember2_geometryMember2 property.
+         */
+        public void setTerrainsPutRequestBodyGeoJsonMember2GeometryMember2(@jakarta.annotation.Nullable final TerrainsPutRequestBodyGeoJsonMember2GeometryMember2 value) {
+            this.terrainsPutRequestBodyGeoJsonMember2GeometryMember2 = value;
+        }
+        /**
+         * Sets the TerrainsPutRequestBody_geoJsonMember2_geometryMember3 property value. Composed type representation for type {@link TerrainsPutRequestBodyGeoJsonMember2GeometryMember3}
+         * @param value Value to set for the TerrainsPutRequestBody_geoJsonMember2_geometryMember3 property.
+         */
+        public void setTerrainsPutRequestBodyGeoJsonMember2GeometryMember3(@jakarta.annotation.Nullable final TerrainsPutRequestBodyGeoJsonMember2GeometryMember3 value) {
+            this.terrainsPutRequestBodyGeoJsonMember2GeometryMember3 = value;
+        }
+        /**
+         * Sets the TerrainsPutRequestBody_geoJsonMember2_geometryMember4 property value. Composed type representation for type {@link TerrainsPutRequestBodyGeoJsonMember2GeometryMember4}
+         * @param value Value to set for the TerrainsPutRequestBody_geoJsonMember2_geometryMember4 property.
+         */
+        public void setTerrainsPutRequestBodyGeoJsonMember2GeometryMember4(@jakarta.annotation.Nullable final TerrainsPutRequestBodyGeoJsonMember2GeometryMember4 value) {
+            this.terrainsPutRequestBodyGeoJsonMember2GeometryMember4 = value;
+        }
+        /**
+         * Sets the TerrainsPutRequestBody_geoJsonMember2_geometryMember5 property value. Composed type representation for type {@link TerrainsPutRequestBodyGeoJsonMember2GeometryMember5}
+         * @param value Value to set for the TerrainsPutRequestBody_geoJsonMember2_geometryMember5 property.
+         */
+        public void setTerrainsPutRequestBodyGeoJsonMember2GeometryMember5(@jakarta.annotation.Nullable final TerrainsPutRequestBodyGeoJsonMember2GeometryMember5 value) {
+            this.terrainsPutRequestBodyGeoJsonMember2GeometryMember5 = value;
+        }
+        /**
+         * Sets the TerrainsPutRequestBody_geoJsonMember2_geometryMember6 property value. Composed type representation for type {@link TerrainsPutRequestBodyGeoJsonMember2GeometryMember6}
+         * @param value Value to set for the TerrainsPutRequestBody_geoJsonMember2_geometryMember6 property.
+         */
+        public void setTerrainsPutRequestBodyGeoJsonMember2GeometryMember6(@jakarta.annotation.Nullable final TerrainsPutRequestBodyGeoJsonMember2GeometryMember6 value) {
+            this.terrainsPutRequestBodyGeoJsonMember2GeometryMember6 = value;
+        }
+        /**
+         * Sets the TerrainsPutRequestBody_geoJsonMember2_geometryMember7 property value. Composed type representation for type {@link TerrainsPutRequestBodyGeoJsonMember2GeometryMember7}
+         * @param value Value to set for the TerrainsPutRequestBody_geoJsonMember2_geometryMember7 property.
+         */
+        public void setTerrainsPutRequestBodyGeoJsonMember2GeometryMember7(@jakarta.annotation.Nullable final TerrainsPutRequestBodyGeoJsonMember2GeometryMember7 value) {
+            this.terrainsPutRequestBodyGeoJsonMember2GeometryMember7 = value;
+        }
     }
     /**
      * Composed type wrapper for classes {@link Double}, {@link String}

@@ -1,10 +1,8 @@
 package eu.tillor.sdk.generated.orgs.item.search;
 
 import com.microsoft.kiota.serialization.AdditionalDataHolder;
-import com.microsoft.kiota.serialization.ComposedTypeWrapper;
 import com.microsoft.kiota.serialization.Parsable;
 import com.microsoft.kiota.serialization.ParseNode;
-import com.microsoft.kiota.serialization.ParseNodeHelper;
 import com.microsoft.kiota.serialization.SerializationWriter;
 import com.microsoft.kiota.serialization.UntypedNode;
 import java.time.OffsetDateTime;
@@ -421,81 +419,5 @@ public class SearchGetResponseOccupationHits implements AdditionalDataHolder, Pa
      */
     public void setUrl(@jakarta.annotation.Nullable final String value) {
         this.url = value;
-    }
-    /**
-     * Composed type wrapper for classes {@link SearchGetResponseOccupationHitsRentPeriodMember1}, {@link SearchGetResponseOccupationHitsRentPeriodMember2}
-     */
-    @jakarta.annotation.Generated("com.microsoft.kiota")
-    public static class SearchGetResponseOccupationHitsRentPeriod implements ComposedTypeWrapper, Parsable {
-        /**
-         * Composed type representation for type {@link SearchGetResponseOccupationHitsRentPeriodMember1}
-         */
-        private SearchGetResponseOccupationHitsRentPeriodMember1 searchGetResponseOccupationHitsRentPeriodMember1;
-        /**
-         * Composed type representation for type {@link SearchGetResponseOccupationHitsRentPeriodMember2}
-         */
-        private SearchGetResponseOccupationHitsRentPeriodMember2 searchGetResponseOccupationHitsRentPeriodMember2;
-        /**
-         * Creates a new instance of the appropriate class based on discriminator value
-         * @param parseNode The parse node to use to read the discriminator value and create the object
-         * @return a {@link SearchGetResponseOccupationHitsRentPeriod}
-         */
-        @jakarta.annotation.Nonnull
-        public static SearchGetResponseOccupationHitsRentPeriod createFromDiscriminatorValue(@jakarta.annotation.Nonnull final ParseNode parseNode) {
-            Objects.requireNonNull(parseNode);
-            final SearchGetResponseOccupationHitsRentPeriod result = new SearchGetResponseOccupationHitsRentPeriod();
-            result.setSearchGetResponseOccupationHitsRentPeriodMember1(new SearchGetResponseOccupationHitsRentPeriodMember1());
-            result.setSearchGetResponseOccupationHitsRentPeriodMember2(new SearchGetResponseOccupationHitsRentPeriodMember2());
-            return result;
-        }
-        /**
-         * The deserialization information for the current model
-         * @return a {@link Map<String, java.util.function.Consumer<ParseNode>>}
-         */
-        @jakarta.annotation.Nonnull
-        public Map<String, java.util.function.Consumer<ParseNode>> getFieldDeserializers() {
-            if (this.getSearchGetResponseOccupationHitsRentPeriodMember1() != null || this.getSearchGetResponseOccupationHitsRentPeriodMember2() != null) {
-                return ParseNodeHelper.mergeDeserializersForIntersectionWrapper(this.getSearchGetResponseOccupationHitsRentPeriodMember1(), this.getSearchGetResponseOccupationHitsRentPeriodMember2());
-            }
-            return new HashMap<String, java.util.function.Consumer<ParseNode>>();
-        }
-        /**
-         * Gets the searchGetResponse_occupation_hits_rentPeriodMember1 property value. Composed type representation for type {@link SearchGetResponseOccupationHitsRentPeriodMember1}
-         * @return a {@link SearchGetResponseOccupationHitsRentPeriodMember1}
-         */
-        @jakarta.annotation.Nullable
-        public SearchGetResponseOccupationHitsRentPeriodMember1 getSearchGetResponseOccupationHitsRentPeriodMember1() {
-            return this.searchGetResponseOccupationHitsRentPeriodMember1;
-        }
-        /**
-         * Gets the searchGetResponse_occupation_hits_rentPeriodMember2 property value. Composed type representation for type {@link SearchGetResponseOccupationHitsRentPeriodMember2}
-         * @return a {@link SearchGetResponseOccupationHitsRentPeriodMember2}
-         */
-        @jakarta.annotation.Nullable
-        public SearchGetResponseOccupationHitsRentPeriodMember2 getSearchGetResponseOccupationHitsRentPeriodMember2() {
-            return this.searchGetResponseOccupationHitsRentPeriodMember2;
-        }
-        /**
-         * Serializes information the current object
-         * @param writer Serialization writer to use to serialize this model
-         */
-        public void serialize(@jakarta.annotation.Nonnull final SerializationWriter writer) {
-            Objects.requireNonNull(writer);
-            writer.writeObjectValue(null, this.getSearchGetResponseOccupationHitsRentPeriodMember1(), this.getSearchGetResponseOccupationHitsRentPeriodMember2());
-        }
-        /**
-         * Sets the searchGetResponse_occupation_hits_rentPeriodMember1 property value. Composed type representation for type {@link SearchGetResponseOccupationHitsRentPeriodMember1}
-         * @param value Value to set for the searchGetResponse_occupation_hits_rentPeriodMember1 property.
-         */
-        public void setSearchGetResponseOccupationHitsRentPeriodMember1(@jakarta.annotation.Nullable final SearchGetResponseOccupationHitsRentPeriodMember1 value) {
-            this.searchGetResponseOccupationHitsRentPeriodMember1 = value;
-        }
-        /**
-         * Sets the searchGetResponse_occupation_hits_rentPeriodMember2 property value. Composed type representation for type {@link SearchGetResponseOccupationHitsRentPeriodMember2}
-         * @param value Value to set for the searchGetResponse_occupation_hits_rentPeriodMember2 property.
-         */
-        public void setSearchGetResponseOccupationHitsRentPeriodMember2(@jakarta.annotation.Nullable final SearchGetResponseOccupationHitsRentPeriodMember2 value) {
-            this.searchGetResponseOccupationHitsRentPeriodMember2 = value;
-        }
     }
 }

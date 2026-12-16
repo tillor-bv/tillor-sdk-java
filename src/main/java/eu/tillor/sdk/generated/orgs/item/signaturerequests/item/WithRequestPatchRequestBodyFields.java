@@ -1,10 +1,8 @@
 package eu.tillor.sdk.generated.orgs.item.signaturerequests.item;
 
 import com.microsoft.kiota.serialization.AdditionalDataHolder;
-import com.microsoft.kiota.serialization.ComposedTypeWrapper;
 import com.microsoft.kiota.serialization.Parsable;
 import com.microsoft.kiota.serialization.ParseNode;
-import com.microsoft.kiota.serialization.ParseNodeHelper;
 import com.microsoft.kiota.serialization.SerializationWriter;
 import java.util.HashMap;
 import java.util.Map;
@@ -26,7 +24,7 @@ public class WithRequestPatchRequestBodyFields implements AdditionalDataHolder, 
     /**
      * The label property
      */
-    private WithRequestPatchRequestBodyFieldsLabel label;
+    private String label;
     /**
      * The page property
      */
@@ -93,7 +91,7 @@ public class WithRequestPatchRequestBodyFields implements AdditionalDataHolder, 
         final HashMap<String, java.util.function.Consumer<ParseNode>> deserializerMap = new HashMap<String, java.util.function.Consumer<ParseNode>>(11);
         deserializerMap.put("height", (n) -> { this.setHeight(n.getDoubleValue()); });
         deserializerMap.put("kind", (n) -> { this.setKind(n.getEnumValue(WithRequestPatchRequestBodyFieldsKind::forValue)); });
-        deserializerMap.put("label", (n) -> { this.setLabel(n.getObjectValue(WithRequestPatchRequestBodyFieldsLabel::createFromDiscriminatorValue)); });
+        deserializerMap.put("label", (n) -> { this.setLabel(n.getStringValue()); });
         deserializerMap.put("page", (n) -> { this.setPage(n.getIntegerValue()); });
         deserializerMap.put("pageHeightPt", (n) -> { this.setPageHeightPt(n.getDoubleValue()); });
         deserializerMap.put("pageWidthPt", (n) -> { this.setPageWidthPt(n.getDoubleValue()); });
@@ -122,10 +120,10 @@ public class WithRequestPatchRequestBodyFields implements AdditionalDataHolder, 
     }
     /**
      * Gets the label property value. The label property
-     * @return a {@link WithRequestPatchRequestBodyFieldsLabel}
+     * @return a {@link String}
      */
     @jakarta.annotation.Nullable
-    public WithRequestPatchRequestBodyFieldsLabel getLabel() {
+    public String getLabel() {
         return this.label;
     }
     /**
@@ -200,7 +198,7 @@ public class WithRequestPatchRequestBodyFields implements AdditionalDataHolder, 
         Objects.requireNonNull(writer);
         writer.writeDoubleValue("height", this.getHeight());
         writer.writeEnumValue("kind", this.getKind());
-        writer.writeObjectValue("label", this.getLabel());
+        writer.writeStringValue("label", this.getLabel());
         writer.writeIntegerValue("page", this.getPage());
         writer.writeDoubleValue("pageHeightPt", this.getPageHeightPt());
         writer.writeDoubleValue("pageWidthPt", this.getPageWidthPt());
@@ -236,7 +234,7 @@ public class WithRequestPatchRequestBodyFields implements AdditionalDataHolder, 
      * Sets the label property value. The label property
      * @param value Value to set for the label property.
      */
-    public void setLabel(@jakarta.annotation.Nullable final WithRequestPatchRequestBodyFieldsLabel value) {
+    public void setLabel(@jakarta.annotation.Nullable final String value) {
         this.label = value;
     }
     /**
@@ -294,88 +292,5 @@ public class WithRequestPatchRequestBodyFields implements AdditionalDataHolder, 
      */
     public void setY(@jakarta.annotation.Nullable final Double value) {
         this.y = value;
-    }
-    /**
-     * Composed type wrapper for classes {@link String}, {@link WithRequestPatchRequestBodyFieldsLabelMember1}
-     */
-    @jakarta.annotation.Generated("com.microsoft.kiota")
-    public static class WithRequestPatchRequestBodyFieldsLabel implements ComposedTypeWrapper, Parsable {
-        /**
-         * Composed type representation for type {@link String}
-         */
-        private String string;
-        /**
-         * Composed type representation for type {@link WithRequestPatchRequestBodyFieldsLabelMember1}
-         */
-        private WithRequestPatchRequestBodyFieldsLabelMember1 withRequestPatchRequestBodyFieldsLabelMember1;
-        /**
-         * Creates a new instance of the appropriate class based on discriminator value
-         * @param parseNode The parse node to use to read the discriminator value and create the object
-         * @return a {@link WithRequestPatchRequestBodyFieldsLabel}
-         */
-        @jakarta.annotation.Nonnull
-        public static WithRequestPatchRequestBodyFieldsLabel createFromDiscriminatorValue(@jakarta.annotation.Nonnull final ParseNode parseNode) {
-            Objects.requireNonNull(parseNode);
-            final WithRequestPatchRequestBodyFieldsLabel result = new WithRequestPatchRequestBodyFieldsLabel();
-            if (parseNode.getStringValue() != null) {
-                result.setString(parseNode.getStringValue());
-            } else {
-                result.setWithRequestPatchRequestBodyFieldsLabelMember1(new WithRequestPatchRequestBodyFieldsLabelMember1());
-            }
-            return result;
-        }
-        /**
-         * The deserialization information for the current model
-         * @return a {@link Map<String, java.util.function.Consumer<ParseNode>>}
-         */
-        @jakarta.annotation.Nonnull
-        public Map<String, java.util.function.Consumer<ParseNode>> getFieldDeserializers() {
-            if (this.getWithRequestPatchRequestBodyFieldsLabelMember1() != null) {
-                return ParseNodeHelper.mergeDeserializersForIntersectionWrapper(this.getWithRequestPatchRequestBodyFieldsLabelMember1());
-            }
-            return new HashMap<String, java.util.function.Consumer<ParseNode>>();
-        }
-        /**
-         * Gets the string property value. Composed type representation for type {@link String}
-         * @return a {@link String}
-         */
-        @jakarta.annotation.Nullable
-        public String getString() {
-            return this.string;
-        }
-        /**
-         * Gets the WithRequestPatchRequestBody_fields_labelMember1 property value. Composed type representation for type {@link WithRequestPatchRequestBodyFieldsLabelMember1}
-         * @return a {@link WithRequestPatchRequestBodyFieldsLabelMember1}
-         */
-        @jakarta.annotation.Nullable
-        public WithRequestPatchRequestBodyFieldsLabelMember1 getWithRequestPatchRequestBodyFieldsLabelMember1() {
-            return this.withRequestPatchRequestBodyFieldsLabelMember1;
-        }
-        /**
-         * Serializes information the current object
-         * @param writer Serialization writer to use to serialize this model
-         */
-        public void serialize(@jakarta.annotation.Nonnull final SerializationWriter writer) {
-            Objects.requireNonNull(writer);
-            if (this.getString() != null) {
-                writer.writeStringValue(null, this.getString());
-            } else {
-                writer.writeObjectValue(null, this.getWithRequestPatchRequestBodyFieldsLabelMember1());
-            }
-        }
-        /**
-         * Sets the string property value. Composed type representation for type {@link String}
-         * @param value Value to set for the string property.
-         */
-        public void setString(@jakarta.annotation.Nullable final String value) {
-            this.string = value;
-        }
-        /**
-         * Sets the WithRequestPatchRequestBody_fields_labelMember1 property value. Composed type representation for type {@link WithRequestPatchRequestBodyFieldsLabelMember1}
-         * @param value Value to set for the WithRequestPatchRequestBody_fields_labelMember1 property.
-         */
-        public void setWithRequestPatchRequestBodyFieldsLabelMember1(@jakarta.annotation.Nullable final WithRequestPatchRequestBodyFieldsLabelMember1 value) {
-            this.withRequestPatchRequestBodyFieldsLabelMember1 = value;
-        }
     }
 }

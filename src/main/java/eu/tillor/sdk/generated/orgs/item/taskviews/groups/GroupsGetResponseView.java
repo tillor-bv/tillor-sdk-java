@@ -1,10 +1,8 @@
 package eu.tillor.sdk.generated.orgs.item.taskviews.groups;
 
 import com.microsoft.kiota.serialization.AdditionalDataHolder;
-import com.microsoft.kiota.serialization.ComposedTypeWrapper;
 import com.microsoft.kiota.serialization.Parsable;
 import com.microsoft.kiota.serialization.ParseNode;
-import com.microsoft.kiota.serialization.ParseNodeHelper;
 import com.microsoft.kiota.serialization.SerializationWriter;
 import java.time.OffsetDateTime;
 import java.util.HashMap;
@@ -315,81 +313,5 @@ public class GroupsGetResponseView implements AdditionalDataHolder, Parsable {
      */
     public void setUpdatedAt(@jakarta.annotation.Nullable final OffsetDateTime value) {
         this.updatedAt = value;
-    }
-    /**
-     * Composed type wrapper for classes {@link GroupsGetResponseViewDefinitionMember1}, {@link GroupsGetResponseViewDefinitionMember2}
-     */
-    @jakarta.annotation.Generated("com.microsoft.kiota")
-    public static class GroupsGetResponseViewDefinition implements ComposedTypeWrapper, Parsable {
-        /**
-         * Composed type representation for type {@link GroupsGetResponseViewDefinitionMember1}
-         */
-        private GroupsGetResponseViewDefinitionMember1 groupsGetResponseViewDefinitionMember1;
-        /**
-         * Composed type representation for type {@link GroupsGetResponseViewDefinitionMember2}
-         */
-        private GroupsGetResponseViewDefinitionMember2 groupsGetResponseViewDefinitionMember2;
-        /**
-         * Creates a new instance of the appropriate class based on discriminator value
-         * @param parseNode The parse node to use to read the discriminator value and create the object
-         * @return a {@link GroupsGetResponseViewDefinition}
-         */
-        @jakarta.annotation.Nonnull
-        public static GroupsGetResponseViewDefinition createFromDiscriminatorValue(@jakarta.annotation.Nonnull final ParseNode parseNode) {
-            Objects.requireNonNull(parseNode);
-            final GroupsGetResponseViewDefinition result = new GroupsGetResponseViewDefinition();
-            result.setGroupsGetResponseViewDefinitionMember1(new GroupsGetResponseViewDefinitionMember1());
-            result.setGroupsGetResponseViewDefinitionMember2(new GroupsGetResponseViewDefinitionMember2());
-            return result;
-        }
-        /**
-         * The deserialization information for the current model
-         * @return a {@link Map<String, java.util.function.Consumer<ParseNode>>}
-         */
-        @jakarta.annotation.Nonnull
-        public Map<String, java.util.function.Consumer<ParseNode>> getFieldDeserializers() {
-            if (this.getGroupsGetResponseViewDefinitionMember1() != null || this.getGroupsGetResponseViewDefinitionMember2() != null) {
-                return ParseNodeHelper.mergeDeserializersForIntersectionWrapper(this.getGroupsGetResponseViewDefinitionMember1(), this.getGroupsGetResponseViewDefinitionMember2());
-            }
-            return new HashMap<String, java.util.function.Consumer<ParseNode>>();
-        }
-        /**
-         * Gets the groupsGetResponse_view_definitionMember1 property value. Composed type representation for type {@link GroupsGetResponseViewDefinitionMember1}
-         * @return a {@link GroupsGetResponseViewDefinitionMember1}
-         */
-        @jakarta.annotation.Nullable
-        public GroupsGetResponseViewDefinitionMember1 getGroupsGetResponseViewDefinitionMember1() {
-            return this.groupsGetResponseViewDefinitionMember1;
-        }
-        /**
-         * Gets the groupsGetResponse_view_definitionMember2 property value. Composed type representation for type {@link GroupsGetResponseViewDefinitionMember2}
-         * @return a {@link GroupsGetResponseViewDefinitionMember2}
-         */
-        @jakarta.annotation.Nullable
-        public GroupsGetResponseViewDefinitionMember2 getGroupsGetResponseViewDefinitionMember2() {
-            return this.groupsGetResponseViewDefinitionMember2;
-        }
-        /**
-         * Serializes information the current object
-         * @param writer Serialization writer to use to serialize this model
-         */
-        public void serialize(@jakarta.annotation.Nonnull final SerializationWriter writer) {
-            Objects.requireNonNull(writer);
-            writer.writeObjectValue(null, this.getGroupsGetResponseViewDefinitionMember1(), this.getGroupsGetResponseViewDefinitionMember2());
-        }
-        /**
-         * Sets the groupsGetResponse_view_definitionMember1 property value. Composed type representation for type {@link GroupsGetResponseViewDefinitionMember1}
-         * @param value Value to set for the groupsGetResponse_view_definitionMember1 property.
-         */
-        public void setGroupsGetResponseViewDefinitionMember1(@jakarta.annotation.Nullable final GroupsGetResponseViewDefinitionMember1 value) {
-            this.groupsGetResponseViewDefinitionMember1 = value;
-        }
-        /**
-         * Sets the groupsGetResponse_view_definitionMember2 property value. Composed type representation for type {@link GroupsGetResponseViewDefinitionMember2}
-         * @param value Value to set for the groupsGetResponse_view_definitionMember2 property.
-         */
-        public void setGroupsGetResponseViewDefinitionMember2(@jakarta.annotation.Nullable final GroupsGetResponseViewDefinitionMember2 value) {
-            this.groupsGetResponseViewDefinitionMember2 = value;
-        }
     }
 }

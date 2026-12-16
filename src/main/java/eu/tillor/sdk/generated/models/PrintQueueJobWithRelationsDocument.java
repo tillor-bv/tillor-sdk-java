@@ -1,10 +1,8 @@
 package eu.tillor.sdk.generated.models;
 
 import com.microsoft.kiota.serialization.AdditionalDataHolder;
-import com.microsoft.kiota.serialization.ComposedTypeWrapper;
 import com.microsoft.kiota.serialization.Parsable;
 import com.microsoft.kiota.serialization.ParseNode;
-import com.microsoft.kiota.serialization.ParseNodeHelper;
 import com.microsoft.kiota.serialization.SerializationWriter;
 import com.microsoft.kiota.serialization.UntypedNode;
 import java.time.OffsetDateTime;
@@ -508,81 +506,5 @@ public class PrintQueueJobWithRelationsDocument implements AdditionalDataHolder,
      */
     public void setVersionId(@jakarta.annotation.Nullable final String value) {
         this.versionId = value;
-    }
-    /**
-     * Composed type wrapper for classes {@link PrintQueueJobWithRelationsDocumentUserMetadataMember1}, {@link PrintQueueJobWithRelationsDocumentUserMetadataMember2}
-     */
-    @jakarta.annotation.Generated("com.microsoft.kiota")
-    public static class PrintQueueJobWithRelationsDocumentUserMetadata implements ComposedTypeWrapper, Parsable {
-        /**
-         * Composed type representation for type {@link PrintQueueJobWithRelationsDocumentUserMetadataMember1}
-         */
-        private PrintQueueJobWithRelationsDocumentUserMetadataMember1 printQueueJobWithRelationsDocumentUserMetadataMember1;
-        /**
-         * Composed type representation for type {@link PrintQueueJobWithRelationsDocumentUserMetadataMember2}
-         */
-        private PrintQueueJobWithRelationsDocumentUserMetadataMember2 printQueueJobWithRelationsDocumentUserMetadataMember2;
-        /**
-         * Creates a new instance of the appropriate class based on discriminator value
-         * @param parseNode The parse node to use to read the discriminator value and create the object
-         * @return a {@link PrintQueueJobWithRelationsDocumentUserMetadata}
-         */
-        @jakarta.annotation.Nonnull
-        public static PrintQueueJobWithRelationsDocumentUserMetadata createFromDiscriminatorValue(@jakarta.annotation.Nonnull final ParseNode parseNode) {
-            Objects.requireNonNull(parseNode);
-            final PrintQueueJobWithRelationsDocumentUserMetadata result = new PrintQueueJobWithRelationsDocumentUserMetadata();
-            result.setPrintQueueJobWithRelationsDocumentUserMetadataMember1(new PrintQueueJobWithRelationsDocumentUserMetadataMember1());
-            result.setPrintQueueJobWithRelationsDocumentUserMetadataMember2(new PrintQueueJobWithRelationsDocumentUserMetadataMember2());
-            return result;
-        }
-        /**
-         * The deserialization information for the current model
-         * @return a {@link Map<String, java.util.function.Consumer<ParseNode>>}
-         */
-        @jakarta.annotation.Nonnull
-        public Map<String, java.util.function.Consumer<ParseNode>> getFieldDeserializers() {
-            if (this.getPrintQueueJobWithRelationsDocumentUserMetadataMember1() != null || this.getPrintQueueJobWithRelationsDocumentUserMetadataMember2() != null) {
-                return ParseNodeHelper.mergeDeserializersForIntersectionWrapper(this.getPrintQueueJobWithRelationsDocumentUserMetadataMember1(), this.getPrintQueueJobWithRelationsDocumentUserMetadataMember2());
-            }
-            return new HashMap<String, java.util.function.Consumer<ParseNode>>();
-        }
-        /**
-         * Gets the PrintQueueJobWithRelations_document_userMetadataMember1 property value. Composed type representation for type {@link PrintQueueJobWithRelationsDocumentUserMetadataMember1}
-         * @return a {@link PrintQueueJobWithRelationsDocumentUserMetadataMember1}
-         */
-        @jakarta.annotation.Nullable
-        public PrintQueueJobWithRelationsDocumentUserMetadataMember1 getPrintQueueJobWithRelationsDocumentUserMetadataMember1() {
-            return this.printQueueJobWithRelationsDocumentUserMetadataMember1;
-        }
-        /**
-         * Gets the PrintQueueJobWithRelations_document_userMetadataMember2 property value. Composed type representation for type {@link PrintQueueJobWithRelationsDocumentUserMetadataMember2}
-         * @return a {@link PrintQueueJobWithRelationsDocumentUserMetadataMember2}
-         */
-        @jakarta.annotation.Nullable
-        public PrintQueueJobWithRelationsDocumentUserMetadataMember2 getPrintQueueJobWithRelationsDocumentUserMetadataMember2() {
-            return this.printQueueJobWithRelationsDocumentUserMetadataMember2;
-        }
-        /**
-         * Serializes information the current object
-         * @param writer Serialization writer to use to serialize this model
-         */
-        public void serialize(@jakarta.annotation.Nonnull final SerializationWriter writer) {
-            Objects.requireNonNull(writer);
-            writer.writeObjectValue(null, this.getPrintQueueJobWithRelationsDocumentUserMetadataMember1(), this.getPrintQueueJobWithRelationsDocumentUserMetadataMember2());
-        }
-        /**
-         * Sets the PrintQueueJobWithRelations_document_userMetadataMember1 property value. Composed type representation for type {@link PrintQueueJobWithRelationsDocumentUserMetadataMember1}
-         * @param value Value to set for the PrintQueueJobWithRelations_document_userMetadataMember1 property.
-         */
-        public void setPrintQueueJobWithRelationsDocumentUserMetadataMember1(@jakarta.annotation.Nullable final PrintQueueJobWithRelationsDocumentUserMetadataMember1 value) {
-            this.printQueueJobWithRelationsDocumentUserMetadataMember1 = value;
-        }
-        /**
-         * Sets the PrintQueueJobWithRelations_document_userMetadataMember2 property value. Composed type representation for type {@link PrintQueueJobWithRelationsDocumentUserMetadataMember2}
-         * @param value Value to set for the PrintQueueJobWithRelations_document_userMetadataMember2 property.
-         */
-        public void setPrintQueueJobWithRelationsDocumentUserMetadataMember2(@jakarta.annotation.Nullable final PrintQueueJobWithRelationsDocumentUserMetadataMember2 value) {
-            this.printQueueJobWithRelationsDocumentUserMetadataMember2 = value;
-        }
     }
 }

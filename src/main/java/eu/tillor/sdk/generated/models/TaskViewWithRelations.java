@@ -1,10 +1,8 @@
 package eu.tillor.sdk.generated.models;
 
 import com.microsoft.kiota.serialization.AdditionalDataHolder;
-import com.microsoft.kiota.serialization.ComposedTypeWrapper;
 import com.microsoft.kiota.serialization.Parsable;
 import com.microsoft.kiota.serialization.ParseNode;
-import com.microsoft.kiota.serialization.ParseNodeHelper;
 import com.microsoft.kiota.serialization.SerializationWriter;
 import java.time.OffsetDateTime;
 import java.util.HashMap;
@@ -504,81 +502,5 @@ public class TaskViewWithRelations implements AdditionalDataHolder, Parsable {
      */
     public void setUserStates(@jakarta.annotation.Nullable final java.util.List<TaskViewWithRelationsUserStates> value) {
         this.userStates = value;
-    }
-    /**
-     * Composed type wrapper for classes {@link TaskViewWithRelationsDefinitionMember1}, {@link TaskViewWithRelationsDefinitionMember2}
-     */
-    @jakarta.annotation.Generated("com.microsoft.kiota")
-    public static class TaskViewWithRelationsDefinition implements ComposedTypeWrapper, Parsable {
-        /**
-         * Composed type representation for type {@link TaskViewWithRelationsDefinitionMember1}
-         */
-        private TaskViewWithRelationsDefinitionMember1 taskViewWithRelationsDefinitionMember1;
-        /**
-         * Composed type representation for type {@link TaskViewWithRelationsDefinitionMember2}
-         */
-        private TaskViewWithRelationsDefinitionMember2 taskViewWithRelationsDefinitionMember2;
-        /**
-         * Creates a new instance of the appropriate class based on discriminator value
-         * @param parseNode The parse node to use to read the discriminator value and create the object
-         * @return a {@link TaskViewWithRelationsDefinition}
-         */
-        @jakarta.annotation.Nonnull
-        public static TaskViewWithRelationsDefinition createFromDiscriminatorValue(@jakarta.annotation.Nonnull final ParseNode parseNode) {
-            Objects.requireNonNull(parseNode);
-            final TaskViewWithRelationsDefinition result = new TaskViewWithRelationsDefinition();
-            result.setTaskViewWithRelationsDefinitionMember1(new TaskViewWithRelationsDefinitionMember1());
-            result.setTaskViewWithRelationsDefinitionMember2(new TaskViewWithRelationsDefinitionMember2());
-            return result;
-        }
-        /**
-         * The deserialization information for the current model
-         * @return a {@link Map<String, java.util.function.Consumer<ParseNode>>}
-         */
-        @jakarta.annotation.Nonnull
-        public Map<String, java.util.function.Consumer<ParseNode>> getFieldDeserializers() {
-            if (this.getTaskViewWithRelationsDefinitionMember1() != null || this.getTaskViewWithRelationsDefinitionMember2() != null) {
-                return ParseNodeHelper.mergeDeserializersForIntersectionWrapper(this.getTaskViewWithRelationsDefinitionMember1(), this.getTaskViewWithRelationsDefinitionMember2());
-            }
-            return new HashMap<String, java.util.function.Consumer<ParseNode>>();
-        }
-        /**
-         * Gets the TaskViewWithRelations_definitionMember1 property value. Composed type representation for type {@link TaskViewWithRelationsDefinitionMember1}
-         * @return a {@link TaskViewWithRelationsDefinitionMember1}
-         */
-        @jakarta.annotation.Nullable
-        public TaskViewWithRelationsDefinitionMember1 getTaskViewWithRelationsDefinitionMember1() {
-            return this.taskViewWithRelationsDefinitionMember1;
-        }
-        /**
-         * Gets the TaskViewWithRelations_definitionMember2 property value. Composed type representation for type {@link TaskViewWithRelationsDefinitionMember2}
-         * @return a {@link TaskViewWithRelationsDefinitionMember2}
-         */
-        @jakarta.annotation.Nullable
-        public TaskViewWithRelationsDefinitionMember2 getTaskViewWithRelationsDefinitionMember2() {
-            return this.taskViewWithRelationsDefinitionMember2;
-        }
-        /**
-         * Serializes information the current object
-         * @param writer Serialization writer to use to serialize this model
-         */
-        public void serialize(@jakarta.annotation.Nonnull final SerializationWriter writer) {
-            Objects.requireNonNull(writer);
-            writer.writeObjectValue(null, this.getTaskViewWithRelationsDefinitionMember1(), this.getTaskViewWithRelationsDefinitionMember2());
-        }
-        /**
-         * Sets the TaskViewWithRelations_definitionMember1 property value. Composed type representation for type {@link TaskViewWithRelationsDefinitionMember1}
-         * @param value Value to set for the TaskViewWithRelations_definitionMember1 property.
-         */
-        public void setTaskViewWithRelationsDefinitionMember1(@jakarta.annotation.Nullable final TaskViewWithRelationsDefinitionMember1 value) {
-            this.taskViewWithRelationsDefinitionMember1 = value;
-        }
-        /**
-         * Sets the TaskViewWithRelations_definitionMember2 property value. Composed type representation for type {@link TaskViewWithRelationsDefinitionMember2}
-         * @param value Value to set for the TaskViewWithRelations_definitionMember2 property.
-         */
-        public void setTaskViewWithRelationsDefinitionMember2(@jakarta.annotation.Nullable final TaskViewWithRelationsDefinitionMember2 value) {
-            this.taskViewWithRelationsDefinitionMember2 = value;
-        }
     }
 }

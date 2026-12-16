@@ -1,10 +1,8 @@
 package eu.tillor.sdk.generated.orgs.item.tasks.item.card;
 
 import com.microsoft.kiota.serialization.AdditionalDataHolder;
-import com.microsoft.kiota.serialization.ComposedTypeWrapper;
 import com.microsoft.kiota.serialization.Parsable;
 import com.microsoft.kiota.serialization.ParseNode;
-import com.microsoft.kiota.serialization.ParseNodeHelper;
 import com.microsoft.kiota.serialization.SerializationWriter;
 import com.microsoft.kiota.serialization.UntypedNode;
 import eu.tillor.sdk.generated.models.CommentWithCreatedBy;
@@ -1143,81 +1141,5 @@ public class CardGetResponse implements AdditionalDataHolder, Parsable {
      */
     public void setVoipCalls(@jakarta.annotation.Nullable final java.util.List<TaskVoipCalls> value) {
         this.voipCalls = value;
-    }
-    /**
-     * Composed type wrapper for classes {@link CardGetResponseMetadataMember1}, {@link CardGetResponseMetadataMember2}
-     */
-    @jakarta.annotation.Generated("com.microsoft.kiota")
-    public static class CardGetResponseMetadata implements ComposedTypeWrapper, Parsable {
-        /**
-         * Composed type representation for type {@link CardGetResponseMetadataMember1}
-         */
-        private CardGetResponseMetadataMember1 cardGetResponseMetadataMember1;
-        /**
-         * Composed type representation for type {@link CardGetResponseMetadataMember2}
-         */
-        private CardGetResponseMetadataMember2 cardGetResponseMetadataMember2;
-        /**
-         * Creates a new instance of the appropriate class based on discriminator value
-         * @param parseNode The parse node to use to read the discriminator value and create the object
-         * @return a {@link CardGetResponseMetadata}
-         */
-        @jakarta.annotation.Nonnull
-        public static CardGetResponseMetadata createFromDiscriminatorValue(@jakarta.annotation.Nonnull final ParseNode parseNode) {
-            Objects.requireNonNull(parseNode);
-            final CardGetResponseMetadata result = new CardGetResponseMetadata();
-            result.setCardGetResponseMetadataMember1(new CardGetResponseMetadataMember1());
-            result.setCardGetResponseMetadataMember2(new CardGetResponseMetadataMember2());
-            return result;
-        }
-        /**
-         * Gets the cardGetResponse_metadataMember1 property value. Composed type representation for type {@link CardGetResponseMetadataMember1}
-         * @return a {@link CardGetResponseMetadataMember1}
-         */
-        @jakarta.annotation.Nullable
-        public CardGetResponseMetadataMember1 getCardGetResponseMetadataMember1() {
-            return this.cardGetResponseMetadataMember1;
-        }
-        /**
-         * Gets the cardGetResponse_metadataMember2 property value. Composed type representation for type {@link CardGetResponseMetadataMember2}
-         * @return a {@link CardGetResponseMetadataMember2}
-         */
-        @jakarta.annotation.Nullable
-        public CardGetResponseMetadataMember2 getCardGetResponseMetadataMember2() {
-            return this.cardGetResponseMetadataMember2;
-        }
-        /**
-         * The deserialization information for the current model
-         * @return a {@link Map<String, java.util.function.Consumer<ParseNode>>}
-         */
-        @jakarta.annotation.Nonnull
-        public Map<String, java.util.function.Consumer<ParseNode>> getFieldDeserializers() {
-            if (this.getCardGetResponseMetadataMember1() != null || this.getCardGetResponseMetadataMember2() != null) {
-                return ParseNodeHelper.mergeDeserializersForIntersectionWrapper(this.getCardGetResponseMetadataMember1(), this.getCardGetResponseMetadataMember2());
-            }
-            return new HashMap<String, java.util.function.Consumer<ParseNode>>();
-        }
-        /**
-         * Serializes information the current object
-         * @param writer Serialization writer to use to serialize this model
-         */
-        public void serialize(@jakarta.annotation.Nonnull final SerializationWriter writer) {
-            Objects.requireNonNull(writer);
-            writer.writeObjectValue(null, this.getCardGetResponseMetadataMember1(), this.getCardGetResponseMetadataMember2());
-        }
-        /**
-         * Sets the cardGetResponse_metadataMember1 property value. Composed type representation for type {@link CardGetResponseMetadataMember1}
-         * @param value Value to set for the cardGetResponse_metadataMember1 property.
-         */
-        public void setCardGetResponseMetadataMember1(@jakarta.annotation.Nullable final CardGetResponseMetadataMember1 value) {
-            this.cardGetResponseMetadataMember1 = value;
-        }
-        /**
-         * Sets the cardGetResponse_metadataMember2 property value. Composed type representation for type {@link CardGetResponseMetadataMember2}
-         * @param value Value to set for the cardGetResponse_metadataMember2 property.
-         */
-        public void setCardGetResponseMetadataMember2(@jakarta.annotation.Nullable final CardGetResponseMetadataMember2 value) {
-            this.cardGetResponseMetadataMember2 = value;
-        }
     }
 }

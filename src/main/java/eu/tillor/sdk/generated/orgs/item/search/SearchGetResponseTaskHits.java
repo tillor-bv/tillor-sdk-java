@@ -1,10 +1,8 @@
 package eu.tillor.sdk.generated.orgs.item.search;
 
 import com.microsoft.kiota.serialization.AdditionalDataHolder;
-import com.microsoft.kiota.serialization.ComposedTypeWrapper;
 import com.microsoft.kiota.serialization.Parsable;
 import com.microsoft.kiota.serialization.ParseNode;
-import com.microsoft.kiota.serialization.ParseNodeHelper;
 import com.microsoft.kiota.serialization.SerializationWriter;
 import com.microsoft.kiota.serialization.UntypedNode;
 import java.time.OffsetDateTime;
@@ -673,81 +671,5 @@ public class SearchGetResponseTaskHits implements AdditionalDataHolder, Parsable
      */
     public void setUrl(@jakarta.annotation.Nullable final String value) {
         this.url = value;
-    }
-    /**
-     * Composed type wrapper for classes {@link SearchGetResponseTaskHitsMetadataMember1}, {@link SearchGetResponseTaskHitsMetadataMember2}
-     */
-    @jakarta.annotation.Generated("com.microsoft.kiota")
-    public static class SearchGetResponseTaskHitsMetadata implements ComposedTypeWrapper, Parsable {
-        /**
-         * Composed type representation for type {@link SearchGetResponseTaskHitsMetadataMember1}
-         */
-        private SearchGetResponseTaskHitsMetadataMember1 searchGetResponseTaskHitsMetadataMember1;
-        /**
-         * Composed type representation for type {@link SearchGetResponseTaskHitsMetadataMember2}
-         */
-        private SearchGetResponseTaskHitsMetadataMember2 searchGetResponseTaskHitsMetadataMember2;
-        /**
-         * Creates a new instance of the appropriate class based on discriminator value
-         * @param parseNode The parse node to use to read the discriminator value and create the object
-         * @return a {@link SearchGetResponseTaskHitsMetadata}
-         */
-        @jakarta.annotation.Nonnull
-        public static SearchGetResponseTaskHitsMetadata createFromDiscriminatorValue(@jakarta.annotation.Nonnull final ParseNode parseNode) {
-            Objects.requireNonNull(parseNode);
-            final SearchGetResponseTaskHitsMetadata result = new SearchGetResponseTaskHitsMetadata();
-            result.setSearchGetResponseTaskHitsMetadataMember1(new SearchGetResponseTaskHitsMetadataMember1());
-            result.setSearchGetResponseTaskHitsMetadataMember2(new SearchGetResponseTaskHitsMetadataMember2());
-            return result;
-        }
-        /**
-         * The deserialization information for the current model
-         * @return a {@link Map<String, java.util.function.Consumer<ParseNode>>}
-         */
-        @jakarta.annotation.Nonnull
-        public Map<String, java.util.function.Consumer<ParseNode>> getFieldDeserializers() {
-            if (this.getSearchGetResponseTaskHitsMetadataMember1() != null || this.getSearchGetResponseTaskHitsMetadataMember2() != null) {
-                return ParseNodeHelper.mergeDeserializersForIntersectionWrapper(this.getSearchGetResponseTaskHitsMetadataMember1(), this.getSearchGetResponseTaskHitsMetadataMember2());
-            }
-            return new HashMap<String, java.util.function.Consumer<ParseNode>>();
-        }
-        /**
-         * Gets the searchGetResponse_task_hits_metadataMember1 property value. Composed type representation for type {@link SearchGetResponseTaskHitsMetadataMember1}
-         * @return a {@link SearchGetResponseTaskHitsMetadataMember1}
-         */
-        @jakarta.annotation.Nullable
-        public SearchGetResponseTaskHitsMetadataMember1 getSearchGetResponseTaskHitsMetadataMember1() {
-            return this.searchGetResponseTaskHitsMetadataMember1;
-        }
-        /**
-         * Gets the searchGetResponse_task_hits_metadataMember2 property value. Composed type representation for type {@link SearchGetResponseTaskHitsMetadataMember2}
-         * @return a {@link SearchGetResponseTaskHitsMetadataMember2}
-         */
-        @jakarta.annotation.Nullable
-        public SearchGetResponseTaskHitsMetadataMember2 getSearchGetResponseTaskHitsMetadataMember2() {
-            return this.searchGetResponseTaskHitsMetadataMember2;
-        }
-        /**
-         * Serializes information the current object
-         * @param writer Serialization writer to use to serialize this model
-         */
-        public void serialize(@jakarta.annotation.Nonnull final SerializationWriter writer) {
-            Objects.requireNonNull(writer);
-            writer.writeObjectValue(null, this.getSearchGetResponseTaskHitsMetadataMember1(), this.getSearchGetResponseTaskHitsMetadataMember2());
-        }
-        /**
-         * Sets the searchGetResponse_task_hits_metadataMember1 property value. Composed type representation for type {@link SearchGetResponseTaskHitsMetadataMember1}
-         * @param value Value to set for the searchGetResponse_task_hits_metadataMember1 property.
-         */
-        public void setSearchGetResponseTaskHitsMetadataMember1(@jakarta.annotation.Nullable final SearchGetResponseTaskHitsMetadataMember1 value) {
-            this.searchGetResponseTaskHitsMetadataMember1 = value;
-        }
-        /**
-         * Sets the searchGetResponse_task_hits_metadataMember2 property value. Composed type representation for type {@link SearchGetResponseTaskHitsMetadataMember2}
-         * @param value Value to set for the searchGetResponse_task_hits_metadataMember2 property.
-         */
-        public void setSearchGetResponseTaskHitsMetadataMember2(@jakarta.annotation.Nullable final SearchGetResponseTaskHitsMetadataMember2 value) {
-            this.searchGetResponseTaskHitsMetadataMember2 = value;
-        }
     }
 }

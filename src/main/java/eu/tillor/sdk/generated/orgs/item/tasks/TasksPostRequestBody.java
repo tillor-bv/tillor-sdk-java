@@ -1,10 +1,8 @@
 package eu.tillor.sdk.generated.orgs.item.tasks;
 
 import com.microsoft.kiota.serialization.AdditionalDataHolder;
-import com.microsoft.kiota.serialization.ComposedTypeWrapper;
 import com.microsoft.kiota.serialization.Parsable;
 import com.microsoft.kiota.serialization.ParseNode;
-import com.microsoft.kiota.serialization.ParseNodeHelper;
 import com.microsoft.kiota.serialization.SerializationWriter;
 import java.time.OffsetDateTime;
 import java.util.HashMap;
@@ -47,7 +45,7 @@ public class TasksPostRequestBody implements AdditionalDataHolder, Parsable {
     /**
      * The commentId property
      */
-    private TasksPostRequestBodyCommentId commentId;
+    private String commentId;
     /**
      * The customerIds property
      */
@@ -59,11 +57,11 @@ public class TasksPostRequestBody implements AdditionalDataHolder, Parsable {
     /**
      * The description property
      */
-    private TasksPostRequestBodyDescription description;
+    private String description;
     /**
      * The dueDate property
      */
-    private TasksPostRequestBodyDueDate dueDate;
+    private OffsetDateTime dueDate;
     /**
      * The inboxThreadIds property
      */
@@ -79,7 +77,7 @@ public class TasksPostRequestBody implements AdditionalDataHolder, Parsable {
     /**
      * The laneId property
      */
-    private TasksPostRequestBodyLaneId laneId;
+    private String laneId;
     /**
      * The metadata property
      */
@@ -107,7 +105,7 @@ public class TasksPostRequestBody implements AdditionalDataHolder, Parsable {
     /**
      * The remindAt property
      */
-    private TasksPostRequestBodyRemindAt remindAt;
+    private OffsetDateTime remindAt;
     /**
      * The remindByEmail property
      */
@@ -119,7 +117,7 @@ public class TasksPostRequestBody implements AdditionalDataHolder, Parsable {
     /**
      * The remindRrule property
      */
-    private TasksPostRequestBodyRemindRrule remindRrule;
+    private String remindRrule;
     /**
      * The reservationIds property
      */
@@ -226,10 +224,10 @@ public class TasksPostRequestBody implements AdditionalDataHolder, Parsable {
     }
     /**
      * Gets the commentId property value. The commentId property
-     * @return a {@link TasksPostRequestBodyCommentId}
+     * @return a {@link String}
      */
     @jakarta.annotation.Nullable
-    public TasksPostRequestBodyCommentId getCommentId() {
+    public String getCommentId() {
         return this.commentId;
     }
     /**
@@ -250,18 +248,18 @@ public class TasksPostRequestBody implements AdditionalDataHolder, Parsable {
     }
     /**
      * Gets the description property value. The description property
-     * @return a {@link TasksPostRequestBodyDescription}
+     * @return a {@link String}
      */
     @jakarta.annotation.Nullable
-    public TasksPostRequestBodyDescription getDescription() {
+    public String getDescription() {
         return this.description;
     }
     /**
      * Gets the dueDate property value. The dueDate property
-     * @return a {@link TasksPostRequestBodyDueDate}
+     * @return a {@link OffsetDateTime}
      */
     @jakarta.annotation.Nullable
-    public TasksPostRequestBodyDueDate getDueDate() {
+    public OffsetDateTime getDueDate() {
         return this.dueDate;
     }
     /**
@@ -278,25 +276,25 @@ public class TasksPostRequestBody implements AdditionalDataHolder, Parsable {
         deserializerMap.put("bankAccountTransactionIds", (n) -> { this.setBankAccountTransactionIds(n.getCollectionOfPrimitiveValues(String.class)); });
         deserializerMap.put("blockedByIds", (n) -> { this.setBlockedByIds(n.getCollectionOfPrimitiveValues(String.class)); });
         deserializerMap.put("blockingIds", (n) -> { this.setBlockingIds(n.getCollectionOfPrimitiveValues(String.class)); });
-        deserializerMap.put("commentId", (n) -> { this.setCommentId(n.getObjectValue(TasksPostRequestBodyCommentId::createFromDiscriminatorValue)); });
+        deserializerMap.put("commentId", (n) -> { this.setCommentId(n.getStringValue()); });
         deserializerMap.put("customFields", (n) -> { this.setCustomFields(n.getObjectValue(TasksPostRequestBodyCustomFields::createFromDiscriminatorValue)); });
         deserializerMap.put("customerIds", (n) -> { this.setCustomerIds(n.getCollectionOfPrimitiveValues(String.class)); });
-        deserializerMap.put("description", (n) -> { this.setDescription(n.getObjectValue(TasksPostRequestBodyDescription::createFromDiscriminatorValue)); });
-        deserializerMap.put("dueDate", (n) -> { this.setDueDate(n.getObjectValue(TasksPostRequestBodyDueDate::createFromDiscriminatorValue)); });
+        deserializerMap.put("description", (n) -> { this.setDescription(n.getStringValue()); });
+        deserializerMap.put("dueDate", (n) -> { this.setDueDate(n.getOffsetDateTimeValue()); });
         deserializerMap.put("inboxThreadIds", (n) -> { this.setInboxThreadIds(n.getCollectionOfPrimitiveValues(String.class)); });
         deserializerMap.put("invoiceIds", (n) -> { this.setInvoiceIds(n.getCollectionOfPrimitiveValues(String.class)); });
         deserializerMap.put("labelIds", (n) -> { this.setLabelIds(n.getCollectionOfPrimitiveValues(String.class)); });
-        deserializerMap.put("laneId", (n) -> { this.setLaneId(n.getObjectValue(TasksPostRequestBodyLaneId::createFromDiscriminatorValue)); });
+        deserializerMap.put("laneId", (n) -> { this.setLaneId(n.getStringValue()); });
         deserializerMap.put("metadata", (n) -> { this.setMetadata(n.getObjectValue(TasksPostRequestBodyMetadata::createFromDiscriminatorValue)); });
         deserializerMap.put("meterIds", (n) -> { this.setMeterIds(n.getCollectionOfPrimitiveValues(String.class)); });
         deserializerMap.put("name", (n) -> { this.setName(n.getStringValue()); });
         deserializerMap.put("parentId", (n) -> { this.setParentId(n.getStringValue()); });
         deserializerMap.put("priority", (n) -> { this.setPriority(n.getEnumValue(TasksPostRequestBodyPriority::forValue)); });
         deserializerMap.put("productIds", (n) -> { this.setProductIds(n.getCollectionOfPrimitiveValues(String.class)); });
-        deserializerMap.put("remindAt", (n) -> { this.setRemindAt(n.getObjectValue(TasksPostRequestBodyRemindAt::createFromDiscriminatorValue)); });
+        deserializerMap.put("remindAt", (n) -> { this.setRemindAt(n.getOffsetDateTimeValue()); });
         deserializerMap.put("remindByEmail", (n) -> { this.setRemindByEmail(n.getBooleanValue()); });
         deserializerMap.put("remindByPush", (n) -> { this.setRemindByPush(n.getBooleanValue()); });
-        deserializerMap.put("remindRrule", (n) -> { this.setRemindRrule(n.getObjectValue(TasksPostRequestBodyRemindRrule::createFromDiscriminatorValue)); });
+        deserializerMap.put("remindRrule", (n) -> { this.setRemindRrule(n.getStringValue()); });
         deserializerMap.put("reservationIds", (n) -> { this.setReservationIds(n.getCollectionOfPrimitiveValues(String.class)); });
         deserializerMap.put("status", (n) -> { this.setStatus(n.getEnumValue(TasksPostRequestBodyStatus::forValue)); });
         deserializerMap.put("subtasks", (n) -> { this.setSubtasks(n.getCollectionOfObjectValues(TasksPostRequestBodySubtasks::createFromDiscriminatorValue)); });
@@ -331,10 +329,10 @@ public class TasksPostRequestBody implements AdditionalDataHolder, Parsable {
     }
     /**
      * Gets the laneId property value. The laneId property
-     * @return a {@link TasksPostRequestBodyLaneId}
+     * @return a {@link String}
      */
     @jakarta.annotation.Nullable
-    public TasksPostRequestBodyLaneId getLaneId() {
+    public String getLaneId() {
         return this.laneId;
     }
     /**
@@ -387,10 +385,10 @@ public class TasksPostRequestBody implements AdditionalDataHolder, Parsable {
     }
     /**
      * Gets the remindAt property value. The remindAt property
-     * @return a {@link TasksPostRequestBodyRemindAt}
+     * @return a {@link OffsetDateTime}
      */
     @jakarta.annotation.Nullable
-    public TasksPostRequestBodyRemindAt getRemindAt() {
+    public OffsetDateTime getRemindAt() {
         return this.remindAt;
     }
     /**
@@ -411,10 +409,10 @@ public class TasksPostRequestBody implements AdditionalDataHolder, Parsable {
     }
     /**
      * Gets the remindRrule property value. The remindRrule property
-     * @return a {@link TasksPostRequestBodyRemindRrule}
+     * @return a {@link String}
      */
     @jakarta.annotation.Nullable
-    public TasksPostRequestBodyRemindRrule getRemindRrule() {
+    public String getRemindRrule() {
         return this.remindRrule;
     }
     /**
@@ -478,25 +476,25 @@ public class TasksPostRequestBody implements AdditionalDataHolder, Parsable {
         writer.writeCollectionOfPrimitiveValues("bankAccountTransactionIds", this.getBankAccountTransactionIds());
         writer.writeCollectionOfPrimitiveValues("blockedByIds", this.getBlockedByIds());
         writer.writeCollectionOfPrimitiveValues("blockingIds", this.getBlockingIds());
-        writer.writeObjectValue("commentId", this.getCommentId());
+        writer.writeStringValue("commentId", this.getCommentId());
         writer.writeCollectionOfPrimitiveValues("customerIds", this.getCustomerIds());
         writer.writeObjectValue("customFields", this.getCustomFields());
-        writer.writeObjectValue("description", this.getDescription());
-        writer.writeObjectValue("dueDate", this.getDueDate());
+        writer.writeStringValue("description", this.getDescription());
+        writer.writeOffsetDateTimeValue("dueDate", this.getDueDate());
         writer.writeCollectionOfPrimitiveValues("inboxThreadIds", this.getInboxThreadIds());
         writer.writeCollectionOfPrimitiveValues("invoiceIds", this.getInvoiceIds());
         writer.writeCollectionOfPrimitiveValues("labelIds", this.getLabelIds());
-        writer.writeObjectValue("laneId", this.getLaneId());
+        writer.writeStringValue("laneId", this.getLaneId());
         writer.writeObjectValue("metadata", this.getMetadata());
         writer.writeCollectionOfPrimitiveValues("meterIds", this.getMeterIds());
         writer.writeStringValue("name", this.getName());
         writer.writeStringValue("parentId", this.getParentId());
         writer.writeEnumValue("priority", this.getPriority());
         writer.writeCollectionOfPrimitiveValues("productIds", this.getProductIds());
-        writer.writeObjectValue("remindAt", this.getRemindAt());
+        writer.writeOffsetDateTimeValue("remindAt", this.getRemindAt());
         writer.writeBooleanValue("remindByEmail", this.getRemindByEmail());
         writer.writeBooleanValue("remindByPush", this.getRemindByPush());
-        writer.writeObjectValue("remindRrule", this.getRemindRrule());
+        writer.writeStringValue("remindRrule", this.getRemindRrule());
         writer.writeCollectionOfPrimitiveValues("reservationIds", this.getReservationIds());
         writer.writeEnumValue("status", this.getStatus());
         writer.writeCollectionOfObjectValues("subtasks", this.getSubtasks());
@@ -565,7 +563,7 @@ public class TasksPostRequestBody implements AdditionalDataHolder, Parsable {
      * Sets the commentId property value. The commentId property
      * @param value Value to set for the commentId property.
      */
-    public void setCommentId(@jakarta.annotation.Nullable final TasksPostRequestBodyCommentId value) {
+    public void setCommentId(@jakarta.annotation.Nullable final String value) {
         this.commentId = value;
     }
     /**
@@ -586,14 +584,14 @@ public class TasksPostRequestBody implements AdditionalDataHolder, Parsable {
      * Sets the description property value. The description property
      * @param value Value to set for the description property.
      */
-    public void setDescription(@jakarta.annotation.Nullable final TasksPostRequestBodyDescription value) {
+    public void setDescription(@jakarta.annotation.Nullable final String value) {
         this.description = value;
     }
     /**
      * Sets the dueDate property value. The dueDate property
      * @param value Value to set for the dueDate property.
      */
-    public void setDueDate(@jakarta.annotation.Nullable final TasksPostRequestBodyDueDate value) {
+    public void setDueDate(@jakarta.annotation.Nullable final OffsetDateTime value) {
         this.dueDate = value;
     }
     /**
@@ -621,7 +619,7 @@ public class TasksPostRequestBody implements AdditionalDataHolder, Parsable {
      * Sets the laneId property value. The laneId property
      * @param value Value to set for the laneId property.
      */
-    public void setLaneId(@jakarta.annotation.Nullable final TasksPostRequestBodyLaneId value) {
+    public void setLaneId(@jakarta.annotation.Nullable final String value) {
         this.laneId = value;
     }
     /**
@@ -670,7 +668,7 @@ public class TasksPostRequestBody implements AdditionalDataHolder, Parsable {
      * Sets the remindAt property value. The remindAt property
      * @param value Value to set for the remindAt property.
      */
-    public void setRemindAt(@jakarta.annotation.Nullable final TasksPostRequestBodyRemindAt value) {
+    public void setRemindAt(@jakarta.annotation.Nullable final OffsetDateTime value) {
         this.remindAt = value;
     }
     /**
@@ -691,7 +689,7 @@ public class TasksPostRequestBody implements AdditionalDataHolder, Parsable {
      * Sets the remindRrule property value. The remindRrule property
      * @param value Value to set for the remindRrule property.
      */
-    public void setRemindRrule(@jakarta.annotation.Nullable final TasksPostRequestBodyRemindRrule value) {
+    public void setRemindRrule(@jakarta.annotation.Nullable final String value) {
         this.remindRrule = value;
     }
     /**
@@ -735,503 +733,5 @@ public class TasksPostRequestBody implements AdditionalDataHolder, Parsable {
      */
     public void setVoipCallIds(@jakarta.annotation.Nullable final java.util.List<String> value) {
         this.voipCallIds = value;
-    }
-    /**
-     * Composed type wrapper for classes {@link String}, {@link TasksPostRequestBodyCommentIdMember1}
-     */
-    @jakarta.annotation.Generated("com.microsoft.kiota")
-    public static class TasksPostRequestBodyCommentId implements ComposedTypeWrapper, Parsable {
-        /**
-         * Composed type representation for type {@link String}
-         */
-        private String string;
-        /**
-         * Composed type representation for type {@link TasksPostRequestBodyCommentIdMember1}
-         */
-        private TasksPostRequestBodyCommentIdMember1 tasksPostRequestBodyCommentIdMember1;
-        /**
-         * Creates a new instance of the appropriate class based on discriminator value
-         * @param parseNode The parse node to use to read the discriminator value and create the object
-         * @return a {@link TasksPostRequestBodyCommentId}
-         */
-        @jakarta.annotation.Nonnull
-        public static TasksPostRequestBodyCommentId createFromDiscriminatorValue(@jakarta.annotation.Nonnull final ParseNode parseNode) {
-            Objects.requireNonNull(parseNode);
-            final TasksPostRequestBodyCommentId result = new TasksPostRequestBodyCommentId();
-            if (parseNode.getStringValue() != null) {
-                result.setString(parseNode.getStringValue());
-            } else {
-                result.setTasksPostRequestBodyCommentIdMember1(new TasksPostRequestBodyCommentIdMember1());
-            }
-            return result;
-        }
-        /**
-         * The deserialization information for the current model
-         * @return a {@link Map<String, java.util.function.Consumer<ParseNode>>}
-         */
-        @jakarta.annotation.Nonnull
-        public Map<String, java.util.function.Consumer<ParseNode>> getFieldDeserializers() {
-            if (this.getTasksPostRequestBodyCommentIdMember1() != null) {
-                return ParseNodeHelper.mergeDeserializersForIntersectionWrapper(this.getTasksPostRequestBodyCommentIdMember1());
-            }
-            return new HashMap<String, java.util.function.Consumer<ParseNode>>();
-        }
-        /**
-         * Gets the string property value. Composed type representation for type {@link String}
-         * @return a {@link String}
-         */
-        @jakarta.annotation.Nullable
-        public String getString() {
-            return this.string;
-        }
-        /**
-         * Gets the tasksPostRequestBody_commentIdMember1 property value. Composed type representation for type {@link TasksPostRequestBodyCommentIdMember1}
-         * @return a {@link TasksPostRequestBodyCommentIdMember1}
-         */
-        @jakarta.annotation.Nullable
-        public TasksPostRequestBodyCommentIdMember1 getTasksPostRequestBodyCommentIdMember1() {
-            return this.tasksPostRequestBodyCommentIdMember1;
-        }
-        /**
-         * Serializes information the current object
-         * @param writer Serialization writer to use to serialize this model
-         */
-        public void serialize(@jakarta.annotation.Nonnull final SerializationWriter writer) {
-            Objects.requireNonNull(writer);
-            if (this.getString() != null) {
-                writer.writeStringValue(null, this.getString());
-            } else {
-                writer.writeObjectValue(null, this.getTasksPostRequestBodyCommentIdMember1());
-            }
-        }
-        /**
-         * Sets the string property value. Composed type representation for type {@link String}
-         * @param value Value to set for the string property.
-         */
-        public void setString(@jakarta.annotation.Nullable final String value) {
-            this.string = value;
-        }
-        /**
-         * Sets the tasksPostRequestBody_commentIdMember1 property value. Composed type representation for type {@link TasksPostRequestBodyCommentIdMember1}
-         * @param value Value to set for the tasksPostRequestBody_commentIdMember1 property.
-         */
-        public void setTasksPostRequestBodyCommentIdMember1(@jakarta.annotation.Nullable final TasksPostRequestBodyCommentIdMember1 value) {
-            this.tasksPostRequestBodyCommentIdMember1 = value;
-        }
-    }
-    /**
-     * Composed type wrapper for classes {@link String}, {@link TasksPostRequestBodyDescriptionMember1}
-     */
-    @jakarta.annotation.Generated("com.microsoft.kiota")
-    public static class TasksPostRequestBodyDescription implements ComposedTypeWrapper, Parsable {
-        /**
-         * Composed type representation for type {@link String}
-         */
-        private String string;
-        /**
-         * Composed type representation for type {@link TasksPostRequestBodyDescriptionMember1}
-         */
-        private TasksPostRequestBodyDescriptionMember1 tasksPostRequestBodyDescriptionMember1;
-        /**
-         * Creates a new instance of the appropriate class based on discriminator value
-         * @param parseNode The parse node to use to read the discriminator value and create the object
-         * @return a {@link TasksPostRequestBodyDescription}
-         */
-        @jakarta.annotation.Nonnull
-        public static TasksPostRequestBodyDescription createFromDiscriminatorValue(@jakarta.annotation.Nonnull final ParseNode parseNode) {
-            Objects.requireNonNull(parseNode);
-            final TasksPostRequestBodyDescription result = new TasksPostRequestBodyDescription();
-            if (parseNode.getStringValue() != null) {
-                result.setString(parseNode.getStringValue());
-            } else {
-                result.setTasksPostRequestBodyDescriptionMember1(new TasksPostRequestBodyDescriptionMember1());
-            }
-            return result;
-        }
-        /**
-         * The deserialization information for the current model
-         * @return a {@link Map<String, java.util.function.Consumer<ParseNode>>}
-         */
-        @jakarta.annotation.Nonnull
-        public Map<String, java.util.function.Consumer<ParseNode>> getFieldDeserializers() {
-            if (this.getTasksPostRequestBodyDescriptionMember1() != null) {
-                return ParseNodeHelper.mergeDeserializersForIntersectionWrapper(this.getTasksPostRequestBodyDescriptionMember1());
-            }
-            return new HashMap<String, java.util.function.Consumer<ParseNode>>();
-        }
-        /**
-         * Gets the string property value. Composed type representation for type {@link String}
-         * @return a {@link String}
-         */
-        @jakarta.annotation.Nullable
-        public String getString() {
-            return this.string;
-        }
-        /**
-         * Gets the tasksPostRequestBody_descriptionMember1 property value. Composed type representation for type {@link TasksPostRequestBodyDescriptionMember1}
-         * @return a {@link TasksPostRequestBodyDescriptionMember1}
-         */
-        @jakarta.annotation.Nullable
-        public TasksPostRequestBodyDescriptionMember1 getTasksPostRequestBodyDescriptionMember1() {
-            return this.tasksPostRequestBodyDescriptionMember1;
-        }
-        /**
-         * Serializes information the current object
-         * @param writer Serialization writer to use to serialize this model
-         */
-        public void serialize(@jakarta.annotation.Nonnull final SerializationWriter writer) {
-            Objects.requireNonNull(writer);
-            if (this.getString() != null) {
-                writer.writeStringValue(null, this.getString());
-            } else {
-                writer.writeObjectValue(null, this.getTasksPostRequestBodyDescriptionMember1());
-            }
-        }
-        /**
-         * Sets the string property value. Composed type representation for type {@link String}
-         * @param value Value to set for the string property.
-         */
-        public void setString(@jakarta.annotation.Nullable final String value) {
-            this.string = value;
-        }
-        /**
-         * Sets the tasksPostRequestBody_descriptionMember1 property value. Composed type representation for type {@link TasksPostRequestBodyDescriptionMember1}
-         * @param value Value to set for the tasksPostRequestBody_descriptionMember1 property.
-         */
-        public void setTasksPostRequestBodyDescriptionMember1(@jakarta.annotation.Nullable final TasksPostRequestBodyDescriptionMember1 value) {
-            this.tasksPostRequestBodyDescriptionMember1 = value;
-        }
-    }
-    /**
-     * Composed type wrapper for classes {@link OffsetDateTime}, {@link TasksPostRequestBodyDueDateMember1}
-     */
-    @jakarta.annotation.Generated("com.microsoft.kiota")
-    public static class TasksPostRequestBodyDueDate implements ComposedTypeWrapper, Parsable {
-        /**
-         * Composed type representation for type {@link OffsetDateTime}
-         */
-        private OffsetDateTime dateTimeOffset;
-        /**
-         * Composed type representation for type {@link TasksPostRequestBodyDueDateMember1}
-         */
-        private TasksPostRequestBodyDueDateMember1 tasksPostRequestBodyDueDateMember1;
-        /**
-         * Creates a new instance of the appropriate class based on discriminator value
-         * @param parseNode The parse node to use to read the discriminator value and create the object
-         * @return a {@link TasksPostRequestBodyDueDate}
-         */
-        @jakarta.annotation.Nonnull
-        public static TasksPostRequestBodyDueDate createFromDiscriminatorValue(@jakarta.annotation.Nonnull final ParseNode parseNode) {
-            Objects.requireNonNull(parseNode);
-            final TasksPostRequestBodyDueDate result = new TasksPostRequestBodyDueDate();
-            if (parseNode.getOffsetDateTimeValue() != null) {
-                result.setDateTimeOffset(parseNode.getOffsetDateTimeValue());
-            } else {
-                result.setTasksPostRequestBodyDueDateMember1(new TasksPostRequestBodyDueDateMember1());
-            }
-            return result;
-        }
-        /**
-         * Gets the DateTimeOffset property value. Composed type representation for type {@link OffsetDateTime}
-         * @return a {@link OffsetDateTime}
-         */
-        @jakarta.annotation.Nullable
-        public OffsetDateTime getDateTimeOffset() {
-            return this.dateTimeOffset;
-        }
-        /**
-         * The deserialization information for the current model
-         * @return a {@link Map<String, java.util.function.Consumer<ParseNode>>}
-         */
-        @jakarta.annotation.Nonnull
-        public Map<String, java.util.function.Consumer<ParseNode>> getFieldDeserializers() {
-            if (this.getTasksPostRequestBodyDueDateMember1() != null) {
-                return ParseNodeHelper.mergeDeserializersForIntersectionWrapper(this.getTasksPostRequestBodyDueDateMember1());
-            }
-            return new HashMap<String, java.util.function.Consumer<ParseNode>>();
-        }
-        /**
-         * Gets the tasksPostRequestBody_dueDateMember1 property value. Composed type representation for type {@link TasksPostRequestBodyDueDateMember1}
-         * @return a {@link TasksPostRequestBodyDueDateMember1}
-         */
-        @jakarta.annotation.Nullable
-        public TasksPostRequestBodyDueDateMember1 getTasksPostRequestBodyDueDateMember1() {
-            return this.tasksPostRequestBodyDueDateMember1;
-        }
-        /**
-         * Serializes information the current object
-         * @param writer Serialization writer to use to serialize this model
-         */
-        public void serialize(@jakarta.annotation.Nonnull final SerializationWriter writer) {
-            Objects.requireNonNull(writer);
-            if (this.getDateTimeOffset() != null) {
-                writer.writeOffsetDateTimeValue(null, this.getDateTimeOffset());
-            } else {
-                writer.writeObjectValue(null, this.getTasksPostRequestBodyDueDateMember1());
-            }
-        }
-        /**
-         * Sets the DateTimeOffset property value. Composed type representation for type {@link OffsetDateTime}
-         * @param value Value to set for the DateTimeOffset property.
-         */
-        public void setDateTimeOffset(@jakarta.annotation.Nullable final OffsetDateTime value) {
-            this.dateTimeOffset = value;
-        }
-        /**
-         * Sets the tasksPostRequestBody_dueDateMember1 property value. Composed type representation for type {@link TasksPostRequestBodyDueDateMember1}
-         * @param value Value to set for the tasksPostRequestBody_dueDateMember1 property.
-         */
-        public void setTasksPostRequestBodyDueDateMember1(@jakarta.annotation.Nullable final TasksPostRequestBodyDueDateMember1 value) {
-            this.tasksPostRequestBodyDueDateMember1 = value;
-        }
-    }
-    /**
-     * Composed type wrapper for classes {@link String}, {@link TasksPostRequestBodyLaneIdMember1}
-     */
-    @jakarta.annotation.Generated("com.microsoft.kiota")
-    public static class TasksPostRequestBodyLaneId implements ComposedTypeWrapper, Parsable {
-        /**
-         * Composed type representation for type {@link String}
-         */
-        private String string;
-        /**
-         * Composed type representation for type {@link TasksPostRequestBodyLaneIdMember1}
-         */
-        private TasksPostRequestBodyLaneIdMember1 tasksPostRequestBodyLaneIdMember1;
-        /**
-         * Creates a new instance of the appropriate class based on discriminator value
-         * @param parseNode The parse node to use to read the discriminator value and create the object
-         * @return a {@link TasksPostRequestBodyLaneId}
-         */
-        @jakarta.annotation.Nonnull
-        public static TasksPostRequestBodyLaneId createFromDiscriminatorValue(@jakarta.annotation.Nonnull final ParseNode parseNode) {
-            Objects.requireNonNull(parseNode);
-            final TasksPostRequestBodyLaneId result = new TasksPostRequestBodyLaneId();
-            if (parseNode.getStringValue() != null) {
-                result.setString(parseNode.getStringValue());
-            } else {
-                result.setTasksPostRequestBodyLaneIdMember1(new TasksPostRequestBodyLaneIdMember1());
-            }
-            return result;
-        }
-        /**
-         * The deserialization information for the current model
-         * @return a {@link Map<String, java.util.function.Consumer<ParseNode>>}
-         */
-        @jakarta.annotation.Nonnull
-        public Map<String, java.util.function.Consumer<ParseNode>> getFieldDeserializers() {
-            if (this.getTasksPostRequestBodyLaneIdMember1() != null) {
-                return ParseNodeHelper.mergeDeserializersForIntersectionWrapper(this.getTasksPostRequestBodyLaneIdMember1());
-            }
-            return new HashMap<String, java.util.function.Consumer<ParseNode>>();
-        }
-        /**
-         * Gets the string property value. Composed type representation for type {@link String}
-         * @return a {@link String}
-         */
-        @jakarta.annotation.Nullable
-        public String getString() {
-            return this.string;
-        }
-        /**
-         * Gets the tasksPostRequestBody_laneIdMember1 property value. Composed type representation for type {@link TasksPostRequestBodyLaneIdMember1}
-         * @return a {@link TasksPostRequestBodyLaneIdMember1}
-         */
-        @jakarta.annotation.Nullable
-        public TasksPostRequestBodyLaneIdMember1 getTasksPostRequestBodyLaneIdMember1() {
-            return this.tasksPostRequestBodyLaneIdMember1;
-        }
-        /**
-         * Serializes information the current object
-         * @param writer Serialization writer to use to serialize this model
-         */
-        public void serialize(@jakarta.annotation.Nonnull final SerializationWriter writer) {
-            Objects.requireNonNull(writer);
-            if (this.getString() != null) {
-                writer.writeStringValue(null, this.getString());
-            } else {
-                writer.writeObjectValue(null, this.getTasksPostRequestBodyLaneIdMember1());
-            }
-        }
-        /**
-         * Sets the string property value. Composed type representation for type {@link String}
-         * @param value Value to set for the string property.
-         */
-        public void setString(@jakarta.annotation.Nullable final String value) {
-            this.string = value;
-        }
-        /**
-         * Sets the tasksPostRequestBody_laneIdMember1 property value. Composed type representation for type {@link TasksPostRequestBodyLaneIdMember1}
-         * @param value Value to set for the tasksPostRequestBody_laneIdMember1 property.
-         */
-        public void setTasksPostRequestBodyLaneIdMember1(@jakarta.annotation.Nullable final TasksPostRequestBodyLaneIdMember1 value) {
-            this.tasksPostRequestBodyLaneIdMember1 = value;
-        }
-    }
-    /**
-     * Composed type wrapper for classes {@link OffsetDateTime}, {@link TasksPostRequestBodyRemindAtMember1}
-     */
-    @jakarta.annotation.Generated("com.microsoft.kiota")
-    public static class TasksPostRequestBodyRemindAt implements ComposedTypeWrapper, Parsable {
-        /**
-         * Composed type representation for type {@link OffsetDateTime}
-         */
-        private OffsetDateTime dateTimeOffset;
-        /**
-         * Composed type representation for type {@link TasksPostRequestBodyRemindAtMember1}
-         */
-        private TasksPostRequestBodyRemindAtMember1 tasksPostRequestBodyRemindAtMember1;
-        /**
-         * Creates a new instance of the appropriate class based on discriminator value
-         * @param parseNode The parse node to use to read the discriminator value and create the object
-         * @return a {@link TasksPostRequestBodyRemindAt}
-         */
-        @jakarta.annotation.Nonnull
-        public static TasksPostRequestBodyRemindAt createFromDiscriminatorValue(@jakarta.annotation.Nonnull final ParseNode parseNode) {
-            Objects.requireNonNull(parseNode);
-            final TasksPostRequestBodyRemindAt result = new TasksPostRequestBodyRemindAt();
-            if (parseNode.getOffsetDateTimeValue() != null) {
-                result.setDateTimeOffset(parseNode.getOffsetDateTimeValue());
-            } else {
-                result.setTasksPostRequestBodyRemindAtMember1(new TasksPostRequestBodyRemindAtMember1());
-            }
-            return result;
-        }
-        /**
-         * Gets the DateTimeOffset property value. Composed type representation for type {@link OffsetDateTime}
-         * @return a {@link OffsetDateTime}
-         */
-        @jakarta.annotation.Nullable
-        public OffsetDateTime getDateTimeOffset() {
-            return this.dateTimeOffset;
-        }
-        /**
-         * The deserialization information for the current model
-         * @return a {@link Map<String, java.util.function.Consumer<ParseNode>>}
-         */
-        @jakarta.annotation.Nonnull
-        public Map<String, java.util.function.Consumer<ParseNode>> getFieldDeserializers() {
-            if (this.getTasksPostRequestBodyRemindAtMember1() != null) {
-                return ParseNodeHelper.mergeDeserializersForIntersectionWrapper(this.getTasksPostRequestBodyRemindAtMember1());
-            }
-            return new HashMap<String, java.util.function.Consumer<ParseNode>>();
-        }
-        /**
-         * Gets the tasksPostRequestBody_remindAtMember1 property value. Composed type representation for type {@link TasksPostRequestBodyRemindAtMember1}
-         * @return a {@link TasksPostRequestBodyRemindAtMember1}
-         */
-        @jakarta.annotation.Nullable
-        public TasksPostRequestBodyRemindAtMember1 getTasksPostRequestBodyRemindAtMember1() {
-            return this.tasksPostRequestBodyRemindAtMember1;
-        }
-        /**
-         * Serializes information the current object
-         * @param writer Serialization writer to use to serialize this model
-         */
-        public void serialize(@jakarta.annotation.Nonnull final SerializationWriter writer) {
-            Objects.requireNonNull(writer);
-            if (this.getDateTimeOffset() != null) {
-                writer.writeOffsetDateTimeValue(null, this.getDateTimeOffset());
-            } else {
-                writer.writeObjectValue(null, this.getTasksPostRequestBodyRemindAtMember1());
-            }
-        }
-        /**
-         * Sets the DateTimeOffset property value. Composed type representation for type {@link OffsetDateTime}
-         * @param value Value to set for the DateTimeOffset property.
-         */
-        public void setDateTimeOffset(@jakarta.annotation.Nullable final OffsetDateTime value) {
-            this.dateTimeOffset = value;
-        }
-        /**
-         * Sets the tasksPostRequestBody_remindAtMember1 property value. Composed type representation for type {@link TasksPostRequestBodyRemindAtMember1}
-         * @param value Value to set for the tasksPostRequestBody_remindAtMember1 property.
-         */
-        public void setTasksPostRequestBodyRemindAtMember1(@jakarta.annotation.Nullable final TasksPostRequestBodyRemindAtMember1 value) {
-            this.tasksPostRequestBodyRemindAtMember1 = value;
-        }
-    }
-    /**
-     * Composed type wrapper for classes {@link String}, {@link TasksPostRequestBodyRemindRruleMember1}
-     */
-    @jakarta.annotation.Generated("com.microsoft.kiota")
-    public static class TasksPostRequestBodyRemindRrule implements ComposedTypeWrapper, Parsable {
-        /**
-         * Composed type representation for type {@link String}
-         */
-        private String string;
-        /**
-         * Composed type representation for type {@link TasksPostRequestBodyRemindRruleMember1}
-         */
-        private TasksPostRequestBodyRemindRruleMember1 tasksPostRequestBodyRemindRruleMember1;
-        /**
-         * Creates a new instance of the appropriate class based on discriminator value
-         * @param parseNode The parse node to use to read the discriminator value and create the object
-         * @return a {@link TasksPostRequestBodyRemindRrule}
-         */
-        @jakarta.annotation.Nonnull
-        public static TasksPostRequestBodyRemindRrule createFromDiscriminatorValue(@jakarta.annotation.Nonnull final ParseNode parseNode) {
-            Objects.requireNonNull(parseNode);
-            final TasksPostRequestBodyRemindRrule result = new TasksPostRequestBodyRemindRrule();
-            if (parseNode.getStringValue() != null) {
-                result.setString(parseNode.getStringValue());
-            } else {
-                result.setTasksPostRequestBodyRemindRruleMember1(new TasksPostRequestBodyRemindRruleMember1());
-            }
-            return result;
-        }
-        /**
-         * The deserialization information for the current model
-         * @return a {@link Map<String, java.util.function.Consumer<ParseNode>>}
-         */
-        @jakarta.annotation.Nonnull
-        public Map<String, java.util.function.Consumer<ParseNode>> getFieldDeserializers() {
-            if (this.getTasksPostRequestBodyRemindRruleMember1() != null) {
-                return ParseNodeHelper.mergeDeserializersForIntersectionWrapper(this.getTasksPostRequestBodyRemindRruleMember1());
-            }
-            return new HashMap<String, java.util.function.Consumer<ParseNode>>();
-        }
-        /**
-         * Gets the string property value. Composed type representation for type {@link String}
-         * @return a {@link String}
-         */
-        @jakarta.annotation.Nullable
-        public String getString() {
-            return this.string;
-        }
-        /**
-         * Gets the tasksPostRequestBody_remindRruleMember1 property value. Composed type representation for type {@link TasksPostRequestBodyRemindRruleMember1}
-         * @return a {@link TasksPostRequestBodyRemindRruleMember1}
-         */
-        @jakarta.annotation.Nullable
-        public TasksPostRequestBodyRemindRruleMember1 getTasksPostRequestBodyRemindRruleMember1() {
-            return this.tasksPostRequestBodyRemindRruleMember1;
-        }
-        /**
-         * Serializes information the current object
-         * @param writer Serialization writer to use to serialize this model
-         */
-        public void serialize(@jakarta.annotation.Nonnull final SerializationWriter writer) {
-            Objects.requireNonNull(writer);
-            if (this.getString() != null) {
-                writer.writeStringValue(null, this.getString());
-            } else {
-                writer.writeObjectValue(null, this.getTasksPostRequestBodyRemindRruleMember1());
-            }
-        }
-        /**
-         * Sets the string property value. Composed type representation for type {@link String}
-         * @param value Value to set for the string property.
-         */
-        public void setString(@jakarta.annotation.Nullable final String value) {
-            this.string = value;
-        }
-        /**
-         * Sets the tasksPostRequestBody_remindRruleMember1 property value. Composed type representation for type {@link TasksPostRequestBodyRemindRruleMember1}
-         * @param value Value to set for the tasksPostRequestBody_remindRruleMember1 property.
-         */
-        public void setTasksPostRequestBodyRemindRruleMember1(@jakarta.annotation.Nullable final TasksPostRequestBodyRemindRruleMember1 value) {
-            this.tasksPostRequestBodyRemindRruleMember1 = value;
-        }
     }
 }

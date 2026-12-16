@@ -4,6 +4,7 @@ import com.microsoft.kiota.serialization.AdditionalDataHolder;
 import com.microsoft.kiota.serialization.Parsable;
 import com.microsoft.kiota.serialization.ParseNode;
 import com.microsoft.kiota.serialization.SerializationWriter;
+import com.microsoft.kiota.serialization.UntypedNode;
 import java.util.HashMap;
 import java.util.Map;
 import java.util.Objects;
@@ -13,6 +14,14 @@ public class OccupationsGetResponseTerrainGeoJsonMember4 implements AdditionalDa
      * Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.
      */
     private Map<String, Object> additionalData;
+    /**
+     * The coordinates property
+     */
+    private Object coordinates;
+    /**
+     * The type property
+     */
+    private String type;
     /**
      * Instantiates a new {@link OccupationsGetResponseTerrainGeoJsonMember4} and sets the default values.
      */
@@ -38,13 +47,31 @@ public class OccupationsGetResponseTerrainGeoJsonMember4 implements AdditionalDa
         return eu.tillor.sdk.internal.Json.nativeValues(this.additionalData);
     }
     /**
+     * Gets the coordinates property value. The coordinates property
+     * @return a {@link Object}: a Map, List, String, Number, Boolean or null
+     */
+    @jakarta.annotation.Nullable
+    public Object getCoordinates() {
+        return this.coordinates;
+    }
+    /**
      * The deserialization information for the current model
      * @return a {@link Map<String, java.util.function.Consumer<ParseNode>>}
      */
     @jakarta.annotation.Nonnull
     public Map<String, java.util.function.Consumer<ParseNode>> getFieldDeserializers() {
-        final HashMap<String, java.util.function.Consumer<ParseNode>> deserializerMap = new HashMap<String, java.util.function.Consumer<ParseNode>>(0);
+        final HashMap<String, java.util.function.Consumer<ParseNode>> deserializerMap = new HashMap<String, java.util.function.Consumer<ParseNode>>(2);
+        deserializerMap.put("coordinates", (n) -> { this.setCoordinates(eu.tillor.sdk.internal.Json.toNative(n.getObjectValue(UntypedNode::createFromDiscriminatorValue))); });
+        deserializerMap.put("type", (n) -> { this.setType(n.getStringValue()); });
         return deserializerMap;
+    }
+    /**
+     * Gets the type property value. The type property
+     * @return a {@link String}
+     */
+    @jakarta.annotation.Nullable
+    public String getType() {
+        return this.type;
     }
     /**
      * Serializes information the current object
@@ -52,6 +79,8 @@ public class OccupationsGetResponseTerrainGeoJsonMember4 implements AdditionalDa
      */
     public void serialize(@jakarta.annotation.Nonnull final SerializationWriter writer) {
         Objects.requireNonNull(writer);
+        writer.writeObjectValue("coordinates", eu.tillor.sdk.internal.Json.toNode(this.getCoordinates()));
+        writer.writeStringValue("type", this.getType());
         writer.writeAdditionalData(eu.tillor.sdk.internal.Json.nodeValues(this.getAdditionalData()));
     }
     /**
@@ -60,5 +89,19 @@ public class OccupationsGetResponseTerrainGeoJsonMember4 implements AdditionalDa
      */
     public void setAdditionalData(@jakarta.annotation.Nullable final Map<String, Object> value) {
         this.additionalData = value;
+    }
+    /**
+     * Sets the coordinates property value. The coordinates property
+     * @param value Value to set for the coordinates property.
+     */
+    public void setCoordinates(@jakarta.annotation.Nullable final Object value) {
+        this.coordinates = value;
+    }
+    /**
+     * Sets the type property value. The type property
+     * @param value Value to set for the type property.
+     */
+    public void setType(@jakarta.annotation.Nullable final String value) {
+        this.type = value;
     }
 }

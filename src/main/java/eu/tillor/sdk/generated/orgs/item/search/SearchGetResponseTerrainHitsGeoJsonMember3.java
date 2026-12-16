@@ -4,6 +4,7 @@ import com.microsoft.kiota.serialization.AdditionalDataHolder;
 import com.microsoft.kiota.serialization.Parsable;
 import com.microsoft.kiota.serialization.ParseNode;
 import com.microsoft.kiota.serialization.SerializationWriter;
+import com.microsoft.kiota.serialization.UntypedNode;
 import java.util.HashMap;
 import java.util.Map;
 import java.util.Objects;
@@ -14,9 +15,9 @@ public class SearchGetResponseTerrainHitsGeoJsonMember3 implements AdditionalDat
      */
     private Map<String, Object> additionalData;
     /**
-     * The features property
+     * The coordinates property
      */
-    private java.util.List<SearchGetResponseTerrainHitsGeoJsonMember3Features> features;
+    private Object coordinates;
     /**
      * The type property
      */
@@ -46,12 +47,12 @@ public class SearchGetResponseTerrainHitsGeoJsonMember3 implements AdditionalDat
         return eu.tillor.sdk.internal.Json.nativeValues(this.additionalData);
     }
     /**
-     * Gets the features property value. The features property
-     * @return a {@link java.util.List<SearchGetResponseTerrainHitsGeoJsonMember3Features>}
+     * Gets the coordinates property value. The coordinates property
+     * @return a {@link Object}: a Map, List, String, Number, Boolean or null
      */
     @jakarta.annotation.Nullable
-    public java.util.List<SearchGetResponseTerrainHitsGeoJsonMember3Features> getFeatures() {
-        return this.features;
+    public Object getCoordinates() {
+        return this.coordinates;
     }
     /**
      * The deserialization information for the current model
@@ -60,7 +61,7 @@ public class SearchGetResponseTerrainHitsGeoJsonMember3 implements AdditionalDat
     @jakarta.annotation.Nonnull
     public Map<String, java.util.function.Consumer<ParseNode>> getFieldDeserializers() {
         final HashMap<String, java.util.function.Consumer<ParseNode>> deserializerMap = new HashMap<String, java.util.function.Consumer<ParseNode>>(2);
-        deserializerMap.put("features", (n) -> { this.setFeatures(n.getCollectionOfObjectValues(SearchGetResponseTerrainHitsGeoJsonMember3Features::createFromDiscriminatorValue)); });
+        deserializerMap.put("coordinates", (n) -> { this.setCoordinates(eu.tillor.sdk.internal.Json.toNative(n.getObjectValue(UntypedNode::createFromDiscriminatorValue))); });
         deserializerMap.put("type", (n) -> { this.setType(n.getStringValue()); });
         return deserializerMap;
     }
@@ -78,7 +79,7 @@ public class SearchGetResponseTerrainHitsGeoJsonMember3 implements AdditionalDat
      */
     public void serialize(@jakarta.annotation.Nonnull final SerializationWriter writer) {
         Objects.requireNonNull(writer);
-        writer.writeCollectionOfObjectValues("features", this.getFeatures());
+        writer.writeObjectValue("coordinates", eu.tillor.sdk.internal.Json.toNode(this.getCoordinates()));
         writer.writeStringValue("type", this.getType());
         writer.writeAdditionalData(eu.tillor.sdk.internal.Json.nodeValues(this.getAdditionalData()));
     }
@@ -90,11 +91,11 @@ public class SearchGetResponseTerrainHitsGeoJsonMember3 implements AdditionalDat
         this.additionalData = value;
     }
     /**
-     * Sets the features property value. The features property
-     * @param value Value to set for the features property.
+     * Sets the coordinates property value. The coordinates property
+     * @param value Value to set for the coordinates property.
      */
-    public void setFeatures(@jakarta.annotation.Nullable final java.util.List<SearchGetResponseTerrainHitsGeoJsonMember3Features> value) {
-        this.features = value;
+    public void setCoordinates(@jakarta.annotation.Nullable final Object value) {
+        this.coordinates = value;
     }
     /**
      * Sets the type property value. The type property

@@ -1,10 +1,8 @@
 package eu.tillor.sdk.generated.orgs.item.taskviews.favorite;
 
 import com.microsoft.kiota.serialization.AdditionalDataHolder;
-import com.microsoft.kiota.serialization.ComposedTypeWrapper;
 import com.microsoft.kiota.serialization.Parsable;
 import com.microsoft.kiota.serialization.ParseNode;
-import com.microsoft.kiota.serialization.ParseNodeHelper;
 import com.microsoft.kiota.serialization.SerializationWriter;
 import java.time.OffsetDateTime;
 import java.util.HashMap;
@@ -315,81 +313,5 @@ public class FavoritePutResponse implements AdditionalDataHolder, Parsable {
      */
     public void setUpdatedAt(@jakarta.annotation.Nullable final OffsetDateTime value) {
         this.updatedAt = value;
-    }
-    /**
-     * Composed type wrapper for classes {@link FavoritePutResponseDefinitionMember1}, {@link FavoritePutResponseDefinitionMember2}
-     */
-    @jakarta.annotation.Generated("com.microsoft.kiota")
-    public static class FavoritePutResponseDefinition implements ComposedTypeWrapper, Parsable {
-        /**
-         * Composed type representation for type {@link FavoritePutResponseDefinitionMember1}
-         */
-        private FavoritePutResponseDefinitionMember1 favoritePutResponseDefinitionMember1;
-        /**
-         * Composed type representation for type {@link FavoritePutResponseDefinitionMember2}
-         */
-        private FavoritePutResponseDefinitionMember2 favoritePutResponseDefinitionMember2;
-        /**
-         * Creates a new instance of the appropriate class based on discriminator value
-         * @param parseNode The parse node to use to read the discriminator value and create the object
-         * @return a {@link FavoritePutResponseDefinition}
-         */
-        @jakarta.annotation.Nonnull
-        public static FavoritePutResponseDefinition createFromDiscriminatorValue(@jakarta.annotation.Nonnull final ParseNode parseNode) {
-            Objects.requireNonNull(parseNode);
-            final FavoritePutResponseDefinition result = new FavoritePutResponseDefinition();
-            result.setFavoritePutResponseDefinitionMember1(new FavoritePutResponseDefinitionMember1());
-            result.setFavoritePutResponseDefinitionMember2(new FavoritePutResponseDefinitionMember2());
-            return result;
-        }
-        /**
-         * Gets the favoritePutResponse_definitionMember1 property value. Composed type representation for type {@link FavoritePutResponseDefinitionMember1}
-         * @return a {@link FavoritePutResponseDefinitionMember1}
-         */
-        @jakarta.annotation.Nullable
-        public FavoritePutResponseDefinitionMember1 getFavoritePutResponseDefinitionMember1() {
-            return this.favoritePutResponseDefinitionMember1;
-        }
-        /**
-         * Gets the favoritePutResponse_definitionMember2 property value. Composed type representation for type {@link FavoritePutResponseDefinitionMember2}
-         * @return a {@link FavoritePutResponseDefinitionMember2}
-         */
-        @jakarta.annotation.Nullable
-        public FavoritePutResponseDefinitionMember2 getFavoritePutResponseDefinitionMember2() {
-            return this.favoritePutResponseDefinitionMember2;
-        }
-        /**
-         * The deserialization information for the current model
-         * @return a {@link Map<String, java.util.function.Consumer<ParseNode>>}
-         */
-        @jakarta.annotation.Nonnull
-        public Map<String, java.util.function.Consumer<ParseNode>> getFieldDeserializers() {
-            if (this.getFavoritePutResponseDefinitionMember1() != null || this.getFavoritePutResponseDefinitionMember2() != null) {
-                return ParseNodeHelper.mergeDeserializersForIntersectionWrapper(this.getFavoritePutResponseDefinitionMember1(), this.getFavoritePutResponseDefinitionMember2());
-            }
-            return new HashMap<String, java.util.function.Consumer<ParseNode>>();
-        }
-        /**
-         * Serializes information the current object
-         * @param writer Serialization writer to use to serialize this model
-         */
-        public void serialize(@jakarta.annotation.Nonnull final SerializationWriter writer) {
-            Objects.requireNonNull(writer);
-            writer.writeObjectValue(null, this.getFavoritePutResponseDefinitionMember1(), this.getFavoritePutResponseDefinitionMember2());
-        }
-        /**
-         * Sets the favoritePutResponse_definitionMember1 property value. Composed type representation for type {@link FavoritePutResponseDefinitionMember1}
-         * @param value Value to set for the favoritePutResponse_definitionMember1 property.
-         */
-        public void setFavoritePutResponseDefinitionMember1(@jakarta.annotation.Nullable final FavoritePutResponseDefinitionMember1 value) {
-            this.favoritePutResponseDefinitionMember1 = value;
-        }
-        /**
-         * Sets the favoritePutResponse_definitionMember2 property value. Composed type representation for type {@link FavoritePutResponseDefinitionMember2}
-         * @param value Value to set for the favoritePutResponse_definitionMember2 property.
-         */
-        public void setFavoritePutResponseDefinitionMember2(@jakarta.annotation.Nullable final FavoritePutResponseDefinitionMember2 value) {
-            this.favoritePutResponseDefinitionMember2 = value;
-        }
     }
 }

@@ -1,10 +1,8 @@
 package eu.tillor.sdk.generated.orgs.item.nfctags.tap;
 
 import com.microsoft.kiota.serialization.AdditionalDataHolder;
-import com.microsoft.kiota.serialization.ComposedTypeWrapper;
 import com.microsoft.kiota.serialization.Parsable;
 import com.microsoft.kiota.serialization.ParseNode;
-import com.microsoft.kiota.serialization.ParseNodeHelper;
 import com.microsoft.kiota.serialization.SerializationWriter;
 import java.time.OffsetDateTime;
 import java.util.HashMap;
@@ -27,7 +25,7 @@ public class TapPostRequestBody implements AdditionalDataHolder, Parsable {
     /**
      * The description property
      */
-    private TapPostRequestBodyDescription description;
+    private String description;
     /**
      * The installationId property
      */
@@ -94,10 +92,10 @@ public class TapPostRequestBody implements AdditionalDataHolder, Parsable {
     }
     /**
      * Gets the description property value. The description property
-     * @return a {@link TapPostRequestBodyDescription}
+     * @return a {@link String}
      */
     @jakarta.annotation.Nullable
-    public TapPostRequestBodyDescription getDescription() {
+    public String getDescription() {
         return this.description;
     }
     /**
@@ -109,7 +107,7 @@ public class TapPostRequestBody implements AdditionalDataHolder, Parsable {
         final HashMap<String, java.util.function.Consumer<ParseNode>> deserializerMap = new HashMap<String, java.util.function.Consumer<ParseNode>>(9);
         deserializerMap.put("amount", (n) -> { this.setAmount(n.getDoubleValue()); });
         deserializerMap.put("cardBalance", (n) -> { this.setCardBalance(n.getDoubleValue()); });
-        deserializerMap.put("description", (n) -> { this.setDescription(n.getObjectValue(TapPostRequestBodyDescription::createFromDiscriminatorValue)); });
+        deserializerMap.put("description", (n) -> { this.setDescription(n.getStringValue()); });
         deserializerMap.put("installationId", (n) -> { this.setInstallationId(n.getStringValue()); });
         deserializerMap.put("occurredAt", (n) -> { this.setOccurredAt(n.getOffsetDateTimeValue()); });
         deserializerMap.put("requiresCardWrite", (n) -> { this.setRequiresCardWrite(n.getBooleanValue()); });
@@ -174,7 +172,7 @@ public class TapPostRequestBody implements AdditionalDataHolder, Parsable {
         Objects.requireNonNull(writer);
         writer.writeDoubleValue("amount", this.getAmount());
         writer.writeDoubleValue("cardBalance", this.getCardBalance());
-        writer.writeObjectValue("description", this.getDescription());
+        writer.writeStringValue("description", this.getDescription());
         writer.writeStringValue("installationId", this.getInstallationId());
         writer.writeOffsetDateTimeValue("occurredAt", this.getOccurredAt());
         writer.writeBooleanValue("requiresCardWrite", this.getRequiresCardWrite());
@@ -208,7 +206,7 @@ public class TapPostRequestBody implements AdditionalDataHolder, Parsable {
      * Sets the description property value. The description property
      * @param value Value to set for the description property.
      */
-    public void setDescription(@jakarta.annotation.Nullable final TapPostRequestBodyDescription value) {
+    public void setDescription(@jakarta.annotation.Nullable final String value) {
         this.description = value;
     }
     /**
@@ -252,88 +250,5 @@ public class TapPostRequestBody implements AdditionalDataHolder, Parsable {
      */
     public void setTransactionId(@jakarta.annotation.Nullable final String value) {
         this.transactionId = value;
-    }
-    /**
-     * Composed type wrapper for classes {@link String}, {@link TapPostRequestBodyDescriptionMember1}
-     */
-    @jakarta.annotation.Generated("com.microsoft.kiota")
-    public static class TapPostRequestBodyDescription implements ComposedTypeWrapper, Parsable {
-        /**
-         * Composed type representation for type {@link String}
-         */
-        private String string;
-        /**
-         * Composed type representation for type {@link TapPostRequestBodyDescriptionMember1}
-         */
-        private TapPostRequestBodyDescriptionMember1 tapPostRequestBodyDescriptionMember1;
-        /**
-         * Creates a new instance of the appropriate class based on discriminator value
-         * @param parseNode The parse node to use to read the discriminator value and create the object
-         * @return a {@link TapPostRequestBodyDescription}
-         */
-        @jakarta.annotation.Nonnull
-        public static TapPostRequestBodyDescription createFromDiscriminatorValue(@jakarta.annotation.Nonnull final ParseNode parseNode) {
-            Objects.requireNonNull(parseNode);
-            final TapPostRequestBodyDescription result = new TapPostRequestBodyDescription();
-            if (parseNode.getStringValue() != null) {
-                result.setString(parseNode.getStringValue());
-            } else {
-                result.setTapPostRequestBodyDescriptionMember1(new TapPostRequestBodyDescriptionMember1());
-            }
-            return result;
-        }
-        /**
-         * The deserialization information for the current model
-         * @return a {@link Map<String, java.util.function.Consumer<ParseNode>>}
-         */
-        @jakarta.annotation.Nonnull
-        public Map<String, java.util.function.Consumer<ParseNode>> getFieldDeserializers() {
-            if (this.getTapPostRequestBodyDescriptionMember1() != null) {
-                return ParseNodeHelper.mergeDeserializersForIntersectionWrapper(this.getTapPostRequestBodyDescriptionMember1());
-            }
-            return new HashMap<String, java.util.function.Consumer<ParseNode>>();
-        }
-        /**
-         * Gets the string property value. Composed type representation for type {@link String}
-         * @return a {@link String}
-         */
-        @jakarta.annotation.Nullable
-        public String getString() {
-            return this.string;
-        }
-        /**
-         * Gets the tapPostRequestBody_descriptionMember1 property value. Composed type representation for type {@link TapPostRequestBodyDescriptionMember1}
-         * @return a {@link TapPostRequestBodyDescriptionMember1}
-         */
-        @jakarta.annotation.Nullable
-        public TapPostRequestBodyDescriptionMember1 getTapPostRequestBodyDescriptionMember1() {
-            return this.tapPostRequestBodyDescriptionMember1;
-        }
-        /**
-         * Serializes information the current object
-         * @param writer Serialization writer to use to serialize this model
-         */
-        public void serialize(@jakarta.annotation.Nonnull final SerializationWriter writer) {
-            Objects.requireNonNull(writer);
-            if (this.getString() != null) {
-                writer.writeStringValue(null, this.getString());
-            } else {
-                writer.writeObjectValue(null, this.getTapPostRequestBodyDescriptionMember1());
-            }
-        }
-        /**
-         * Sets the string property value. Composed type representation for type {@link String}
-         * @param value Value to set for the string property.
-         */
-        public void setString(@jakarta.annotation.Nullable final String value) {
-            this.string = value;
-        }
-        /**
-         * Sets the tapPostRequestBody_descriptionMember1 property value. Composed type representation for type {@link TapPostRequestBodyDescriptionMember1}
-         * @param value Value to set for the tapPostRequestBody_descriptionMember1 property.
-         */
-        public void setTapPostRequestBodyDescriptionMember1(@jakarta.annotation.Nullable final TapPostRequestBodyDescriptionMember1 value) {
-            this.tapPostRequestBodyDescriptionMember1 = value;
-        }
     }
 }

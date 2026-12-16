@@ -1,10 +1,8 @@
 package eu.tillor.sdk.generated.orgs.item.customfields.definitions.item;
 
 import com.microsoft.kiota.serialization.AdditionalDataHolder;
-import com.microsoft.kiota.serialization.ComposedTypeWrapper;
 import com.microsoft.kiota.serialization.Parsable;
 import com.microsoft.kiota.serialization.ParseNode;
-import com.microsoft.kiota.serialization.ParseNodeHelper;
 import com.microsoft.kiota.serialization.SerializationWriter;
 import java.util.HashMap;
 import java.util.Map;
@@ -66,7 +64,7 @@ public class DefinitionsPatchRequestBodyDefinitionMember8ConfigOptions implement
     @jakarta.annotation.Nonnull
     public Map<String, java.util.function.Consumer<ParseNode>> getFieldDeserializers() {
         final HashMap<String, java.util.function.Consumer<ParseNode>> deserializerMap = new HashMap<String, java.util.function.Consumer<ParseNode>>(3);
-        deserializerMap.put("color", (n) -> { this.setColor(n.getObjectValue(DefinitionsPatchRequestBodyDefinitionMember8ConfigOptionsColor::createFromDiscriminatorValue)); });
+        deserializerMap.put("color", (n) -> { this.setColor(n.getEnumValue(DefinitionsPatchRequestBodyDefinitionMember8ConfigOptionsColor::forValue)); });
         deserializerMap.put("label", (n) -> { this.setLabel(n.getStringValue()); });
         deserializerMap.put("value", (n) -> { this.setValue(n.getStringValue()); });
         return deserializerMap;
@@ -93,7 +91,7 @@ public class DefinitionsPatchRequestBodyDefinitionMember8ConfigOptions implement
      */
     public void serialize(@jakarta.annotation.Nonnull final SerializationWriter writer) {
         Objects.requireNonNull(writer);
-        writer.writeObjectValue("color", this.getColor());
+        writer.writeEnumValue("color", this.getColor());
         writer.writeStringValue("label", this.getLabel());
         writer.writeStringValue("value", this.getValue());
         writer.writeAdditionalData(eu.tillor.sdk.internal.Json.nodeValues(this.getAdditionalData()));
@@ -125,88 +123,5 @@ public class DefinitionsPatchRequestBodyDefinitionMember8ConfigOptions implement
      */
     public void setValue(@jakarta.annotation.Nullable final String value) {
         this.value = value;
-    }
-    /**
-     * Composed type wrapper for classes {@link DefinitionsPatchRequestBodyDefinitionMember8ConfigOptionsColorMember1}, {@link String}
-     */
-    @jakarta.annotation.Generated("com.microsoft.kiota")
-    public static class DefinitionsPatchRequestBodyDefinitionMember8ConfigOptionsColor implements ComposedTypeWrapper, Parsable {
-        /**
-         * Composed type representation for type {@link DefinitionsPatchRequestBodyDefinitionMember8ConfigOptionsColorMember1}
-         */
-        private DefinitionsPatchRequestBodyDefinitionMember8ConfigOptionsColorMember1 definitionsPatchRequestBodyDefinitionMember8ConfigOptionsColorMember1;
-        /**
-         * Composed type representation for type {@link String}
-         */
-        private String string;
-        /**
-         * Creates a new instance of the appropriate class based on discriminator value
-         * @param parseNode The parse node to use to read the discriminator value and create the object
-         * @return a {@link DefinitionsPatchRequestBodyDefinitionMember8ConfigOptionsColor}
-         */
-        @jakarta.annotation.Nonnull
-        public static DefinitionsPatchRequestBodyDefinitionMember8ConfigOptionsColor createFromDiscriminatorValue(@jakarta.annotation.Nonnull final ParseNode parseNode) {
-            Objects.requireNonNull(parseNode);
-            final DefinitionsPatchRequestBodyDefinitionMember8ConfigOptionsColor result = new DefinitionsPatchRequestBodyDefinitionMember8ConfigOptionsColor();
-            if (parseNode.getStringValue() != null) {
-                result.setString(parseNode.getStringValue());
-            } else {
-                result.setDefinitionsPatchRequestBodyDefinitionMember8ConfigOptionsColorMember1(new DefinitionsPatchRequestBodyDefinitionMember8ConfigOptionsColorMember1());
-            }
-            return result;
-        }
-        /**
-         * Gets the DefinitionsPatchRequestBody_definitionMember8_config_options_colorMember1 property value. Composed type representation for type {@link DefinitionsPatchRequestBodyDefinitionMember8ConfigOptionsColorMember1}
-         * @return a {@link DefinitionsPatchRequestBodyDefinitionMember8ConfigOptionsColorMember1}
-         */
-        @jakarta.annotation.Nullable
-        public DefinitionsPatchRequestBodyDefinitionMember8ConfigOptionsColorMember1 getDefinitionsPatchRequestBodyDefinitionMember8ConfigOptionsColorMember1() {
-            return this.definitionsPatchRequestBodyDefinitionMember8ConfigOptionsColorMember1;
-        }
-        /**
-         * The deserialization information for the current model
-         * @return a {@link Map<String, java.util.function.Consumer<ParseNode>>}
-         */
-        @jakarta.annotation.Nonnull
-        public Map<String, java.util.function.Consumer<ParseNode>> getFieldDeserializers() {
-            if (this.getDefinitionsPatchRequestBodyDefinitionMember8ConfigOptionsColorMember1() != null) {
-                return ParseNodeHelper.mergeDeserializersForIntersectionWrapper(this.getDefinitionsPatchRequestBodyDefinitionMember8ConfigOptionsColorMember1());
-            }
-            return new HashMap<String, java.util.function.Consumer<ParseNode>>();
-        }
-        /**
-         * Gets the string property value. Composed type representation for type {@link String}
-         * @return a {@link String}
-         */
-        @jakarta.annotation.Nullable
-        public String getString() {
-            return this.string;
-        }
-        /**
-         * Serializes information the current object
-         * @param writer Serialization writer to use to serialize this model
-         */
-        public void serialize(@jakarta.annotation.Nonnull final SerializationWriter writer) {
-            Objects.requireNonNull(writer);
-            if (this.getString() != null) {
-                writer.writeStringValue(null, this.getString());
-            } else {
-                writer.writeObjectValue(null, this.getDefinitionsPatchRequestBodyDefinitionMember8ConfigOptionsColorMember1());
-            }
-        }
-        /**
-         * Sets the DefinitionsPatchRequestBody_definitionMember8_config_options_colorMember1 property value. Composed type representation for type {@link DefinitionsPatchRequestBodyDefinitionMember8ConfigOptionsColorMember1}
-         * @param value Value to set for the DefinitionsPatchRequestBody_definitionMember8_config_options_colorMember1 property.
-         */
-        public void setDefinitionsPatchRequestBodyDefinitionMember8ConfigOptionsColorMember1(@jakarta.annotation.Nullable final DefinitionsPatchRequestBodyDefinitionMember8ConfigOptionsColorMember1 value) {
-            this.definitionsPatchRequestBodyDefinitionMember8ConfigOptionsColorMember1 = value;
-        }
-        /**
-         * Sets the string property value. Composed type representation for type {@link String}
-         * @param value Value to set for the string property.
-         */
-        public void setString(@jakarta.annotation.Nullable final String value) {
-            this.string = value;
-        }
     }
 }

@@ -1,10 +1,8 @@
 package eu.tillor.sdk.generated.orgs.item.inbox.threads.item.previewoutboundtranslation;
 
 import com.microsoft.kiota.serialization.AdditionalDataHolder;
-import com.microsoft.kiota.serialization.ComposedTypeWrapper;
 import com.microsoft.kiota.serialization.Parsable;
 import com.microsoft.kiota.serialization.ParseNode;
-import com.microsoft.kiota.serialization.ParseNodeHelper;
 import com.microsoft.kiota.serialization.SerializationWriter;
 import java.util.HashMap;
 import java.util.Map;
@@ -42,7 +40,7 @@ public class PreviewOutboundTranslationPostResponse implements AdditionalDataHol
     /**
      * The translatedBody property
      */
-    private PreviewOutboundTranslationPostResponseTranslatedBody translatedBody;
+    private String translatedBody;
     /**
      * Instantiates a new {@link PreviewOutboundTranslationPostResponse} and sets the default values.
      */
@@ -80,7 +78,7 @@ public class PreviewOutboundTranslationPostResponse implements AdditionalDataHol
         deserializerMap.put("sourceLocale", (n) -> { this.setSourceLocale(n.getStringValue()); });
         deserializerMap.put("targetLanguageName", (n) -> { this.setTargetLanguageName(n.getStringValue()); });
         deserializerMap.put("targetLocale", (n) -> { this.setTargetLocale(n.getStringValue()); });
-        deserializerMap.put("translatedBody", (n) -> { this.setTranslatedBody(n.getObjectValue(PreviewOutboundTranslationPostResponseTranslatedBody::createFromDiscriminatorValue)); });
+        deserializerMap.put("translatedBody", (n) -> { this.setTranslatedBody(n.getStringValue()); });
         return deserializerMap;
     }
     /**
@@ -133,10 +131,10 @@ public class PreviewOutboundTranslationPostResponse implements AdditionalDataHol
     }
     /**
      * Gets the translatedBody property value. The translatedBody property
-     * @return a {@link PreviewOutboundTranslationPostResponseTranslatedBody}
+     * @return a {@link String}
      */
     @jakarta.annotation.Nullable
-    public PreviewOutboundTranslationPostResponseTranslatedBody getTranslatedBody() {
+    public String getTranslatedBody() {
         return this.translatedBody;
     }
     /**
@@ -151,7 +149,7 @@ public class PreviewOutboundTranslationPostResponse implements AdditionalDataHol
         writer.writeStringValue("sourceLocale", this.getSourceLocale());
         writer.writeStringValue("targetLanguageName", this.getTargetLanguageName());
         writer.writeStringValue("targetLocale", this.getTargetLocale());
-        writer.writeObjectValue("translatedBody", this.getTranslatedBody());
+        writer.writeStringValue("translatedBody", this.getTranslatedBody());
         writer.writeAdditionalData(eu.tillor.sdk.internal.Json.nodeValues(this.getAdditionalData()));
     }
     /**
@@ -207,90 +205,7 @@ public class PreviewOutboundTranslationPostResponse implements AdditionalDataHol
      * Sets the translatedBody property value. The translatedBody property
      * @param value Value to set for the translatedBody property.
      */
-    public void setTranslatedBody(@jakarta.annotation.Nullable final PreviewOutboundTranslationPostResponseTranslatedBody value) {
+    public void setTranslatedBody(@jakarta.annotation.Nullable final String value) {
         this.translatedBody = value;
-    }
-    /**
-     * Composed type wrapper for classes {@link PreviewOutboundTranslationPostResponseTranslatedBodyMember1}, {@link String}
-     */
-    @jakarta.annotation.Generated("com.microsoft.kiota")
-    public static class PreviewOutboundTranslationPostResponseTranslatedBody implements ComposedTypeWrapper, Parsable {
-        /**
-         * Composed type representation for type {@link PreviewOutboundTranslationPostResponseTranslatedBodyMember1}
-         */
-        private PreviewOutboundTranslationPostResponseTranslatedBodyMember1 previewOutboundTranslationPostResponseTranslatedBodyMember1;
-        /**
-         * Composed type representation for type {@link String}
-         */
-        private String string;
-        /**
-         * Creates a new instance of the appropriate class based on discriminator value
-         * @param parseNode The parse node to use to read the discriminator value and create the object
-         * @return a {@link PreviewOutboundTranslationPostResponseTranslatedBody}
-         */
-        @jakarta.annotation.Nonnull
-        public static PreviewOutboundTranslationPostResponseTranslatedBody createFromDiscriminatorValue(@jakarta.annotation.Nonnull final ParseNode parseNode) {
-            Objects.requireNonNull(parseNode);
-            final PreviewOutboundTranslationPostResponseTranslatedBody result = new PreviewOutboundTranslationPostResponseTranslatedBody();
-            if (parseNode.getStringValue() != null) {
-                result.setString(parseNode.getStringValue());
-            } else {
-                result.setPreviewOutboundTranslationPostResponseTranslatedBodyMember1(new PreviewOutboundTranslationPostResponseTranslatedBodyMember1());
-            }
-            return result;
-        }
-        /**
-         * The deserialization information for the current model
-         * @return a {@link Map<String, java.util.function.Consumer<ParseNode>>}
-         */
-        @jakarta.annotation.Nonnull
-        public Map<String, java.util.function.Consumer<ParseNode>> getFieldDeserializers() {
-            if (this.getPreviewOutboundTranslationPostResponseTranslatedBodyMember1() != null) {
-                return ParseNodeHelper.mergeDeserializersForIntersectionWrapper(this.getPreviewOutboundTranslationPostResponseTranslatedBodyMember1());
-            }
-            return new HashMap<String, java.util.function.Consumer<ParseNode>>();
-        }
-        /**
-         * Gets the previewOutboundTranslationPostResponse_translatedBodyMember1 property value. Composed type representation for type {@link PreviewOutboundTranslationPostResponseTranslatedBodyMember1}
-         * @return a {@link PreviewOutboundTranslationPostResponseTranslatedBodyMember1}
-         */
-        @jakarta.annotation.Nullable
-        public PreviewOutboundTranslationPostResponseTranslatedBodyMember1 getPreviewOutboundTranslationPostResponseTranslatedBodyMember1() {
-            return this.previewOutboundTranslationPostResponseTranslatedBodyMember1;
-        }
-        /**
-         * Gets the string property value. Composed type representation for type {@link String}
-         * @return a {@link String}
-         */
-        @jakarta.annotation.Nullable
-        public String getString() {
-            return this.string;
-        }
-        /**
-         * Serializes information the current object
-         * @param writer Serialization writer to use to serialize this model
-         */
-        public void serialize(@jakarta.annotation.Nonnull final SerializationWriter writer) {
-            Objects.requireNonNull(writer);
-            if (this.getString() != null) {
-                writer.writeStringValue(null, this.getString());
-            } else {
-                writer.writeObjectValue(null, this.getPreviewOutboundTranslationPostResponseTranslatedBodyMember1());
-            }
-        }
-        /**
-         * Sets the previewOutboundTranslationPostResponse_translatedBodyMember1 property value. Composed type representation for type {@link PreviewOutboundTranslationPostResponseTranslatedBodyMember1}
-         * @param value Value to set for the previewOutboundTranslationPostResponse_translatedBodyMember1 property.
-         */
-        public void setPreviewOutboundTranslationPostResponseTranslatedBodyMember1(@jakarta.annotation.Nullable final PreviewOutboundTranslationPostResponseTranslatedBodyMember1 value) {
-            this.previewOutboundTranslationPostResponseTranslatedBodyMember1 = value;
-        }
-        /**
-         * Sets the string property value. Composed type representation for type {@link String}
-         * @param value Value to set for the string property.
-         */
-        public void setString(@jakarta.annotation.Nullable final String value) {
-            this.string = value;
-        }
     }
 }

@@ -1,10 +1,8 @@
 package eu.tillor.sdk.generated.orgs.item.invoices.previewbundlelines;
 
 import com.microsoft.kiota.serialization.AdditionalDataHolder;
-import com.microsoft.kiota.serialization.ComposedTypeWrapper;
 import com.microsoft.kiota.serialization.Parsable;
 import com.microsoft.kiota.serialization.ParseNode;
-import com.microsoft.kiota.serialization.ParseNodeHelper;
 import com.microsoft.kiota.serialization.SerializationWriter;
 import java.util.HashMap;
 import java.util.Map;
@@ -42,7 +40,7 @@ public class PreviewBundleLines implements AdditionalDataHolder, Parsable {
     /**
      * The description property
      */
-    private PreviewBundleLinesDescription description;
+    private String description;
     /**
      * The productId property
      */
@@ -133,10 +131,10 @@ public class PreviewBundleLines implements AdditionalDataHolder, Parsable {
     }
     /**
      * Gets the description property value. The description property
-     * @return a {@link PreviewBundleLinesDescription}
+     * @return a {@link String}
      */
     @jakarta.annotation.Nullable
-    public PreviewBundleLinesDescription getDescription() {
+    public String getDescription() {
         return this.description;
     }
     /**
@@ -152,7 +150,7 @@ public class PreviewBundleLines implements AdditionalDataHolder, Parsable {
         deserializerMap.put("amountSubtotal", (n) -> { this.setAmountSubtotal(n.getDoubleValue()); });
         deserializerMap.put("amountTax", (n) -> { this.setAmountTax(n.getDoubleValue()); });
         deserializerMap.put("amountTotal", (n) -> { this.setAmountTotal(n.getDoubleValue()); });
-        deserializerMap.put("description", (n) -> { this.setDescription(n.getObjectValue(PreviewBundleLinesDescription::createFromDiscriminatorValue)); });
+        deserializerMap.put("description", (n) -> { this.setDescription(n.getStringValue()); });
         deserializerMap.put("productId", (n) -> { this.setProductId(n.getStringValue()); });
         deserializerMap.put("quantity", (n) -> { this.setQuantity(n.getDoubleValue()); });
         deserializerMap.put("style", (n) -> { this.setStyle(n.getEnumValue(PreviewBundleLinesStyle::forValue)); });
@@ -203,7 +201,7 @@ public class PreviewBundleLines implements AdditionalDataHolder, Parsable {
         writer.writeDoubleValue("amountSubtotal", this.getAmountSubtotal());
         writer.writeDoubleValue("amountTax", this.getAmountTax());
         writer.writeDoubleValue("amountTotal", this.getAmountTotal());
-        writer.writeObjectValue("description", this.getDescription());
+        writer.writeStringValue("description", this.getDescription());
         writer.writeStringValue("productId", this.getProductId());
         writer.writeDoubleValue("quantity", this.getQuantity());
         writer.writeEnumValue("style", this.getStyle());
@@ -263,7 +261,7 @@ public class PreviewBundleLines implements AdditionalDataHolder, Parsable {
      * Sets the description property value. The description property
      * @param value Value to set for the description property.
      */
-    public void setDescription(@jakarta.annotation.Nullable final PreviewBundleLinesDescription value) {
+    public void setDescription(@jakarta.annotation.Nullable final String value) {
         this.description = value;
     }
     /**
@@ -293,88 +291,5 @@ public class PreviewBundleLines implements AdditionalDataHolder, Parsable {
      */
     public void setTaxPercentage(@jakarta.annotation.Nullable final Double value) {
         this.taxPercentage = value;
-    }
-    /**
-     * Composed type wrapper for classes {@link PreviewBundleLinesDescriptionMember1}, {@link String}
-     */
-    @jakarta.annotation.Generated("com.microsoft.kiota")
-    public static class PreviewBundleLinesDescription implements ComposedTypeWrapper, Parsable {
-        /**
-         * Composed type representation for type {@link PreviewBundleLinesDescriptionMember1}
-         */
-        private PreviewBundleLinesDescriptionMember1 previewBundleLinesDescriptionMember1;
-        /**
-         * Composed type representation for type {@link String}
-         */
-        private String string;
-        /**
-         * Creates a new instance of the appropriate class based on discriminator value
-         * @param parseNode The parse node to use to read the discriminator value and create the object
-         * @return a {@link PreviewBundleLinesDescription}
-         */
-        @jakarta.annotation.Nonnull
-        public static PreviewBundleLinesDescription createFromDiscriminatorValue(@jakarta.annotation.Nonnull final ParseNode parseNode) {
-            Objects.requireNonNull(parseNode);
-            final PreviewBundleLinesDescription result = new PreviewBundleLinesDescription();
-            if (parseNode.getStringValue() != null) {
-                result.setString(parseNode.getStringValue());
-            } else {
-                result.setPreviewBundleLinesDescriptionMember1(new PreviewBundleLinesDescriptionMember1());
-            }
-            return result;
-        }
-        /**
-         * The deserialization information for the current model
-         * @return a {@link Map<String, java.util.function.Consumer<ParseNode>>}
-         */
-        @jakarta.annotation.Nonnull
-        public Map<String, java.util.function.Consumer<ParseNode>> getFieldDeserializers() {
-            if (this.getPreviewBundleLinesDescriptionMember1() != null) {
-                return ParseNodeHelper.mergeDeserializersForIntersectionWrapper(this.getPreviewBundleLinesDescriptionMember1());
-            }
-            return new HashMap<String, java.util.function.Consumer<ParseNode>>();
-        }
-        /**
-         * Gets the previewBundleLines_descriptionMember1 property value. Composed type representation for type {@link PreviewBundleLinesDescriptionMember1}
-         * @return a {@link PreviewBundleLinesDescriptionMember1}
-         */
-        @jakarta.annotation.Nullable
-        public PreviewBundleLinesDescriptionMember1 getPreviewBundleLinesDescriptionMember1() {
-            return this.previewBundleLinesDescriptionMember1;
-        }
-        /**
-         * Gets the string property value. Composed type representation for type {@link String}
-         * @return a {@link String}
-         */
-        @jakarta.annotation.Nullable
-        public String getString() {
-            return this.string;
-        }
-        /**
-         * Serializes information the current object
-         * @param writer Serialization writer to use to serialize this model
-         */
-        public void serialize(@jakarta.annotation.Nonnull final SerializationWriter writer) {
-            Objects.requireNonNull(writer);
-            if (this.getString() != null) {
-                writer.writeStringValue(null, this.getString());
-            } else {
-                writer.writeObjectValue(null, this.getPreviewBundleLinesDescriptionMember1());
-            }
-        }
-        /**
-         * Sets the previewBundleLines_descriptionMember1 property value. Composed type representation for type {@link PreviewBundleLinesDescriptionMember1}
-         * @param value Value to set for the previewBundleLines_descriptionMember1 property.
-         */
-        public void setPreviewBundleLinesDescriptionMember1(@jakarta.annotation.Nullable final PreviewBundleLinesDescriptionMember1 value) {
-            this.previewBundleLinesDescriptionMember1 = value;
-        }
-        /**
-         * Sets the string property value. Composed type representation for type {@link String}
-         * @param value Value to set for the string property.
-         */
-        public void setString(@jakarta.annotation.Nullable final String value) {
-            this.string = value;
-        }
     }
 }

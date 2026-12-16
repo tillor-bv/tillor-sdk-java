@@ -1,10 +1,8 @@
 package eu.tillor.sdk.generated.orgs.item.automations.apioperations;
 
 import com.microsoft.kiota.serialization.AdditionalDataHolder;
-import com.microsoft.kiota.serialization.ComposedTypeWrapper;
 import com.microsoft.kiota.serialization.Parsable;
 import com.microsoft.kiota.serialization.ParseNode;
-import com.microsoft.kiota.serialization.ParseNodeHelper;
 import com.microsoft.kiota.serialization.SerializationWriter;
 import java.util.HashMap;
 import java.util.Map;
@@ -18,7 +16,7 @@ public class ApiOperations implements AdditionalDataHolder, Parsable {
     /**
      * The body property
      */
-    private ApiOperationsBody body;
+    private String body;
     /**
      * The bodyFields property
      */
@@ -73,10 +71,10 @@ public class ApiOperations implements AdditionalDataHolder, Parsable {
     }
     /**
      * Gets the body property value. The body property
-     * @return a {@link ApiOperationsBody}
+     * @return a {@link String}
      */
     @jakarta.annotation.Nullable
-    public ApiOperationsBody getBody() {
+    public String getBody() {
         return this.body;
     }
     /**
@@ -94,7 +92,7 @@ public class ApiOperations implements AdditionalDataHolder, Parsable {
     @jakarta.annotation.Nonnull
     public Map<String, java.util.function.Consumer<ParseNode>> getFieldDeserializers() {
         final HashMap<String, java.util.function.Consumer<ParseNode>> deserializerMap = new HashMap<String, java.util.function.Consumer<ParseNode>>(8);
-        deserializerMap.put("body", (n) -> { this.setBody(n.getObjectValue(ApiOperationsBody::createFromDiscriminatorValue)); });
+        deserializerMap.put("body", (n) -> { this.setBody(n.getStringValue()); });
         deserializerMap.put("bodyFields", (n) -> { this.setBodyFields(n.getCollectionOfObjectValues(ApiOperationsBodyFields::createFromDiscriminatorValue)); });
         deserializerMap.put("method", (n) -> { this.setMethod(n.getEnumValue(ApiOperationsMethod::forValue)); });
         deserializerMap.put("parameters", (n) -> { this.setParameters(n.getCollectionOfObjectValues(ApiOperationsParameters::createFromDiscriminatorValue)); });
@@ -158,7 +156,7 @@ public class ApiOperations implements AdditionalDataHolder, Parsable {
      */
     public void serialize(@jakarta.annotation.Nonnull final SerializationWriter writer) {
         Objects.requireNonNull(writer);
-        writer.writeObjectValue("body", this.getBody());
+        writer.writeStringValue("body", this.getBody());
         writer.writeCollectionOfObjectValues("bodyFields", this.getBodyFields());
         writer.writeEnumValue("method", this.getMethod());
         writer.writeCollectionOfObjectValues("parameters", this.getParameters());
@@ -179,7 +177,7 @@ public class ApiOperations implements AdditionalDataHolder, Parsable {
      * Sets the body property value. The body property
      * @param value Value to set for the body property.
      */
-    public void setBody(@jakarta.annotation.Nullable final ApiOperationsBody value) {
+    public void setBody(@jakarta.annotation.Nullable final String value) {
         this.body = value;
     }
     /**
@@ -230,88 +228,5 @@ public class ApiOperations implements AdditionalDataHolder, Parsable {
      */
     public void setTag(@jakarta.annotation.Nullable final String value) {
         this.tag = value;
-    }
-    /**
-     * Composed type wrapper for classes {@link ApiOperationsBodyMember1}, {@link String}
-     */
-    @jakarta.annotation.Generated("com.microsoft.kiota")
-    public static class ApiOperationsBody implements ComposedTypeWrapper, Parsable {
-        /**
-         * Composed type representation for type {@link ApiOperationsBodyMember1}
-         */
-        private ApiOperationsBodyMember1 apiOperationsBodyMember1;
-        /**
-         * Composed type representation for type {@link String}
-         */
-        private String string;
-        /**
-         * Creates a new instance of the appropriate class based on discriminator value
-         * @param parseNode The parse node to use to read the discriminator value and create the object
-         * @return a {@link ApiOperationsBody}
-         */
-        @jakarta.annotation.Nonnull
-        public static ApiOperationsBody createFromDiscriminatorValue(@jakarta.annotation.Nonnull final ParseNode parseNode) {
-            Objects.requireNonNull(parseNode);
-            final ApiOperationsBody result = new ApiOperationsBody();
-            if (parseNode.getStringValue() != null) {
-                result.setString(parseNode.getStringValue());
-            } else {
-                result.setApiOperationsBodyMember1(new ApiOperationsBodyMember1());
-            }
-            return result;
-        }
-        /**
-         * Gets the apiOperations_bodyMember1 property value. Composed type representation for type {@link ApiOperationsBodyMember1}
-         * @return a {@link ApiOperationsBodyMember1}
-         */
-        @jakarta.annotation.Nullable
-        public ApiOperationsBodyMember1 getApiOperationsBodyMember1() {
-            return this.apiOperationsBodyMember1;
-        }
-        /**
-         * The deserialization information for the current model
-         * @return a {@link Map<String, java.util.function.Consumer<ParseNode>>}
-         */
-        @jakarta.annotation.Nonnull
-        public Map<String, java.util.function.Consumer<ParseNode>> getFieldDeserializers() {
-            if (this.getApiOperationsBodyMember1() != null) {
-                return ParseNodeHelper.mergeDeserializersForIntersectionWrapper(this.getApiOperationsBodyMember1());
-            }
-            return new HashMap<String, java.util.function.Consumer<ParseNode>>();
-        }
-        /**
-         * Gets the string property value. Composed type representation for type {@link String}
-         * @return a {@link String}
-         */
-        @jakarta.annotation.Nullable
-        public String getString() {
-            return this.string;
-        }
-        /**
-         * Serializes information the current object
-         * @param writer Serialization writer to use to serialize this model
-         */
-        public void serialize(@jakarta.annotation.Nonnull final SerializationWriter writer) {
-            Objects.requireNonNull(writer);
-            if (this.getString() != null) {
-                writer.writeStringValue(null, this.getString());
-            } else {
-                writer.writeObjectValue(null, this.getApiOperationsBodyMember1());
-            }
-        }
-        /**
-         * Sets the apiOperations_bodyMember1 property value. Composed type representation for type {@link ApiOperationsBodyMember1}
-         * @param value Value to set for the apiOperations_bodyMember1 property.
-         */
-        public void setApiOperationsBodyMember1(@jakarta.annotation.Nullable final ApiOperationsBodyMember1 value) {
-            this.apiOperationsBodyMember1 = value;
-        }
-        /**
-         * Sets the string property value. Composed type representation for type {@link String}
-         * @param value Value to set for the string property.
-         */
-        public void setString(@jakarta.annotation.Nullable final String value) {
-            this.string = value;
-        }
     }
 }

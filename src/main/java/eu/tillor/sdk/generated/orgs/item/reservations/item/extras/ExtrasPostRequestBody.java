@@ -1,10 +1,8 @@
 package eu.tillor.sdk.generated.orgs.item.reservations.item.extras;
 
 import com.microsoft.kiota.serialization.AdditionalDataHolder;
-import com.microsoft.kiota.serialization.ComposedTypeWrapper;
 import com.microsoft.kiota.serialization.Parsable;
 import com.microsoft.kiota.serialization.ParseNode;
-import com.microsoft.kiota.serialization.ParseNodeHelper;
 import com.microsoft.kiota.serialization.SerializationWriter;
 import java.time.OffsetDateTime;
 import java.util.HashMap;
@@ -23,7 +21,7 @@ public class ExtrasPostRequestBody implements AdditionalDataHolder, Parsable {
     /**
      * The endsOn property
      */
-    private ExtrasPostRequestBodyEndsOn endsOn;
+    private OffsetDateTime endsOn;
     /**
      * The id property
      */
@@ -43,7 +41,7 @@ public class ExtrasPostRequestBody implements AdditionalDataHolder, Parsable {
     /**
      * The startsOn property
      */
-    private ExtrasPostRequestBodyStartsOn startsOn;
+    private OffsetDateTime startsOn;
     /**
      * The taxPercentage property
      */
@@ -93,10 +91,10 @@ public class ExtrasPostRequestBody implements AdditionalDataHolder, Parsable {
     }
     /**
      * Gets the endsOn property value. The endsOn property
-     * @return a {@link ExtrasPostRequestBodyEndsOn}
+     * @return a {@link OffsetDateTime}
      */
     @jakarta.annotation.Nullable
-    public ExtrasPostRequestBodyEndsOn getEndsOn() {
+    public OffsetDateTime getEndsOn() {
         return this.endsOn;
     }
     /**
@@ -107,12 +105,12 @@ public class ExtrasPostRequestBody implements AdditionalDataHolder, Parsable {
     public Map<String, java.util.function.Consumer<ParseNode>> getFieldDeserializers() {
         final HashMap<String, java.util.function.Consumer<ParseNode>> deserializerMap = new HashMap<String, java.util.function.Consumer<ParseNode>>(10);
         deserializerMap.put("bookingExtraId", (n) -> { this.setBookingExtraId(n.getStringValue()); });
-        deserializerMap.put("endsOn", (n) -> { this.setEndsOn(n.getObjectValue(ExtrasPostRequestBodyEndsOn::createFromDiscriminatorValue)); });
+        deserializerMap.put("endsOn", (n) -> { this.setEndsOn(n.getOffsetDateTimeValue()); });
         deserializerMap.put("id", (n) -> { this.setId(n.getStringValue()); });
         deserializerMap.put("name", (n) -> { this.setName(n.getStringValue()); });
         deserializerMap.put("note", (n) -> { this.setNote(n.getStringValue()); });
         deserializerMap.put("quantity", (n) -> { this.setQuantity(n.getIntegerValue()); });
-        deserializerMap.put("startsOn", (n) -> { this.setStartsOn(n.getObjectValue(ExtrasPostRequestBodyStartsOn::createFromDiscriminatorValue)); });
+        deserializerMap.put("startsOn", (n) -> { this.setStartsOn(n.getOffsetDateTimeValue()); });
         deserializerMap.put("taxPercentage", (n) -> { this.setTaxPercentage(n.getDoubleValue()); });
         deserializerMap.put("unit", (n) -> { this.setUnit(n.getEnumValue(ExtrasPostRequestBodyUnit::forValue)); });
         deserializerMap.put("unitPrice", (n) -> { this.setUnitPrice(n.getDoubleValue()); });
@@ -152,10 +150,10 @@ public class ExtrasPostRequestBody implements AdditionalDataHolder, Parsable {
     }
     /**
      * Gets the startsOn property value. The startsOn property
-     * @return a {@link ExtrasPostRequestBodyStartsOn}
+     * @return a {@link OffsetDateTime}
      */
     @jakarta.annotation.Nullable
-    public ExtrasPostRequestBodyStartsOn getStartsOn() {
+    public OffsetDateTime getStartsOn() {
         return this.startsOn;
     }
     /**
@@ -189,12 +187,12 @@ public class ExtrasPostRequestBody implements AdditionalDataHolder, Parsable {
     public void serialize(@jakarta.annotation.Nonnull final SerializationWriter writer) {
         Objects.requireNonNull(writer);
         writer.writeStringValue("bookingExtraId", this.getBookingExtraId());
-        writer.writeObjectValue("endsOn", this.getEndsOn());
+        writer.writeOffsetDateTimeValue("endsOn", this.getEndsOn());
         writer.writeStringValue("id", this.getId());
         writer.writeStringValue("name", this.getName());
         writer.writeStringValue("note", this.getNote());
         writer.writeIntegerValue("quantity", this.getQuantity());
-        writer.writeObjectValue("startsOn", this.getStartsOn());
+        writer.writeOffsetDateTimeValue("startsOn", this.getStartsOn());
         writer.writeDoubleValue("taxPercentage", this.getTaxPercentage());
         writer.writeEnumValue("unit", this.getUnit());
         writer.writeDoubleValue("unitPrice", this.getUnitPrice());
@@ -218,7 +216,7 @@ public class ExtrasPostRequestBody implements AdditionalDataHolder, Parsable {
      * Sets the endsOn property value. The endsOn property
      * @param value Value to set for the endsOn property.
      */
-    public void setEndsOn(@jakarta.annotation.Nullable final ExtrasPostRequestBodyEndsOn value) {
+    public void setEndsOn(@jakarta.annotation.Nullable final OffsetDateTime value) {
         this.endsOn = value;
     }
     /**
@@ -253,7 +251,7 @@ public class ExtrasPostRequestBody implements AdditionalDataHolder, Parsable {
      * Sets the startsOn property value. The startsOn property
      * @param value Value to set for the startsOn property.
      */
-    public void setStartsOn(@jakarta.annotation.Nullable final ExtrasPostRequestBodyStartsOn value) {
+    public void setStartsOn(@jakarta.annotation.Nullable final OffsetDateTime value) {
         this.startsOn = value;
     }
     /**
@@ -276,171 +274,5 @@ public class ExtrasPostRequestBody implements AdditionalDataHolder, Parsable {
      */
     public void setUnitPrice(@jakarta.annotation.Nullable final Double value) {
         this.unitPrice = value;
-    }
-    /**
-     * Composed type wrapper for classes {@link ExtrasPostRequestBodyEndsOnMember1}, {@link OffsetDateTime}
-     */
-    @jakarta.annotation.Generated("com.microsoft.kiota")
-    public static class ExtrasPostRequestBodyEndsOn implements ComposedTypeWrapper, Parsable {
-        /**
-         * Composed type representation for type {@link OffsetDateTime}
-         */
-        private OffsetDateTime dateTimeOffset;
-        /**
-         * Composed type representation for type {@link ExtrasPostRequestBodyEndsOnMember1}
-         */
-        private ExtrasPostRequestBodyEndsOnMember1 extrasPostRequestBodyEndsOnMember1;
-        /**
-         * Creates a new instance of the appropriate class based on discriminator value
-         * @param parseNode The parse node to use to read the discriminator value and create the object
-         * @return a {@link ExtrasPostRequestBodyEndsOn}
-         */
-        @jakarta.annotation.Nonnull
-        public static ExtrasPostRequestBodyEndsOn createFromDiscriminatorValue(@jakarta.annotation.Nonnull final ParseNode parseNode) {
-            Objects.requireNonNull(parseNode);
-            final ExtrasPostRequestBodyEndsOn result = new ExtrasPostRequestBodyEndsOn();
-            if (parseNode.getOffsetDateTimeValue() != null) {
-                result.setDateTimeOffset(parseNode.getOffsetDateTimeValue());
-            } else {
-                result.setExtrasPostRequestBodyEndsOnMember1(new ExtrasPostRequestBodyEndsOnMember1());
-            }
-            return result;
-        }
-        /**
-         * Gets the DateTimeOffset property value. Composed type representation for type {@link OffsetDateTime}
-         * @return a {@link OffsetDateTime}
-         */
-        @jakarta.annotation.Nullable
-        public OffsetDateTime getDateTimeOffset() {
-            return this.dateTimeOffset;
-        }
-        /**
-         * Gets the extrasPostRequestBody_endsOnMember1 property value. Composed type representation for type {@link ExtrasPostRequestBodyEndsOnMember1}
-         * @return a {@link ExtrasPostRequestBodyEndsOnMember1}
-         */
-        @jakarta.annotation.Nullable
-        public ExtrasPostRequestBodyEndsOnMember1 getExtrasPostRequestBodyEndsOnMember1() {
-            return this.extrasPostRequestBodyEndsOnMember1;
-        }
-        /**
-         * The deserialization information for the current model
-         * @return a {@link Map<String, java.util.function.Consumer<ParseNode>>}
-         */
-        @jakarta.annotation.Nonnull
-        public Map<String, java.util.function.Consumer<ParseNode>> getFieldDeserializers() {
-            if (this.getExtrasPostRequestBodyEndsOnMember1() != null) {
-                return ParseNodeHelper.mergeDeserializersForIntersectionWrapper(this.getExtrasPostRequestBodyEndsOnMember1());
-            }
-            return new HashMap<String, java.util.function.Consumer<ParseNode>>();
-        }
-        /**
-         * Serializes information the current object
-         * @param writer Serialization writer to use to serialize this model
-         */
-        public void serialize(@jakarta.annotation.Nonnull final SerializationWriter writer) {
-            Objects.requireNonNull(writer);
-            if (this.getDateTimeOffset() != null) {
-                writer.writeOffsetDateTimeValue(null, this.getDateTimeOffset());
-            } else {
-                writer.writeObjectValue(null, this.getExtrasPostRequestBodyEndsOnMember1());
-            }
-        }
-        /**
-         * Sets the DateTimeOffset property value. Composed type representation for type {@link OffsetDateTime}
-         * @param value Value to set for the DateTimeOffset property.
-         */
-        public void setDateTimeOffset(@jakarta.annotation.Nullable final OffsetDateTime value) {
-            this.dateTimeOffset = value;
-        }
-        /**
-         * Sets the extrasPostRequestBody_endsOnMember1 property value. Composed type representation for type {@link ExtrasPostRequestBodyEndsOnMember1}
-         * @param value Value to set for the extrasPostRequestBody_endsOnMember1 property.
-         */
-        public void setExtrasPostRequestBodyEndsOnMember1(@jakarta.annotation.Nullable final ExtrasPostRequestBodyEndsOnMember1 value) {
-            this.extrasPostRequestBodyEndsOnMember1 = value;
-        }
-    }
-    /**
-     * Composed type wrapper for classes {@link ExtrasPostRequestBodyStartsOnMember1}, {@link OffsetDateTime}
-     */
-    @jakarta.annotation.Generated("com.microsoft.kiota")
-    public static class ExtrasPostRequestBodyStartsOn implements ComposedTypeWrapper, Parsable {
-        /**
-         * Composed type representation for type {@link OffsetDateTime}
-         */
-        private OffsetDateTime dateTimeOffset;
-        /**
-         * Composed type representation for type {@link ExtrasPostRequestBodyStartsOnMember1}
-         */
-        private ExtrasPostRequestBodyStartsOnMember1 extrasPostRequestBodyStartsOnMember1;
-        /**
-         * Creates a new instance of the appropriate class based on discriminator value
-         * @param parseNode The parse node to use to read the discriminator value and create the object
-         * @return a {@link ExtrasPostRequestBodyStartsOn}
-         */
-        @jakarta.annotation.Nonnull
-        public static ExtrasPostRequestBodyStartsOn createFromDiscriminatorValue(@jakarta.annotation.Nonnull final ParseNode parseNode) {
-            Objects.requireNonNull(parseNode);
-            final ExtrasPostRequestBodyStartsOn result = new ExtrasPostRequestBodyStartsOn();
-            if (parseNode.getOffsetDateTimeValue() != null) {
-                result.setDateTimeOffset(parseNode.getOffsetDateTimeValue());
-            } else {
-                result.setExtrasPostRequestBodyStartsOnMember1(new ExtrasPostRequestBodyStartsOnMember1());
-            }
-            return result;
-        }
-        /**
-         * Gets the DateTimeOffset property value. Composed type representation for type {@link OffsetDateTime}
-         * @return a {@link OffsetDateTime}
-         */
-        @jakarta.annotation.Nullable
-        public OffsetDateTime getDateTimeOffset() {
-            return this.dateTimeOffset;
-        }
-        /**
-         * Gets the extrasPostRequestBody_startsOnMember1 property value. Composed type representation for type {@link ExtrasPostRequestBodyStartsOnMember1}
-         * @return a {@link ExtrasPostRequestBodyStartsOnMember1}
-         */
-        @jakarta.annotation.Nullable
-        public ExtrasPostRequestBodyStartsOnMember1 getExtrasPostRequestBodyStartsOnMember1() {
-            return this.extrasPostRequestBodyStartsOnMember1;
-        }
-        /**
-         * The deserialization information for the current model
-         * @return a {@link Map<String, java.util.function.Consumer<ParseNode>>}
-         */
-        @jakarta.annotation.Nonnull
-        public Map<String, java.util.function.Consumer<ParseNode>> getFieldDeserializers() {
-            if (this.getExtrasPostRequestBodyStartsOnMember1() != null) {
-                return ParseNodeHelper.mergeDeserializersForIntersectionWrapper(this.getExtrasPostRequestBodyStartsOnMember1());
-            }
-            return new HashMap<String, java.util.function.Consumer<ParseNode>>();
-        }
-        /**
-         * Serializes information the current object
-         * @param writer Serialization writer to use to serialize this model
-         */
-        public void serialize(@jakarta.annotation.Nonnull final SerializationWriter writer) {
-            Objects.requireNonNull(writer);
-            if (this.getDateTimeOffset() != null) {
-                writer.writeOffsetDateTimeValue(null, this.getDateTimeOffset());
-            } else {
-                writer.writeObjectValue(null, this.getExtrasPostRequestBodyStartsOnMember1());
-            }
-        }
-        /**
-         * Sets the DateTimeOffset property value. Composed type representation for type {@link OffsetDateTime}
-         * @param value Value to set for the DateTimeOffset property.
-         */
-        public void setDateTimeOffset(@jakarta.annotation.Nullable final OffsetDateTime value) {
-            this.dateTimeOffset = value;
-        }
-        /**
-         * Sets the extrasPostRequestBody_startsOnMember1 property value. Composed type representation for type {@link ExtrasPostRequestBodyStartsOnMember1}
-         * @param value Value to set for the extrasPostRequestBody_startsOnMember1 property.
-         */
-        public void setExtrasPostRequestBodyStartsOnMember1(@jakarta.annotation.Nullable final ExtrasPostRequestBodyStartsOnMember1 value) {
-            this.extrasPostRequestBodyStartsOnMember1 = value;
-        }
     }
 }

@@ -6,12 +6,8 @@ import com.microsoft.kiota.HttpMethod;
 import com.microsoft.kiota.RequestAdapter;
 import com.microsoft.kiota.RequestInformation;
 import com.microsoft.kiota.RequestOption;
-import com.microsoft.kiota.serialization.ComposedTypeWrapper;
 import com.microsoft.kiota.serialization.Parsable;
 import com.microsoft.kiota.serialization.ParsableFactory;
-import com.microsoft.kiota.serialization.ParseNode;
-import com.microsoft.kiota.serialization.ParseNodeHelper;
-import com.microsoft.kiota.serialization.SerializationWriter;
 import eu.tillor.sdk.generated.models.ConflictError;
 import eu.tillor.sdk.generated.models.TillorError;
 import eu.tillor.sdk.generated.models.TooManyRequestsError;
@@ -128,81 +124,5 @@ public class UserItemRequestBuilder extends BaseRequestBuilder {
      */
     @jakarta.annotation.Generated("com.microsoft.kiota")
     public class GetRequestConfiguration extends BaseRequestConfiguration {
-    }
-    /**
-     * Composed type wrapper for classes {@link UserGetResponseMember1}, {@link UserGetResponseMember2}
-     */
-    @jakarta.annotation.Generated("com.microsoft.kiota")
-    public static class UserGetResponse implements ComposedTypeWrapper, Parsable {
-        /**
-         * Composed type representation for type {@link UserGetResponseMember1}
-         */
-        private UserGetResponseMember1 userGetResponseMember1;
-        /**
-         * Composed type representation for type {@link UserGetResponseMember2}
-         */
-        private UserGetResponseMember2 userGetResponseMember2;
-        /**
-         * Creates a new instance of the appropriate class based on discriminator value
-         * @param parseNode The parse node to use to read the discriminator value and create the object
-         * @return a {@link UserGetResponse}
-         */
-        @jakarta.annotation.Nonnull
-        public static UserGetResponse createFromDiscriminatorValue(@jakarta.annotation.Nonnull final ParseNode parseNode) {
-            Objects.requireNonNull(parseNode);
-            final UserGetResponse result = new UserGetResponse();
-            result.setUserGetResponseMember1(new UserGetResponseMember1());
-            result.setUserGetResponseMember2(new UserGetResponseMember2());
-            return result;
-        }
-        /**
-         * The deserialization information for the current model
-         * @return a {@link Map<String, java.util.function.Consumer<ParseNode>>}
-         */
-        @jakarta.annotation.Nonnull
-        public Map<String, java.util.function.Consumer<ParseNode>> getFieldDeserializers() {
-            if (this.getUserGetResponseMember1() != null || this.getUserGetResponseMember2() != null) {
-                return ParseNodeHelper.mergeDeserializersForIntersectionWrapper(this.getUserGetResponseMember1(), this.getUserGetResponseMember2());
-            }
-            return new HashMap<String, java.util.function.Consumer<ParseNode>>();
-        }
-        /**
-         * Gets the UserGetResponseMember1 property value. Composed type representation for type {@link UserGetResponseMember1}
-         * @return a {@link UserGetResponseMember1}
-         */
-        @jakarta.annotation.Nullable
-        public UserGetResponseMember1 getUserGetResponseMember1() {
-            return this.userGetResponseMember1;
-        }
-        /**
-         * Gets the UserGetResponseMember2 property value. Composed type representation for type {@link UserGetResponseMember2}
-         * @return a {@link UserGetResponseMember2}
-         */
-        @jakarta.annotation.Nullable
-        public UserGetResponseMember2 getUserGetResponseMember2() {
-            return this.userGetResponseMember2;
-        }
-        /**
-         * Serializes information the current object
-         * @param writer Serialization writer to use to serialize this model
-         */
-        public void serialize(@jakarta.annotation.Nonnull final SerializationWriter writer) {
-            Objects.requireNonNull(writer);
-            writer.writeObjectValue(null, this.getUserGetResponseMember1(), this.getUserGetResponseMember2());
-        }
-        /**
-         * Sets the UserGetResponseMember1 property value. Composed type representation for type {@link UserGetResponseMember1}
-         * @param value Value to set for the UserGetResponseMember1 property.
-         */
-        public void setUserGetResponseMember1(@jakarta.annotation.Nullable final UserGetResponseMember1 value) {
-            this.userGetResponseMember1 = value;
-        }
-        /**
-         * Sets the UserGetResponseMember2 property value. Composed type representation for type {@link UserGetResponseMember2}
-         * @param value Value to set for the UserGetResponseMember2 property.
-         */
-        public void setUserGetResponseMember2(@jakarta.annotation.Nullable final UserGetResponseMember2 value) {
-            this.userGetResponseMember2 = value;
-        }
     }
 }

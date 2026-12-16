@@ -1,10 +1,8 @@
 package eu.tillor.sdk.generated.models;
 
 import com.microsoft.kiota.serialization.AdditionalDataHolder;
-import com.microsoft.kiota.serialization.ComposedTypeWrapper;
 import com.microsoft.kiota.serialization.Parsable;
 import com.microsoft.kiota.serialization.ParseNode;
-import com.microsoft.kiota.serialization.ParseNodeHelper;
 import com.microsoft.kiota.serialization.SerializationWriter;
 import java.time.OffsetDateTime;
 import java.util.HashMap;
@@ -315,81 +313,5 @@ public class TaskView implements AdditionalDataHolder, Parsable {
      */
     public void setUpdatedAt(@jakarta.annotation.Nullable final OffsetDateTime value) {
         this.updatedAt = value;
-    }
-    /**
-     * Composed type wrapper for classes {@link TaskViewDefinitionMember1}, {@link TaskViewDefinitionMember2}
-     */
-    @jakarta.annotation.Generated("com.microsoft.kiota")
-    public static class TaskViewDefinition implements ComposedTypeWrapper, Parsable {
-        /**
-         * Composed type representation for type {@link TaskViewDefinitionMember1}
-         */
-        private TaskViewDefinitionMember1 taskViewDefinitionMember1;
-        /**
-         * Composed type representation for type {@link TaskViewDefinitionMember2}
-         */
-        private TaskViewDefinitionMember2 taskViewDefinitionMember2;
-        /**
-         * Creates a new instance of the appropriate class based on discriminator value
-         * @param parseNode The parse node to use to read the discriminator value and create the object
-         * @return a {@link TaskViewDefinition}
-         */
-        @jakarta.annotation.Nonnull
-        public static TaskViewDefinition createFromDiscriminatorValue(@jakarta.annotation.Nonnull final ParseNode parseNode) {
-            Objects.requireNonNull(parseNode);
-            final TaskViewDefinition result = new TaskViewDefinition();
-            result.setTaskViewDefinitionMember1(new TaskViewDefinitionMember1());
-            result.setTaskViewDefinitionMember2(new TaskViewDefinitionMember2());
-            return result;
-        }
-        /**
-         * The deserialization information for the current model
-         * @return a {@link Map<String, java.util.function.Consumer<ParseNode>>}
-         */
-        @jakarta.annotation.Nonnull
-        public Map<String, java.util.function.Consumer<ParseNode>> getFieldDeserializers() {
-            if (this.getTaskViewDefinitionMember1() != null || this.getTaskViewDefinitionMember2() != null) {
-                return ParseNodeHelper.mergeDeserializersForIntersectionWrapper(this.getTaskViewDefinitionMember1(), this.getTaskViewDefinitionMember2());
-            }
-            return new HashMap<String, java.util.function.Consumer<ParseNode>>();
-        }
-        /**
-         * Gets the TaskView_definitionMember1 property value. Composed type representation for type {@link TaskViewDefinitionMember1}
-         * @return a {@link TaskViewDefinitionMember1}
-         */
-        @jakarta.annotation.Nullable
-        public TaskViewDefinitionMember1 getTaskViewDefinitionMember1() {
-            return this.taskViewDefinitionMember1;
-        }
-        /**
-         * Gets the TaskView_definitionMember2 property value. Composed type representation for type {@link TaskViewDefinitionMember2}
-         * @return a {@link TaskViewDefinitionMember2}
-         */
-        @jakarta.annotation.Nullable
-        public TaskViewDefinitionMember2 getTaskViewDefinitionMember2() {
-            return this.taskViewDefinitionMember2;
-        }
-        /**
-         * Serializes information the current object
-         * @param writer Serialization writer to use to serialize this model
-         */
-        public void serialize(@jakarta.annotation.Nonnull final SerializationWriter writer) {
-            Objects.requireNonNull(writer);
-            writer.writeObjectValue(null, this.getTaskViewDefinitionMember1(), this.getTaskViewDefinitionMember2());
-        }
-        /**
-         * Sets the TaskView_definitionMember1 property value. Composed type representation for type {@link TaskViewDefinitionMember1}
-         * @param value Value to set for the TaskView_definitionMember1 property.
-         */
-        public void setTaskViewDefinitionMember1(@jakarta.annotation.Nullable final TaskViewDefinitionMember1 value) {
-            this.taskViewDefinitionMember1 = value;
-        }
-        /**
-         * Sets the TaskView_definitionMember2 property value. Composed type representation for type {@link TaskViewDefinitionMember2}
-         * @param value Value to set for the TaskView_definitionMember2 property.
-         */
-        public void setTaskViewDefinitionMember2(@jakarta.annotation.Nullable final TaskViewDefinitionMember2 value) {
-            this.taskViewDefinitionMember2 = value;
-        }
     }
 }

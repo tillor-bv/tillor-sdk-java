@@ -1,10 +1,8 @@
 package eu.tillor.sdk.generated.orgs.item.webhooks.deliverystats;
 
 import com.microsoft.kiota.serialization.AdditionalDataHolder;
-import com.microsoft.kiota.serialization.ComposedTypeWrapper;
 import com.microsoft.kiota.serialization.Parsable;
 import com.microsoft.kiota.serialization.ParseNode;
-import com.microsoft.kiota.serialization.ParseNodeHelper;
 import com.microsoft.kiota.serialization.SerializationWriter;
 import java.util.HashMap;
 import java.util.Map;
@@ -22,11 +20,11 @@ public class DeliveryStatsGetResponseByWebhook implements AdditionalDataHolder, 
     /**
      * The lastError property
      */
-    private DeliveryStatsGetResponseByWebhookLastError lastError;
+    private String lastError;
     /**
      * The lastPayload property
      */
-    private DeliveryStatsGetResponseByWebhookLastPayload lastPayload;
+    private String lastPayload;
     /**
      * The pendingRetry property
      */
@@ -83,8 +81,8 @@ public class DeliveryStatsGetResponseByWebhook implements AdditionalDataHolder, 
     public Map<String, java.util.function.Consumer<ParseNode>> getFieldDeserializers() {
         final HashMap<String, java.util.function.Consumer<ParseNode>> deserializerMap = new HashMap<String, java.util.function.Consumer<ParseNode>>(7);
         deserializerMap.put("enabled", (n) -> { this.setEnabled(n.getBooleanValue()); });
-        deserializerMap.put("lastError", (n) -> { this.setLastError(n.getObjectValue(DeliveryStatsGetResponseByWebhookLastError::createFromDiscriminatorValue)); });
-        deserializerMap.put("lastPayload", (n) -> { this.setLastPayload(n.getObjectValue(DeliveryStatsGetResponseByWebhookLastPayload::createFromDiscriminatorValue)); });
+        deserializerMap.put("lastError", (n) -> { this.setLastError(n.getStringValue()); });
+        deserializerMap.put("lastPayload", (n) -> { this.setLastPayload(n.getStringValue()); });
         deserializerMap.put("pendingRetry", (n) -> { this.setPendingRetry(n.getIntegerValue()); });
         deserializerMap.put("permanentlyFailed", (n) -> { this.setPermanentlyFailed(n.getIntegerValue()); });
         deserializerMap.put("url", (n) -> { this.setUrl(n.getStringValue()); });
@@ -93,18 +91,18 @@ public class DeliveryStatsGetResponseByWebhook implements AdditionalDataHolder, 
     }
     /**
      * Gets the lastError property value. The lastError property
-     * @return a {@link DeliveryStatsGetResponseByWebhookLastError}
+     * @return a {@link String}
      */
     @jakarta.annotation.Nullable
-    public DeliveryStatsGetResponseByWebhookLastError getLastError() {
+    public String getLastError() {
         return this.lastError;
     }
     /**
      * Gets the lastPayload property value. The lastPayload property
-     * @return a {@link DeliveryStatsGetResponseByWebhookLastPayload}
+     * @return a {@link String}
      */
     @jakarta.annotation.Nullable
-    public DeliveryStatsGetResponseByWebhookLastPayload getLastPayload() {
+    public String getLastPayload() {
         return this.lastPayload;
     }
     /**
@@ -146,8 +144,8 @@ public class DeliveryStatsGetResponseByWebhook implements AdditionalDataHolder, 
     public void serialize(@jakarta.annotation.Nonnull final SerializationWriter writer) {
         Objects.requireNonNull(writer);
         writer.writeBooleanValue("enabled", this.getEnabled());
-        writer.writeObjectValue("lastError", this.getLastError());
-        writer.writeObjectValue("lastPayload", this.getLastPayload());
+        writer.writeStringValue("lastError", this.getLastError());
+        writer.writeStringValue("lastPayload", this.getLastPayload());
         writer.writeIntegerValue("pendingRetry", this.getPendingRetry());
         writer.writeIntegerValue("permanentlyFailed", this.getPermanentlyFailed());
         writer.writeStringValue("url", this.getUrl());
@@ -172,14 +170,14 @@ public class DeliveryStatsGetResponseByWebhook implements AdditionalDataHolder, 
      * Sets the lastError property value. The lastError property
      * @param value Value to set for the lastError property.
      */
-    public void setLastError(@jakarta.annotation.Nullable final DeliveryStatsGetResponseByWebhookLastError value) {
+    public void setLastError(@jakarta.annotation.Nullable final String value) {
         this.lastError = value;
     }
     /**
      * Sets the lastPayload property value. The lastPayload property
      * @param value Value to set for the lastPayload property.
      */
-    public void setLastPayload(@jakarta.annotation.Nullable final DeliveryStatsGetResponseByWebhookLastPayload value) {
+    public void setLastPayload(@jakarta.annotation.Nullable final String value) {
         this.lastPayload = value;
     }
     /**
@@ -209,171 +207,5 @@ public class DeliveryStatsGetResponseByWebhook implements AdditionalDataHolder, 
      */
     public void setWebhookId(@jakarta.annotation.Nullable final String value) {
         this.webhookId = value;
-    }
-    /**
-     * Composed type wrapper for classes {@link DeliveryStatsGetResponseByWebhookLastErrorMember1}, {@link String}
-     */
-    @jakarta.annotation.Generated("com.microsoft.kiota")
-    public static class DeliveryStatsGetResponseByWebhookLastError implements ComposedTypeWrapper, Parsable {
-        /**
-         * Composed type representation for type {@link DeliveryStatsGetResponseByWebhookLastErrorMember1}
-         */
-        private DeliveryStatsGetResponseByWebhookLastErrorMember1 deliveryStatsGetResponseByWebhookLastErrorMember1;
-        /**
-         * Composed type representation for type {@link String}
-         */
-        private String string;
-        /**
-         * Creates a new instance of the appropriate class based on discriminator value
-         * @param parseNode The parse node to use to read the discriminator value and create the object
-         * @return a {@link DeliveryStatsGetResponseByWebhookLastError}
-         */
-        @jakarta.annotation.Nonnull
-        public static DeliveryStatsGetResponseByWebhookLastError createFromDiscriminatorValue(@jakarta.annotation.Nonnull final ParseNode parseNode) {
-            Objects.requireNonNull(parseNode);
-            final DeliveryStatsGetResponseByWebhookLastError result = new DeliveryStatsGetResponseByWebhookLastError();
-            if (parseNode.getStringValue() != null) {
-                result.setString(parseNode.getStringValue());
-            } else {
-                result.setDeliveryStatsGetResponseByWebhookLastErrorMember1(new DeliveryStatsGetResponseByWebhookLastErrorMember1());
-            }
-            return result;
-        }
-        /**
-         * Gets the deliveryStatsGetResponse_byWebhook_lastErrorMember1 property value. Composed type representation for type {@link DeliveryStatsGetResponseByWebhookLastErrorMember1}
-         * @return a {@link DeliveryStatsGetResponseByWebhookLastErrorMember1}
-         */
-        @jakarta.annotation.Nullable
-        public DeliveryStatsGetResponseByWebhookLastErrorMember1 getDeliveryStatsGetResponseByWebhookLastErrorMember1() {
-            return this.deliveryStatsGetResponseByWebhookLastErrorMember1;
-        }
-        /**
-         * The deserialization information for the current model
-         * @return a {@link Map<String, java.util.function.Consumer<ParseNode>>}
-         */
-        @jakarta.annotation.Nonnull
-        public Map<String, java.util.function.Consumer<ParseNode>> getFieldDeserializers() {
-            if (this.getDeliveryStatsGetResponseByWebhookLastErrorMember1() != null) {
-                return ParseNodeHelper.mergeDeserializersForIntersectionWrapper(this.getDeliveryStatsGetResponseByWebhookLastErrorMember1());
-            }
-            return new HashMap<String, java.util.function.Consumer<ParseNode>>();
-        }
-        /**
-         * Gets the string property value. Composed type representation for type {@link String}
-         * @return a {@link String}
-         */
-        @jakarta.annotation.Nullable
-        public String getString() {
-            return this.string;
-        }
-        /**
-         * Serializes information the current object
-         * @param writer Serialization writer to use to serialize this model
-         */
-        public void serialize(@jakarta.annotation.Nonnull final SerializationWriter writer) {
-            Objects.requireNonNull(writer);
-            if (this.getString() != null) {
-                writer.writeStringValue(null, this.getString());
-            } else {
-                writer.writeObjectValue(null, this.getDeliveryStatsGetResponseByWebhookLastErrorMember1());
-            }
-        }
-        /**
-         * Sets the deliveryStatsGetResponse_byWebhook_lastErrorMember1 property value. Composed type representation for type {@link DeliveryStatsGetResponseByWebhookLastErrorMember1}
-         * @param value Value to set for the deliveryStatsGetResponse_byWebhook_lastErrorMember1 property.
-         */
-        public void setDeliveryStatsGetResponseByWebhookLastErrorMember1(@jakarta.annotation.Nullable final DeliveryStatsGetResponseByWebhookLastErrorMember1 value) {
-            this.deliveryStatsGetResponseByWebhookLastErrorMember1 = value;
-        }
-        /**
-         * Sets the string property value. Composed type representation for type {@link String}
-         * @param value Value to set for the string property.
-         */
-        public void setString(@jakarta.annotation.Nullable final String value) {
-            this.string = value;
-        }
-    }
-    /**
-     * Composed type wrapper for classes {@link DeliveryStatsGetResponseByWebhookLastPayloadMember1}, {@link String}
-     */
-    @jakarta.annotation.Generated("com.microsoft.kiota")
-    public static class DeliveryStatsGetResponseByWebhookLastPayload implements ComposedTypeWrapper, Parsable {
-        /**
-         * Composed type representation for type {@link DeliveryStatsGetResponseByWebhookLastPayloadMember1}
-         */
-        private DeliveryStatsGetResponseByWebhookLastPayloadMember1 deliveryStatsGetResponseByWebhookLastPayloadMember1;
-        /**
-         * Composed type representation for type {@link String}
-         */
-        private String string;
-        /**
-         * Creates a new instance of the appropriate class based on discriminator value
-         * @param parseNode The parse node to use to read the discriminator value and create the object
-         * @return a {@link DeliveryStatsGetResponseByWebhookLastPayload}
-         */
-        @jakarta.annotation.Nonnull
-        public static DeliveryStatsGetResponseByWebhookLastPayload createFromDiscriminatorValue(@jakarta.annotation.Nonnull final ParseNode parseNode) {
-            Objects.requireNonNull(parseNode);
-            final DeliveryStatsGetResponseByWebhookLastPayload result = new DeliveryStatsGetResponseByWebhookLastPayload();
-            if (parseNode.getStringValue() != null) {
-                result.setString(parseNode.getStringValue());
-            } else {
-                result.setDeliveryStatsGetResponseByWebhookLastPayloadMember1(new DeliveryStatsGetResponseByWebhookLastPayloadMember1());
-            }
-            return result;
-        }
-        /**
-         * Gets the deliveryStatsGetResponse_byWebhook_lastPayloadMember1 property value. Composed type representation for type {@link DeliveryStatsGetResponseByWebhookLastPayloadMember1}
-         * @return a {@link DeliveryStatsGetResponseByWebhookLastPayloadMember1}
-         */
-        @jakarta.annotation.Nullable
-        public DeliveryStatsGetResponseByWebhookLastPayloadMember1 getDeliveryStatsGetResponseByWebhookLastPayloadMember1() {
-            return this.deliveryStatsGetResponseByWebhookLastPayloadMember1;
-        }
-        /**
-         * The deserialization information for the current model
-         * @return a {@link Map<String, java.util.function.Consumer<ParseNode>>}
-         */
-        @jakarta.annotation.Nonnull
-        public Map<String, java.util.function.Consumer<ParseNode>> getFieldDeserializers() {
-            if (this.getDeliveryStatsGetResponseByWebhookLastPayloadMember1() != null) {
-                return ParseNodeHelper.mergeDeserializersForIntersectionWrapper(this.getDeliveryStatsGetResponseByWebhookLastPayloadMember1());
-            }
-            return new HashMap<String, java.util.function.Consumer<ParseNode>>();
-        }
-        /**
-         * Gets the string property value. Composed type representation for type {@link String}
-         * @return a {@link String}
-         */
-        @jakarta.annotation.Nullable
-        public String getString() {
-            return this.string;
-        }
-        /**
-         * Serializes information the current object
-         * @param writer Serialization writer to use to serialize this model
-         */
-        public void serialize(@jakarta.annotation.Nonnull final SerializationWriter writer) {
-            Objects.requireNonNull(writer);
-            if (this.getString() != null) {
-                writer.writeStringValue(null, this.getString());
-            } else {
-                writer.writeObjectValue(null, this.getDeliveryStatsGetResponseByWebhookLastPayloadMember1());
-            }
-        }
-        /**
-         * Sets the deliveryStatsGetResponse_byWebhook_lastPayloadMember1 property value. Composed type representation for type {@link DeliveryStatsGetResponseByWebhookLastPayloadMember1}
-         * @param value Value to set for the deliveryStatsGetResponse_byWebhook_lastPayloadMember1 property.
-         */
-        public void setDeliveryStatsGetResponseByWebhookLastPayloadMember1(@jakarta.annotation.Nullable final DeliveryStatsGetResponseByWebhookLastPayloadMember1 value) {
-            this.deliveryStatsGetResponseByWebhookLastPayloadMember1 = value;
-        }
-        /**
-         * Sets the string property value. Composed type representation for type {@link String}
-         * @param value Value to set for the string property.
-         */
-        public void setString(@jakarta.annotation.Nullable final String value) {
-            this.string = value;
-        }
     }
 }

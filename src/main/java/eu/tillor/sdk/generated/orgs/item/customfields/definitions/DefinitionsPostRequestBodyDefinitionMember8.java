@@ -30,7 +30,7 @@ public class DefinitionsPostRequestBodyDefinitionMember8 implements AdditionalDa
     /**
      * The description property
      */
-    private DefinitionsPostRequestBodyDefinitionMember8Description description;
+    private String description;
     /**
      * The encrypted property
      */
@@ -117,10 +117,10 @@ public class DefinitionsPostRequestBodyDefinitionMember8 implements AdditionalDa
     }
     /**
      * Gets the description property value. The description property
-     * @return a {@link DefinitionsPostRequestBodyDefinitionMember8Description}
+     * @return a {@link String}
      */
     @jakarta.annotation.Nullable
-    public DefinitionsPostRequestBodyDefinitionMember8Description getDescription() {
+    public String getDescription() {
         return this.description;
     }
     /**
@@ -141,7 +141,7 @@ public class DefinitionsPostRequestBodyDefinitionMember8 implements AdditionalDa
         deserializerMap.put("apiOnly", (n) -> { this.setApiOnly(n.getBooleanValue()); });
         deserializerMap.put("apiOnlyReadOnly", (n) -> { this.setApiOnlyReadOnly(n.getBooleanValue()); });
         deserializerMap.put("config", (n) -> { this.setConfig(n.getObjectValue(DefinitionsPostRequestBodyDefinitionMember8Config::createFromDiscriminatorValue)); });
-        deserializerMap.put("description", (n) -> { this.setDescription(n.getObjectValue(DefinitionsPostRequestBodyDefinitionMember8Description::createFromDiscriminatorValue)); });
+        deserializerMap.put("description", (n) -> { this.setDescription(n.getStringValue()); });
         deserializerMap.put("encrypted", (n) -> { this.setEncrypted(n.getBooleanValue()); });
         deserializerMap.put("key", (n) -> { this.setKey(n.getStringValue()); });
         deserializerMap.put("label", (n) -> { this.setLabel(n.getStringValue()); });
@@ -226,7 +226,7 @@ public class DefinitionsPostRequestBodyDefinitionMember8 implements AdditionalDa
         writer.writeBooleanValue("apiOnly", this.getApiOnly());
         writer.writeBooleanValue("apiOnlyReadOnly", this.getApiOnlyReadOnly());
         writer.writeObjectValue("config", this.getConfig());
-        writer.writeObjectValue("description", this.getDescription());
+        writer.writeStringValue("description", this.getDescription());
         writer.writeBooleanValue("encrypted", this.getEncrypted());
         writer.writeStringValue("key", this.getKey());
         writer.writeStringValue("label", this.getLabel());
@@ -270,7 +270,7 @@ public class DefinitionsPostRequestBodyDefinitionMember8 implements AdditionalDa
      * Sets the description property value. The description property
      * @param value Value to set for the description property.
      */
-    public void setDescription(@jakarta.annotation.Nullable final DefinitionsPostRequestBodyDefinitionMember8Description value) {
+    public void setDescription(@jakarta.annotation.Nullable final String value) {
         this.description = value;
     }
     /**
@@ -335,89 +335,6 @@ public class DefinitionsPostRequestBodyDefinitionMember8 implements AdditionalDa
      */
     public void setVisibleWhen(@jakarta.annotation.Nullable final DefinitionsPostRequestBodyDefinitionMember8VisibleWhen value) {
         this.visibleWhen = value;
-    }
-    /**
-     * Composed type wrapper for classes {@link DefinitionsPostRequestBodyDefinitionMember8DescriptionMember1}, {@link String}
-     */
-    @jakarta.annotation.Generated("com.microsoft.kiota")
-    public static class DefinitionsPostRequestBodyDefinitionMember8Description implements ComposedTypeWrapper, Parsable {
-        /**
-         * Composed type representation for type {@link DefinitionsPostRequestBodyDefinitionMember8DescriptionMember1}
-         */
-        private DefinitionsPostRequestBodyDefinitionMember8DescriptionMember1 definitionsPostRequestBodyDefinitionMember8DescriptionMember1;
-        /**
-         * Composed type representation for type {@link String}
-         */
-        private String string;
-        /**
-         * Creates a new instance of the appropriate class based on discriminator value
-         * @param parseNode The parse node to use to read the discriminator value and create the object
-         * @return a {@link DefinitionsPostRequestBodyDefinitionMember8Description}
-         */
-        @jakarta.annotation.Nonnull
-        public static DefinitionsPostRequestBodyDefinitionMember8Description createFromDiscriminatorValue(@jakarta.annotation.Nonnull final ParseNode parseNode) {
-            Objects.requireNonNull(parseNode);
-            final DefinitionsPostRequestBodyDefinitionMember8Description result = new DefinitionsPostRequestBodyDefinitionMember8Description();
-            if (parseNode.getStringValue() != null) {
-                result.setString(parseNode.getStringValue());
-            } else {
-                result.setDefinitionsPostRequestBodyDefinitionMember8DescriptionMember1(new DefinitionsPostRequestBodyDefinitionMember8DescriptionMember1());
-            }
-            return result;
-        }
-        /**
-         * Gets the definitionsPostRequestBody_definitionMember8_descriptionMember1 property value. Composed type representation for type {@link DefinitionsPostRequestBodyDefinitionMember8DescriptionMember1}
-         * @return a {@link DefinitionsPostRequestBodyDefinitionMember8DescriptionMember1}
-         */
-        @jakarta.annotation.Nullable
-        public DefinitionsPostRequestBodyDefinitionMember8DescriptionMember1 getDefinitionsPostRequestBodyDefinitionMember8DescriptionMember1() {
-            return this.definitionsPostRequestBodyDefinitionMember8DescriptionMember1;
-        }
-        /**
-         * The deserialization information for the current model
-         * @return a {@link Map<String, java.util.function.Consumer<ParseNode>>}
-         */
-        @jakarta.annotation.Nonnull
-        public Map<String, java.util.function.Consumer<ParseNode>> getFieldDeserializers() {
-            if (this.getDefinitionsPostRequestBodyDefinitionMember8DescriptionMember1() != null) {
-                return ParseNodeHelper.mergeDeserializersForIntersectionWrapper(this.getDefinitionsPostRequestBodyDefinitionMember8DescriptionMember1());
-            }
-            return new HashMap<String, java.util.function.Consumer<ParseNode>>();
-        }
-        /**
-         * Gets the string property value. Composed type representation for type {@link String}
-         * @return a {@link String}
-         */
-        @jakarta.annotation.Nullable
-        public String getString() {
-            return this.string;
-        }
-        /**
-         * Serializes information the current object
-         * @param writer Serialization writer to use to serialize this model
-         */
-        public void serialize(@jakarta.annotation.Nonnull final SerializationWriter writer) {
-            Objects.requireNonNull(writer);
-            if (this.getString() != null) {
-                writer.writeStringValue(null, this.getString());
-            } else {
-                writer.writeObjectValue(null, this.getDefinitionsPostRequestBodyDefinitionMember8DescriptionMember1());
-            }
-        }
-        /**
-         * Sets the definitionsPostRequestBody_definitionMember8_descriptionMember1 property value. Composed type representation for type {@link DefinitionsPostRequestBodyDefinitionMember8DescriptionMember1}
-         * @param value Value to set for the definitionsPostRequestBody_definitionMember8_descriptionMember1 property.
-         */
-        public void setDefinitionsPostRequestBodyDefinitionMember8DescriptionMember1(@jakarta.annotation.Nullable final DefinitionsPostRequestBodyDefinitionMember8DescriptionMember1 value) {
-            this.definitionsPostRequestBodyDefinitionMember8DescriptionMember1 = value;
-        }
-        /**
-         * Sets the string property value. Composed type representation for type {@link String}
-         * @param value Value to set for the string property.
-         */
-        public void setString(@jakarta.annotation.Nullable final String value) {
-            this.string = value;
-        }
     }
     /**
      * Composed type wrapper for classes {@link DefinitionsPostRequestBodyDefinitionMember8RequiredWhenMember1}, {@link DefinitionsPostRequestBodyDefinitionMember8RequiredWhenMember2}

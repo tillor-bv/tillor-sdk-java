@@ -321,7 +321,7 @@ public class EventLogWithRelationsTerrain implements AdditionalDataHolder, Parsa
         this.updatedAt = value;
     }
     /**
-     * Composed type wrapper for classes {@link EventLogWithRelationsTerrainGeoJsonMember1}, {@link EventLogWithRelationsTerrainGeoJsonMember2}, {@link EventLogWithRelationsTerrainGeoJsonMember3}, {@link EventLogWithRelationsTerrainGeoJsonMember4}
+     * Composed type wrapper for classes {@link EventLogWithRelationsTerrainGeoJsonMember1}, {@link EventLogWithRelationsTerrainGeoJsonMember2}, {@link EventLogWithRelationsTerrainGeoJsonMember3}, {@link EventLogWithRelationsTerrainGeoJsonMember4}, {@link EventLogWithRelationsTerrainGeoJsonMember5}, {@link EventLogWithRelationsTerrainGeoJsonMember6}, {@link EventLogWithRelationsTerrainGeoJsonMember7}, {@link EventLogWithRelationsTerrainGeoJsonMember8}, {@link EventLogWithRelationsTerrainGeoJsonMember9}
      */
     @jakarta.annotation.Generated("com.microsoft.kiota")
     public static class EventLogWithRelationsTerrainGeoJson implements ComposedTypeWrapper, Parsable {
@@ -342,6 +342,26 @@ public class EventLogWithRelationsTerrain implements AdditionalDataHolder, Parsa
          */
         private EventLogWithRelationsTerrainGeoJsonMember4 eventLogWithRelationsTerrainGeoJsonMember4;
         /**
+         * Composed type representation for type {@link EventLogWithRelationsTerrainGeoJsonMember5}
+         */
+        private EventLogWithRelationsTerrainGeoJsonMember5 eventLogWithRelationsTerrainGeoJsonMember5;
+        /**
+         * Composed type representation for type {@link EventLogWithRelationsTerrainGeoJsonMember6}
+         */
+        private EventLogWithRelationsTerrainGeoJsonMember6 eventLogWithRelationsTerrainGeoJsonMember6;
+        /**
+         * Composed type representation for type {@link EventLogWithRelationsTerrainGeoJsonMember7}
+         */
+        private EventLogWithRelationsTerrainGeoJsonMember7 eventLogWithRelationsTerrainGeoJsonMember7;
+        /**
+         * Composed type representation for type {@link EventLogWithRelationsTerrainGeoJsonMember8}
+         */
+        private EventLogWithRelationsTerrainGeoJsonMember8 eventLogWithRelationsTerrainGeoJsonMember8;
+        /**
+         * Composed type representation for type {@link EventLogWithRelationsTerrainGeoJsonMember9}
+         */
+        private EventLogWithRelationsTerrainGeoJsonMember9 eventLogWithRelationsTerrainGeoJsonMember9;
+        /**
          * Creates a new instance of the appropriate class based on discriminator value
          * @param parseNode The parse node to use to read the discriminator value and create the object
          * @return a {@link EventLogWithRelationsTerrainGeoJson}
@@ -354,6 +374,11 @@ public class EventLogWithRelationsTerrain implements AdditionalDataHolder, Parsa
             result.setEventLogWithRelationsTerrainGeoJsonMember2(new EventLogWithRelationsTerrainGeoJsonMember2());
             result.setEventLogWithRelationsTerrainGeoJsonMember3(new EventLogWithRelationsTerrainGeoJsonMember3());
             result.setEventLogWithRelationsTerrainGeoJsonMember4(new EventLogWithRelationsTerrainGeoJsonMember4());
+            result.setEventLogWithRelationsTerrainGeoJsonMember5(new EventLogWithRelationsTerrainGeoJsonMember5());
+            result.setEventLogWithRelationsTerrainGeoJsonMember6(new EventLogWithRelationsTerrainGeoJsonMember6());
+            result.setEventLogWithRelationsTerrainGeoJsonMember7(new EventLogWithRelationsTerrainGeoJsonMember7());
+            result.setEventLogWithRelationsTerrainGeoJsonMember8(new EventLogWithRelationsTerrainGeoJsonMember8());
+            result.setEventLogWithRelationsTerrainGeoJsonMember9(new EventLogWithRelationsTerrainGeoJsonMember9());
             return result;
         }
         /**
@@ -389,13 +414,53 @@ public class EventLogWithRelationsTerrain implements AdditionalDataHolder, Parsa
             return this.eventLogWithRelationsTerrainGeoJsonMember4;
         }
         /**
+         * Gets the EventLogWithRelations_terrain_geoJsonMember5 property value. Composed type representation for type {@link EventLogWithRelationsTerrainGeoJsonMember5}
+         * @return a {@link EventLogWithRelationsTerrainGeoJsonMember5}
+         */
+        @jakarta.annotation.Nullable
+        public EventLogWithRelationsTerrainGeoJsonMember5 getEventLogWithRelationsTerrainGeoJsonMember5() {
+            return this.eventLogWithRelationsTerrainGeoJsonMember5;
+        }
+        /**
+         * Gets the EventLogWithRelations_terrain_geoJsonMember6 property value. Composed type representation for type {@link EventLogWithRelationsTerrainGeoJsonMember6}
+         * @return a {@link EventLogWithRelationsTerrainGeoJsonMember6}
+         */
+        @jakarta.annotation.Nullable
+        public EventLogWithRelationsTerrainGeoJsonMember6 getEventLogWithRelationsTerrainGeoJsonMember6() {
+            return this.eventLogWithRelationsTerrainGeoJsonMember6;
+        }
+        /**
+         * Gets the EventLogWithRelations_terrain_geoJsonMember7 property value. Composed type representation for type {@link EventLogWithRelationsTerrainGeoJsonMember7}
+         * @return a {@link EventLogWithRelationsTerrainGeoJsonMember7}
+         */
+        @jakarta.annotation.Nullable
+        public EventLogWithRelationsTerrainGeoJsonMember7 getEventLogWithRelationsTerrainGeoJsonMember7() {
+            return this.eventLogWithRelationsTerrainGeoJsonMember7;
+        }
+        /**
+         * Gets the EventLogWithRelations_terrain_geoJsonMember8 property value. Composed type representation for type {@link EventLogWithRelationsTerrainGeoJsonMember8}
+         * @return a {@link EventLogWithRelationsTerrainGeoJsonMember8}
+         */
+        @jakarta.annotation.Nullable
+        public EventLogWithRelationsTerrainGeoJsonMember8 getEventLogWithRelationsTerrainGeoJsonMember8() {
+            return this.eventLogWithRelationsTerrainGeoJsonMember8;
+        }
+        /**
+         * Gets the EventLogWithRelations_terrain_geoJsonMember9 property value. Composed type representation for type {@link EventLogWithRelationsTerrainGeoJsonMember9}
+         * @return a {@link EventLogWithRelationsTerrainGeoJsonMember9}
+         */
+        @jakarta.annotation.Nullable
+        public EventLogWithRelationsTerrainGeoJsonMember9 getEventLogWithRelationsTerrainGeoJsonMember9() {
+            return this.eventLogWithRelationsTerrainGeoJsonMember9;
+        }
+        /**
          * The deserialization information for the current model
          * @return a {@link Map<String, java.util.function.Consumer<ParseNode>>}
          */
         @jakarta.annotation.Nonnull
         public Map<String, java.util.function.Consumer<ParseNode>> getFieldDeserializers() {
-            if (this.getEventLogWithRelationsTerrainGeoJsonMember1() != null || this.getEventLogWithRelationsTerrainGeoJsonMember2() != null || this.getEventLogWithRelationsTerrainGeoJsonMember3() != null || this.getEventLogWithRelationsTerrainGeoJsonMember4() != null) {
-                return ParseNodeHelper.mergeDeserializersForIntersectionWrapper(this.getEventLogWithRelationsTerrainGeoJsonMember1(), this.getEventLogWithRelationsTerrainGeoJsonMember2(), this.getEventLogWithRelationsTerrainGeoJsonMember3(), this.getEventLogWithRelationsTerrainGeoJsonMember4());
+            if (this.getEventLogWithRelationsTerrainGeoJsonMember1() != null || this.getEventLogWithRelationsTerrainGeoJsonMember2() != null || this.getEventLogWithRelationsTerrainGeoJsonMember3() != null || this.getEventLogWithRelationsTerrainGeoJsonMember4() != null || this.getEventLogWithRelationsTerrainGeoJsonMember5() != null || this.getEventLogWithRelationsTerrainGeoJsonMember6() != null || this.getEventLogWithRelationsTerrainGeoJsonMember7() != null || this.getEventLogWithRelationsTerrainGeoJsonMember8() != null || this.getEventLogWithRelationsTerrainGeoJsonMember9() != null) {
+                return ParseNodeHelper.mergeDeserializersForIntersectionWrapper(this.getEventLogWithRelationsTerrainGeoJsonMember1(), this.getEventLogWithRelationsTerrainGeoJsonMember2(), this.getEventLogWithRelationsTerrainGeoJsonMember3(), this.getEventLogWithRelationsTerrainGeoJsonMember4(), this.getEventLogWithRelationsTerrainGeoJsonMember5(), this.getEventLogWithRelationsTerrainGeoJsonMember6(), this.getEventLogWithRelationsTerrainGeoJsonMember7(), this.getEventLogWithRelationsTerrainGeoJsonMember8(), this.getEventLogWithRelationsTerrainGeoJsonMember9());
             }
             return new HashMap<String, java.util.function.Consumer<ParseNode>>();
         }
@@ -405,7 +470,7 @@ public class EventLogWithRelationsTerrain implements AdditionalDataHolder, Parsa
          */
         public void serialize(@jakarta.annotation.Nonnull final SerializationWriter writer) {
             Objects.requireNonNull(writer);
-            writer.writeObjectValue(null, this.getEventLogWithRelationsTerrainGeoJsonMember1(), this.getEventLogWithRelationsTerrainGeoJsonMember2(), this.getEventLogWithRelationsTerrainGeoJsonMember3(), this.getEventLogWithRelationsTerrainGeoJsonMember4());
+            writer.writeObjectValue(null, this.getEventLogWithRelationsTerrainGeoJsonMember1(), this.getEventLogWithRelationsTerrainGeoJsonMember2(), this.getEventLogWithRelationsTerrainGeoJsonMember3(), this.getEventLogWithRelationsTerrainGeoJsonMember4(), this.getEventLogWithRelationsTerrainGeoJsonMember5(), this.getEventLogWithRelationsTerrainGeoJsonMember6(), this.getEventLogWithRelationsTerrainGeoJsonMember7(), this.getEventLogWithRelationsTerrainGeoJsonMember8(), this.getEventLogWithRelationsTerrainGeoJsonMember9());
         }
         /**
          * Sets the EventLogWithRelations_terrain_geoJsonMember1 property value. Composed type representation for type {@link EventLogWithRelationsTerrainGeoJsonMember1}
@@ -434,6 +499,41 @@ public class EventLogWithRelationsTerrain implements AdditionalDataHolder, Parsa
          */
         public void setEventLogWithRelationsTerrainGeoJsonMember4(@jakarta.annotation.Nullable final EventLogWithRelationsTerrainGeoJsonMember4 value) {
             this.eventLogWithRelationsTerrainGeoJsonMember4 = value;
+        }
+        /**
+         * Sets the EventLogWithRelations_terrain_geoJsonMember5 property value. Composed type representation for type {@link EventLogWithRelationsTerrainGeoJsonMember5}
+         * @param value Value to set for the EventLogWithRelations_terrain_geoJsonMember5 property.
+         */
+        public void setEventLogWithRelationsTerrainGeoJsonMember5(@jakarta.annotation.Nullable final EventLogWithRelationsTerrainGeoJsonMember5 value) {
+            this.eventLogWithRelationsTerrainGeoJsonMember5 = value;
+        }
+        /**
+         * Sets the EventLogWithRelations_terrain_geoJsonMember6 property value. Composed type representation for type {@link EventLogWithRelationsTerrainGeoJsonMember6}
+         * @param value Value to set for the EventLogWithRelations_terrain_geoJsonMember6 property.
+         */
+        public void setEventLogWithRelationsTerrainGeoJsonMember6(@jakarta.annotation.Nullable final EventLogWithRelationsTerrainGeoJsonMember6 value) {
+            this.eventLogWithRelationsTerrainGeoJsonMember6 = value;
+        }
+        /**
+         * Sets the EventLogWithRelations_terrain_geoJsonMember7 property value. Composed type representation for type {@link EventLogWithRelationsTerrainGeoJsonMember7}
+         * @param value Value to set for the EventLogWithRelations_terrain_geoJsonMember7 property.
+         */
+        public void setEventLogWithRelationsTerrainGeoJsonMember7(@jakarta.annotation.Nullable final EventLogWithRelationsTerrainGeoJsonMember7 value) {
+            this.eventLogWithRelationsTerrainGeoJsonMember7 = value;
+        }
+        /**
+         * Sets the EventLogWithRelations_terrain_geoJsonMember8 property value. Composed type representation for type {@link EventLogWithRelationsTerrainGeoJsonMember8}
+         * @param value Value to set for the EventLogWithRelations_terrain_geoJsonMember8 property.
+         */
+        public void setEventLogWithRelationsTerrainGeoJsonMember8(@jakarta.annotation.Nullable final EventLogWithRelationsTerrainGeoJsonMember8 value) {
+            this.eventLogWithRelationsTerrainGeoJsonMember8 = value;
+        }
+        /**
+         * Sets the EventLogWithRelations_terrain_geoJsonMember9 property value. Composed type representation for type {@link EventLogWithRelationsTerrainGeoJsonMember9}
+         * @param value Value to set for the EventLogWithRelations_terrain_geoJsonMember9 property.
+         */
+        public void setEventLogWithRelationsTerrainGeoJsonMember9(@jakarta.annotation.Nullable final EventLogWithRelationsTerrainGeoJsonMember9 value) {
+            this.eventLogWithRelationsTerrainGeoJsonMember9 = value;
         }
     }
 }

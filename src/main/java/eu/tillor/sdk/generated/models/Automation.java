@@ -1,10 +1,8 @@
 package eu.tillor.sdk.generated.models;
 
 import com.microsoft.kiota.serialization.AdditionalDataHolder;
-import com.microsoft.kiota.serialization.ComposedTypeWrapper;
 import com.microsoft.kiota.serialization.Parsable;
 import com.microsoft.kiota.serialization.ParseNode;
-import com.microsoft.kiota.serialization.ParseNodeHelper;
 import com.microsoft.kiota.serialization.SerializationWriter;
 import java.time.OffsetDateTime;
 import java.util.HashMap;
@@ -273,81 +271,5 @@ public class Automation implements AdditionalDataHolder, Parsable {
      */
     public void setUpdatedAt(@jakarta.annotation.Nullable final OffsetDateTime value) {
         this.updatedAt = value;
-    }
-    /**
-     * Composed type wrapper for classes {@link AutomationDefinitionMember1}, {@link AutomationDefinitionMember2}
-     */
-    @jakarta.annotation.Generated("com.microsoft.kiota")
-    public static class AutomationDefinition implements ComposedTypeWrapper, Parsable {
-        /**
-         * Composed type representation for type {@link AutomationDefinitionMember1}
-         */
-        private AutomationDefinitionMember1 automationDefinitionMember1;
-        /**
-         * Composed type representation for type {@link AutomationDefinitionMember2}
-         */
-        private AutomationDefinitionMember2 automationDefinitionMember2;
-        /**
-         * Creates a new instance of the appropriate class based on discriminator value
-         * @param parseNode The parse node to use to read the discriminator value and create the object
-         * @return a {@link AutomationDefinition}
-         */
-        @jakarta.annotation.Nonnull
-        public static AutomationDefinition createFromDiscriminatorValue(@jakarta.annotation.Nonnull final ParseNode parseNode) {
-            Objects.requireNonNull(parseNode);
-            final AutomationDefinition result = new AutomationDefinition();
-            result.setAutomationDefinitionMember1(new AutomationDefinitionMember1());
-            result.setAutomationDefinitionMember2(new AutomationDefinitionMember2());
-            return result;
-        }
-        /**
-         * Gets the Automation_definitionMember1 property value. Composed type representation for type {@link AutomationDefinitionMember1}
-         * @return a {@link AutomationDefinitionMember1}
-         */
-        @jakarta.annotation.Nullable
-        public AutomationDefinitionMember1 getAutomationDefinitionMember1() {
-            return this.automationDefinitionMember1;
-        }
-        /**
-         * Gets the Automation_definitionMember2 property value. Composed type representation for type {@link AutomationDefinitionMember2}
-         * @return a {@link AutomationDefinitionMember2}
-         */
-        @jakarta.annotation.Nullable
-        public AutomationDefinitionMember2 getAutomationDefinitionMember2() {
-            return this.automationDefinitionMember2;
-        }
-        /**
-         * The deserialization information for the current model
-         * @return a {@link Map<String, java.util.function.Consumer<ParseNode>>}
-         */
-        @jakarta.annotation.Nonnull
-        public Map<String, java.util.function.Consumer<ParseNode>> getFieldDeserializers() {
-            if (this.getAutomationDefinitionMember1() != null || this.getAutomationDefinitionMember2() != null) {
-                return ParseNodeHelper.mergeDeserializersForIntersectionWrapper(this.getAutomationDefinitionMember1(), this.getAutomationDefinitionMember2());
-            }
-            return new HashMap<String, java.util.function.Consumer<ParseNode>>();
-        }
-        /**
-         * Serializes information the current object
-         * @param writer Serialization writer to use to serialize this model
-         */
-        public void serialize(@jakarta.annotation.Nonnull final SerializationWriter writer) {
-            Objects.requireNonNull(writer);
-            writer.writeObjectValue(null, this.getAutomationDefinitionMember1(), this.getAutomationDefinitionMember2());
-        }
-        /**
-         * Sets the Automation_definitionMember1 property value. Composed type representation for type {@link AutomationDefinitionMember1}
-         * @param value Value to set for the Automation_definitionMember1 property.
-         */
-        public void setAutomationDefinitionMember1(@jakarta.annotation.Nullable final AutomationDefinitionMember1 value) {
-            this.automationDefinitionMember1 = value;
-        }
-        /**
-         * Sets the Automation_definitionMember2 property value. Composed type representation for type {@link AutomationDefinitionMember2}
-         * @param value Value to set for the Automation_definitionMember2 property.
-         */
-        public void setAutomationDefinitionMember2(@jakarta.annotation.Nullable final AutomationDefinitionMember2 value) {
-            this.automationDefinitionMember2 = value;
-        }
     }
 }

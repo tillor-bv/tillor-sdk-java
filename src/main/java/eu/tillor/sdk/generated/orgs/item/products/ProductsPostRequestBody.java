@@ -1,10 +1,8 @@
 package eu.tillor.sdk.generated.orgs.item.products;
 
 import com.microsoft.kiota.serialization.AdditionalDataHolder;
-import com.microsoft.kiota.serialization.ComposedTypeWrapper;
 import com.microsoft.kiota.serialization.Parsable;
 import com.microsoft.kiota.serialization.ParseNode;
-import com.microsoft.kiota.serialization.ParseNodeHelper;
 import com.microsoft.kiota.serialization.SerializationWriter;
 import java.util.HashMap;
 import java.util.Map;
@@ -30,7 +28,7 @@ public class ProductsPostRequestBody implements AdditionalDataHolder, Parsable {
     /**
      * The description property
      */
-    private ProductsPostRequestBodyDescription description;
+    private String description;
     /**
      * The disabled property
      */
@@ -46,7 +44,7 @@ public class ProductsPostRequestBody implements AdditionalDataHolder, Parsable {
     /**
      * The ledger property
      */
-    private ProductsPostRequestBodyLedger ledger;
+    private Double ledger;
     /**
      * The metadata property
      */
@@ -114,10 +112,10 @@ public class ProductsPostRequestBody implements AdditionalDataHolder, Parsable {
     }
     /**
      * Gets the description property value. The description property
-     * @return a {@link ProductsPostRequestBodyDescription}
+     * @return a {@link String}
      */
     @jakarta.annotation.Nullable
-    public ProductsPostRequestBodyDescription getDescription() {
+    public String getDescription() {
         return this.description;
     }
     /**
@@ -138,11 +136,11 @@ public class ProductsPostRequestBody implements AdditionalDataHolder, Parsable {
         deserializerMap.put("amountPerUnit", (n) -> { this.setAmountPerUnit(n.getDoubleValue()); });
         deserializerMap.put("configuredActions", (n) -> { this.setConfiguredActions(n.getCollectionOfObjectValues(ProductsPostRequestBodyConfiguredActions::createFromDiscriminatorValue)); });
         deserializerMap.put("customFields", (n) -> { this.setCustomFields(n.getObjectValue(ProductsPostRequestBodyCustomFields::createFromDiscriminatorValue)); });
-        deserializerMap.put("description", (n) -> { this.setDescription(n.getObjectValue(ProductsPostRequestBodyDescription::createFromDiscriminatorValue)); });
+        deserializerMap.put("description", (n) -> { this.setDescription(n.getStringValue()); });
         deserializerMap.put("disabled", (n) -> { this.setDisabled(n.getBooleanValue()); });
         deserializerMap.put("guardAdditionalLedgers", (n) -> { this.setGuardAdditionalLedgers(n.getCollectionOfPrimitiveValues(Integer.class)); });
         deserializerMap.put("guardCustomerLedgerBalance", (n) -> { this.setGuardCustomerLedgerBalance(n.getBooleanValue()); });
-        deserializerMap.put("ledger", (n) -> { this.setLedger(n.getObjectValue(ProductsPostRequestBodyLedger::createFromDiscriminatorValue)); });
+        deserializerMap.put("ledger", (n) -> { this.setLedger(n.getDoubleValue()); });
         deserializerMap.put("metadata", (n) -> { this.setMetadata(n.getObjectValue(ProductsPostRequestBodyMetadata::createFromDiscriminatorValue)); });
         deserializerMap.put("name", (n) -> { this.setName(n.getStringValue()); });
         deserializerMap.put("taxPercentage", (n) -> { this.setTaxPercentage(n.getDoubleValue()); });
@@ -167,10 +165,10 @@ public class ProductsPostRequestBody implements AdditionalDataHolder, Parsable {
     }
     /**
      * Gets the ledger property value. The ledger property
-     * @return a {@link ProductsPostRequestBodyLedger}
+     * @return a {@link Double}
      */
     @jakarta.annotation.Nullable
-    public ProductsPostRequestBodyLedger getLedger() {
+    public Double getLedger() {
         return this.ledger;
     }
     /**
@@ -214,11 +212,11 @@ public class ProductsPostRequestBody implements AdditionalDataHolder, Parsable {
         writer.writeDoubleValue("amountPerUnit", this.getAmountPerUnit());
         writer.writeCollectionOfObjectValues("configuredActions", this.getConfiguredActions());
         writer.writeObjectValue("customFields", this.getCustomFields());
-        writer.writeObjectValue("description", this.getDescription());
+        writer.writeStringValue("description", this.getDescription());
         writer.writeBooleanValue("disabled", this.getDisabled());
         writer.writeCollectionOfPrimitiveValues("guardAdditionalLedgers", this.getGuardAdditionalLedgers());
         writer.writeBooleanValue("guardCustomerLedgerBalance", this.getGuardCustomerLedgerBalance());
-        writer.writeObjectValue("ledger", this.getLedger());
+        writer.writeDoubleValue("ledger", this.getLedger());
         writer.writeObjectValue("metadata", this.getMetadata());
         writer.writeStringValue("name", this.getName());
         writer.writeDoubleValue("taxPercentage", this.getTaxPercentage());
@@ -257,7 +255,7 @@ public class ProductsPostRequestBody implements AdditionalDataHolder, Parsable {
      * Sets the description property value. The description property
      * @param value Value to set for the description property.
      */
-    public void setDescription(@jakarta.annotation.Nullable final ProductsPostRequestBodyDescription value) {
+    public void setDescription(@jakarta.annotation.Nullable final String value) {
         this.description = value;
     }
     /**
@@ -285,7 +283,7 @@ public class ProductsPostRequestBody implements AdditionalDataHolder, Parsable {
      * Sets the ledger property value. The ledger property
      * @param value Value to set for the ledger property.
      */
-    public void setLedger(@jakarta.annotation.Nullable final ProductsPostRequestBodyLedger value) {
+    public void setLedger(@jakarta.annotation.Nullable final Double value) {
         this.ledger = value;
     }
     /**
@@ -315,171 +313,5 @@ public class ProductsPostRequestBody implements AdditionalDataHolder, Parsable {
      */
     public void setTaxRegime(@jakarta.annotation.Nullable final ProductsPostRequestBodyTaxRegime value) {
         this.taxRegime = value;
-    }
-    /**
-     * Composed type wrapper for classes {@link ProductsPostRequestBodyDescriptionMember1}, {@link String}
-     */
-    @jakarta.annotation.Generated("com.microsoft.kiota")
-    public static class ProductsPostRequestBodyDescription implements ComposedTypeWrapper, Parsable {
-        /**
-         * Composed type representation for type {@link ProductsPostRequestBodyDescriptionMember1}
-         */
-        private ProductsPostRequestBodyDescriptionMember1 productsPostRequestBodyDescriptionMember1;
-        /**
-         * Composed type representation for type {@link String}
-         */
-        private String string;
-        /**
-         * Creates a new instance of the appropriate class based on discriminator value
-         * @param parseNode The parse node to use to read the discriminator value and create the object
-         * @return a {@link ProductsPostRequestBodyDescription}
-         */
-        @jakarta.annotation.Nonnull
-        public static ProductsPostRequestBodyDescription createFromDiscriminatorValue(@jakarta.annotation.Nonnull final ParseNode parseNode) {
-            Objects.requireNonNull(parseNode);
-            final ProductsPostRequestBodyDescription result = new ProductsPostRequestBodyDescription();
-            if (parseNode.getStringValue() != null) {
-                result.setString(parseNode.getStringValue());
-            } else {
-                result.setProductsPostRequestBodyDescriptionMember1(new ProductsPostRequestBodyDescriptionMember1());
-            }
-            return result;
-        }
-        /**
-         * The deserialization information for the current model
-         * @return a {@link Map<String, java.util.function.Consumer<ParseNode>>}
-         */
-        @jakarta.annotation.Nonnull
-        public Map<String, java.util.function.Consumer<ParseNode>> getFieldDeserializers() {
-            if (this.getProductsPostRequestBodyDescriptionMember1() != null) {
-                return ParseNodeHelper.mergeDeserializersForIntersectionWrapper(this.getProductsPostRequestBodyDescriptionMember1());
-            }
-            return new HashMap<String, java.util.function.Consumer<ParseNode>>();
-        }
-        /**
-         * Gets the productsPostRequestBody_descriptionMember1 property value. Composed type representation for type {@link ProductsPostRequestBodyDescriptionMember1}
-         * @return a {@link ProductsPostRequestBodyDescriptionMember1}
-         */
-        @jakarta.annotation.Nullable
-        public ProductsPostRequestBodyDescriptionMember1 getProductsPostRequestBodyDescriptionMember1() {
-            return this.productsPostRequestBodyDescriptionMember1;
-        }
-        /**
-         * Gets the string property value. Composed type representation for type {@link String}
-         * @return a {@link String}
-         */
-        @jakarta.annotation.Nullable
-        public String getString() {
-            return this.string;
-        }
-        /**
-         * Serializes information the current object
-         * @param writer Serialization writer to use to serialize this model
-         */
-        public void serialize(@jakarta.annotation.Nonnull final SerializationWriter writer) {
-            Objects.requireNonNull(writer);
-            if (this.getString() != null) {
-                writer.writeStringValue(null, this.getString());
-            } else {
-                writer.writeObjectValue(null, this.getProductsPostRequestBodyDescriptionMember1());
-            }
-        }
-        /**
-         * Sets the productsPostRequestBody_descriptionMember1 property value. Composed type representation for type {@link ProductsPostRequestBodyDescriptionMember1}
-         * @param value Value to set for the productsPostRequestBody_descriptionMember1 property.
-         */
-        public void setProductsPostRequestBodyDescriptionMember1(@jakarta.annotation.Nullable final ProductsPostRequestBodyDescriptionMember1 value) {
-            this.productsPostRequestBodyDescriptionMember1 = value;
-        }
-        /**
-         * Sets the string property value. Composed type representation for type {@link String}
-         * @param value Value to set for the string property.
-         */
-        public void setString(@jakarta.annotation.Nullable final String value) {
-            this.string = value;
-        }
-    }
-    /**
-     * Composed type wrapper for classes {@link Double}, {@link ProductsPostRequestBodyLedgerMember1}
-     */
-    @jakarta.annotation.Generated("com.microsoft.kiota")
-    public static class ProductsPostRequestBodyLedger implements ComposedTypeWrapper, Parsable {
-        /**
-         * Composed type representation for type {@link Double}
-         */
-        private Double doubleEscaped;
-        /**
-         * Composed type representation for type {@link ProductsPostRequestBodyLedgerMember1}
-         */
-        private ProductsPostRequestBodyLedgerMember1 productsPostRequestBodyLedgerMember1;
-        /**
-         * Creates a new instance of the appropriate class based on discriminator value
-         * @param parseNode The parse node to use to read the discriminator value and create the object
-         * @return a {@link ProductsPostRequestBodyLedger}
-         */
-        @jakarta.annotation.Nonnull
-        public static ProductsPostRequestBodyLedger createFromDiscriminatorValue(@jakarta.annotation.Nonnull final ParseNode parseNode) {
-            Objects.requireNonNull(parseNode);
-            final ProductsPostRequestBodyLedger result = new ProductsPostRequestBodyLedger();
-            if (parseNode.getDoubleValue() != null) {
-                result.setDouble(parseNode.getDoubleValue());
-            } else {
-                result.setProductsPostRequestBodyLedgerMember1(new ProductsPostRequestBodyLedgerMember1());
-            }
-            return result;
-        }
-        /**
-         * Gets the double property value. Composed type representation for type {@link Double}
-         * @return a {@link Double}
-         */
-        @jakarta.annotation.Nullable
-        public Double getDouble() {
-            return this.doubleEscaped;
-        }
-        /**
-         * The deserialization information for the current model
-         * @return a {@link Map<String, java.util.function.Consumer<ParseNode>>}
-         */
-        @jakarta.annotation.Nonnull
-        public Map<String, java.util.function.Consumer<ParseNode>> getFieldDeserializers() {
-            if (this.getProductsPostRequestBodyLedgerMember1() != null) {
-                return ParseNodeHelper.mergeDeserializersForIntersectionWrapper(this.getProductsPostRequestBodyLedgerMember1());
-            }
-            return new HashMap<String, java.util.function.Consumer<ParseNode>>();
-        }
-        /**
-         * Gets the productsPostRequestBody_ledgerMember1 property value. Composed type representation for type {@link ProductsPostRequestBodyLedgerMember1}
-         * @return a {@link ProductsPostRequestBodyLedgerMember1}
-         */
-        @jakarta.annotation.Nullable
-        public ProductsPostRequestBodyLedgerMember1 getProductsPostRequestBodyLedgerMember1() {
-            return this.productsPostRequestBodyLedgerMember1;
-        }
-        /**
-         * Serializes information the current object
-         * @param writer Serialization writer to use to serialize this model
-         */
-        public void serialize(@jakarta.annotation.Nonnull final SerializationWriter writer) {
-            Objects.requireNonNull(writer);
-            if (this.getDouble() != null) {
-                writer.writeDoubleValue(null, this.getDouble());
-            } else {
-                writer.writeObjectValue(null, this.getProductsPostRequestBodyLedgerMember1());
-            }
-        }
-        /**
-         * Sets the double property value. Composed type representation for type {@link Double}
-         * @param value Value to set for the double property.
-         */
-        public void setDouble(@jakarta.annotation.Nullable final Double value) {
-            this.doubleEscaped = value;
-        }
-        /**
-         * Sets the productsPostRequestBody_ledgerMember1 property value. Composed type representation for type {@link ProductsPostRequestBodyLedgerMember1}
-         * @param value Value to set for the productsPostRequestBody_ledgerMember1 property.
-         */
-        public void setProductsPostRequestBodyLedgerMember1(@jakarta.annotation.Nullable final ProductsPostRequestBodyLedgerMember1 value) {
-            this.productsPostRequestBodyLedgerMember1 = value;
-        }
     }
 }

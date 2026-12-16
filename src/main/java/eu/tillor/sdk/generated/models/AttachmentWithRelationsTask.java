@@ -1,10 +1,8 @@
 package eu.tillor.sdk.generated.models;
 
 import com.microsoft.kiota.serialization.AdditionalDataHolder;
-import com.microsoft.kiota.serialization.ComposedTypeWrapper;
 import com.microsoft.kiota.serialization.Parsable;
 import com.microsoft.kiota.serialization.ParseNode;
-import com.microsoft.kiota.serialization.ParseNodeHelper;
 import com.microsoft.kiota.serialization.SerializationWriter;
 import com.microsoft.kiota.serialization.UntypedNode;
 import java.time.OffsetDateTime;
@@ -613,81 +611,5 @@ public class AttachmentWithRelationsTask implements AdditionalDataHolder, Parsab
      */
     public void setUpdatedAt(@jakarta.annotation.Nullable final OffsetDateTime value) {
         this.updatedAt = value;
-    }
-    /**
-     * Composed type wrapper for classes {@link AttachmentWithRelationsTaskMetadataMember1}, {@link AttachmentWithRelationsTaskMetadataMember2}
-     */
-    @jakarta.annotation.Generated("com.microsoft.kiota")
-    public static class AttachmentWithRelationsTaskMetadata implements ComposedTypeWrapper, Parsable {
-        /**
-         * Composed type representation for type {@link AttachmentWithRelationsTaskMetadataMember1}
-         */
-        private AttachmentWithRelationsTaskMetadataMember1 attachmentWithRelationsTaskMetadataMember1;
-        /**
-         * Composed type representation for type {@link AttachmentWithRelationsTaskMetadataMember2}
-         */
-        private AttachmentWithRelationsTaskMetadataMember2 attachmentWithRelationsTaskMetadataMember2;
-        /**
-         * Creates a new instance of the appropriate class based on discriminator value
-         * @param parseNode The parse node to use to read the discriminator value and create the object
-         * @return a {@link AttachmentWithRelationsTaskMetadata}
-         */
-        @jakarta.annotation.Nonnull
-        public static AttachmentWithRelationsTaskMetadata createFromDiscriminatorValue(@jakarta.annotation.Nonnull final ParseNode parseNode) {
-            Objects.requireNonNull(parseNode);
-            final AttachmentWithRelationsTaskMetadata result = new AttachmentWithRelationsTaskMetadata();
-            result.setAttachmentWithRelationsTaskMetadataMember1(new AttachmentWithRelationsTaskMetadataMember1());
-            result.setAttachmentWithRelationsTaskMetadataMember2(new AttachmentWithRelationsTaskMetadataMember2());
-            return result;
-        }
-        /**
-         * Gets the AttachmentWithRelations_task_metadataMember1 property value. Composed type representation for type {@link AttachmentWithRelationsTaskMetadataMember1}
-         * @return a {@link AttachmentWithRelationsTaskMetadataMember1}
-         */
-        @jakarta.annotation.Nullable
-        public AttachmentWithRelationsTaskMetadataMember1 getAttachmentWithRelationsTaskMetadataMember1() {
-            return this.attachmentWithRelationsTaskMetadataMember1;
-        }
-        /**
-         * Gets the AttachmentWithRelations_task_metadataMember2 property value. Composed type representation for type {@link AttachmentWithRelationsTaskMetadataMember2}
-         * @return a {@link AttachmentWithRelationsTaskMetadataMember2}
-         */
-        @jakarta.annotation.Nullable
-        public AttachmentWithRelationsTaskMetadataMember2 getAttachmentWithRelationsTaskMetadataMember2() {
-            return this.attachmentWithRelationsTaskMetadataMember2;
-        }
-        /**
-         * The deserialization information for the current model
-         * @return a {@link Map<String, java.util.function.Consumer<ParseNode>>}
-         */
-        @jakarta.annotation.Nonnull
-        public Map<String, java.util.function.Consumer<ParseNode>> getFieldDeserializers() {
-            if (this.getAttachmentWithRelationsTaskMetadataMember1() != null || this.getAttachmentWithRelationsTaskMetadataMember2() != null) {
-                return ParseNodeHelper.mergeDeserializersForIntersectionWrapper(this.getAttachmentWithRelationsTaskMetadataMember1(), this.getAttachmentWithRelationsTaskMetadataMember2());
-            }
-            return new HashMap<String, java.util.function.Consumer<ParseNode>>();
-        }
-        /**
-         * Serializes information the current object
-         * @param writer Serialization writer to use to serialize this model
-         */
-        public void serialize(@jakarta.annotation.Nonnull final SerializationWriter writer) {
-            Objects.requireNonNull(writer);
-            writer.writeObjectValue(null, this.getAttachmentWithRelationsTaskMetadataMember1(), this.getAttachmentWithRelationsTaskMetadataMember2());
-        }
-        /**
-         * Sets the AttachmentWithRelations_task_metadataMember1 property value. Composed type representation for type {@link AttachmentWithRelationsTaskMetadataMember1}
-         * @param value Value to set for the AttachmentWithRelations_task_metadataMember1 property.
-         */
-        public void setAttachmentWithRelationsTaskMetadataMember1(@jakarta.annotation.Nullable final AttachmentWithRelationsTaskMetadataMember1 value) {
-            this.attachmentWithRelationsTaskMetadataMember1 = value;
-        }
-        /**
-         * Sets the AttachmentWithRelations_task_metadataMember2 property value. Composed type representation for type {@link AttachmentWithRelationsTaskMetadataMember2}
-         * @param value Value to set for the AttachmentWithRelations_task_metadataMember2 property.
-         */
-        public void setAttachmentWithRelationsTaskMetadataMember2(@jakarta.annotation.Nullable final AttachmentWithRelationsTaskMetadataMember2 value) {
-            this.attachmentWithRelationsTaskMetadataMember2 = value;
-        }
     }
 }

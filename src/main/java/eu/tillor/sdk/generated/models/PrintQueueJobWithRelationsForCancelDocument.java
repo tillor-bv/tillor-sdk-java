@@ -1,10 +1,8 @@
 package eu.tillor.sdk.generated.models;
 
 import com.microsoft.kiota.serialization.AdditionalDataHolder;
-import com.microsoft.kiota.serialization.ComposedTypeWrapper;
 import com.microsoft.kiota.serialization.Parsable;
 import com.microsoft.kiota.serialization.ParseNode;
-import com.microsoft.kiota.serialization.ParseNodeHelper;
 import com.microsoft.kiota.serialization.SerializationWriter;
 import com.microsoft.kiota.serialization.UntypedNode;
 import java.time.OffsetDateTime;
@@ -505,81 +503,5 @@ public class PrintQueueJobWithRelationsForCancelDocument implements AdditionalDa
      */
     public void setVersionId(@jakarta.annotation.Nullable final String value) {
         this.versionId = value;
-    }
-    /**
-     * Composed type wrapper for classes {@link PrintQueueJobWithRelationsForCancelDocumentUserMetadataMember1}, {@link PrintQueueJobWithRelationsForCancelDocumentUserMetadataMember2}
-     */
-    @jakarta.annotation.Generated("com.microsoft.kiota")
-    public static class PrintQueueJobWithRelationsForCancelDocumentUserMetadata implements ComposedTypeWrapper, Parsable {
-        /**
-         * Composed type representation for type {@link PrintQueueJobWithRelationsForCancelDocumentUserMetadataMember1}
-         */
-        private PrintQueueJobWithRelationsForCancelDocumentUserMetadataMember1 printQueueJobWithRelationsForCancelDocumentUserMetadataMember1;
-        /**
-         * Composed type representation for type {@link PrintQueueJobWithRelationsForCancelDocumentUserMetadataMember2}
-         */
-        private PrintQueueJobWithRelationsForCancelDocumentUserMetadataMember2 printQueueJobWithRelationsForCancelDocumentUserMetadataMember2;
-        /**
-         * Creates a new instance of the appropriate class based on discriminator value
-         * @param parseNode The parse node to use to read the discriminator value and create the object
-         * @return a {@link PrintQueueJobWithRelationsForCancelDocumentUserMetadata}
-         */
-        @jakarta.annotation.Nonnull
-        public static PrintQueueJobWithRelationsForCancelDocumentUserMetadata createFromDiscriminatorValue(@jakarta.annotation.Nonnull final ParseNode parseNode) {
-            Objects.requireNonNull(parseNode);
-            final PrintQueueJobWithRelationsForCancelDocumentUserMetadata result = new PrintQueueJobWithRelationsForCancelDocumentUserMetadata();
-            result.setPrintQueueJobWithRelationsForCancelDocumentUserMetadataMember1(new PrintQueueJobWithRelationsForCancelDocumentUserMetadataMember1());
-            result.setPrintQueueJobWithRelationsForCancelDocumentUserMetadataMember2(new PrintQueueJobWithRelationsForCancelDocumentUserMetadataMember2());
-            return result;
-        }
-        /**
-         * The deserialization information for the current model
-         * @return a {@link Map<String, java.util.function.Consumer<ParseNode>>}
-         */
-        @jakarta.annotation.Nonnull
-        public Map<String, java.util.function.Consumer<ParseNode>> getFieldDeserializers() {
-            if (this.getPrintQueueJobWithRelationsForCancelDocumentUserMetadataMember1() != null || this.getPrintQueueJobWithRelationsForCancelDocumentUserMetadataMember2() != null) {
-                return ParseNodeHelper.mergeDeserializersForIntersectionWrapper(this.getPrintQueueJobWithRelationsForCancelDocumentUserMetadataMember1(), this.getPrintQueueJobWithRelationsForCancelDocumentUserMetadataMember2());
-            }
-            return new HashMap<String, java.util.function.Consumer<ParseNode>>();
-        }
-        /**
-         * Gets the PrintQueueJobWithRelationsForCancel_document_userMetadataMember1 property value. Composed type representation for type {@link PrintQueueJobWithRelationsForCancelDocumentUserMetadataMember1}
-         * @return a {@link PrintQueueJobWithRelationsForCancelDocumentUserMetadataMember1}
-         */
-        @jakarta.annotation.Nullable
-        public PrintQueueJobWithRelationsForCancelDocumentUserMetadataMember1 getPrintQueueJobWithRelationsForCancelDocumentUserMetadataMember1() {
-            return this.printQueueJobWithRelationsForCancelDocumentUserMetadataMember1;
-        }
-        /**
-         * Gets the PrintQueueJobWithRelationsForCancel_document_userMetadataMember2 property value. Composed type representation for type {@link PrintQueueJobWithRelationsForCancelDocumentUserMetadataMember2}
-         * @return a {@link PrintQueueJobWithRelationsForCancelDocumentUserMetadataMember2}
-         */
-        @jakarta.annotation.Nullable
-        public PrintQueueJobWithRelationsForCancelDocumentUserMetadataMember2 getPrintQueueJobWithRelationsForCancelDocumentUserMetadataMember2() {
-            return this.printQueueJobWithRelationsForCancelDocumentUserMetadataMember2;
-        }
-        /**
-         * Serializes information the current object
-         * @param writer Serialization writer to use to serialize this model
-         */
-        public void serialize(@jakarta.annotation.Nonnull final SerializationWriter writer) {
-            Objects.requireNonNull(writer);
-            writer.writeObjectValue(null, this.getPrintQueueJobWithRelationsForCancelDocumentUserMetadataMember1(), this.getPrintQueueJobWithRelationsForCancelDocumentUserMetadataMember2());
-        }
-        /**
-         * Sets the PrintQueueJobWithRelationsForCancel_document_userMetadataMember1 property value. Composed type representation for type {@link PrintQueueJobWithRelationsForCancelDocumentUserMetadataMember1}
-         * @param value Value to set for the PrintQueueJobWithRelationsForCancel_document_userMetadataMember1 property.
-         */
-        public void setPrintQueueJobWithRelationsForCancelDocumentUserMetadataMember1(@jakarta.annotation.Nullable final PrintQueueJobWithRelationsForCancelDocumentUserMetadataMember1 value) {
-            this.printQueueJobWithRelationsForCancelDocumentUserMetadataMember1 = value;
-        }
-        /**
-         * Sets the PrintQueueJobWithRelationsForCancel_document_userMetadataMember2 property value. Composed type representation for type {@link PrintQueueJobWithRelationsForCancelDocumentUserMetadataMember2}
-         * @param value Value to set for the PrintQueueJobWithRelationsForCancel_document_userMetadataMember2 property.
-         */
-        public void setPrintQueueJobWithRelationsForCancelDocumentUserMetadataMember2(@jakarta.annotation.Nullable final PrintQueueJobWithRelationsForCancelDocumentUserMetadataMember2 value) {
-            this.printQueueJobWithRelationsForCancelDocumentUserMetadataMember2 = value;
-        }
     }
 }

@@ -1,10 +1,8 @@
 package eu.tillor.sdk.generated.orgs.item.ledgeropeningbalances.importescaped;
 
 import com.microsoft.kiota.serialization.AdditionalDataHolder;
-import com.microsoft.kiota.serialization.ComposedTypeWrapper;
 import com.microsoft.kiota.serialization.Parsable;
 import com.microsoft.kiota.serialization.ParseNode;
-import com.microsoft.kiota.serialization.ParseNodeHelper;
 import com.microsoft.kiota.serialization.SerializationWriter;
 import java.time.LocalDate;
 import java.util.HashMap;
@@ -35,7 +33,7 @@ public class ImportPostRequestBodyRows implements AdditionalDataHolder, Parsable
     /**
      * The note property
      */
-    private ImportPostRequestBodyRowsNote note;
+    private String note;
     /**
      * The reference property
      */
@@ -99,7 +97,7 @@ public class ImportPostRequestBodyRows implements AdditionalDataHolder, Parsable
         deserializerMap.put("asOfDate", (n) -> { this.setAsOfDate(n.getLocalDateValue()); });
         deserializerMap.put("customer", (n) -> { this.setCustomer(n.getStringValue()); });
         deserializerMap.put("ledger", (n) -> { this.setLedger(n.getIntegerValue()); });
-        deserializerMap.put("note", (n) -> { this.setNote(n.getObjectValue(ImportPostRequestBodyRowsNote::createFromDiscriminatorValue)); });
+        deserializerMap.put("note", (n) -> { this.setNote(n.getStringValue()); });
         deserializerMap.put("reference", (n) -> { this.setReference(n.getStringValue()); });
         return deserializerMap;
     }
@@ -113,10 +111,10 @@ public class ImportPostRequestBodyRows implements AdditionalDataHolder, Parsable
     }
     /**
      * Gets the note property value. The note property
-     * @return a {@link ImportPostRequestBodyRowsNote}
+     * @return a {@link String}
      */
     @jakarta.annotation.Nullable
-    public ImportPostRequestBodyRowsNote getNote() {
+    public String getNote() {
         return this.note;
     }
     /**
@@ -137,7 +135,7 @@ public class ImportPostRequestBodyRows implements AdditionalDataHolder, Parsable
         writer.writeLocalDateValue("asOfDate", this.getAsOfDate());
         writer.writeStringValue("customer", this.getCustomer());
         writer.writeIntegerValue("ledger", this.getLedger());
-        writer.writeObjectValue("note", this.getNote());
+        writer.writeStringValue("note", this.getNote());
         writer.writeStringValue("reference", this.getReference());
         writer.writeAdditionalData(eu.tillor.sdk.internal.Json.nodeValues(this.getAdditionalData()));
     }
@@ -180,7 +178,7 @@ public class ImportPostRequestBodyRows implements AdditionalDataHolder, Parsable
      * Sets the note property value. The note property
      * @param value Value to set for the note property.
      */
-    public void setNote(@jakarta.annotation.Nullable final ImportPostRequestBodyRowsNote value) {
+    public void setNote(@jakarta.annotation.Nullable final String value) {
         this.note = value;
     }
     /**
@@ -189,88 +187,5 @@ public class ImportPostRequestBodyRows implements AdditionalDataHolder, Parsable
      */
     public void setReference(@jakarta.annotation.Nullable final String value) {
         this.reference = value;
-    }
-    /**
-     * Composed type wrapper for classes {@link ImportPostRequestBodyRowsNoteMember1}, {@link String}
-     */
-    @jakarta.annotation.Generated("com.microsoft.kiota")
-    public static class ImportPostRequestBodyRowsNote implements ComposedTypeWrapper, Parsable {
-        /**
-         * Composed type representation for type {@link ImportPostRequestBodyRowsNoteMember1}
-         */
-        private ImportPostRequestBodyRowsNoteMember1 importPostRequestBodyRowsNoteMember1;
-        /**
-         * Composed type representation for type {@link String}
-         */
-        private String string;
-        /**
-         * Creates a new instance of the appropriate class based on discriminator value
-         * @param parseNode The parse node to use to read the discriminator value and create the object
-         * @return a {@link ImportPostRequestBodyRowsNote}
-         */
-        @jakarta.annotation.Nonnull
-        public static ImportPostRequestBodyRowsNote createFromDiscriminatorValue(@jakarta.annotation.Nonnull final ParseNode parseNode) {
-            Objects.requireNonNull(parseNode);
-            final ImportPostRequestBodyRowsNote result = new ImportPostRequestBodyRowsNote();
-            if (parseNode.getStringValue() != null) {
-                result.setString(parseNode.getStringValue());
-            } else {
-                result.setImportPostRequestBodyRowsNoteMember1(new ImportPostRequestBodyRowsNoteMember1());
-            }
-            return result;
-        }
-        /**
-         * The deserialization information for the current model
-         * @return a {@link Map<String, java.util.function.Consumer<ParseNode>>}
-         */
-        @jakarta.annotation.Nonnull
-        public Map<String, java.util.function.Consumer<ParseNode>> getFieldDeserializers() {
-            if (this.getImportPostRequestBodyRowsNoteMember1() != null) {
-                return ParseNodeHelper.mergeDeserializersForIntersectionWrapper(this.getImportPostRequestBodyRowsNoteMember1());
-            }
-            return new HashMap<String, java.util.function.Consumer<ParseNode>>();
-        }
-        /**
-         * Gets the importPostRequestBody_rows_noteMember1 property value. Composed type representation for type {@link ImportPostRequestBodyRowsNoteMember1}
-         * @return a {@link ImportPostRequestBodyRowsNoteMember1}
-         */
-        @jakarta.annotation.Nullable
-        public ImportPostRequestBodyRowsNoteMember1 getImportPostRequestBodyRowsNoteMember1() {
-            return this.importPostRequestBodyRowsNoteMember1;
-        }
-        /**
-         * Gets the string property value. Composed type representation for type {@link String}
-         * @return a {@link String}
-         */
-        @jakarta.annotation.Nullable
-        public String getString() {
-            return this.string;
-        }
-        /**
-         * Serializes information the current object
-         * @param writer Serialization writer to use to serialize this model
-         */
-        public void serialize(@jakarta.annotation.Nonnull final SerializationWriter writer) {
-            Objects.requireNonNull(writer);
-            if (this.getString() != null) {
-                writer.writeStringValue(null, this.getString());
-            } else {
-                writer.writeObjectValue(null, this.getImportPostRequestBodyRowsNoteMember1());
-            }
-        }
-        /**
-         * Sets the importPostRequestBody_rows_noteMember1 property value. Composed type representation for type {@link ImportPostRequestBodyRowsNoteMember1}
-         * @param value Value to set for the importPostRequestBody_rows_noteMember1 property.
-         */
-        public void setImportPostRequestBodyRowsNoteMember1(@jakarta.annotation.Nullable final ImportPostRequestBodyRowsNoteMember1 value) {
-            this.importPostRequestBodyRowsNoteMember1 = value;
-        }
-        /**
-         * Sets the string property value. Composed type representation for type {@link String}
-         * @param value Value to set for the string property.
-         */
-        public void setString(@jakarta.annotation.Nullable final String value) {
-            this.string = value;
-        }
     }
 }

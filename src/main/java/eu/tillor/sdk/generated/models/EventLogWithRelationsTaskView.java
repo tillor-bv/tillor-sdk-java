@@ -1,10 +1,8 @@
 package eu.tillor.sdk.generated.models;
 
 import com.microsoft.kiota.serialization.AdditionalDataHolder;
-import com.microsoft.kiota.serialization.ComposedTypeWrapper;
 import com.microsoft.kiota.serialization.Parsable;
 import com.microsoft.kiota.serialization.ParseNode;
-import com.microsoft.kiota.serialization.ParseNodeHelper;
 import com.microsoft.kiota.serialization.SerializationWriter;
 import java.time.OffsetDateTime;
 import java.util.HashMap;
@@ -318,81 +316,5 @@ public class EventLogWithRelationsTaskView implements AdditionalDataHolder, Pars
      */
     public void setUpdatedAt(@jakarta.annotation.Nullable final OffsetDateTime value) {
         this.updatedAt = value;
-    }
-    /**
-     * Composed type wrapper for classes {@link EventLogWithRelationsTaskViewDefinitionMember1}, {@link EventLogWithRelationsTaskViewDefinitionMember2}
-     */
-    @jakarta.annotation.Generated("com.microsoft.kiota")
-    public static class EventLogWithRelationsTaskViewDefinition implements ComposedTypeWrapper, Parsable {
-        /**
-         * Composed type representation for type {@link EventLogWithRelationsTaskViewDefinitionMember1}
-         */
-        private EventLogWithRelationsTaskViewDefinitionMember1 eventLogWithRelationsTaskViewDefinitionMember1;
-        /**
-         * Composed type representation for type {@link EventLogWithRelationsTaskViewDefinitionMember2}
-         */
-        private EventLogWithRelationsTaskViewDefinitionMember2 eventLogWithRelationsTaskViewDefinitionMember2;
-        /**
-         * Creates a new instance of the appropriate class based on discriminator value
-         * @param parseNode The parse node to use to read the discriminator value and create the object
-         * @return a {@link EventLogWithRelationsTaskViewDefinition}
-         */
-        @jakarta.annotation.Nonnull
-        public static EventLogWithRelationsTaskViewDefinition createFromDiscriminatorValue(@jakarta.annotation.Nonnull final ParseNode parseNode) {
-            Objects.requireNonNull(parseNode);
-            final EventLogWithRelationsTaskViewDefinition result = new EventLogWithRelationsTaskViewDefinition();
-            result.setEventLogWithRelationsTaskViewDefinitionMember1(new EventLogWithRelationsTaskViewDefinitionMember1());
-            result.setEventLogWithRelationsTaskViewDefinitionMember2(new EventLogWithRelationsTaskViewDefinitionMember2());
-            return result;
-        }
-        /**
-         * Gets the EventLogWithRelations_taskView_definitionMember1 property value. Composed type representation for type {@link EventLogWithRelationsTaskViewDefinitionMember1}
-         * @return a {@link EventLogWithRelationsTaskViewDefinitionMember1}
-         */
-        @jakarta.annotation.Nullable
-        public EventLogWithRelationsTaskViewDefinitionMember1 getEventLogWithRelationsTaskViewDefinitionMember1() {
-            return this.eventLogWithRelationsTaskViewDefinitionMember1;
-        }
-        /**
-         * Gets the EventLogWithRelations_taskView_definitionMember2 property value. Composed type representation for type {@link EventLogWithRelationsTaskViewDefinitionMember2}
-         * @return a {@link EventLogWithRelationsTaskViewDefinitionMember2}
-         */
-        @jakarta.annotation.Nullable
-        public EventLogWithRelationsTaskViewDefinitionMember2 getEventLogWithRelationsTaskViewDefinitionMember2() {
-            return this.eventLogWithRelationsTaskViewDefinitionMember2;
-        }
-        /**
-         * The deserialization information for the current model
-         * @return a {@link Map<String, java.util.function.Consumer<ParseNode>>}
-         */
-        @jakarta.annotation.Nonnull
-        public Map<String, java.util.function.Consumer<ParseNode>> getFieldDeserializers() {
-            if (this.getEventLogWithRelationsTaskViewDefinitionMember1() != null || this.getEventLogWithRelationsTaskViewDefinitionMember2() != null) {
-                return ParseNodeHelper.mergeDeserializersForIntersectionWrapper(this.getEventLogWithRelationsTaskViewDefinitionMember1(), this.getEventLogWithRelationsTaskViewDefinitionMember2());
-            }
-            return new HashMap<String, java.util.function.Consumer<ParseNode>>();
-        }
-        /**
-         * Serializes information the current object
-         * @param writer Serialization writer to use to serialize this model
-         */
-        public void serialize(@jakarta.annotation.Nonnull final SerializationWriter writer) {
-            Objects.requireNonNull(writer);
-            writer.writeObjectValue(null, this.getEventLogWithRelationsTaskViewDefinitionMember1(), this.getEventLogWithRelationsTaskViewDefinitionMember2());
-        }
-        /**
-         * Sets the EventLogWithRelations_taskView_definitionMember1 property value. Composed type representation for type {@link EventLogWithRelationsTaskViewDefinitionMember1}
-         * @param value Value to set for the EventLogWithRelations_taskView_definitionMember1 property.
-         */
-        public void setEventLogWithRelationsTaskViewDefinitionMember1(@jakarta.annotation.Nullable final EventLogWithRelationsTaskViewDefinitionMember1 value) {
-            this.eventLogWithRelationsTaskViewDefinitionMember1 = value;
-        }
-        /**
-         * Sets the EventLogWithRelations_taskView_definitionMember2 property value. Composed type representation for type {@link EventLogWithRelationsTaskViewDefinitionMember2}
-         * @param value Value to set for the EventLogWithRelations_taskView_definitionMember2 property.
-         */
-        public void setEventLogWithRelationsTaskViewDefinitionMember2(@jakarta.annotation.Nullable final EventLogWithRelationsTaskViewDefinitionMember2 value) {
-            this.eventLogWithRelationsTaskViewDefinitionMember2 = value;
-        }
     }
 }

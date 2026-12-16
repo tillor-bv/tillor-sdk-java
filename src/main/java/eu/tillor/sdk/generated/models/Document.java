@@ -1,10 +1,8 @@
 package eu.tillor.sdk.generated.models;
 
 import com.microsoft.kiota.serialization.AdditionalDataHolder;
-import com.microsoft.kiota.serialization.ComposedTypeWrapper;
 import com.microsoft.kiota.serialization.Parsable;
 import com.microsoft.kiota.serialization.ParseNode;
-import com.microsoft.kiota.serialization.ParseNodeHelper;
 import com.microsoft.kiota.serialization.SerializationWriter;
 import com.microsoft.kiota.serialization.UntypedNode;
 import java.time.OffsetDateTime;
@@ -505,81 +503,5 @@ public class Document implements AdditionalDataHolder, Parsable {
      */
     public void setVersionId(@jakarta.annotation.Nullable final String value) {
         this.versionId = value;
-    }
-    /**
-     * Composed type wrapper for classes {@link DocumentUserMetadataMember1}, {@link DocumentUserMetadataMember2}
-     */
-    @jakarta.annotation.Generated("com.microsoft.kiota")
-    public static class DocumentUserMetadata implements ComposedTypeWrapper, Parsable {
-        /**
-         * Composed type representation for type {@link DocumentUserMetadataMember1}
-         */
-        private DocumentUserMetadataMember1 documentUserMetadataMember1;
-        /**
-         * Composed type representation for type {@link DocumentUserMetadataMember2}
-         */
-        private DocumentUserMetadataMember2 documentUserMetadataMember2;
-        /**
-         * Creates a new instance of the appropriate class based on discriminator value
-         * @param parseNode The parse node to use to read the discriminator value and create the object
-         * @return a {@link DocumentUserMetadata}
-         */
-        @jakarta.annotation.Nonnull
-        public static DocumentUserMetadata createFromDiscriminatorValue(@jakarta.annotation.Nonnull final ParseNode parseNode) {
-            Objects.requireNonNull(parseNode);
-            final DocumentUserMetadata result = new DocumentUserMetadata();
-            result.setDocumentUserMetadataMember1(new DocumentUserMetadataMember1());
-            result.setDocumentUserMetadataMember2(new DocumentUserMetadataMember2());
-            return result;
-        }
-        /**
-         * Gets the Document_userMetadataMember1 property value. Composed type representation for type {@link DocumentUserMetadataMember1}
-         * @return a {@link DocumentUserMetadataMember1}
-         */
-        @jakarta.annotation.Nullable
-        public DocumentUserMetadataMember1 getDocumentUserMetadataMember1() {
-            return this.documentUserMetadataMember1;
-        }
-        /**
-         * Gets the Document_userMetadataMember2 property value. Composed type representation for type {@link DocumentUserMetadataMember2}
-         * @return a {@link DocumentUserMetadataMember2}
-         */
-        @jakarta.annotation.Nullable
-        public DocumentUserMetadataMember2 getDocumentUserMetadataMember2() {
-            return this.documentUserMetadataMember2;
-        }
-        /**
-         * The deserialization information for the current model
-         * @return a {@link Map<String, java.util.function.Consumer<ParseNode>>}
-         */
-        @jakarta.annotation.Nonnull
-        public Map<String, java.util.function.Consumer<ParseNode>> getFieldDeserializers() {
-            if (this.getDocumentUserMetadataMember1() != null || this.getDocumentUserMetadataMember2() != null) {
-                return ParseNodeHelper.mergeDeserializersForIntersectionWrapper(this.getDocumentUserMetadataMember1(), this.getDocumentUserMetadataMember2());
-            }
-            return new HashMap<String, java.util.function.Consumer<ParseNode>>();
-        }
-        /**
-         * Serializes information the current object
-         * @param writer Serialization writer to use to serialize this model
-         */
-        public void serialize(@jakarta.annotation.Nonnull final SerializationWriter writer) {
-            Objects.requireNonNull(writer);
-            writer.writeObjectValue(null, this.getDocumentUserMetadataMember1(), this.getDocumentUserMetadataMember2());
-        }
-        /**
-         * Sets the Document_userMetadataMember1 property value. Composed type representation for type {@link DocumentUserMetadataMember1}
-         * @param value Value to set for the Document_userMetadataMember1 property.
-         */
-        public void setDocumentUserMetadataMember1(@jakarta.annotation.Nullable final DocumentUserMetadataMember1 value) {
-            this.documentUserMetadataMember1 = value;
-        }
-        /**
-         * Sets the Document_userMetadataMember2 property value. Composed type representation for type {@link DocumentUserMetadataMember2}
-         * @param value Value to set for the Document_userMetadataMember2 property.
-         */
-        public void setDocumentUserMetadataMember2(@jakarta.annotation.Nullable final DocumentUserMetadataMember2 value) {
-            this.documentUserMetadataMember2 = value;
-        }
     }
 }

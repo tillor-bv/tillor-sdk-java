@@ -1,10 +1,8 @@
 package eu.tillor.sdk.generated.orgs.item.products.item;
 
 import com.microsoft.kiota.serialization.AdditionalDataHolder;
-import com.microsoft.kiota.serialization.ComposedTypeWrapper;
 import com.microsoft.kiota.serialization.Parsable;
 import com.microsoft.kiota.serialization.ParseNode;
-import com.microsoft.kiota.serialization.ParseNodeHelper;
 import com.microsoft.kiota.serialization.SerializationWriter;
 import java.time.OffsetDateTime;
 import java.util.HashMap;
@@ -35,7 +33,7 @@ public class PutRequestBody implements AdditionalDataHolder, Parsable {
     /**
      * The description property
      */
-    private PutRequestBodyDescription description;
+    private String description;
     /**
      * The disabled property
      */
@@ -51,7 +49,7 @@ public class PutRequestBody implements AdditionalDataHolder, Parsable {
     /**
      * The ledger property
      */
-    private PutRequestBodyLedger ledger;
+    private Double ledger;
     /**
      * The metadata property
      */
@@ -130,10 +128,10 @@ public class PutRequestBody implements AdditionalDataHolder, Parsable {
     }
     /**
      * Gets the description property value. The description property
-     * @return a {@link PutRequestBodyDescription}
+     * @return a {@link String}
      */
     @jakarta.annotation.Nullable
-    public PutRequestBodyDescription getDescription() {
+    public String getDescription() {
         return this.description;
     }
     /**
@@ -155,11 +153,11 @@ public class PutRequestBody implements AdditionalDataHolder, Parsable {
         deserializerMap.put("configuredActions", (n) -> { this.setConfiguredActions(n.getCollectionOfObjectValues(PutRequestBodyConfiguredActions::createFromDiscriminatorValue)); });
         deserializerMap.put("createdAt", (n) -> { this.setCreatedAt(n.getOffsetDateTimeValue()); });
         deserializerMap.put("customFields", (n) -> { this.setCustomFields(n.getObjectValue(PutRequestBodyCustomFields::createFromDiscriminatorValue)); });
-        deserializerMap.put("description", (n) -> { this.setDescription(n.getObjectValue(PutRequestBodyDescription::createFromDiscriminatorValue)); });
+        deserializerMap.put("description", (n) -> { this.setDescription(n.getStringValue()); });
         deserializerMap.put("disabled", (n) -> { this.setDisabled(n.getBooleanValue()); });
         deserializerMap.put("guardAdditionalLedgers", (n) -> { this.setGuardAdditionalLedgers(n.getCollectionOfPrimitiveValues(Integer.class)); });
         deserializerMap.put("guardCustomerLedgerBalance", (n) -> { this.setGuardCustomerLedgerBalance(n.getBooleanValue()); });
-        deserializerMap.put("ledger", (n) -> { this.setLedger(n.getObjectValue(PutRequestBodyLedger::createFromDiscriminatorValue)); });
+        deserializerMap.put("ledger", (n) -> { this.setLedger(n.getDoubleValue()); });
         deserializerMap.put("metadata", (n) -> { this.setMetadata(n.getObjectValue(PutRequestBodyMetadata::createFromDiscriminatorValue)); });
         deserializerMap.put("name", (n) -> { this.setName(n.getStringValue()); });
         deserializerMap.put("taxPercentage", (n) -> { this.setTaxPercentage(n.getDoubleValue()); });
@@ -185,10 +183,10 @@ public class PutRequestBody implements AdditionalDataHolder, Parsable {
     }
     /**
      * Gets the ledger property value. The ledger property
-     * @return a {@link PutRequestBodyLedger}
+     * @return a {@link Double}
      */
     @jakarta.annotation.Nullable
-    public PutRequestBodyLedger getLedger() {
+    public Double getLedger() {
         return this.ledger;
     }
     /**
@@ -241,11 +239,11 @@ public class PutRequestBody implements AdditionalDataHolder, Parsable {
         writer.writeCollectionOfObjectValues("configuredActions", this.getConfiguredActions());
         writer.writeOffsetDateTimeValue("createdAt", this.getCreatedAt());
         writer.writeObjectValue("customFields", this.getCustomFields());
-        writer.writeObjectValue("description", this.getDescription());
+        writer.writeStringValue("description", this.getDescription());
         writer.writeBooleanValue("disabled", this.getDisabled());
         writer.writeCollectionOfPrimitiveValues("guardAdditionalLedgers", this.getGuardAdditionalLedgers());
         writer.writeBooleanValue("guardCustomerLedgerBalance", this.getGuardCustomerLedgerBalance());
-        writer.writeObjectValue("ledger", this.getLedger());
+        writer.writeDoubleValue("ledger", this.getLedger());
         writer.writeObjectValue("metadata", this.getMetadata());
         writer.writeStringValue("name", this.getName());
         writer.writeDoubleValue("taxPercentage", this.getTaxPercentage());
@@ -292,7 +290,7 @@ public class PutRequestBody implements AdditionalDataHolder, Parsable {
      * Sets the description property value. The description property
      * @param value Value to set for the description property.
      */
-    public void setDescription(@jakarta.annotation.Nullable final PutRequestBodyDescription value) {
+    public void setDescription(@jakarta.annotation.Nullable final String value) {
         this.description = value;
     }
     /**
@@ -320,7 +318,7 @@ public class PutRequestBody implements AdditionalDataHolder, Parsable {
      * Sets the ledger property value. The ledger property
      * @param value Value to set for the ledger property.
      */
-    public void setLedger(@jakarta.annotation.Nullable final PutRequestBodyLedger value) {
+    public void setLedger(@jakarta.annotation.Nullable final Double value) {
         this.ledger = value;
     }
     /**
@@ -357,171 +355,5 @@ public class PutRequestBody implements AdditionalDataHolder, Parsable {
      */
     public void setUpdatedAt(@jakarta.annotation.Nullable final OffsetDateTime value) {
         this.updatedAt = value;
-    }
-    /**
-     * Composed type wrapper for classes {@link PutRequestBodyDescriptionMember1}, {@link String}
-     */
-    @jakarta.annotation.Generated("com.microsoft.kiota")
-    public static class PutRequestBodyDescription implements ComposedTypeWrapper, Parsable {
-        /**
-         * Composed type representation for type {@link PutRequestBodyDescriptionMember1}
-         */
-        private PutRequestBodyDescriptionMember1 putRequestBodyDescriptionMember1;
-        /**
-         * Composed type representation for type {@link String}
-         */
-        private String string;
-        /**
-         * Creates a new instance of the appropriate class based on discriminator value
-         * @param parseNode The parse node to use to read the discriminator value and create the object
-         * @return a {@link PutRequestBodyDescription}
-         */
-        @jakarta.annotation.Nonnull
-        public static PutRequestBodyDescription createFromDiscriminatorValue(@jakarta.annotation.Nonnull final ParseNode parseNode) {
-            Objects.requireNonNull(parseNode);
-            final PutRequestBodyDescription result = new PutRequestBodyDescription();
-            if (parseNode.getStringValue() != null) {
-                result.setString(parseNode.getStringValue());
-            } else {
-                result.setPutRequestBodyDescriptionMember1(new PutRequestBodyDescriptionMember1());
-            }
-            return result;
-        }
-        /**
-         * The deserialization information for the current model
-         * @return a {@link Map<String, java.util.function.Consumer<ParseNode>>}
-         */
-        @jakarta.annotation.Nonnull
-        public Map<String, java.util.function.Consumer<ParseNode>> getFieldDeserializers() {
-            if (this.getPutRequestBodyDescriptionMember1() != null) {
-                return ParseNodeHelper.mergeDeserializersForIntersectionWrapper(this.getPutRequestBodyDescriptionMember1());
-            }
-            return new HashMap<String, java.util.function.Consumer<ParseNode>>();
-        }
-        /**
-         * Gets the PutRequestBody_descriptionMember1 property value. Composed type representation for type {@link PutRequestBodyDescriptionMember1}
-         * @return a {@link PutRequestBodyDescriptionMember1}
-         */
-        @jakarta.annotation.Nullable
-        public PutRequestBodyDescriptionMember1 getPutRequestBodyDescriptionMember1() {
-            return this.putRequestBodyDescriptionMember1;
-        }
-        /**
-         * Gets the string property value. Composed type representation for type {@link String}
-         * @return a {@link String}
-         */
-        @jakarta.annotation.Nullable
-        public String getString() {
-            return this.string;
-        }
-        /**
-         * Serializes information the current object
-         * @param writer Serialization writer to use to serialize this model
-         */
-        public void serialize(@jakarta.annotation.Nonnull final SerializationWriter writer) {
-            Objects.requireNonNull(writer);
-            if (this.getString() != null) {
-                writer.writeStringValue(null, this.getString());
-            } else {
-                writer.writeObjectValue(null, this.getPutRequestBodyDescriptionMember1());
-            }
-        }
-        /**
-         * Sets the PutRequestBody_descriptionMember1 property value. Composed type representation for type {@link PutRequestBodyDescriptionMember1}
-         * @param value Value to set for the PutRequestBody_descriptionMember1 property.
-         */
-        public void setPutRequestBodyDescriptionMember1(@jakarta.annotation.Nullable final PutRequestBodyDescriptionMember1 value) {
-            this.putRequestBodyDescriptionMember1 = value;
-        }
-        /**
-         * Sets the string property value. Composed type representation for type {@link String}
-         * @param value Value to set for the string property.
-         */
-        public void setString(@jakarta.annotation.Nullable final String value) {
-            this.string = value;
-        }
-    }
-    /**
-     * Composed type wrapper for classes {@link Double}, {@link PutRequestBodyLedgerMember1}
-     */
-    @jakarta.annotation.Generated("com.microsoft.kiota")
-    public static class PutRequestBodyLedger implements ComposedTypeWrapper, Parsable {
-        /**
-         * Composed type representation for type {@link Double}
-         */
-        private Double doubleEscaped;
-        /**
-         * Composed type representation for type {@link PutRequestBodyLedgerMember1}
-         */
-        private PutRequestBodyLedgerMember1 putRequestBodyLedgerMember1;
-        /**
-         * Creates a new instance of the appropriate class based on discriminator value
-         * @param parseNode The parse node to use to read the discriminator value and create the object
-         * @return a {@link PutRequestBodyLedger}
-         */
-        @jakarta.annotation.Nonnull
-        public static PutRequestBodyLedger createFromDiscriminatorValue(@jakarta.annotation.Nonnull final ParseNode parseNode) {
-            Objects.requireNonNull(parseNode);
-            final PutRequestBodyLedger result = new PutRequestBodyLedger();
-            if (parseNode.getDoubleValue() != null) {
-                result.setDouble(parseNode.getDoubleValue());
-            } else {
-                result.setPutRequestBodyLedgerMember1(new PutRequestBodyLedgerMember1());
-            }
-            return result;
-        }
-        /**
-         * Gets the double property value. Composed type representation for type {@link Double}
-         * @return a {@link Double}
-         */
-        @jakarta.annotation.Nullable
-        public Double getDouble() {
-            return this.doubleEscaped;
-        }
-        /**
-         * The deserialization information for the current model
-         * @return a {@link Map<String, java.util.function.Consumer<ParseNode>>}
-         */
-        @jakarta.annotation.Nonnull
-        public Map<String, java.util.function.Consumer<ParseNode>> getFieldDeserializers() {
-            if (this.getPutRequestBodyLedgerMember1() != null) {
-                return ParseNodeHelper.mergeDeserializersForIntersectionWrapper(this.getPutRequestBodyLedgerMember1());
-            }
-            return new HashMap<String, java.util.function.Consumer<ParseNode>>();
-        }
-        /**
-         * Gets the PutRequestBody_ledgerMember1 property value. Composed type representation for type {@link PutRequestBodyLedgerMember1}
-         * @return a {@link PutRequestBodyLedgerMember1}
-         */
-        @jakarta.annotation.Nullable
-        public PutRequestBodyLedgerMember1 getPutRequestBodyLedgerMember1() {
-            return this.putRequestBodyLedgerMember1;
-        }
-        /**
-         * Serializes information the current object
-         * @param writer Serialization writer to use to serialize this model
-         */
-        public void serialize(@jakarta.annotation.Nonnull final SerializationWriter writer) {
-            Objects.requireNonNull(writer);
-            if (this.getDouble() != null) {
-                writer.writeDoubleValue(null, this.getDouble());
-            } else {
-                writer.writeObjectValue(null, this.getPutRequestBodyLedgerMember1());
-            }
-        }
-        /**
-         * Sets the double property value. Composed type representation for type {@link Double}
-         * @param value Value to set for the double property.
-         */
-        public void setDouble(@jakarta.annotation.Nullable final Double value) {
-            this.doubleEscaped = value;
-        }
-        /**
-         * Sets the PutRequestBody_ledgerMember1 property value. Composed type representation for type {@link PutRequestBodyLedgerMember1}
-         * @param value Value to set for the PutRequestBody_ledgerMember1 property.
-         */
-        public void setPutRequestBodyLedgerMember1(@jakarta.annotation.Nullable final PutRequestBodyLedgerMember1 value) {
-            this.putRequestBodyLedgerMember1 = value;
-        }
     }
 }

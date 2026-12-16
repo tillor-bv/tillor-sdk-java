@@ -321,7 +321,7 @@ public class MeterCabinetWithRelationsTerrain implements AdditionalDataHolder, P
         this.updatedAt = value;
     }
     /**
-     * Composed type wrapper for classes {@link MeterCabinetWithRelationsTerrainGeoJsonMember1}, {@link MeterCabinetWithRelationsTerrainGeoJsonMember2}, {@link MeterCabinetWithRelationsTerrainGeoJsonMember3}, {@link MeterCabinetWithRelationsTerrainGeoJsonMember4}
+     * Composed type wrapper for classes {@link MeterCabinetWithRelationsTerrainGeoJsonMember1}, {@link MeterCabinetWithRelationsTerrainGeoJsonMember2}, {@link MeterCabinetWithRelationsTerrainGeoJsonMember3}, {@link MeterCabinetWithRelationsTerrainGeoJsonMember4}, {@link MeterCabinetWithRelationsTerrainGeoJsonMember5}, {@link MeterCabinetWithRelationsTerrainGeoJsonMember6}, {@link MeterCabinetWithRelationsTerrainGeoJsonMember7}, {@link MeterCabinetWithRelationsTerrainGeoJsonMember8}, {@link MeterCabinetWithRelationsTerrainGeoJsonMember9}
      */
     @jakarta.annotation.Generated("com.microsoft.kiota")
     public static class MeterCabinetWithRelationsTerrainGeoJson implements ComposedTypeWrapper, Parsable {
@@ -342,6 +342,26 @@ public class MeterCabinetWithRelationsTerrain implements AdditionalDataHolder, P
          */
         private MeterCabinetWithRelationsTerrainGeoJsonMember4 meterCabinetWithRelationsTerrainGeoJsonMember4;
         /**
+         * Composed type representation for type {@link MeterCabinetWithRelationsTerrainGeoJsonMember5}
+         */
+        private MeterCabinetWithRelationsTerrainGeoJsonMember5 meterCabinetWithRelationsTerrainGeoJsonMember5;
+        /**
+         * Composed type representation for type {@link MeterCabinetWithRelationsTerrainGeoJsonMember6}
+         */
+        private MeterCabinetWithRelationsTerrainGeoJsonMember6 meterCabinetWithRelationsTerrainGeoJsonMember6;
+        /**
+         * Composed type representation for type {@link MeterCabinetWithRelationsTerrainGeoJsonMember7}
+         */
+        private MeterCabinetWithRelationsTerrainGeoJsonMember7 meterCabinetWithRelationsTerrainGeoJsonMember7;
+        /**
+         * Composed type representation for type {@link MeterCabinetWithRelationsTerrainGeoJsonMember8}
+         */
+        private MeterCabinetWithRelationsTerrainGeoJsonMember8 meterCabinetWithRelationsTerrainGeoJsonMember8;
+        /**
+         * Composed type representation for type {@link MeterCabinetWithRelationsTerrainGeoJsonMember9}
+         */
+        private MeterCabinetWithRelationsTerrainGeoJsonMember9 meterCabinetWithRelationsTerrainGeoJsonMember9;
+        /**
          * Creates a new instance of the appropriate class based on discriminator value
          * @param parseNode The parse node to use to read the discriminator value and create the object
          * @return a {@link MeterCabinetWithRelationsTerrainGeoJson}
@@ -354,6 +374,11 @@ public class MeterCabinetWithRelationsTerrain implements AdditionalDataHolder, P
             result.setMeterCabinetWithRelationsTerrainGeoJsonMember2(new MeterCabinetWithRelationsTerrainGeoJsonMember2());
             result.setMeterCabinetWithRelationsTerrainGeoJsonMember3(new MeterCabinetWithRelationsTerrainGeoJsonMember3());
             result.setMeterCabinetWithRelationsTerrainGeoJsonMember4(new MeterCabinetWithRelationsTerrainGeoJsonMember4());
+            result.setMeterCabinetWithRelationsTerrainGeoJsonMember5(new MeterCabinetWithRelationsTerrainGeoJsonMember5());
+            result.setMeterCabinetWithRelationsTerrainGeoJsonMember6(new MeterCabinetWithRelationsTerrainGeoJsonMember6());
+            result.setMeterCabinetWithRelationsTerrainGeoJsonMember7(new MeterCabinetWithRelationsTerrainGeoJsonMember7());
+            result.setMeterCabinetWithRelationsTerrainGeoJsonMember8(new MeterCabinetWithRelationsTerrainGeoJsonMember8());
+            result.setMeterCabinetWithRelationsTerrainGeoJsonMember9(new MeterCabinetWithRelationsTerrainGeoJsonMember9());
             return result;
         }
         /**
@@ -362,8 +387,8 @@ public class MeterCabinetWithRelationsTerrain implements AdditionalDataHolder, P
          */
         @jakarta.annotation.Nonnull
         public Map<String, java.util.function.Consumer<ParseNode>> getFieldDeserializers() {
-            if (this.getMeterCabinetWithRelationsTerrainGeoJsonMember1() != null || this.getMeterCabinetWithRelationsTerrainGeoJsonMember2() != null || this.getMeterCabinetWithRelationsTerrainGeoJsonMember3() != null || this.getMeterCabinetWithRelationsTerrainGeoJsonMember4() != null) {
-                return ParseNodeHelper.mergeDeserializersForIntersectionWrapper(this.getMeterCabinetWithRelationsTerrainGeoJsonMember1(), this.getMeterCabinetWithRelationsTerrainGeoJsonMember2(), this.getMeterCabinetWithRelationsTerrainGeoJsonMember3(), this.getMeterCabinetWithRelationsTerrainGeoJsonMember4());
+            if (this.getMeterCabinetWithRelationsTerrainGeoJsonMember1() != null || this.getMeterCabinetWithRelationsTerrainGeoJsonMember2() != null || this.getMeterCabinetWithRelationsTerrainGeoJsonMember3() != null || this.getMeterCabinetWithRelationsTerrainGeoJsonMember4() != null || this.getMeterCabinetWithRelationsTerrainGeoJsonMember5() != null || this.getMeterCabinetWithRelationsTerrainGeoJsonMember6() != null || this.getMeterCabinetWithRelationsTerrainGeoJsonMember7() != null || this.getMeterCabinetWithRelationsTerrainGeoJsonMember8() != null || this.getMeterCabinetWithRelationsTerrainGeoJsonMember9() != null) {
+                return ParseNodeHelper.mergeDeserializersForIntersectionWrapper(this.getMeterCabinetWithRelationsTerrainGeoJsonMember1(), this.getMeterCabinetWithRelationsTerrainGeoJsonMember2(), this.getMeterCabinetWithRelationsTerrainGeoJsonMember3(), this.getMeterCabinetWithRelationsTerrainGeoJsonMember4(), this.getMeterCabinetWithRelationsTerrainGeoJsonMember5(), this.getMeterCabinetWithRelationsTerrainGeoJsonMember6(), this.getMeterCabinetWithRelationsTerrainGeoJsonMember7(), this.getMeterCabinetWithRelationsTerrainGeoJsonMember8(), this.getMeterCabinetWithRelationsTerrainGeoJsonMember9());
             }
             return new HashMap<String, java.util.function.Consumer<ParseNode>>();
         }
@@ -400,12 +425,52 @@ public class MeterCabinetWithRelationsTerrain implements AdditionalDataHolder, P
             return this.meterCabinetWithRelationsTerrainGeoJsonMember4;
         }
         /**
+         * Gets the MeterCabinetWithRelations_terrain_geoJsonMember5 property value. Composed type representation for type {@link MeterCabinetWithRelationsTerrainGeoJsonMember5}
+         * @return a {@link MeterCabinetWithRelationsTerrainGeoJsonMember5}
+         */
+        @jakarta.annotation.Nullable
+        public MeterCabinetWithRelationsTerrainGeoJsonMember5 getMeterCabinetWithRelationsTerrainGeoJsonMember5() {
+            return this.meterCabinetWithRelationsTerrainGeoJsonMember5;
+        }
+        /**
+         * Gets the MeterCabinetWithRelations_terrain_geoJsonMember6 property value. Composed type representation for type {@link MeterCabinetWithRelationsTerrainGeoJsonMember6}
+         * @return a {@link MeterCabinetWithRelationsTerrainGeoJsonMember6}
+         */
+        @jakarta.annotation.Nullable
+        public MeterCabinetWithRelationsTerrainGeoJsonMember6 getMeterCabinetWithRelationsTerrainGeoJsonMember6() {
+            return this.meterCabinetWithRelationsTerrainGeoJsonMember6;
+        }
+        /**
+         * Gets the MeterCabinetWithRelations_terrain_geoJsonMember7 property value. Composed type representation for type {@link MeterCabinetWithRelationsTerrainGeoJsonMember7}
+         * @return a {@link MeterCabinetWithRelationsTerrainGeoJsonMember7}
+         */
+        @jakarta.annotation.Nullable
+        public MeterCabinetWithRelationsTerrainGeoJsonMember7 getMeterCabinetWithRelationsTerrainGeoJsonMember7() {
+            return this.meterCabinetWithRelationsTerrainGeoJsonMember7;
+        }
+        /**
+         * Gets the MeterCabinetWithRelations_terrain_geoJsonMember8 property value. Composed type representation for type {@link MeterCabinetWithRelationsTerrainGeoJsonMember8}
+         * @return a {@link MeterCabinetWithRelationsTerrainGeoJsonMember8}
+         */
+        @jakarta.annotation.Nullable
+        public MeterCabinetWithRelationsTerrainGeoJsonMember8 getMeterCabinetWithRelationsTerrainGeoJsonMember8() {
+            return this.meterCabinetWithRelationsTerrainGeoJsonMember8;
+        }
+        /**
+         * Gets the MeterCabinetWithRelations_terrain_geoJsonMember9 property value. Composed type representation for type {@link MeterCabinetWithRelationsTerrainGeoJsonMember9}
+         * @return a {@link MeterCabinetWithRelationsTerrainGeoJsonMember9}
+         */
+        @jakarta.annotation.Nullable
+        public MeterCabinetWithRelationsTerrainGeoJsonMember9 getMeterCabinetWithRelationsTerrainGeoJsonMember9() {
+            return this.meterCabinetWithRelationsTerrainGeoJsonMember9;
+        }
+        /**
          * Serializes information the current object
          * @param writer Serialization writer to use to serialize this model
          */
         public void serialize(@jakarta.annotation.Nonnull final SerializationWriter writer) {
             Objects.requireNonNull(writer);
-            writer.writeObjectValue(null, this.getMeterCabinetWithRelationsTerrainGeoJsonMember1(), this.getMeterCabinetWithRelationsTerrainGeoJsonMember2(), this.getMeterCabinetWithRelationsTerrainGeoJsonMember3(), this.getMeterCabinetWithRelationsTerrainGeoJsonMember4());
+            writer.writeObjectValue(null, this.getMeterCabinetWithRelationsTerrainGeoJsonMember1(), this.getMeterCabinetWithRelationsTerrainGeoJsonMember2(), this.getMeterCabinetWithRelationsTerrainGeoJsonMember3(), this.getMeterCabinetWithRelationsTerrainGeoJsonMember4(), this.getMeterCabinetWithRelationsTerrainGeoJsonMember5(), this.getMeterCabinetWithRelationsTerrainGeoJsonMember6(), this.getMeterCabinetWithRelationsTerrainGeoJsonMember7(), this.getMeterCabinetWithRelationsTerrainGeoJsonMember8(), this.getMeterCabinetWithRelationsTerrainGeoJsonMember9());
         }
         /**
          * Sets the MeterCabinetWithRelations_terrain_geoJsonMember1 property value. Composed type representation for type {@link MeterCabinetWithRelationsTerrainGeoJsonMember1}
@@ -434,6 +499,41 @@ public class MeterCabinetWithRelationsTerrain implements AdditionalDataHolder, P
          */
         public void setMeterCabinetWithRelationsTerrainGeoJsonMember4(@jakarta.annotation.Nullable final MeterCabinetWithRelationsTerrainGeoJsonMember4 value) {
             this.meterCabinetWithRelationsTerrainGeoJsonMember4 = value;
+        }
+        /**
+         * Sets the MeterCabinetWithRelations_terrain_geoJsonMember5 property value. Composed type representation for type {@link MeterCabinetWithRelationsTerrainGeoJsonMember5}
+         * @param value Value to set for the MeterCabinetWithRelations_terrain_geoJsonMember5 property.
+         */
+        public void setMeterCabinetWithRelationsTerrainGeoJsonMember5(@jakarta.annotation.Nullable final MeterCabinetWithRelationsTerrainGeoJsonMember5 value) {
+            this.meterCabinetWithRelationsTerrainGeoJsonMember5 = value;
+        }
+        /**
+         * Sets the MeterCabinetWithRelations_terrain_geoJsonMember6 property value. Composed type representation for type {@link MeterCabinetWithRelationsTerrainGeoJsonMember6}
+         * @param value Value to set for the MeterCabinetWithRelations_terrain_geoJsonMember6 property.
+         */
+        public void setMeterCabinetWithRelationsTerrainGeoJsonMember6(@jakarta.annotation.Nullable final MeterCabinetWithRelationsTerrainGeoJsonMember6 value) {
+            this.meterCabinetWithRelationsTerrainGeoJsonMember6 = value;
+        }
+        /**
+         * Sets the MeterCabinetWithRelations_terrain_geoJsonMember7 property value. Composed type representation for type {@link MeterCabinetWithRelationsTerrainGeoJsonMember7}
+         * @param value Value to set for the MeterCabinetWithRelations_terrain_geoJsonMember7 property.
+         */
+        public void setMeterCabinetWithRelationsTerrainGeoJsonMember7(@jakarta.annotation.Nullable final MeterCabinetWithRelationsTerrainGeoJsonMember7 value) {
+            this.meterCabinetWithRelationsTerrainGeoJsonMember7 = value;
+        }
+        /**
+         * Sets the MeterCabinetWithRelations_terrain_geoJsonMember8 property value. Composed type representation for type {@link MeterCabinetWithRelationsTerrainGeoJsonMember8}
+         * @param value Value to set for the MeterCabinetWithRelations_terrain_geoJsonMember8 property.
+         */
+        public void setMeterCabinetWithRelationsTerrainGeoJsonMember8(@jakarta.annotation.Nullable final MeterCabinetWithRelationsTerrainGeoJsonMember8 value) {
+            this.meterCabinetWithRelationsTerrainGeoJsonMember8 = value;
+        }
+        /**
+         * Sets the MeterCabinetWithRelations_terrain_geoJsonMember9 property value. Composed type representation for type {@link MeterCabinetWithRelationsTerrainGeoJsonMember9}
+         * @param value Value to set for the MeterCabinetWithRelations_terrain_geoJsonMember9 property.
+         */
+        public void setMeterCabinetWithRelationsTerrainGeoJsonMember9(@jakarta.annotation.Nullable final MeterCabinetWithRelationsTerrainGeoJsonMember9 value) {
+            this.meterCabinetWithRelationsTerrainGeoJsonMember9 = value;
         }
     }
 }

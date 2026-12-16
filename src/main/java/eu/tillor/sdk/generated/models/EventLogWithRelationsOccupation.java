@@ -1,10 +1,8 @@
 package eu.tillor.sdk.generated.models;
 
 import com.microsoft.kiota.serialization.AdditionalDataHolder;
-import com.microsoft.kiota.serialization.ComposedTypeWrapper;
 import com.microsoft.kiota.serialization.Parsable;
 import com.microsoft.kiota.serialization.ParseNode;
-import com.microsoft.kiota.serialization.ParseNodeHelper;
 import com.microsoft.kiota.serialization.SerializationWriter;
 import com.microsoft.kiota.serialization.UntypedNode;
 import java.time.OffsetDateTime;
@@ -361,81 +359,5 @@ public class EventLogWithRelationsOccupation implements AdditionalDataHolder, Pa
      */
     public void setUpdatedAt(@jakarta.annotation.Nullable final OffsetDateTime value) {
         this.updatedAt = value;
-    }
-    /**
-     * Composed type wrapper for classes {@link EventLogWithRelationsOccupationRentPeriodMember1}, {@link EventLogWithRelationsOccupationRentPeriodMember2}
-     */
-    @jakarta.annotation.Generated("com.microsoft.kiota")
-    public static class EventLogWithRelationsOccupationRentPeriod implements ComposedTypeWrapper, Parsable {
-        /**
-         * Composed type representation for type {@link EventLogWithRelationsOccupationRentPeriodMember1}
-         */
-        private EventLogWithRelationsOccupationRentPeriodMember1 eventLogWithRelationsOccupationRentPeriodMember1;
-        /**
-         * Composed type representation for type {@link EventLogWithRelationsOccupationRentPeriodMember2}
-         */
-        private EventLogWithRelationsOccupationRentPeriodMember2 eventLogWithRelationsOccupationRentPeriodMember2;
-        /**
-         * Creates a new instance of the appropriate class based on discriminator value
-         * @param parseNode The parse node to use to read the discriminator value and create the object
-         * @return a {@link EventLogWithRelationsOccupationRentPeriod}
-         */
-        @jakarta.annotation.Nonnull
-        public static EventLogWithRelationsOccupationRentPeriod createFromDiscriminatorValue(@jakarta.annotation.Nonnull final ParseNode parseNode) {
-            Objects.requireNonNull(parseNode);
-            final EventLogWithRelationsOccupationRentPeriod result = new EventLogWithRelationsOccupationRentPeriod();
-            result.setEventLogWithRelationsOccupationRentPeriodMember1(new EventLogWithRelationsOccupationRentPeriodMember1());
-            result.setEventLogWithRelationsOccupationRentPeriodMember2(new EventLogWithRelationsOccupationRentPeriodMember2());
-            return result;
-        }
-        /**
-         * Gets the EventLogWithRelations_occupation_rentPeriodMember1 property value. Composed type representation for type {@link EventLogWithRelationsOccupationRentPeriodMember1}
-         * @return a {@link EventLogWithRelationsOccupationRentPeriodMember1}
-         */
-        @jakarta.annotation.Nullable
-        public EventLogWithRelationsOccupationRentPeriodMember1 getEventLogWithRelationsOccupationRentPeriodMember1() {
-            return this.eventLogWithRelationsOccupationRentPeriodMember1;
-        }
-        /**
-         * Gets the EventLogWithRelations_occupation_rentPeriodMember2 property value. Composed type representation for type {@link EventLogWithRelationsOccupationRentPeriodMember2}
-         * @return a {@link EventLogWithRelationsOccupationRentPeriodMember2}
-         */
-        @jakarta.annotation.Nullable
-        public EventLogWithRelationsOccupationRentPeriodMember2 getEventLogWithRelationsOccupationRentPeriodMember2() {
-            return this.eventLogWithRelationsOccupationRentPeriodMember2;
-        }
-        /**
-         * The deserialization information for the current model
-         * @return a {@link Map<String, java.util.function.Consumer<ParseNode>>}
-         */
-        @jakarta.annotation.Nonnull
-        public Map<String, java.util.function.Consumer<ParseNode>> getFieldDeserializers() {
-            if (this.getEventLogWithRelationsOccupationRentPeriodMember1() != null || this.getEventLogWithRelationsOccupationRentPeriodMember2() != null) {
-                return ParseNodeHelper.mergeDeserializersForIntersectionWrapper(this.getEventLogWithRelationsOccupationRentPeriodMember1(), this.getEventLogWithRelationsOccupationRentPeriodMember2());
-            }
-            return new HashMap<String, java.util.function.Consumer<ParseNode>>();
-        }
-        /**
-         * Serializes information the current object
-         * @param writer Serialization writer to use to serialize this model
-         */
-        public void serialize(@jakarta.annotation.Nonnull final SerializationWriter writer) {
-            Objects.requireNonNull(writer);
-            writer.writeObjectValue(null, this.getEventLogWithRelationsOccupationRentPeriodMember1(), this.getEventLogWithRelationsOccupationRentPeriodMember2());
-        }
-        /**
-         * Sets the EventLogWithRelations_occupation_rentPeriodMember1 property value. Composed type representation for type {@link EventLogWithRelationsOccupationRentPeriodMember1}
-         * @param value Value to set for the EventLogWithRelations_occupation_rentPeriodMember1 property.
-         */
-        public void setEventLogWithRelationsOccupationRentPeriodMember1(@jakarta.annotation.Nullable final EventLogWithRelationsOccupationRentPeriodMember1 value) {
-            this.eventLogWithRelationsOccupationRentPeriodMember1 = value;
-        }
-        /**
-         * Sets the EventLogWithRelations_occupation_rentPeriodMember2 property value. Composed type representation for type {@link EventLogWithRelationsOccupationRentPeriodMember2}
-         * @param value Value to set for the EventLogWithRelations_occupation_rentPeriodMember2 property.
-         */
-        public void setEventLogWithRelationsOccupationRentPeriodMember2(@jakarta.annotation.Nullable final EventLogWithRelationsOccupationRentPeriodMember2 value) {
-            this.eventLogWithRelationsOccupationRentPeriodMember2 = value;
-        }
     }
 }

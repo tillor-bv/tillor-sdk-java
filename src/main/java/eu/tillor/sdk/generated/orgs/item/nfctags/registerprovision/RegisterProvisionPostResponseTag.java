@@ -1,10 +1,8 @@
 package eu.tillor.sdk.generated.orgs.item.nfctags.registerprovision;
 
 import com.microsoft.kiota.serialization.AdditionalDataHolder;
-import com.microsoft.kiota.serialization.ComposedTypeWrapper;
 import com.microsoft.kiota.serialization.Parsable;
 import com.microsoft.kiota.serialization.ParseNode;
-import com.microsoft.kiota.serialization.ParseNodeHelper;
 import com.microsoft.kiota.serialization.SerializationWriter;
 import com.microsoft.kiota.serialization.UntypedNode;
 import java.time.OffsetDateTime;
@@ -24,7 +22,7 @@ public class RegisterProvisionPostResponseTag implements AdditionalDataHolder, P
     /**
      * The blockedAt property
      */
-    private RegisterProvisionPostResponseTagBlockedAt blockedAt;
+    private OffsetDateTime blockedAt;
     /**
      * The createdAt property
      */
@@ -32,11 +30,11 @@ public class RegisterProvisionPostResponseTag implements AdditionalDataHolder, P
     /**
      * The customerId property
      */
-    private RegisterProvisionPostResponseTagCustomerId customerId;
+    private String customerId;
     /**
      * The displayName property
      */
-    private RegisterProvisionPostResponseTagDisplayName displayName;
+    private String displayName;
     /**
      * The id property
      */
@@ -87,10 +85,10 @@ public class RegisterProvisionPostResponseTag implements AdditionalDataHolder, P
     }
     /**
      * Gets the blockedAt property value. The blockedAt property
-     * @return a {@link RegisterProvisionPostResponseTagBlockedAt}
+     * @return a {@link OffsetDateTime}
      */
     @jakarta.annotation.Nullable
-    public RegisterProvisionPostResponseTagBlockedAt getBlockedAt() {
+    public OffsetDateTime getBlockedAt() {
         return this.blockedAt;
     }
     /**
@@ -103,18 +101,18 @@ public class RegisterProvisionPostResponseTag implements AdditionalDataHolder, P
     }
     /**
      * Gets the customerId property value. The customerId property
-     * @return a {@link RegisterProvisionPostResponseTagCustomerId}
+     * @return a {@link String}
      */
     @jakarta.annotation.Nullable
-    public RegisterProvisionPostResponseTagCustomerId getCustomerId() {
+    public String getCustomerId() {
         return this.customerId;
     }
     /**
      * Gets the displayName property value. The displayName property
-     * @return a {@link RegisterProvisionPostResponseTagDisplayName}
+     * @return a {@link String}
      */
     @jakarta.annotation.Nullable
-    public RegisterProvisionPostResponseTagDisplayName getDisplayName() {
+    public String getDisplayName() {
         return this.displayName;
     }
     /**
@@ -125,10 +123,10 @@ public class RegisterProvisionPostResponseTag implements AdditionalDataHolder, P
     public Map<String, java.util.function.Consumer<ParseNode>> getFieldDeserializers() {
         final HashMap<String, java.util.function.Consumer<ParseNode>> deserializerMap = new HashMap<String, java.util.function.Consumer<ParseNode>>(9);
         deserializerMap.put("balance", (n) -> { this.setBalance(n.getDoubleValue()); });
-        deserializerMap.put("blockedAt", (n) -> { this.setBlockedAt(n.getObjectValue(RegisterProvisionPostResponseTagBlockedAt::createFromDiscriminatorValue)); });
+        deserializerMap.put("blockedAt", (n) -> { this.setBlockedAt(n.getOffsetDateTimeValue()); });
         deserializerMap.put("createdAt", (n) -> { this.setCreatedAt(n.getOffsetDateTimeValue()); });
-        deserializerMap.put("customerId", (n) -> { this.setCustomerId(n.getObjectValue(RegisterProvisionPostResponseTagCustomerId::createFromDiscriminatorValue)); });
-        deserializerMap.put("displayName", (n) -> { this.setDisplayName(n.getObjectValue(RegisterProvisionPostResponseTagDisplayName::createFromDiscriminatorValue)); });
+        deserializerMap.put("customerId", (n) -> { this.setCustomerId(n.getStringValue()); });
+        deserializerMap.put("displayName", (n) -> { this.setDisplayName(n.getStringValue()); });
         deserializerMap.put("id", (n) -> { this.setId(n.getStringValue()); });
         deserializerMap.put("metadata", (n) -> { this.setMetadata(eu.tillor.sdk.internal.Json.toNative(n.getObjectValue(UntypedNode::createFromDiscriminatorValue))); });
         deserializerMap.put("uid", (n) -> { this.setUid(n.getStringValue()); });
@@ -174,10 +172,10 @@ public class RegisterProvisionPostResponseTag implements AdditionalDataHolder, P
     public void serialize(@jakarta.annotation.Nonnull final SerializationWriter writer) {
         Objects.requireNonNull(writer);
         writer.writeDoubleValue("balance", this.getBalance());
-        writer.writeObjectValue("blockedAt", this.getBlockedAt());
+        writer.writeOffsetDateTimeValue("blockedAt", this.getBlockedAt());
         writer.writeOffsetDateTimeValue("createdAt", this.getCreatedAt());
-        writer.writeObjectValue("customerId", this.getCustomerId());
-        writer.writeObjectValue("displayName", this.getDisplayName());
+        writer.writeStringValue("customerId", this.getCustomerId());
+        writer.writeStringValue("displayName", this.getDisplayName());
         writer.writeStringValue("id", this.getId());
         writer.writeObjectValue("metadata", eu.tillor.sdk.internal.Json.toNode(this.getMetadata()));
         writer.writeStringValue("uid", this.getUid());
@@ -202,7 +200,7 @@ public class RegisterProvisionPostResponseTag implements AdditionalDataHolder, P
      * Sets the blockedAt property value. The blockedAt property
      * @param value Value to set for the blockedAt property.
      */
-    public void setBlockedAt(@jakarta.annotation.Nullable final RegisterProvisionPostResponseTagBlockedAt value) {
+    public void setBlockedAt(@jakarta.annotation.Nullable final OffsetDateTime value) {
         this.blockedAt = value;
     }
     /**
@@ -216,14 +214,14 @@ public class RegisterProvisionPostResponseTag implements AdditionalDataHolder, P
      * Sets the customerId property value. The customerId property
      * @param value Value to set for the customerId property.
      */
-    public void setCustomerId(@jakarta.annotation.Nullable final RegisterProvisionPostResponseTagCustomerId value) {
+    public void setCustomerId(@jakarta.annotation.Nullable final String value) {
         this.customerId = value;
     }
     /**
      * Sets the displayName property value. The displayName property
      * @param value Value to set for the displayName property.
      */
-    public void setDisplayName(@jakarta.annotation.Nullable final RegisterProvisionPostResponseTagDisplayName value) {
+    public void setDisplayName(@jakarta.annotation.Nullable final String value) {
         this.displayName = value;
     }
     /**
@@ -253,254 +251,5 @@ public class RegisterProvisionPostResponseTag implements AdditionalDataHolder, P
      */
     public void setUpdatedAt(@jakarta.annotation.Nullable final OffsetDateTime value) {
         this.updatedAt = value;
-    }
-    /**
-     * Composed type wrapper for classes {@link OffsetDateTime}, {@link RegisterProvisionPostResponseTagBlockedAtMember1}
-     */
-    @jakarta.annotation.Generated("com.microsoft.kiota")
-    public static class RegisterProvisionPostResponseTagBlockedAt implements ComposedTypeWrapper, Parsable {
-        /**
-         * Composed type representation for type {@link OffsetDateTime}
-         */
-        private OffsetDateTime dateTimeOffset;
-        /**
-         * Composed type representation for type {@link RegisterProvisionPostResponseTagBlockedAtMember1}
-         */
-        private RegisterProvisionPostResponseTagBlockedAtMember1 registerProvisionPostResponseTagBlockedAtMember1;
-        /**
-         * Creates a new instance of the appropriate class based on discriminator value
-         * @param parseNode The parse node to use to read the discriminator value and create the object
-         * @return a {@link RegisterProvisionPostResponseTagBlockedAt}
-         */
-        @jakarta.annotation.Nonnull
-        public static RegisterProvisionPostResponseTagBlockedAt createFromDiscriminatorValue(@jakarta.annotation.Nonnull final ParseNode parseNode) {
-            Objects.requireNonNull(parseNode);
-            final RegisterProvisionPostResponseTagBlockedAt result = new RegisterProvisionPostResponseTagBlockedAt();
-            if (parseNode.getOffsetDateTimeValue() != null) {
-                result.setDateTimeOffset(parseNode.getOffsetDateTimeValue());
-            } else {
-                result.setRegisterProvisionPostResponseTagBlockedAtMember1(new RegisterProvisionPostResponseTagBlockedAtMember1());
-            }
-            return result;
-        }
-        /**
-         * Gets the DateTimeOffset property value. Composed type representation for type {@link OffsetDateTime}
-         * @return a {@link OffsetDateTime}
-         */
-        @jakarta.annotation.Nullable
-        public OffsetDateTime getDateTimeOffset() {
-            return this.dateTimeOffset;
-        }
-        /**
-         * The deserialization information for the current model
-         * @return a {@link Map<String, java.util.function.Consumer<ParseNode>>}
-         */
-        @jakarta.annotation.Nonnull
-        public Map<String, java.util.function.Consumer<ParseNode>> getFieldDeserializers() {
-            if (this.getRegisterProvisionPostResponseTagBlockedAtMember1() != null) {
-                return ParseNodeHelper.mergeDeserializersForIntersectionWrapper(this.getRegisterProvisionPostResponseTagBlockedAtMember1());
-            }
-            return new HashMap<String, java.util.function.Consumer<ParseNode>>();
-        }
-        /**
-         * Gets the registerProvisionPostResponse_tag_blockedAtMember1 property value. Composed type representation for type {@link RegisterProvisionPostResponseTagBlockedAtMember1}
-         * @return a {@link RegisterProvisionPostResponseTagBlockedAtMember1}
-         */
-        @jakarta.annotation.Nullable
-        public RegisterProvisionPostResponseTagBlockedAtMember1 getRegisterProvisionPostResponseTagBlockedAtMember1() {
-            return this.registerProvisionPostResponseTagBlockedAtMember1;
-        }
-        /**
-         * Serializes information the current object
-         * @param writer Serialization writer to use to serialize this model
-         */
-        public void serialize(@jakarta.annotation.Nonnull final SerializationWriter writer) {
-            Objects.requireNonNull(writer);
-            if (this.getDateTimeOffset() != null) {
-                writer.writeOffsetDateTimeValue(null, this.getDateTimeOffset());
-            } else {
-                writer.writeObjectValue(null, this.getRegisterProvisionPostResponseTagBlockedAtMember1());
-            }
-        }
-        /**
-         * Sets the DateTimeOffset property value. Composed type representation for type {@link OffsetDateTime}
-         * @param value Value to set for the DateTimeOffset property.
-         */
-        public void setDateTimeOffset(@jakarta.annotation.Nullable final OffsetDateTime value) {
-            this.dateTimeOffset = value;
-        }
-        /**
-         * Sets the registerProvisionPostResponse_tag_blockedAtMember1 property value. Composed type representation for type {@link RegisterProvisionPostResponseTagBlockedAtMember1}
-         * @param value Value to set for the registerProvisionPostResponse_tag_blockedAtMember1 property.
-         */
-        public void setRegisterProvisionPostResponseTagBlockedAtMember1(@jakarta.annotation.Nullable final RegisterProvisionPostResponseTagBlockedAtMember1 value) {
-            this.registerProvisionPostResponseTagBlockedAtMember1 = value;
-        }
-    }
-    /**
-     * Composed type wrapper for classes {@link RegisterProvisionPostResponseTagCustomerIdMember1}, {@link String}
-     */
-    @jakarta.annotation.Generated("com.microsoft.kiota")
-    public static class RegisterProvisionPostResponseTagCustomerId implements ComposedTypeWrapper, Parsable {
-        /**
-         * Composed type representation for type {@link RegisterProvisionPostResponseTagCustomerIdMember1}
-         */
-        private RegisterProvisionPostResponseTagCustomerIdMember1 registerProvisionPostResponseTagCustomerIdMember1;
-        /**
-         * Composed type representation for type {@link String}
-         */
-        private String string;
-        /**
-         * Creates a new instance of the appropriate class based on discriminator value
-         * @param parseNode The parse node to use to read the discriminator value and create the object
-         * @return a {@link RegisterProvisionPostResponseTagCustomerId}
-         */
-        @jakarta.annotation.Nonnull
-        public static RegisterProvisionPostResponseTagCustomerId createFromDiscriminatorValue(@jakarta.annotation.Nonnull final ParseNode parseNode) {
-            Objects.requireNonNull(parseNode);
-            final RegisterProvisionPostResponseTagCustomerId result = new RegisterProvisionPostResponseTagCustomerId();
-            if (parseNode.getStringValue() != null) {
-                result.setString(parseNode.getStringValue());
-            } else {
-                result.setRegisterProvisionPostResponseTagCustomerIdMember1(new RegisterProvisionPostResponseTagCustomerIdMember1());
-            }
-            return result;
-        }
-        /**
-         * The deserialization information for the current model
-         * @return a {@link Map<String, java.util.function.Consumer<ParseNode>>}
-         */
-        @jakarta.annotation.Nonnull
-        public Map<String, java.util.function.Consumer<ParseNode>> getFieldDeserializers() {
-            if (this.getRegisterProvisionPostResponseTagCustomerIdMember1() != null) {
-                return ParseNodeHelper.mergeDeserializersForIntersectionWrapper(this.getRegisterProvisionPostResponseTagCustomerIdMember1());
-            }
-            return new HashMap<String, java.util.function.Consumer<ParseNode>>();
-        }
-        /**
-         * Gets the registerProvisionPostResponse_tag_customerIdMember1 property value. Composed type representation for type {@link RegisterProvisionPostResponseTagCustomerIdMember1}
-         * @return a {@link RegisterProvisionPostResponseTagCustomerIdMember1}
-         */
-        @jakarta.annotation.Nullable
-        public RegisterProvisionPostResponseTagCustomerIdMember1 getRegisterProvisionPostResponseTagCustomerIdMember1() {
-            return this.registerProvisionPostResponseTagCustomerIdMember1;
-        }
-        /**
-         * Gets the string property value. Composed type representation for type {@link String}
-         * @return a {@link String}
-         */
-        @jakarta.annotation.Nullable
-        public String getString() {
-            return this.string;
-        }
-        /**
-         * Serializes information the current object
-         * @param writer Serialization writer to use to serialize this model
-         */
-        public void serialize(@jakarta.annotation.Nonnull final SerializationWriter writer) {
-            Objects.requireNonNull(writer);
-            if (this.getString() != null) {
-                writer.writeStringValue(null, this.getString());
-            } else {
-                writer.writeObjectValue(null, this.getRegisterProvisionPostResponseTagCustomerIdMember1());
-            }
-        }
-        /**
-         * Sets the registerProvisionPostResponse_tag_customerIdMember1 property value. Composed type representation for type {@link RegisterProvisionPostResponseTagCustomerIdMember1}
-         * @param value Value to set for the registerProvisionPostResponse_tag_customerIdMember1 property.
-         */
-        public void setRegisterProvisionPostResponseTagCustomerIdMember1(@jakarta.annotation.Nullable final RegisterProvisionPostResponseTagCustomerIdMember1 value) {
-            this.registerProvisionPostResponseTagCustomerIdMember1 = value;
-        }
-        /**
-         * Sets the string property value. Composed type representation for type {@link String}
-         * @param value Value to set for the string property.
-         */
-        public void setString(@jakarta.annotation.Nullable final String value) {
-            this.string = value;
-        }
-    }
-    /**
-     * Composed type wrapper for classes {@link RegisterProvisionPostResponseTagDisplayNameMember1}, {@link String}
-     */
-    @jakarta.annotation.Generated("com.microsoft.kiota")
-    public static class RegisterProvisionPostResponseTagDisplayName implements ComposedTypeWrapper, Parsable {
-        /**
-         * Composed type representation for type {@link RegisterProvisionPostResponseTagDisplayNameMember1}
-         */
-        private RegisterProvisionPostResponseTagDisplayNameMember1 registerProvisionPostResponseTagDisplayNameMember1;
-        /**
-         * Composed type representation for type {@link String}
-         */
-        private String string;
-        /**
-         * Creates a new instance of the appropriate class based on discriminator value
-         * @param parseNode The parse node to use to read the discriminator value and create the object
-         * @return a {@link RegisterProvisionPostResponseTagDisplayName}
-         */
-        @jakarta.annotation.Nonnull
-        public static RegisterProvisionPostResponseTagDisplayName createFromDiscriminatorValue(@jakarta.annotation.Nonnull final ParseNode parseNode) {
-            Objects.requireNonNull(parseNode);
-            final RegisterProvisionPostResponseTagDisplayName result = new RegisterProvisionPostResponseTagDisplayName();
-            if (parseNode.getStringValue() != null) {
-                result.setString(parseNode.getStringValue());
-            } else {
-                result.setRegisterProvisionPostResponseTagDisplayNameMember1(new RegisterProvisionPostResponseTagDisplayNameMember1());
-            }
-            return result;
-        }
-        /**
-         * The deserialization information for the current model
-         * @return a {@link Map<String, java.util.function.Consumer<ParseNode>>}
-         */
-        @jakarta.annotation.Nonnull
-        public Map<String, java.util.function.Consumer<ParseNode>> getFieldDeserializers() {
-            if (this.getRegisterProvisionPostResponseTagDisplayNameMember1() != null) {
-                return ParseNodeHelper.mergeDeserializersForIntersectionWrapper(this.getRegisterProvisionPostResponseTagDisplayNameMember1());
-            }
-            return new HashMap<String, java.util.function.Consumer<ParseNode>>();
-        }
-        /**
-         * Gets the registerProvisionPostResponse_tag_displayNameMember1 property value. Composed type representation for type {@link RegisterProvisionPostResponseTagDisplayNameMember1}
-         * @return a {@link RegisterProvisionPostResponseTagDisplayNameMember1}
-         */
-        @jakarta.annotation.Nullable
-        public RegisterProvisionPostResponseTagDisplayNameMember1 getRegisterProvisionPostResponseTagDisplayNameMember1() {
-            return this.registerProvisionPostResponseTagDisplayNameMember1;
-        }
-        /**
-         * Gets the string property value. Composed type representation for type {@link String}
-         * @return a {@link String}
-         */
-        @jakarta.annotation.Nullable
-        public String getString() {
-            return this.string;
-        }
-        /**
-         * Serializes information the current object
-         * @param writer Serialization writer to use to serialize this model
-         */
-        public void serialize(@jakarta.annotation.Nonnull final SerializationWriter writer) {
-            Objects.requireNonNull(writer);
-            if (this.getString() != null) {
-                writer.writeStringValue(null, this.getString());
-            } else {
-                writer.writeObjectValue(null, this.getRegisterProvisionPostResponseTagDisplayNameMember1());
-            }
-        }
-        /**
-         * Sets the registerProvisionPostResponse_tag_displayNameMember1 property value. Composed type representation for type {@link RegisterProvisionPostResponseTagDisplayNameMember1}
-         * @param value Value to set for the registerProvisionPostResponse_tag_displayNameMember1 property.
-         */
-        public void setRegisterProvisionPostResponseTagDisplayNameMember1(@jakarta.annotation.Nullable final RegisterProvisionPostResponseTagDisplayNameMember1 value) {
-            this.registerProvisionPostResponseTagDisplayNameMember1 = value;
-        }
-        /**
-         * Sets the string property value. Composed type representation for type {@link String}
-         * @param value Value to set for the string property.
-         */
-        public void setString(@jakarta.annotation.Nullable final String value) {
-            this.string = value;
-        }
     }
 }

@@ -1,10 +1,8 @@
 package eu.tillor.sdk.generated.orgs.item.nfctags.registerprovision;
 
 import com.microsoft.kiota.serialization.AdditionalDataHolder;
-import com.microsoft.kiota.serialization.ComposedTypeWrapper;
 import com.microsoft.kiota.serialization.Parsable;
 import com.microsoft.kiota.serialization.ParseNode;
-import com.microsoft.kiota.serialization.ParseNodeHelper;
 import com.microsoft.kiota.serialization.SerializationWriter;
 import java.util.HashMap;
 import java.util.Map;
@@ -30,7 +28,7 @@ public class RegisterProvisionPostRequestBody implements AdditionalDataHolder, P
     /**
      * The ndefUrl property
      */
-    private RegisterProvisionPostRequestBodyNdefUrl ndefUrl;
+    private String ndefUrl;
     /**
      * The provisionOutcome property
      */
@@ -93,7 +91,7 @@ public class RegisterProvisionPostRequestBody implements AdditionalDataHolder, P
         deserializerMap.put("cardKeyHex", (n) -> { this.setCardKeyHex(n.getStringValue()); });
         deserializerMap.put("cardProtection", (n) -> { this.setCardProtection(n.getEnumValue(RegisterProvisionPostRequestBodyCardProtection::forValue)); });
         deserializerMap.put("installationId", (n) -> { this.setInstallationId(n.getStringValue()); });
-        deserializerMap.put("ndefUrl", (n) -> { this.setNdefUrl(n.getObjectValue(RegisterProvisionPostRequestBodyNdefUrl::createFromDiscriminatorValue)); });
+        deserializerMap.put("ndefUrl", (n) -> { this.setNdefUrl(n.getStringValue()); });
         deserializerMap.put("provisionOutcome", (n) -> { this.setProvisionOutcome(n.getEnumValue(RegisterProvisionPostRequestBodyProvisionOutcome::forValue)); });
         deserializerMap.put("provisionSource", (n) -> { this.setProvisionSource(n.getEnumValue(RegisterProvisionPostRequestBodyProvisionSource::forValue)); });
         deserializerMap.put("uid", (n) -> { this.setUid(n.getStringValue()); });
@@ -109,10 +107,10 @@ public class RegisterProvisionPostRequestBody implements AdditionalDataHolder, P
     }
     /**
      * Gets the ndefUrl property value. The ndefUrl property
-     * @return a {@link RegisterProvisionPostRequestBodyNdefUrl}
+     * @return a {@link String}
      */
     @jakarta.annotation.Nullable
-    public RegisterProvisionPostRequestBodyNdefUrl getNdefUrl() {
+    public String getNdefUrl() {
         return this.ndefUrl;
     }
     /**
@@ -148,7 +146,7 @@ public class RegisterProvisionPostRequestBody implements AdditionalDataHolder, P
         writer.writeStringValue("cardKeyHex", this.getCardKeyHex());
         writer.writeEnumValue("cardProtection", this.getCardProtection());
         writer.writeStringValue("installationId", this.getInstallationId());
-        writer.writeObjectValue("ndefUrl", this.getNdefUrl());
+        writer.writeStringValue("ndefUrl", this.getNdefUrl());
         writer.writeEnumValue("provisionOutcome", this.getProvisionOutcome());
         writer.writeEnumValue("provisionSource", this.getProvisionSource());
         writer.writeStringValue("uid", this.getUid());
@@ -186,7 +184,7 @@ public class RegisterProvisionPostRequestBody implements AdditionalDataHolder, P
      * Sets the ndefUrl property value. The ndefUrl property
      * @param value Value to set for the ndefUrl property.
      */
-    public void setNdefUrl(@jakarta.annotation.Nullable final RegisterProvisionPostRequestBodyNdefUrl value) {
+    public void setNdefUrl(@jakarta.annotation.Nullable final String value) {
         this.ndefUrl = value;
     }
     /**
@@ -209,88 +207,5 @@ public class RegisterProvisionPostRequestBody implements AdditionalDataHolder, P
      */
     public void setUid(@jakarta.annotation.Nullable final String value) {
         this.uid = value;
-    }
-    /**
-     * Composed type wrapper for classes {@link RegisterProvisionPostRequestBodyNdefUrlMember1}, {@link String}
-     */
-    @jakarta.annotation.Generated("com.microsoft.kiota")
-    public static class RegisterProvisionPostRequestBodyNdefUrl implements ComposedTypeWrapper, Parsable {
-        /**
-         * Composed type representation for type {@link RegisterProvisionPostRequestBodyNdefUrlMember1}
-         */
-        private RegisterProvisionPostRequestBodyNdefUrlMember1 registerProvisionPostRequestBodyNdefUrlMember1;
-        /**
-         * Composed type representation for type {@link String}
-         */
-        private String string;
-        /**
-         * Creates a new instance of the appropriate class based on discriminator value
-         * @param parseNode The parse node to use to read the discriminator value and create the object
-         * @return a {@link RegisterProvisionPostRequestBodyNdefUrl}
-         */
-        @jakarta.annotation.Nonnull
-        public static RegisterProvisionPostRequestBodyNdefUrl createFromDiscriminatorValue(@jakarta.annotation.Nonnull final ParseNode parseNode) {
-            Objects.requireNonNull(parseNode);
-            final RegisterProvisionPostRequestBodyNdefUrl result = new RegisterProvisionPostRequestBodyNdefUrl();
-            if (parseNode.getStringValue() != null) {
-                result.setString(parseNode.getStringValue());
-            } else {
-                result.setRegisterProvisionPostRequestBodyNdefUrlMember1(new RegisterProvisionPostRequestBodyNdefUrlMember1());
-            }
-            return result;
-        }
-        /**
-         * The deserialization information for the current model
-         * @return a {@link Map<String, java.util.function.Consumer<ParseNode>>}
-         */
-        @jakarta.annotation.Nonnull
-        public Map<String, java.util.function.Consumer<ParseNode>> getFieldDeserializers() {
-            if (this.getRegisterProvisionPostRequestBodyNdefUrlMember1() != null) {
-                return ParseNodeHelper.mergeDeserializersForIntersectionWrapper(this.getRegisterProvisionPostRequestBodyNdefUrlMember1());
-            }
-            return new HashMap<String, java.util.function.Consumer<ParseNode>>();
-        }
-        /**
-         * Gets the registerProvisionPostRequestBody_ndefUrlMember1 property value. Composed type representation for type {@link RegisterProvisionPostRequestBodyNdefUrlMember1}
-         * @return a {@link RegisterProvisionPostRequestBodyNdefUrlMember1}
-         */
-        @jakarta.annotation.Nullable
-        public RegisterProvisionPostRequestBodyNdefUrlMember1 getRegisterProvisionPostRequestBodyNdefUrlMember1() {
-            return this.registerProvisionPostRequestBodyNdefUrlMember1;
-        }
-        /**
-         * Gets the string property value. Composed type representation for type {@link String}
-         * @return a {@link String}
-         */
-        @jakarta.annotation.Nullable
-        public String getString() {
-            return this.string;
-        }
-        /**
-         * Serializes information the current object
-         * @param writer Serialization writer to use to serialize this model
-         */
-        public void serialize(@jakarta.annotation.Nonnull final SerializationWriter writer) {
-            Objects.requireNonNull(writer);
-            if (this.getString() != null) {
-                writer.writeStringValue(null, this.getString());
-            } else {
-                writer.writeObjectValue(null, this.getRegisterProvisionPostRequestBodyNdefUrlMember1());
-            }
-        }
-        /**
-         * Sets the registerProvisionPostRequestBody_ndefUrlMember1 property value. Composed type representation for type {@link RegisterProvisionPostRequestBodyNdefUrlMember1}
-         * @param value Value to set for the registerProvisionPostRequestBody_ndefUrlMember1 property.
-         */
-        public void setRegisterProvisionPostRequestBodyNdefUrlMember1(@jakarta.annotation.Nullable final RegisterProvisionPostRequestBodyNdefUrlMember1 value) {
-            this.registerProvisionPostRequestBodyNdefUrlMember1 = value;
-        }
-        /**
-         * Sets the string property value. Composed type representation for type {@link String}
-         * @param value Value to set for the string property.
-         */
-        public void setString(@jakarta.annotation.Nullable final String value) {
-            this.string = value;
-        }
     }
 }

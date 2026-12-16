@@ -321,7 +321,7 @@ public class ReservationWithRelationsPreferredTerrain implements AdditionalDataH
         this.updatedAt = value;
     }
     /**
-     * Composed type wrapper for classes {@link ReservationWithRelationsPreferredTerrainGeoJsonMember1}, {@link ReservationWithRelationsPreferredTerrainGeoJsonMember2}, {@link ReservationWithRelationsPreferredTerrainGeoJsonMember3}, {@link ReservationWithRelationsPreferredTerrainGeoJsonMember4}
+     * Composed type wrapper for classes {@link ReservationWithRelationsPreferredTerrainGeoJsonMember1}, {@link ReservationWithRelationsPreferredTerrainGeoJsonMember2}, {@link ReservationWithRelationsPreferredTerrainGeoJsonMember3}, {@link ReservationWithRelationsPreferredTerrainGeoJsonMember4}, {@link ReservationWithRelationsPreferredTerrainGeoJsonMember5}, {@link ReservationWithRelationsPreferredTerrainGeoJsonMember6}, {@link ReservationWithRelationsPreferredTerrainGeoJsonMember7}, {@link ReservationWithRelationsPreferredTerrainGeoJsonMember8}, {@link ReservationWithRelationsPreferredTerrainGeoJsonMember9}
      */
     @jakarta.annotation.Generated("com.microsoft.kiota")
     public static class ReservationWithRelationsPreferredTerrainGeoJson implements ComposedTypeWrapper, Parsable {
@@ -342,6 +342,26 @@ public class ReservationWithRelationsPreferredTerrain implements AdditionalDataH
          */
         private ReservationWithRelationsPreferredTerrainGeoJsonMember4 reservationWithRelationsPreferredTerrainGeoJsonMember4;
         /**
+         * Composed type representation for type {@link ReservationWithRelationsPreferredTerrainGeoJsonMember5}
+         */
+        private ReservationWithRelationsPreferredTerrainGeoJsonMember5 reservationWithRelationsPreferredTerrainGeoJsonMember5;
+        /**
+         * Composed type representation for type {@link ReservationWithRelationsPreferredTerrainGeoJsonMember6}
+         */
+        private ReservationWithRelationsPreferredTerrainGeoJsonMember6 reservationWithRelationsPreferredTerrainGeoJsonMember6;
+        /**
+         * Composed type representation for type {@link ReservationWithRelationsPreferredTerrainGeoJsonMember7}
+         */
+        private ReservationWithRelationsPreferredTerrainGeoJsonMember7 reservationWithRelationsPreferredTerrainGeoJsonMember7;
+        /**
+         * Composed type representation for type {@link ReservationWithRelationsPreferredTerrainGeoJsonMember8}
+         */
+        private ReservationWithRelationsPreferredTerrainGeoJsonMember8 reservationWithRelationsPreferredTerrainGeoJsonMember8;
+        /**
+         * Composed type representation for type {@link ReservationWithRelationsPreferredTerrainGeoJsonMember9}
+         */
+        private ReservationWithRelationsPreferredTerrainGeoJsonMember9 reservationWithRelationsPreferredTerrainGeoJsonMember9;
+        /**
          * Creates a new instance of the appropriate class based on discriminator value
          * @param parseNode The parse node to use to read the discriminator value and create the object
          * @return a {@link ReservationWithRelationsPreferredTerrainGeoJson}
@@ -354,6 +374,11 @@ public class ReservationWithRelationsPreferredTerrain implements AdditionalDataH
             result.setReservationWithRelationsPreferredTerrainGeoJsonMember2(new ReservationWithRelationsPreferredTerrainGeoJsonMember2());
             result.setReservationWithRelationsPreferredTerrainGeoJsonMember3(new ReservationWithRelationsPreferredTerrainGeoJsonMember3());
             result.setReservationWithRelationsPreferredTerrainGeoJsonMember4(new ReservationWithRelationsPreferredTerrainGeoJsonMember4());
+            result.setReservationWithRelationsPreferredTerrainGeoJsonMember5(new ReservationWithRelationsPreferredTerrainGeoJsonMember5());
+            result.setReservationWithRelationsPreferredTerrainGeoJsonMember6(new ReservationWithRelationsPreferredTerrainGeoJsonMember6());
+            result.setReservationWithRelationsPreferredTerrainGeoJsonMember7(new ReservationWithRelationsPreferredTerrainGeoJsonMember7());
+            result.setReservationWithRelationsPreferredTerrainGeoJsonMember8(new ReservationWithRelationsPreferredTerrainGeoJsonMember8());
+            result.setReservationWithRelationsPreferredTerrainGeoJsonMember9(new ReservationWithRelationsPreferredTerrainGeoJsonMember9());
             return result;
         }
         /**
@@ -362,8 +387,8 @@ public class ReservationWithRelationsPreferredTerrain implements AdditionalDataH
          */
         @jakarta.annotation.Nonnull
         public Map<String, java.util.function.Consumer<ParseNode>> getFieldDeserializers() {
-            if (this.getReservationWithRelationsPreferredTerrainGeoJsonMember1() != null || this.getReservationWithRelationsPreferredTerrainGeoJsonMember2() != null || this.getReservationWithRelationsPreferredTerrainGeoJsonMember3() != null || this.getReservationWithRelationsPreferredTerrainGeoJsonMember4() != null) {
-                return ParseNodeHelper.mergeDeserializersForIntersectionWrapper(this.getReservationWithRelationsPreferredTerrainGeoJsonMember1(), this.getReservationWithRelationsPreferredTerrainGeoJsonMember2(), this.getReservationWithRelationsPreferredTerrainGeoJsonMember3(), this.getReservationWithRelationsPreferredTerrainGeoJsonMember4());
+            if (this.getReservationWithRelationsPreferredTerrainGeoJsonMember1() != null || this.getReservationWithRelationsPreferredTerrainGeoJsonMember2() != null || this.getReservationWithRelationsPreferredTerrainGeoJsonMember3() != null || this.getReservationWithRelationsPreferredTerrainGeoJsonMember4() != null || this.getReservationWithRelationsPreferredTerrainGeoJsonMember5() != null || this.getReservationWithRelationsPreferredTerrainGeoJsonMember6() != null || this.getReservationWithRelationsPreferredTerrainGeoJsonMember7() != null || this.getReservationWithRelationsPreferredTerrainGeoJsonMember8() != null || this.getReservationWithRelationsPreferredTerrainGeoJsonMember9() != null) {
+                return ParseNodeHelper.mergeDeserializersForIntersectionWrapper(this.getReservationWithRelationsPreferredTerrainGeoJsonMember1(), this.getReservationWithRelationsPreferredTerrainGeoJsonMember2(), this.getReservationWithRelationsPreferredTerrainGeoJsonMember3(), this.getReservationWithRelationsPreferredTerrainGeoJsonMember4(), this.getReservationWithRelationsPreferredTerrainGeoJsonMember5(), this.getReservationWithRelationsPreferredTerrainGeoJsonMember6(), this.getReservationWithRelationsPreferredTerrainGeoJsonMember7(), this.getReservationWithRelationsPreferredTerrainGeoJsonMember8(), this.getReservationWithRelationsPreferredTerrainGeoJsonMember9());
             }
             return new HashMap<String, java.util.function.Consumer<ParseNode>>();
         }
@@ -400,12 +425,52 @@ public class ReservationWithRelationsPreferredTerrain implements AdditionalDataH
             return this.reservationWithRelationsPreferredTerrainGeoJsonMember4;
         }
         /**
+         * Gets the ReservationWithRelations_preferredTerrain_geoJsonMember5 property value. Composed type representation for type {@link ReservationWithRelationsPreferredTerrainGeoJsonMember5}
+         * @return a {@link ReservationWithRelationsPreferredTerrainGeoJsonMember5}
+         */
+        @jakarta.annotation.Nullable
+        public ReservationWithRelationsPreferredTerrainGeoJsonMember5 getReservationWithRelationsPreferredTerrainGeoJsonMember5() {
+            return this.reservationWithRelationsPreferredTerrainGeoJsonMember5;
+        }
+        /**
+         * Gets the ReservationWithRelations_preferredTerrain_geoJsonMember6 property value. Composed type representation for type {@link ReservationWithRelationsPreferredTerrainGeoJsonMember6}
+         * @return a {@link ReservationWithRelationsPreferredTerrainGeoJsonMember6}
+         */
+        @jakarta.annotation.Nullable
+        public ReservationWithRelationsPreferredTerrainGeoJsonMember6 getReservationWithRelationsPreferredTerrainGeoJsonMember6() {
+            return this.reservationWithRelationsPreferredTerrainGeoJsonMember6;
+        }
+        /**
+         * Gets the ReservationWithRelations_preferredTerrain_geoJsonMember7 property value. Composed type representation for type {@link ReservationWithRelationsPreferredTerrainGeoJsonMember7}
+         * @return a {@link ReservationWithRelationsPreferredTerrainGeoJsonMember7}
+         */
+        @jakarta.annotation.Nullable
+        public ReservationWithRelationsPreferredTerrainGeoJsonMember7 getReservationWithRelationsPreferredTerrainGeoJsonMember7() {
+            return this.reservationWithRelationsPreferredTerrainGeoJsonMember7;
+        }
+        /**
+         * Gets the ReservationWithRelations_preferredTerrain_geoJsonMember8 property value. Composed type representation for type {@link ReservationWithRelationsPreferredTerrainGeoJsonMember8}
+         * @return a {@link ReservationWithRelationsPreferredTerrainGeoJsonMember8}
+         */
+        @jakarta.annotation.Nullable
+        public ReservationWithRelationsPreferredTerrainGeoJsonMember8 getReservationWithRelationsPreferredTerrainGeoJsonMember8() {
+            return this.reservationWithRelationsPreferredTerrainGeoJsonMember8;
+        }
+        /**
+         * Gets the ReservationWithRelations_preferredTerrain_geoJsonMember9 property value. Composed type representation for type {@link ReservationWithRelationsPreferredTerrainGeoJsonMember9}
+         * @return a {@link ReservationWithRelationsPreferredTerrainGeoJsonMember9}
+         */
+        @jakarta.annotation.Nullable
+        public ReservationWithRelationsPreferredTerrainGeoJsonMember9 getReservationWithRelationsPreferredTerrainGeoJsonMember9() {
+            return this.reservationWithRelationsPreferredTerrainGeoJsonMember9;
+        }
+        /**
          * Serializes information the current object
          * @param writer Serialization writer to use to serialize this model
          */
         public void serialize(@jakarta.annotation.Nonnull final SerializationWriter writer) {
             Objects.requireNonNull(writer);
-            writer.writeObjectValue(null, this.getReservationWithRelationsPreferredTerrainGeoJsonMember1(), this.getReservationWithRelationsPreferredTerrainGeoJsonMember2(), this.getReservationWithRelationsPreferredTerrainGeoJsonMember3(), this.getReservationWithRelationsPreferredTerrainGeoJsonMember4());
+            writer.writeObjectValue(null, this.getReservationWithRelationsPreferredTerrainGeoJsonMember1(), this.getReservationWithRelationsPreferredTerrainGeoJsonMember2(), this.getReservationWithRelationsPreferredTerrainGeoJsonMember3(), this.getReservationWithRelationsPreferredTerrainGeoJsonMember4(), this.getReservationWithRelationsPreferredTerrainGeoJsonMember5(), this.getReservationWithRelationsPreferredTerrainGeoJsonMember6(), this.getReservationWithRelationsPreferredTerrainGeoJsonMember7(), this.getReservationWithRelationsPreferredTerrainGeoJsonMember8(), this.getReservationWithRelationsPreferredTerrainGeoJsonMember9());
         }
         /**
          * Sets the ReservationWithRelations_preferredTerrain_geoJsonMember1 property value. Composed type representation for type {@link ReservationWithRelationsPreferredTerrainGeoJsonMember1}
@@ -434,6 +499,41 @@ public class ReservationWithRelationsPreferredTerrain implements AdditionalDataH
          */
         public void setReservationWithRelationsPreferredTerrainGeoJsonMember4(@jakarta.annotation.Nullable final ReservationWithRelationsPreferredTerrainGeoJsonMember4 value) {
             this.reservationWithRelationsPreferredTerrainGeoJsonMember4 = value;
+        }
+        /**
+         * Sets the ReservationWithRelations_preferredTerrain_geoJsonMember5 property value. Composed type representation for type {@link ReservationWithRelationsPreferredTerrainGeoJsonMember5}
+         * @param value Value to set for the ReservationWithRelations_preferredTerrain_geoJsonMember5 property.
+         */
+        public void setReservationWithRelationsPreferredTerrainGeoJsonMember5(@jakarta.annotation.Nullable final ReservationWithRelationsPreferredTerrainGeoJsonMember5 value) {
+            this.reservationWithRelationsPreferredTerrainGeoJsonMember5 = value;
+        }
+        /**
+         * Sets the ReservationWithRelations_preferredTerrain_geoJsonMember6 property value. Composed type representation for type {@link ReservationWithRelationsPreferredTerrainGeoJsonMember6}
+         * @param value Value to set for the ReservationWithRelations_preferredTerrain_geoJsonMember6 property.
+         */
+        public void setReservationWithRelationsPreferredTerrainGeoJsonMember6(@jakarta.annotation.Nullable final ReservationWithRelationsPreferredTerrainGeoJsonMember6 value) {
+            this.reservationWithRelationsPreferredTerrainGeoJsonMember6 = value;
+        }
+        /**
+         * Sets the ReservationWithRelations_preferredTerrain_geoJsonMember7 property value. Composed type representation for type {@link ReservationWithRelationsPreferredTerrainGeoJsonMember7}
+         * @param value Value to set for the ReservationWithRelations_preferredTerrain_geoJsonMember7 property.
+         */
+        public void setReservationWithRelationsPreferredTerrainGeoJsonMember7(@jakarta.annotation.Nullable final ReservationWithRelationsPreferredTerrainGeoJsonMember7 value) {
+            this.reservationWithRelationsPreferredTerrainGeoJsonMember7 = value;
+        }
+        /**
+         * Sets the ReservationWithRelations_preferredTerrain_geoJsonMember8 property value. Composed type representation for type {@link ReservationWithRelationsPreferredTerrainGeoJsonMember8}
+         * @param value Value to set for the ReservationWithRelations_preferredTerrain_geoJsonMember8 property.
+         */
+        public void setReservationWithRelationsPreferredTerrainGeoJsonMember8(@jakarta.annotation.Nullable final ReservationWithRelationsPreferredTerrainGeoJsonMember8 value) {
+            this.reservationWithRelationsPreferredTerrainGeoJsonMember8 = value;
+        }
+        /**
+         * Sets the ReservationWithRelations_preferredTerrain_geoJsonMember9 property value. Composed type representation for type {@link ReservationWithRelationsPreferredTerrainGeoJsonMember9}
+         * @param value Value to set for the ReservationWithRelations_preferredTerrain_geoJsonMember9 property.
+         */
+        public void setReservationWithRelationsPreferredTerrainGeoJsonMember9(@jakarta.annotation.Nullable final ReservationWithRelationsPreferredTerrainGeoJsonMember9 value) {
+            this.reservationWithRelationsPreferredTerrainGeoJsonMember9 = value;
         }
     }
 }

@@ -1,10 +1,8 @@
 package eu.tillor.sdk.generated.orgs.item.customers.item.invoices.extendoccupationcreditsources;
 
 import com.microsoft.kiota.serialization.AdditionalDataHolder;
-import com.microsoft.kiota.serialization.ComposedTypeWrapper;
 import com.microsoft.kiota.serialization.Parsable;
 import com.microsoft.kiota.serialization.ParseNode;
-import com.microsoft.kiota.serialization.ParseNodeHelper;
 import com.microsoft.kiota.serialization.SerializationWriter;
 import java.time.OffsetDateTime;
 import java.util.HashMap;
@@ -39,7 +37,7 @@ public class ExtendOccupationCreditSources implements AdditionalDataHolder, Pars
     /**
      * The description property
      */
-    private ExtendOccupationCreditSourcesDescription description;
+    private String description;
     /**
      * The endDate property
      */
@@ -150,10 +148,10 @@ public class ExtendOccupationCreditSources implements AdditionalDataHolder, Pars
     }
     /**
      * Gets the description property value. The description property
-     * @return a {@link ExtendOccupationCreditSourcesDescription}
+     * @return a {@link String}
      */
     @jakarta.annotation.Nullable
-    public ExtendOccupationCreditSourcesDescription getDescription() {
+    public String getDescription() {
         return this.description;
     }
     /**
@@ -176,7 +174,7 @@ public class ExtendOccupationCreditSources implements AdditionalDataHolder, Pars
         deserializerMap.put("billingPeriod", (n) -> { this.setBillingPeriod(n.getObjectValue(ExtendOccupationCreditSourcesBillingPeriod::createFromDiscriminatorValue)); });
         deserializerMap.put("creditedAmountTotal", (n) -> { this.setCreditedAmountTotal(n.getDoubleValue()); });
         deserializerMap.put("creditedQuantity", (n) -> { this.setCreditedQuantity(n.getDoubleValue()); });
-        deserializerMap.put("description", (n) -> { this.setDescription(n.getObjectValue(ExtendOccupationCreditSourcesDescription::createFromDiscriminatorValue)); });
+        deserializerMap.put("description", (n) -> { this.setDescription(n.getStringValue()); });
         deserializerMap.put("endDate", (n) -> { this.setEndDate(n.getStringValue()); });
         deserializerMap.put("invoiceDate", (n) -> { this.setInvoiceDate(n.getOffsetDateTimeValue()); });
         deserializerMap.put("invoiceDisplayId", (n) -> { this.setInvoiceDisplayId(n.getStringValue()); });
@@ -281,7 +279,7 @@ public class ExtendOccupationCreditSources implements AdditionalDataHolder, Pars
         writer.writeObjectValue("billingPeriod", this.getBillingPeriod());
         writer.writeDoubleValue("creditedAmountTotal", this.getCreditedAmountTotal());
         writer.writeDoubleValue("creditedQuantity", this.getCreditedQuantity());
-        writer.writeObjectValue("description", this.getDescription());
+        writer.writeStringValue("description", this.getDescription());
         writer.writeStringValue("endDate", this.getEndDate());
         writer.writeOffsetDateTimeValue("invoiceDate", this.getInvoiceDate());
         writer.writeStringValue("invoiceDisplayId", this.getInvoiceDisplayId());
@@ -341,7 +339,7 @@ public class ExtendOccupationCreditSources implements AdditionalDataHolder, Pars
      * Sets the description property value. The description property
      * @param value Value to set for the description property.
      */
-    public void setDescription(@jakarta.annotation.Nullable final ExtendOccupationCreditSourcesDescription value) {
+    public void setDescription(@jakarta.annotation.Nullable final String value) {
         this.description = value;
     }
     /**
@@ -420,164 +418,5 @@ public class ExtendOccupationCreditSources implements AdditionalDataHolder, Pars
      */
     public void setTaxRegime(@jakarta.annotation.Nullable final ExtendOccupationCreditSourcesTaxRegime value) {
         this.taxRegime = value;
-    }
-    /**
-     * Composed type wrapper for classes {@link ExtendOccupationCreditSourcesBillingPeriodMember1}, {@link ExtendOccupationCreditSourcesBillingPeriodMember2}
-     */
-    @jakarta.annotation.Generated("com.microsoft.kiota")
-    public static class ExtendOccupationCreditSourcesBillingPeriod implements ComposedTypeWrapper, Parsable {
-        /**
-         * Composed type representation for type {@link ExtendOccupationCreditSourcesBillingPeriodMember1}
-         */
-        private ExtendOccupationCreditSourcesBillingPeriodMember1 extendOccupationCreditSourcesBillingPeriodMember1;
-        /**
-         * Composed type representation for type {@link ExtendOccupationCreditSourcesBillingPeriodMember2}
-         */
-        private ExtendOccupationCreditSourcesBillingPeriodMember2 extendOccupationCreditSourcesBillingPeriodMember2;
-        /**
-         * Creates a new instance of the appropriate class based on discriminator value
-         * @param parseNode The parse node to use to read the discriminator value and create the object
-         * @return a {@link ExtendOccupationCreditSourcesBillingPeriod}
-         */
-        @jakarta.annotation.Nonnull
-        public static ExtendOccupationCreditSourcesBillingPeriod createFromDiscriminatorValue(@jakarta.annotation.Nonnull final ParseNode parseNode) {
-            Objects.requireNonNull(parseNode);
-            final ExtendOccupationCreditSourcesBillingPeriod result = new ExtendOccupationCreditSourcesBillingPeriod();
-            result.setExtendOccupationCreditSourcesBillingPeriodMember1(new ExtendOccupationCreditSourcesBillingPeriodMember1());
-            result.setExtendOccupationCreditSourcesBillingPeriodMember2(new ExtendOccupationCreditSourcesBillingPeriodMember2());
-            return result;
-        }
-        /**
-         * Gets the extendOccupationCreditSources_billingPeriodMember1 property value. Composed type representation for type {@link ExtendOccupationCreditSourcesBillingPeriodMember1}
-         * @return a {@link ExtendOccupationCreditSourcesBillingPeriodMember1}
-         */
-        @jakarta.annotation.Nullable
-        public ExtendOccupationCreditSourcesBillingPeriodMember1 getExtendOccupationCreditSourcesBillingPeriodMember1() {
-            return this.extendOccupationCreditSourcesBillingPeriodMember1;
-        }
-        /**
-         * Gets the extendOccupationCreditSources_billingPeriodMember2 property value. Composed type representation for type {@link ExtendOccupationCreditSourcesBillingPeriodMember2}
-         * @return a {@link ExtendOccupationCreditSourcesBillingPeriodMember2}
-         */
-        @jakarta.annotation.Nullable
-        public ExtendOccupationCreditSourcesBillingPeriodMember2 getExtendOccupationCreditSourcesBillingPeriodMember2() {
-            return this.extendOccupationCreditSourcesBillingPeriodMember2;
-        }
-        /**
-         * The deserialization information for the current model
-         * @return a {@link Map<String, java.util.function.Consumer<ParseNode>>}
-         */
-        @jakarta.annotation.Nonnull
-        public Map<String, java.util.function.Consumer<ParseNode>> getFieldDeserializers() {
-            if (this.getExtendOccupationCreditSourcesBillingPeriodMember1() != null || this.getExtendOccupationCreditSourcesBillingPeriodMember2() != null) {
-                return ParseNodeHelper.mergeDeserializersForIntersectionWrapper(this.getExtendOccupationCreditSourcesBillingPeriodMember1(), this.getExtendOccupationCreditSourcesBillingPeriodMember2());
-            }
-            return new HashMap<String, java.util.function.Consumer<ParseNode>>();
-        }
-        /**
-         * Serializes information the current object
-         * @param writer Serialization writer to use to serialize this model
-         */
-        public void serialize(@jakarta.annotation.Nonnull final SerializationWriter writer) {
-            Objects.requireNonNull(writer);
-            writer.writeObjectValue(null, this.getExtendOccupationCreditSourcesBillingPeriodMember1(), this.getExtendOccupationCreditSourcesBillingPeriodMember2());
-        }
-        /**
-         * Sets the extendOccupationCreditSources_billingPeriodMember1 property value. Composed type representation for type {@link ExtendOccupationCreditSourcesBillingPeriodMember1}
-         * @param value Value to set for the extendOccupationCreditSources_billingPeriodMember1 property.
-         */
-        public void setExtendOccupationCreditSourcesBillingPeriodMember1(@jakarta.annotation.Nullable final ExtendOccupationCreditSourcesBillingPeriodMember1 value) {
-            this.extendOccupationCreditSourcesBillingPeriodMember1 = value;
-        }
-        /**
-         * Sets the extendOccupationCreditSources_billingPeriodMember2 property value. Composed type representation for type {@link ExtendOccupationCreditSourcesBillingPeriodMember2}
-         * @param value Value to set for the extendOccupationCreditSources_billingPeriodMember2 property.
-         */
-        public void setExtendOccupationCreditSourcesBillingPeriodMember2(@jakarta.annotation.Nullable final ExtendOccupationCreditSourcesBillingPeriodMember2 value) {
-            this.extendOccupationCreditSourcesBillingPeriodMember2 = value;
-        }
-    }
-    /**
-     * Composed type wrapper for classes {@link ExtendOccupationCreditSourcesDescriptionMember1}, {@link String}
-     */
-    @jakarta.annotation.Generated("com.microsoft.kiota")
-    public static class ExtendOccupationCreditSourcesDescription implements ComposedTypeWrapper, Parsable {
-        /**
-         * Composed type representation for type {@link ExtendOccupationCreditSourcesDescriptionMember1}
-         */
-        private ExtendOccupationCreditSourcesDescriptionMember1 extendOccupationCreditSourcesDescriptionMember1;
-        /**
-         * Composed type representation for type {@link String}
-         */
-        private String string;
-        /**
-         * Creates a new instance of the appropriate class based on discriminator value
-         * @param parseNode The parse node to use to read the discriminator value and create the object
-         * @return a {@link ExtendOccupationCreditSourcesDescription}
-         */
-        @jakarta.annotation.Nonnull
-        public static ExtendOccupationCreditSourcesDescription createFromDiscriminatorValue(@jakarta.annotation.Nonnull final ParseNode parseNode) {
-            Objects.requireNonNull(parseNode);
-            final ExtendOccupationCreditSourcesDescription result = new ExtendOccupationCreditSourcesDescription();
-            if (parseNode.getStringValue() != null) {
-                result.setString(parseNode.getStringValue());
-            } else {
-                result.setExtendOccupationCreditSourcesDescriptionMember1(new ExtendOccupationCreditSourcesDescriptionMember1());
-            }
-            return result;
-        }
-        /**
-         * Gets the extendOccupationCreditSources_descriptionMember1 property value. Composed type representation for type {@link ExtendOccupationCreditSourcesDescriptionMember1}
-         * @return a {@link ExtendOccupationCreditSourcesDescriptionMember1}
-         */
-        @jakarta.annotation.Nullable
-        public ExtendOccupationCreditSourcesDescriptionMember1 getExtendOccupationCreditSourcesDescriptionMember1() {
-            return this.extendOccupationCreditSourcesDescriptionMember1;
-        }
-        /**
-         * The deserialization information for the current model
-         * @return a {@link Map<String, java.util.function.Consumer<ParseNode>>}
-         */
-        @jakarta.annotation.Nonnull
-        public Map<String, java.util.function.Consumer<ParseNode>> getFieldDeserializers() {
-            if (this.getExtendOccupationCreditSourcesDescriptionMember1() != null) {
-                return ParseNodeHelper.mergeDeserializersForIntersectionWrapper(this.getExtendOccupationCreditSourcesDescriptionMember1());
-            }
-            return new HashMap<String, java.util.function.Consumer<ParseNode>>();
-        }
-        /**
-         * Gets the string property value. Composed type representation for type {@link String}
-         * @return a {@link String}
-         */
-        @jakarta.annotation.Nullable
-        public String getString() {
-            return this.string;
-        }
-        /**
-         * Serializes information the current object
-         * @param writer Serialization writer to use to serialize this model
-         */
-        public void serialize(@jakarta.annotation.Nonnull final SerializationWriter writer) {
-            Objects.requireNonNull(writer);
-            if (this.getString() != null) {
-                writer.writeStringValue(null, this.getString());
-            } else {
-                writer.writeObjectValue(null, this.getExtendOccupationCreditSourcesDescriptionMember1());
-            }
-        }
-        /**
-         * Sets the extendOccupationCreditSources_descriptionMember1 property value. Composed type representation for type {@link ExtendOccupationCreditSourcesDescriptionMember1}
-         * @param value Value to set for the extendOccupationCreditSources_descriptionMember1 property.
-         */
-        public void setExtendOccupationCreditSourcesDescriptionMember1(@jakarta.annotation.Nullable final ExtendOccupationCreditSourcesDescriptionMember1 value) {
-            this.extendOccupationCreditSourcesDescriptionMember1 = value;
-        }
-        /**
-         * Sets the string property value. Composed type representation for type {@link String}
-         * @param value Value to set for the string property.
-         */
-        public void setString(@jakarta.annotation.Nullable final String value) {
-            this.string = value;
-        }
     }
 }

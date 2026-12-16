@@ -1,10 +1,8 @@
 package eu.tillor.sdk.generated.models;
 
 import com.microsoft.kiota.serialization.AdditionalDataHolder;
-import com.microsoft.kiota.serialization.ComposedTypeWrapper;
 import com.microsoft.kiota.serialization.Parsable;
 import com.microsoft.kiota.serialization.ParseNode;
-import com.microsoft.kiota.serialization.ParseNodeHelper;
 import com.microsoft.kiota.serialization.SerializationWriter;
 import com.microsoft.kiota.serialization.UntypedNode;
 import java.time.OffsetDateTime;
@@ -613,81 +611,5 @@ public class PrintQueueJobWithRelationsTask implements AdditionalDataHolder, Par
      */
     public void setUpdatedAt(@jakarta.annotation.Nullable final OffsetDateTime value) {
         this.updatedAt = value;
-    }
-    /**
-     * Composed type wrapper for classes {@link PrintQueueJobWithRelationsTaskMetadataMember1}, {@link PrintQueueJobWithRelationsTaskMetadataMember2}
-     */
-    @jakarta.annotation.Generated("com.microsoft.kiota")
-    public static class PrintQueueJobWithRelationsTaskMetadata implements ComposedTypeWrapper, Parsable {
-        /**
-         * Composed type representation for type {@link PrintQueueJobWithRelationsTaskMetadataMember1}
-         */
-        private PrintQueueJobWithRelationsTaskMetadataMember1 printQueueJobWithRelationsTaskMetadataMember1;
-        /**
-         * Composed type representation for type {@link PrintQueueJobWithRelationsTaskMetadataMember2}
-         */
-        private PrintQueueJobWithRelationsTaskMetadataMember2 printQueueJobWithRelationsTaskMetadataMember2;
-        /**
-         * Creates a new instance of the appropriate class based on discriminator value
-         * @param parseNode The parse node to use to read the discriminator value and create the object
-         * @return a {@link PrintQueueJobWithRelationsTaskMetadata}
-         */
-        @jakarta.annotation.Nonnull
-        public static PrintQueueJobWithRelationsTaskMetadata createFromDiscriminatorValue(@jakarta.annotation.Nonnull final ParseNode parseNode) {
-            Objects.requireNonNull(parseNode);
-            final PrintQueueJobWithRelationsTaskMetadata result = new PrintQueueJobWithRelationsTaskMetadata();
-            result.setPrintQueueJobWithRelationsTaskMetadataMember1(new PrintQueueJobWithRelationsTaskMetadataMember1());
-            result.setPrintQueueJobWithRelationsTaskMetadataMember2(new PrintQueueJobWithRelationsTaskMetadataMember2());
-            return result;
-        }
-        /**
-         * The deserialization information for the current model
-         * @return a {@link Map<String, java.util.function.Consumer<ParseNode>>}
-         */
-        @jakarta.annotation.Nonnull
-        public Map<String, java.util.function.Consumer<ParseNode>> getFieldDeserializers() {
-            if (this.getPrintQueueJobWithRelationsTaskMetadataMember1() != null || this.getPrintQueueJobWithRelationsTaskMetadataMember2() != null) {
-                return ParseNodeHelper.mergeDeserializersForIntersectionWrapper(this.getPrintQueueJobWithRelationsTaskMetadataMember1(), this.getPrintQueueJobWithRelationsTaskMetadataMember2());
-            }
-            return new HashMap<String, java.util.function.Consumer<ParseNode>>();
-        }
-        /**
-         * Gets the PrintQueueJobWithRelations_task_metadataMember1 property value. Composed type representation for type {@link PrintQueueJobWithRelationsTaskMetadataMember1}
-         * @return a {@link PrintQueueJobWithRelationsTaskMetadataMember1}
-         */
-        @jakarta.annotation.Nullable
-        public PrintQueueJobWithRelationsTaskMetadataMember1 getPrintQueueJobWithRelationsTaskMetadataMember1() {
-            return this.printQueueJobWithRelationsTaskMetadataMember1;
-        }
-        /**
-         * Gets the PrintQueueJobWithRelations_task_metadataMember2 property value. Composed type representation for type {@link PrintQueueJobWithRelationsTaskMetadataMember2}
-         * @return a {@link PrintQueueJobWithRelationsTaskMetadataMember2}
-         */
-        @jakarta.annotation.Nullable
-        public PrintQueueJobWithRelationsTaskMetadataMember2 getPrintQueueJobWithRelationsTaskMetadataMember2() {
-            return this.printQueueJobWithRelationsTaskMetadataMember2;
-        }
-        /**
-         * Serializes information the current object
-         * @param writer Serialization writer to use to serialize this model
-         */
-        public void serialize(@jakarta.annotation.Nonnull final SerializationWriter writer) {
-            Objects.requireNonNull(writer);
-            writer.writeObjectValue(null, this.getPrintQueueJobWithRelationsTaskMetadataMember1(), this.getPrintQueueJobWithRelationsTaskMetadataMember2());
-        }
-        /**
-         * Sets the PrintQueueJobWithRelations_task_metadataMember1 property value. Composed type representation for type {@link PrintQueueJobWithRelationsTaskMetadataMember1}
-         * @param value Value to set for the PrintQueueJobWithRelations_task_metadataMember1 property.
-         */
-        public void setPrintQueueJobWithRelationsTaskMetadataMember1(@jakarta.annotation.Nullable final PrintQueueJobWithRelationsTaskMetadataMember1 value) {
-            this.printQueueJobWithRelationsTaskMetadataMember1 = value;
-        }
-        /**
-         * Sets the PrintQueueJobWithRelations_task_metadataMember2 property value. Composed type representation for type {@link PrintQueueJobWithRelationsTaskMetadataMember2}
-         * @param value Value to set for the PrintQueueJobWithRelations_task_metadataMember2 property.
-         */
-        public void setPrintQueueJobWithRelationsTaskMetadataMember2(@jakarta.annotation.Nullable final PrintQueueJobWithRelationsTaskMetadataMember2 value) {
-            this.printQueueJobWithRelationsTaskMetadataMember2 = value;
-        }
     }
 }

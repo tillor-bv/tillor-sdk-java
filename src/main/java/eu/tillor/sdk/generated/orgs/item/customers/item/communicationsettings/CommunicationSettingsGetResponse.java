@@ -1,10 +1,8 @@
 package eu.tillor.sdk.generated.orgs.item.customers.item.communicationsettings;
 
 import com.microsoft.kiota.serialization.AdditionalDataHolder;
-import com.microsoft.kiota.serialization.ComposedTypeWrapper;
 import com.microsoft.kiota.serialization.Parsable;
 import com.microsoft.kiota.serialization.ParseNode;
-import com.microsoft.kiota.serialization.ParseNodeHelper;
 import com.microsoft.kiota.serialization.SerializationWriter;
 import java.util.HashMap;
 import java.util.Map;
@@ -22,7 +20,7 @@ public class CommunicationSettingsGetResponse implements AdditionalDataHolder, P
     /**
      * Voys account number, internal extension, or phone number. Inbound calls from this customer&apos;s phone are routed here. Null disables static routing.
      */
-    private CommunicationSettingsGetResponseStaticCallDestination staticCallDestination;
+    private String staticCallDestination;
     /**
      * Instantiates a new {@link CommunicationSettingsGetResponse} and sets the default values.
      */
@@ -63,15 +61,15 @@ public class CommunicationSettingsGetResponse implements AdditionalDataHolder, P
     public Map<String, java.util.function.Consumer<ParseNode>> getFieldDeserializers() {
         final HashMap<String, java.util.function.Consumer<ParseNode>> deserializerMap = new HashMap<String, java.util.function.Consumer<ParseNode>>(2);
         deserializerMap.put("autoVoicemailCalls", (n) -> { this.setAutoVoicemailCalls(n.getBooleanValue()); });
-        deserializerMap.put("staticCallDestination", (n) -> { this.setStaticCallDestination(n.getObjectValue(CommunicationSettingsGetResponseStaticCallDestination::createFromDiscriminatorValue)); });
+        deserializerMap.put("staticCallDestination", (n) -> { this.setStaticCallDestination(n.getStringValue()); });
         return deserializerMap;
     }
     /**
      * Gets the staticCallDestination property value. Voys account number, internal extension, or phone number. Inbound calls from this customer&apos;s phone are routed here. Null disables static routing.
-     * @return a {@link CommunicationSettingsGetResponseStaticCallDestination}
+     * @return a {@link String}
      */
     @jakarta.annotation.Nullable
-    public CommunicationSettingsGetResponseStaticCallDestination getStaticCallDestination() {
+    public String getStaticCallDestination() {
         return this.staticCallDestination;
     }
     /**
@@ -81,7 +79,7 @@ public class CommunicationSettingsGetResponse implements AdditionalDataHolder, P
     public void serialize(@jakarta.annotation.Nonnull final SerializationWriter writer) {
         Objects.requireNonNull(writer);
         writer.writeBooleanValue("autoVoicemailCalls", this.getAutoVoicemailCalls());
-        writer.writeObjectValue("staticCallDestination", this.getStaticCallDestination());
+        writer.writeStringValue("staticCallDestination", this.getStaticCallDestination());
         writer.writeAdditionalData(eu.tillor.sdk.internal.Json.nodeValues(this.getAdditionalData()));
     }
     /**
@@ -102,90 +100,7 @@ public class CommunicationSettingsGetResponse implements AdditionalDataHolder, P
      * Sets the staticCallDestination property value. Voys account number, internal extension, or phone number. Inbound calls from this customer&apos;s phone are routed here. Null disables static routing.
      * @param value Value to set for the staticCallDestination property.
      */
-    public void setStaticCallDestination(@jakarta.annotation.Nullable final CommunicationSettingsGetResponseStaticCallDestination value) {
+    public void setStaticCallDestination(@jakarta.annotation.Nullable final String value) {
         this.staticCallDestination = value;
-    }
-    /**
-     * Composed type wrapper for classes {@link CommunicationSettingsGetResponseStaticCallDestinationMember1}, {@link String}
-     */
-    @jakarta.annotation.Generated("com.microsoft.kiota")
-    public static class CommunicationSettingsGetResponseStaticCallDestination implements ComposedTypeWrapper, Parsable {
-        /**
-         * Composed type representation for type {@link CommunicationSettingsGetResponseStaticCallDestinationMember1}
-         */
-        private CommunicationSettingsGetResponseStaticCallDestinationMember1 communicationSettingsGetResponseStaticCallDestinationMember1;
-        /**
-         * Composed type representation for type {@link String}
-         */
-        private String string;
-        /**
-         * Creates a new instance of the appropriate class based on discriminator value
-         * @param parseNode The parse node to use to read the discriminator value and create the object
-         * @return a {@link CommunicationSettingsGetResponseStaticCallDestination}
-         */
-        @jakarta.annotation.Nonnull
-        public static CommunicationSettingsGetResponseStaticCallDestination createFromDiscriminatorValue(@jakarta.annotation.Nonnull final ParseNode parseNode) {
-            Objects.requireNonNull(parseNode);
-            final CommunicationSettingsGetResponseStaticCallDestination result = new CommunicationSettingsGetResponseStaticCallDestination();
-            if (parseNode.getStringValue() != null) {
-                result.setString(parseNode.getStringValue());
-            } else {
-                result.setCommunicationSettingsGetResponseStaticCallDestinationMember1(new CommunicationSettingsGetResponseStaticCallDestinationMember1());
-            }
-            return result;
-        }
-        /**
-         * Gets the communicationSettingsGetResponse_staticCallDestinationMember1 property value. Composed type representation for type {@link CommunicationSettingsGetResponseStaticCallDestinationMember1}
-         * @return a {@link CommunicationSettingsGetResponseStaticCallDestinationMember1}
-         */
-        @jakarta.annotation.Nullable
-        public CommunicationSettingsGetResponseStaticCallDestinationMember1 getCommunicationSettingsGetResponseStaticCallDestinationMember1() {
-            return this.communicationSettingsGetResponseStaticCallDestinationMember1;
-        }
-        /**
-         * The deserialization information for the current model
-         * @return a {@link Map<String, java.util.function.Consumer<ParseNode>>}
-         */
-        @jakarta.annotation.Nonnull
-        public Map<String, java.util.function.Consumer<ParseNode>> getFieldDeserializers() {
-            if (this.getCommunicationSettingsGetResponseStaticCallDestinationMember1() != null) {
-                return ParseNodeHelper.mergeDeserializersForIntersectionWrapper(this.getCommunicationSettingsGetResponseStaticCallDestinationMember1());
-            }
-            return new HashMap<String, java.util.function.Consumer<ParseNode>>();
-        }
-        /**
-         * Gets the string property value. Composed type representation for type {@link String}
-         * @return a {@link String}
-         */
-        @jakarta.annotation.Nullable
-        public String getString() {
-            return this.string;
-        }
-        /**
-         * Serializes information the current object
-         * @param writer Serialization writer to use to serialize this model
-         */
-        public void serialize(@jakarta.annotation.Nonnull final SerializationWriter writer) {
-            Objects.requireNonNull(writer);
-            if (this.getString() != null) {
-                writer.writeStringValue(null, this.getString());
-            } else {
-                writer.writeObjectValue(null, this.getCommunicationSettingsGetResponseStaticCallDestinationMember1());
-            }
-        }
-        /**
-         * Sets the communicationSettingsGetResponse_staticCallDestinationMember1 property value. Composed type representation for type {@link CommunicationSettingsGetResponseStaticCallDestinationMember1}
-         * @param value Value to set for the communicationSettingsGetResponse_staticCallDestinationMember1 property.
-         */
-        public void setCommunicationSettingsGetResponseStaticCallDestinationMember1(@jakarta.annotation.Nullable final CommunicationSettingsGetResponseStaticCallDestinationMember1 value) {
-            this.communicationSettingsGetResponseStaticCallDestinationMember1 = value;
-        }
-        /**
-         * Sets the string property value. Composed type representation for type {@link String}
-         * @param value Value to set for the string property.
-         */
-        public void setString(@jakarta.annotation.Nullable final String value) {
-            this.string = value;
-        }
     }
 }

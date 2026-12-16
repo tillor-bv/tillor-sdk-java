@@ -1,10 +1,8 @@
 package eu.tillor.sdk.generated.models;
 
 import com.microsoft.kiota.serialization.AdditionalDataHolder;
-import com.microsoft.kiota.serialization.ComposedTypeWrapper;
 import com.microsoft.kiota.serialization.Parsable;
 import com.microsoft.kiota.serialization.ParseNode;
-import com.microsoft.kiota.serialization.ParseNodeHelper;
 import com.microsoft.kiota.serialization.SerializationWriter;
 import com.microsoft.kiota.serialization.UntypedNode;
 import java.time.OffsetDateTime;
@@ -358,81 +356,5 @@ public class Occupation implements AdditionalDataHolder, Parsable {
      */
     public void setUpdatedAt(@jakarta.annotation.Nullable final OffsetDateTime value) {
         this.updatedAt = value;
-    }
-    /**
-     * Composed type wrapper for classes {@link OccupationRentPeriodMember1}, {@link OccupationRentPeriodMember2}
-     */
-    @jakarta.annotation.Generated("com.microsoft.kiota")
-    public static class OccupationRentPeriod implements ComposedTypeWrapper, Parsable {
-        /**
-         * Composed type representation for type {@link OccupationRentPeriodMember1}
-         */
-        private OccupationRentPeriodMember1 occupationRentPeriodMember1;
-        /**
-         * Composed type representation for type {@link OccupationRentPeriodMember2}
-         */
-        private OccupationRentPeriodMember2 occupationRentPeriodMember2;
-        /**
-         * Creates a new instance of the appropriate class based on discriminator value
-         * @param parseNode The parse node to use to read the discriminator value and create the object
-         * @return a {@link OccupationRentPeriod}
-         */
-        @jakarta.annotation.Nonnull
-        public static OccupationRentPeriod createFromDiscriminatorValue(@jakarta.annotation.Nonnull final ParseNode parseNode) {
-            Objects.requireNonNull(parseNode);
-            final OccupationRentPeriod result = new OccupationRentPeriod();
-            result.setOccupationRentPeriodMember1(new OccupationRentPeriodMember1());
-            result.setOccupationRentPeriodMember2(new OccupationRentPeriodMember2());
-            return result;
-        }
-        /**
-         * The deserialization information for the current model
-         * @return a {@link Map<String, java.util.function.Consumer<ParseNode>>}
-         */
-        @jakarta.annotation.Nonnull
-        public Map<String, java.util.function.Consumer<ParseNode>> getFieldDeserializers() {
-            if (this.getOccupationRentPeriodMember1() != null || this.getOccupationRentPeriodMember2() != null) {
-                return ParseNodeHelper.mergeDeserializersForIntersectionWrapper(this.getOccupationRentPeriodMember1(), this.getOccupationRentPeriodMember2());
-            }
-            return new HashMap<String, java.util.function.Consumer<ParseNode>>();
-        }
-        /**
-         * Gets the Occupation_rentPeriodMember1 property value. Composed type representation for type {@link OccupationRentPeriodMember1}
-         * @return a {@link OccupationRentPeriodMember1}
-         */
-        @jakarta.annotation.Nullable
-        public OccupationRentPeriodMember1 getOccupationRentPeriodMember1() {
-            return this.occupationRentPeriodMember1;
-        }
-        /**
-         * Gets the Occupation_rentPeriodMember2 property value. Composed type representation for type {@link OccupationRentPeriodMember2}
-         * @return a {@link OccupationRentPeriodMember2}
-         */
-        @jakarta.annotation.Nullable
-        public OccupationRentPeriodMember2 getOccupationRentPeriodMember2() {
-            return this.occupationRentPeriodMember2;
-        }
-        /**
-         * Serializes information the current object
-         * @param writer Serialization writer to use to serialize this model
-         */
-        public void serialize(@jakarta.annotation.Nonnull final SerializationWriter writer) {
-            Objects.requireNonNull(writer);
-            writer.writeObjectValue(null, this.getOccupationRentPeriodMember1(), this.getOccupationRentPeriodMember2());
-        }
-        /**
-         * Sets the Occupation_rentPeriodMember1 property value. Composed type representation for type {@link OccupationRentPeriodMember1}
-         * @param value Value to set for the Occupation_rentPeriodMember1 property.
-         */
-        public void setOccupationRentPeriodMember1(@jakarta.annotation.Nullable final OccupationRentPeriodMember1 value) {
-            this.occupationRentPeriodMember1 = value;
-        }
-        /**
-         * Sets the Occupation_rentPeriodMember2 property value. Composed type representation for type {@link OccupationRentPeriodMember2}
-         * @param value Value to set for the Occupation_rentPeriodMember2 property.
-         */
-        public void setOccupationRentPeriodMember2(@jakarta.annotation.Nullable final OccupationRentPeriodMember2 value) {
-            this.occupationRentPeriodMember2 = value;
-        }
     }
 }

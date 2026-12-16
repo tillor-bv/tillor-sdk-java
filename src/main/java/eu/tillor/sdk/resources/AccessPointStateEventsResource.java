@@ -45,7 +45,7 @@ public final class AccessPointStateEventsResource {
          */
         public eu.tillor.sdk.Filter state;
         /**
-         * Accepts: {from, to} | null.
+         * Accepts: {from, to}.
          * Build it with {@link eu.tillor.sdk.Filter}.
          */
         public eu.tillor.sdk.Filter createdAt;

@@ -1,10 +1,8 @@
 package eu.tillor.sdk.generated.orgs.item.booking.accommodations.item;
 
 import com.microsoft.kiota.serialization.AdditionalDataHolder;
-import com.microsoft.kiota.serialization.ComposedTypeWrapper;
 import com.microsoft.kiota.serialization.Parsable;
 import com.microsoft.kiota.serialization.ParseNode;
-import com.microsoft.kiota.serialization.ParseNodeHelper;
 import com.microsoft.kiota.serialization.SerializationWriter;
 import java.util.HashMap;
 import java.util.Map;
@@ -22,7 +20,7 @@ public class AccommodationsPutRequestBody implements AdditionalDataHolder, Parsa
     /**
      * The basePricePerNight property
      */
-    private AccommodationsPutRequestBodyBasePricePerNight basePricePerNight;
+    private Double basePricePerNight;
     /**
      * The bookableOnline property
      */
@@ -38,11 +36,11 @@ public class AccommodationsPutRequestBody implements AdditionalDataHolder, Parsa
     /**
      * The maxNights property
      */
-    private AccommodationsPutRequestBodyMaxNights maxNights;
+    private Integer maxNights;
     /**
      * The maxPersons property
      */
-    private AccommodationsPutRequestBodyMaxPersons maxPersons;
+    private Integer maxPersons;
     /**
      * The minNights property
      */
@@ -62,7 +60,7 @@ public class AccommodationsPutRequestBody implements AdditionalDataHolder, Parsa
     /**
      * The publicDescription property
      */
-    private AccommodationsPutRequestBodyPublicDescription publicDescription;
+    private String publicDescription;
     /**
      * The sortOrder property
      */
@@ -105,10 +103,10 @@ public class AccommodationsPutRequestBody implements AdditionalDataHolder, Parsa
     }
     /**
      * Gets the basePricePerNight property value. The basePricePerNight property
-     * @return a {@link AccommodationsPutRequestBodyBasePricePerNight}
+     * @return a {@link Double}
      */
     @jakarta.annotation.Nullable
-    public AccommodationsPutRequestBodyBasePricePerNight getBasePricePerNight() {
+    public Double getBasePricePerNight() {
         return this.basePricePerNight;
     }
     /**
@@ -127,17 +125,17 @@ public class AccommodationsPutRequestBody implements AdditionalDataHolder, Parsa
     public Map<String, java.util.function.Consumer<ParseNode>> getFieldDeserializers() {
         final HashMap<String, java.util.function.Consumer<ParseNode>> deserializerMap = new HashMap<String, java.util.function.Consumer<ParseNode>>(14);
         deserializerMap.put("amenities", (n) -> { this.setAmenities(n.getCollectionOfPrimitiveValues(String.class)); });
-        deserializerMap.put("basePricePerNight", (n) -> { this.setBasePricePerNight(n.getObjectValue(AccommodationsPutRequestBodyBasePricePerNight::createFromDiscriminatorValue)); });
+        deserializerMap.put("basePricePerNight", (n) -> { this.setBasePricePerNight(n.getDoubleValue()); });
         deserializerMap.put("bookableOnline", (n) -> { this.setBookableOnline(n.getBooleanValue()); });
         deserializerMap.put("imageUrls", (n) -> { this.setImageUrls(n.getCollectionOfPrimitiveValues(String.class)); });
         deserializerMap.put("includedPersons", (n) -> { this.setIncludedPersons(n.getIntegerValue()); });
-        deserializerMap.put("maxNights", (n) -> { this.setMaxNights(n.getObjectValue(AccommodationsPutRequestBodyMaxNights::createFromDiscriminatorValue)); });
-        deserializerMap.put("maxPersons", (n) -> { this.setMaxPersons(n.getObjectValue(AccommodationsPutRequestBodyMaxPersons::createFromDiscriminatorValue)); });
+        deserializerMap.put("maxNights", (n) -> { this.setMaxNights(n.getIntegerValue()); });
+        deserializerMap.put("maxPersons", (n) -> { this.setMaxPersons(n.getIntegerValue()); });
         deserializerMap.put("minNights", (n) -> { this.setMinNights(n.getIntegerValue()); });
         deserializerMap.put("pricePerAdultPerNight", (n) -> { this.setPricePerAdultPerNight(n.getDoubleValue()); });
         deserializerMap.put("pricePerAnimalPerNight", (n) -> { this.setPricePerAnimalPerNight(n.getDoubleValue()); });
         deserializerMap.put("pricePerChildPerNight", (n) -> { this.setPricePerChildPerNight(n.getDoubleValue()); });
-        deserializerMap.put("publicDescription", (n) -> { this.setPublicDescription(n.getObjectValue(AccommodationsPutRequestBodyPublicDescription::createFromDiscriminatorValue)); });
+        deserializerMap.put("publicDescription", (n) -> { this.setPublicDescription(n.getStringValue()); });
         deserializerMap.put("sortOrder", (n) -> { this.setSortOrder(n.getIntegerValue()); });
         deserializerMap.put("taxPercentage", (n) -> { this.setTaxPercentage(n.getDoubleValue()); });
         return deserializerMap;
@@ -160,18 +158,18 @@ public class AccommodationsPutRequestBody implements AdditionalDataHolder, Parsa
     }
     /**
      * Gets the maxNights property value. The maxNights property
-     * @return a {@link AccommodationsPutRequestBodyMaxNights}
+     * @return a {@link Integer}
      */
     @jakarta.annotation.Nullable
-    public AccommodationsPutRequestBodyMaxNights getMaxNights() {
+    public Integer getMaxNights() {
         return this.maxNights;
     }
     /**
      * Gets the maxPersons property value. The maxPersons property
-     * @return a {@link AccommodationsPutRequestBodyMaxPersons}
+     * @return a {@link Integer}
      */
     @jakarta.annotation.Nullable
-    public AccommodationsPutRequestBodyMaxPersons getMaxPersons() {
+    public Integer getMaxPersons() {
         return this.maxPersons;
     }
     /**
@@ -208,10 +206,10 @@ public class AccommodationsPutRequestBody implements AdditionalDataHolder, Parsa
     }
     /**
      * Gets the publicDescription property value. The publicDescription property
-     * @return a {@link AccommodationsPutRequestBodyPublicDescription}
+     * @return a {@link String}
      */
     @jakarta.annotation.Nullable
-    public AccommodationsPutRequestBodyPublicDescription getPublicDescription() {
+    public String getPublicDescription() {
         return this.publicDescription;
     }
     /**
@@ -237,17 +235,17 @@ public class AccommodationsPutRequestBody implements AdditionalDataHolder, Parsa
     public void serialize(@jakarta.annotation.Nonnull final SerializationWriter writer) {
         Objects.requireNonNull(writer);
         writer.writeCollectionOfPrimitiveValues("amenities", this.getAmenities());
-        writer.writeObjectValue("basePricePerNight", this.getBasePricePerNight());
+        writer.writeDoubleValue("basePricePerNight", this.getBasePricePerNight());
         writer.writeBooleanValue("bookableOnline", this.getBookableOnline());
         writer.writeCollectionOfPrimitiveValues("imageUrls", this.getImageUrls());
         writer.writeIntegerValue("includedPersons", this.getIncludedPersons());
-        writer.writeObjectValue("maxNights", this.getMaxNights());
-        writer.writeObjectValue("maxPersons", this.getMaxPersons());
+        writer.writeIntegerValue("maxNights", this.getMaxNights());
+        writer.writeIntegerValue("maxPersons", this.getMaxPersons());
         writer.writeIntegerValue("minNights", this.getMinNights());
         writer.writeDoubleValue("pricePerAdultPerNight", this.getPricePerAdultPerNight());
         writer.writeDoubleValue("pricePerAnimalPerNight", this.getPricePerAnimalPerNight());
         writer.writeDoubleValue("pricePerChildPerNight", this.getPricePerChildPerNight());
-        writer.writeObjectValue("publicDescription", this.getPublicDescription());
+        writer.writeStringValue("publicDescription", this.getPublicDescription());
         writer.writeIntegerValue("sortOrder", this.getSortOrder());
         writer.writeDoubleValue("taxPercentage", this.getTaxPercentage());
         writer.writeAdditionalData(eu.tillor.sdk.internal.Json.nodeValues(this.getAdditionalData()));
@@ -270,7 +268,7 @@ public class AccommodationsPutRequestBody implements AdditionalDataHolder, Parsa
      * Sets the basePricePerNight property value. The basePricePerNight property
      * @param value Value to set for the basePricePerNight property.
      */
-    public void setBasePricePerNight(@jakarta.annotation.Nullable final AccommodationsPutRequestBodyBasePricePerNight value) {
+    public void setBasePricePerNight(@jakarta.annotation.Nullable final Double value) {
         this.basePricePerNight = value;
     }
     /**
@@ -298,14 +296,14 @@ public class AccommodationsPutRequestBody implements AdditionalDataHolder, Parsa
      * Sets the maxNights property value. The maxNights property
      * @param value Value to set for the maxNights property.
      */
-    public void setMaxNights(@jakarta.annotation.Nullable final AccommodationsPutRequestBodyMaxNights value) {
+    public void setMaxNights(@jakarta.annotation.Nullable final Integer value) {
         this.maxNights = value;
     }
     /**
      * Sets the maxPersons property value. The maxPersons property
      * @param value Value to set for the maxPersons property.
      */
-    public void setMaxPersons(@jakarta.annotation.Nullable final AccommodationsPutRequestBodyMaxPersons value) {
+    public void setMaxPersons(@jakarta.annotation.Nullable final Integer value) {
         this.maxPersons = value;
     }
     /**
@@ -340,7 +338,7 @@ public class AccommodationsPutRequestBody implements AdditionalDataHolder, Parsa
      * Sets the publicDescription property value. The publicDescription property
      * @param value Value to set for the publicDescription property.
      */
-    public void setPublicDescription(@jakarta.annotation.Nullable final AccommodationsPutRequestBodyPublicDescription value) {
+    public void setPublicDescription(@jakarta.annotation.Nullable final String value) {
         this.publicDescription = value;
     }
     /**
@@ -356,337 +354,5 @@ public class AccommodationsPutRequestBody implements AdditionalDataHolder, Parsa
      */
     public void setTaxPercentage(@jakarta.annotation.Nullable final Double value) {
         this.taxPercentage = value;
-    }
-    /**
-     * Composed type wrapper for classes {@link AccommodationsPutRequestBodyBasePricePerNightMember1}, {@link Double}
-     */
-    @jakarta.annotation.Generated("com.microsoft.kiota")
-    public static class AccommodationsPutRequestBodyBasePricePerNight implements ComposedTypeWrapper, Parsable {
-        /**
-         * Composed type representation for type {@link AccommodationsPutRequestBodyBasePricePerNightMember1}
-         */
-        private AccommodationsPutRequestBodyBasePricePerNightMember1 accommodationsPutRequestBodyBasePricePerNightMember1;
-        /**
-         * Composed type representation for type {@link Double}
-         */
-        private Double doubleEscaped;
-        /**
-         * Creates a new instance of the appropriate class based on discriminator value
-         * @param parseNode The parse node to use to read the discriminator value and create the object
-         * @return a {@link AccommodationsPutRequestBodyBasePricePerNight}
-         */
-        @jakarta.annotation.Nonnull
-        public static AccommodationsPutRequestBodyBasePricePerNight createFromDiscriminatorValue(@jakarta.annotation.Nonnull final ParseNode parseNode) {
-            Objects.requireNonNull(parseNode);
-            final AccommodationsPutRequestBodyBasePricePerNight result = new AccommodationsPutRequestBodyBasePricePerNight();
-            if (parseNode.getDoubleValue() != null) {
-                result.setDouble(parseNode.getDoubleValue());
-            } else {
-                result.setAccommodationsPutRequestBodyBasePricePerNightMember1(new AccommodationsPutRequestBodyBasePricePerNightMember1());
-            }
-            return result;
-        }
-        /**
-         * Gets the AccommodationsPutRequestBody_basePricePerNightMember1 property value. Composed type representation for type {@link AccommodationsPutRequestBodyBasePricePerNightMember1}
-         * @return a {@link AccommodationsPutRequestBodyBasePricePerNightMember1}
-         */
-        @jakarta.annotation.Nullable
-        public AccommodationsPutRequestBodyBasePricePerNightMember1 getAccommodationsPutRequestBodyBasePricePerNightMember1() {
-            return this.accommodationsPutRequestBodyBasePricePerNightMember1;
-        }
-        /**
-         * Gets the double property value. Composed type representation for type {@link Double}
-         * @return a {@link Double}
-         */
-        @jakarta.annotation.Nullable
-        public Double getDouble() {
-            return this.doubleEscaped;
-        }
-        /**
-         * The deserialization information for the current model
-         * @return a {@link Map<String, java.util.function.Consumer<ParseNode>>}
-         */
-        @jakarta.annotation.Nonnull
-        public Map<String, java.util.function.Consumer<ParseNode>> getFieldDeserializers() {
-            if (this.getAccommodationsPutRequestBodyBasePricePerNightMember1() != null) {
-                return ParseNodeHelper.mergeDeserializersForIntersectionWrapper(this.getAccommodationsPutRequestBodyBasePricePerNightMember1());
-            }
-            return new HashMap<String, java.util.function.Consumer<ParseNode>>();
-        }
-        /**
-         * Serializes information the current object
-         * @param writer Serialization writer to use to serialize this model
-         */
-        public void serialize(@jakarta.annotation.Nonnull final SerializationWriter writer) {
-            Objects.requireNonNull(writer);
-            if (this.getDouble() != null) {
-                writer.writeDoubleValue(null, this.getDouble());
-            } else {
-                writer.writeObjectValue(null, this.getAccommodationsPutRequestBodyBasePricePerNightMember1());
-            }
-        }
-        /**
-         * Sets the AccommodationsPutRequestBody_basePricePerNightMember1 property value. Composed type representation for type {@link AccommodationsPutRequestBodyBasePricePerNightMember1}
-         * @param value Value to set for the AccommodationsPutRequestBody_basePricePerNightMember1 property.
-         */
-        public void setAccommodationsPutRequestBodyBasePricePerNightMember1(@jakarta.annotation.Nullable final AccommodationsPutRequestBodyBasePricePerNightMember1 value) {
-            this.accommodationsPutRequestBodyBasePricePerNightMember1 = value;
-        }
-        /**
-         * Sets the double property value. Composed type representation for type {@link Double}
-         * @param value Value to set for the double property.
-         */
-        public void setDouble(@jakarta.annotation.Nullable final Double value) {
-            this.doubleEscaped = value;
-        }
-    }
-    /**
-     * Composed type wrapper for classes {@link AccommodationsPutRequestBodyMaxNightsMember1}, {@link Integer}
-     */
-    @jakarta.annotation.Generated("com.microsoft.kiota")
-    public static class AccommodationsPutRequestBodyMaxNights implements ComposedTypeWrapper, Parsable {
-        /**
-         * Composed type representation for type {@link AccommodationsPutRequestBodyMaxNightsMember1}
-         */
-        private AccommodationsPutRequestBodyMaxNightsMember1 accommodationsPutRequestBodyMaxNightsMember1;
-        /**
-         * Composed type representation for type {@link Integer}
-         */
-        private Integer integer;
-        /**
-         * Creates a new instance of the appropriate class based on discriminator value
-         * @param parseNode The parse node to use to read the discriminator value and create the object
-         * @return a {@link AccommodationsPutRequestBodyMaxNights}
-         */
-        @jakarta.annotation.Nonnull
-        public static AccommodationsPutRequestBodyMaxNights createFromDiscriminatorValue(@jakarta.annotation.Nonnull final ParseNode parseNode) {
-            Objects.requireNonNull(parseNode);
-            final AccommodationsPutRequestBodyMaxNights result = new AccommodationsPutRequestBodyMaxNights();
-            if (parseNode.getIntegerValue() != null) {
-                result.setInteger(parseNode.getIntegerValue());
-            } else {
-                result.setAccommodationsPutRequestBodyMaxNightsMember1(new AccommodationsPutRequestBodyMaxNightsMember1());
-            }
-            return result;
-        }
-        /**
-         * Gets the AccommodationsPutRequestBody_maxNightsMember1 property value. Composed type representation for type {@link AccommodationsPutRequestBodyMaxNightsMember1}
-         * @return a {@link AccommodationsPutRequestBodyMaxNightsMember1}
-         */
-        @jakarta.annotation.Nullable
-        public AccommodationsPutRequestBodyMaxNightsMember1 getAccommodationsPutRequestBodyMaxNightsMember1() {
-            return this.accommodationsPutRequestBodyMaxNightsMember1;
-        }
-        /**
-         * The deserialization information for the current model
-         * @return a {@link Map<String, java.util.function.Consumer<ParseNode>>}
-         */
-        @jakarta.annotation.Nonnull
-        public Map<String, java.util.function.Consumer<ParseNode>> getFieldDeserializers() {
-            if (this.getAccommodationsPutRequestBodyMaxNightsMember1() != null) {
-                return ParseNodeHelper.mergeDeserializersForIntersectionWrapper(this.getAccommodationsPutRequestBodyMaxNightsMember1());
-            }
-            return new HashMap<String, java.util.function.Consumer<ParseNode>>();
-        }
-        /**
-         * Gets the integer property value. Composed type representation for type {@link Integer}
-         * @return a {@link Integer}
-         */
-        @jakarta.annotation.Nullable
-        public Integer getInteger() {
-            return this.integer;
-        }
-        /**
-         * Serializes information the current object
-         * @param writer Serialization writer to use to serialize this model
-         */
-        public void serialize(@jakarta.annotation.Nonnull final SerializationWriter writer) {
-            Objects.requireNonNull(writer);
-            if (this.getInteger() != null) {
-                writer.writeIntegerValue(null, this.getInteger());
-            } else {
-                writer.writeObjectValue(null, this.getAccommodationsPutRequestBodyMaxNightsMember1());
-            }
-        }
-        /**
-         * Sets the AccommodationsPutRequestBody_maxNightsMember1 property value. Composed type representation for type {@link AccommodationsPutRequestBodyMaxNightsMember1}
-         * @param value Value to set for the AccommodationsPutRequestBody_maxNightsMember1 property.
-         */
-        public void setAccommodationsPutRequestBodyMaxNightsMember1(@jakarta.annotation.Nullable final AccommodationsPutRequestBodyMaxNightsMember1 value) {
-            this.accommodationsPutRequestBodyMaxNightsMember1 = value;
-        }
-        /**
-         * Sets the integer property value. Composed type representation for type {@link Integer}
-         * @param value Value to set for the integer property.
-         */
-        public void setInteger(@jakarta.annotation.Nullable final Integer value) {
-            this.integer = value;
-        }
-    }
-    /**
-     * Composed type wrapper for classes {@link AccommodationsPutRequestBodyMaxPersonsMember1}, {@link Integer}
-     */
-    @jakarta.annotation.Generated("com.microsoft.kiota")
-    public static class AccommodationsPutRequestBodyMaxPersons implements ComposedTypeWrapper, Parsable {
-        /**
-         * Composed type representation for type {@link AccommodationsPutRequestBodyMaxPersonsMember1}
-         */
-        private AccommodationsPutRequestBodyMaxPersonsMember1 accommodationsPutRequestBodyMaxPersonsMember1;
-        /**
-         * Composed type representation for type {@link Integer}
-         */
-        private Integer integer;
-        /**
-         * Creates a new instance of the appropriate class based on discriminator value
-         * @param parseNode The parse node to use to read the discriminator value and create the object
-         * @return a {@link AccommodationsPutRequestBodyMaxPersons}
-         */
-        @jakarta.annotation.Nonnull
-        public static AccommodationsPutRequestBodyMaxPersons createFromDiscriminatorValue(@jakarta.annotation.Nonnull final ParseNode parseNode) {
-            Objects.requireNonNull(parseNode);
-            final AccommodationsPutRequestBodyMaxPersons result = new AccommodationsPutRequestBodyMaxPersons();
-            if (parseNode.getIntegerValue() != null) {
-                result.setInteger(parseNode.getIntegerValue());
-            } else {
-                result.setAccommodationsPutRequestBodyMaxPersonsMember1(new AccommodationsPutRequestBodyMaxPersonsMember1());
-            }
-            return result;
-        }
-        /**
-         * Gets the AccommodationsPutRequestBody_maxPersonsMember1 property value. Composed type representation for type {@link AccommodationsPutRequestBodyMaxPersonsMember1}
-         * @return a {@link AccommodationsPutRequestBodyMaxPersonsMember1}
-         */
-        @jakarta.annotation.Nullable
-        public AccommodationsPutRequestBodyMaxPersonsMember1 getAccommodationsPutRequestBodyMaxPersonsMember1() {
-            return this.accommodationsPutRequestBodyMaxPersonsMember1;
-        }
-        /**
-         * The deserialization information for the current model
-         * @return a {@link Map<String, java.util.function.Consumer<ParseNode>>}
-         */
-        @jakarta.annotation.Nonnull
-        public Map<String, java.util.function.Consumer<ParseNode>> getFieldDeserializers() {
-            if (this.getAccommodationsPutRequestBodyMaxPersonsMember1() != null) {
-                return ParseNodeHelper.mergeDeserializersForIntersectionWrapper(this.getAccommodationsPutRequestBodyMaxPersonsMember1());
-            }
-            return new HashMap<String, java.util.function.Consumer<ParseNode>>();
-        }
-        /**
-         * Gets the integer property value. Composed type representation for type {@link Integer}
-         * @return a {@link Integer}
-         */
-        @jakarta.annotation.Nullable
-        public Integer getInteger() {
-            return this.integer;
-        }
-        /**
-         * Serializes information the current object
-         * @param writer Serialization writer to use to serialize this model
-         */
-        public void serialize(@jakarta.annotation.Nonnull final SerializationWriter writer) {
-            Objects.requireNonNull(writer);
-            if (this.getInteger() != null) {
-                writer.writeIntegerValue(null, this.getInteger());
-            } else {
-                writer.writeObjectValue(null, this.getAccommodationsPutRequestBodyMaxPersonsMember1());
-            }
-        }
-        /**
-         * Sets the AccommodationsPutRequestBody_maxPersonsMember1 property value. Composed type representation for type {@link AccommodationsPutRequestBodyMaxPersonsMember1}
-         * @param value Value to set for the AccommodationsPutRequestBody_maxPersonsMember1 property.
-         */
-        public void setAccommodationsPutRequestBodyMaxPersonsMember1(@jakarta.annotation.Nullable final AccommodationsPutRequestBodyMaxPersonsMember1 value) {
-            this.accommodationsPutRequestBodyMaxPersonsMember1 = value;
-        }
-        /**
-         * Sets the integer property value. Composed type representation for type {@link Integer}
-         * @param value Value to set for the integer property.
-         */
-        public void setInteger(@jakarta.annotation.Nullable final Integer value) {
-            this.integer = value;
-        }
-    }
-    /**
-     * Composed type wrapper for classes {@link AccommodationsPutRequestBodyPublicDescriptionMember1}, {@link String}
-     */
-    @jakarta.annotation.Generated("com.microsoft.kiota")
-    public static class AccommodationsPutRequestBodyPublicDescription implements ComposedTypeWrapper, Parsable {
-        /**
-         * Composed type representation for type {@link AccommodationsPutRequestBodyPublicDescriptionMember1}
-         */
-        private AccommodationsPutRequestBodyPublicDescriptionMember1 accommodationsPutRequestBodyPublicDescriptionMember1;
-        /**
-         * Composed type representation for type {@link String}
-         */
-        private String string;
-        /**
-         * Creates a new instance of the appropriate class based on discriminator value
-         * @param parseNode The parse node to use to read the discriminator value and create the object
-         * @return a {@link AccommodationsPutRequestBodyPublicDescription}
-         */
-        @jakarta.annotation.Nonnull
-        public static AccommodationsPutRequestBodyPublicDescription createFromDiscriminatorValue(@jakarta.annotation.Nonnull final ParseNode parseNode) {
-            Objects.requireNonNull(parseNode);
-            final AccommodationsPutRequestBodyPublicDescription result = new AccommodationsPutRequestBodyPublicDescription();
-            if (parseNode.getStringValue() != null) {
-                result.setString(parseNode.getStringValue());
-            } else {
-                result.setAccommodationsPutRequestBodyPublicDescriptionMember1(new AccommodationsPutRequestBodyPublicDescriptionMember1());
-            }
-            return result;
-        }
-        /**
-         * Gets the AccommodationsPutRequestBody_publicDescriptionMember1 property value. Composed type representation for type {@link AccommodationsPutRequestBodyPublicDescriptionMember1}
-         * @return a {@link AccommodationsPutRequestBodyPublicDescriptionMember1}
-         */
-        @jakarta.annotation.Nullable
-        public AccommodationsPutRequestBodyPublicDescriptionMember1 getAccommodationsPutRequestBodyPublicDescriptionMember1() {
-            return this.accommodationsPutRequestBodyPublicDescriptionMember1;
-        }
-        /**
-         * The deserialization information for the current model
-         * @return a {@link Map<String, java.util.function.Consumer<ParseNode>>}
-         */
-        @jakarta.annotation.Nonnull
-        public Map<String, java.util.function.Consumer<ParseNode>> getFieldDeserializers() {
-            if (this.getAccommodationsPutRequestBodyPublicDescriptionMember1() != null) {
-                return ParseNodeHelper.mergeDeserializersForIntersectionWrapper(this.getAccommodationsPutRequestBodyPublicDescriptionMember1());
-            }
-            return new HashMap<String, java.util.function.Consumer<ParseNode>>();
-        }
-        /**
-         * Gets the string property value. Composed type representation for type {@link String}
-         * @return a {@link String}
-         */
-        @jakarta.annotation.Nullable
-        public String getString() {
-            return this.string;
-        }
-        /**
-         * Serializes information the current object
-         * @param writer Serialization writer to use to serialize this model
-         */
-        public void serialize(@jakarta.annotation.Nonnull final SerializationWriter writer) {
-            Objects.requireNonNull(writer);
-            if (this.getString() != null) {
-                writer.writeStringValue(null, this.getString());
-            } else {
-                writer.writeObjectValue(null, this.getAccommodationsPutRequestBodyPublicDescriptionMember1());
-            }
-        }
-        /**
-         * Sets the AccommodationsPutRequestBody_publicDescriptionMember1 property value. Composed type representation for type {@link AccommodationsPutRequestBodyPublicDescriptionMember1}
-         * @param value Value to set for the AccommodationsPutRequestBody_publicDescriptionMember1 property.
-         */
-        public void setAccommodationsPutRequestBodyPublicDescriptionMember1(@jakarta.annotation.Nullable final AccommodationsPutRequestBodyPublicDescriptionMember1 value) {
-            this.accommodationsPutRequestBodyPublicDescriptionMember1 = value;
-        }
-        /**
-         * Sets the string property value. Composed type representation for type {@link String}
-         * @param value Value to set for the string property.
-         */
-        public void setString(@jakarta.annotation.Nullable final String value) {
-            this.string = value;
-        }
     }
 }

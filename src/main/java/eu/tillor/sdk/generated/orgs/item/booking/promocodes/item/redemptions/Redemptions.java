@@ -1,10 +1,8 @@
 package eu.tillor.sdk.generated.orgs.item.booking.promocodes.item.redemptions;
 
 import com.microsoft.kiota.serialization.AdditionalDataHolder;
-import com.microsoft.kiota.serialization.ComposedTypeWrapper;
 import com.microsoft.kiota.serialization.Parsable;
 import com.microsoft.kiota.serialization.ParseNode;
-import com.microsoft.kiota.serialization.ParseNodeHelper;
 import com.microsoft.kiota.serialization.SerializationWriter;
 import java.time.OffsetDateTime;
 import java.util.HashMap;
@@ -19,7 +17,7 @@ public class Redemptions implements AdditionalDataHolder, Parsable {
     /**
      * The bookingReference property
      */
-    private RedemptionsBookingReference bookingReference;
+    private String bookingReference;
     /**
      * The checkIn property
      */
@@ -82,10 +80,10 @@ public class Redemptions implements AdditionalDataHolder, Parsable {
     }
     /**
      * Gets the bookingReference property value. The bookingReference property
-     * @return a {@link RedemptionsBookingReference}
+     * @return a {@link String}
      */
     @jakarta.annotation.Nullable
-    public RedemptionsBookingReference getBookingReference() {
+    public String getBookingReference() {
         return this.bookingReference;
     }
     /**
@@ -135,7 +133,7 @@ public class Redemptions implements AdditionalDataHolder, Parsable {
     @jakarta.annotation.Nonnull
     public Map<String, java.util.function.Consumer<ParseNode>> getFieldDeserializers() {
         final HashMap<String, java.util.function.Consumer<ParseNode>> deserializerMap = new HashMap<String, java.util.function.Consumer<ParseNode>>(10);
-        deserializerMap.put("bookingReference", (n) -> { this.setBookingReference(n.getObjectValue(RedemptionsBookingReference::createFromDiscriminatorValue)); });
+        deserializerMap.put("bookingReference", (n) -> { this.setBookingReference(n.getStringValue()); });
         deserializerMap.put("checkIn", (n) -> { this.setCheckIn(n.getStringValue()); });
         deserializerMap.put("createdAt", (n) -> { this.setCreatedAt(n.getOffsetDateTimeValue()); });
         deserializerMap.put("customerId", (n) -> { this.setCustomerId(n.getStringValue()); });
@@ -185,7 +183,7 @@ public class Redemptions implements AdditionalDataHolder, Parsable {
      */
     public void serialize(@jakarta.annotation.Nonnull final SerializationWriter writer) {
         Objects.requireNonNull(writer);
-        writer.writeObjectValue("bookingReference", this.getBookingReference());
+        writer.writeStringValue("bookingReference", this.getBookingReference());
         writer.writeStringValue("checkIn", this.getCheckIn());
         writer.writeOffsetDateTimeValue("createdAt", this.getCreatedAt());
         writer.writeStringValue("customerId", this.getCustomerId());
@@ -208,7 +206,7 @@ public class Redemptions implements AdditionalDataHolder, Parsable {
      * Sets the bookingReference property value. The bookingReference property
      * @param value Value to set for the bookingReference property.
      */
-    public void setBookingReference(@jakarta.annotation.Nullable final RedemptionsBookingReference value) {
+    public void setBookingReference(@jakarta.annotation.Nullable final String value) {
         this.bookingReference = value;
     }
     /**
@@ -273,88 +271,5 @@ public class Redemptions implements AdditionalDataHolder, Parsable {
      */
     public void setReservationStatus(@jakarta.annotation.Nullable final RedemptionsReservationStatus value) {
         this.reservationStatus = value;
-    }
-    /**
-     * Composed type wrapper for classes {@link RedemptionsBookingReferenceMember1}, {@link String}
-     */
-    @jakarta.annotation.Generated("com.microsoft.kiota")
-    public static class RedemptionsBookingReference implements ComposedTypeWrapper, Parsable {
-        /**
-         * Composed type representation for type {@link RedemptionsBookingReferenceMember1}
-         */
-        private RedemptionsBookingReferenceMember1 redemptionsBookingReferenceMember1;
-        /**
-         * Composed type representation for type {@link String}
-         */
-        private String string;
-        /**
-         * Creates a new instance of the appropriate class based on discriminator value
-         * @param parseNode The parse node to use to read the discriminator value and create the object
-         * @return a {@link RedemptionsBookingReference}
-         */
-        @jakarta.annotation.Nonnull
-        public static RedemptionsBookingReference createFromDiscriminatorValue(@jakarta.annotation.Nonnull final ParseNode parseNode) {
-            Objects.requireNonNull(parseNode);
-            final RedemptionsBookingReference result = new RedemptionsBookingReference();
-            if (parseNode.getStringValue() != null) {
-                result.setString(parseNode.getStringValue());
-            } else {
-                result.setRedemptionsBookingReferenceMember1(new RedemptionsBookingReferenceMember1());
-            }
-            return result;
-        }
-        /**
-         * The deserialization information for the current model
-         * @return a {@link Map<String, java.util.function.Consumer<ParseNode>>}
-         */
-        @jakarta.annotation.Nonnull
-        public Map<String, java.util.function.Consumer<ParseNode>> getFieldDeserializers() {
-            if (this.getRedemptionsBookingReferenceMember1() != null) {
-                return ParseNodeHelper.mergeDeserializersForIntersectionWrapper(this.getRedemptionsBookingReferenceMember1());
-            }
-            return new HashMap<String, java.util.function.Consumer<ParseNode>>();
-        }
-        /**
-         * Gets the redemptions_bookingReferenceMember1 property value. Composed type representation for type {@link RedemptionsBookingReferenceMember1}
-         * @return a {@link RedemptionsBookingReferenceMember1}
-         */
-        @jakarta.annotation.Nullable
-        public RedemptionsBookingReferenceMember1 getRedemptionsBookingReferenceMember1() {
-            return this.redemptionsBookingReferenceMember1;
-        }
-        /**
-         * Gets the string property value. Composed type representation for type {@link String}
-         * @return a {@link String}
-         */
-        @jakarta.annotation.Nullable
-        public String getString() {
-            return this.string;
-        }
-        /**
-         * Serializes information the current object
-         * @param writer Serialization writer to use to serialize this model
-         */
-        public void serialize(@jakarta.annotation.Nonnull final SerializationWriter writer) {
-            Objects.requireNonNull(writer);
-            if (this.getString() != null) {
-                writer.writeStringValue(null, this.getString());
-            } else {
-                writer.writeObjectValue(null, this.getRedemptionsBookingReferenceMember1());
-            }
-        }
-        /**
-         * Sets the redemptions_bookingReferenceMember1 property value. Composed type representation for type {@link RedemptionsBookingReferenceMember1}
-         * @param value Value to set for the redemptions_bookingReferenceMember1 property.
-         */
-        public void setRedemptionsBookingReferenceMember1(@jakarta.annotation.Nullable final RedemptionsBookingReferenceMember1 value) {
-            this.redemptionsBookingReferenceMember1 = value;
-        }
-        /**
-         * Sets the string property value. Composed type representation for type {@link String}
-         * @param value Value to set for the string property.
-         */
-        public void setString(@jakarta.annotation.Nullable final String value) {
-            this.string = value;
-        }
     }
 }

@@ -1,10 +1,8 @@
 package eu.tillor.sdk.generated.orgs.item.automations.apioperations;
 
 import com.microsoft.kiota.serialization.AdditionalDataHolder;
-import com.microsoft.kiota.serialization.ComposedTypeWrapper;
 import com.microsoft.kiota.serialization.Parsable;
 import com.microsoft.kiota.serialization.ParseNode;
-import com.microsoft.kiota.serialization.ParseNodeHelper;
 import com.microsoft.kiota.serialization.SerializationWriter;
 import java.util.HashMap;
 import java.util.Map;
@@ -18,11 +16,11 @@ public class ApiOperationsParameters implements AdditionalDataHolder, Parsable {
     /**
      * The description property
      */
-    private ApiOperationsParametersDescription description;
+    private String description;
     /**
      * The enum property
      */
-    private ApiOperationsParametersEnum enumEscaped;
+    private java.util.List<String> enumEscaped;
     /**
      * The in property
      */
@@ -65,18 +63,18 @@ public class ApiOperationsParameters implements AdditionalDataHolder, Parsable {
     }
     /**
      * Gets the description property value. The description property
-     * @return a {@link ApiOperationsParametersDescription}
+     * @return a {@link String}
      */
     @jakarta.annotation.Nullable
-    public ApiOperationsParametersDescription getDescription() {
+    public String getDescription() {
         return this.description;
     }
     /**
      * Gets the enum property value. The enum property
-     * @return a {@link ApiOperationsParametersEnum}
+     * @return a {@link java.util.List<String>}
      */
     @jakarta.annotation.Nullable
-    public ApiOperationsParametersEnum getEnum() {
+    public java.util.List<String> getEnum() {
         return this.enumEscaped;
     }
     /**
@@ -86,8 +84,8 @@ public class ApiOperationsParameters implements AdditionalDataHolder, Parsable {
     @jakarta.annotation.Nonnull
     public Map<String, java.util.function.Consumer<ParseNode>> getFieldDeserializers() {
         final HashMap<String, java.util.function.Consumer<ParseNode>> deserializerMap = new HashMap<String, java.util.function.Consumer<ParseNode>>(6);
-        deserializerMap.put("description", (n) -> { this.setDescription(n.getObjectValue(ApiOperationsParametersDescription::createFromDiscriminatorValue)); });
-        deserializerMap.put("enum", (n) -> { this.setEnum(n.getObjectValue(ApiOperationsParametersEnum::createFromDiscriminatorValue)); });
+        deserializerMap.put("description", (n) -> { this.setDescription(n.getStringValue()); });
+        deserializerMap.put("enum", (n) -> { this.setEnum(n.getCollectionOfPrimitiveValues(String.class)); });
         deserializerMap.put("in", (n) -> { this.setIn(n.getEnumValue(ApiOperationsParametersIn::forValue)); });
         deserializerMap.put("name", (n) -> { this.setName(n.getStringValue()); });
         deserializerMap.put("required", (n) -> { this.setRequired(n.getBooleanValue()); });
@@ -132,8 +130,8 @@ public class ApiOperationsParameters implements AdditionalDataHolder, Parsable {
      */
     public void serialize(@jakarta.annotation.Nonnull final SerializationWriter writer) {
         Objects.requireNonNull(writer);
-        writer.writeObjectValue("description", this.getDescription());
-        writer.writeObjectValue("enum", this.getEnum());
+        writer.writeStringValue("description", this.getDescription());
+        writer.writeCollectionOfPrimitiveValues("enum", this.getEnum());
         writer.writeEnumValue("in", this.getIn());
         writer.writeStringValue("name", this.getName());
         writer.writeBooleanValue("required", this.getRequired());
@@ -151,14 +149,14 @@ public class ApiOperationsParameters implements AdditionalDataHolder, Parsable {
      * Sets the description property value. The description property
      * @param value Value to set for the description property.
      */
-    public void setDescription(@jakarta.annotation.Nullable final ApiOperationsParametersDescription value) {
+    public void setDescription(@jakarta.annotation.Nullable final String value) {
         this.description = value;
     }
     /**
      * Sets the enum property value. The enum property
      * @param value Value to set for the enum property.
      */
-    public void setEnum(@jakarta.annotation.Nullable final ApiOperationsParametersEnum value) {
+    public void setEnum(@jakarta.annotation.Nullable final java.util.List<String> value) {
         this.enumEscaped = value;
     }
     /**
@@ -188,171 +186,5 @@ public class ApiOperationsParameters implements AdditionalDataHolder, Parsable {
      */
     public void setSchemaType(@jakarta.annotation.Nullable final String value) {
         this.schemaType = value;
-    }
-    /**
-     * Composed type wrapper for classes {@link ApiOperationsParametersDescriptionMember1}, {@link String}
-     */
-    @jakarta.annotation.Generated("com.microsoft.kiota")
-    public static class ApiOperationsParametersDescription implements ComposedTypeWrapper, Parsable {
-        /**
-         * Composed type representation for type {@link ApiOperationsParametersDescriptionMember1}
-         */
-        private ApiOperationsParametersDescriptionMember1 apiOperationsParametersDescriptionMember1;
-        /**
-         * Composed type representation for type {@link String}
-         */
-        private String string;
-        /**
-         * Creates a new instance of the appropriate class based on discriminator value
-         * @param parseNode The parse node to use to read the discriminator value and create the object
-         * @return a {@link ApiOperationsParametersDescription}
-         */
-        @jakarta.annotation.Nonnull
-        public static ApiOperationsParametersDescription createFromDiscriminatorValue(@jakarta.annotation.Nonnull final ParseNode parseNode) {
-            Objects.requireNonNull(parseNode);
-            final ApiOperationsParametersDescription result = new ApiOperationsParametersDescription();
-            if (parseNode.getStringValue() != null) {
-                result.setString(parseNode.getStringValue());
-            } else {
-                result.setApiOperationsParametersDescriptionMember1(new ApiOperationsParametersDescriptionMember1());
-            }
-            return result;
-        }
-        /**
-         * Gets the apiOperations_parameters_descriptionMember1 property value. Composed type representation for type {@link ApiOperationsParametersDescriptionMember1}
-         * @return a {@link ApiOperationsParametersDescriptionMember1}
-         */
-        @jakarta.annotation.Nullable
-        public ApiOperationsParametersDescriptionMember1 getApiOperationsParametersDescriptionMember1() {
-            return this.apiOperationsParametersDescriptionMember1;
-        }
-        /**
-         * The deserialization information for the current model
-         * @return a {@link Map<String, java.util.function.Consumer<ParseNode>>}
-         */
-        @jakarta.annotation.Nonnull
-        public Map<String, java.util.function.Consumer<ParseNode>> getFieldDeserializers() {
-            if (this.getApiOperationsParametersDescriptionMember1() != null) {
-                return ParseNodeHelper.mergeDeserializersForIntersectionWrapper(this.getApiOperationsParametersDescriptionMember1());
-            }
-            return new HashMap<String, java.util.function.Consumer<ParseNode>>();
-        }
-        /**
-         * Gets the string property value. Composed type representation for type {@link String}
-         * @return a {@link String}
-         */
-        @jakarta.annotation.Nullable
-        public String getString() {
-            return this.string;
-        }
-        /**
-         * Serializes information the current object
-         * @param writer Serialization writer to use to serialize this model
-         */
-        public void serialize(@jakarta.annotation.Nonnull final SerializationWriter writer) {
-            Objects.requireNonNull(writer);
-            if (this.getString() != null) {
-                writer.writeStringValue(null, this.getString());
-            } else {
-                writer.writeObjectValue(null, this.getApiOperationsParametersDescriptionMember1());
-            }
-        }
-        /**
-         * Sets the apiOperations_parameters_descriptionMember1 property value. Composed type representation for type {@link ApiOperationsParametersDescriptionMember1}
-         * @param value Value to set for the apiOperations_parameters_descriptionMember1 property.
-         */
-        public void setApiOperationsParametersDescriptionMember1(@jakarta.annotation.Nullable final ApiOperationsParametersDescriptionMember1 value) {
-            this.apiOperationsParametersDescriptionMember1 = value;
-        }
-        /**
-         * Sets the string property value. Composed type representation for type {@link String}
-         * @param value Value to set for the string property.
-         */
-        public void setString(@jakarta.annotation.Nullable final String value) {
-            this.string = value;
-        }
-    }
-    /**
-     * Composed type wrapper for classes {@link ApiOperationsParametersEnumMember1}, {@link java.util.List<String>}
-     */
-    @jakarta.annotation.Generated("com.microsoft.kiota")
-    public static class ApiOperationsParametersEnum implements ComposedTypeWrapper, Parsable {
-        /**
-         * Composed type representation for type {@link ApiOperationsParametersEnumMember1}
-         */
-        private ApiOperationsParametersEnumMember1 apiOperationsParametersEnumMember1;
-        /**
-         * Composed type representation for type {@link java.util.List<String>}
-         */
-        private java.util.List<String> string;
-        /**
-         * Creates a new instance of the appropriate class based on discriminator value
-         * @param parseNode The parse node to use to read the discriminator value and create the object
-         * @return a {@link ApiOperationsParametersEnum}
-         */
-        @jakarta.annotation.Nonnull
-        public static ApiOperationsParametersEnum createFromDiscriminatorValue(@jakarta.annotation.Nonnull final ParseNode parseNode) {
-            Objects.requireNonNull(parseNode);
-            final ApiOperationsParametersEnum result = new ApiOperationsParametersEnum();
-            if (parseNode.getCollectionOfPrimitiveValues(String.class) != null) {
-                result.setString(parseNode.getCollectionOfPrimitiveValues(String.class));
-            } else {
-                result.setApiOperationsParametersEnumMember1(new ApiOperationsParametersEnumMember1());
-            }
-            return result;
-        }
-        /**
-         * Gets the apiOperations_parameters_enumMember1 property value. Composed type representation for type {@link ApiOperationsParametersEnumMember1}
-         * @return a {@link ApiOperationsParametersEnumMember1}
-         */
-        @jakarta.annotation.Nullable
-        public ApiOperationsParametersEnumMember1 getApiOperationsParametersEnumMember1() {
-            return this.apiOperationsParametersEnumMember1;
-        }
-        /**
-         * The deserialization information for the current model
-         * @return a {@link Map<String, java.util.function.Consumer<ParseNode>>}
-         */
-        @jakarta.annotation.Nonnull
-        public Map<String, java.util.function.Consumer<ParseNode>> getFieldDeserializers() {
-            if (this.getApiOperationsParametersEnumMember1() != null) {
-                return ParseNodeHelper.mergeDeserializersForIntersectionWrapper(this.getApiOperationsParametersEnumMember1());
-            }
-            return new HashMap<String, java.util.function.Consumer<ParseNode>>();
-        }
-        /**
-         * Gets the string property value. Composed type representation for type {@link java.util.List<String>}
-         * @return a {@link java.util.List<String>}
-         */
-        @jakarta.annotation.Nullable
-        public java.util.List<String> getString() {
-            return this.string;
-        }
-        /**
-         * Serializes information the current object
-         * @param writer Serialization writer to use to serialize this model
-         */
-        public void serialize(@jakarta.annotation.Nonnull final SerializationWriter writer) {
-            Objects.requireNonNull(writer);
-            if (this.getString() != null) {
-                writer.writeCollectionOfPrimitiveValues(null, this.getString());
-            } else {
-                writer.writeObjectValue(null, this.getApiOperationsParametersEnumMember1());
-            }
-        }
-        /**
-         * Sets the apiOperations_parameters_enumMember1 property value. Composed type representation for type {@link ApiOperationsParametersEnumMember1}
-         * @param value Value to set for the apiOperations_parameters_enumMember1 property.
-         */
-        public void setApiOperationsParametersEnumMember1(@jakarta.annotation.Nullable final ApiOperationsParametersEnumMember1 value) {
-            this.apiOperationsParametersEnumMember1 = value;
-        }
-        /**
-         * Sets the string property value. Composed type representation for type {@link java.util.List<String>}
-         * @param value Value to set for the string property.
-         */
-        public void setString(@jakarta.annotation.Nullable final java.util.List<String> value) {
-            this.string = value;
-        }
     }
 }

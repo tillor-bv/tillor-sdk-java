@@ -321,7 +321,7 @@ public class OccupationsGetResponseTerrain implements AdditionalDataHolder, Pars
         this.updatedAt = value;
     }
     /**
-     * Composed type wrapper for classes {@link OccupationsGetResponseTerrainGeoJsonMember1}, {@link OccupationsGetResponseTerrainGeoJsonMember2}, {@link OccupationsGetResponseTerrainGeoJsonMember3}, {@link OccupationsGetResponseTerrainGeoJsonMember4}
+     * Composed type wrapper for classes {@link OccupationsGetResponseTerrainGeoJsonMember1}, {@link OccupationsGetResponseTerrainGeoJsonMember2}, {@link OccupationsGetResponseTerrainGeoJsonMember3}, {@link OccupationsGetResponseTerrainGeoJsonMember4}, {@link OccupationsGetResponseTerrainGeoJsonMember5}, {@link OccupationsGetResponseTerrainGeoJsonMember6}, {@link OccupationsGetResponseTerrainGeoJsonMember7}, {@link OccupationsGetResponseTerrainGeoJsonMember8}, {@link OccupationsGetResponseTerrainGeoJsonMember9}
      */
     @jakarta.annotation.Generated("com.microsoft.kiota")
     public static class OccupationsGetResponseTerrainGeoJson implements ComposedTypeWrapper, Parsable {
@@ -342,6 +342,26 @@ public class OccupationsGetResponseTerrain implements AdditionalDataHolder, Pars
          */
         private OccupationsGetResponseTerrainGeoJsonMember4 occupationsGetResponseTerrainGeoJsonMember4;
         /**
+         * Composed type representation for type {@link OccupationsGetResponseTerrainGeoJsonMember5}
+         */
+        private OccupationsGetResponseTerrainGeoJsonMember5 occupationsGetResponseTerrainGeoJsonMember5;
+        /**
+         * Composed type representation for type {@link OccupationsGetResponseTerrainGeoJsonMember6}
+         */
+        private OccupationsGetResponseTerrainGeoJsonMember6 occupationsGetResponseTerrainGeoJsonMember6;
+        /**
+         * Composed type representation for type {@link OccupationsGetResponseTerrainGeoJsonMember7}
+         */
+        private OccupationsGetResponseTerrainGeoJsonMember7 occupationsGetResponseTerrainGeoJsonMember7;
+        /**
+         * Composed type representation for type {@link OccupationsGetResponseTerrainGeoJsonMember8}
+         */
+        private OccupationsGetResponseTerrainGeoJsonMember8 occupationsGetResponseTerrainGeoJsonMember8;
+        /**
+         * Composed type representation for type {@link OccupationsGetResponseTerrainGeoJsonMember9}
+         */
+        private OccupationsGetResponseTerrainGeoJsonMember9 occupationsGetResponseTerrainGeoJsonMember9;
+        /**
          * Creates a new instance of the appropriate class based on discriminator value
          * @param parseNode The parse node to use to read the discriminator value and create the object
          * @return a {@link OccupationsGetResponseTerrainGeoJson}
@@ -354,6 +374,11 @@ public class OccupationsGetResponseTerrain implements AdditionalDataHolder, Pars
             result.setOccupationsGetResponseTerrainGeoJsonMember2(new OccupationsGetResponseTerrainGeoJsonMember2());
             result.setOccupationsGetResponseTerrainGeoJsonMember3(new OccupationsGetResponseTerrainGeoJsonMember3());
             result.setOccupationsGetResponseTerrainGeoJsonMember4(new OccupationsGetResponseTerrainGeoJsonMember4());
+            result.setOccupationsGetResponseTerrainGeoJsonMember5(new OccupationsGetResponseTerrainGeoJsonMember5());
+            result.setOccupationsGetResponseTerrainGeoJsonMember6(new OccupationsGetResponseTerrainGeoJsonMember6());
+            result.setOccupationsGetResponseTerrainGeoJsonMember7(new OccupationsGetResponseTerrainGeoJsonMember7());
+            result.setOccupationsGetResponseTerrainGeoJsonMember8(new OccupationsGetResponseTerrainGeoJsonMember8());
+            result.setOccupationsGetResponseTerrainGeoJsonMember9(new OccupationsGetResponseTerrainGeoJsonMember9());
             return result;
         }
         /**
@@ -362,8 +387,8 @@ public class OccupationsGetResponseTerrain implements AdditionalDataHolder, Pars
          */
         @jakarta.annotation.Nonnull
         public Map<String, java.util.function.Consumer<ParseNode>> getFieldDeserializers() {
-            if (this.getOccupationsGetResponseTerrainGeoJsonMember1() != null || this.getOccupationsGetResponseTerrainGeoJsonMember2() != null || this.getOccupationsGetResponseTerrainGeoJsonMember3() != null || this.getOccupationsGetResponseTerrainGeoJsonMember4() != null) {
-                return ParseNodeHelper.mergeDeserializersForIntersectionWrapper(this.getOccupationsGetResponseTerrainGeoJsonMember1(), this.getOccupationsGetResponseTerrainGeoJsonMember2(), this.getOccupationsGetResponseTerrainGeoJsonMember3(), this.getOccupationsGetResponseTerrainGeoJsonMember4());
+            if (this.getOccupationsGetResponseTerrainGeoJsonMember1() != null || this.getOccupationsGetResponseTerrainGeoJsonMember2() != null || this.getOccupationsGetResponseTerrainGeoJsonMember3() != null || this.getOccupationsGetResponseTerrainGeoJsonMember4() != null || this.getOccupationsGetResponseTerrainGeoJsonMember5() != null || this.getOccupationsGetResponseTerrainGeoJsonMember6() != null || this.getOccupationsGetResponseTerrainGeoJsonMember7() != null || this.getOccupationsGetResponseTerrainGeoJsonMember8() != null || this.getOccupationsGetResponseTerrainGeoJsonMember9() != null) {
+                return ParseNodeHelper.mergeDeserializersForIntersectionWrapper(this.getOccupationsGetResponseTerrainGeoJsonMember1(), this.getOccupationsGetResponseTerrainGeoJsonMember2(), this.getOccupationsGetResponseTerrainGeoJsonMember3(), this.getOccupationsGetResponseTerrainGeoJsonMember4(), this.getOccupationsGetResponseTerrainGeoJsonMember5(), this.getOccupationsGetResponseTerrainGeoJsonMember6(), this.getOccupationsGetResponseTerrainGeoJsonMember7(), this.getOccupationsGetResponseTerrainGeoJsonMember8(), this.getOccupationsGetResponseTerrainGeoJsonMember9());
             }
             return new HashMap<String, java.util.function.Consumer<ParseNode>>();
         }
@@ -400,12 +425,52 @@ public class OccupationsGetResponseTerrain implements AdditionalDataHolder, Pars
             return this.occupationsGetResponseTerrainGeoJsonMember4;
         }
         /**
+         * Gets the OccupationsGetResponse_terrain_geoJsonMember5 property value. Composed type representation for type {@link OccupationsGetResponseTerrainGeoJsonMember5}
+         * @return a {@link OccupationsGetResponseTerrainGeoJsonMember5}
+         */
+        @jakarta.annotation.Nullable
+        public OccupationsGetResponseTerrainGeoJsonMember5 getOccupationsGetResponseTerrainGeoJsonMember5() {
+            return this.occupationsGetResponseTerrainGeoJsonMember5;
+        }
+        /**
+         * Gets the OccupationsGetResponse_terrain_geoJsonMember6 property value. Composed type representation for type {@link OccupationsGetResponseTerrainGeoJsonMember6}
+         * @return a {@link OccupationsGetResponseTerrainGeoJsonMember6}
+         */
+        @jakarta.annotation.Nullable
+        public OccupationsGetResponseTerrainGeoJsonMember6 getOccupationsGetResponseTerrainGeoJsonMember6() {
+            return this.occupationsGetResponseTerrainGeoJsonMember6;
+        }
+        /**
+         * Gets the OccupationsGetResponse_terrain_geoJsonMember7 property value. Composed type representation for type {@link OccupationsGetResponseTerrainGeoJsonMember7}
+         * @return a {@link OccupationsGetResponseTerrainGeoJsonMember7}
+         */
+        @jakarta.annotation.Nullable
+        public OccupationsGetResponseTerrainGeoJsonMember7 getOccupationsGetResponseTerrainGeoJsonMember7() {
+            return this.occupationsGetResponseTerrainGeoJsonMember7;
+        }
+        /**
+         * Gets the OccupationsGetResponse_terrain_geoJsonMember8 property value. Composed type representation for type {@link OccupationsGetResponseTerrainGeoJsonMember8}
+         * @return a {@link OccupationsGetResponseTerrainGeoJsonMember8}
+         */
+        @jakarta.annotation.Nullable
+        public OccupationsGetResponseTerrainGeoJsonMember8 getOccupationsGetResponseTerrainGeoJsonMember8() {
+            return this.occupationsGetResponseTerrainGeoJsonMember8;
+        }
+        /**
+         * Gets the OccupationsGetResponse_terrain_geoJsonMember9 property value. Composed type representation for type {@link OccupationsGetResponseTerrainGeoJsonMember9}
+         * @return a {@link OccupationsGetResponseTerrainGeoJsonMember9}
+         */
+        @jakarta.annotation.Nullable
+        public OccupationsGetResponseTerrainGeoJsonMember9 getOccupationsGetResponseTerrainGeoJsonMember9() {
+            return this.occupationsGetResponseTerrainGeoJsonMember9;
+        }
+        /**
          * Serializes information the current object
          * @param writer Serialization writer to use to serialize this model
          */
         public void serialize(@jakarta.annotation.Nonnull final SerializationWriter writer) {
             Objects.requireNonNull(writer);
-            writer.writeObjectValue(null, this.getOccupationsGetResponseTerrainGeoJsonMember1(), this.getOccupationsGetResponseTerrainGeoJsonMember2(), this.getOccupationsGetResponseTerrainGeoJsonMember3(), this.getOccupationsGetResponseTerrainGeoJsonMember4());
+            writer.writeObjectValue(null, this.getOccupationsGetResponseTerrainGeoJsonMember1(), this.getOccupationsGetResponseTerrainGeoJsonMember2(), this.getOccupationsGetResponseTerrainGeoJsonMember3(), this.getOccupationsGetResponseTerrainGeoJsonMember4(), this.getOccupationsGetResponseTerrainGeoJsonMember5(), this.getOccupationsGetResponseTerrainGeoJsonMember6(), this.getOccupationsGetResponseTerrainGeoJsonMember7(), this.getOccupationsGetResponseTerrainGeoJsonMember8(), this.getOccupationsGetResponseTerrainGeoJsonMember9());
         }
         /**
          * Sets the OccupationsGetResponse_terrain_geoJsonMember1 property value. Composed type representation for type {@link OccupationsGetResponseTerrainGeoJsonMember1}
@@ -434,6 +499,41 @@ public class OccupationsGetResponseTerrain implements AdditionalDataHolder, Pars
          */
         public void setOccupationsGetResponseTerrainGeoJsonMember4(@jakarta.annotation.Nullable final OccupationsGetResponseTerrainGeoJsonMember4 value) {
             this.occupationsGetResponseTerrainGeoJsonMember4 = value;
+        }
+        /**
+         * Sets the OccupationsGetResponse_terrain_geoJsonMember5 property value. Composed type representation for type {@link OccupationsGetResponseTerrainGeoJsonMember5}
+         * @param value Value to set for the OccupationsGetResponse_terrain_geoJsonMember5 property.
+         */
+        public void setOccupationsGetResponseTerrainGeoJsonMember5(@jakarta.annotation.Nullable final OccupationsGetResponseTerrainGeoJsonMember5 value) {
+            this.occupationsGetResponseTerrainGeoJsonMember5 = value;
+        }
+        /**
+         * Sets the OccupationsGetResponse_terrain_geoJsonMember6 property value. Composed type representation for type {@link OccupationsGetResponseTerrainGeoJsonMember6}
+         * @param value Value to set for the OccupationsGetResponse_terrain_geoJsonMember6 property.
+         */
+        public void setOccupationsGetResponseTerrainGeoJsonMember6(@jakarta.annotation.Nullable final OccupationsGetResponseTerrainGeoJsonMember6 value) {
+            this.occupationsGetResponseTerrainGeoJsonMember6 = value;
+        }
+        /**
+         * Sets the OccupationsGetResponse_terrain_geoJsonMember7 property value. Composed type representation for type {@link OccupationsGetResponseTerrainGeoJsonMember7}
+         * @param value Value to set for the OccupationsGetResponse_terrain_geoJsonMember7 property.
+         */
+        public void setOccupationsGetResponseTerrainGeoJsonMember7(@jakarta.annotation.Nullable final OccupationsGetResponseTerrainGeoJsonMember7 value) {
+            this.occupationsGetResponseTerrainGeoJsonMember7 = value;
+        }
+        /**
+         * Sets the OccupationsGetResponse_terrain_geoJsonMember8 property value. Composed type representation for type {@link OccupationsGetResponseTerrainGeoJsonMember8}
+         * @param value Value to set for the OccupationsGetResponse_terrain_geoJsonMember8 property.
+         */
+        public void setOccupationsGetResponseTerrainGeoJsonMember8(@jakarta.annotation.Nullable final OccupationsGetResponseTerrainGeoJsonMember8 value) {
+            this.occupationsGetResponseTerrainGeoJsonMember8 = value;
+        }
+        /**
+         * Sets the OccupationsGetResponse_terrain_geoJsonMember9 property value. Composed type representation for type {@link OccupationsGetResponseTerrainGeoJsonMember9}
+         * @param value Value to set for the OccupationsGetResponse_terrain_geoJsonMember9 property.
+         */
+        public void setOccupationsGetResponseTerrainGeoJsonMember9(@jakarta.annotation.Nullable final OccupationsGetResponseTerrainGeoJsonMember9 value) {
+            this.occupationsGetResponseTerrainGeoJsonMember9 = value;
         }
     }
 }

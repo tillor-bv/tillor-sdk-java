@@ -1,10 +1,8 @@
 package eu.tillor.sdk.generated.models;
 
 import com.microsoft.kiota.serialization.AdditionalDataHolder;
-import com.microsoft.kiota.serialization.ComposedTypeWrapper;
 import com.microsoft.kiota.serialization.Parsable;
 import com.microsoft.kiota.serialization.ParseNode;
-import com.microsoft.kiota.serialization.ParseNodeHelper;
 import com.microsoft.kiota.serialization.SerializationWriter;
 import com.microsoft.kiota.serialization.UntypedNode;
 import java.time.OffsetDateTime;
@@ -505,81 +503,5 @@ public class ProductWithRelations implements AdditionalDataHolder, Parsable {
      */
     public void setUpdatedAt(@jakarta.annotation.Nullable final OffsetDateTime value) {
         this.updatedAt = value;
-    }
-    /**
-     * Composed type wrapper for classes {@link ProductWithRelationsMetadataMember1}, {@link ProductWithRelationsMetadataMember2}
-     */
-    @jakarta.annotation.Generated("com.microsoft.kiota")
-    public static class ProductWithRelationsMetadata implements ComposedTypeWrapper, Parsable {
-        /**
-         * Composed type representation for type {@link ProductWithRelationsMetadataMember1}
-         */
-        private ProductWithRelationsMetadataMember1 productWithRelationsMetadataMember1;
-        /**
-         * Composed type representation for type {@link ProductWithRelationsMetadataMember2}
-         */
-        private ProductWithRelationsMetadataMember2 productWithRelationsMetadataMember2;
-        /**
-         * Creates a new instance of the appropriate class based on discriminator value
-         * @param parseNode The parse node to use to read the discriminator value and create the object
-         * @return a {@link ProductWithRelationsMetadata}
-         */
-        @jakarta.annotation.Nonnull
-        public static ProductWithRelationsMetadata createFromDiscriminatorValue(@jakarta.annotation.Nonnull final ParseNode parseNode) {
-            Objects.requireNonNull(parseNode);
-            final ProductWithRelationsMetadata result = new ProductWithRelationsMetadata();
-            result.setProductWithRelationsMetadataMember1(new ProductWithRelationsMetadataMember1());
-            result.setProductWithRelationsMetadataMember2(new ProductWithRelationsMetadataMember2());
-            return result;
-        }
-        /**
-         * The deserialization information for the current model
-         * @return a {@link Map<String, java.util.function.Consumer<ParseNode>>}
-         */
-        @jakarta.annotation.Nonnull
-        public Map<String, java.util.function.Consumer<ParseNode>> getFieldDeserializers() {
-            if (this.getProductWithRelationsMetadataMember1() != null || this.getProductWithRelationsMetadataMember2() != null) {
-                return ParseNodeHelper.mergeDeserializersForIntersectionWrapper(this.getProductWithRelationsMetadataMember1(), this.getProductWithRelationsMetadataMember2());
-            }
-            return new HashMap<String, java.util.function.Consumer<ParseNode>>();
-        }
-        /**
-         * Gets the ProductWithRelations_metadataMember1 property value. Composed type representation for type {@link ProductWithRelationsMetadataMember1}
-         * @return a {@link ProductWithRelationsMetadataMember1}
-         */
-        @jakarta.annotation.Nullable
-        public ProductWithRelationsMetadataMember1 getProductWithRelationsMetadataMember1() {
-            return this.productWithRelationsMetadataMember1;
-        }
-        /**
-         * Gets the ProductWithRelations_metadataMember2 property value. Composed type representation for type {@link ProductWithRelationsMetadataMember2}
-         * @return a {@link ProductWithRelationsMetadataMember2}
-         */
-        @jakarta.annotation.Nullable
-        public ProductWithRelationsMetadataMember2 getProductWithRelationsMetadataMember2() {
-            return this.productWithRelationsMetadataMember2;
-        }
-        /**
-         * Serializes information the current object
-         * @param writer Serialization writer to use to serialize this model
-         */
-        public void serialize(@jakarta.annotation.Nonnull final SerializationWriter writer) {
-            Objects.requireNonNull(writer);
-            writer.writeObjectValue(null, this.getProductWithRelationsMetadataMember1(), this.getProductWithRelationsMetadataMember2());
-        }
-        /**
-         * Sets the ProductWithRelations_metadataMember1 property value. Composed type representation for type {@link ProductWithRelationsMetadataMember1}
-         * @param value Value to set for the ProductWithRelations_metadataMember1 property.
-         */
-        public void setProductWithRelationsMetadataMember1(@jakarta.annotation.Nullable final ProductWithRelationsMetadataMember1 value) {
-            this.productWithRelationsMetadataMember1 = value;
-        }
-        /**
-         * Sets the ProductWithRelations_metadataMember2 property value. Composed type representation for type {@link ProductWithRelationsMetadataMember2}
-         * @param value Value to set for the ProductWithRelations_metadataMember2 property.
-         */
-        public void setProductWithRelationsMetadataMember2(@jakarta.annotation.Nullable final ProductWithRelationsMetadataMember2 value) {
-            this.productWithRelationsMetadataMember2 = value;
-        }
     }
 }

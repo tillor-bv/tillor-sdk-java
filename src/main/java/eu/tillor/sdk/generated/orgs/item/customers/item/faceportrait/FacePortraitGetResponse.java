@@ -1,10 +1,8 @@
 package eu.tillor.sdk.generated.orgs.item.customers.item.faceportrait;
 
 import com.microsoft.kiota.serialization.AdditionalDataHolder;
-import com.microsoft.kiota.serialization.ComposedTypeWrapper;
 import com.microsoft.kiota.serialization.Parsable;
 import com.microsoft.kiota.serialization.ParseNode;
-import com.microsoft.kiota.serialization.ParseNodeHelper;
 import com.microsoft.kiota.serialization.SerializationWriter;
 import java.util.HashMap;
 import java.util.Map;
@@ -83,81 +81,5 @@ public class FacePortraitGetResponse implements AdditionalDataHolder, Parsable {
      */
     public void setScan(@jakarta.annotation.Nullable final FacePortraitGetResponseScan value) {
         this.scan = value;
-    }
-    /**
-     * Composed type wrapper for classes {@link FacePortraitGetResponseScanMember1}, {@link FacePortraitGetResponseScanMember2}
-     */
-    @jakarta.annotation.Generated("com.microsoft.kiota")
-    public static class FacePortraitGetResponseScan implements ComposedTypeWrapper, Parsable {
-        /**
-         * Composed type representation for type {@link FacePortraitGetResponseScanMember1}
-         */
-        private FacePortraitGetResponseScanMember1 facePortraitGetResponseScanMember1;
-        /**
-         * Composed type representation for type {@link FacePortraitGetResponseScanMember2}
-         */
-        private FacePortraitGetResponseScanMember2 facePortraitGetResponseScanMember2;
-        /**
-         * Creates a new instance of the appropriate class based on discriminator value
-         * @param parseNode The parse node to use to read the discriminator value and create the object
-         * @return a {@link FacePortraitGetResponseScan}
-         */
-        @jakarta.annotation.Nonnull
-        public static FacePortraitGetResponseScan createFromDiscriminatorValue(@jakarta.annotation.Nonnull final ParseNode parseNode) {
-            Objects.requireNonNull(parseNode);
-            final FacePortraitGetResponseScan result = new FacePortraitGetResponseScan();
-            result.setFacePortraitGetResponseScanMember1(new FacePortraitGetResponseScanMember1());
-            result.setFacePortraitGetResponseScanMember2(new FacePortraitGetResponseScanMember2());
-            return result;
-        }
-        /**
-         * Gets the facePortraitGetResponse_scanMember1 property value. Composed type representation for type {@link FacePortraitGetResponseScanMember1}
-         * @return a {@link FacePortraitGetResponseScanMember1}
-         */
-        @jakarta.annotation.Nullable
-        public FacePortraitGetResponseScanMember1 getFacePortraitGetResponseScanMember1() {
-            return this.facePortraitGetResponseScanMember1;
-        }
-        /**
-         * Gets the facePortraitGetResponse_scanMember2 property value. Composed type representation for type {@link FacePortraitGetResponseScanMember2}
-         * @return a {@link FacePortraitGetResponseScanMember2}
-         */
-        @jakarta.annotation.Nullable
-        public FacePortraitGetResponseScanMember2 getFacePortraitGetResponseScanMember2() {
-            return this.facePortraitGetResponseScanMember2;
-        }
-        /**
-         * The deserialization information for the current model
-         * @return a {@link Map<String, java.util.function.Consumer<ParseNode>>}
-         */
-        @jakarta.annotation.Nonnull
-        public Map<String, java.util.function.Consumer<ParseNode>> getFieldDeserializers() {
-            if (this.getFacePortraitGetResponseScanMember1() != null || this.getFacePortraitGetResponseScanMember2() != null) {
-                return ParseNodeHelper.mergeDeserializersForIntersectionWrapper(this.getFacePortraitGetResponseScanMember1(), this.getFacePortraitGetResponseScanMember2());
-            }
-            return new HashMap<String, java.util.function.Consumer<ParseNode>>();
-        }
-        /**
-         * Serializes information the current object
-         * @param writer Serialization writer to use to serialize this model
-         */
-        public void serialize(@jakarta.annotation.Nonnull final SerializationWriter writer) {
-            Objects.requireNonNull(writer);
-            writer.writeObjectValue(null, this.getFacePortraitGetResponseScanMember1(), this.getFacePortraitGetResponseScanMember2());
-        }
-        /**
-         * Sets the facePortraitGetResponse_scanMember1 property value. Composed type representation for type {@link FacePortraitGetResponseScanMember1}
-         * @param value Value to set for the facePortraitGetResponse_scanMember1 property.
-         */
-        public void setFacePortraitGetResponseScanMember1(@jakarta.annotation.Nullable final FacePortraitGetResponseScanMember1 value) {
-            this.facePortraitGetResponseScanMember1 = value;
-        }
-        /**
-         * Sets the facePortraitGetResponse_scanMember2 property value. Composed type representation for type {@link FacePortraitGetResponseScanMember2}
-         * @param value Value to set for the facePortraitGetResponse_scanMember2 property.
-         */
-        public void setFacePortraitGetResponseScanMember2(@jakarta.annotation.Nullable final FacePortraitGetResponseScanMember2 value) {
-            this.facePortraitGetResponseScanMember2 = value;
-        }
     }
 }

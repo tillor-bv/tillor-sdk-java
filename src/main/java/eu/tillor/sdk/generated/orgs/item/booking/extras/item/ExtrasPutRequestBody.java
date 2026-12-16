@@ -1,10 +1,8 @@
 package eu.tillor.sdk.generated.orgs.item.booking.extras.item;
 
 import com.microsoft.kiota.serialization.AdditionalDataHolder;
-import com.microsoft.kiota.serialization.ComposedTypeWrapper;
 import com.microsoft.kiota.serialization.Parsable;
 import com.microsoft.kiota.serialization.ParseNode;
-import com.microsoft.kiota.serialization.ParseNodeHelper;
 import com.microsoft.kiota.serialization.SerializationWriter;
 import java.util.HashMap;
 import java.util.Map;
@@ -18,11 +16,11 @@ public class ExtrasPutRequestBody implements AdditionalDataHolder, Parsable {
     /**
      * The choiceGroup property
      */
-    private ExtrasPutRequestBodyChoiceGroup choiceGroup;
+    private String choiceGroup;
     /**
      * The description property
      */
-    private ExtrasPutRequestBodyDescription description;
+    private String description;
     /**
      * The enabled property
      */
@@ -86,18 +84,18 @@ public class ExtrasPutRequestBody implements AdditionalDataHolder, Parsable {
     }
     /**
      * Gets the choiceGroup property value. The choiceGroup property
-     * @return a {@link ExtrasPutRequestBodyChoiceGroup}
+     * @return a {@link String}
      */
     @jakarta.annotation.Nullable
-    public ExtrasPutRequestBodyChoiceGroup getChoiceGroup() {
+    public String getChoiceGroup() {
         return this.choiceGroup;
     }
     /**
      * Gets the description property value. The description property
-     * @return a {@link ExtrasPutRequestBodyDescription}
+     * @return a {@link String}
      */
     @jakarta.annotation.Nullable
-    public ExtrasPutRequestBodyDescription getDescription() {
+    public String getDescription() {
         return this.description;
     }
     /**
@@ -115,8 +113,8 @@ public class ExtrasPutRequestBody implements AdditionalDataHolder, Parsable {
     @jakarta.annotation.Nonnull
     public Map<String, java.util.function.Consumer<ParseNode>> getFieldDeserializers() {
         final HashMap<String, java.util.function.Consumer<ParseNode>> deserializerMap = new HashMap<String, java.util.function.Consumer<ParseNode>>(10);
-        deserializerMap.put("choiceGroup", (n) -> { this.setChoiceGroup(n.getObjectValue(ExtrasPutRequestBodyChoiceGroup::createFromDiscriminatorValue)); });
-        deserializerMap.put("description", (n) -> { this.setDescription(n.getObjectValue(ExtrasPutRequestBodyDescription::createFromDiscriminatorValue)); });
+        deserializerMap.put("choiceGroup", (n) -> { this.setChoiceGroup(n.getStringValue()); });
+        deserializerMap.put("description", (n) -> { this.setDescription(n.getStringValue()); });
         deserializerMap.put("enabled", (n) -> { this.setEnabled(n.getBooleanValue()); });
         deserializerMap.put("maxQuantity", (n) -> { this.setMaxQuantity(n.getIntegerValue()); });
         deserializerMap.put("name", (n) -> { this.setName(n.getStringValue()); });
@@ -189,8 +187,8 @@ public class ExtrasPutRequestBody implements AdditionalDataHolder, Parsable {
      */
     public void serialize(@jakarta.annotation.Nonnull final SerializationWriter writer) {
         Objects.requireNonNull(writer);
-        writer.writeObjectValue("choiceGroup", this.getChoiceGroup());
-        writer.writeObjectValue("description", this.getDescription());
+        writer.writeStringValue("choiceGroup", this.getChoiceGroup());
+        writer.writeStringValue("description", this.getDescription());
         writer.writeBooleanValue("enabled", this.getEnabled());
         writer.writeIntegerValue("maxQuantity", this.getMaxQuantity());
         writer.writeStringValue("name", this.getName());
@@ -212,14 +210,14 @@ public class ExtrasPutRequestBody implements AdditionalDataHolder, Parsable {
      * Sets the choiceGroup property value. The choiceGroup property
      * @param value Value to set for the choiceGroup property.
      */
-    public void setChoiceGroup(@jakarta.annotation.Nullable final ExtrasPutRequestBodyChoiceGroup value) {
+    public void setChoiceGroup(@jakarta.annotation.Nullable final String value) {
         this.choiceGroup = value;
     }
     /**
      * Sets the description property value. The description property
      * @param value Value to set for the description property.
      */
-    public void setDescription(@jakarta.annotation.Nullable final ExtrasPutRequestBodyDescription value) {
+    public void setDescription(@jakarta.annotation.Nullable final String value) {
         this.description = value;
     }
     /**
@@ -277,171 +275,5 @@ public class ExtrasPutRequestBody implements AdditionalDataHolder, Parsable {
      */
     public void setUnit(@jakarta.annotation.Nullable final ExtrasPutRequestBodyUnit value) {
         this.unit = value;
-    }
-    /**
-     * Composed type wrapper for classes {@link ExtrasPutRequestBodyChoiceGroupMember1}, {@link String}
-     */
-    @jakarta.annotation.Generated("com.microsoft.kiota")
-    public static class ExtrasPutRequestBodyChoiceGroup implements ComposedTypeWrapper, Parsable {
-        /**
-         * Composed type representation for type {@link ExtrasPutRequestBodyChoiceGroupMember1}
-         */
-        private ExtrasPutRequestBodyChoiceGroupMember1 extrasPutRequestBodyChoiceGroupMember1;
-        /**
-         * Composed type representation for type {@link String}
-         */
-        private String string;
-        /**
-         * Creates a new instance of the appropriate class based on discriminator value
-         * @param parseNode The parse node to use to read the discriminator value and create the object
-         * @return a {@link ExtrasPutRequestBodyChoiceGroup}
-         */
-        @jakarta.annotation.Nonnull
-        public static ExtrasPutRequestBodyChoiceGroup createFromDiscriminatorValue(@jakarta.annotation.Nonnull final ParseNode parseNode) {
-            Objects.requireNonNull(parseNode);
-            final ExtrasPutRequestBodyChoiceGroup result = new ExtrasPutRequestBodyChoiceGroup();
-            if (parseNode.getStringValue() != null) {
-                result.setString(parseNode.getStringValue());
-            } else {
-                result.setExtrasPutRequestBodyChoiceGroupMember1(new ExtrasPutRequestBodyChoiceGroupMember1());
-            }
-            return result;
-        }
-        /**
-         * Gets the ExtrasPutRequestBody_choiceGroupMember1 property value. Composed type representation for type {@link ExtrasPutRequestBodyChoiceGroupMember1}
-         * @return a {@link ExtrasPutRequestBodyChoiceGroupMember1}
-         */
-        @jakarta.annotation.Nullable
-        public ExtrasPutRequestBodyChoiceGroupMember1 getExtrasPutRequestBodyChoiceGroupMember1() {
-            return this.extrasPutRequestBodyChoiceGroupMember1;
-        }
-        /**
-         * The deserialization information for the current model
-         * @return a {@link Map<String, java.util.function.Consumer<ParseNode>>}
-         */
-        @jakarta.annotation.Nonnull
-        public Map<String, java.util.function.Consumer<ParseNode>> getFieldDeserializers() {
-            if (this.getExtrasPutRequestBodyChoiceGroupMember1() != null) {
-                return ParseNodeHelper.mergeDeserializersForIntersectionWrapper(this.getExtrasPutRequestBodyChoiceGroupMember1());
-            }
-            return new HashMap<String, java.util.function.Consumer<ParseNode>>();
-        }
-        /**
-         * Gets the string property value. Composed type representation for type {@link String}
-         * @return a {@link String}
-         */
-        @jakarta.annotation.Nullable
-        public String getString() {
-            return this.string;
-        }
-        /**
-         * Serializes information the current object
-         * @param writer Serialization writer to use to serialize this model
-         */
-        public void serialize(@jakarta.annotation.Nonnull final SerializationWriter writer) {
-            Objects.requireNonNull(writer);
-            if (this.getString() != null) {
-                writer.writeStringValue(null, this.getString());
-            } else {
-                writer.writeObjectValue(null, this.getExtrasPutRequestBodyChoiceGroupMember1());
-            }
-        }
-        /**
-         * Sets the ExtrasPutRequestBody_choiceGroupMember1 property value. Composed type representation for type {@link ExtrasPutRequestBodyChoiceGroupMember1}
-         * @param value Value to set for the ExtrasPutRequestBody_choiceGroupMember1 property.
-         */
-        public void setExtrasPutRequestBodyChoiceGroupMember1(@jakarta.annotation.Nullable final ExtrasPutRequestBodyChoiceGroupMember1 value) {
-            this.extrasPutRequestBodyChoiceGroupMember1 = value;
-        }
-        /**
-         * Sets the string property value. Composed type representation for type {@link String}
-         * @param value Value to set for the string property.
-         */
-        public void setString(@jakarta.annotation.Nullable final String value) {
-            this.string = value;
-        }
-    }
-    /**
-     * Composed type wrapper for classes {@link ExtrasPutRequestBodyDescriptionMember1}, {@link String}
-     */
-    @jakarta.annotation.Generated("com.microsoft.kiota")
-    public static class ExtrasPutRequestBodyDescription implements ComposedTypeWrapper, Parsable {
-        /**
-         * Composed type representation for type {@link ExtrasPutRequestBodyDescriptionMember1}
-         */
-        private ExtrasPutRequestBodyDescriptionMember1 extrasPutRequestBodyDescriptionMember1;
-        /**
-         * Composed type representation for type {@link String}
-         */
-        private String string;
-        /**
-         * Creates a new instance of the appropriate class based on discriminator value
-         * @param parseNode The parse node to use to read the discriminator value and create the object
-         * @return a {@link ExtrasPutRequestBodyDescription}
-         */
-        @jakarta.annotation.Nonnull
-        public static ExtrasPutRequestBodyDescription createFromDiscriminatorValue(@jakarta.annotation.Nonnull final ParseNode parseNode) {
-            Objects.requireNonNull(parseNode);
-            final ExtrasPutRequestBodyDescription result = new ExtrasPutRequestBodyDescription();
-            if (parseNode.getStringValue() != null) {
-                result.setString(parseNode.getStringValue());
-            } else {
-                result.setExtrasPutRequestBodyDescriptionMember1(new ExtrasPutRequestBodyDescriptionMember1());
-            }
-            return result;
-        }
-        /**
-         * Gets the ExtrasPutRequestBody_descriptionMember1 property value. Composed type representation for type {@link ExtrasPutRequestBodyDescriptionMember1}
-         * @return a {@link ExtrasPutRequestBodyDescriptionMember1}
-         */
-        @jakarta.annotation.Nullable
-        public ExtrasPutRequestBodyDescriptionMember1 getExtrasPutRequestBodyDescriptionMember1() {
-            return this.extrasPutRequestBodyDescriptionMember1;
-        }
-        /**
-         * The deserialization information for the current model
-         * @return a {@link Map<String, java.util.function.Consumer<ParseNode>>}
-         */
-        @jakarta.annotation.Nonnull
-        public Map<String, java.util.function.Consumer<ParseNode>> getFieldDeserializers() {
-            if (this.getExtrasPutRequestBodyDescriptionMember1() != null) {
-                return ParseNodeHelper.mergeDeserializersForIntersectionWrapper(this.getExtrasPutRequestBodyDescriptionMember1());
-            }
-            return new HashMap<String, java.util.function.Consumer<ParseNode>>();
-        }
-        /**
-         * Gets the string property value. Composed type representation for type {@link String}
-         * @return a {@link String}
-         */
-        @jakarta.annotation.Nullable
-        public String getString() {
-            return this.string;
-        }
-        /**
-         * Serializes information the current object
-         * @param writer Serialization writer to use to serialize this model
-         */
-        public void serialize(@jakarta.annotation.Nonnull final SerializationWriter writer) {
-            Objects.requireNonNull(writer);
-            if (this.getString() != null) {
-                writer.writeStringValue(null, this.getString());
-            } else {
-                writer.writeObjectValue(null, this.getExtrasPutRequestBodyDescriptionMember1());
-            }
-        }
-        /**
-         * Sets the ExtrasPutRequestBody_descriptionMember1 property value. Composed type representation for type {@link ExtrasPutRequestBodyDescriptionMember1}
-         * @param value Value to set for the ExtrasPutRequestBody_descriptionMember1 property.
-         */
-        public void setExtrasPutRequestBodyDescriptionMember1(@jakarta.annotation.Nullable final ExtrasPutRequestBodyDescriptionMember1 value) {
-            this.extrasPutRequestBodyDescriptionMember1 = value;
-        }
-        /**
-         * Sets the string property value. Composed type representation for type {@link String}
-         * @param value Value to set for the string property.
-         */
-        public void setString(@jakarta.annotation.Nullable final String value) {
-            this.string = value;
-        }
     }
 }

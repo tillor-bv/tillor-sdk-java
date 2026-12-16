@@ -1,10 +1,8 @@
 package eu.tillor.sdk.generated.models;
 
 import com.microsoft.kiota.serialization.AdditionalDataHolder;
-import com.microsoft.kiota.serialization.ComposedTypeWrapper;
 import com.microsoft.kiota.serialization.Parsable;
 import com.microsoft.kiota.serialization.ParseNode;
-import com.microsoft.kiota.serialization.ParseNodeHelper;
 import com.microsoft.kiota.serialization.SerializationWriter;
 import com.microsoft.kiota.serialization.UntypedNode;
 import java.time.OffsetDateTime;
@@ -508,81 +506,5 @@ public class SignatureRequestWithRelationsSignedDocument implements AdditionalDa
      */
     public void setVersionId(@jakarta.annotation.Nullable final String value) {
         this.versionId = value;
-    }
-    /**
-     * Composed type wrapper for classes {@link SignatureRequestWithRelationsSignedDocumentUserMetadataMember1}, {@link SignatureRequestWithRelationsSignedDocumentUserMetadataMember2}
-     */
-    @jakarta.annotation.Generated("com.microsoft.kiota")
-    public static class SignatureRequestWithRelationsSignedDocumentUserMetadata implements ComposedTypeWrapper, Parsable {
-        /**
-         * Composed type representation for type {@link SignatureRequestWithRelationsSignedDocumentUserMetadataMember1}
-         */
-        private SignatureRequestWithRelationsSignedDocumentUserMetadataMember1 signatureRequestWithRelationsSignedDocumentUserMetadataMember1;
-        /**
-         * Composed type representation for type {@link SignatureRequestWithRelationsSignedDocumentUserMetadataMember2}
-         */
-        private SignatureRequestWithRelationsSignedDocumentUserMetadataMember2 signatureRequestWithRelationsSignedDocumentUserMetadataMember2;
-        /**
-         * Creates a new instance of the appropriate class based on discriminator value
-         * @param parseNode The parse node to use to read the discriminator value and create the object
-         * @return a {@link SignatureRequestWithRelationsSignedDocumentUserMetadata}
-         */
-        @jakarta.annotation.Nonnull
-        public static SignatureRequestWithRelationsSignedDocumentUserMetadata createFromDiscriminatorValue(@jakarta.annotation.Nonnull final ParseNode parseNode) {
-            Objects.requireNonNull(parseNode);
-            final SignatureRequestWithRelationsSignedDocumentUserMetadata result = new SignatureRequestWithRelationsSignedDocumentUserMetadata();
-            result.setSignatureRequestWithRelationsSignedDocumentUserMetadataMember1(new SignatureRequestWithRelationsSignedDocumentUserMetadataMember1());
-            result.setSignatureRequestWithRelationsSignedDocumentUserMetadataMember2(new SignatureRequestWithRelationsSignedDocumentUserMetadataMember2());
-            return result;
-        }
-        /**
-         * The deserialization information for the current model
-         * @return a {@link Map<String, java.util.function.Consumer<ParseNode>>}
-         */
-        @jakarta.annotation.Nonnull
-        public Map<String, java.util.function.Consumer<ParseNode>> getFieldDeserializers() {
-            if (this.getSignatureRequestWithRelationsSignedDocumentUserMetadataMember1() != null || this.getSignatureRequestWithRelationsSignedDocumentUserMetadataMember2() != null) {
-                return ParseNodeHelper.mergeDeserializersForIntersectionWrapper(this.getSignatureRequestWithRelationsSignedDocumentUserMetadataMember1(), this.getSignatureRequestWithRelationsSignedDocumentUserMetadataMember2());
-            }
-            return new HashMap<String, java.util.function.Consumer<ParseNode>>();
-        }
-        /**
-         * Gets the SignatureRequestWithRelations_signedDocument_userMetadataMember1 property value. Composed type representation for type {@link SignatureRequestWithRelationsSignedDocumentUserMetadataMember1}
-         * @return a {@link SignatureRequestWithRelationsSignedDocumentUserMetadataMember1}
-         */
-        @jakarta.annotation.Nullable
-        public SignatureRequestWithRelationsSignedDocumentUserMetadataMember1 getSignatureRequestWithRelationsSignedDocumentUserMetadataMember1() {
-            return this.signatureRequestWithRelationsSignedDocumentUserMetadataMember1;
-        }
-        /**
-         * Gets the SignatureRequestWithRelations_signedDocument_userMetadataMember2 property value. Composed type representation for type {@link SignatureRequestWithRelationsSignedDocumentUserMetadataMember2}
-         * @return a {@link SignatureRequestWithRelationsSignedDocumentUserMetadataMember2}
-         */
-        @jakarta.annotation.Nullable
-        public SignatureRequestWithRelationsSignedDocumentUserMetadataMember2 getSignatureRequestWithRelationsSignedDocumentUserMetadataMember2() {
-            return this.signatureRequestWithRelationsSignedDocumentUserMetadataMember2;
-        }
-        /**
-         * Serializes information the current object
-         * @param writer Serialization writer to use to serialize this model
-         */
-        public void serialize(@jakarta.annotation.Nonnull final SerializationWriter writer) {
-            Objects.requireNonNull(writer);
-            writer.writeObjectValue(null, this.getSignatureRequestWithRelationsSignedDocumentUserMetadataMember1(), this.getSignatureRequestWithRelationsSignedDocumentUserMetadataMember2());
-        }
-        /**
-         * Sets the SignatureRequestWithRelations_signedDocument_userMetadataMember1 property value. Composed type representation for type {@link SignatureRequestWithRelationsSignedDocumentUserMetadataMember1}
-         * @param value Value to set for the SignatureRequestWithRelations_signedDocument_userMetadataMember1 property.
-         */
-        public void setSignatureRequestWithRelationsSignedDocumentUserMetadataMember1(@jakarta.annotation.Nullable final SignatureRequestWithRelationsSignedDocumentUserMetadataMember1 value) {
-            this.signatureRequestWithRelationsSignedDocumentUserMetadataMember1 = value;
-        }
-        /**
-         * Sets the SignatureRequestWithRelations_signedDocument_userMetadataMember2 property value. Composed type representation for type {@link SignatureRequestWithRelationsSignedDocumentUserMetadataMember2}
-         * @param value Value to set for the SignatureRequestWithRelations_signedDocument_userMetadataMember2 property.
-         */
-        public void setSignatureRequestWithRelationsSignedDocumentUserMetadataMember2(@jakarta.annotation.Nullable final SignatureRequestWithRelationsSignedDocumentUserMetadataMember2 value) {
-            this.signatureRequestWithRelationsSignedDocumentUserMetadataMember2 = value;
-        }
     }
 }

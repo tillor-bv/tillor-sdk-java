@@ -1,10 +1,8 @@
 package eu.tillor.sdk.generated.orgs.item.organization.profile;
 
 import com.microsoft.kiota.serialization.AdditionalDataHolder;
-import com.microsoft.kiota.serialization.ComposedTypeWrapper;
 import com.microsoft.kiota.serialization.Parsable;
 import com.microsoft.kiota.serialization.ParseNode;
-import com.microsoft.kiota.serialization.ParseNodeHelper;
 import com.microsoft.kiota.serialization.SerializationWriter;
 import java.util.HashMap;
 import java.util.Map;
@@ -22,19 +20,19 @@ public class ProfileGetResponse implements AdditionalDataHolder, Parsable {
     /**
      * The address property
      */
-    private ProfileGetResponseAddress address;
+    private String address;
     /**
      * The backgroundImage property
      */
-    private ProfileGetResponseBackgroundImage backgroundImage;
+    private String backgroundImage;
     /**
      * The bic property
      */
-    private ProfileGetResponseBic bic;
+    private String bic;
     /**
      * The city property
      */
-    private ProfileGetResponseCity city;
+    private String city;
     /**
      * The country property
      */
@@ -46,11 +44,11 @@ public class ProfileGetResponse implements AdditionalDataHolder, Parsable {
     /**
      * The email property
      */
-    private ProfileGetResponseEmail email;
+    private String email;
     /**
      * The iban property
      */
-    private ProfileGetResponseIban iban;
+    private String iban;
     /**
      * The id property
      */
@@ -58,11 +56,11 @@ public class ProfileGetResponse implements AdditionalDataHolder, Parsable {
     /**
      * The legalForm property
      */
-    private ProfileGetResponseLegalForm legalForm;
+    private String legalForm;
     /**
      * The legalName property
      */
-    private ProfileGetResponseLegalName legalName;
+    private String legalName;
     /**
      * The locale property
      */
@@ -70,7 +68,7 @@ public class ProfileGetResponse implements AdditionalDataHolder, Parsable {
     /**
      * The logo property
      */
-    private ProfileGetResponseLogo logo;
+    private String logo;
     /**
      * The maintenanceMode property
      */
@@ -82,23 +80,23 @@ public class ProfileGetResponse implements AdditionalDataHolder, Parsable {
     /**
      * The phone property
      */
-    private ProfileGetResponsePhone phone;
+    private String phone;
     /**
      * The supportEmail property
      */
-    private ProfileGetResponseSupportEmail supportEmail;
+    private String supportEmail;
     /**
      * The vatNumber property
      */
-    private ProfileGetResponseVatNumber vatNumber;
+    private String vatNumber;
     /**
      * The website property
      */
-    private ProfileGetResponseWebsite website;
+    private String website;
     /**
      * The zipCode property
      */
-    private ProfileGetResponseZipCode zipCode;
+    private String zipCode;
     /**
      * Instantiates a new {@link ProfileGetResponse} and sets the default values.
      */
@@ -133,34 +131,34 @@ public class ProfileGetResponse implements AdditionalDataHolder, Parsable {
     }
     /**
      * Gets the address property value. The address property
-     * @return a {@link ProfileGetResponseAddress}
+     * @return a {@link String}
      */
     @jakarta.annotation.Nullable
-    public ProfileGetResponseAddress getAddress() {
+    public String getAddress() {
         return this.address;
     }
     /**
      * Gets the backgroundImage property value. The backgroundImage property
-     * @return a {@link ProfileGetResponseBackgroundImage}
+     * @return a {@link String}
      */
     @jakarta.annotation.Nullable
-    public ProfileGetResponseBackgroundImage getBackgroundImage() {
+    public String getBackgroundImage() {
         return this.backgroundImage;
     }
     /**
      * Gets the bic property value. The bic property
-     * @return a {@link ProfileGetResponseBic}
+     * @return a {@link String}
      */
     @jakarta.annotation.Nullable
-    public ProfileGetResponseBic getBic() {
+    public String getBic() {
         return this.bic;
     }
     /**
      * Gets the city property value. The city property
-     * @return a {@link ProfileGetResponseCity}
+     * @return a {@link String}
      */
     @jakarta.annotation.Nullable
-    public ProfileGetResponseCity getCity() {
+    public String getCity() {
         return this.city;
     }
     /**
@@ -181,10 +179,10 @@ public class ProfileGetResponse implements AdditionalDataHolder, Parsable {
     }
     /**
      * Gets the email property value. The email property
-     * @return a {@link ProfileGetResponseEmail}
+     * @return a {@link String}
      */
     @jakarta.annotation.Nullable
-    public ProfileGetResponseEmail getEmail() {
+    public String getEmail() {
         return this.email;
     }
     /**
@@ -195,34 +193,34 @@ public class ProfileGetResponse implements AdditionalDataHolder, Parsable {
     public Map<String, java.util.function.Consumer<ParseNode>> getFieldDeserializers() {
         final HashMap<String, java.util.function.Consumer<ParseNode>> deserializerMap = new HashMap<String, java.util.function.Consumer<ParseNode>>(21);
         deserializerMap.put("accountantEmails", (n) -> { this.setAccountantEmails(n.getCollectionOfPrimitiveValues(String.class)); });
-        deserializerMap.put("address", (n) -> { this.setAddress(n.getObjectValue(ProfileGetResponseAddress::createFromDiscriminatorValue)); });
-        deserializerMap.put("backgroundImage", (n) -> { this.setBackgroundImage(n.getObjectValue(ProfileGetResponseBackgroundImage::createFromDiscriminatorValue)); });
-        deserializerMap.put("bic", (n) -> { this.setBic(n.getObjectValue(ProfileGetResponseBic::createFromDiscriminatorValue)); });
-        deserializerMap.put("city", (n) -> { this.setCity(n.getObjectValue(ProfileGetResponseCity::createFromDiscriminatorValue)); });
+        deserializerMap.put("address", (n) -> { this.setAddress(n.getStringValue()); });
+        deserializerMap.put("backgroundImage", (n) -> { this.setBackgroundImage(n.getStringValue()); });
+        deserializerMap.put("bic", (n) -> { this.setBic(n.getStringValue()); });
+        deserializerMap.put("city", (n) -> { this.setCity(n.getStringValue()); });
         deserializerMap.put("country", (n) -> { this.setCountry(n.getStringValue()); });
         deserializerMap.put("currency", (n) -> { this.setCurrency(n.getStringValue()); });
-        deserializerMap.put("email", (n) -> { this.setEmail(n.getObjectValue(ProfileGetResponseEmail::createFromDiscriminatorValue)); });
-        deserializerMap.put("iban", (n) -> { this.setIban(n.getObjectValue(ProfileGetResponseIban::createFromDiscriminatorValue)); });
+        deserializerMap.put("email", (n) -> { this.setEmail(n.getStringValue()); });
+        deserializerMap.put("iban", (n) -> { this.setIban(n.getStringValue()); });
         deserializerMap.put("id", (n) -> { this.setId(n.getStringValue()); });
-        deserializerMap.put("legalForm", (n) -> { this.setLegalForm(n.getObjectValue(ProfileGetResponseLegalForm::createFromDiscriminatorValue)); });
-        deserializerMap.put("legalName", (n) -> { this.setLegalName(n.getObjectValue(ProfileGetResponseLegalName::createFromDiscriminatorValue)); });
+        deserializerMap.put("legalForm", (n) -> { this.setLegalForm(n.getStringValue()); });
+        deserializerMap.put("legalName", (n) -> { this.setLegalName(n.getStringValue()); });
         deserializerMap.put("locale", (n) -> { this.setLocale(n.getStringValue()); });
-        deserializerMap.put("logo", (n) -> { this.setLogo(n.getObjectValue(ProfileGetResponseLogo::createFromDiscriminatorValue)); });
+        deserializerMap.put("logo", (n) -> { this.setLogo(n.getStringValue()); });
         deserializerMap.put("maintenanceMode", (n) -> { this.setMaintenanceMode(n.getBooleanValue()); });
         deserializerMap.put("name", (n) -> { this.setName(n.getStringValue()); });
-        deserializerMap.put("phone", (n) -> { this.setPhone(n.getObjectValue(ProfileGetResponsePhone::createFromDiscriminatorValue)); });
-        deserializerMap.put("supportEmail", (n) -> { this.setSupportEmail(n.getObjectValue(ProfileGetResponseSupportEmail::createFromDiscriminatorValue)); });
-        deserializerMap.put("vatNumber", (n) -> { this.setVatNumber(n.getObjectValue(ProfileGetResponseVatNumber::createFromDiscriminatorValue)); });
-        deserializerMap.put("website", (n) -> { this.setWebsite(n.getObjectValue(ProfileGetResponseWebsite::createFromDiscriminatorValue)); });
-        deserializerMap.put("zipCode", (n) -> { this.setZipCode(n.getObjectValue(ProfileGetResponseZipCode::createFromDiscriminatorValue)); });
+        deserializerMap.put("phone", (n) -> { this.setPhone(n.getStringValue()); });
+        deserializerMap.put("supportEmail", (n) -> { this.setSupportEmail(n.getStringValue()); });
+        deserializerMap.put("vatNumber", (n) -> { this.setVatNumber(n.getStringValue()); });
+        deserializerMap.put("website", (n) -> { this.setWebsite(n.getStringValue()); });
+        deserializerMap.put("zipCode", (n) -> { this.setZipCode(n.getStringValue()); });
         return deserializerMap;
     }
     /**
      * Gets the iban property value. The iban property
-     * @return a {@link ProfileGetResponseIban}
+     * @return a {@link String}
      */
     @jakarta.annotation.Nullable
-    public ProfileGetResponseIban getIban() {
+    public String getIban() {
         return this.iban;
     }
     /**
@@ -235,18 +233,18 @@ public class ProfileGetResponse implements AdditionalDataHolder, Parsable {
     }
     /**
      * Gets the legalForm property value. The legalForm property
-     * @return a {@link ProfileGetResponseLegalForm}
+     * @return a {@link String}
      */
     @jakarta.annotation.Nullable
-    public ProfileGetResponseLegalForm getLegalForm() {
+    public String getLegalForm() {
         return this.legalForm;
     }
     /**
      * Gets the legalName property value. The legalName property
-     * @return a {@link ProfileGetResponseLegalName}
+     * @return a {@link String}
      */
     @jakarta.annotation.Nullable
-    public ProfileGetResponseLegalName getLegalName() {
+    public String getLegalName() {
         return this.legalName;
     }
     /**
@@ -259,10 +257,10 @@ public class ProfileGetResponse implements AdditionalDataHolder, Parsable {
     }
     /**
      * Gets the logo property value. The logo property
-     * @return a {@link ProfileGetResponseLogo}
+     * @return a {@link String}
      */
     @jakarta.annotation.Nullable
-    public ProfileGetResponseLogo getLogo() {
+    public String getLogo() {
         return this.logo;
     }
     /**
@@ -283,42 +281,42 @@ public class ProfileGetResponse implements AdditionalDataHolder, Parsable {
     }
     /**
      * Gets the phone property value. The phone property
-     * @return a {@link ProfileGetResponsePhone}
+     * @return a {@link String}
      */
     @jakarta.annotation.Nullable
-    public ProfileGetResponsePhone getPhone() {
+    public String getPhone() {
         return this.phone;
     }
     /**
      * Gets the supportEmail property value. The supportEmail property
-     * @return a {@link ProfileGetResponseSupportEmail}
+     * @return a {@link String}
      */
     @jakarta.annotation.Nullable
-    public ProfileGetResponseSupportEmail getSupportEmail() {
+    public String getSupportEmail() {
         return this.supportEmail;
     }
     /**
      * Gets the vatNumber property value. The vatNumber property
-     * @return a {@link ProfileGetResponseVatNumber}
+     * @return a {@link String}
      */
     @jakarta.annotation.Nullable
-    public ProfileGetResponseVatNumber getVatNumber() {
+    public String getVatNumber() {
         return this.vatNumber;
     }
     /**
      * Gets the website property value. The website property
-     * @return a {@link ProfileGetResponseWebsite}
+     * @return a {@link String}
      */
     @jakarta.annotation.Nullable
-    public ProfileGetResponseWebsite getWebsite() {
+    public String getWebsite() {
         return this.website;
     }
     /**
      * Gets the zipCode property value. The zipCode property
-     * @return a {@link ProfileGetResponseZipCode}
+     * @return a {@link String}
      */
     @jakarta.annotation.Nullable
-    public ProfileGetResponseZipCode getZipCode() {
+    public String getZipCode() {
         return this.zipCode;
     }
     /**
@@ -328,26 +326,26 @@ public class ProfileGetResponse implements AdditionalDataHolder, Parsable {
     public void serialize(@jakarta.annotation.Nonnull final SerializationWriter writer) {
         Objects.requireNonNull(writer);
         writer.writeCollectionOfPrimitiveValues("accountantEmails", this.getAccountantEmails());
-        writer.writeObjectValue("address", this.getAddress());
-        writer.writeObjectValue("backgroundImage", this.getBackgroundImage());
-        writer.writeObjectValue("bic", this.getBic());
-        writer.writeObjectValue("city", this.getCity());
+        writer.writeStringValue("address", this.getAddress());
+        writer.writeStringValue("backgroundImage", this.getBackgroundImage());
+        writer.writeStringValue("bic", this.getBic());
+        writer.writeStringValue("city", this.getCity());
         writer.writeStringValue("country", this.getCountry());
         writer.writeStringValue("currency", this.getCurrency());
-        writer.writeObjectValue("email", this.getEmail());
-        writer.writeObjectValue("iban", this.getIban());
+        writer.writeStringValue("email", this.getEmail());
+        writer.writeStringValue("iban", this.getIban());
         writer.writeStringValue("id", this.getId());
-        writer.writeObjectValue("legalForm", this.getLegalForm());
-        writer.writeObjectValue("legalName", this.getLegalName());
+        writer.writeStringValue("legalForm", this.getLegalForm());
+        writer.writeStringValue("legalName", this.getLegalName());
         writer.writeStringValue("locale", this.getLocale());
-        writer.writeObjectValue("logo", this.getLogo());
+        writer.writeStringValue("logo", this.getLogo());
         writer.writeBooleanValue("maintenanceMode", this.getMaintenanceMode());
         writer.writeStringValue("name", this.getName());
-        writer.writeObjectValue("phone", this.getPhone());
-        writer.writeObjectValue("supportEmail", this.getSupportEmail());
-        writer.writeObjectValue("vatNumber", this.getVatNumber());
-        writer.writeObjectValue("website", this.getWebsite());
-        writer.writeObjectValue("zipCode", this.getZipCode());
+        writer.writeStringValue("phone", this.getPhone());
+        writer.writeStringValue("supportEmail", this.getSupportEmail());
+        writer.writeStringValue("vatNumber", this.getVatNumber());
+        writer.writeStringValue("website", this.getWebsite());
+        writer.writeStringValue("zipCode", this.getZipCode());
         writer.writeAdditionalData(eu.tillor.sdk.internal.Json.nodeValues(this.getAdditionalData()));
     }
     /**
@@ -368,28 +366,28 @@ public class ProfileGetResponse implements AdditionalDataHolder, Parsable {
      * Sets the address property value. The address property
      * @param value Value to set for the address property.
      */
-    public void setAddress(@jakarta.annotation.Nullable final ProfileGetResponseAddress value) {
+    public void setAddress(@jakarta.annotation.Nullable final String value) {
         this.address = value;
     }
     /**
      * Sets the backgroundImage property value. The backgroundImage property
      * @param value Value to set for the backgroundImage property.
      */
-    public void setBackgroundImage(@jakarta.annotation.Nullable final ProfileGetResponseBackgroundImage value) {
+    public void setBackgroundImage(@jakarta.annotation.Nullable final String value) {
         this.backgroundImage = value;
     }
     /**
      * Sets the bic property value. The bic property
      * @param value Value to set for the bic property.
      */
-    public void setBic(@jakarta.annotation.Nullable final ProfileGetResponseBic value) {
+    public void setBic(@jakarta.annotation.Nullable final String value) {
         this.bic = value;
     }
     /**
      * Sets the city property value. The city property
      * @param value Value to set for the city property.
      */
-    public void setCity(@jakarta.annotation.Nullable final ProfileGetResponseCity value) {
+    public void setCity(@jakarta.annotation.Nullable final String value) {
         this.city = value;
     }
     /**
@@ -410,14 +408,14 @@ public class ProfileGetResponse implements AdditionalDataHolder, Parsable {
      * Sets the email property value. The email property
      * @param value Value to set for the email property.
      */
-    public void setEmail(@jakarta.annotation.Nullable final ProfileGetResponseEmail value) {
+    public void setEmail(@jakarta.annotation.Nullable final String value) {
         this.email = value;
     }
     /**
      * Sets the iban property value. The iban property
      * @param value Value to set for the iban property.
      */
-    public void setIban(@jakarta.annotation.Nullable final ProfileGetResponseIban value) {
+    public void setIban(@jakarta.annotation.Nullable final String value) {
         this.iban = value;
     }
     /**
@@ -431,14 +429,14 @@ public class ProfileGetResponse implements AdditionalDataHolder, Parsable {
      * Sets the legalForm property value. The legalForm property
      * @param value Value to set for the legalForm property.
      */
-    public void setLegalForm(@jakarta.annotation.Nullable final ProfileGetResponseLegalForm value) {
+    public void setLegalForm(@jakarta.annotation.Nullable final String value) {
         this.legalForm = value;
     }
     /**
      * Sets the legalName property value. The legalName property
      * @param value Value to set for the legalName property.
      */
-    public void setLegalName(@jakarta.annotation.Nullable final ProfileGetResponseLegalName value) {
+    public void setLegalName(@jakarta.annotation.Nullable final String value) {
         this.legalName = value;
     }
     /**
@@ -452,7 +450,7 @@ public class ProfileGetResponse implements AdditionalDataHolder, Parsable {
      * Sets the logo property value. The logo property
      * @param value Value to set for the logo property.
      */
-    public void setLogo(@jakarta.annotation.Nullable final ProfileGetResponseLogo value) {
+    public void setLogo(@jakarta.annotation.Nullable final String value) {
         this.logo = value;
     }
     /**
@@ -473,1197 +471,35 @@ public class ProfileGetResponse implements AdditionalDataHolder, Parsable {
      * Sets the phone property value. The phone property
      * @param value Value to set for the phone property.
      */
-    public void setPhone(@jakarta.annotation.Nullable final ProfileGetResponsePhone value) {
+    public void setPhone(@jakarta.annotation.Nullable final String value) {
         this.phone = value;
     }
     /**
      * Sets the supportEmail property value. The supportEmail property
      * @param value Value to set for the supportEmail property.
      */
-    public void setSupportEmail(@jakarta.annotation.Nullable final ProfileGetResponseSupportEmail value) {
+    public void setSupportEmail(@jakarta.annotation.Nullable final String value) {
         this.supportEmail = value;
     }
     /**
      * Sets the vatNumber property value. The vatNumber property
      * @param value Value to set for the vatNumber property.
      */
-    public void setVatNumber(@jakarta.annotation.Nullable final ProfileGetResponseVatNumber value) {
+    public void setVatNumber(@jakarta.annotation.Nullable final String value) {
         this.vatNumber = value;
     }
     /**
      * Sets the website property value. The website property
      * @param value Value to set for the website property.
      */
-    public void setWebsite(@jakarta.annotation.Nullable final ProfileGetResponseWebsite value) {
+    public void setWebsite(@jakarta.annotation.Nullable final String value) {
         this.website = value;
     }
     /**
      * Sets the zipCode property value. The zipCode property
      * @param value Value to set for the zipCode property.
      */
-    public void setZipCode(@jakarta.annotation.Nullable final ProfileGetResponseZipCode value) {
+    public void setZipCode(@jakarta.annotation.Nullable final String value) {
         this.zipCode = value;
-    }
-    /**
-     * Composed type wrapper for classes {@link ProfileGetResponseAddressMember1}, {@link String}
-     */
-    @jakarta.annotation.Generated("com.microsoft.kiota")
-    public static class ProfileGetResponseAddress implements ComposedTypeWrapper, Parsable {
-        /**
-         * Composed type representation for type {@link ProfileGetResponseAddressMember1}
-         */
-        private ProfileGetResponseAddressMember1 profileGetResponseAddressMember1;
-        /**
-         * Composed type representation for type {@link String}
-         */
-        private String string;
-        /**
-         * Creates a new instance of the appropriate class based on discriminator value
-         * @param parseNode The parse node to use to read the discriminator value and create the object
-         * @return a {@link ProfileGetResponseAddress}
-         */
-        @jakarta.annotation.Nonnull
-        public static ProfileGetResponseAddress createFromDiscriminatorValue(@jakarta.annotation.Nonnull final ParseNode parseNode) {
-            Objects.requireNonNull(parseNode);
-            final ProfileGetResponseAddress result = new ProfileGetResponseAddress();
-            if (parseNode.getStringValue() != null) {
-                result.setString(parseNode.getStringValue());
-            } else {
-                result.setProfileGetResponseAddressMember1(new ProfileGetResponseAddressMember1());
-            }
-            return result;
-        }
-        /**
-         * The deserialization information for the current model
-         * @return a {@link Map<String, java.util.function.Consumer<ParseNode>>}
-         */
-        @jakarta.annotation.Nonnull
-        public Map<String, java.util.function.Consumer<ParseNode>> getFieldDeserializers() {
-            if (this.getProfileGetResponseAddressMember1() != null) {
-                return ParseNodeHelper.mergeDeserializersForIntersectionWrapper(this.getProfileGetResponseAddressMember1());
-            }
-            return new HashMap<String, java.util.function.Consumer<ParseNode>>();
-        }
-        /**
-         * Gets the profileGetResponse_addressMember1 property value. Composed type representation for type {@link ProfileGetResponseAddressMember1}
-         * @return a {@link ProfileGetResponseAddressMember1}
-         */
-        @jakarta.annotation.Nullable
-        public ProfileGetResponseAddressMember1 getProfileGetResponseAddressMember1() {
-            return this.profileGetResponseAddressMember1;
-        }
-        /**
-         * Gets the string property value. Composed type representation for type {@link String}
-         * @return a {@link String}
-         */
-        @jakarta.annotation.Nullable
-        public String getString() {
-            return this.string;
-        }
-        /**
-         * Serializes information the current object
-         * @param writer Serialization writer to use to serialize this model
-         */
-        public void serialize(@jakarta.annotation.Nonnull final SerializationWriter writer) {
-            Objects.requireNonNull(writer);
-            if (this.getString() != null) {
-                writer.writeStringValue(null, this.getString());
-            } else {
-                writer.writeObjectValue(null, this.getProfileGetResponseAddressMember1());
-            }
-        }
-        /**
-         * Sets the profileGetResponse_addressMember1 property value. Composed type representation for type {@link ProfileGetResponseAddressMember1}
-         * @param value Value to set for the profileGetResponse_addressMember1 property.
-         */
-        public void setProfileGetResponseAddressMember1(@jakarta.annotation.Nullable final ProfileGetResponseAddressMember1 value) {
-            this.profileGetResponseAddressMember1 = value;
-        }
-        /**
-         * Sets the string property value. Composed type representation for type {@link String}
-         * @param value Value to set for the string property.
-         */
-        public void setString(@jakarta.annotation.Nullable final String value) {
-            this.string = value;
-        }
-    }
-    /**
-     * Composed type wrapper for classes {@link ProfileGetResponseBackgroundImageMember1}, {@link String}
-     */
-    @jakarta.annotation.Generated("com.microsoft.kiota")
-    public static class ProfileGetResponseBackgroundImage implements ComposedTypeWrapper, Parsable {
-        /**
-         * Composed type representation for type {@link ProfileGetResponseBackgroundImageMember1}
-         */
-        private ProfileGetResponseBackgroundImageMember1 profileGetResponseBackgroundImageMember1;
-        /**
-         * Composed type representation for type {@link String}
-         */
-        private String string;
-        /**
-         * Creates a new instance of the appropriate class based on discriminator value
-         * @param parseNode The parse node to use to read the discriminator value and create the object
-         * @return a {@link ProfileGetResponseBackgroundImage}
-         */
-        @jakarta.annotation.Nonnull
-        public static ProfileGetResponseBackgroundImage createFromDiscriminatorValue(@jakarta.annotation.Nonnull final ParseNode parseNode) {
-            Objects.requireNonNull(parseNode);
-            final ProfileGetResponseBackgroundImage result = new ProfileGetResponseBackgroundImage();
-            if (parseNode.getStringValue() != null) {
-                result.setString(parseNode.getStringValue());
-            } else {
-                result.setProfileGetResponseBackgroundImageMember1(new ProfileGetResponseBackgroundImageMember1());
-            }
-            return result;
-        }
-        /**
-         * The deserialization information for the current model
-         * @return a {@link Map<String, java.util.function.Consumer<ParseNode>>}
-         */
-        @jakarta.annotation.Nonnull
-        public Map<String, java.util.function.Consumer<ParseNode>> getFieldDeserializers() {
-            if (this.getProfileGetResponseBackgroundImageMember1() != null) {
-                return ParseNodeHelper.mergeDeserializersForIntersectionWrapper(this.getProfileGetResponseBackgroundImageMember1());
-            }
-            return new HashMap<String, java.util.function.Consumer<ParseNode>>();
-        }
-        /**
-         * Gets the profileGetResponse_backgroundImageMember1 property value. Composed type representation for type {@link ProfileGetResponseBackgroundImageMember1}
-         * @return a {@link ProfileGetResponseBackgroundImageMember1}
-         */
-        @jakarta.annotation.Nullable
-        public ProfileGetResponseBackgroundImageMember1 getProfileGetResponseBackgroundImageMember1() {
-            return this.profileGetResponseBackgroundImageMember1;
-        }
-        /**
-         * Gets the string property value. Composed type representation for type {@link String}
-         * @return a {@link String}
-         */
-        @jakarta.annotation.Nullable
-        public String getString() {
-            return this.string;
-        }
-        /**
-         * Serializes information the current object
-         * @param writer Serialization writer to use to serialize this model
-         */
-        public void serialize(@jakarta.annotation.Nonnull final SerializationWriter writer) {
-            Objects.requireNonNull(writer);
-            if (this.getString() != null) {
-                writer.writeStringValue(null, this.getString());
-            } else {
-                writer.writeObjectValue(null, this.getProfileGetResponseBackgroundImageMember1());
-            }
-        }
-        /**
-         * Sets the profileGetResponse_backgroundImageMember1 property value. Composed type representation for type {@link ProfileGetResponseBackgroundImageMember1}
-         * @param value Value to set for the profileGetResponse_backgroundImageMember1 property.
-         */
-        public void setProfileGetResponseBackgroundImageMember1(@jakarta.annotation.Nullable final ProfileGetResponseBackgroundImageMember1 value) {
-            this.profileGetResponseBackgroundImageMember1 = value;
-        }
-        /**
-         * Sets the string property value. Composed type representation for type {@link String}
-         * @param value Value to set for the string property.
-         */
-        public void setString(@jakarta.annotation.Nullable final String value) {
-            this.string = value;
-        }
-    }
-    /**
-     * Composed type wrapper for classes {@link ProfileGetResponseBicMember1}, {@link String}
-     */
-    @jakarta.annotation.Generated("com.microsoft.kiota")
-    public static class ProfileGetResponseBic implements ComposedTypeWrapper, Parsable {
-        /**
-         * Composed type representation for type {@link ProfileGetResponseBicMember1}
-         */
-        private ProfileGetResponseBicMember1 profileGetResponseBicMember1;
-        /**
-         * Composed type representation for type {@link String}
-         */
-        private String string;
-        /**
-         * Creates a new instance of the appropriate class based on discriminator value
-         * @param parseNode The parse node to use to read the discriminator value and create the object
-         * @return a {@link ProfileGetResponseBic}
-         */
-        @jakarta.annotation.Nonnull
-        public static ProfileGetResponseBic createFromDiscriminatorValue(@jakarta.annotation.Nonnull final ParseNode parseNode) {
-            Objects.requireNonNull(parseNode);
-            final ProfileGetResponseBic result = new ProfileGetResponseBic();
-            if (parseNode.getStringValue() != null) {
-                result.setString(parseNode.getStringValue());
-            } else {
-                result.setProfileGetResponseBicMember1(new ProfileGetResponseBicMember1());
-            }
-            return result;
-        }
-        /**
-         * The deserialization information for the current model
-         * @return a {@link Map<String, java.util.function.Consumer<ParseNode>>}
-         */
-        @jakarta.annotation.Nonnull
-        public Map<String, java.util.function.Consumer<ParseNode>> getFieldDeserializers() {
-            if (this.getProfileGetResponseBicMember1() != null) {
-                return ParseNodeHelper.mergeDeserializersForIntersectionWrapper(this.getProfileGetResponseBicMember1());
-            }
-            return new HashMap<String, java.util.function.Consumer<ParseNode>>();
-        }
-        /**
-         * Gets the profileGetResponse_bicMember1 property value. Composed type representation for type {@link ProfileGetResponseBicMember1}
-         * @return a {@link ProfileGetResponseBicMember1}
-         */
-        @jakarta.annotation.Nullable
-        public ProfileGetResponseBicMember1 getProfileGetResponseBicMember1() {
-            return this.profileGetResponseBicMember1;
-        }
-        /**
-         * Gets the string property value. Composed type representation for type {@link String}
-         * @return a {@link String}
-         */
-        @jakarta.annotation.Nullable
-        public String getString() {
-            return this.string;
-        }
-        /**
-         * Serializes information the current object
-         * @param writer Serialization writer to use to serialize this model
-         */
-        public void serialize(@jakarta.annotation.Nonnull final SerializationWriter writer) {
-            Objects.requireNonNull(writer);
-            if (this.getString() != null) {
-                writer.writeStringValue(null, this.getString());
-            } else {
-                writer.writeObjectValue(null, this.getProfileGetResponseBicMember1());
-            }
-        }
-        /**
-         * Sets the profileGetResponse_bicMember1 property value. Composed type representation for type {@link ProfileGetResponseBicMember1}
-         * @param value Value to set for the profileGetResponse_bicMember1 property.
-         */
-        public void setProfileGetResponseBicMember1(@jakarta.annotation.Nullable final ProfileGetResponseBicMember1 value) {
-            this.profileGetResponseBicMember1 = value;
-        }
-        /**
-         * Sets the string property value. Composed type representation for type {@link String}
-         * @param value Value to set for the string property.
-         */
-        public void setString(@jakarta.annotation.Nullable final String value) {
-            this.string = value;
-        }
-    }
-    /**
-     * Composed type wrapper for classes {@link ProfileGetResponseCityMember1}, {@link String}
-     */
-    @jakarta.annotation.Generated("com.microsoft.kiota")
-    public static class ProfileGetResponseCity implements ComposedTypeWrapper, Parsable {
-        /**
-         * Composed type representation for type {@link ProfileGetResponseCityMember1}
-         */
-        private ProfileGetResponseCityMember1 profileGetResponseCityMember1;
-        /**
-         * Composed type representation for type {@link String}
-         */
-        private String string;
-        /**
-         * Creates a new instance of the appropriate class based on discriminator value
-         * @param parseNode The parse node to use to read the discriminator value and create the object
-         * @return a {@link ProfileGetResponseCity}
-         */
-        @jakarta.annotation.Nonnull
-        public static ProfileGetResponseCity createFromDiscriminatorValue(@jakarta.annotation.Nonnull final ParseNode parseNode) {
-            Objects.requireNonNull(parseNode);
-            final ProfileGetResponseCity result = new ProfileGetResponseCity();
-            if (parseNode.getStringValue() != null) {
-                result.setString(parseNode.getStringValue());
-            } else {
-                result.setProfileGetResponseCityMember1(new ProfileGetResponseCityMember1());
-            }
-            return result;
-        }
-        /**
-         * The deserialization information for the current model
-         * @return a {@link Map<String, java.util.function.Consumer<ParseNode>>}
-         */
-        @jakarta.annotation.Nonnull
-        public Map<String, java.util.function.Consumer<ParseNode>> getFieldDeserializers() {
-            if (this.getProfileGetResponseCityMember1() != null) {
-                return ParseNodeHelper.mergeDeserializersForIntersectionWrapper(this.getProfileGetResponseCityMember1());
-            }
-            return new HashMap<String, java.util.function.Consumer<ParseNode>>();
-        }
-        /**
-         * Gets the profileGetResponse_cityMember1 property value. Composed type representation for type {@link ProfileGetResponseCityMember1}
-         * @return a {@link ProfileGetResponseCityMember1}
-         */
-        @jakarta.annotation.Nullable
-        public ProfileGetResponseCityMember1 getProfileGetResponseCityMember1() {
-            return this.profileGetResponseCityMember1;
-        }
-        /**
-         * Gets the string property value. Composed type representation for type {@link String}
-         * @return a {@link String}
-         */
-        @jakarta.annotation.Nullable
-        public String getString() {
-            return this.string;
-        }
-        /**
-         * Serializes information the current object
-         * @param writer Serialization writer to use to serialize this model
-         */
-        public void serialize(@jakarta.annotation.Nonnull final SerializationWriter writer) {
-            Objects.requireNonNull(writer);
-            if (this.getString() != null) {
-                writer.writeStringValue(null, this.getString());
-            } else {
-                writer.writeObjectValue(null, this.getProfileGetResponseCityMember1());
-            }
-        }
-        /**
-         * Sets the profileGetResponse_cityMember1 property value. Composed type representation for type {@link ProfileGetResponseCityMember1}
-         * @param value Value to set for the profileGetResponse_cityMember1 property.
-         */
-        public void setProfileGetResponseCityMember1(@jakarta.annotation.Nullable final ProfileGetResponseCityMember1 value) {
-            this.profileGetResponseCityMember1 = value;
-        }
-        /**
-         * Sets the string property value. Composed type representation for type {@link String}
-         * @param value Value to set for the string property.
-         */
-        public void setString(@jakarta.annotation.Nullable final String value) {
-            this.string = value;
-        }
-    }
-    /**
-     * Composed type wrapper for classes {@link ProfileGetResponseEmailMember1}, {@link String}
-     */
-    @jakarta.annotation.Generated("com.microsoft.kiota")
-    public static class ProfileGetResponseEmail implements ComposedTypeWrapper, Parsable {
-        /**
-         * Composed type representation for type {@link ProfileGetResponseEmailMember1}
-         */
-        private ProfileGetResponseEmailMember1 profileGetResponseEmailMember1;
-        /**
-         * Composed type representation for type {@link String}
-         */
-        private String string;
-        /**
-         * Creates a new instance of the appropriate class based on discriminator value
-         * @param parseNode The parse node to use to read the discriminator value and create the object
-         * @return a {@link ProfileGetResponseEmail}
-         */
-        @jakarta.annotation.Nonnull
-        public static ProfileGetResponseEmail createFromDiscriminatorValue(@jakarta.annotation.Nonnull final ParseNode parseNode) {
-            Objects.requireNonNull(parseNode);
-            final ProfileGetResponseEmail result = new ProfileGetResponseEmail();
-            if (parseNode.getStringValue() != null) {
-                result.setString(parseNode.getStringValue());
-            } else {
-                result.setProfileGetResponseEmailMember1(new ProfileGetResponseEmailMember1());
-            }
-            return result;
-        }
-        /**
-         * The deserialization information for the current model
-         * @return a {@link Map<String, java.util.function.Consumer<ParseNode>>}
-         */
-        @jakarta.annotation.Nonnull
-        public Map<String, java.util.function.Consumer<ParseNode>> getFieldDeserializers() {
-            if (this.getProfileGetResponseEmailMember1() != null) {
-                return ParseNodeHelper.mergeDeserializersForIntersectionWrapper(this.getProfileGetResponseEmailMember1());
-            }
-            return new HashMap<String, java.util.function.Consumer<ParseNode>>();
-        }
-        /**
-         * Gets the profileGetResponse_emailMember1 property value. Composed type representation for type {@link ProfileGetResponseEmailMember1}
-         * @return a {@link ProfileGetResponseEmailMember1}
-         */
-        @jakarta.annotation.Nullable
-        public ProfileGetResponseEmailMember1 getProfileGetResponseEmailMember1() {
-            return this.profileGetResponseEmailMember1;
-        }
-        /**
-         * Gets the string property value. Composed type representation for type {@link String}
-         * @return a {@link String}
-         */
-        @jakarta.annotation.Nullable
-        public String getString() {
-            return this.string;
-        }
-        /**
-         * Serializes information the current object
-         * @param writer Serialization writer to use to serialize this model
-         */
-        public void serialize(@jakarta.annotation.Nonnull final SerializationWriter writer) {
-            Objects.requireNonNull(writer);
-            if (this.getString() != null) {
-                writer.writeStringValue(null, this.getString());
-            } else {
-                writer.writeObjectValue(null, this.getProfileGetResponseEmailMember1());
-            }
-        }
-        /**
-         * Sets the profileGetResponse_emailMember1 property value. Composed type representation for type {@link ProfileGetResponseEmailMember1}
-         * @param value Value to set for the profileGetResponse_emailMember1 property.
-         */
-        public void setProfileGetResponseEmailMember1(@jakarta.annotation.Nullable final ProfileGetResponseEmailMember1 value) {
-            this.profileGetResponseEmailMember1 = value;
-        }
-        /**
-         * Sets the string property value. Composed type representation for type {@link String}
-         * @param value Value to set for the string property.
-         */
-        public void setString(@jakarta.annotation.Nullable final String value) {
-            this.string = value;
-        }
-    }
-    /**
-     * Composed type wrapper for classes {@link ProfileGetResponseIbanMember1}, {@link String}
-     */
-    @jakarta.annotation.Generated("com.microsoft.kiota")
-    public static class ProfileGetResponseIban implements ComposedTypeWrapper, Parsable {
-        /**
-         * Composed type representation for type {@link ProfileGetResponseIbanMember1}
-         */
-        private ProfileGetResponseIbanMember1 profileGetResponseIbanMember1;
-        /**
-         * Composed type representation for type {@link String}
-         */
-        private String string;
-        /**
-         * Creates a new instance of the appropriate class based on discriminator value
-         * @param parseNode The parse node to use to read the discriminator value and create the object
-         * @return a {@link ProfileGetResponseIban}
-         */
-        @jakarta.annotation.Nonnull
-        public static ProfileGetResponseIban createFromDiscriminatorValue(@jakarta.annotation.Nonnull final ParseNode parseNode) {
-            Objects.requireNonNull(parseNode);
-            final ProfileGetResponseIban result = new ProfileGetResponseIban();
-            if (parseNode.getStringValue() != null) {
-                result.setString(parseNode.getStringValue());
-            } else {
-                result.setProfileGetResponseIbanMember1(new ProfileGetResponseIbanMember1());
-            }
-            return result;
-        }
-        /**
-         * The deserialization information for the current model
-         * @return a {@link Map<String, java.util.function.Consumer<ParseNode>>}
-         */
-        @jakarta.annotation.Nonnull
-        public Map<String, java.util.function.Consumer<ParseNode>> getFieldDeserializers() {
-            if (this.getProfileGetResponseIbanMember1() != null) {
-                return ParseNodeHelper.mergeDeserializersForIntersectionWrapper(this.getProfileGetResponseIbanMember1());
-            }
-            return new HashMap<String, java.util.function.Consumer<ParseNode>>();
-        }
-        /**
-         * Gets the profileGetResponse_ibanMember1 property value. Composed type representation for type {@link ProfileGetResponseIbanMember1}
-         * @return a {@link ProfileGetResponseIbanMember1}
-         */
-        @jakarta.annotation.Nullable
-        public ProfileGetResponseIbanMember1 getProfileGetResponseIbanMember1() {
-            return this.profileGetResponseIbanMember1;
-        }
-        /**
-         * Gets the string property value. Composed type representation for type {@link String}
-         * @return a {@link String}
-         */
-        @jakarta.annotation.Nullable
-        public String getString() {
-            return this.string;
-        }
-        /**
-         * Serializes information the current object
-         * @param writer Serialization writer to use to serialize this model
-         */
-        public void serialize(@jakarta.annotation.Nonnull final SerializationWriter writer) {
-            Objects.requireNonNull(writer);
-            if (this.getString() != null) {
-                writer.writeStringValue(null, this.getString());
-            } else {
-                writer.writeObjectValue(null, this.getProfileGetResponseIbanMember1());
-            }
-        }
-        /**
-         * Sets the profileGetResponse_ibanMember1 property value. Composed type representation for type {@link ProfileGetResponseIbanMember1}
-         * @param value Value to set for the profileGetResponse_ibanMember1 property.
-         */
-        public void setProfileGetResponseIbanMember1(@jakarta.annotation.Nullable final ProfileGetResponseIbanMember1 value) {
-            this.profileGetResponseIbanMember1 = value;
-        }
-        /**
-         * Sets the string property value. Composed type representation for type {@link String}
-         * @param value Value to set for the string property.
-         */
-        public void setString(@jakarta.annotation.Nullable final String value) {
-            this.string = value;
-        }
-    }
-    /**
-     * Composed type wrapper for classes {@link ProfileGetResponseLegalFormMember1}, {@link String}
-     */
-    @jakarta.annotation.Generated("com.microsoft.kiota")
-    public static class ProfileGetResponseLegalForm implements ComposedTypeWrapper, Parsable {
-        /**
-         * Composed type representation for type {@link ProfileGetResponseLegalFormMember1}
-         */
-        private ProfileGetResponseLegalFormMember1 profileGetResponseLegalFormMember1;
-        /**
-         * Composed type representation for type {@link String}
-         */
-        private String string;
-        /**
-         * Creates a new instance of the appropriate class based on discriminator value
-         * @param parseNode The parse node to use to read the discriminator value and create the object
-         * @return a {@link ProfileGetResponseLegalForm}
-         */
-        @jakarta.annotation.Nonnull
-        public static ProfileGetResponseLegalForm createFromDiscriminatorValue(@jakarta.annotation.Nonnull final ParseNode parseNode) {
-            Objects.requireNonNull(parseNode);
-            final ProfileGetResponseLegalForm result = new ProfileGetResponseLegalForm();
-            if (parseNode.getStringValue() != null) {
-                result.setString(parseNode.getStringValue());
-            } else {
-                result.setProfileGetResponseLegalFormMember1(new ProfileGetResponseLegalFormMember1());
-            }
-            return result;
-        }
-        /**
-         * The deserialization information for the current model
-         * @return a {@link Map<String, java.util.function.Consumer<ParseNode>>}
-         */
-        @jakarta.annotation.Nonnull
-        public Map<String, java.util.function.Consumer<ParseNode>> getFieldDeserializers() {
-            if (this.getProfileGetResponseLegalFormMember1() != null) {
-                return ParseNodeHelper.mergeDeserializersForIntersectionWrapper(this.getProfileGetResponseLegalFormMember1());
-            }
-            return new HashMap<String, java.util.function.Consumer<ParseNode>>();
-        }
-        /**
-         * Gets the profileGetResponse_legalFormMember1 property value. Composed type representation for type {@link ProfileGetResponseLegalFormMember1}
-         * @return a {@link ProfileGetResponseLegalFormMember1}
-         */
-        @jakarta.annotation.Nullable
-        public ProfileGetResponseLegalFormMember1 getProfileGetResponseLegalFormMember1() {
-            return this.profileGetResponseLegalFormMember1;
-        }
-        /**
-         * Gets the string property value. Composed type representation for type {@link String}
-         * @return a {@link String}
-         */
-        @jakarta.annotation.Nullable
-        public String getString() {
-            return this.string;
-        }
-        /**
-         * Serializes information the current object
-         * @param writer Serialization writer to use to serialize this model
-         */
-        public void serialize(@jakarta.annotation.Nonnull final SerializationWriter writer) {
-            Objects.requireNonNull(writer);
-            if (this.getString() != null) {
-                writer.writeStringValue(null, this.getString());
-            } else {
-                writer.writeObjectValue(null, this.getProfileGetResponseLegalFormMember1());
-            }
-        }
-        /**
-         * Sets the profileGetResponse_legalFormMember1 property value. Composed type representation for type {@link ProfileGetResponseLegalFormMember1}
-         * @param value Value to set for the profileGetResponse_legalFormMember1 property.
-         */
-        public void setProfileGetResponseLegalFormMember1(@jakarta.annotation.Nullable final ProfileGetResponseLegalFormMember1 value) {
-            this.profileGetResponseLegalFormMember1 = value;
-        }
-        /**
-         * Sets the string property value. Composed type representation for type {@link String}
-         * @param value Value to set for the string property.
-         */
-        public void setString(@jakarta.annotation.Nullable final String value) {
-            this.string = value;
-        }
-    }
-    /**
-     * Composed type wrapper for classes {@link ProfileGetResponseLegalNameMember1}, {@link String}
-     */
-    @jakarta.annotation.Generated("com.microsoft.kiota")
-    public static class ProfileGetResponseLegalName implements ComposedTypeWrapper, Parsable {
-        /**
-         * Composed type representation for type {@link ProfileGetResponseLegalNameMember1}
-         */
-        private ProfileGetResponseLegalNameMember1 profileGetResponseLegalNameMember1;
-        /**
-         * Composed type representation for type {@link String}
-         */
-        private String string;
-        /**
-         * Creates a new instance of the appropriate class based on discriminator value
-         * @param parseNode The parse node to use to read the discriminator value and create the object
-         * @return a {@link ProfileGetResponseLegalName}
-         */
-        @jakarta.annotation.Nonnull
-        public static ProfileGetResponseLegalName createFromDiscriminatorValue(@jakarta.annotation.Nonnull final ParseNode parseNode) {
-            Objects.requireNonNull(parseNode);
-            final ProfileGetResponseLegalName result = new ProfileGetResponseLegalName();
-            if (parseNode.getStringValue() != null) {
-                result.setString(parseNode.getStringValue());
-            } else {
-                result.setProfileGetResponseLegalNameMember1(new ProfileGetResponseLegalNameMember1());
-            }
-            return result;
-        }
-        /**
-         * The deserialization information for the current model
-         * @return a {@link Map<String, java.util.function.Consumer<ParseNode>>}
-         */
-        @jakarta.annotation.Nonnull
-        public Map<String, java.util.function.Consumer<ParseNode>> getFieldDeserializers() {
-            if (this.getProfileGetResponseLegalNameMember1() != null) {
-                return ParseNodeHelper.mergeDeserializersForIntersectionWrapper(this.getProfileGetResponseLegalNameMember1());
-            }
-            return new HashMap<String, java.util.function.Consumer<ParseNode>>();
-        }
-        /**
-         * Gets the profileGetResponse_legalNameMember1 property value. Composed type representation for type {@link ProfileGetResponseLegalNameMember1}
-         * @return a {@link ProfileGetResponseLegalNameMember1}
-         */
-        @jakarta.annotation.Nullable
-        public ProfileGetResponseLegalNameMember1 getProfileGetResponseLegalNameMember1() {
-            return this.profileGetResponseLegalNameMember1;
-        }
-        /**
-         * Gets the string property value. Composed type representation for type {@link String}
-         * @return a {@link String}
-         */
-        @jakarta.annotation.Nullable
-        public String getString() {
-            return this.string;
-        }
-        /**
-         * Serializes information the current object
-         * @param writer Serialization writer to use to serialize this model
-         */
-        public void serialize(@jakarta.annotation.Nonnull final SerializationWriter writer) {
-            Objects.requireNonNull(writer);
-            if (this.getString() != null) {
-                writer.writeStringValue(null, this.getString());
-            } else {
-                writer.writeObjectValue(null, this.getProfileGetResponseLegalNameMember1());
-            }
-        }
-        /**
-         * Sets the profileGetResponse_legalNameMember1 property value. Composed type representation for type {@link ProfileGetResponseLegalNameMember1}
-         * @param value Value to set for the profileGetResponse_legalNameMember1 property.
-         */
-        public void setProfileGetResponseLegalNameMember1(@jakarta.annotation.Nullable final ProfileGetResponseLegalNameMember1 value) {
-            this.profileGetResponseLegalNameMember1 = value;
-        }
-        /**
-         * Sets the string property value. Composed type representation for type {@link String}
-         * @param value Value to set for the string property.
-         */
-        public void setString(@jakarta.annotation.Nullable final String value) {
-            this.string = value;
-        }
-    }
-    /**
-     * Composed type wrapper for classes {@link ProfileGetResponseLogoMember1}, {@link String}
-     */
-    @jakarta.annotation.Generated("com.microsoft.kiota")
-    public static class ProfileGetResponseLogo implements ComposedTypeWrapper, Parsable {
-        /**
-         * Composed type representation for type {@link ProfileGetResponseLogoMember1}
-         */
-        private ProfileGetResponseLogoMember1 profileGetResponseLogoMember1;
-        /**
-         * Composed type representation for type {@link String}
-         */
-        private String string;
-        /**
-         * Creates a new instance of the appropriate class based on discriminator value
-         * @param parseNode The parse node to use to read the discriminator value and create the object
-         * @return a {@link ProfileGetResponseLogo}
-         */
-        @jakarta.annotation.Nonnull
-        public static ProfileGetResponseLogo createFromDiscriminatorValue(@jakarta.annotation.Nonnull final ParseNode parseNode) {
-            Objects.requireNonNull(parseNode);
-            final ProfileGetResponseLogo result = new ProfileGetResponseLogo();
-            if (parseNode.getStringValue() != null) {
-                result.setString(parseNode.getStringValue());
-            } else {
-                result.setProfileGetResponseLogoMember1(new ProfileGetResponseLogoMember1());
-            }
-            return result;
-        }
-        /**
-         * The deserialization information for the current model
-         * @return a {@link Map<String, java.util.function.Consumer<ParseNode>>}
-         */
-        @jakarta.annotation.Nonnull
-        public Map<String, java.util.function.Consumer<ParseNode>> getFieldDeserializers() {
-            if (this.getProfileGetResponseLogoMember1() != null) {
-                return ParseNodeHelper.mergeDeserializersForIntersectionWrapper(this.getProfileGetResponseLogoMember1());
-            }
-            return new HashMap<String, java.util.function.Consumer<ParseNode>>();
-        }
-        /**
-         * Gets the profileGetResponse_logoMember1 property value. Composed type representation for type {@link ProfileGetResponseLogoMember1}
-         * @return a {@link ProfileGetResponseLogoMember1}
-         */
-        @jakarta.annotation.Nullable
-        public ProfileGetResponseLogoMember1 getProfileGetResponseLogoMember1() {
-            return this.profileGetResponseLogoMember1;
-        }
-        /**
-         * Gets the string property value. Composed type representation for type {@link String}
-         * @return a {@link String}
-         */
-        @jakarta.annotation.Nullable
-        public String getString() {
-            return this.string;
-        }
-        /**
-         * Serializes information the current object
-         * @param writer Serialization writer to use to serialize this model
-         */
-        public void serialize(@jakarta.annotation.Nonnull final SerializationWriter writer) {
-            Objects.requireNonNull(writer);
-            if (this.getString() != null) {
-                writer.writeStringValue(null, this.getString());
-            } else {
-                writer.writeObjectValue(null, this.getProfileGetResponseLogoMember1());
-            }
-        }
-        /**
-         * Sets the profileGetResponse_logoMember1 property value. Composed type representation for type {@link ProfileGetResponseLogoMember1}
-         * @param value Value to set for the profileGetResponse_logoMember1 property.
-         */
-        public void setProfileGetResponseLogoMember1(@jakarta.annotation.Nullable final ProfileGetResponseLogoMember1 value) {
-            this.profileGetResponseLogoMember1 = value;
-        }
-        /**
-         * Sets the string property value. Composed type representation for type {@link String}
-         * @param value Value to set for the string property.
-         */
-        public void setString(@jakarta.annotation.Nullable final String value) {
-            this.string = value;
-        }
-    }
-    /**
-     * Composed type wrapper for classes {@link ProfileGetResponsePhoneMember1}, {@link String}
-     */
-    @jakarta.annotation.Generated("com.microsoft.kiota")
-    public static class ProfileGetResponsePhone implements ComposedTypeWrapper, Parsable {
-        /**
-         * Composed type representation for type {@link ProfileGetResponsePhoneMember1}
-         */
-        private ProfileGetResponsePhoneMember1 profileGetResponsePhoneMember1;
-        /**
-         * Composed type representation for type {@link String}
-         */
-        private String string;
-        /**
-         * Creates a new instance of the appropriate class based on discriminator value
-         * @param parseNode The parse node to use to read the discriminator value and create the object
-         * @return a {@link ProfileGetResponsePhone}
-         */
-        @jakarta.annotation.Nonnull
-        public static ProfileGetResponsePhone createFromDiscriminatorValue(@jakarta.annotation.Nonnull final ParseNode parseNode) {
-            Objects.requireNonNull(parseNode);
-            final ProfileGetResponsePhone result = new ProfileGetResponsePhone();
-            if (parseNode.getStringValue() != null) {
-                result.setString(parseNode.getStringValue());
-            } else {
-                result.setProfileGetResponsePhoneMember1(new ProfileGetResponsePhoneMember1());
-            }
-            return result;
-        }
-        /**
-         * The deserialization information for the current model
-         * @return a {@link Map<String, java.util.function.Consumer<ParseNode>>}
-         */
-        @jakarta.annotation.Nonnull
-        public Map<String, java.util.function.Consumer<ParseNode>> getFieldDeserializers() {
-            if (this.getProfileGetResponsePhoneMember1() != null) {
-                return ParseNodeHelper.mergeDeserializersForIntersectionWrapper(this.getProfileGetResponsePhoneMember1());
-            }
-            return new HashMap<String, java.util.function.Consumer<ParseNode>>();
-        }
-        /**
-         * Gets the profileGetResponse_phoneMember1 property value. Composed type representation for type {@link ProfileGetResponsePhoneMember1}
-         * @return a {@link ProfileGetResponsePhoneMember1}
-         */
-        @jakarta.annotation.Nullable
-        public ProfileGetResponsePhoneMember1 getProfileGetResponsePhoneMember1() {
-            return this.profileGetResponsePhoneMember1;
-        }
-        /**
-         * Gets the string property value. Composed type representation for type {@link String}
-         * @return a {@link String}
-         */
-        @jakarta.annotation.Nullable
-        public String getString() {
-            return this.string;
-        }
-        /**
-         * Serializes information the current object
-         * @param writer Serialization writer to use to serialize this model
-         */
-        public void serialize(@jakarta.annotation.Nonnull final SerializationWriter writer) {
-            Objects.requireNonNull(writer);
-            if (this.getString() != null) {
-                writer.writeStringValue(null, this.getString());
-            } else {
-                writer.writeObjectValue(null, this.getProfileGetResponsePhoneMember1());
-            }
-        }
-        /**
-         * Sets the profileGetResponse_phoneMember1 property value. Composed type representation for type {@link ProfileGetResponsePhoneMember1}
-         * @param value Value to set for the profileGetResponse_phoneMember1 property.
-         */
-        public void setProfileGetResponsePhoneMember1(@jakarta.annotation.Nullable final ProfileGetResponsePhoneMember1 value) {
-            this.profileGetResponsePhoneMember1 = value;
-        }
-        /**
-         * Sets the string property value. Composed type representation for type {@link String}
-         * @param value Value to set for the string property.
-         */
-        public void setString(@jakarta.annotation.Nullable final String value) {
-            this.string = value;
-        }
-    }
-    /**
-     * Composed type wrapper for classes {@link ProfileGetResponseSupportEmailMember1}, {@link String}
-     */
-    @jakarta.annotation.Generated("com.microsoft.kiota")
-    public static class ProfileGetResponseSupportEmail implements ComposedTypeWrapper, Parsable {
-        /**
-         * Composed type representation for type {@link ProfileGetResponseSupportEmailMember1}
-         */
-        private ProfileGetResponseSupportEmailMember1 profileGetResponseSupportEmailMember1;
-        /**
-         * Composed type representation for type {@link String}
-         */
-        private String string;
-        /**
-         * Creates a new instance of the appropriate class based on discriminator value
-         * @param parseNode The parse node to use to read the discriminator value and create the object
-         * @return a {@link ProfileGetResponseSupportEmail}
-         */
-        @jakarta.annotation.Nonnull
-        public static ProfileGetResponseSupportEmail createFromDiscriminatorValue(@jakarta.annotation.Nonnull final ParseNode parseNode) {
-            Objects.requireNonNull(parseNode);
-            final ProfileGetResponseSupportEmail result = new ProfileGetResponseSupportEmail();
-            if (parseNode.getStringValue() != null) {
-                result.setString(parseNode.getStringValue());
-            } else {
-                result.setProfileGetResponseSupportEmailMember1(new ProfileGetResponseSupportEmailMember1());
-            }
-            return result;
-        }
-        /**
-         * The deserialization information for the current model
-         * @return a {@link Map<String, java.util.function.Consumer<ParseNode>>}
-         */
-        @jakarta.annotation.Nonnull
-        public Map<String, java.util.function.Consumer<ParseNode>> getFieldDeserializers() {
-            if (this.getProfileGetResponseSupportEmailMember1() != null) {
-                return ParseNodeHelper.mergeDeserializersForIntersectionWrapper(this.getProfileGetResponseSupportEmailMember1());
-            }
-            return new HashMap<String, java.util.function.Consumer<ParseNode>>();
-        }
-        /**
-         * Gets the profileGetResponse_supportEmailMember1 property value. Composed type representation for type {@link ProfileGetResponseSupportEmailMember1}
-         * @return a {@link ProfileGetResponseSupportEmailMember1}
-         */
-        @jakarta.annotation.Nullable
-        public ProfileGetResponseSupportEmailMember1 getProfileGetResponseSupportEmailMember1() {
-            return this.profileGetResponseSupportEmailMember1;
-        }
-        /**
-         * Gets the string property value. Composed type representation for type {@link String}
-         * @return a {@link String}
-         */
-        @jakarta.annotation.Nullable
-        public String getString() {
-            return this.string;
-        }
-        /**
-         * Serializes information the current object
-         * @param writer Serialization writer to use to serialize this model
-         */
-        public void serialize(@jakarta.annotation.Nonnull final SerializationWriter writer) {
-            Objects.requireNonNull(writer);
-            if (this.getString() != null) {
-                writer.writeStringValue(null, this.getString());
-            } else {
-                writer.writeObjectValue(null, this.getProfileGetResponseSupportEmailMember1());
-            }
-        }
-        /**
-         * Sets the profileGetResponse_supportEmailMember1 property value. Composed type representation for type {@link ProfileGetResponseSupportEmailMember1}
-         * @param value Value to set for the profileGetResponse_supportEmailMember1 property.
-         */
-        public void setProfileGetResponseSupportEmailMember1(@jakarta.annotation.Nullable final ProfileGetResponseSupportEmailMember1 value) {
-            this.profileGetResponseSupportEmailMember1 = value;
-        }
-        /**
-         * Sets the string property value. Composed type representation for type {@link String}
-         * @param value Value to set for the string property.
-         */
-        public void setString(@jakarta.annotation.Nullable final String value) {
-            this.string = value;
-        }
-    }
-    /**
-     * Composed type wrapper for classes {@link ProfileGetResponseVatNumberMember1}, {@link String}
-     */
-    @jakarta.annotation.Generated("com.microsoft.kiota")
-    public static class ProfileGetResponseVatNumber implements ComposedTypeWrapper, Parsable {
-        /**
-         * Composed type representation for type {@link ProfileGetResponseVatNumberMember1}
-         */
-        private ProfileGetResponseVatNumberMember1 profileGetResponseVatNumberMember1;
-        /**
-         * Composed type representation for type {@link String}
-         */
-        private String string;
-        /**
-         * Creates a new instance of the appropriate class based on discriminator value
-         * @param parseNode The parse node to use to read the discriminator value and create the object
-         * @return a {@link ProfileGetResponseVatNumber}
-         */
-        @jakarta.annotation.Nonnull
-        public static ProfileGetResponseVatNumber createFromDiscriminatorValue(@jakarta.annotation.Nonnull final ParseNode parseNode) {
-            Objects.requireNonNull(parseNode);
-            final ProfileGetResponseVatNumber result = new ProfileGetResponseVatNumber();
-            if (parseNode.getStringValue() != null) {
-                result.setString(parseNode.getStringValue());
-            } else {
-                result.setProfileGetResponseVatNumberMember1(new ProfileGetResponseVatNumberMember1());
-            }
-            return result;
-        }
-        /**
-         * The deserialization information for the current model
-         * @return a {@link Map<String, java.util.function.Consumer<ParseNode>>}
-         */
-        @jakarta.annotation.Nonnull
-        public Map<String, java.util.function.Consumer<ParseNode>> getFieldDeserializers() {
-            if (this.getProfileGetResponseVatNumberMember1() != null) {
-                return ParseNodeHelper.mergeDeserializersForIntersectionWrapper(this.getProfileGetResponseVatNumberMember1());
-            }
-            return new HashMap<String, java.util.function.Consumer<ParseNode>>();
-        }
-        /**
-         * Gets the profileGetResponse_vatNumberMember1 property value. Composed type representation for type {@link ProfileGetResponseVatNumberMember1}
-         * @return a {@link ProfileGetResponseVatNumberMember1}
-         */
-        @jakarta.annotation.Nullable
-        public ProfileGetResponseVatNumberMember1 getProfileGetResponseVatNumberMember1() {
-            return this.profileGetResponseVatNumberMember1;
-        }
-        /**
-         * Gets the string property value. Composed type representation for type {@link String}
-         * @return a {@link String}
-         */
-        @jakarta.annotation.Nullable
-        public String getString() {
-            return this.string;
-        }
-        /**
-         * Serializes information the current object
-         * @param writer Serialization writer to use to serialize this model
-         */
-        public void serialize(@jakarta.annotation.Nonnull final SerializationWriter writer) {
-            Objects.requireNonNull(writer);
-            if (this.getString() != null) {
-                writer.writeStringValue(null, this.getString());
-            } else {
-                writer.writeObjectValue(null, this.getProfileGetResponseVatNumberMember1());
-            }
-        }
-        /**
-         * Sets the profileGetResponse_vatNumberMember1 property value. Composed type representation for type {@link ProfileGetResponseVatNumberMember1}
-         * @param value Value to set for the profileGetResponse_vatNumberMember1 property.
-         */
-        public void setProfileGetResponseVatNumberMember1(@jakarta.annotation.Nullable final ProfileGetResponseVatNumberMember1 value) {
-            this.profileGetResponseVatNumberMember1 = value;
-        }
-        /**
-         * Sets the string property value. Composed type representation for type {@link String}
-         * @param value Value to set for the string property.
-         */
-        public void setString(@jakarta.annotation.Nullable final String value) {
-            this.string = value;
-        }
-    }
-    /**
-     * Composed type wrapper for classes {@link ProfileGetResponseWebsiteMember1}, {@link String}
-     */
-    @jakarta.annotation.Generated("com.microsoft.kiota")
-    public static class ProfileGetResponseWebsite implements ComposedTypeWrapper, Parsable {
-        /**
-         * Composed type representation for type {@link ProfileGetResponseWebsiteMember1}
-         */
-        private ProfileGetResponseWebsiteMember1 profileGetResponseWebsiteMember1;
-        /**
-         * Composed type representation for type {@link String}
-         */
-        private String string;
-        /**
-         * Creates a new instance of the appropriate class based on discriminator value
-         * @param parseNode The parse node to use to read the discriminator value and create the object
-         * @return a {@link ProfileGetResponseWebsite}
-         */
-        @jakarta.annotation.Nonnull
-        public static ProfileGetResponseWebsite createFromDiscriminatorValue(@jakarta.annotation.Nonnull final ParseNode parseNode) {
-            Objects.requireNonNull(parseNode);
-            final ProfileGetResponseWebsite result = new ProfileGetResponseWebsite();
-            if (parseNode.getStringValue() != null) {
-                result.setString(parseNode.getStringValue());
-            } else {
-                result.setProfileGetResponseWebsiteMember1(new ProfileGetResponseWebsiteMember1());
-            }
-            return result;
-        }
-        /**
-         * The deserialization information for the current model
-         * @return a {@link Map<String, java.util.function.Consumer<ParseNode>>}
-         */
-        @jakarta.annotation.Nonnull
-        public Map<String, java.util.function.Consumer<ParseNode>> getFieldDeserializers() {
-            if (this.getProfileGetResponseWebsiteMember1() != null) {
-                return ParseNodeHelper.mergeDeserializersForIntersectionWrapper(this.getProfileGetResponseWebsiteMember1());
-            }
-            return new HashMap<String, java.util.function.Consumer<ParseNode>>();
-        }
-        /**
-         * Gets the profileGetResponse_websiteMember1 property value. Composed type representation for type {@link ProfileGetResponseWebsiteMember1}
-         * @return a {@link ProfileGetResponseWebsiteMember1}
-         */
-        @jakarta.annotation.Nullable
-        public ProfileGetResponseWebsiteMember1 getProfileGetResponseWebsiteMember1() {
-            return this.profileGetResponseWebsiteMember1;
-        }
-        /**
-         * Gets the string property value. Composed type representation for type {@link String}
-         * @return a {@link String}
-         */
-        @jakarta.annotation.Nullable
-        public String getString() {
-            return this.string;
-        }
-        /**
-         * Serializes information the current object
-         * @param writer Serialization writer to use to serialize this model
-         */
-        public void serialize(@jakarta.annotation.Nonnull final SerializationWriter writer) {
-            Objects.requireNonNull(writer);
-            if (this.getString() != null) {
-                writer.writeStringValue(null, this.getString());
-            } else {
-                writer.writeObjectValue(null, this.getProfileGetResponseWebsiteMember1());
-            }
-        }
-        /**
-         * Sets the profileGetResponse_websiteMember1 property value. Composed type representation for type {@link ProfileGetResponseWebsiteMember1}
-         * @param value Value to set for the profileGetResponse_websiteMember1 property.
-         */
-        public void setProfileGetResponseWebsiteMember1(@jakarta.annotation.Nullable final ProfileGetResponseWebsiteMember1 value) {
-            this.profileGetResponseWebsiteMember1 = value;
-        }
-        /**
-         * Sets the string property value. Composed type representation for type {@link String}
-         * @param value Value to set for the string property.
-         */
-        public void setString(@jakarta.annotation.Nullable final String value) {
-            this.string = value;
-        }
-    }
-    /**
-     * Composed type wrapper for classes {@link ProfileGetResponseZipCodeMember1}, {@link String}
-     */
-    @jakarta.annotation.Generated("com.microsoft.kiota")
-    public static class ProfileGetResponseZipCode implements ComposedTypeWrapper, Parsable {
-        /**
-         * Composed type representation for type {@link ProfileGetResponseZipCodeMember1}
-         */
-        private ProfileGetResponseZipCodeMember1 profileGetResponseZipCodeMember1;
-        /**
-         * Composed type representation for type {@link String}
-         */
-        private String string;
-        /**
-         * Creates a new instance of the appropriate class based on discriminator value
-         * @param parseNode The parse node to use to read the discriminator value and create the object
-         * @return a {@link ProfileGetResponseZipCode}
-         */
-        @jakarta.annotation.Nonnull
-        public static ProfileGetResponseZipCode createFromDiscriminatorValue(@jakarta.annotation.Nonnull final ParseNode parseNode) {
-            Objects.requireNonNull(parseNode);
-            final ProfileGetResponseZipCode result = new ProfileGetResponseZipCode();
-            if (parseNode.getStringValue() != null) {
-                result.setString(parseNode.getStringValue());
-            } else {
-                result.setProfileGetResponseZipCodeMember1(new ProfileGetResponseZipCodeMember1());
-            }
-            return result;
-        }
-        /**
-         * The deserialization information for the current model
-         * @return a {@link Map<String, java.util.function.Consumer<ParseNode>>}
-         */
-        @jakarta.annotation.Nonnull
-        public Map<String, java.util.function.Consumer<ParseNode>> getFieldDeserializers() {
-            if (this.getProfileGetResponseZipCodeMember1() != null) {
-                return ParseNodeHelper.mergeDeserializersForIntersectionWrapper(this.getProfileGetResponseZipCodeMember1());
-            }
-            return new HashMap<String, java.util.function.Consumer<ParseNode>>();
-        }
-        /**
-         * Gets the profileGetResponse_zipCodeMember1 property value. Composed type representation for type {@link ProfileGetResponseZipCodeMember1}
-         * @return a {@link ProfileGetResponseZipCodeMember1}
-         */
-        @jakarta.annotation.Nullable
-        public ProfileGetResponseZipCodeMember1 getProfileGetResponseZipCodeMember1() {
-            return this.profileGetResponseZipCodeMember1;
-        }
-        /**
-         * Gets the string property value. Composed type representation for type {@link String}
-         * @return a {@link String}
-         */
-        @jakarta.annotation.Nullable
-        public String getString() {
-            return this.string;
-        }
-        /**
-         * Serializes information the current object
-         * @param writer Serialization writer to use to serialize this model
-         */
-        public void serialize(@jakarta.annotation.Nonnull final SerializationWriter writer) {
-            Objects.requireNonNull(writer);
-            if (this.getString() != null) {
-                writer.writeStringValue(null, this.getString());
-            } else {
-                writer.writeObjectValue(null, this.getProfileGetResponseZipCodeMember1());
-            }
-        }
-        /**
-         * Sets the profileGetResponse_zipCodeMember1 property value. Composed type representation for type {@link ProfileGetResponseZipCodeMember1}
-         * @param value Value to set for the profileGetResponse_zipCodeMember1 property.
-         */
-        public void setProfileGetResponseZipCodeMember1(@jakarta.annotation.Nullable final ProfileGetResponseZipCodeMember1 value) {
-            this.profileGetResponseZipCodeMember1 = value;
-        }
-        /**
-         * Sets the string property value. Composed type representation for type {@link String}
-         * @param value Value to set for the string property.
-         */
-        public void setString(@jakarta.annotation.Nullable final String value) {
-            this.string = value;
-        }
     }
 }

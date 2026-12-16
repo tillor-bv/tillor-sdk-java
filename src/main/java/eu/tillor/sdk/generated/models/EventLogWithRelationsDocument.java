@@ -1,10 +1,8 @@
 package eu.tillor.sdk.generated.models;
 
 import com.microsoft.kiota.serialization.AdditionalDataHolder;
-import com.microsoft.kiota.serialization.ComposedTypeWrapper;
 import com.microsoft.kiota.serialization.Parsable;
 import com.microsoft.kiota.serialization.ParseNode;
-import com.microsoft.kiota.serialization.ParseNodeHelper;
 import com.microsoft.kiota.serialization.SerializationWriter;
 import com.microsoft.kiota.serialization.UntypedNode;
 import java.time.OffsetDateTime;
@@ -508,81 +506,5 @@ public class EventLogWithRelationsDocument implements AdditionalDataHolder, Pars
      */
     public void setVersionId(@jakarta.annotation.Nullable final String value) {
         this.versionId = value;
-    }
-    /**
-     * Composed type wrapper for classes {@link EventLogWithRelationsDocumentUserMetadataMember1}, {@link EventLogWithRelationsDocumentUserMetadataMember2}
-     */
-    @jakarta.annotation.Generated("com.microsoft.kiota")
-    public static class EventLogWithRelationsDocumentUserMetadata implements ComposedTypeWrapper, Parsable {
-        /**
-         * Composed type representation for type {@link EventLogWithRelationsDocumentUserMetadataMember1}
-         */
-        private EventLogWithRelationsDocumentUserMetadataMember1 eventLogWithRelationsDocumentUserMetadataMember1;
-        /**
-         * Composed type representation for type {@link EventLogWithRelationsDocumentUserMetadataMember2}
-         */
-        private EventLogWithRelationsDocumentUserMetadataMember2 eventLogWithRelationsDocumentUserMetadataMember2;
-        /**
-         * Creates a new instance of the appropriate class based on discriminator value
-         * @param parseNode The parse node to use to read the discriminator value and create the object
-         * @return a {@link EventLogWithRelationsDocumentUserMetadata}
-         */
-        @jakarta.annotation.Nonnull
-        public static EventLogWithRelationsDocumentUserMetadata createFromDiscriminatorValue(@jakarta.annotation.Nonnull final ParseNode parseNode) {
-            Objects.requireNonNull(parseNode);
-            final EventLogWithRelationsDocumentUserMetadata result = new EventLogWithRelationsDocumentUserMetadata();
-            result.setEventLogWithRelationsDocumentUserMetadataMember1(new EventLogWithRelationsDocumentUserMetadataMember1());
-            result.setEventLogWithRelationsDocumentUserMetadataMember2(new EventLogWithRelationsDocumentUserMetadataMember2());
-            return result;
-        }
-        /**
-         * Gets the EventLogWithRelations_document_userMetadataMember1 property value. Composed type representation for type {@link EventLogWithRelationsDocumentUserMetadataMember1}
-         * @return a {@link EventLogWithRelationsDocumentUserMetadataMember1}
-         */
-        @jakarta.annotation.Nullable
-        public EventLogWithRelationsDocumentUserMetadataMember1 getEventLogWithRelationsDocumentUserMetadataMember1() {
-            return this.eventLogWithRelationsDocumentUserMetadataMember1;
-        }
-        /**
-         * Gets the EventLogWithRelations_document_userMetadataMember2 property value. Composed type representation for type {@link EventLogWithRelationsDocumentUserMetadataMember2}
-         * @return a {@link EventLogWithRelationsDocumentUserMetadataMember2}
-         */
-        @jakarta.annotation.Nullable
-        public EventLogWithRelationsDocumentUserMetadataMember2 getEventLogWithRelationsDocumentUserMetadataMember2() {
-            return this.eventLogWithRelationsDocumentUserMetadataMember2;
-        }
-        /**
-         * The deserialization information for the current model
-         * @return a {@link Map<String, java.util.function.Consumer<ParseNode>>}
-         */
-        @jakarta.annotation.Nonnull
-        public Map<String, java.util.function.Consumer<ParseNode>> getFieldDeserializers() {
-            if (this.getEventLogWithRelationsDocumentUserMetadataMember1() != null || this.getEventLogWithRelationsDocumentUserMetadataMember2() != null) {
-                return ParseNodeHelper.mergeDeserializersForIntersectionWrapper(this.getEventLogWithRelationsDocumentUserMetadataMember1(), this.getEventLogWithRelationsDocumentUserMetadataMember2());
-            }
-            return new HashMap<String, java.util.function.Consumer<ParseNode>>();
-        }
-        /**
-         * Serializes information the current object
-         * @param writer Serialization writer to use to serialize this model
-         */
-        public void serialize(@jakarta.annotation.Nonnull final SerializationWriter writer) {
-            Objects.requireNonNull(writer);
-            writer.writeObjectValue(null, this.getEventLogWithRelationsDocumentUserMetadataMember1(), this.getEventLogWithRelationsDocumentUserMetadataMember2());
-        }
-        /**
-         * Sets the EventLogWithRelations_document_userMetadataMember1 property value. Composed type representation for type {@link EventLogWithRelationsDocumentUserMetadataMember1}
-         * @param value Value to set for the EventLogWithRelations_document_userMetadataMember1 property.
-         */
-        public void setEventLogWithRelationsDocumentUserMetadataMember1(@jakarta.annotation.Nullable final EventLogWithRelationsDocumentUserMetadataMember1 value) {
-            this.eventLogWithRelationsDocumentUserMetadataMember1 = value;
-        }
-        /**
-         * Sets the EventLogWithRelations_document_userMetadataMember2 property value. Composed type representation for type {@link EventLogWithRelationsDocumentUserMetadataMember2}
-         * @param value Value to set for the EventLogWithRelations_document_userMetadataMember2 property.
-         */
-        public void setEventLogWithRelationsDocumentUserMetadataMember2(@jakarta.annotation.Nullable final EventLogWithRelationsDocumentUserMetadataMember2 value) {
-            this.eventLogWithRelationsDocumentUserMetadataMember2 = value;
-        }
     }
 }

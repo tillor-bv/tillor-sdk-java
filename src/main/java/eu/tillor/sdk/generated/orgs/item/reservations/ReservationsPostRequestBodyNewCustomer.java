@@ -4,7 +4,6 @@ import com.microsoft.kiota.serialization.AdditionalDataHolder;
 import com.microsoft.kiota.serialization.ComposedTypeWrapper;
 import com.microsoft.kiota.serialization.Parsable;
 import com.microsoft.kiota.serialization.ParseNode;
-import com.microsoft.kiota.serialization.ParseNodeHelper;
 import com.microsoft.kiota.serialization.SerializationWriter;
 import java.time.OffsetDateTime;
 import java.util.HashMap;
@@ -71,7 +70,7 @@ public class ReservationsPostRequestBodyNewCustomer implements AdditionalDataHol
     /**
      * The lastName property
      */
-    private ReservationsPostRequestBodyNewCustomerLastName lastName;
+    private String lastName;
     /**
      * The locale property
      */
@@ -240,7 +239,7 @@ public class ReservationsPostRequestBodyNewCustomer implements AdditionalDataHol
         deserializerMap.put("email", (n) -> { this.setEmail(n.getObjectValue(ReservationsPostRequestBodyNewCustomerEmail::createFromDiscriminatorValue)); });
         deserializerMap.put("firstName", (n) -> { this.setFirstName(n.getStringValue()); });
         deserializerMap.put("identityDocumentScanId", (n) -> { this.setIdentityDocumentScanId(n.getStringValue()); });
-        deserializerMap.put("lastName", (n) -> { this.setLastName(n.getObjectValue(ReservationsPostRequestBodyNewCustomerLastName::createFromDiscriminatorValue)); });
+        deserializerMap.put("lastName", (n) -> { this.setLastName(n.getStringValue()); });
         deserializerMap.put("locale", (n) -> { this.setLocale(n.getStringValue()); });
         deserializerMap.put("notes", (n) -> { this.setNotes(n.getStringValue()); });
         deserializerMap.put("personalNumber", (n) -> { this.setPersonalNumber(n.getStringValue()); });
@@ -270,10 +269,10 @@ public class ReservationsPostRequestBodyNewCustomer implements AdditionalDataHol
     }
     /**
      * Gets the lastName property value. The lastName property
-     * @return a {@link ReservationsPostRequestBodyNewCustomerLastName}
+     * @return a {@link String}
      */
     @jakarta.annotation.Nullable
-    public ReservationsPostRequestBodyNewCustomerLastName getLastName() {
+    public String getLastName() {
         return this.lastName;
     }
     /**
@@ -367,7 +366,7 @@ public class ReservationsPostRequestBodyNewCustomer implements AdditionalDataHol
         writer.writeObjectValue("email", this.getEmail());
         writer.writeStringValue("firstName", this.getFirstName());
         writer.writeStringValue("identityDocumentScanId", this.getIdentityDocumentScanId());
-        writer.writeObjectValue("lastName", this.getLastName());
+        writer.writeStringValue("lastName", this.getLastName());
         writer.writeStringValue("locale", this.getLocale());
         writer.writeStringValue("notes", this.getNotes());
         writer.writeStringValue("personalNumber", this.getPersonalNumber());
@@ -481,7 +480,7 @@ public class ReservationsPostRequestBodyNewCustomer implements AdditionalDataHol
      * Sets the lastName property value. The lastName property
      * @param value Value to set for the lastName property.
      */
-    public void setLastName(@jakarta.annotation.Nullable final ReservationsPostRequestBodyNewCustomerLastName value) {
+    public void setLastName(@jakarta.annotation.Nullable final String value) {
         this.lastName = value;
     }
     /**
@@ -595,89 +594,6 @@ public class ReservationsPostRequestBodyNewCustomer implements AdditionalDataHol
             if (this.getString() != null) {
                 writer.writeStringValue(null, this.getString());
             }
-        }
-        /**
-         * Sets the string property value. Composed type representation for type {@link String}
-         * @param value Value to set for the string property.
-         */
-        public void setString(@jakarta.annotation.Nullable final String value) {
-            this.string = value;
-        }
-    }
-    /**
-     * Composed type wrapper for classes {@link ReservationsPostRequestBodyNewCustomerLastNameMember1}, {@link String}
-     */
-    @jakarta.annotation.Generated("com.microsoft.kiota")
-    public static class ReservationsPostRequestBodyNewCustomerLastName implements ComposedTypeWrapper, Parsable {
-        /**
-         * Composed type representation for type {@link ReservationsPostRequestBodyNewCustomerLastNameMember1}
-         */
-        private ReservationsPostRequestBodyNewCustomerLastNameMember1 reservationsPostRequestBodyNewCustomerLastNameMember1;
-        /**
-         * Composed type representation for type {@link String}
-         */
-        private String string;
-        /**
-         * Creates a new instance of the appropriate class based on discriminator value
-         * @param parseNode The parse node to use to read the discriminator value and create the object
-         * @return a {@link ReservationsPostRequestBodyNewCustomerLastName}
-         */
-        @jakarta.annotation.Nonnull
-        public static ReservationsPostRequestBodyNewCustomerLastName createFromDiscriminatorValue(@jakarta.annotation.Nonnull final ParseNode parseNode) {
-            Objects.requireNonNull(parseNode);
-            final ReservationsPostRequestBodyNewCustomerLastName result = new ReservationsPostRequestBodyNewCustomerLastName();
-            if (parseNode.getStringValue() != null) {
-                result.setString(parseNode.getStringValue());
-            } else {
-                result.setReservationsPostRequestBodyNewCustomerLastNameMember1(new ReservationsPostRequestBodyNewCustomerLastNameMember1());
-            }
-            return result;
-        }
-        /**
-         * The deserialization information for the current model
-         * @return a {@link Map<String, java.util.function.Consumer<ParseNode>>}
-         */
-        @jakarta.annotation.Nonnull
-        public Map<String, java.util.function.Consumer<ParseNode>> getFieldDeserializers() {
-            if (this.getReservationsPostRequestBodyNewCustomerLastNameMember1() != null) {
-                return ParseNodeHelper.mergeDeserializersForIntersectionWrapper(this.getReservationsPostRequestBodyNewCustomerLastNameMember1());
-            }
-            return new HashMap<String, java.util.function.Consumer<ParseNode>>();
-        }
-        /**
-         * Gets the reservationsPostRequestBody_newCustomer_lastNameMember1 property value. Composed type representation for type {@link ReservationsPostRequestBodyNewCustomerLastNameMember1}
-         * @return a {@link ReservationsPostRequestBodyNewCustomerLastNameMember1}
-         */
-        @jakarta.annotation.Nullable
-        public ReservationsPostRequestBodyNewCustomerLastNameMember1 getReservationsPostRequestBodyNewCustomerLastNameMember1() {
-            return this.reservationsPostRequestBodyNewCustomerLastNameMember1;
-        }
-        /**
-         * Gets the string property value. Composed type representation for type {@link String}
-         * @return a {@link String}
-         */
-        @jakarta.annotation.Nullable
-        public String getString() {
-            return this.string;
-        }
-        /**
-         * Serializes information the current object
-         * @param writer Serialization writer to use to serialize this model
-         */
-        public void serialize(@jakarta.annotation.Nonnull final SerializationWriter writer) {
-            Objects.requireNonNull(writer);
-            if (this.getString() != null) {
-                writer.writeStringValue(null, this.getString());
-            } else {
-                writer.writeObjectValue(null, this.getReservationsPostRequestBodyNewCustomerLastNameMember1());
-            }
-        }
-        /**
-         * Sets the reservationsPostRequestBody_newCustomer_lastNameMember1 property value. Composed type representation for type {@link ReservationsPostRequestBodyNewCustomerLastNameMember1}
-         * @param value Value to set for the reservationsPostRequestBody_newCustomer_lastNameMember1 property.
-         */
-        public void setReservationsPostRequestBodyNewCustomerLastNameMember1(@jakarta.annotation.Nullable final ReservationsPostRequestBodyNewCustomerLastNameMember1 value) {
-            this.reservationsPostRequestBodyNewCustomerLastNameMember1 = value;
         }
         /**
          * Sets the string property value. Composed type representation for type {@link String}

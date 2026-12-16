@@ -1,10 +1,8 @@
 package eu.tillor.sdk.generated.orgs.item.organizationsettings.openinghours.overview;
 
 import com.microsoft.kiota.serialization.AdditionalDataHolder;
-import com.microsoft.kiota.serialization.ComposedTypeWrapper;
 import com.microsoft.kiota.serialization.Parsable;
 import com.microsoft.kiota.serialization.ParseNode;
-import com.microsoft.kiota.serialization.ParseNodeHelper;
 import com.microsoft.kiota.serialization.SerializationWriter;
 import java.util.HashMap;
 import java.util.Map;
@@ -188,81 +186,5 @@ public class OverviewGetResponseSchedules implements AdditionalDataHolder, Parsa
      */
     public void setWeekdays(@jakarta.annotation.Nullable final OverviewGetResponseSchedulesWeekdays value) {
         this.weekdays = value;
-    }
-    /**
-     * Composed type wrapper for classes {@link OverviewGetResponseSchedulesRangeMember1}, {@link OverviewGetResponseSchedulesRangeMember2}
-     */
-    @jakarta.annotation.Generated("com.microsoft.kiota")
-    public static class OverviewGetResponseSchedulesRange implements ComposedTypeWrapper, Parsable {
-        /**
-         * Composed type representation for type {@link OverviewGetResponseSchedulesRangeMember1}
-         */
-        private OverviewGetResponseSchedulesRangeMember1 overviewGetResponseSchedulesRangeMember1;
-        /**
-         * Composed type representation for type {@link OverviewGetResponseSchedulesRangeMember2}
-         */
-        private OverviewGetResponseSchedulesRangeMember2 overviewGetResponseSchedulesRangeMember2;
-        /**
-         * Creates a new instance of the appropriate class based on discriminator value
-         * @param parseNode The parse node to use to read the discriminator value and create the object
-         * @return a {@link OverviewGetResponseSchedulesRange}
-         */
-        @jakarta.annotation.Nonnull
-        public static OverviewGetResponseSchedulesRange createFromDiscriminatorValue(@jakarta.annotation.Nonnull final ParseNode parseNode) {
-            Objects.requireNonNull(parseNode);
-            final OverviewGetResponseSchedulesRange result = new OverviewGetResponseSchedulesRange();
-            result.setOverviewGetResponseSchedulesRangeMember1(new OverviewGetResponseSchedulesRangeMember1());
-            result.setOverviewGetResponseSchedulesRangeMember2(new OverviewGetResponseSchedulesRangeMember2());
-            return result;
-        }
-        /**
-         * The deserialization information for the current model
-         * @return a {@link Map<String, java.util.function.Consumer<ParseNode>>}
-         */
-        @jakarta.annotation.Nonnull
-        public Map<String, java.util.function.Consumer<ParseNode>> getFieldDeserializers() {
-            if (this.getOverviewGetResponseSchedulesRangeMember1() != null || this.getOverviewGetResponseSchedulesRangeMember2() != null) {
-                return ParseNodeHelper.mergeDeserializersForIntersectionWrapper(this.getOverviewGetResponseSchedulesRangeMember1(), this.getOverviewGetResponseSchedulesRangeMember2());
-            }
-            return new HashMap<String, java.util.function.Consumer<ParseNode>>();
-        }
-        /**
-         * Gets the overviewGetResponse_schedules_rangeMember1 property value. Composed type representation for type {@link OverviewGetResponseSchedulesRangeMember1}
-         * @return a {@link OverviewGetResponseSchedulesRangeMember1}
-         */
-        @jakarta.annotation.Nullable
-        public OverviewGetResponseSchedulesRangeMember1 getOverviewGetResponseSchedulesRangeMember1() {
-            return this.overviewGetResponseSchedulesRangeMember1;
-        }
-        /**
-         * Gets the overviewGetResponse_schedules_rangeMember2 property value. Composed type representation for type {@link OverviewGetResponseSchedulesRangeMember2}
-         * @return a {@link OverviewGetResponseSchedulesRangeMember2}
-         */
-        @jakarta.annotation.Nullable
-        public OverviewGetResponseSchedulesRangeMember2 getOverviewGetResponseSchedulesRangeMember2() {
-            return this.overviewGetResponseSchedulesRangeMember2;
-        }
-        /**
-         * Serializes information the current object
-         * @param writer Serialization writer to use to serialize this model
-         */
-        public void serialize(@jakarta.annotation.Nonnull final SerializationWriter writer) {
-            Objects.requireNonNull(writer);
-            writer.writeObjectValue(null, this.getOverviewGetResponseSchedulesRangeMember1(), this.getOverviewGetResponseSchedulesRangeMember2());
-        }
-        /**
-         * Sets the overviewGetResponse_schedules_rangeMember1 property value. Composed type representation for type {@link OverviewGetResponseSchedulesRangeMember1}
-         * @param value Value to set for the overviewGetResponse_schedules_rangeMember1 property.
-         */
-        public void setOverviewGetResponseSchedulesRangeMember1(@jakarta.annotation.Nullable final OverviewGetResponseSchedulesRangeMember1 value) {
-            this.overviewGetResponseSchedulesRangeMember1 = value;
-        }
-        /**
-         * Sets the overviewGetResponse_schedules_rangeMember2 property value. Composed type representation for type {@link OverviewGetResponseSchedulesRangeMember2}
-         * @param value Value to set for the overviewGetResponse_schedules_rangeMember2 property.
-         */
-        public void setOverviewGetResponseSchedulesRangeMember2(@jakarta.annotation.Nullable final OverviewGetResponseSchedulesRangeMember2 value) {
-            this.overviewGetResponseSchedulesRangeMember2 = value;
-        }
     }
 }

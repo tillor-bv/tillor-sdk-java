@@ -318,7 +318,7 @@ public class Terrain implements AdditionalDataHolder, Parsable {
         this.updatedAt = value;
     }
     /**
-     * Composed type wrapper for classes {@link TerrainGeoJsonMember1}, {@link TerrainGeoJsonMember2}, {@link TerrainGeoJsonMember3}, {@link TerrainGeoJsonMember4}
+     * Composed type wrapper for classes {@link TerrainGeoJsonMember1}, {@link TerrainGeoJsonMember2}, {@link TerrainGeoJsonMember3}, {@link TerrainGeoJsonMember4}, {@link TerrainGeoJsonMember5}, {@link TerrainGeoJsonMember6}, {@link TerrainGeoJsonMember7}, {@link TerrainGeoJsonMember8}, {@link TerrainGeoJsonMember9}
      */
     @jakarta.annotation.Generated("com.microsoft.kiota")
     public static class TerrainGeoJson implements ComposedTypeWrapper, Parsable {
@@ -339,6 +339,26 @@ public class Terrain implements AdditionalDataHolder, Parsable {
          */
         private TerrainGeoJsonMember4 terrainGeoJsonMember4;
         /**
+         * Composed type representation for type {@link TerrainGeoJsonMember5}
+         */
+        private TerrainGeoJsonMember5 terrainGeoJsonMember5;
+        /**
+         * Composed type representation for type {@link TerrainGeoJsonMember6}
+         */
+        private TerrainGeoJsonMember6 terrainGeoJsonMember6;
+        /**
+         * Composed type representation for type {@link TerrainGeoJsonMember7}
+         */
+        private TerrainGeoJsonMember7 terrainGeoJsonMember7;
+        /**
+         * Composed type representation for type {@link TerrainGeoJsonMember8}
+         */
+        private TerrainGeoJsonMember8 terrainGeoJsonMember8;
+        /**
+         * Composed type representation for type {@link TerrainGeoJsonMember9}
+         */
+        private TerrainGeoJsonMember9 terrainGeoJsonMember9;
+        /**
          * Creates a new instance of the appropriate class based on discriminator value
          * @param parseNode The parse node to use to read the discriminator value and create the object
          * @return a {@link TerrainGeoJson}
@@ -351,6 +371,11 @@ public class Terrain implements AdditionalDataHolder, Parsable {
             result.setTerrainGeoJsonMember2(new TerrainGeoJsonMember2());
             result.setTerrainGeoJsonMember3(new TerrainGeoJsonMember3());
             result.setTerrainGeoJsonMember4(new TerrainGeoJsonMember4());
+            result.setTerrainGeoJsonMember5(new TerrainGeoJsonMember5());
+            result.setTerrainGeoJsonMember6(new TerrainGeoJsonMember6());
+            result.setTerrainGeoJsonMember7(new TerrainGeoJsonMember7());
+            result.setTerrainGeoJsonMember8(new TerrainGeoJsonMember8());
+            result.setTerrainGeoJsonMember9(new TerrainGeoJsonMember9());
             return result;
         }
         /**
@@ -359,8 +384,8 @@ public class Terrain implements AdditionalDataHolder, Parsable {
          */
         @jakarta.annotation.Nonnull
         public Map<String, java.util.function.Consumer<ParseNode>> getFieldDeserializers() {
-            if (this.getTerrainGeoJsonMember1() != null || this.getTerrainGeoJsonMember2() != null || this.getTerrainGeoJsonMember3() != null || this.getTerrainGeoJsonMember4() != null) {
-                return ParseNodeHelper.mergeDeserializersForIntersectionWrapper(this.getTerrainGeoJsonMember1(), this.getTerrainGeoJsonMember2(), this.getTerrainGeoJsonMember3(), this.getTerrainGeoJsonMember4());
+            if (this.getTerrainGeoJsonMember1() != null || this.getTerrainGeoJsonMember2() != null || this.getTerrainGeoJsonMember3() != null || this.getTerrainGeoJsonMember4() != null || this.getTerrainGeoJsonMember5() != null || this.getTerrainGeoJsonMember6() != null || this.getTerrainGeoJsonMember7() != null || this.getTerrainGeoJsonMember8() != null || this.getTerrainGeoJsonMember9() != null) {
+                return ParseNodeHelper.mergeDeserializersForIntersectionWrapper(this.getTerrainGeoJsonMember1(), this.getTerrainGeoJsonMember2(), this.getTerrainGeoJsonMember3(), this.getTerrainGeoJsonMember4(), this.getTerrainGeoJsonMember5(), this.getTerrainGeoJsonMember6(), this.getTerrainGeoJsonMember7(), this.getTerrainGeoJsonMember8(), this.getTerrainGeoJsonMember9());
             }
             return new HashMap<String, java.util.function.Consumer<ParseNode>>();
         }
@@ -397,12 +422,52 @@ public class Terrain implements AdditionalDataHolder, Parsable {
             return this.terrainGeoJsonMember4;
         }
         /**
+         * Gets the Terrain_geoJsonMember5 property value. Composed type representation for type {@link TerrainGeoJsonMember5}
+         * @return a {@link TerrainGeoJsonMember5}
+         */
+        @jakarta.annotation.Nullable
+        public TerrainGeoJsonMember5 getTerrainGeoJsonMember5() {
+            return this.terrainGeoJsonMember5;
+        }
+        /**
+         * Gets the Terrain_geoJsonMember6 property value. Composed type representation for type {@link TerrainGeoJsonMember6}
+         * @return a {@link TerrainGeoJsonMember6}
+         */
+        @jakarta.annotation.Nullable
+        public TerrainGeoJsonMember6 getTerrainGeoJsonMember6() {
+            return this.terrainGeoJsonMember6;
+        }
+        /**
+         * Gets the Terrain_geoJsonMember7 property value. Composed type representation for type {@link TerrainGeoJsonMember7}
+         * @return a {@link TerrainGeoJsonMember7}
+         */
+        @jakarta.annotation.Nullable
+        public TerrainGeoJsonMember7 getTerrainGeoJsonMember7() {
+            return this.terrainGeoJsonMember7;
+        }
+        /**
+         * Gets the Terrain_geoJsonMember8 property value. Composed type representation for type {@link TerrainGeoJsonMember8}
+         * @return a {@link TerrainGeoJsonMember8}
+         */
+        @jakarta.annotation.Nullable
+        public TerrainGeoJsonMember8 getTerrainGeoJsonMember8() {
+            return this.terrainGeoJsonMember8;
+        }
+        /**
+         * Gets the Terrain_geoJsonMember9 property value. Composed type representation for type {@link TerrainGeoJsonMember9}
+         * @return a {@link TerrainGeoJsonMember9}
+         */
+        @jakarta.annotation.Nullable
+        public TerrainGeoJsonMember9 getTerrainGeoJsonMember9() {
+            return this.terrainGeoJsonMember9;
+        }
+        /**
          * Serializes information the current object
          * @param writer Serialization writer to use to serialize this model
          */
         public void serialize(@jakarta.annotation.Nonnull final SerializationWriter writer) {
             Objects.requireNonNull(writer);
-            writer.writeObjectValue(null, this.getTerrainGeoJsonMember1(), this.getTerrainGeoJsonMember2(), this.getTerrainGeoJsonMember3(), this.getTerrainGeoJsonMember4());
+            writer.writeObjectValue(null, this.getTerrainGeoJsonMember1(), this.getTerrainGeoJsonMember2(), this.getTerrainGeoJsonMember3(), this.getTerrainGeoJsonMember4(), this.getTerrainGeoJsonMember5(), this.getTerrainGeoJsonMember6(), this.getTerrainGeoJsonMember7(), this.getTerrainGeoJsonMember8(), this.getTerrainGeoJsonMember9());
         }
         /**
          * Sets the Terrain_geoJsonMember1 property value. Composed type representation for type {@link TerrainGeoJsonMember1}
@@ -431,6 +496,41 @@ public class Terrain implements AdditionalDataHolder, Parsable {
          */
         public void setTerrainGeoJsonMember4(@jakarta.annotation.Nullable final TerrainGeoJsonMember4 value) {
             this.terrainGeoJsonMember4 = value;
+        }
+        /**
+         * Sets the Terrain_geoJsonMember5 property value. Composed type representation for type {@link TerrainGeoJsonMember5}
+         * @param value Value to set for the Terrain_geoJsonMember5 property.
+         */
+        public void setTerrainGeoJsonMember5(@jakarta.annotation.Nullable final TerrainGeoJsonMember5 value) {
+            this.terrainGeoJsonMember5 = value;
+        }
+        /**
+         * Sets the Terrain_geoJsonMember6 property value. Composed type representation for type {@link TerrainGeoJsonMember6}
+         * @param value Value to set for the Terrain_geoJsonMember6 property.
+         */
+        public void setTerrainGeoJsonMember6(@jakarta.annotation.Nullable final TerrainGeoJsonMember6 value) {
+            this.terrainGeoJsonMember6 = value;
+        }
+        /**
+         * Sets the Terrain_geoJsonMember7 property value. Composed type representation for type {@link TerrainGeoJsonMember7}
+         * @param value Value to set for the Terrain_geoJsonMember7 property.
+         */
+        public void setTerrainGeoJsonMember7(@jakarta.annotation.Nullable final TerrainGeoJsonMember7 value) {
+            this.terrainGeoJsonMember7 = value;
+        }
+        /**
+         * Sets the Terrain_geoJsonMember8 property value. Composed type representation for type {@link TerrainGeoJsonMember8}
+         * @param value Value to set for the Terrain_geoJsonMember8 property.
+         */
+        public void setTerrainGeoJsonMember8(@jakarta.annotation.Nullable final TerrainGeoJsonMember8 value) {
+            this.terrainGeoJsonMember8 = value;
+        }
+        /**
+         * Sets the Terrain_geoJsonMember9 property value. Composed type representation for type {@link TerrainGeoJsonMember9}
+         * @param value Value to set for the Terrain_geoJsonMember9 property.
+         */
+        public void setTerrainGeoJsonMember9(@jakarta.annotation.Nullable final TerrainGeoJsonMember9 value) {
+            this.terrainGeoJsonMember9 = value;
         }
     }
 }

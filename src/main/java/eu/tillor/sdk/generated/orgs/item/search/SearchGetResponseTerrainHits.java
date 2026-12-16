@@ -381,7 +381,7 @@ public class SearchGetResponseTerrainHits implements AdditionalDataHolder, Parsa
         this.url = value;
     }
     /**
-     * Composed type wrapper for classes {@link SearchGetResponseTerrainHitsGeoJsonMember1}, {@link SearchGetResponseTerrainHitsGeoJsonMember2}, {@link SearchGetResponseTerrainHitsGeoJsonMember3}, {@link SearchGetResponseTerrainHitsGeoJsonMember4}
+     * Composed type wrapper for classes {@link SearchGetResponseTerrainHitsGeoJsonMember1}, {@link SearchGetResponseTerrainHitsGeoJsonMember2}, {@link SearchGetResponseTerrainHitsGeoJsonMember3}, {@link SearchGetResponseTerrainHitsGeoJsonMember4}, {@link SearchGetResponseTerrainHitsGeoJsonMember5}, {@link SearchGetResponseTerrainHitsGeoJsonMember6}, {@link SearchGetResponseTerrainHitsGeoJsonMember7}, {@link SearchGetResponseTerrainHitsGeoJsonMember8}, {@link SearchGetResponseTerrainHitsGeoJsonMember9}
      */
     @jakarta.annotation.Generated("com.microsoft.kiota")
     public static class SearchGetResponseTerrainHitsGeoJson implements ComposedTypeWrapper, Parsable {
@@ -402,6 +402,26 @@ public class SearchGetResponseTerrainHits implements AdditionalDataHolder, Parsa
          */
         private SearchGetResponseTerrainHitsGeoJsonMember4 searchGetResponseTerrainHitsGeoJsonMember4;
         /**
+         * Composed type representation for type {@link SearchGetResponseTerrainHitsGeoJsonMember5}
+         */
+        private SearchGetResponseTerrainHitsGeoJsonMember5 searchGetResponseTerrainHitsGeoJsonMember5;
+        /**
+         * Composed type representation for type {@link SearchGetResponseTerrainHitsGeoJsonMember6}
+         */
+        private SearchGetResponseTerrainHitsGeoJsonMember6 searchGetResponseTerrainHitsGeoJsonMember6;
+        /**
+         * Composed type representation for type {@link SearchGetResponseTerrainHitsGeoJsonMember7}
+         */
+        private SearchGetResponseTerrainHitsGeoJsonMember7 searchGetResponseTerrainHitsGeoJsonMember7;
+        /**
+         * Composed type representation for type {@link SearchGetResponseTerrainHitsGeoJsonMember8}
+         */
+        private SearchGetResponseTerrainHitsGeoJsonMember8 searchGetResponseTerrainHitsGeoJsonMember8;
+        /**
+         * Composed type representation for type {@link SearchGetResponseTerrainHitsGeoJsonMember9}
+         */
+        private SearchGetResponseTerrainHitsGeoJsonMember9 searchGetResponseTerrainHitsGeoJsonMember9;
+        /**
          * Creates a new instance of the appropriate class based on discriminator value
          * @param parseNode The parse node to use to read the discriminator value and create the object
          * @return a {@link SearchGetResponseTerrainHitsGeoJson}
@@ -414,6 +434,11 @@ public class SearchGetResponseTerrainHits implements AdditionalDataHolder, Parsa
             result.setSearchGetResponseTerrainHitsGeoJsonMember2(new SearchGetResponseTerrainHitsGeoJsonMember2());
             result.setSearchGetResponseTerrainHitsGeoJsonMember3(new SearchGetResponseTerrainHitsGeoJsonMember3());
             result.setSearchGetResponseTerrainHitsGeoJsonMember4(new SearchGetResponseTerrainHitsGeoJsonMember4());
+            result.setSearchGetResponseTerrainHitsGeoJsonMember5(new SearchGetResponseTerrainHitsGeoJsonMember5());
+            result.setSearchGetResponseTerrainHitsGeoJsonMember6(new SearchGetResponseTerrainHitsGeoJsonMember6());
+            result.setSearchGetResponseTerrainHitsGeoJsonMember7(new SearchGetResponseTerrainHitsGeoJsonMember7());
+            result.setSearchGetResponseTerrainHitsGeoJsonMember8(new SearchGetResponseTerrainHitsGeoJsonMember8());
+            result.setSearchGetResponseTerrainHitsGeoJsonMember9(new SearchGetResponseTerrainHitsGeoJsonMember9());
             return result;
         }
         /**
@@ -422,8 +447,8 @@ public class SearchGetResponseTerrainHits implements AdditionalDataHolder, Parsa
          */
         @jakarta.annotation.Nonnull
         public Map<String, java.util.function.Consumer<ParseNode>> getFieldDeserializers() {
-            if (this.getSearchGetResponseTerrainHitsGeoJsonMember1() != null || this.getSearchGetResponseTerrainHitsGeoJsonMember2() != null || this.getSearchGetResponseTerrainHitsGeoJsonMember3() != null || this.getSearchGetResponseTerrainHitsGeoJsonMember4() != null) {
-                return ParseNodeHelper.mergeDeserializersForIntersectionWrapper(this.getSearchGetResponseTerrainHitsGeoJsonMember1(), this.getSearchGetResponseTerrainHitsGeoJsonMember2(), this.getSearchGetResponseTerrainHitsGeoJsonMember3(), this.getSearchGetResponseTerrainHitsGeoJsonMember4());
+            if (this.getSearchGetResponseTerrainHitsGeoJsonMember1() != null || this.getSearchGetResponseTerrainHitsGeoJsonMember2() != null || this.getSearchGetResponseTerrainHitsGeoJsonMember3() != null || this.getSearchGetResponseTerrainHitsGeoJsonMember4() != null || this.getSearchGetResponseTerrainHitsGeoJsonMember5() != null || this.getSearchGetResponseTerrainHitsGeoJsonMember6() != null || this.getSearchGetResponseTerrainHitsGeoJsonMember7() != null || this.getSearchGetResponseTerrainHitsGeoJsonMember8() != null || this.getSearchGetResponseTerrainHitsGeoJsonMember9() != null) {
+                return ParseNodeHelper.mergeDeserializersForIntersectionWrapper(this.getSearchGetResponseTerrainHitsGeoJsonMember1(), this.getSearchGetResponseTerrainHitsGeoJsonMember2(), this.getSearchGetResponseTerrainHitsGeoJsonMember3(), this.getSearchGetResponseTerrainHitsGeoJsonMember4(), this.getSearchGetResponseTerrainHitsGeoJsonMember5(), this.getSearchGetResponseTerrainHitsGeoJsonMember6(), this.getSearchGetResponseTerrainHitsGeoJsonMember7(), this.getSearchGetResponseTerrainHitsGeoJsonMember8(), this.getSearchGetResponseTerrainHitsGeoJsonMember9());
             }
             return new HashMap<String, java.util.function.Consumer<ParseNode>>();
         }
@@ -460,12 +485,52 @@ public class SearchGetResponseTerrainHits implements AdditionalDataHolder, Parsa
             return this.searchGetResponseTerrainHitsGeoJsonMember4;
         }
         /**
+         * Gets the searchGetResponse_terrain_hits_geoJsonMember5 property value. Composed type representation for type {@link SearchGetResponseTerrainHitsGeoJsonMember5}
+         * @return a {@link SearchGetResponseTerrainHitsGeoJsonMember5}
+         */
+        @jakarta.annotation.Nullable
+        public SearchGetResponseTerrainHitsGeoJsonMember5 getSearchGetResponseTerrainHitsGeoJsonMember5() {
+            return this.searchGetResponseTerrainHitsGeoJsonMember5;
+        }
+        /**
+         * Gets the searchGetResponse_terrain_hits_geoJsonMember6 property value. Composed type representation for type {@link SearchGetResponseTerrainHitsGeoJsonMember6}
+         * @return a {@link SearchGetResponseTerrainHitsGeoJsonMember6}
+         */
+        @jakarta.annotation.Nullable
+        public SearchGetResponseTerrainHitsGeoJsonMember6 getSearchGetResponseTerrainHitsGeoJsonMember6() {
+            return this.searchGetResponseTerrainHitsGeoJsonMember6;
+        }
+        /**
+         * Gets the searchGetResponse_terrain_hits_geoJsonMember7 property value. Composed type representation for type {@link SearchGetResponseTerrainHitsGeoJsonMember7}
+         * @return a {@link SearchGetResponseTerrainHitsGeoJsonMember7}
+         */
+        @jakarta.annotation.Nullable
+        public SearchGetResponseTerrainHitsGeoJsonMember7 getSearchGetResponseTerrainHitsGeoJsonMember7() {
+            return this.searchGetResponseTerrainHitsGeoJsonMember7;
+        }
+        /**
+         * Gets the searchGetResponse_terrain_hits_geoJsonMember8 property value. Composed type representation for type {@link SearchGetResponseTerrainHitsGeoJsonMember8}
+         * @return a {@link SearchGetResponseTerrainHitsGeoJsonMember8}
+         */
+        @jakarta.annotation.Nullable
+        public SearchGetResponseTerrainHitsGeoJsonMember8 getSearchGetResponseTerrainHitsGeoJsonMember8() {
+            return this.searchGetResponseTerrainHitsGeoJsonMember8;
+        }
+        /**
+         * Gets the searchGetResponse_terrain_hits_geoJsonMember9 property value. Composed type representation for type {@link SearchGetResponseTerrainHitsGeoJsonMember9}
+         * @return a {@link SearchGetResponseTerrainHitsGeoJsonMember9}
+         */
+        @jakarta.annotation.Nullable
+        public SearchGetResponseTerrainHitsGeoJsonMember9 getSearchGetResponseTerrainHitsGeoJsonMember9() {
+            return this.searchGetResponseTerrainHitsGeoJsonMember9;
+        }
+        /**
          * Serializes information the current object
          * @param writer Serialization writer to use to serialize this model
          */
         public void serialize(@jakarta.annotation.Nonnull final SerializationWriter writer) {
             Objects.requireNonNull(writer);
-            writer.writeObjectValue(null, this.getSearchGetResponseTerrainHitsGeoJsonMember1(), this.getSearchGetResponseTerrainHitsGeoJsonMember2(), this.getSearchGetResponseTerrainHitsGeoJsonMember3(), this.getSearchGetResponseTerrainHitsGeoJsonMember4());
+            writer.writeObjectValue(null, this.getSearchGetResponseTerrainHitsGeoJsonMember1(), this.getSearchGetResponseTerrainHitsGeoJsonMember2(), this.getSearchGetResponseTerrainHitsGeoJsonMember3(), this.getSearchGetResponseTerrainHitsGeoJsonMember4(), this.getSearchGetResponseTerrainHitsGeoJsonMember5(), this.getSearchGetResponseTerrainHitsGeoJsonMember6(), this.getSearchGetResponseTerrainHitsGeoJsonMember7(), this.getSearchGetResponseTerrainHitsGeoJsonMember8(), this.getSearchGetResponseTerrainHitsGeoJsonMember9());
         }
         /**
          * Sets the searchGetResponse_terrain_hits_geoJsonMember1 property value. Composed type representation for type {@link SearchGetResponseTerrainHitsGeoJsonMember1}
@@ -494,6 +559,41 @@ public class SearchGetResponseTerrainHits implements AdditionalDataHolder, Parsa
          */
         public void setSearchGetResponseTerrainHitsGeoJsonMember4(@jakarta.annotation.Nullable final SearchGetResponseTerrainHitsGeoJsonMember4 value) {
             this.searchGetResponseTerrainHitsGeoJsonMember4 = value;
+        }
+        /**
+         * Sets the searchGetResponse_terrain_hits_geoJsonMember5 property value. Composed type representation for type {@link SearchGetResponseTerrainHitsGeoJsonMember5}
+         * @param value Value to set for the searchGetResponse_terrain_hits_geoJsonMember5 property.
+         */
+        public void setSearchGetResponseTerrainHitsGeoJsonMember5(@jakarta.annotation.Nullable final SearchGetResponseTerrainHitsGeoJsonMember5 value) {
+            this.searchGetResponseTerrainHitsGeoJsonMember5 = value;
+        }
+        /**
+         * Sets the searchGetResponse_terrain_hits_geoJsonMember6 property value. Composed type representation for type {@link SearchGetResponseTerrainHitsGeoJsonMember6}
+         * @param value Value to set for the searchGetResponse_terrain_hits_geoJsonMember6 property.
+         */
+        public void setSearchGetResponseTerrainHitsGeoJsonMember6(@jakarta.annotation.Nullable final SearchGetResponseTerrainHitsGeoJsonMember6 value) {
+            this.searchGetResponseTerrainHitsGeoJsonMember6 = value;
+        }
+        /**
+         * Sets the searchGetResponse_terrain_hits_geoJsonMember7 property value. Composed type representation for type {@link SearchGetResponseTerrainHitsGeoJsonMember7}
+         * @param value Value to set for the searchGetResponse_terrain_hits_geoJsonMember7 property.
+         */
+        public void setSearchGetResponseTerrainHitsGeoJsonMember7(@jakarta.annotation.Nullable final SearchGetResponseTerrainHitsGeoJsonMember7 value) {
+            this.searchGetResponseTerrainHitsGeoJsonMember7 = value;
+        }
+        /**
+         * Sets the searchGetResponse_terrain_hits_geoJsonMember8 property value. Composed type representation for type {@link SearchGetResponseTerrainHitsGeoJsonMember8}
+         * @param value Value to set for the searchGetResponse_terrain_hits_geoJsonMember8 property.
+         */
+        public void setSearchGetResponseTerrainHitsGeoJsonMember8(@jakarta.annotation.Nullable final SearchGetResponseTerrainHitsGeoJsonMember8 value) {
+            this.searchGetResponseTerrainHitsGeoJsonMember8 = value;
+        }
+        /**
+         * Sets the searchGetResponse_terrain_hits_geoJsonMember9 property value. Composed type representation for type {@link SearchGetResponseTerrainHitsGeoJsonMember9}
+         * @param value Value to set for the searchGetResponse_terrain_hits_geoJsonMember9 property.
+         */
+        public void setSearchGetResponseTerrainHitsGeoJsonMember9(@jakarta.annotation.Nullable final SearchGetResponseTerrainHitsGeoJsonMember9 value) {
+            this.searchGetResponseTerrainHitsGeoJsonMember9 = value;
         }
     }
 }

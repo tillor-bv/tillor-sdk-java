@@ -1,10 +1,8 @@
 package eu.tillor.sdk.generated.orgs.item.meters.item;
 
 import com.microsoft.kiota.serialization.AdditionalDataHolder;
-import com.microsoft.kiota.serialization.ComposedTypeWrapper;
 import com.microsoft.kiota.serialization.Parsable;
 import com.microsoft.kiota.serialization.ParseNode;
-import com.microsoft.kiota.serialization.ParseNodeHelper;
 import com.microsoft.kiota.serialization.SerializationWriter;
 import java.util.HashMap;
 import java.util.Map;
@@ -26,7 +24,7 @@ public class WithMeterPatchRequestBody implements AdditionalDataHolder, Parsable
     /**
      * The meterCabinetId property
      */
-    private WithMeterPatchRequestBodyMeterCabinetId meterCabinetId;
+    private String meterCabinetId;
     /**
      * The name property
      */
@@ -92,7 +90,7 @@ public class WithMeterPatchRequestBody implements AdditionalDataHolder, Parsable
         final HashMap<String, java.util.function.Consumer<ParseNode>> deserializerMap = new HashMap<String, java.util.function.Consumer<ParseNode>>(9);
         deserializerMap.put("customFields", (n) -> { this.setCustomFields(n.getObjectValue(WithMeterPatchRequestBodyCustomFields::createFromDiscriminatorValue)); });
         deserializerMap.put("icyMetadata", (n) -> { this.setIcyMetadata(n.getObjectValue(WithMeterPatchRequestBodyIcyMetadata::createFromDiscriminatorValue)); });
-        deserializerMap.put("meterCabinetId", (n) -> { this.setMeterCabinetId(n.getObjectValue(WithMeterPatchRequestBodyMeterCabinetId::createFromDiscriminatorValue)); });
+        deserializerMap.put("meterCabinetId", (n) -> { this.setMeterCabinetId(n.getStringValue()); });
         deserializerMap.put("name", (n) -> { this.setName(n.getStringValue()); });
         deserializerMap.put("provider", (n) -> { this.setProvider(n.getEnumValue(WithMeterPatchRequestBodyProvider::forValue)); });
         deserializerMap.put("serial", (n) -> { this.setSerial(n.getStringValue()); });
@@ -111,10 +109,10 @@ public class WithMeterPatchRequestBody implements AdditionalDataHolder, Parsable
     }
     /**
      * Gets the meterCabinetId property value. The meterCabinetId property
-     * @return a {@link WithMeterPatchRequestBodyMeterCabinetId}
+     * @return a {@link String}
      */
     @jakarta.annotation.Nullable
-    public WithMeterPatchRequestBodyMeterCabinetId getMeterCabinetId() {
+    public String getMeterCabinetId() {
         return this.meterCabinetId;
     }
     /**
@@ -173,7 +171,7 @@ public class WithMeterPatchRequestBody implements AdditionalDataHolder, Parsable
         Objects.requireNonNull(writer);
         writer.writeObjectValue("customFields", this.getCustomFields());
         writer.writeObjectValue("icyMetadata", this.getIcyMetadata());
-        writer.writeObjectValue("meterCabinetId", this.getMeterCabinetId());
+        writer.writeStringValue("meterCabinetId", this.getMeterCabinetId());
         writer.writeStringValue("name", this.getName());
         writer.writeEnumValue("provider", this.getProvider());
         writer.writeStringValue("serial", this.getSerial());
@@ -207,7 +205,7 @@ public class WithMeterPatchRequestBody implements AdditionalDataHolder, Parsable
      * Sets the meterCabinetId property value. The meterCabinetId property
      * @param value Value to set for the meterCabinetId property.
      */
-    public void setMeterCabinetId(@jakarta.annotation.Nullable final WithMeterPatchRequestBodyMeterCabinetId value) {
+    public void setMeterCabinetId(@jakarta.annotation.Nullable final String value) {
         this.meterCabinetId = value;
     }
     /**
@@ -251,88 +249,5 @@ public class WithMeterPatchRequestBody implements AdditionalDataHolder, Parsable
      */
     public void setType(@jakarta.annotation.Nullable final WithMeterPatchRequestBodyType value) {
         this.type = value;
-    }
-    /**
-     * Composed type wrapper for classes {@link String}, {@link WithMeterPatchRequestBodyMeterCabinetIdMember1}
-     */
-    @jakarta.annotation.Generated("com.microsoft.kiota")
-    public static class WithMeterPatchRequestBodyMeterCabinetId implements ComposedTypeWrapper, Parsable {
-        /**
-         * Composed type representation for type {@link String}
-         */
-        private String string;
-        /**
-         * Composed type representation for type {@link WithMeterPatchRequestBodyMeterCabinetIdMember1}
-         */
-        private WithMeterPatchRequestBodyMeterCabinetIdMember1 withMeterPatchRequestBodyMeterCabinetIdMember1;
-        /**
-         * Creates a new instance of the appropriate class based on discriminator value
-         * @param parseNode The parse node to use to read the discriminator value and create the object
-         * @return a {@link WithMeterPatchRequestBodyMeterCabinetId}
-         */
-        @jakarta.annotation.Nonnull
-        public static WithMeterPatchRequestBodyMeterCabinetId createFromDiscriminatorValue(@jakarta.annotation.Nonnull final ParseNode parseNode) {
-            Objects.requireNonNull(parseNode);
-            final WithMeterPatchRequestBodyMeterCabinetId result = new WithMeterPatchRequestBodyMeterCabinetId();
-            if (parseNode.getStringValue() != null) {
-                result.setString(parseNode.getStringValue());
-            } else {
-                result.setWithMeterPatchRequestBodyMeterCabinetIdMember1(new WithMeterPatchRequestBodyMeterCabinetIdMember1());
-            }
-            return result;
-        }
-        /**
-         * The deserialization information for the current model
-         * @return a {@link Map<String, java.util.function.Consumer<ParseNode>>}
-         */
-        @jakarta.annotation.Nonnull
-        public Map<String, java.util.function.Consumer<ParseNode>> getFieldDeserializers() {
-            if (this.getWithMeterPatchRequestBodyMeterCabinetIdMember1() != null) {
-                return ParseNodeHelper.mergeDeserializersForIntersectionWrapper(this.getWithMeterPatchRequestBodyMeterCabinetIdMember1());
-            }
-            return new HashMap<String, java.util.function.Consumer<ParseNode>>();
-        }
-        /**
-         * Gets the string property value. Composed type representation for type {@link String}
-         * @return a {@link String}
-         */
-        @jakarta.annotation.Nullable
-        public String getString() {
-            return this.string;
-        }
-        /**
-         * Gets the WithMeterPatchRequestBody_meterCabinetIdMember1 property value. Composed type representation for type {@link WithMeterPatchRequestBodyMeterCabinetIdMember1}
-         * @return a {@link WithMeterPatchRequestBodyMeterCabinetIdMember1}
-         */
-        @jakarta.annotation.Nullable
-        public WithMeterPatchRequestBodyMeterCabinetIdMember1 getWithMeterPatchRequestBodyMeterCabinetIdMember1() {
-            return this.withMeterPatchRequestBodyMeterCabinetIdMember1;
-        }
-        /**
-         * Serializes information the current object
-         * @param writer Serialization writer to use to serialize this model
-         */
-        public void serialize(@jakarta.annotation.Nonnull final SerializationWriter writer) {
-            Objects.requireNonNull(writer);
-            if (this.getString() != null) {
-                writer.writeStringValue(null, this.getString());
-            } else {
-                writer.writeObjectValue(null, this.getWithMeterPatchRequestBodyMeterCabinetIdMember1());
-            }
-        }
-        /**
-         * Sets the string property value. Composed type representation for type {@link String}
-         * @param value Value to set for the string property.
-         */
-        public void setString(@jakarta.annotation.Nullable final String value) {
-            this.string = value;
-        }
-        /**
-         * Sets the WithMeterPatchRequestBody_meterCabinetIdMember1 property value. Composed type representation for type {@link WithMeterPatchRequestBodyMeterCabinetIdMember1}
-         * @param value Value to set for the WithMeterPatchRequestBody_meterCabinetIdMember1 property.
-         */
-        public void setWithMeterPatchRequestBodyMeterCabinetIdMember1(@jakarta.annotation.Nullable final WithMeterPatchRequestBodyMeterCabinetIdMember1 value) {
-            this.withMeterPatchRequestBodyMeterCabinetIdMember1 = value;
-        }
     }
 }

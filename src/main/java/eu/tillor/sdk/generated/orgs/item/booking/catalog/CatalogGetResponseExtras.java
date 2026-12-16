@@ -1,10 +1,8 @@
 package eu.tillor.sdk.generated.orgs.item.booking.catalog;
 
 import com.microsoft.kiota.serialization.AdditionalDataHolder;
-import com.microsoft.kiota.serialization.ComposedTypeWrapper;
 import com.microsoft.kiota.serialization.Parsable;
 import com.microsoft.kiota.serialization.ParseNode;
-import com.microsoft.kiota.serialization.ParseNodeHelper;
 import com.microsoft.kiota.serialization.SerializationWriter;
 import java.util.HashMap;
 import java.util.Map;
@@ -18,11 +16,11 @@ public class CatalogGetResponseExtras implements AdditionalDataHolder, Parsable 
     /**
      * The choiceGroup property
      */
-    private CatalogGetResponseExtrasChoiceGroup choiceGroup;
+    private String choiceGroup;
     /**
      * The description property
      */
-    private CatalogGetResponseExtrasDescription description;
+    private String description;
     /**
      * The enabled property
      */
@@ -85,18 +83,18 @@ public class CatalogGetResponseExtras implements AdditionalDataHolder, Parsable 
     }
     /**
      * Gets the choiceGroup property value. The choiceGroup property
-     * @return a {@link CatalogGetResponseExtrasChoiceGroup}
+     * @return a {@link String}
      */
     @jakarta.annotation.Nullable
-    public CatalogGetResponseExtrasChoiceGroup getChoiceGroup() {
+    public String getChoiceGroup() {
         return this.choiceGroup;
     }
     /**
      * Gets the description property value. The description property
-     * @return a {@link CatalogGetResponseExtrasDescription}
+     * @return a {@link String}
      */
     @jakarta.annotation.Nullable
-    public CatalogGetResponseExtrasDescription getDescription() {
+    public String getDescription() {
         return this.description;
     }
     /**
@@ -114,8 +112,8 @@ public class CatalogGetResponseExtras implements AdditionalDataHolder, Parsable 
     @jakarta.annotation.Nonnull
     public Map<String, java.util.function.Consumer<ParseNode>> getFieldDeserializers() {
         final HashMap<String, java.util.function.Consumer<ParseNode>> deserializerMap = new HashMap<String, java.util.function.Consumer<ParseNode>>(11);
-        deserializerMap.put("choiceGroup", (n) -> { this.setChoiceGroup(n.getObjectValue(CatalogGetResponseExtrasChoiceGroup::createFromDiscriminatorValue)); });
-        deserializerMap.put("description", (n) -> { this.setDescription(n.getObjectValue(CatalogGetResponseExtrasDescription::createFromDiscriminatorValue)); });
+        deserializerMap.put("choiceGroup", (n) -> { this.setChoiceGroup(n.getStringValue()); });
+        deserializerMap.put("description", (n) -> { this.setDescription(n.getStringValue()); });
         deserializerMap.put("enabled", (n) -> { this.setEnabled(n.getBooleanValue()); });
         deserializerMap.put("id", (n) -> { this.setId(n.getStringValue()); });
         deserializerMap.put("maxQuantity", (n) -> { this.setMaxQuantity(n.getIntegerValue()); });
@@ -197,8 +195,8 @@ public class CatalogGetResponseExtras implements AdditionalDataHolder, Parsable 
      */
     public void serialize(@jakarta.annotation.Nonnull final SerializationWriter writer) {
         Objects.requireNonNull(writer);
-        writer.writeObjectValue("choiceGroup", this.getChoiceGroup());
-        writer.writeObjectValue("description", this.getDescription());
+        writer.writeStringValue("choiceGroup", this.getChoiceGroup());
+        writer.writeStringValue("description", this.getDescription());
         writer.writeBooleanValue("enabled", this.getEnabled());
         writer.writeStringValue("id", this.getId());
         writer.writeIntegerValue("maxQuantity", this.getMaxQuantity());
@@ -221,14 +219,14 @@ public class CatalogGetResponseExtras implements AdditionalDataHolder, Parsable 
      * Sets the choiceGroup property value. The choiceGroup property
      * @param value Value to set for the choiceGroup property.
      */
-    public void setChoiceGroup(@jakarta.annotation.Nullable final CatalogGetResponseExtrasChoiceGroup value) {
+    public void setChoiceGroup(@jakarta.annotation.Nullable final String value) {
         this.choiceGroup = value;
     }
     /**
      * Sets the description property value. The description property
      * @param value Value to set for the description property.
      */
-    public void setDescription(@jakarta.annotation.Nullable final CatalogGetResponseExtrasDescription value) {
+    public void setDescription(@jakarta.annotation.Nullable final String value) {
         this.description = value;
     }
     /**
@@ -293,171 +291,5 @@ public class CatalogGetResponseExtras implements AdditionalDataHolder, Parsable 
      */
     public void setUnit(@jakarta.annotation.Nullable final CatalogGetResponseExtrasUnit value) {
         this.unit = value;
-    }
-    /**
-     * Composed type wrapper for classes {@link CatalogGetResponseExtrasChoiceGroupMember1}, {@link String}
-     */
-    @jakarta.annotation.Generated("com.microsoft.kiota")
-    public static class CatalogGetResponseExtrasChoiceGroup implements ComposedTypeWrapper, Parsable {
-        /**
-         * Composed type representation for type {@link CatalogGetResponseExtrasChoiceGroupMember1}
-         */
-        private CatalogGetResponseExtrasChoiceGroupMember1 catalogGetResponseExtrasChoiceGroupMember1;
-        /**
-         * Composed type representation for type {@link String}
-         */
-        private String string;
-        /**
-         * Creates a new instance of the appropriate class based on discriminator value
-         * @param parseNode The parse node to use to read the discriminator value and create the object
-         * @return a {@link CatalogGetResponseExtrasChoiceGroup}
-         */
-        @jakarta.annotation.Nonnull
-        public static CatalogGetResponseExtrasChoiceGroup createFromDiscriminatorValue(@jakarta.annotation.Nonnull final ParseNode parseNode) {
-            Objects.requireNonNull(parseNode);
-            final CatalogGetResponseExtrasChoiceGroup result = new CatalogGetResponseExtrasChoiceGroup();
-            if (parseNode.getStringValue() != null) {
-                result.setString(parseNode.getStringValue());
-            } else {
-                result.setCatalogGetResponseExtrasChoiceGroupMember1(new CatalogGetResponseExtrasChoiceGroupMember1());
-            }
-            return result;
-        }
-        /**
-         * Gets the catalogGetResponse_extras_choiceGroupMember1 property value. Composed type representation for type {@link CatalogGetResponseExtrasChoiceGroupMember1}
-         * @return a {@link CatalogGetResponseExtrasChoiceGroupMember1}
-         */
-        @jakarta.annotation.Nullable
-        public CatalogGetResponseExtrasChoiceGroupMember1 getCatalogGetResponseExtrasChoiceGroupMember1() {
-            return this.catalogGetResponseExtrasChoiceGroupMember1;
-        }
-        /**
-         * The deserialization information for the current model
-         * @return a {@link Map<String, java.util.function.Consumer<ParseNode>>}
-         */
-        @jakarta.annotation.Nonnull
-        public Map<String, java.util.function.Consumer<ParseNode>> getFieldDeserializers() {
-            if (this.getCatalogGetResponseExtrasChoiceGroupMember1() != null) {
-                return ParseNodeHelper.mergeDeserializersForIntersectionWrapper(this.getCatalogGetResponseExtrasChoiceGroupMember1());
-            }
-            return new HashMap<String, java.util.function.Consumer<ParseNode>>();
-        }
-        /**
-         * Gets the string property value. Composed type representation for type {@link String}
-         * @return a {@link String}
-         */
-        @jakarta.annotation.Nullable
-        public String getString() {
-            return this.string;
-        }
-        /**
-         * Serializes information the current object
-         * @param writer Serialization writer to use to serialize this model
-         */
-        public void serialize(@jakarta.annotation.Nonnull final SerializationWriter writer) {
-            Objects.requireNonNull(writer);
-            if (this.getString() != null) {
-                writer.writeStringValue(null, this.getString());
-            } else {
-                writer.writeObjectValue(null, this.getCatalogGetResponseExtrasChoiceGroupMember1());
-            }
-        }
-        /**
-         * Sets the catalogGetResponse_extras_choiceGroupMember1 property value. Composed type representation for type {@link CatalogGetResponseExtrasChoiceGroupMember1}
-         * @param value Value to set for the catalogGetResponse_extras_choiceGroupMember1 property.
-         */
-        public void setCatalogGetResponseExtrasChoiceGroupMember1(@jakarta.annotation.Nullable final CatalogGetResponseExtrasChoiceGroupMember1 value) {
-            this.catalogGetResponseExtrasChoiceGroupMember1 = value;
-        }
-        /**
-         * Sets the string property value. Composed type representation for type {@link String}
-         * @param value Value to set for the string property.
-         */
-        public void setString(@jakarta.annotation.Nullable final String value) {
-            this.string = value;
-        }
-    }
-    /**
-     * Composed type wrapper for classes {@link CatalogGetResponseExtrasDescriptionMember1}, {@link String}
-     */
-    @jakarta.annotation.Generated("com.microsoft.kiota")
-    public static class CatalogGetResponseExtrasDescription implements ComposedTypeWrapper, Parsable {
-        /**
-         * Composed type representation for type {@link CatalogGetResponseExtrasDescriptionMember1}
-         */
-        private CatalogGetResponseExtrasDescriptionMember1 catalogGetResponseExtrasDescriptionMember1;
-        /**
-         * Composed type representation for type {@link String}
-         */
-        private String string;
-        /**
-         * Creates a new instance of the appropriate class based on discriminator value
-         * @param parseNode The parse node to use to read the discriminator value and create the object
-         * @return a {@link CatalogGetResponseExtrasDescription}
-         */
-        @jakarta.annotation.Nonnull
-        public static CatalogGetResponseExtrasDescription createFromDiscriminatorValue(@jakarta.annotation.Nonnull final ParseNode parseNode) {
-            Objects.requireNonNull(parseNode);
-            final CatalogGetResponseExtrasDescription result = new CatalogGetResponseExtrasDescription();
-            if (parseNode.getStringValue() != null) {
-                result.setString(parseNode.getStringValue());
-            } else {
-                result.setCatalogGetResponseExtrasDescriptionMember1(new CatalogGetResponseExtrasDescriptionMember1());
-            }
-            return result;
-        }
-        /**
-         * Gets the catalogGetResponse_extras_descriptionMember1 property value. Composed type representation for type {@link CatalogGetResponseExtrasDescriptionMember1}
-         * @return a {@link CatalogGetResponseExtrasDescriptionMember1}
-         */
-        @jakarta.annotation.Nullable
-        public CatalogGetResponseExtrasDescriptionMember1 getCatalogGetResponseExtrasDescriptionMember1() {
-            return this.catalogGetResponseExtrasDescriptionMember1;
-        }
-        /**
-         * The deserialization information for the current model
-         * @return a {@link Map<String, java.util.function.Consumer<ParseNode>>}
-         */
-        @jakarta.annotation.Nonnull
-        public Map<String, java.util.function.Consumer<ParseNode>> getFieldDeserializers() {
-            if (this.getCatalogGetResponseExtrasDescriptionMember1() != null) {
-                return ParseNodeHelper.mergeDeserializersForIntersectionWrapper(this.getCatalogGetResponseExtrasDescriptionMember1());
-            }
-            return new HashMap<String, java.util.function.Consumer<ParseNode>>();
-        }
-        /**
-         * Gets the string property value. Composed type representation for type {@link String}
-         * @return a {@link String}
-         */
-        @jakarta.annotation.Nullable
-        public String getString() {
-            return this.string;
-        }
-        /**
-         * Serializes information the current object
-         * @param writer Serialization writer to use to serialize this model
-         */
-        public void serialize(@jakarta.annotation.Nonnull final SerializationWriter writer) {
-            Objects.requireNonNull(writer);
-            if (this.getString() != null) {
-                writer.writeStringValue(null, this.getString());
-            } else {
-                writer.writeObjectValue(null, this.getCatalogGetResponseExtrasDescriptionMember1());
-            }
-        }
-        /**
-         * Sets the catalogGetResponse_extras_descriptionMember1 property value. Composed type representation for type {@link CatalogGetResponseExtrasDescriptionMember1}
-         * @param value Value to set for the catalogGetResponse_extras_descriptionMember1 property.
-         */
-        public void setCatalogGetResponseExtrasDescriptionMember1(@jakarta.annotation.Nullable final CatalogGetResponseExtrasDescriptionMember1 value) {
-            this.catalogGetResponseExtrasDescriptionMember1 = value;
-        }
-        /**
-         * Sets the string property value. Composed type representation for type {@link String}
-         * @param value Value to set for the string property.
-         */
-        public void setString(@jakarta.annotation.Nullable final String value) {
-            this.string = value;
-        }
     }
 }

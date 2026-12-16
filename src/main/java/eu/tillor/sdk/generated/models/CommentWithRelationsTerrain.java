@@ -321,7 +321,7 @@ public class CommentWithRelationsTerrain implements AdditionalDataHolder, Parsab
         this.updatedAt = value;
     }
     /**
-     * Composed type wrapper for classes {@link CommentWithRelationsTerrainGeoJsonMember1}, {@link CommentWithRelationsTerrainGeoJsonMember2}, {@link CommentWithRelationsTerrainGeoJsonMember3}, {@link CommentWithRelationsTerrainGeoJsonMember4}
+     * Composed type wrapper for classes {@link CommentWithRelationsTerrainGeoJsonMember1}, {@link CommentWithRelationsTerrainGeoJsonMember2}, {@link CommentWithRelationsTerrainGeoJsonMember3}, {@link CommentWithRelationsTerrainGeoJsonMember4}, {@link CommentWithRelationsTerrainGeoJsonMember5}, {@link CommentWithRelationsTerrainGeoJsonMember6}, {@link CommentWithRelationsTerrainGeoJsonMember7}, {@link CommentWithRelationsTerrainGeoJsonMember8}, {@link CommentWithRelationsTerrainGeoJsonMember9}
      */
     @jakarta.annotation.Generated("com.microsoft.kiota")
     public static class CommentWithRelationsTerrainGeoJson implements ComposedTypeWrapper, Parsable {
@@ -342,6 +342,26 @@ public class CommentWithRelationsTerrain implements AdditionalDataHolder, Parsab
          */
         private CommentWithRelationsTerrainGeoJsonMember4 commentWithRelationsTerrainGeoJsonMember4;
         /**
+         * Composed type representation for type {@link CommentWithRelationsTerrainGeoJsonMember5}
+         */
+        private CommentWithRelationsTerrainGeoJsonMember5 commentWithRelationsTerrainGeoJsonMember5;
+        /**
+         * Composed type representation for type {@link CommentWithRelationsTerrainGeoJsonMember6}
+         */
+        private CommentWithRelationsTerrainGeoJsonMember6 commentWithRelationsTerrainGeoJsonMember6;
+        /**
+         * Composed type representation for type {@link CommentWithRelationsTerrainGeoJsonMember7}
+         */
+        private CommentWithRelationsTerrainGeoJsonMember7 commentWithRelationsTerrainGeoJsonMember7;
+        /**
+         * Composed type representation for type {@link CommentWithRelationsTerrainGeoJsonMember8}
+         */
+        private CommentWithRelationsTerrainGeoJsonMember8 commentWithRelationsTerrainGeoJsonMember8;
+        /**
+         * Composed type representation for type {@link CommentWithRelationsTerrainGeoJsonMember9}
+         */
+        private CommentWithRelationsTerrainGeoJsonMember9 commentWithRelationsTerrainGeoJsonMember9;
+        /**
          * Creates a new instance of the appropriate class based on discriminator value
          * @param parseNode The parse node to use to read the discriminator value and create the object
          * @return a {@link CommentWithRelationsTerrainGeoJson}
@@ -354,6 +374,11 @@ public class CommentWithRelationsTerrain implements AdditionalDataHolder, Parsab
             result.setCommentWithRelationsTerrainGeoJsonMember2(new CommentWithRelationsTerrainGeoJsonMember2());
             result.setCommentWithRelationsTerrainGeoJsonMember3(new CommentWithRelationsTerrainGeoJsonMember3());
             result.setCommentWithRelationsTerrainGeoJsonMember4(new CommentWithRelationsTerrainGeoJsonMember4());
+            result.setCommentWithRelationsTerrainGeoJsonMember5(new CommentWithRelationsTerrainGeoJsonMember5());
+            result.setCommentWithRelationsTerrainGeoJsonMember6(new CommentWithRelationsTerrainGeoJsonMember6());
+            result.setCommentWithRelationsTerrainGeoJsonMember7(new CommentWithRelationsTerrainGeoJsonMember7());
+            result.setCommentWithRelationsTerrainGeoJsonMember8(new CommentWithRelationsTerrainGeoJsonMember8());
+            result.setCommentWithRelationsTerrainGeoJsonMember9(new CommentWithRelationsTerrainGeoJsonMember9());
             return result;
         }
         /**
@@ -389,13 +414,53 @@ public class CommentWithRelationsTerrain implements AdditionalDataHolder, Parsab
             return this.commentWithRelationsTerrainGeoJsonMember4;
         }
         /**
+         * Gets the CommentWithRelations_terrain_geoJsonMember5 property value. Composed type representation for type {@link CommentWithRelationsTerrainGeoJsonMember5}
+         * @return a {@link CommentWithRelationsTerrainGeoJsonMember5}
+         */
+        @jakarta.annotation.Nullable
+        public CommentWithRelationsTerrainGeoJsonMember5 getCommentWithRelationsTerrainGeoJsonMember5() {
+            return this.commentWithRelationsTerrainGeoJsonMember5;
+        }
+        /**
+         * Gets the CommentWithRelations_terrain_geoJsonMember6 property value. Composed type representation for type {@link CommentWithRelationsTerrainGeoJsonMember6}
+         * @return a {@link CommentWithRelationsTerrainGeoJsonMember6}
+         */
+        @jakarta.annotation.Nullable
+        public CommentWithRelationsTerrainGeoJsonMember6 getCommentWithRelationsTerrainGeoJsonMember6() {
+            return this.commentWithRelationsTerrainGeoJsonMember6;
+        }
+        /**
+         * Gets the CommentWithRelations_terrain_geoJsonMember7 property value. Composed type representation for type {@link CommentWithRelationsTerrainGeoJsonMember7}
+         * @return a {@link CommentWithRelationsTerrainGeoJsonMember7}
+         */
+        @jakarta.annotation.Nullable
+        public CommentWithRelationsTerrainGeoJsonMember7 getCommentWithRelationsTerrainGeoJsonMember7() {
+            return this.commentWithRelationsTerrainGeoJsonMember7;
+        }
+        /**
+         * Gets the CommentWithRelations_terrain_geoJsonMember8 property value. Composed type representation for type {@link CommentWithRelationsTerrainGeoJsonMember8}
+         * @return a {@link CommentWithRelationsTerrainGeoJsonMember8}
+         */
+        @jakarta.annotation.Nullable
+        public CommentWithRelationsTerrainGeoJsonMember8 getCommentWithRelationsTerrainGeoJsonMember8() {
+            return this.commentWithRelationsTerrainGeoJsonMember8;
+        }
+        /**
+         * Gets the CommentWithRelations_terrain_geoJsonMember9 property value. Composed type representation for type {@link CommentWithRelationsTerrainGeoJsonMember9}
+         * @return a {@link CommentWithRelationsTerrainGeoJsonMember9}
+         */
+        @jakarta.annotation.Nullable
+        public CommentWithRelationsTerrainGeoJsonMember9 getCommentWithRelationsTerrainGeoJsonMember9() {
+            return this.commentWithRelationsTerrainGeoJsonMember9;
+        }
+        /**
          * The deserialization information for the current model
          * @return a {@link Map<String, java.util.function.Consumer<ParseNode>>}
          */
         @jakarta.annotation.Nonnull
         public Map<String, java.util.function.Consumer<ParseNode>> getFieldDeserializers() {
-            if (this.getCommentWithRelationsTerrainGeoJsonMember1() != null || this.getCommentWithRelationsTerrainGeoJsonMember2() != null || this.getCommentWithRelationsTerrainGeoJsonMember3() != null || this.getCommentWithRelationsTerrainGeoJsonMember4() != null) {
-                return ParseNodeHelper.mergeDeserializersForIntersectionWrapper(this.getCommentWithRelationsTerrainGeoJsonMember1(), this.getCommentWithRelationsTerrainGeoJsonMember2(), this.getCommentWithRelationsTerrainGeoJsonMember3(), this.getCommentWithRelationsTerrainGeoJsonMember4());
+            if (this.getCommentWithRelationsTerrainGeoJsonMember1() != null || this.getCommentWithRelationsTerrainGeoJsonMember2() != null || this.getCommentWithRelationsTerrainGeoJsonMember3() != null || this.getCommentWithRelationsTerrainGeoJsonMember4() != null || this.getCommentWithRelationsTerrainGeoJsonMember5() != null || this.getCommentWithRelationsTerrainGeoJsonMember6() != null || this.getCommentWithRelationsTerrainGeoJsonMember7() != null || this.getCommentWithRelationsTerrainGeoJsonMember8() != null || this.getCommentWithRelationsTerrainGeoJsonMember9() != null) {
+                return ParseNodeHelper.mergeDeserializersForIntersectionWrapper(this.getCommentWithRelationsTerrainGeoJsonMember1(), this.getCommentWithRelationsTerrainGeoJsonMember2(), this.getCommentWithRelationsTerrainGeoJsonMember3(), this.getCommentWithRelationsTerrainGeoJsonMember4(), this.getCommentWithRelationsTerrainGeoJsonMember5(), this.getCommentWithRelationsTerrainGeoJsonMember6(), this.getCommentWithRelationsTerrainGeoJsonMember7(), this.getCommentWithRelationsTerrainGeoJsonMember8(), this.getCommentWithRelationsTerrainGeoJsonMember9());
             }
             return new HashMap<String, java.util.function.Consumer<ParseNode>>();
         }
@@ -405,7 +470,7 @@ public class CommentWithRelationsTerrain implements AdditionalDataHolder, Parsab
          */
         public void serialize(@jakarta.annotation.Nonnull final SerializationWriter writer) {
             Objects.requireNonNull(writer);
-            writer.writeObjectValue(null, this.getCommentWithRelationsTerrainGeoJsonMember1(), this.getCommentWithRelationsTerrainGeoJsonMember2(), this.getCommentWithRelationsTerrainGeoJsonMember3(), this.getCommentWithRelationsTerrainGeoJsonMember4());
+            writer.writeObjectValue(null, this.getCommentWithRelationsTerrainGeoJsonMember1(), this.getCommentWithRelationsTerrainGeoJsonMember2(), this.getCommentWithRelationsTerrainGeoJsonMember3(), this.getCommentWithRelationsTerrainGeoJsonMember4(), this.getCommentWithRelationsTerrainGeoJsonMember5(), this.getCommentWithRelationsTerrainGeoJsonMember6(), this.getCommentWithRelationsTerrainGeoJsonMember7(), this.getCommentWithRelationsTerrainGeoJsonMember8(), this.getCommentWithRelationsTerrainGeoJsonMember9());
         }
         /**
          * Sets the CommentWithRelations_terrain_geoJsonMember1 property value. Composed type representation for type {@link CommentWithRelationsTerrainGeoJsonMember1}
@@ -434,6 +499,41 @@ public class CommentWithRelationsTerrain implements AdditionalDataHolder, Parsab
          */
         public void setCommentWithRelationsTerrainGeoJsonMember4(@jakarta.annotation.Nullable final CommentWithRelationsTerrainGeoJsonMember4 value) {
             this.commentWithRelationsTerrainGeoJsonMember4 = value;
+        }
+        /**
+         * Sets the CommentWithRelations_terrain_geoJsonMember5 property value. Composed type representation for type {@link CommentWithRelationsTerrainGeoJsonMember5}
+         * @param value Value to set for the CommentWithRelations_terrain_geoJsonMember5 property.
+         */
+        public void setCommentWithRelationsTerrainGeoJsonMember5(@jakarta.annotation.Nullable final CommentWithRelationsTerrainGeoJsonMember5 value) {
+            this.commentWithRelationsTerrainGeoJsonMember5 = value;
+        }
+        /**
+         * Sets the CommentWithRelations_terrain_geoJsonMember6 property value. Composed type representation for type {@link CommentWithRelationsTerrainGeoJsonMember6}
+         * @param value Value to set for the CommentWithRelations_terrain_geoJsonMember6 property.
+         */
+        public void setCommentWithRelationsTerrainGeoJsonMember6(@jakarta.annotation.Nullable final CommentWithRelationsTerrainGeoJsonMember6 value) {
+            this.commentWithRelationsTerrainGeoJsonMember6 = value;
+        }
+        /**
+         * Sets the CommentWithRelations_terrain_geoJsonMember7 property value. Composed type representation for type {@link CommentWithRelationsTerrainGeoJsonMember7}
+         * @param value Value to set for the CommentWithRelations_terrain_geoJsonMember7 property.
+         */
+        public void setCommentWithRelationsTerrainGeoJsonMember7(@jakarta.annotation.Nullable final CommentWithRelationsTerrainGeoJsonMember7 value) {
+            this.commentWithRelationsTerrainGeoJsonMember7 = value;
+        }
+        /**
+         * Sets the CommentWithRelations_terrain_geoJsonMember8 property value. Composed type representation for type {@link CommentWithRelationsTerrainGeoJsonMember8}
+         * @param value Value to set for the CommentWithRelations_terrain_geoJsonMember8 property.
+         */
+        public void setCommentWithRelationsTerrainGeoJsonMember8(@jakarta.annotation.Nullable final CommentWithRelationsTerrainGeoJsonMember8 value) {
+            this.commentWithRelationsTerrainGeoJsonMember8 = value;
+        }
+        /**
+         * Sets the CommentWithRelations_terrain_geoJsonMember9 property value. Composed type representation for type {@link CommentWithRelationsTerrainGeoJsonMember9}
+         * @param value Value to set for the CommentWithRelations_terrain_geoJsonMember9 property.
+         */
+        public void setCommentWithRelationsTerrainGeoJsonMember9(@jakarta.annotation.Nullable final CommentWithRelationsTerrainGeoJsonMember9 value) {
+            this.commentWithRelationsTerrainGeoJsonMember9 = value;
         }
     }
 }

@@ -1,10 +1,8 @@
 package eu.tillor.sdk.generated.models;
 
 import com.microsoft.kiota.serialization.AdditionalDataHolder;
-import com.microsoft.kiota.serialization.ComposedTypeWrapper;
 import com.microsoft.kiota.serialization.Parsable;
 import com.microsoft.kiota.serialization.ParseNode;
-import com.microsoft.kiota.serialization.ParseNodeHelper;
 import com.microsoft.kiota.serialization.SerializationWriter;
 import com.microsoft.kiota.serialization.UntypedNode;
 import java.time.OffsetDateTime;
@@ -508,81 +506,5 @@ public class MandateAgreementWithCustomerAndMandateAndSignedDocumentSignedDocume
      */
     public void setVersionId(@jakarta.annotation.Nullable final String value) {
         this.versionId = value;
-    }
-    /**
-     * Composed type wrapper for classes {@link MandateAgreementWithCustomerAndMandateAndSignedDocumentSignedDocumentUserMetadataMember1}, {@link MandateAgreementWithCustomerAndMandateAndSignedDocumentSignedDocumentUserMetadataMember2}
-     */
-    @jakarta.annotation.Generated("com.microsoft.kiota")
-    public static class MandateAgreementWithCustomerAndMandateAndSignedDocumentSignedDocumentUserMetadata implements ComposedTypeWrapper, Parsable {
-        /**
-         * Composed type representation for type {@link MandateAgreementWithCustomerAndMandateAndSignedDocumentSignedDocumentUserMetadataMember1}
-         */
-        private MandateAgreementWithCustomerAndMandateAndSignedDocumentSignedDocumentUserMetadataMember1 mandateAgreementWithCustomerAndMandateAndSignedDocumentSignedDocumentUserMetadataMember1;
-        /**
-         * Composed type representation for type {@link MandateAgreementWithCustomerAndMandateAndSignedDocumentSignedDocumentUserMetadataMember2}
-         */
-        private MandateAgreementWithCustomerAndMandateAndSignedDocumentSignedDocumentUserMetadataMember2 mandateAgreementWithCustomerAndMandateAndSignedDocumentSignedDocumentUserMetadataMember2;
-        /**
-         * Creates a new instance of the appropriate class based on discriminator value
-         * @param parseNode The parse node to use to read the discriminator value and create the object
-         * @return a {@link MandateAgreementWithCustomerAndMandateAndSignedDocumentSignedDocumentUserMetadata}
-         */
-        @jakarta.annotation.Nonnull
-        public static MandateAgreementWithCustomerAndMandateAndSignedDocumentSignedDocumentUserMetadata createFromDiscriminatorValue(@jakarta.annotation.Nonnull final ParseNode parseNode) {
-            Objects.requireNonNull(parseNode);
-            final MandateAgreementWithCustomerAndMandateAndSignedDocumentSignedDocumentUserMetadata result = new MandateAgreementWithCustomerAndMandateAndSignedDocumentSignedDocumentUserMetadata();
-            result.setMandateAgreementWithCustomerAndMandateAndSignedDocumentSignedDocumentUserMetadataMember1(new MandateAgreementWithCustomerAndMandateAndSignedDocumentSignedDocumentUserMetadataMember1());
-            result.setMandateAgreementWithCustomerAndMandateAndSignedDocumentSignedDocumentUserMetadataMember2(new MandateAgreementWithCustomerAndMandateAndSignedDocumentSignedDocumentUserMetadataMember2());
-            return result;
-        }
-        /**
-         * The deserialization information for the current model
-         * @return a {@link Map<String, java.util.function.Consumer<ParseNode>>}
-         */
-        @jakarta.annotation.Nonnull
-        public Map<String, java.util.function.Consumer<ParseNode>> getFieldDeserializers() {
-            if (this.getMandateAgreementWithCustomerAndMandateAndSignedDocumentSignedDocumentUserMetadataMember1() != null || this.getMandateAgreementWithCustomerAndMandateAndSignedDocumentSignedDocumentUserMetadataMember2() != null) {
-                return ParseNodeHelper.mergeDeserializersForIntersectionWrapper(this.getMandateAgreementWithCustomerAndMandateAndSignedDocumentSignedDocumentUserMetadataMember1(), this.getMandateAgreementWithCustomerAndMandateAndSignedDocumentSignedDocumentUserMetadataMember2());
-            }
-            return new HashMap<String, java.util.function.Consumer<ParseNode>>();
-        }
-        /**
-         * Gets the MandateAgreementWithCustomerAndMandateAndSignedDocument_signedDocument_userMetadataMember1 property value. Composed type representation for type {@link MandateAgreementWithCustomerAndMandateAndSignedDocumentSignedDocumentUserMetadataMember1}
-         * @return a {@link MandateAgreementWithCustomerAndMandateAndSignedDocumentSignedDocumentUserMetadataMember1}
-         */
-        @jakarta.annotation.Nullable
-        public MandateAgreementWithCustomerAndMandateAndSignedDocumentSignedDocumentUserMetadataMember1 getMandateAgreementWithCustomerAndMandateAndSignedDocumentSignedDocumentUserMetadataMember1() {
-            return this.mandateAgreementWithCustomerAndMandateAndSignedDocumentSignedDocumentUserMetadataMember1;
-        }
-        /**
-         * Gets the MandateAgreementWithCustomerAndMandateAndSignedDocument_signedDocument_userMetadataMember2 property value. Composed type representation for type {@link MandateAgreementWithCustomerAndMandateAndSignedDocumentSignedDocumentUserMetadataMember2}
-         * @return a {@link MandateAgreementWithCustomerAndMandateAndSignedDocumentSignedDocumentUserMetadataMember2}
-         */
-        @jakarta.annotation.Nullable
-        public MandateAgreementWithCustomerAndMandateAndSignedDocumentSignedDocumentUserMetadataMember2 getMandateAgreementWithCustomerAndMandateAndSignedDocumentSignedDocumentUserMetadataMember2() {
-            return this.mandateAgreementWithCustomerAndMandateAndSignedDocumentSignedDocumentUserMetadataMember2;
-        }
-        /**
-         * Serializes information the current object
-         * @param writer Serialization writer to use to serialize this model
-         */
-        public void serialize(@jakarta.annotation.Nonnull final SerializationWriter writer) {
-            Objects.requireNonNull(writer);
-            writer.writeObjectValue(null, this.getMandateAgreementWithCustomerAndMandateAndSignedDocumentSignedDocumentUserMetadataMember1(), this.getMandateAgreementWithCustomerAndMandateAndSignedDocumentSignedDocumentUserMetadataMember2());
-        }
-        /**
-         * Sets the MandateAgreementWithCustomerAndMandateAndSignedDocument_signedDocument_userMetadataMember1 property value. Composed type representation for type {@link MandateAgreementWithCustomerAndMandateAndSignedDocumentSignedDocumentUserMetadataMember1}
-         * @param value Value to set for the MandateAgreementWithCustomerAndMandateAndSignedDocument_signedDocument_userMetadataMember1 property.
-         */
-        public void setMandateAgreementWithCustomerAndMandateAndSignedDocumentSignedDocumentUserMetadataMember1(@jakarta.annotation.Nullable final MandateAgreementWithCustomerAndMandateAndSignedDocumentSignedDocumentUserMetadataMember1 value) {
-            this.mandateAgreementWithCustomerAndMandateAndSignedDocumentSignedDocumentUserMetadataMember1 = value;
-        }
-        /**
-         * Sets the MandateAgreementWithCustomerAndMandateAndSignedDocument_signedDocument_userMetadataMember2 property value. Composed type representation for type {@link MandateAgreementWithCustomerAndMandateAndSignedDocumentSignedDocumentUserMetadataMember2}
-         * @param value Value to set for the MandateAgreementWithCustomerAndMandateAndSignedDocument_signedDocument_userMetadataMember2 property.
-         */
-        public void setMandateAgreementWithCustomerAndMandateAndSignedDocumentSignedDocumentUserMetadataMember2(@jakarta.annotation.Nullable final MandateAgreementWithCustomerAndMandateAndSignedDocumentSignedDocumentUserMetadataMember2 value) {
-            this.mandateAgreementWithCustomerAndMandateAndSignedDocumentSignedDocumentUserMetadataMember2 = value;
-        }
     }
 }

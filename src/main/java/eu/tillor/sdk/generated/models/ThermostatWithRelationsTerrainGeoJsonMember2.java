@@ -1,7 +1,6 @@
 package eu.tillor.sdk.generated.models;
 
 import com.microsoft.kiota.serialization.AdditionalDataHolder;
-import com.microsoft.kiota.serialization.ComposedTypeWrapper;
 import com.microsoft.kiota.serialization.Parsable;
 import com.microsoft.kiota.serialization.ParseNode;
 import com.microsoft.kiota.serialization.SerializationWriter;
@@ -16,17 +15,9 @@ public class ThermostatWithRelationsTerrainGeoJsonMember2 implements AdditionalD
      */
     private Map<String, Object> additionalData;
     /**
-     * The geometry property
+     * The coordinates property
      */
-    private Object geometry;
-    /**
-     * The id property
-     */
-    private ThermostatWithRelationsTerrainGeoJsonMember2Id id;
-    /**
-     * The properties property
-     */
-    private Object properties;
+    private Object coordinates;
     /**
      * The type property
      */
@@ -56,41 +47,23 @@ public class ThermostatWithRelationsTerrainGeoJsonMember2 implements AdditionalD
         return eu.tillor.sdk.internal.Json.nativeValues(this.additionalData);
     }
     /**
+     * Gets the coordinates property value. The coordinates property
+     * @return a {@link Object}: a Map, List, String, Number, Boolean or null
+     */
+    @jakarta.annotation.Nullable
+    public Object getCoordinates() {
+        return this.coordinates;
+    }
+    /**
      * The deserialization information for the current model
      * @return a {@link Map<String, java.util.function.Consumer<ParseNode>>}
      */
     @jakarta.annotation.Nonnull
     public Map<String, java.util.function.Consumer<ParseNode>> getFieldDeserializers() {
-        final HashMap<String, java.util.function.Consumer<ParseNode>> deserializerMap = new HashMap<String, java.util.function.Consumer<ParseNode>>(4);
-        deserializerMap.put("geometry", (n) -> { this.setGeometry(eu.tillor.sdk.internal.Json.toNative(n.getObjectValue(UntypedNode::createFromDiscriminatorValue))); });
-        deserializerMap.put("id", (n) -> { this.setId(n.getObjectValue(ThermostatWithRelationsTerrainGeoJsonMember2Id::createFromDiscriminatorValue)); });
-        deserializerMap.put("properties", (n) -> { this.setProperties(eu.tillor.sdk.internal.Json.toNative(n.getObjectValue(UntypedNode::createFromDiscriminatorValue))); });
+        final HashMap<String, java.util.function.Consumer<ParseNode>> deserializerMap = new HashMap<String, java.util.function.Consumer<ParseNode>>(2);
+        deserializerMap.put("coordinates", (n) -> { this.setCoordinates(eu.tillor.sdk.internal.Json.toNative(n.getObjectValue(UntypedNode::createFromDiscriminatorValue))); });
         deserializerMap.put("type", (n) -> { this.setType(n.getStringValue()); });
         return deserializerMap;
-    }
-    /**
-     * Gets the geometry property value. The geometry property
-     * @return a {@link Object}: a Map, List, String, Number, Boolean or null
-     */
-    @jakarta.annotation.Nullable
-    public Object getGeometry() {
-        return this.geometry;
-    }
-    /**
-     * Gets the id property value. The id property
-     * @return a {@link ThermostatWithRelationsTerrainGeoJsonMember2Id}
-     */
-    @jakarta.annotation.Nullable
-    public ThermostatWithRelationsTerrainGeoJsonMember2Id getId() {
-        return this.id;
-    }
-    /**
-     * Gets the properties property value. The properties property
-     * @return a {@link Object}: a Map, List, String, Number, Boolean or null
-     */
-    @jakarta.annotation.Nullable
-    public Object getProperties() {
-        return this.properties;
     }
     /**
      * Gets the type property value. The type property
@@ -106,9 +79,7 @@ public class ThermostatWithRelationsTerrainGeoJsonMember2 implements AdditionalD
      */
     public void serialize(@jakarta.annotation.Nonnull final SerializationWriter writer) {
         Objects.requireNonNull(writer);
-        writer.writeObjectValue("geometry", eu.tillor.sdk.internal.Json.toNode(this.getGeometry()));
-        writer.writeObjectValue("id", this.getId());
-        writer.writeObjectValue("properties", eu.tillor.sdk.internal.Json.toNode(this.getProperties()));
+        writer.writeObjectValue("coordinates", eu.tillor.sdk.internal.Json.toNode(this.getCoordinates()));
         writer.writeStringValue("type", this.getType());
         writer.writeAdditionalData(eu.tillor.sdk.internal.Json.nodeValues(this.getAdditionalData()));
     }
@@ -120,25 +91,11 @@ public class ThermostatWithRelationsTerrainGeoJsonMember2 implements AdditionalD
         this.additionalData = value;
     }
     /**
-     * Sets the geometry property value. The geometry property
-     * @param value Value to set for the geometry property.
+     * Sets the coordinates property value. The coordinates property
+     * @param value Value to set for the coordinates property.
      */
-    public void setGeometry(@jakarta.annotation.Nullable final Object value) {
-        this.geometry = value;
-    }
-    /**
-     * Sets the id property value. The id property
-     * @param value Value to set for the id property.
-     */
-    public void setId(@jakarta.annotation.Nullable final ThermostatWithRelationsTerrainGeoJsonMember2Id value) {
-        this.id = value;
-    }
-    /**
-     * Sets the properties property value. The properties property
-     * @param value Value to set for the properties property.
-     */
-    public void setProperties(@jakarta.annotation.Nullable final Object value) {
-        this.properties = value;
+    public void setCoordinates(@jakarta.annotation.Nullable final Object value) {
+        this.coordinates = value;
     }
     /**
      * Sets the type property value. The type property
@@ -146,85 +103,5 @@ public class ThermostatWithRelationsTerrainGeoJsonMember2 implements AdditionalD
      */
     public void setType(@jakarta.annotation.Nullable final String value) {
         this.type = value;
-    }
-    /**
-     * Composed type wrapper for classes {@link Double}, {@link String}
-     */
-    @jakarta.annotation.Generated("com.microsoft.kiota")
-    public static class ThermostatWithRelationsTerrainGeoJsonMember2Id implements ComposedTypeWrapper, Parsable {
-        /**
-         * Composed type representation for type {@link Double}
-         */
-        private Double doubleEscaped;
-        /**
-         * Composed type representation for type {@link String}
-         */
-        private String string;
-        /**
-         * Creates a new instance of the appropriate class based on discriminator value
-         * @param parseNode The parse node to use to read the discriminator value and create the object
-         * @return a {@link ThermostatWithRelationsTerrainGeoJsonMember2Id}
-         */
-        @jakarta.annotation.Nonnull
-        public static ThermostatWithRelationsTerrainGeoJsonMember2Id createFromDiscriminatorValue(@jakarta.annotation.Nonnull final ParseNode parseNode) {
-            Objects.requireNonNull(parseNode);
-            final ThermostatWithRelationsTerrainGeoJsonMember2Id result = new ThermostatWithRelationsTerrainGeoJsonMember2Id();
-            if (parseNode.getDoubleValue() != null) {
-                result.setDouble(parseNode.getDoubleValue());
-            } else if (parseNode.getStringValue() != null) {
-                result.setString(parseNode.getStringValue());
-            }
-            return result;
-        }
-        /**
-         * Gets the double property value. Composed type representation for type {@link Double}
-         * @return a {@link Double}
-         */
-        @jakarta.annotation.Nullable
-        public Double getDouble() {
-            return this.doubleEscaped;
-        }
-        /**
-         * The deserialization information for the current model
-         * @return a {@link Map<String, java.util.function.Consumer<ParseNode>>}
-         */
-        @jakarta.annotation.Nonnull
-        public Map<String, java.util.function.Consumer<ParseNode>> getFieldDeserializers() {
-            return new HashMap<String, java.util.function.Consumer<ParseNode>>();
-        }
-        /**
-         * Gets the string property value. Composed type representation for type {@link String}
-         * @return a {@link String}
-         */
-        @jakarta.annotation.Nullable
-        public String getString() {
-            return this.string;
-        }
-        /**
-         * Serializes information the current object
-         * @param writer Serialization writer to use to serialize this model
-         */
-        public void serialize(@jakarta.annotation.Nonnull final SerializationWriter writer) {
-            Objects.requireNonNull(writer);
-            if (this.getDouble() != null) {
-                writer.writeDoubleValue(null, this.getDouble());
-            } else if (this.getString() != null) {
-                writer.writeStringValue(null, this.getString());
-            }
-        }
-        /**
-         * Sets the double property value. Composed type representation for type {@link Double}
-         * @param value Value to set for the double property.
-         */
-        public void setDouble(@jakarta.annotation.Nullable final Double value) {
-            this.doubleEscaped = value;
-        }
-        /**
-         * Sets the string property value. Composed type representation for type {@link String}
-         * @param value Value to set for the string property.
-         */
-        public void setString(@jakarta.annotation.Nullable final String value) {
-            this.string = value;
-        }
     }
 }

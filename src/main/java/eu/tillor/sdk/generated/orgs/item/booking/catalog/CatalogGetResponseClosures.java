@@ -1,10 +1,8 @@
 package eu.tillor.sdk.generated.orgs.item.booking.catalog;
 
 import com.microsoft.kiota.serialization.AdditionalDataHolder;
-import com.microsoft.kiota.serialization.ComposedTypeWrapper;
 import com.microsoft.kiota.serialization.Parsable;
 import com.microsoft.kiota.serialization.ParseNode;
-import com.microsoft.kiota.serialization.ParseNodeHelper;
 import com.microsoft.kiota.serialization.SerializationWriter;
 import java.util.HashMap;
 import java.util.Map;
@@ -34,7 +32,7 @@ public class CatalogGetResponseClosures implements AdditionalDataHolder, Parsabl
     /**
      * The terrainTypeId property
      */
-    private CatalogGetResponseClosuresTerrainTypeId terrainTypeId;
+    private String terrainTypeId;
     /**
      * Instantiates a new {@link CatalogGetResponseClosures} and sets the default values.
      */
@@ -78,7 +76,7 @@ public class CatalogGetResponseClosures implements AdditionalDataHolder, Parsabl
         deserializerMap.put("id", (n) -> { this.setId(n.getStringValue()); });
         deserializerMap.put("name", (n) -> { this.setName(n.getStringValue()); });
         deserializerMap.put("startDate", (n) -> { this.setStartDate(n.getStringValue()); });
-        deserializerMap.put("terrainTypeId", (n) -> { this.setTerrainTypeId(n.getObjectValue(CatalogGetResponseClosuresTerrainTypeId::createFromDiscriminatorValue)); });
+        deserializerMap.put("terrainTypeId", (n) -> { this.setTerrainTypeId(n.getStringValue()); });
         return deserializerMap;
     }
     /**
@@ -107,10 +105,10 @@ public class CatalogGetResponseClosures implements AdditionalDataHolder, Parsabl
     }
     /**
      * Gets the terrainTypeId property value. The terrainTypeId property
-     * @return a {@link CatalogGetResponseClosuresTerrainTypeId}
+     * @return a {@link String}
      */
     @jakarta.annotation.Nullable
-    public CatalogGetResponseClosuresTerrainTypeId getTerrainTypeId() {
+    public String getTerrainTypeId() {
         return this.terrainTypeId;
     }
     /**
@@ -123,7 +121,7 @@ public class CatalogGetResponseClosures implements AdditionalDataHolder, Parsabl
         writer.writeStringValue("id", this.getId());
         writer.writeStringValue("name", this.getName());
         writer.writeStringValue("startDate", this.getStartDate());
-        writer.writeObjectValue("terrainTypeId", this.getTerrainTypeId());
+        writer.writeStringValue("terrainTypeId", this.getTerrainTypeId());
         writer.writeAdditionalData(eu.tillor.sdk.internal.Json.nodeValues(this.getAdditionalData()));
     }
     /**
@@ -165,90 +163,7 @@ public class CatalogGetResponseClosures implements AdditionalDataHolder, Parsabl
      * Sets the terrainTypeId property value. The terrainTypeId property
      * @param value Value to set for the terrainTypeId property.
      */
-    public void setTerrainTypeId(@jakarta.annotation.Nullable final CatalogGetResponseClosuresTerrainTypeId value) {
+    public void setTerrainTypeId(@jakarta.annotation.Nullable final String value) {
         this.terrainTypeId = value;
-    }
-    /**
-     * Composed type wrapper for classes {@link CatalogGetResponseClosuresTerrainTypeIdMember1}, {@link String}
-     */
-    @jakarta.annotation.Generated("com.microsoft.kiota")
-    public static class CatalogGetResponseClosuresTerrainTypeId implements ComposedTypeWrapper, Parsable {
-        /**
-         * Composed type representation for type {@link CatalogGetResponseClosuresTerrainTypeIdMember1}
-         */
-        private CatalogGetResponseClosuresTerrainTypeIdMember1 catalogGetResponseClosuresTerrainTypeIdMember1;
-        /**
-         * Composed type representation for type {@link String}
-         */
-        private String string;
-        /**
-         * Creates a new instance of the appropriate class based on discriminator value
-         * @param parseNode The parse node to use to read the discriminator value and create the object
-         * @return a {@link CatalogGetResponseClosuresTerrainTypeId}
-         */
-        @jakarta.annotation.Nonnull
-        public static CatalogGetResponseClosuresTerrainTypeId createFromDiscriminatorValue(@jakarta.annotation.Nonnull final ParseNode parseNode) {
-            Objects.requireNonNull(parseNode);
-            final CatalogGetResponseClosuresTerrainTypeId result = new CatalogGetResponseClosuresTerrainTypeId();
-            if (parseNode.getStringValue() != null) {
-                result.setString(parseNode.getStringValue());
-            } else {
-                result.setCatalogGetResponseClosuresTerrainTypeIdMember1(new CatalogGetResponseClosuresTerrainTypeIdMember1());
-            }
-            return result;
-        }
-        /**
-         * Gets the catalogGetResponse_closures_terrainTypeIdMember1 property value. Composed type representation for type {@link CatalogGetResponseClosuresTerrainTypeIdMember1}
-         * @return a {@link CatalogGetResponseClosuresTerrainTypeIdMember1}
-         */
-        @jakarta.annotation.Nullable
-        public CatalogGetResponseClosuresTerrainTypeIdMember1 getCatalogGetResponseClosuresTerrainTypeIdMember1() {
-            return this.catalogGetResponseClosuresTerrainTypeIdMember1;
-        }
-        /**
-         * The deserialization information for the current model
-         * @return a {@link Map<String, java.util.function.Consumer<ParseNode>>}
-         */
-        @jakarta.annotation.Nonnull
-        public Map<String, java.util.function.Consumer<ParseNode>> getFieldDeserializers() {
-            if (this.getCatalogGetResponseClosuresTerrainTypeIdMember1() != null) {
-                return ParseNodeHelper.mergeDeserializersForIntersectionWrapper(this.getCatalogGetResponseClosuresTerrainTypeIdMember1());
-            }
-            return new HashMap<String, java.util.function.Consumer<ParseNode>>();
-        }
-        /**
-         * Gets the string property value. Composed type representation for type {@link String}
-         * @return a {@link String}
-         */
-        @jakarta.annotation.Nullable
-        public String getString() {
-            return this.string;
-        }
-        /**
-         * Serializes information the current object
-         * @param writer Serialization writer to use to serialize this model
-         */
-        public void serialize(@jakarta.annotation.Nonnull final SerializationWriter writer) {
-            Objects.requireNonNull(writer);
-            if (this.getString() != null) {
-                writer.writeStringValue(null, this.getString());
-            } else {
-                writer.writeObjectValue(null, this.getCatalogGetResponseClosuresTerrainTypeIdMember1());
-            }
-        }
-        /**
-         * Sets the catalogGetResponse_closures_terrainTypeIdMember1 property value. Composed type representation for type {@link CatalogGetResponseClosuresTerrainTypeIdMember1}
-         * @param value Value to set for the catalogGetResponse_closures_terrainTypeIdMember1 property.
-         */
-        public void setCatalogGetResponseClosuresTerrainTypeIdMember1(@jakarta.annotation.Nullable final CatalogGetResponseClosuresTerrainTypeIdMember1 value) {
-            this.catalogGetResponseClosuresTerrainTypeIdMember1 = value;
-        }
-        /**
-         * Sets the string property value. Composed type representation for type {@link String}
-         * @param value Value to set for the string property.
-         */
-        public void setString(@jakarta.annotation.Nullable final String value) {
-            this.string = value;
-        }
     }
 }

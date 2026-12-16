@@ -321,7 +321,7 @@ public class ThermostatWithRelationsTerrain implements AdditionalDataHolder, Par
         this.updatedAt = value;
     }
     /**
-     * Composed type wrapper for classes {@link ThermostatWithRelationsTerrainGeoJsonMember1}, {@link ThermostatWithRelationsTerrainGeoJsonMember2}, {@link ThermostatWithRelationsTerrainGeoJsonMember3}, {@link ThermostatWithRelationsTerrainGeoJsonMember4}
+     * Composed type wrapper for classes {@link ThermostatWithRelationsTerrainGeoJsonMember1}, {@link ThermostatWithRelationsTerrainGeoJsonMember2}, {@link ThermostatWithRelationsTerrainGeoJsonMember3}, {@link ThermostatWithRelationsTerrainGeoJsonMember4}, {@link ThermostatWithRelationsTerrainGeoJsonMember5}, {@link ThermostatWithRelationsTerrainGeoJsonMember6}, {@link ThermostatWithRelationsTerrainGeoJsonMember7}, {@link ThermostatWithRelationsTerrainGeoJsonMember8}, {@link ThermostatWithRelationsTerrainGeoJsonMember9}
      */
     @jakarta.annotation.Generated("com.microsoft.kiota")
     public static class ThermostatWithRelationsTerrainGeoJson implements ComposedTypeWrapper, Parsable {
@@ -342,6 +342,26 @@ public class ThermostatWithRelationsTerrain implements AdditionalDataHolder, Par
          */
         private ThermostatWithRelationsTerrainGeoJsonMember4 thermostatWithRelationsTerrainGeoJsonMember4;
         /**
+         * Composed type representation for type {@link ThermostatWithRelationsTerrainGeoJsonMember5}
+         */
+        private ThermostatWithRelationsTerrainGeoJsonMember5 thermostatWithRelationsTerrainGeoJsonMember5;
+        /**
+         * Composed type representation for type {@link ThermostatWithRelationsTerrainGeoJsonMember6}
+         */
+        private ThermostatWithRelationsTerrainGeoJsonMember6 thermostatWithRelationsTerrainGeoJsonMember6;
+        /**
+         * Composed type representation for type {@link ThermostatWithRelationsTerrainGeoJsonMember7}
+         */
+        private ThermostatWithRelationsTerrainGeoJsonMember7 thermostatWithRelationsTerrainGeoJsonMember7;
+        /**
+         * Composed type representation for type {@link ThermostatWithRelationsTerrainGeoJsonMember8}
+         */
+        private ThermostatWithRelationsTerrainGeoJsonMember8 thermostatWithRelationsTerrainGeoJsonMember8;
+        /**
+         * Composed type representation for type {@link ThermostatWithRelationsTerrainGeoJsonMember9}
+         */
+        private ThermostatWithRelationsTerrainGeoJsonMember9 thermostatWithRelationsTerrainGeoJsonMember9;
+        /**
          * Creates a new instance of the appropriate class based on discriminator value
          * @param parseNode The parse node to use to read the discriminator value and create the object
          * @return a {@link ThermostatWithRelationsTerrainGeoJson}
@@ -354,6 +374,11 @@ public class ThermostatWithRelationsTerrain implements AdditionalDataHolder, Par
             result.setThermostatWithRelationsTerrainGeoJsonMember2(new ThermostatWithRelationsTerrainGeoJsonMember2());
             result.setThermostatWithRelationsTerrainGeoJsonMember3(new ThermostatWithRelationsTerrainGeoJsonMember3());
             result.setThermostatWithRelationsTerrainGeoJsonMember4(new ThermostatWithRelationsTerrainGeoJsonMember4());
+            result.setThermostatWithRelationsTerrainGeoJsonMember5(new ThermostatWithRelationsTerrainGeoJsonMember5());
+            result.setThermostatWithRelationsTerrainGeoJsonMember6(new ThermostatWithRelationsTerrainGeoJsonMember6());
+            result.setThermostatWithRelationsTerrainGeoJsonMember7(new ThermostatWithRelationsTerrainGeoJsonMember7());
+            result.setThermostatWithRelationsTerrainGeoJsonMember8(new ThermostatWithRelationsTerrainGeoJsonMember8());
+            result.setThermostatWithRelationsTerrainGeoJsonMember9(new ThermostatWithRelationsTerrainGeoJsonMember9());
             return result;
         }
         /**
@@ -362,8 +387,8 @@ public class ThermostatWithRelationsTerrain implements AdditionalDataHolder, Par
          */
         @jakarta.annotation.Nonnull
         public Map<String, java.util.function.Consumer<ParseNode>> getFieldDeserializers() {
-            if (this.getThermostatWithRelationsTerrainGeoJsonMember1() != null || this.getThermostatWithRelationsTerrainGeoJsonMember2() != null || this.getThermostatWithRelationsTerrainGeoJsonMember3() != null || this.getThermostatWithRelationsTerrainGeoJsonMember4() != null) {
-                return ParseNodeHelper.mergeDeserializersForIntersectionWrapper(this.getThermostatWithRelationsTerrainGeoJsonMember1(), this.getThermostatWithRelationsTerrainGeoJsonMember2(), this.getThermostatWithRelationsTerrainGeoJsonMember3(), this.getThermostatWithRelationsTerrainGeoJsonMember4());
+            if (this.getThermostatWithRelationsTerrainGeoJsonMember1() != null || this.getThermostatWithRelationsTerrainGeoJsonMember2() != null || this.getThermostatWithRelationsTerrainGeoJsonMember3() != null || this.getThermostatWithRelationsTerrainGeoJsonMember4() != null || this.getThermostatWithRelationsTerrainGeoJsonMember5() != null || this.getThermostatWithRelationsTerrainGeoJsonMember6() != null || this.getThermostatWithRelationsTerrainGeoJsonMember7() != null || this.getThermostatWithRelationsTerrainGeoJsonMember8() != null || this.getThermostatWithRelationsTerrainGeoJsonMember9() != null) {
+                return ParseNodeHelper.mergeDeserializersForIntersectionWrapper(this.getThermostatWithRelationsTerrainGeoJsonMember1(), this.getThermostatWithRelationsTerrainGeoJsonMember2(), this.getThermostatWithRelationsTerrainGeoJsonMember3(), this.getThermostatWithRelationsTerrainGeoJsonMember4(), this.getThermostatWithRelationsTerrainGeoJsonMember5(), this.getThermostatWithRelationsTerrainGeoJsonMember6(), this.getThermostatWithRelationsTerrainGeoJsonMember7(), this.getThermostatWithRelationsTerrainGeoJsonMember8(), this.getThermostatWithRelationsTerrainGeoJsonMember9());
             }
             return new HashMap<String, java.util.function.Consumer<ParseNode>>();
         }
@@ -400,12 +425,52 @@ public class ThermostatWithRelationsTerrain implements AdditionalDataHolder, Par
             return this.thermostatWithRelationsTerrainGeoJsonMember4;
         }
         /**
+         * Gets the ThermostatWithRelations_terrain_geoJsonMember5 property value. Composed type representation for type {@link ThermostatWithRelationsTerrainGeoJsonMember5}
+         * @return a {@link ThermostatWithRelationsTerrainGeoJsonMember5}
+         */
+        @jakarta.annotation.Nullable
+        public ThermostatWithRelationsTerrainGeoJsonMember5 getThermostatWithRelationsTerrainGeoJsonMember5() {
+            return this.thermostatWithRelationsTerrainGeoJsonMember5;
+        }
+        /**
+         * Gets the ThermostatWithRelations_terrain_geoJsonMember6 property value. Composed type representation for type {@link ThermostatWithRelationsTerrainGeoJsonMember6}
+         * @return a {@link ThermostatWithRelationsTerrainGeoJsonMember6}
+         */
+        @jakarta.annotation.Nullable
+        public ThermostatWithRelationsTerrainGeoJsonMember6 getThermostatWithRelationsTerrainGeoJsonMember6() {
+            return this.thermostatWithRelationsTerrainGeoJsonMember6;
+        }
+        /**
+         * Gets the ThermostatWithRelations_terrain_geoJsonMember7 property value. Composed type representation for type {@link ThermostatWithRelationsTerrainGeoJsonMember7}
+         * @return a {@link ThermostatWithRelationsTerrainGeoJsonMember7}
+         */
+        @jakarta.annotation.Nullable
+        public ThermostatWithRelationsTerrainGeoJsonMember7 getThermostatWithRelationsTerrainGeoJsonMember7() {
+            return this.thermostatWithRelationsTerrainGeoJsonMember7;
+        }
+        /**
+         * Gets the ThermostatWithRelations_terrain_geoJsonMember8 property value. Composed type representation for type {@link ThermostatWithRelationsTerrainGeoJsonMember8}
+         * @return a {@link ThermostatWithRelationsTerrainGeoJsonMember8}
+         */
+        @jakarta.annotation.Nullable
+        public ThermostatWithRelationsTerrainGeoJsonMember8 getThermostatWithRelationsTerrainGeoJsonMember8() {
+            return this.thermostatWithRelationsTerrainGeoJsonMember8;
+        }
+        /**
+         * Gets the ThermostatWithRelations_terrain_geoJsonMember9 property value. Composed type representation for type {@link ThermostatWithRelationsTerrainGeoJsonMember9}
+         * @return a {@link ThermostatWithRelationsTerrainGeoJsonMember9}
+         */
+        @jakarta.annotation.Nullable
+        public ThermostatWithRelationsTerrainGeoJsonMember9 getThermostatWithRelationsTerrainGeoJsonMember9() {
+            return this.thermostatWithRelationsTerrainGeoJsonMember9;
+        }
+        /**
          * Serializes information the current object
          * @param writer Serialization writer to use to serialize this model
          */
         public void serialize(@jakarta.annotation.Nonnull final SerializationWriter writer) {
             Objects.requireNonNull(writer);
-            writer.writeObjectValue(null, this.getThermostatWithRelationsTerrainGeoJsonMember1(), this.getThermostatWithRelationsTerrainGeoJsonMember2(), this.getThermostatWithRelationsTerrainGeoJsonMember3(), this.getThermostatWithRelationsTerrainGeoJsonMember4());
+            writer.writeObjectValue(null, this.getThermostatWithRelationsTerrainGeoJsonMember1(), this.getThermostatWithRelationsTerrainGeoJsonMember2(), this.getThermostatWithRelationsTerrainGeoJsonMember3(), this.getThermostatWithRelationsTerrainGeoJsonMember4(), this.getThermostatWithRelationsTerrainGeoJsonMember5(), this.getThermostatWithRelationsTerrainGeoJsonMember6(), this.getThermostatWithRelationsTerrainGeoJsonMember7(), this.getThermostatWithRelationsTerrainGeoJsonMember8(), this.getThermostatWithRelationsTerrainGeoJsonMember9());
         }
         /**
          * Sets the ThermostatWithRelations_terrain_geoJsonMember1 property value. Composed type representation for type {@link ThermostatWithRelationsTerrainGeoJsonMember1}
@@ -434,6 +499,41 @@ public class ThermostatWithRelationsTerrain implements AdditionalDataHolder, Par
          */
         public void setThermostatWithRelationsTerrainGeoJsonMember4(@jakarta.annotation.Nullable final ThermostatWithRelationsTerrainGeoJsonMember4 value) {
             this.thermostatWithRelationsTerrainGeoJsonMember4 = value;
+        }
+        /**
+         * Sets the ThermostatWithRelations_terrain_geoJsonMember5 property value. Composed type representation for type {@link ThermostatWithRelationsTerrainGeoJsonMember5}
+         * @param value Value to set for the ThermostatWithRelations_terrain_geoJsonMember5 property.
+         */
+        public void setThermostatWithRelationsTerrainGeoJsonMember5(@jakarta.annotation.Nullable final ThermostatWithRelationsTerrainGeoJsonMember5 value) {
+            this.thermostatWithRelationsTerrainGeoJsonMember5 = value;
+        }
+        /**
+         * Sets the ThermostatWithRelations_terrain_geoJsonMember6 property value. Composed type representation for type {@link ThermostatWithRelationsTerrainGeoJsonMember6}
+         * @param value Value to set for the ThermostatWithRelations_terrain_geoJsonMember6 property.
+         */
+        public void setThermostatWithRelationsTerrainGeoJsonMember6(@jakarta.annotation.Nullable final ThermostatWithRelationsTerrainGeoJsonMember6 value) {
+            this.thermostatWithRelationsTerrainGeoJsonMember6 = value;
+        }
+        /**
+         * Sets the ThermostatWithRelations_terrain_geoJsonMember7 property value. Composed type representation for type {@link ThermostatWithRelationsTerrainGeoJsonMember7}
+         * @param value Value to set for the ThermostatWithRelations_terrain_geoJsonMember7 property.
+         */
+        public void setThermostatWithRelationsTerrainGeoJsonMember7(@jakarta.annotation.Nullable final ThermostatWithRelationsTerrainGeoJsonMember7 value) {
+            this.thermostatWithRelationsTerrainGeoJsonMember7 = value;
+        }
+        /**
+         * Sets the ThermostatWithRelations_terrain_geoJsonMember8 property value. Composed type representation for type {@link ThermostatWithRelationsTerrainGeoJsonMember8}
+         * @param value Value to set for the ThermostatWithRelations_terrain_geoJsonMember8 property.
+         */
+        public void setThermostatWithRelationsTerrainGeoJsonMember8(@jakarta.annotation.Nullable final ThermostatWithRelationsTerrainGeoJsonMember8 value) {
+            this.thermostatWithRelationsTerrainGeoJsonMember8 = value;
+        }
+        /**
+         * Sets the ThermostatWithRelations_terrain_geoJsonMember9 property value. Composed type representation for type {@link ThermostatWithRelationsTerrainGeoJsonMember9}
+         * @param value Value to set for the ThermostatWithRelations_terrain_geoJsonMember9 property.
+         */
+        public void setThermostatWithRelationsTerrainGeoJsonMember9(@jakarta.annotation.Nullable final ThermostatWithRelationsTerrainGeoJsonMember9 value) {
+            this.thermostatWithRelationsTerrainGeoJsonMember9 = value;
         }
     }
 }

@@ -1,10 +1,8 @@
 package eu.tillor.sdk.generated.orgs.item.tasks;
 
 import com.microsoft.kiota.serialization.AdditionalDataHolder;
-import com.microsoft.kiota.serialization.ComposedTypeWrapper;
 import com.microsoft.kiota.serialization.Parsable;
 import com.microsoft.kiota.serialization.ParseNode;
-import com.microsoft.kiota.serialization.ParseNodeHelper;
 import com.microsoft.kiota.serialization.SerializationWriter;
 import java.util.HashMap;
 import java.util.Map;
@@ -18,7 +16,7 @@ public class TasksPostRequestBodySubtasks implements AdditionalDataHolder, Parsa
     /**
      * The description property
      */
-    private TasksPostRequestBodySubtasksDescription description;
+    private String description;
     /**
      * The name property
      */
@@ -49,10 +47,10 @@ public class TasksPostRequestBodySubtasks implements AdditionalDataHolder, Parsa
     }
     /**
      * Gets the description property value. The description property
-     * @return a {@link TasksPostRequestBodySubtasksDescription}
+     * @return a {@link String}
      */
     @jakarta.annotation.Nullable
-    public TasksPostRequestBodySubtasksDescription getDescription() {
+    public String getDescription() {
         return this.description;
     }
     /**
@@ -62,7 +60,7 @@ public class TasksPostRequestBodySubtasks implements AdditionalDataHolder, Parsa
     @jakarta.annotation.Nonnull
     public Map<String, java.util.function.Consumer<ParseNode>> getFieldDeserializers() {
         final HashMap<String, java.util.function.Consumer<ParseNode>> deserializerMap = new HashMap<String, java.util.function.Consumer<ParseNode>>(2);
-        deserializerMap.put("description", (n) -> { this.setDescription(n.getObjectValue(TasksPostRequestBodySubtasksDescription::createFromDiscriminatorValue)); });
+        deserializerMap.put("description", (n) -> { this.setDescription(n.getStringValue()); });
         deserializerMap.put("name", (n) -> { this.setName(n.getStringValue()); });
         return deserializerMap;
     }
@@ -80,7 +78,7 @@ public class TasksPostRequestBodySubtasks implements AdditionalDataHolder, Parsa
      */
     public void serialize(@jakarta.annotation.Nonnull final SerializationWriter writer) {
         Objects.requireNonNull(writer);
-        writer.writeObjectValue("description", this.getDescription());
+        writer.writeStringValue("description", this.getDescription());
         writer.writeStringValue("name", this.getName());
         writer.writeAdditionalData(eu.tillor.sdk.internal.Json.nodeValues(this.getAdditionalData()));
     }
@@ -95,7 +93,7 @@ public class TasksPostRequestBodySubtasks implements AdditionalDataHolder, Parsa
      * Sets the description property value. The description property
      * @param value Value to set for the description property.
      */
-    public void setDescription(@jakarta.annotation.Nullable final TasksPostRequestBodySubtasksDescription value) {
+    public void setDescription(@jakarta.annotation.Nullable final String value) {
         this.description = value;
     }
     /**
@@ -104,88 +102,5 @@ public class TasksPostRequestBodySubtasks implements AdditionalDataHolder, Parsa
      */
     public void setName(@jakarta.annotation.Nullable final String value) {
         this.name = value;
-    }
-    /**
-     * Composed type wrapper for classes {@link String}, {@link TasksPostRequestBodySubtasksDescriptionMember1}
-     */
-    @jakarta.annotation.Generated("com.microsoft.kiota")
-    public static class TasksPostRequestBodySubtasksDescription implements ComposedTypeWrapper, Parsable {
-        /**
-         * Composed type representation for type {@link String}
-         */
-        private String string;
-        /**
-         * Composed type representation for type {@link TasksPostRequestBodySubtasksDescriptionMember1}
-         */
-        private TasksPostRequestBodySubtasksDescriptionMember1 tasksPostRequestBodySubtasksDescriptionMember1;
-        /**
-         * Creates a new instance of the appropriate class based on discriminator value
-         * @param parseNode The parse node to use to read the discriminator value and create the object
-         * @return a {@link TasksPostRequestBodySubtasksDescription}
-         */
-        @jakarta.annotation.Nonnull
-        public static TasksPostRequestBodySubtasksDescription createFromDiscriminatorValue(@jakarta.annotation.Nonnull final ParseNode parseNode) {
-            Objects.requireNonNull(parseNode);
-            final TasksPostRequestBodySubtasksDescription result = new TasksPostRequestBodySubtasksDescription();
-            if (parseNode.getStringValue() != null) {
-                result.setString(parseNode.getStringValue());
-            } else {
-                result.setTasksPostRequestBodySubtasksDescriptionMember1(new TasksPostRequestBodySubtasksDescriptionMember1());
-            }
-            return result;
-        }
-        /**
-         * The deserialization information for the current model
-         * @return a {@link Map<String, java.util.function.Consumer<ParseNode>>}
-         */
-        @jakarta.annotation.Nonnull
-        public Map<String, java.util.function.Consumer<ParseNode>> getFieldDeserializers() {
-            if (this.getTasksPostRequestBodySubtasksDescriptionMember1() != null) {
-                return ParseNodeHelper.mergeDeserializersForIntersectionWrapper(this.getTasksPostRequestBodySubtasksDescriptionMember1());
-            }
-            return new HashMap<String, java.util.function.Consumer<ParseNode>>();
-        }
-        /**
-         * Gets the string property value. Composed type representation for type {@link String}
-         * @return a {@link String}
-         */
-        @jakarta.annotation.Nullable
-        public String getString() {
-            return this.string;
-        }
-        /**
-         * Gets the tasksPostRequestBody_subtasks_descriptionMember1 property value. Composed type representation for type {@link TasksPostRequestBodySubtasksDescriptionMember1}
-         * @return a {@link TasksPostRequestBodySubtasksDescriptionMember1}
-         */
-        @jakarta.annotation.Nullable
-        public TasksPostRequestBodySubtasksDescriptionMember1 getTasksPostRequestBodySubtasksDescriptionMember1() {
-            return this.tasksPostRequestBodySubtasksDescriptionMember1;
-        }
-        /**
-         * Serializes information the current object
-         * @param writer Serialization writer to use to serialize this model
-         */
-        public void serialize(@jakarta.annotation.Nonnull final SerializationWriter writer) {
-            Objects.requireNonNull(writer);
-            if (this.getString() != null) {
-                writer.writeStringValue(null, this.getString());
-            } else {
-                writer.writeObjectValue(null, this.getTasksPostRequestBodySubtasksDescriptionMember1());
-            }
-        }
-        /**
-         * Sets the string property value. Composed type representation for type {@link String}
-         * @param value Value to set for the string property.
-         */
-        public void setString(@jakarta.annotation.Nullable final String value) {
-            this.string = value;
-        }
-        /**
-         * Sets the tasksPostRequestBody_subtasks_descriptionMember1 property value. Composed type representation for type {@link TasksPostRequestBodySubtasksDescriptionMember1}
-         * @param value Value to set for the tasksPostRequestBody_subtasks_descriptionMember1 property.
-         */
-        public void setTasksPostRequestBodySubtasksDescriptionMember1(@jakarta.annotation.Nullable final TasksPostRequestBodySubtasksDescriptionMember1 value) {
-            this.tasksPostRequestBodySubtasksDescriptionMember1 = value;
-        }
     }
 }

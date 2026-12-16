@@ -1,10 +1,8 @@
 package eu.tillor.sdk.generated.orgs.item.tasks.item.move;
 
 import com.microsoft.kiota.serialization.AdditionalDataHolder;
-import com.microsoft.kiota.serialization.ComposedTypeWrapper;
 import com.microsoft.kiota.serialization.Parsable;
 import com.microsoft.kiota.serialization.ParseNode;
-import com.microsoft.kiota.serialization.ParseNodeHelper;
 import com.microsoft.kiota.serialization.SerializationWriter;
 import java.util.HashMap;
 import java.util.Map;
@@ -26,7 +24,7 @@ public class MovePostRequestBody implements AdditionalDataHolder, Parsable {
     /**
      * The fromGroupValue property
      */
-    private MovePostRequestBodyFromGroupValue fromGroupValue;
+    private String fromGroupValue;
     /**
      * The groupBy property
      */
@@ -34,11 +32,11 @@ public class MovePostRequestBody implements AdditionalDataHolder, Parsable {
     /**
      * The groupValue property
      */
-    private MovePostRequestBodyGroupValue groupValue;
+    private String groupValue;
     /**
      * The laneId property
      */
-    private MovePostRequestBodyLaneId laneId;
+    private String laneId;
     /**
      * The orderedIds property
      */
@@ -101,10 +99,10 @@ public class MovePostRequestBody implements AdditionalDataHolder, Parsable {
         final HashMap<String, java.util.function.Consumer<ParseNode>> deserializerMap = new HashMap<String, java.util.function.Consumer<ParseNode>>(9);
         deserializerMap.put("assigneeId", (n) -> { this.setAssigneeId(n.getStringValue()); });
         deserializerMap.put("customerId", (n) -> { this.setCustomerId(n.getStringValue()); });
-        deserializerMap.put("fromGroupValue", (n) -> { this.setFromGroupValue(n.getObjectValue(MovePostRequestBodyFromGroupValue::createFromDiscriminatorValue)); });
+        deserializerMap.put("fromGroupValue", (n) -> { this.setFromGroupValue(n.getStringValue()); });
         deserializerMap.put("groupBy", (n) -> { this.setGroupBy(n.getEnumValue(MovePostRequestBodyGroupBy::forValue)); });
-        deserializerMap.put("groupValue", (n) -> { this.setGroupValue(n.getObjectValue(MovePostRequestBodyGroupValue::createFromDiscriminatorValue)); });
-        deserializerMap.put("laneId", (n) -> { this.setLaneId(n.getObjectValue(MovePostRequestBodyLaneId::createFromDiscriminatorValue)); });
+        deserializerMap.put("groupValue", (n) -> { this.setGroupValue(n.getStringValue()); });
+        deserializerMap.put("laneId", (n) -> { this.setLaneId(n.getStringValue()); });
         deserializerMap.put("orderedIds", (n) -> { this.setOrderedIds(n.getCollectionOfPrimitiveValues(String.class)); });
         deserializerMap.put("sortOrder", (n) -> { this.setSortOrder(n.getIntegerValue()); });
         deserializerMap.put("viewId", (n) -> { this.setViewId(n.getStringValue()); });
@@ -112,10 +110,10 @@ public class MovePostRequestBody implements AdditionalDataHolder, Parsable {
     }
     /**
      * Gets the fromGroupValue property value. The fromGroupValue property
-     * @return a {@link MovePostRequestBodyFromGroupValue}
+     * @return a {@link String}
      */
     @jakarta.annotation.Nullable
-    public MovePostRequestBodyFromGroupValue getFromGroupValue() {
+    public String getFromGroupValue() {
         return this.fromGroupValue;
     }
     /**
@@ -128,18 +126,18 @@ public class MovePostRequestBody implements AdditionalDataHolder, Parsable {
     }
     /**
      * Gets the groupValue property value. The groupValue property
-     * @return a {@link MovePostRequestBodyGroupValue}
+     * @return a {@link String}
      */
     @jakarta.annotation.Nullable
-    public MovePostRequestBodyGroupValue getGroupValue() {
+    public String getGroupValue() {
         return this.groupValue;
     }
     /**
      * Gets the laneId property value. The laneId property
-     * @return a {@link MovePostRequestBodyLaneId}
+     * @return a {@link String}
      */
     @jakarta.annotation.Nullable
-    public MovePostRequestBodyLaneId getLaneId() {
+    public String getLaneId() {
         return this.laneId;
     }
     /**
@@ -174,10 +172,10 @@ public class MovePostRequestBody implements AdditionalDataHolder, Parsable {
         Objects.requireNonNull(writer);
         writer.writeStringValue("assigneeId", this.getAssigneeId());
         writer.writeStringValue("customerId", this.getCustomerId());
-        writer.writeObjectValue("fromGroupValue", this.getFromGroupValue());
+        writer.writeStringValue("fromGroupValue", this.getFromGroupValue());
         writer.writeEnumValue("groupBy", this.getGroupBy());
-        writer.writeObjectValue("groupValue", this.getGroupValue());
-        writer.writeObjectValue("laneId", this.getLaneId());
+        writer.writeStringValue("groupValue", this.getGroupValue());
+        writer.writeStringValue("laneId", this.getLaneId());
         writer.writeCollectionOfPrimitiveValues("orderedIds", this.getOrderedIds());
         writer.writeIntegerValue("sortOrder", this.getSortOrder());
         writer.writeStringValue("viewId", this.getViewId());
@@ -208,7 +206,7 @@ public class MovePostRequestBody implements AdditionalDataHolder, Parsable {
      * Sets the fromGroupValue property value. The fromGroupValue property
      * @param value Value to set for the fromGroupValue property.
      */
-    public void setFromGroupValue(@jakarta.annotation.Nullable final MovePostRequestBodyFromGroupValue value) {
+    public void setFromGroupValue(@jakarta.annotation.Nullable final String value) {
         this.fromGroupValue = value;
     }
     /**
@@ -222,14 +220,14 @@ public class MovePostRequestBody implements AdditionalDataHolder, Parsable {
      * Sets the groupValue property value. The groupValue property
      * @param value Value to set for the groupValue property.
      */
-    public void setGroupValue(@jakarta.annotation.Nullable final MovePostRequestBodyGroupValue value) {
+    public void setGroupValue(@jakarta.annotation.Nullable final String value) {
         this.groupValue = value;
     }
     /**
      * Sets the laneId property value. The laneId property
      * @param value Value to set for the laneId property.
      */
-    public void setLaneId(@jakarta.annotation.Nullable final MovePostRequestBodyLaneId value) {
+    public void setLaneId(@jakarta.annotation.Nullable final String value) {
         this.laneId = value;
     }
     /**
@@ -252,254 +250,5 @@ public class MovePostRequestBody implements AdditionalDataHolder, Parsable {
      */
     public void setViewId(@jakarta.annotation.Nullable final String value) {
         this.viewId = value;
-    }
-    /**
-     * Composed type wrapper for classes {@link MovePostRequestBodyFromGroupValueMember1}, {@link String}
-     */
-    @jakarta.annotation.Generated("com.microsoft.kiota")
-    public static class MovePostRequestBodyFromGroupValue implements ComposedTypeWrapper, Parsable {
-        /**
-         * Composed type representation for type {@link MovePostRequestBodyFromGroupValueMember1}
-         */
-        private MovePostRequestBodyFromGroupValueMember1 movePostRequestBodyFromGroupValueMember1;
-        /**
-         * Composed type representation for type {@link String}
-         */
-        private String string;
-        /**
-         * Creates a new instance of the appropriate class based on discriminator value
-         * @param parseNode The parse node to use to read the discriminator value and create the object
-         * @return a {@link MovePostRequestBodyFromGroupValue}
-         */
-        @jakarta.annotation.Nonnull
-        public static MovePostRequestBodyFromGroupValue createFromDiscriminatorValue(@jakarta.annotation.Nonnull final ParseNode parseNode) {
-            Objects.requireNonNull(parseNode);
-            final MovePostRequestBodyFromGroupValue result = new MovePostRequestBodyFromGroupValue();
-            if (parseNode.getStringValue() != null) {
-                result.setString(parseNode.getStringValue());
-            } else {
-                result.setMovePostRequestBodyFromGroupValueMember1(new MovePostRequestBodyFromGroupValueMember1());
-            }
-            return result;
-        }
-        /**
-         * The deserialization information for the current model
-         * @return a {@link Map<String, java.util.function.Consumer<ParseNode>>}
-         */
-        @jakarta.annotation.Nonnull
-        public Map<String, java.util.function.Consumer<ParseNode>> getFieldDeserializers() {
-            if (this.getMovePostRequestBodyFromGroupValueMember1() != null) {
-                return ParseNodeHelper.mergeDeserializersForIntersectionWrapper(this.getMovePostRequestBodyFromGroupValueMember1());
-            }
-            return new HashMap<String, java.util.function.Consumer<ParseNode>>();
-        }
-        /**
-         * Gets the movePostRequestBody_fromGroupValueMember1 property value. Composed type representation for type {@link MovePostRequestBodyFromGroupValueMember1}
-         * @return a {@link MovePostRequestBodyFromGroupValueMember1}
-         */
-        @jakarta.annotation.Nullable
-        public MovePostRequestBodyFromGroupValueMember1 getMovePostRequestBodyFromGroupValueMember1() {
-            return this.movePostRequestBodyFromGroupValueMember1;
-        }
-        /**
-         * Gets the string property value. Composed type representation for type {@link String}
-         * @return a {@link String}
-         */
-        @jakarta.annotation.Nullable
-        public String getString() {
-            return this.string;
-        }
-        /**
-         * Serializes information the current object
-         * @param writer Serialization writer to use to serialize this model
-         */
-        public void serialize(@jakarta.annotation.Nonnull final SerializationWriter writer) {
-            Objects.requireNonNull(writer);
-            if (this.getString() != null) {
-                writer.writeStringValue(null, this.getString());
-            } else {
-                writer.writeObjectValue(null, this.getMovePostRequestBodyFromGroupValueMember1());
-            }
-        }
-        /**
-         * Sets the movePostRequestBody_fromGroupValueMember1 property value. Composed type representation for type {@link MovePostRequestBodyFromGroupValueMember1}
-         * @param value Value to set for the movePostRequestBody_fromGroupValueMember1 property.
-         */
-        public void setMovePostRequestBodyFromGroupValueMember1(@jakarta.annotation.Nullable final MovePostRequestBodyFromGroupValueMember1 value) {
-            this.movePostRequestBodyFromGroupValueMember1 = value;
-        }
-        /**
-         * Sets the string property value. Composed type representation for type {@link String}
-         * @param value Value to set for the string property.
-         */
-        public void setString(@jakarta.annotation.Nullable final String value) {
-            this.string = value;
-        }
-    }
-    /**
-     * Composed type wrapper for classes {@link MovePostRequestBodyGroupValueMember1}, {@link String}
-     */
-    @jakarta.annotation.Generated("com.microsoft.kiota")
-    public static class MovePostRequestBodyGroupValue implements ComposedTypeWrapper, Parsable {
-        /**
-         * Composed type representation for type {@link MovePostRequestBodyGroupValueMember1}
-         */
-        private MovePostRequestBodyGroupValueMember1 movePostRequestBodyGroupValueMember1;
-        /**
-         * Composed type representation for type {@link String}
-         */
-        private String string;
-        /**
-         * Creates a new instance of the appropriate class based on discriminator value
-         * @param parseNode The parse node to use to read the discriminator value and create the object
-         * @return a {@link MovePostRequestBodyGroupValue}
-         */
-        @jakarta.annotation.Nonnull
-        public static MovePostRequestBodyGroupValue createFromDiscriminatorValue(@jakarta.annotation.Nonnull final ParseNode parseNode) {
-            Objects.requireNonNull(parseNode);
-            final MovePostRequestBodyGroupValue result = new MovePostRequestBodyGroupValue();
-            if (parseNode.getStringValue() != null) {
-                result.setString(parseNode.getStringValue());
-            } else {
-                result.setMovePostRequestBodyGroupValueMember1(new MovePostRequestBodyGroupValueMember1());
-            }
-            return result;
-        }
-        /**
-         * The deserialization information for the current model
-         * @return a {@link Map<String, java.util.function.Consumer<ParseNode>>}
-         */
-        @jakarta.annotation.Nonnull
-        public Map<String, java.util.function.Consumer<ParseNode>> getFieldDeserializers() {
-            if (this.getMovePostRequestBodyGroupValueMember1() != null) {
-                return ParseNodeHelper.mergeDeserializersForIntersectionWrapper(this.getMovePostRequestBodyGroupValueMember1());
-            }
-            return new HashMap<String, java.util.function.Consumer<ParseNode>>();
-        }
-        /**
-         * Gets the movePostRequestBody_groupValueMember1 property value. Composed type representation for type {@link MovePostRequestBodyGroupValueMember1}
-         * @return a {@link MovePostRequestBodyGroupValueMember1}
-         */
-        @jakarta.annotation.Nullable
-        public MovePostRequestBodyGroupValueMember1 getMovePostRequestBodyGroupValueMember1() {
-            return this.movePostRequestBodyGroupValueMember1;
-        }
-        /**
-         * Gets the string property value. Composed type representation for type {@link String}
-         * @return a {@link String}
-         */
-        @jakarta.annotation.Nullable
-        public String getString() {
-            return this.string;
-        }
-        /**
-         * Serializes information the current object
-         * @param writer Serialization writer to use to serialize this model
-         */
-        public void serialize(@jakarta.annotation.Nonnull final SerializationWriter writer) {
-            Objects.requireNonNull(writer);
-            if (this.getString() != null) {
-                writer.writeStringValue(null, this.getString());
-            } else {
-                writer.writeObjectValue(null, this.getMovePostRequestBodyGroupValueMember1());
-            }
-        }
-        /**
-         * Sets the movePostRequestBody_groupValueMember1 property value. Composed type representation for type {@link MovePostRequestBodyGroupValueMember1}
-         * @param value Value to set for the movePostRequestBody_groupValueMember1 property.
-         */
-        public void setMovePostRequestBodyGroupValueMember1(@jakarta.annotation.Nullable final MovePostRequestBodyGroupValueMember1 value) {
-            this.movePostRequestBodyGroupValueMember1 = value;
-        }
-        /**
-         * Sets the string property value. Composed type representation for type {@link String}
-         * @param value Value to set for the string property.
-         */
-        public void setString(@jakarta.annotation.Nullable final String value) {
-            this.string = value;
-        }
-    }
-    /**
-     * Composed type wrapper for classes {@link MovePostRequestBodyLaneIdMember1}, {@link String}
-     */
-    @jakarta.annotation.Generated("com.microsoft.kiota")
-    public static class MovePostRequestBodyLaneId implements ComposedTypeWrapper, Parsable {
-        /**
-         * Composed type representation for type {@link MovePostRequestBodyLaneIdMember1}
-         */
-        private MovePostRequestBodyLaneIdMember1 movePostRequestBodyLaneIdMember1;
-        /**
-         * Composed type representation for type {@link String}
-         */
-        private String string;
-        /**
-         * Creates a new instance of the appropriate class based on discriminator value
-         * @param parseNode The parse node to use to read the discriminator value and create the object
-         * @return a {@link MovePostRequestBodyLaneId}
-         */
-        @jakarta.annotation.Nonnull
-        public static MovePostRequestBodyLaneId createFromDiscriminatorValue(@jakarta.annotation.Nonnull final ParseNode parseNode) {
-            Objects.requireNonNull(parseNode);
-            final MovePostRequestBodyLaneId result = new MovePostRequestBodyLaneId();
-            if (parseNode.getStringValue() != null) {
-                result.setString(parseNode.getStringValue());
-            } else {
-                result.setMovePostRequestBodyLaneIdMember1(new MovePostRequestBodyLaneIdMember1());
-            }
-            return result;
-        }
-        /**
-         * The deserialization information for the current model
-         * @return a {@link Map<String, java.util.function.Consumer<ParseNode>>}
-         */
-        @jakarta.annotation.Nonnull
-        public Map<String, java.util.function.Consumer<ParseNode>> getFieldDeserializers() {
-            if (this.getMovePostRequestBodyLaneIdMember1() != null) {
-                return ParseNodeHelper.mergeDeserializersForIntersectionWrapper(this.getMovePostRequestBodyLaneIdMember1());
-            }
-            return new HashMap<String, java.util.function.Consumer<ParseNode>>();
-        }
-        /**
-         * Gets the movePostRequestBody_laneIdMember1 property value. Composed type representation for type {@link MovePostRequestBodyLaneIdMember1}
-         * @return a {@link MovePostRequestBodyLaneIdMember1}
-         */
-        @jakarta.annotation.Nullable
-        public MovePostRequestBodyLaneIdMember1 getMovePostRequestBodyLaneIdMember1() {
-            return this.movePostRequestBodyLaneIdMember1;
-        }
-        /**
-         * Gets the string property value. Composed type representation for type {@link String}
-         * @return a {@link String}
-         */
-        @jakarta.annotation.Nullable
-        public String getString() {
-            return this.string;
-        }
-        /**
-         * Serializes information the current object
-         * @param writer Serialization writer to use to serialize this model
-         */
-        public void serialize(@jakarta.annotation.Nonnull final SerializationWriter writer) {
-            Objects.requireNonNull(writer);
-            if (this.getString() != null) {
-                writer.writeStringValue(null, this.getString());
-            } else {
-                writer.writeObjectValue(null, this.getMovePostRequestBodyLaneIdMember1());
-            }
-        }
-        /**
-         * Sets the movePostRequestBody_laneIdMember1 property value. Composed type representation for type {@link MovePostRequestBodyLaneIdMember1}
-         * @param value Value to set for the movePostRequestBody_laneIdMember1 property.
-         */
-        public void setMovePostRequestBodyLaneIdMember1(@jakarta.annotation.Nullable final MovePostRequestBodyLaneIdMember1 value) {
-            this.movePostRequestBodyLaneIdMember1 = value;
-        }
-        /**
-         * Sets the string property value. Composed type representation for type {@link String}
-         * @param value Value to set for the string property.
-         */
-        public void setString(@jakarta.annotation.Nullable final String value) {
-            this.string = value;
-        }
     }
 }

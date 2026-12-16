@@ -132,7 +132,7 @@ public class AvailableRequestBuilder extends BaseRequestBuilder {
         @jakarta.annotation.Nullable
         public OffsetDateTime checkIn;
         @jakarta.annotation.Nullable
-        public String checkOut;
+        public OffsetDateTime checkOut;
         @jakarta.annotation.Nullable
         public String excludeReservationId;
         @jakarta.annotation.Nullable

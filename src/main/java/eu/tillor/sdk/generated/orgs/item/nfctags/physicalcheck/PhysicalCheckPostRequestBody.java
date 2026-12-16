@@ -1,10 +1,8 @@
 package eu.tillor.sdk.generated.orgs.item.nfctags.physicalcheck;
 
 import com.microsoft.kiota.serialization.AdditionalDataHolder;
-import com.microsoft.kiota.serialization.ComposedTypeWrapper;
 import com.microsoft.kiota.serialization.Parsable;
 import com.microsoft.kiota.serialization.ParseNode;
-import com.microsoft.kiota.serialization.ParseNodeHelper;
 import com.microsoft.kiota.serialization.SerializationWriter;
 import java.time.OffsetDateTime;
 import java.util.HashMap;
@@ -27,7 +25,7 @@ public class PhysicalCheckPostRequestBody implements AdditionalDataHolder, Parsa
     /**
      * The ndefUrl property
      */
-    private PhysicalCheckPostRequestBodyNdefUrl ndefUrl;
+    private String ndefUrl;
     /**
      * The occurredAt property
      */
@@ -89,7 +87,7 @@ public class PhysicalCheckPostRequestBody implements AdditionalDataHolder, Parsa
         final HashMap<String, java.util.function.Consumer<ParseNode>> deserializerMap = new HashMap<String, java.util.function.Consumer<ParseNode>>(8);
         deserializerMap.put("checkId", (n) -> { this.setCheckId(n.getStringValue()); });
         deserializerMap.put("installationId", (n) -> { this.setInstallationId(n.getStringValue()); });
-        deserializerMap.put("ndefUrl", (n) -> { this.setNdefUrl(n.getObjectValue(PhysicalCheckPostRequestBodyNdefUrl::createFromDiscriminatorValue)); });
+        deserializerMap.put("ndefUrl", (n) -> { this.setNdefUrl(n.getStringValue()); });
         deserializerMap.put("occurredAt", (n) -> { this.setOccurredAt(n.getOffsetDateTimeValue()); });
         deserializerMap.put("outcome", (n) -> { this.setOutcome(n.getEnumValue(PhysicalCheckPostRequestBodyOutcome::forValue)); });
         deserializerMap.put("physicalBalance", (n) -> { this.setPhysicalBalance(n.getDoubleValue()); });
@@ -107,10 +105,10 @@ public class PhysicalCheckPostRequestBody implements AdditionalDataHolder, Parsa
     }
     /**
      * Gets the ndefUrl property value. The ndefUrl property
-     * @return a {@link PhysicalCheckPostRequestBodyNdefUrl}
+     * @return a {@link String}
      */
     @jakarta.annotation.Nullable
-    public PhysicalCheckPostRequestBodyNdefUrl getNdefUrl() {
+    public String getNdefUrl() {
         return this.ndefUrl;
     }
     /**
@@ -161,7 +159,7 @@ public class PhysicalCheckPostRequestBody implements AdditionalDataHolder, Parsa
         Objects.requireNonNull(writer);
         writer.writeStringValue("checkId", this.getCheckId());
         writer.writeStringValue("installationId", this.getInstallationId());
-        writer.writeObjectValue("ndefUrl", this.getNdefUrl());
+        writer.writeStringValue("ndefUrl", this.getNdefUrl());
         writer.writeOffsetDateTimeValue("occurredAt", this.getOccurredAt());
         writer.writeEnumValue("outcome", this.getOutcome());
         writer.writeDoubleValue("physicalBalance", this.getPhysicalBalance());
@@ -194,7 +192,7 @@ public class PhysicalCheckPostRequestBody implements AdditionalDataHolder, Parsa
      * Sets the ndefUrl property value. The ndefUrl property
      * @param value Value to set for the ndefUrl property.
      */
-    public void setNdefUrl(@jakarta.annotation.Nullable final PhysicalCheckPostRequestBodyNdefUrl value) {
+    public void setNdefUrl(@jakarta.annotation.Nullable final String value) {
         this.ndefUrl = value;
     }
     /**
@@ -231,88 +229,5 @@ public class PhysicalCheckPostRequestBody implements AdditionalDataHolder, Parsa
      */
     public void setTag(@jakarta.annotation.Nullable final String value) {
         this.tag = value;
-    }
-    /**
-     * Composed type wrapper for classes {@link PhysicalCheckPostRequestBodyNdefUrlMember1}, {@link String}
-     */
-    @jakarta.annotation.Generated("com.microsoft.kiota")
-    public static class PhysicalCheckPostRequestBodyNdefUrl implements ComposedTypeWrapper, Parsable {
-        /**
-         * Composed type representation for type {@link PhysicalCheckPostRequestBodyNdefUrlMember1}
-         */
-        private PhysicalCheckPostRequestBodyNdefUrlMember1 physicalCheckPostRequestBodyNdefUrlMember1;
-        /**
-         * Composed type representation for type {@link String}
-         */
-        private String string;
-        /**
-         * Creates a new instance of the appropriate class based on discriminator value
-         * @param parseNode The parse node to use to read the discriminator value and create the object
-         * @return a {@link PhysicalCheckPostRequestBodyNdefUrl}
-         */
-        @jakarta.annotation.Nonnull
-        public static PhysicalCheckPostRequestBodyNdefUrl createFromDiscriminatorValue(@jakarta.annotation.Nonnull final ParseNode parseNode) {
-            Objects.requireNonNull(parseNode);
-            final PhysicalCheckPostRequestBodyNdefUrl result = new PhysicalCheckPostRequestBodyNdefUrl();
-            if (parseNode.getStringValue() != null) {
-                result.setString(parseNode.getStringValue());
-            } else {
-                result.setPhysicalCheckPostRequestBodyNdefUrlMember1(new PhysicalCheckPostRequestBodyNdefUrlMember1());
-            }
-            return result;
-        }
-        /**
-         * The deserialization information for the current model
-         * @return a {@link Map<String, java.util.function.Consumer<ParseNode>>}
-         */
-        @jakarta.annotation.Nonnull
-        public Map<String, java.util.function.Consumer<ParseNode>> getFieldDeserializers() {
-            if (this.getPhysicalCheckPostRequestBodyNdefUrlMember1() != null) {
-                return ParseNodeHelper.mergeDeserializersForIntersectionWrapper(this.getPhysicalCheckPostRequestBodyNdefUrlMember1());
-            }
-            return new HashMap<String, java.util.function.Consumer<ParseNode>>();
-        }
-        /**
-         * Gets the physicalCheckPostRequestBody_ndefUrlMember1 property value. Composed type representation for type {@link PhysicalCheckPostRequestBodyNdefUrlMember1}
-         * @return a {@link PhysicalCheckPostRequestBodyNdefUrlMember1}
-         */
-        @jakarta.annotation.Nullable
-        public PhysicalCheckPostRequestBodyNdefUrlMember1 getPhysicalCheckPostRequestBodyNdefUrlMember1() {
-            return this.physicalCheckPostRequestBodyNdefUrlMember1;
-        }
-        /**
-         * Gets the string property value. Composed type representation for type {@link String}
-         * @return a {@link String}
-         */
-        @jakarta.annotation.Nullable
-        public String getString() {
-            return this.string;
-        }
-        /**
-         * Serializes information the current object
-         * @param writer Serialization writer to use to serialize this model
-         */
-        public void serialize(@jakarta.annotation.Nonnull final SerializationWriter writer) {
-            Objects.requireNonNull(writer);
-            if (this.getString() != null) {
-                writer.writeStringValue(null, this.getString());
-            } else {
-                writer.writeObjectValue(null, this.getPhysicalCheckPostRequestBodyNdefUrlMember1());
-            }
-        }
-        /**
-         * Sets the physicalCheckPostRequestBody_ndefUrlMember1 property value. Composed type representation for type {@link PhysicalCheckPostRequestBodyNdefUrlMember1}
-         * @param value Value to set for the physicalCheckPostRequestBody_ndefUrlMember1 property.
-         */
-        public void setPhysicalCheckPostRequestBodyNdefUrlMember1(@jakarta.annotation.Nullable final PhysicalCheckPostRequestBodyNdefUrlMember1 value) {
-            this.physicalCheckPostRequestBodyNdefUrlMember1 = value;
-        }
-        /**
-         * Sets the string property value. Composed type representation for type {@link String}
-         * @param value Value to set for the string property.
-         */
-        public void setString(@jakarta.annotation.Nullable final String value) {
-            this.string = value;
-        }
     }
 }

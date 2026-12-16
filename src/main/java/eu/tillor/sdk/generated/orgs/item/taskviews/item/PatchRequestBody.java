@@ -1,10 +1,8 @@
 package eu.tillor.sdk.generated.orgs.item.taskviews.item;
 
 import com.microsoft.kiota.serialization.AdditionalDataHolder;
-import com.microsoft.kiota.serialization.ComposedTypeWrapper;
 import com.microsoft.kiota.serialization.Parsable;
 import com.microsoft.kiota.serialization.ParseNode;
-import com.microsoft.kiota.serialization.ParseNodeHelper;
 import com.microsoft.kiota.serialization.SerializationWriter;
 import java.util.HashMap;
 import java.util.Map;
@@ -26,11 +24,11 @@ public class PatchRequestBody implements AdditionalDataHolder, Parsable {
     /**
      * The description property
      */
-    private PatchRequestBodyDescription description;
+    private String description;
     /**
      * The icon property
      */
-    private PatchRequestBodyIcon icon;
+    private String icon;
     /**
      * The kind property
      */
@@ -93,10 +91,10 @@ public class PatchRequestBody implements AdditionalDataHolder, Parsable {
     }
     /**
      * Gets the description property value. The description property
-     * @return a {@link PatchRequestBodyDescription}
+     * @return a {@link String}
      */
     @jakarta.annotation.Nullable
-    public PatchRequestBodyDescription getDescription() {
+    public String getDescription() {
         return this.description;
     }
     /**
@@ -106,10 +104,10 @@ public class PatchRequestBody implements AdditionalDataHolder, Parsable {
     @jakarta.annotation.Nonnull
     public Map<String, java.util.function.Consumer<ParseNode>> getFieldDeserializers() {
         final HashMap<String, java.util.function.Consumer<ParseNode>> deserializerMap = new HashMap<String, java.util.function.Consumer<ParseNode>>(9);
-        deserializerMap.put("color", (n) -> { this.setColor(n.getObjectValue(PatchRequestBodyColor::createFromDiscriminatorValue)); });
+        deserializerMap.put("color", (n) -> { this.setColor(n.getEnumValue(PatchRequestBodyColor::forValue)); });
         deserializerMap.put("definition", (n) -> { this.setDefinition(n.getObjectValue(PatchRequestBodyDefinition::createFromDiscriminatorValue)); });
-        deserializerMap.put("description", (n) -> { this.setDescription(n.getObjectValue(PatchRequestBodyDescription::createFromDiscriminatorValue)); });
-        deserializerMap.put("icon", (n) -> { this.setIcon(n.getObjectValue(PatchRequestBodyIcon::createFromDiscriminatorValue)); });
+        deserializerMap.put("description", (n) -> { this.setDescription(n.getStringValue()); });
+        deserializerMap.put("icon", (n) -> { this.setIcon(n.getStringValue()); });
         deserializerMap.put("kind", (n) -> { this.setKind(n.getEnumValue(PatchRequestBodyKind::forValue)); });
         deserializerMap.put("name", (n) -> { this.setName(n.getStringValue()); });
         deserializerMap.put("scope", (n) -> { this.setScope(n.getEnumValue(PatchRequestBodyScope::forValue)); });
@@ -119,10 +117,10 @@ public class PatchRequestBody implements AdditionalDataHolder, Parsable {
     }
     /**
      * Gets the icon property value. The icon property
-     * @return a {@link PatchRequestBodyIcon}
+     * @return a {@link String}
      */
     @jakarta.annotation.Nullable
-    public PatchRequestBodyIcon getIcon() {
+    public String getIcon() {
         return this.icon;
     }
     /**
@@ -171,10 +169,10 @@ public class PatchRequestBody implements AdditionalDataHolder, Parsable {
      */
     public void serialize(@jakarta.annotation.Nonnull final SerializationWriter writer) {
         Objects.requireNonNull(writer);
-        writer.writeObjectValue("color", this.getColor());
+        writer.writeEnumValue("color", this.getColor());
         writer.writeObjectValue("definition", this.getDefinition());
-        writer.writeObjectValue("description", this.getDescription());
-        writer.writeObjectValue("icon", this.getIcon());
+        writer.writeStringValue("description", this.getDescription());
+        writer.writeStringValue("icon", this.getIcon());
         writer.writeEnumValue("kind", this.getKind());
         writer.writeStringValue("name", this.getName());
         writer.writeEnumValue("scope", this.getScope());
@@ -207,14 +205,14 @@ public class PatchRequestBody implements AdditionalDataHolder, Parsable {
      * Sets the description property value. The description property
      * @param value Value to set for the description property.
      */
-    public void setDescription(@jakarta.annotation.Nullable final PatchRequestBodyDescription value) {
+    public void setDescription(@jakarta.annotation.Nullable final String value) {
         this.description = value;
     }
     /**
      * Sets the icon property value. The icon property
      * @param value Value to set for the icon property.
      */
-    public void setIcon(@jakarta.annotation.Nullable final PatchRequestBodyIcon value) {
+    public void setIcon(@jakarta.annotation.Nullable final String value) {
         this.icon = value;
     }
     /**
@@ -251,254 +249,5 @@ public class PatchRequestBody implements AdditionalDataHolder, Parsable {
      */
     public void setSharedWithIds(@jakarta.annotation.Nullable final java.util.List<String> value) {
         this.sharedWithIds = value;
-    }
-    /**
-     * Composed type wrapper for classes {@link PatchRequestBodyColorMember1}, {@link String}
-     */
-    @jakarta.annotation.Generated("com.microsoft.kiota")
-    public static class PatchRequestBodyColor implements ComposedTypeWrapper, Parsable {
-        /**
-         * Composed type representation for type {@link PatchRequestBodyColorMember1}
-         */
-        private PatchRequestBodyColorMember1 patchRequestBodyColorMember1;
-        /**
-         * Composed type representation for type {@link String}
-         */
-        private String string;
-        /**
-         * Creates a new instance of the appropriate class based on discriminator value
-         * @param parseNode The parse node to use to read the discriminator value and create the object
-         * @return a {@link PatchRequestBodyColor}
-         */
-        @jakarta.annotation.Nonnull
-        public static PatchRequestBodyColor createFromDiscriminatorValue(@jakarta.annotation.Nonnull final ParseNode parseNode) {
-            Objects.requireNonNull(parseNode);
-            final PatchRequestBodyColor result = new PatchRequestBodyColor();
-            if (parseNode.getStringValue() != null) {
-                result.setString(parseNode.getStringValue());
-            } else {
-                result.setPatchRequestBodyColorMember1(new PatchRequestBodyColorMember1());
-            }
-            return result;
-        }
-        /**
-         * The deserialization information for the current model
-         * @return a {@link Map<String, java.util.function.Consumer<ParseNode>>}
-         */
-        @jakarta.annotation.Nonnull
-        public Map<String, java.util.function.Consumer<ParseNode>> getFieldDeserializers() {
-            if (this.getPatchRequestBodyColorMember1() != null) {
-                return ParseNodeHelper.mergeDeserializersForIntersectionWrapper(this.getPatchRequestBodyColorMember1());
-            }
-            return new HashMap<String, java.util.function.Consumer<ParseNode>>();
-        }
-        /**
-         * Gets the PatchRequestBody_colorMember1 property value. Composed type representation for type {@link PatchRequestBodyColorMember1}
-         * @return a {@link PatchRequestBodyColorMember1}
-         */
-        @jakarta.annotation.Nullable
-        public PatchRequestBodyColorMember1 getPatchRequestBodyColorMember1() {
-            return this.patchRequestBodyColorMember1;
-        }
-        /**
-         * Gets the string property value. Composed type representation for type {@link String}
-         * @return a {@link String}
-         */
-        @jakarta.annotation.Nullable
-        public String getString() {
-            return this.string;
-        }
-        /**
-         * Serializes information the current object
-         * @param writer Serialization writer to use to serialize this model
-         */
-        public void serialize(@jakarta.annotation.Nonnull final SerializationWriter writer) {
-            Objects.requireNonNull(writer);
-            if (this.getString() != null) {
-                writer.writeStringValue(null, this.getString());
-            } else {
-                writer.writeObjectValue(null, this.getPatchRequestBodyColorMember1());
-            }
-        }
-        /**
-         * Sets the PatchRequestBody_colorMember1 property value. Composed type representation for type {@link PatchRequestBodyColorMember1}
-         * @param value Value to set for the PatchRequestBody_colorMember1 property.
-         */
-        public void setPatchRequestBodyColorMember1(@jakarta.annotation.Nullable final PatchRequestBodyColorMember1 value) {
-            this.patchRequestBodyColorMember1 = value;
-        }
-        /**
-         * Sets the string property value. Composed type representation for type {@link String}
-         * @param value Value to set for the string property.
-         */
-        public void setString(@jakarta.annotation.Nullable final String value) {
-            this.string = value;
-        }
-    }
-    /**
-     * Composed type wrapper for classes {@link PatchRequestBodyDescriptionMember1}, {@link String}
-     */
-    @jakarta.annotation.Generated("com.microsoft.kiota")
-    public static class PatchRequestBodyDescription implements ComposedTypeWrapper, Parsable {
-        /**
-         * Composed type representation for type {@link PatchRequestBodyDescriptionMember1}
-         */
-        private PatchRequestBodyDescriptionMember1 patchRequestBodyDescriptionMember1;
-        /**
-         * Composed type representation for type {@link String}
-         */
-        private String string;
-        /**
-         * Creates a new instance of the appropriate class based on discriminator value
-         * @param parseNode The parse node to use to read the discriminator value and create the object
-         * @return a {@link PatchRequestBodyDescription}
-         */
-        @jakarta.annotation.Nonnull
-        public static PatchRequestBodyDescription createFromDiscriminatorValue(@jakarta.annotation.Nonnull final ParseNode parseNode) {
-            Objects.requireNonNull(parseNode);
-            final PatchRequestBodyDescription result = new PatchRequestBodyDescription();
-            if (parseNode.getStringValue() != null) {
-                result.setString(parseNode.getStringValue());
-            } else {
-                result.setPatchRequestBodyDescriptionMember1(new PatchRequestBodyDescriptionMember1());
-            }
-            return result;
-        }
-        /**
-         * The deserialization information for the current model
-         * @return a {@link Map<String, java.util.function.Consumer<ParseNode>>}
-         */
-        @jakarta.annotation.Nonnull
-        public Map<String, java.util.function.Consumer<ParseNode>> getFieldDeserializers() {
-            if (this.getPatchRequestBodyDescriptionMember1() != null) {
-                return ParseNodeHelper.mergeDeserializersForIntersectionWrapper(this.getPatchRequestBodyDescriptionMember1());
-            }
-            return new HashMap<String, java.util.function.Consumer<ParseNode>>();
-        }
-        /**
-         * Gets the PatchRequestBody_descriptionMember1 property value. Composed type representation for type {@link PatchRequestBodyDescriptionMember1}
-         * @return a {@link PatchRequestBodyDescriptionMember1}
-         */
-        @jakarta.annotation.Nullable
-        public PatchRequestBodyDescriptionMember1 getPatchRequestBodyDescriptionMember1() {
-            return this.patchRequestBodyDescriptionMember1;
-        }
-        /**
-         * Gets the string property value. Composed type representation for type {@link String}
-         * @return a {@link String}
-         */
-        @jakarta.annotation.Nullable
-        public String getString() {
-            return this.string;
-        }
-        /**
-         * Serializes information the current object
-         * @param writer Serialization writer to use to serialize this model
-         */
-        public void serialize(@jakarta.annotation.Nonnull final SerializationWriter writer) {
-            Objects.requireNonNull(writer);
-            if (this.getString() != null) {
-                writer.writeStringValue(null, this.getString());
-            } else {
-                writer.writeObjectValue(null, this.getPatchRequestBodyDescriptionMember1());
-            }
-        }
-        /**
-         * Sets the PatchRequestBody_descriptionMember1 property value. Composed type representation for type {@link PatchRequestBodyDescriptionMember1}
-         * @param value Value to set for the PatchRequestBody_descriptionMember1 property.
-         */
-        public void setPatchRequestBodyDescriptionMember1(@jakarta.annotation.Nullable final PatchRequestBodyDescriptionMember1 value) {
-            this.patchRequestBodyDescriptionMember1 = value;
-        }
-        /**
-         * Sets the string property value. Composed type representation for type {@link String}
-         * @param value Value to set for the string property.
-         */
-        public void setString(@jakarta.annotation.Nullable final String value) {
-            this.string = value;
-        }
-    }
-    /**
-     * Composed type wrapper for classes {@link PatchRequestBodyIconMember1}, {@link String}
-     */
-    @jakarta.annotation.Generated("com.microsoft.kiota")
-    public static class PatchRequestBodyIcon implements ComposedTypeWrapper, Parsable {
-        /**
-         * Composed type representation for type {@link PatchRequestBodyIconMember1}
-         */
-        private PatchRequestBodyIconMember1 patchRequestBodyIconMember1;
-        /**
-         * Composed type representation for type {@link String}
-         */
-        private String string;
-        /**
-         * Creates a new instance of the appropriate class based on discriminator value
-         * @param parseNode The parse node to use to read the discriminator value and create the object
-         * @return a {@link PatchRequestBodyIcon}
-         */
-        @jakarta.annotation.Nonnull
-        public static PatchRequestBodyIcon createFromDiscriminatorValue(@jakarta.annotation.Nonnull final ParseNode parseNode) {
-            Objects.requireNonNull(parseNode);
-            final PatchRequestBodyIcon result = new PatchRequestBodyIcon();
-            if (parseNode.getStringValue() != null) {
-                result.setString(parseNode.getStringValue());
-            } else {
-                result.setPatchRequestBodyIconMember1(new PatchRequestBodyIconMember1());
-            }
-            return result;
-        }
-        /**
-         * The deserialization information for the current model
-         * @return a {@link Map<String, java.util.function.Consumer<ParseNode>>}
-         */
-        @jakarta.annotation.Nonnull
-        public Map<String, java.util.function.Consumer<ParseNode>> getFieldDeserializers() {
-            if (this.getPatchRequestBodyIconMember1() != null) {
-                return ParseNodeHelper.mergeDeserializersForIntersectionWrapper(this.getPatchRequestBodyIconMember1());
-            }
-            return new HashMap<String, java.util.function.Consumer<ParseNode>>();
-        }
-        /**
-         * Gets the PatchRequestBody_iconMember1 property value. Composed type representation for type {@link PatchRequestBodyIconMember1}
-         * @return a {@link PatchRequestBodyIconMember1}
-         */
-        @jakarta.annotation.Nullable
-        public PatchRequestBodyIconMember1 getPatchRequestBodyIconMember1() {
-            return this.patchRequestBodyIconMember1;
-        }
-        /**
-         * Gets the string property value. Composed type representation for type {@link String}
-         * @return a {@link String}
-         */
-        @jakarta.annotation.Nullable
-        public String getString() {
-            return this.string;
-        }
-        /**
-         * Serializes information the current object
-         * @param writer Serialization writer to use to serialize this model
-         */
-        public void serialize(@jakarta.annotation.Nonnull final SerializationWriter writer) {
-            Objects.requireNonNull(writer);
-            if (this.getString() != null) {
-                writer.writeStringValue(null, this.getString());
-            } else {
-                writer.writeObjectValue(null, this.getPatchRequestBodyIconMember1());
-            }
-        }
-        /**
-         * Sets the PatchRequestBody_iconMember1 property value. Composed type representation for type {@link PatchRequestBodyIconMember1}
-         * @param value Value to set for the PatchRequestBody_iconMember1 property.
-         */
-        public void setPatchRequestBodyIconMember1(@jakarta.annotation.Nullable final PatchRequestBodyIconMember1 value) {
-            this.patchRequestBodyIconMember1 = value;
-        }
-        /**
-         * Sets the string property value. Composed type representation for type {@link String}
-         * @param value Value to set for the string property.
-         */
-        public void setString(@jakarta.annotation.Nullable final String value) {
-            this.string = value;
-        }
     }
 }

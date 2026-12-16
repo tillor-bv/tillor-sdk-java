@@ -1,10 +1,8 @@
 package eu.tillor.sdk.generated.orgs.item.tasks;
 
 import com.microsoft.kiota.serialization.AdditionalDataHolder;
-import com.microsoft.kiota.serialization.ComposedTypeWrapper;
 import com.microsoft.kiota.serialization.Parsable;
 import com.microsoft.kiota.serialization.ParseNode;
-import com.microsoft.kiota.serialization.ParseNodeHelper;
 import com.microsoft.kiota.serialization.SerializationWriter;
 import java.util.HashMap;
 import java.util.Map;
@@ -18,7 +16,7 @@ public class TasksPostRequestBodyActions implements AdditionalDataHolder, Parsab
     /**
      * The automationId property
      */
-    private TasksPostRequestBodyActionsAutomationId automationId;
+    private String automationId;
     /**
      * The color property
      */
@@ -26,7 +24,7 @@ public class TasksPostRequestBodyActions implements AdditionalDataHolder, Parsab
     /**
      * The confirmDescription property
      */
-    private TasksPostRequestBodyActionsConfirmDescription confirmDescription;
+    private String confirmDescription;
     /**
      * The confirmLevel property
      */
@@ -34,7 +32,7 @@ public class TasksPostRequestBodyActions implements AdditionalDataHolder, Parsab
     /**
      * The confirmTitle property
      */
-    private TasksPostRequestBodyActionsConfirmTitle confirmTitle;
+    private String confirmTitle;
     /**
      * The icon property
      */
@@ -46,7 +44,7 @@ public class TasksPostRequestBodyActions implements AdditionalDataHolder, Parsab
     /**
      * The key property
      */
-    private TasksPostRequestBodyActionsKey key;
+    private String key;
     /**
      * The label property
      */
@@ -91,10 +89,10 @@ public class TasksPostRequestBodyActions implements AdditionalDataHolder, Parsab
     }
     /**
      * Gets the automationId property value. The automationId property
-     * @return a {@link TasksPostRequestBodyActionsAutomationId}
+     * @return a {@link String}
      */
     @jakarta.annotation.Nullable
-    public TasksPostRequestBodyActionsAutomationId getAutomationId() {
+    public String getAutomationId() {
         return this.automationId;
     }
     /**
@@ -107,10 +105,10 @@ public class TasksPostRequestBodyActions implements AdditionalDataHolder, Parsab
     }
     /**
      * Gets the confirmDescription property value. The confirmDescription property
-     * @return a {@link TasksPostRequestBodyActionsConfirmDescription}
+     * @return a {@link String}
      */
     @jakarta.annotation.Nullable
-    public TasksPostRequestBodyActionsConfirmDescription getConfirmDescription() {
+    public String getConfirmDescription() {
         return this.confirmDescription;
     }
     /**
@@ -123,10 +121,10 @@ public class TasksPostRequestBodyActions implements AdditionalDataHolder, Parsab
     }
     /**
      * Gets the confirmTitle property value. The confirmTitle property
-     * @return a {@link TasksPostRequestBodyActionsConfirmTitle}
+     * @return a {@link String}
      */
     @jakarta.annotation.Nullable
-    public TasksPostRequestBodyActionsConfirmTitle getConfirmTitle() {
+    public String getConfirmTitle() {
         return this.confirmTitle;
     }
     /**
@@ -136,14 +134,14 @@ public class TasksPostRequestBodyActions implements AdditionalDataHolder, Parsab
     @jakarta.annotation.Nonnull
     public Map<String, java.util.function.Consumer<ParseNode>> getFieldDeserializers() {
         final HashMap<String, java.util.function.Consumer<ParseNode>> deserializerMap = new HashMap<String, java.util.function.Consumer<ParseNode>>(12);
-        deserializerMap.put("automationId", (n) -> { this.setAutomationId(n.getObjectValue(TasksPostRequestBodyActionsAutomationId::createFromDiscriminatorValue)); });
+        deserializerMap.put("automationId", (n) -> { this.setAutomationId(n.getStringValue()); });
         deserializerMap.put("color", (n) -> { this.setColor(n.getEnumValue(TasksPostRequestBodyActionsColor::forValue)); });
-        deserializerMap.put("confirmDescription", (n) -> { this.setConfirmDescription(n.getObjectValue(TasksPostRequestBodyActionsConfirmDescription::createFromDiscriminatorValue)); });
-        deserializerMap.put("confirmLevel", (n) -> { this.setConfirmLevel(n.getObjectValue(TasksPostRequestBodyActionsConfirmLevel::createFromDiscriminatorValue)); });
-        deserializerMap.put("confirmTitle", (n) -> { this.setConfirmTitle(n.getObjectValue(TasksPostRequestBodyActionsConfirmTitle::createFromDiscriminatorValue)); });
-        deserializerMap.put("icon", (n) -> { this.setIcon(n.getObjectValue(TasksPostRequestBodyActionsIcon::createFromDiscriminatorValue)); });
+        deserializerMap.put("confirmDescription", (n) -> { this.setConfirmDescription(n.getStringValue()); });
+        deserializerMap.put("confirmLevel", (n) -> { this.setConfirmLevel(n.getEnumValue(TasksPostRequestBodyActionsConfirmLevel::forValue)); });
+        deserializerMap.put("confirmTitle", (n) -> { this.setConfirmTitle(n.getStringValue()); });
+        deserializerMap.put("icon", (n) -> { this.setIcon(n.getEnumValue(TasksPostRequestBodyActionsIcon::forValue)); });
         deserializerMap.put("id", (n) -> { this.setId(n.getStringValue()); });
-        deserializerMap.put("key", (n) -> { this.setKey(n.getObjectValue(TasksPostRequestBodyActionsKey::createFromDiscriminatorValue)); });
+        deserializerMap.put("key", (n) -> { this.setKey(n.getStringValue()); });
         deserializerMap.put("label", (n) -> { this.setLabel(n.getStringValue()); });
         deserializerMap.put("requiresConfirmation", (n) -> { this.setRequiresConfirmation(n.getBooleanValue()); });
         deserializerMap.put("requiresNote", (n) -> { this.setRequiresNote(n.getBooleanValue()); });
@@ -168,10 +166,10 @@ public class TasksPostRequestBodyActions implements AdditionalDataHolder, Parsab
     }
     /**
      * Gets the key property value. The key property
-     * @return a {@link TasksPostRequestBodyActionsKey}
+     * @return a {@link String}
      */
     @jakarta.annotation.Nullable
-    public TasksPostRequestBodyActionsKey getKey() {
+    public String getKey() {
         return this.key;
     }
     /**
@@ -212,14 +210,14 @@ public class TasksPostRequestBodyActions implements AdditionalDataHolder, Parsab
      */
     public void serialize(@jakarta.annotation.Nonnull final SerializationWriter writer) {
         Objects.requireNonNull(writer);
-        writer.writeObjectValue("automationId", this.getAutomationId());
+        writer.writeStringValue("automationId", this.getAutomationId());
         writer.writeEnumValue("color", this.getColor());
-        writer.writeObjectValue("confirmDescription", this.getConfirmDescription());
-        writer.writeObjectValue("confirmLevel", this.getConfirmLevel());
-        writer.writeObjectValue("confirmTitle", this.getConfirmTitle());
-        writer.writeObjectValue("icon", this.getIcon());
+        writer.writeStringValue("confirmDescription", this.getConfirmDescription());
+        writer.writeEnumValue("confirmLevel", this.getConfirmLevel());
+        writer.writeStringValue("confirmTitle", this.getConfirmTitle());
+        writer.writeEnumValue("icon", this.getIcon());
         writer.writeStringValue("id", this.getId());
-        writer.writeObjectValue("key", this.getKey());
+        writer.writeStringValue("key", this.getKey());
         writer.writeStringValue("label", this.getLabel());
         writer.writeBooleanValue("requiresConfirmation", this.getRequiresConfirmation());
         writer.writeBooleanValue("requiresNote", this.getRequiresNote());
@@ -237,7 +235,7 @@ public class TasksPostRequestBodyActions implements AdditionalDataHolder, Parsab
      * Sets the automationId property value. The automationId property
      * @param value Value to set for the automationId property.
      */
-    public void setAutomationId(@jakarta.annotation.Nullable final TasksPostRequestBodyActionsAutomationId value) {
+    public void setAutomationId(@jakarta.annotation.Nullable final String value) {
         this.automationId = value;
     }
     /**
@@ -251,7 +249,7 @@ public class TasksPostRequestBodyActions implements AdditionalDataHolder, Parsab
      * Sets the confirmDescription property value. The confirmDescription property
      * @param value Value to set for the confirmDescription property.
      */
-    public void setConfirmDescription(@jakarta.annotation.Nullable final TasksPostRequestBodyActionsConfirmDescription value) {
+    public void setConfirmDescription(@jakarta.annotation.Nullable final String value) {
         this.confirmDescription = value;
     }
     /**
@@ -265,7 +263,7 @@ public class TasksPostRequestBodyActions implements AdditionalDataHolder, Parsab
      * Sets the confirmTitle property value. The confirmTitle property
      * @param value Value to set for the confirmTitle property.
      */
-    public void setConfirmTitle(@jakarta.annotation.Nullable final TasksPostRequestBodyActionsConfirmTitle value) {
+    public void setConfirmTitle(@jakarta.annotation.Nullable final String value) {
         this.confirmTitle = value;
     }
     /**
@@ -286,7 +284,7 @@ public class TasksPostRequestBodyActions implements AdditionalDataHolder, Parsab
      * Sets the key property value. The key property
      * @param value Value to set for the key property.
      */
-    public void setKey(@jakarta.annotation.Nullable final TasksPostRequestBodyActionsKey value) {
+    public void setKey(@jakarta.annotation.Nullable final String value) {
         this.key = value;
     }
     /**
@@ -316,503 +314,5 @@ public class TasksPostRequestBodyActions implements AdditionalDataHolder, Parsab
      */
     public void setTone(@jakarta.annotation.Nullable final TasksPostRequestBodyActionsTone value) {
         this.tone = value;
-    }
-    /**
-     * Composed type wrapper for classes {@link String}, {@link TasksPostRequestBodyActionsAutomationIdMember1}
-     */
-    @jakarta.annotation.Generated("com.microsoft.kiota")
-    public static class TasksPostRequestBodyActionsAutomationId implements ComposedTypeWrapper, Parsable {
-        /**
-         * Composed type representation for type {@link String}
-         */
-        private String string;
-        /**
-         * Composed type representation for type {@link TasksPostRequestBodyActionsAutomationIdMember1}
-         */
-        private TasksPostRequestBodyActionsAutomationIdMember1 tasksPostRequestBodyActionsAutomationIdMember1;
-        /**
-         * Creates a new instance of the appropriate class based on discriminator value
-         * @param parseNode The parse node to use to read the discriminator value and create the object
-         * @return a {@link TasksPostRequestBodyActionsAutomationId}
-         */
-        @jakarta.annotation.Nonnull
-        public static TasksPostRequestBodyActionsAutomationId createFromDiscriminatorValue(@jakarta.annotation.Nonnull final ParseNode parseNode) {
-            Objects.requireNonNull(parseNode);
-            final TasksPostRequestBodyActionsAutomationId result = new TasksPostRequestBodyActionsAutomationId();
-            if (parseNode.getStringValue() != null) {
-                result.setString(parseNode.getStringValue());
-            } else {
-                result.setTasksPostRequestBodyActionsAutomationIdMember1(new TasksPostRequestBodyActionsAutomationIdMember1());
-            }
-            return result;
-        }
-        /**
-         * The deserialization information for the current model
-         * @return a {@link Map<String, java.util.function.Consumer<ParseNode>>}
-         */
-        @jakarta.annotation.Nonnull
-        public Map<String, java.util.function.Consumer<ParseNode>> getFieldDeserializers() {
-            if (this.getTasksPostRequestBodyActionsAutomationIdMember1() != null) {
-                return ParseNodeHelper.mergeDeserializersForIntersectionWrapper(this.getTasksPostRequestBodyActionsAutomationIdMember1());
-            }
-            return new HashMap<String, java.util.function.Consumer<ParseNode>>();
-        }
-        /**
-         * Gets the string property value. Composed type representation for type {@link String}
-         * @return a {@link String}
-         */
-        @jakarta.annotation.Nullable
-        public String getString() {
-            return this.string;
-        }
-        /**
-         * Gets the tasksPostRequestBody_actions_automationIdMember1 property value. Composed type representation for type {@link TasksPostRequestBodyActionsAutomationIdMember1}
-         * @return a {@link TasksPostRequestBodyActionsAutomationIdMember1}
-         */
-        @jakarta.annotation.Nullable
-        public TasksPostRequestBodyActionsAutomationIdMember1 getTasksPostRequestBodyActionsAutomationIdMember1() {
-            return this.tasksPostRequestBodyActionsAutomationIdMember1;
-        }
-        /**
-         * Serializes information the current object
-         * @param writer Serialization writer to use to serialize this model
-         */
-        public void serialize(@jakarta.annotation.Nonnull final SerializationWriter writer) {
-            Objects.requireNonNull(writer);
-            if (this.getString() != null) {
-                writer.writeStringValue(null, this.getString());
-            } else {
-                writer.writeObjectValue(null, this.getTasksPostRequestBodyActionsAutomationIdMember1());
-            }
-        }
-        /**
-         * Sets the string property value. Composed type representation for type {@link String}
-         * @param value Value to set for the string property.
-         */
-        public void setString(@jakarta.annotation.Nullable final String value) {
-            this.string = value;
-        }
-        /**
-         * Sets the tasksPostRequestBody_actions_automationIdMember1 property value. Composed type representation for type {@link TasksPostRequestBodyActionsAutomationIdMember1}
-         * @param value Value to set for the tasksPostRequestBody_actions_automationIdMember1 property.
-         */
-        public void setTasksPostRequestBodyActionsAutomationIdMember1(@jakarta.annotation.Nullable final TasksPostRequestBodyActionsAutomationIdMember1 value) {
-            this.tasksPostRequestBodyActionsAutomationIdMember1 = value;
-        }
-    }
-    /**
-     * Composed type wrapper for classes {@link String}, {@link TasksPostRequestBodyActionsConfirmDescriptionMember1}
-     */
-    @jakarta.annotation.Generated("com.microsoft.kiota")
-    public static class TasksPostRequestBodyActionsConfirmDescription implements ComposedTypeWrapper, Parsable {
-        /**
-         * Composed type representation for type {@link String}
-         */
-        private String string;
-        /**
-         * Composed type representation for type {@link TasksPostRequestBodyActionsConfirmDescriptionMember1}
-         */
-        private TasksPostRequestBodyActionsConfirmDescriptionMember1 tasksPostRequestBodyActionsConfirmDescriptionMember1;
-        /**
-         * Creates a new instance of the appropriate class based on discriminator value
-         * @param parseNode The parse node to use to read the discriminator value and create the object
-         * @return a {@link TasksPostRequestBodyActionsConfirmDescription}
-         */
-        @jakarta.annotation.Nonnull
-        public static TasksPostRequestBodyActionsConfirmDescription createFromDiscriminatorValue(@jakarta.annotation.Nonnull final ParseNode parseNode) {
-            Objects.requireNonNull(parseNode);
-            final TasksPostRequestBodyActionsConfirmDescription result = new TasksPostRequestBodyActionsConfirmDescription();
-            if (parseNode.getStringValue() != null) {
-                result.setString(parseNode.getStringValue());
-            } else {
-                result.setTasksPostRequestBodyActionsConfirmDescriptionMember1(new TasksPostRequestBodyActionsConfirmDescriptionMember1());
-            }
-            return result;
-        }
-        /**
-         * The deserialization information for the current model
-         * @return a {@link Map<String, java.util.function.Consumer<ParseNode>>}
-         */
-        @jakarta.annotation.Nonnull
-        public Map<String, java.util.function.Consumer<ParseNode>> getFieldDeserializers() {
-            if (this.getTasksPostRequestBodyActionsConfirmDescriptionMember1() != null) {
-                return ParseNodeHelper.mergeDeserializersForIntersectionWrapper(this.getTasksPostRequestBodyActionsConfirmDescriptionMember1());
-            }
-            return new HashMap<String, java.util.function.Consumer<ParseNode>>();
-        }
-        /**
-         * Gets the string property value. Composed type representation for type {@link String}
-         * @return a {@link String}
-         */
-        @jakarta.annotation.Nullable
-        public String getString() {
-            return this.string;
-        }
-        /**
-         * Gets the tasksPostRequestBody_actions_confirmDescriptionMember1 property value. Composed type representation for type {@link TasksPostRequestBodyActionsConfirmDescriptionMember1}
-         * @return a {@link TasksPostRequestBodyActionsConfirmDescriptionMember1}
-         */
-        @jakarta.annotation.Nullable
-        public TasksPostRequestBodyActionsConfirmDescriptionMember1 getTasksPostRequestBodyActionsConfirmDescriptionMember1() {
-            return this.tasksPostRequestBodyActionsConfirmDescriptionMember1;
-        }
-        /**
-         * Serializes information the current object
-         * @param writer Serialization writer to use to serialize this model
-         */
-        public void serialize(@jakarta.annotation.Nonnull final SerializationWriter writer) {
-            Objects.requireNonNull(writer);
-            if (this.getString() != null) {
-                writer.writeStringValue(null, this.getString());
-            } else {
-                writer.writeObjectValue(null, this.getTasksPostRequestBodyActionsConfirmDescriptionMember1());
-            }
-        }
-        /**
-         * Sets the string property value. Composed type representation for type {@link String}
-         * @param value Value to set for the string property.
-         */
-        public void setString(@jakarta.annotation.Nullable final String value) {
-            this.string = value;
-        }
-        /**
-         * Sets the tasksPostRequestBody_actions_confirmDescriptionMember1 property value. Composed type representation for type {@link TasksPostRequestBodyActionsConfirmDescriptionMember1}
-         * @param value Value to set for the tasksPostRequestBody_actions_confirmDescriptionMember1 property.
-         */
-        public void setTasksPostRequestBodyActionsConfirmDescriptionMember1(@jakarta.annotation.Nullable final TasksPostRequestBodyActionsConfirmDescriptionMember1 value) {
-            this.tasksPostRequestBodyActionsConfirmDescriptionMember1 = value;
-        }
-    }
-    /**
-     * Composed type wrapper for classes {@link String}, {@link TasksPostRequestBodyActionsConfirmLevelMember1}
-     */
-    @jakarta.annotation.Generated("com.microsoft.kiota")
-    public static class TasksPostRequestBodyActionsConfirmLevel implements ComposedTypeWrapper, Parsable {
-        /**
-         * Composed type representation for type {@link String}
-         */
-        private String string;
-        /**
-         * Composed type representation for type {@link TasksPostRequestBodyActionsConfirmLevelMember1}
-         */
-        private TasksPostRequestBodyActionsConfirmLevelMember1 tasksPostRequestBodyActionsConfirmLevelMember1;
-        /**
-         * Creates a new instance of the appropriate class based on discriminator value
-         * @param parseNode The parse node to use to read the discriminator value and create the object
-         * @return a {@link TasksPostRequestBodyActionsConfirmLevel}
-         */
-        @jakarta.annotation.Nonnull
-        public static TasksPostRequestBodyActionsConfirmLevel createFromDiscriminatorValue(@jakarta.annotation.Nonnull final ParseNode parseNode) {
-            Objects.requireNonNull(parseNode);
-            final TasksPostRequestBodyActionsConfirmLevel result = new TasksPostRequestBodyActionsConfirmLevel();
-            if (parseNode.getStringValue() != null) {
-                result.setString(parseNode.getStringValue());
-            } else {
-                result.setTasksPostRequestBodyActionsConfirmLevelMember1(new TasksPostRequestBodyActionsConfirmLevelMember1());
-            }
-            return result;
-        }
-        /**
-         * The deserialization information for the current model
-         * @return a {@link Map<String, java.util.function.Consumer<ParseNode>>}
-         */
-        @jakarta.annotation.Nonnull
-        public Map<String, java.util.function.Consumer<ParseNode>> getFieldDeserializers() {
-            if (this.getTasksPostRequestBodyActionsConfirmLevelMember1() != null) {
-                return ParseNodeHelper.mergeDeserializersForIntersectionWrapper(this.getTasksPostRequestBodyActionsConfirmLevelMember1());
-            }
-            return new HashMap<String, java.util.function.Consumer<ParseNode>>();
-        }
-        /**
-         * Gets the string property value. Composed type representation for type {@link String}
-         * @return a {@link String}
-         */
-        @jakarta.annotation.Nullable
-        public String getString() {
-            return this.string;
-        }
-        /**
-         * Gets the tasksPostRequestBody_actions_confirmLevelMember1 property value. Composed type representation for type {@link TasksPostRequestBodyActionsConfirmLevelMember1}
-         * @return a {@link TasksPostRequestBodyActionsConfirmLevelMember1}
-         */
-        @jakarta.annotation.Nullable
-        public TasksPostRequestBodyActionsConfirmLevelMember1 getTasksPostRequestBodyActionsConfirmLevelMember1() {
-            return this.tasksPostRequestBodyActionsConfirmLevelMember1;
-        }
-        /**
-         * Serializes information the current object
-         * @param writer Serialization writer to use to serialize this model
-         */
-        public void serialize(@jakarta.annotation.Nonnull final SerializationWriter writer) {
-            Objects.requireNonNull(writer);
-            if (this.getString() != null) {
-                writer.writeStringValue(null, this.getString());
-            } else {
-                writer.writeObjectValue(null, this.getTasksPostRequestBodyActionsConfirmLevelMember1());
-            }
-        }
-        /**
-         * Sets the string property value. Composed type representation for type {@link String}
-         * @param value Value to set for the string property.
-         */
-        public void setString(@jakarta.annotation.Nullable final String value) {
-            this.string = value;
-        }
-        /**
-         * Sets the tasksPostRequestBody_actions_confirmLevelMember1 property value. Composed type representation for type {@link TasksPostRequestBodyActionsConfirmLevelMember1}
-         * @param value Value to set for the tasksPostRequestBody_actions_confirmLevelMember1 property.
-         */
-        public void setTasksPostRequestBodyActionsConfirmLevelMember1(@jakarta.annotation.Nullable final TasksPostRequestBodyActionsConfirmLevelMember1 value) {
-            this.tasksPostRequestBodyActionsConfirmLevelMember1 = value;
-        }
-    }
-    /**
-     * Composed type wrapper for classes {@link String}, {@link TasksPostRequestBodyActionsConfirmTitleMember1}
-     */
-    @jakarta.annotation.Generated("com.microsoft.kiota")
-    public static class TasksPostRequestBodyActionsConfirmTitle implements ComposedTypeWrapper, Parsable {
-        /**
-         * Composed type representation for type {@link String}
-         */
-        private String string;
-        /**
-         * Composed type representation for type {@link TasksPostRequestBodyActionsConfirmTitleMember1}
-         */
-        private TasksPostRequestBodyActionsConfirmTitleMember1 tasksPostRequestBodyActionsConfirmTitleMember1;
-        /**
-         * Creates a new instance of the appropriate class based on discriminator value
-         * @param parseNode The parse node to use to read the discriminator value and create the object
-         * @return a {@link TasksPostRequestBodyActionsConfirmTitle}
-         */
-        @jakarta.annotation.Nonnull
-        public static TasksPostRequestBodyActionsConfirmTitle createFromDiscriminatorValue(@jakarta.annotation.Nonnull final ParseNode parseNode) {
-            Objects.requireNonNull(parseNode);
-            final TasksPostRequestBodyActionsConfirmTitle result = new TasksPostRequestBodyActionsConfirmTitle();
-            if (parseNode.getStringValue() != null) {
-                result.setString(parseNode.getStringValue());
-            } else {
-                result.setTasksPostRequestBodyActionsConfirmTitleMember1(new TasksPostRequestBodyActionsConfirmTitleMember1());
-            }
-            return result;
-        }
-        /**
-         * The deserialization information for the current model
-         * @return a {@link Map<String, java.util.function.Consumer<ParseNode>>}
-         */
-        @jakarta.annotation.Nonnull
-        public Map<String, java.util.function.Consumer<ParseNode>> getFieldDeserializers() {
-            if (this.getTasksPostRequestBodyActionsConfirmTitleMember1() != null) {
-                return ParseNodeHelper.mergeDeserializersForIntersectionWrapper(this.getTasksPostRequestBodyActionsConfirmTitleMember1());
-            }
-            return new HashMap<String, java.util.function.Consumer<ParseNode>>();
-        }
-        /**
-         * Gets the string property value. Composed type representation for type {@link String}
-         * @return a {@link String}
-         */
-        @jakarta.annotation.Nullable
-        public String getString() {
-            return this.string;
-        }
-        /**
-         * Gets the tasksPostRequestBody_actions_confirmTitleMember1 property value. Composed type representation for type {@link TasksPostRequestBodyActionsConfirmTitleMember1}
-         * @return a {@link TasksPostRequestBodyActionsConfirmTitleMember1}
-         */
-        @jakarta.annotation.Nullable
-        public TasksPostRequestBodyActionsConfirmTitleMember1 getTasksPostRequestBodyActionsConfirmTitleMember1() {
-            return this.tasksPostRequestBodyActionsConfirmTitleMember1;
-        }
-        /**
-         * Serializes information the current object
-         * @param writer Serialization writer to use to serialize this model
-         */
-        public void serialize(@jakarta.annotation.Nonnull final SerializationWriter writer) {
-            Objects.requireNonNull(writer);
-            if (this.getString() != null) {
-                writer.writeStringValue(null, this.getString());
-            } else {
-                writer.writeObjectValue(null, this.getTasksPostRequestBodyActionsConfirmTitleMember1());
-            }
-        }
-        /**
-         * Sets the string property value. Composed type representation for type {@link String}
-         * @param value Value to set for the string property.
-         */
-        public void setString(@jakarta.annotation.Nullable final String value) {
-            this.string = value;
-        }
-        /**
-         * Sets the tasksPostRequestBody_actions_confirmTitleMember1 property value. Composed type representation for type {@link TasksPostRequestBodyActionsConfirmTitleMember1}
-         * @param value Value to set for the tasksPostRequestBody_actions_confirmTitleMember1 property.
-         */
-        public void setTasksPostRequestBodyActionsConfirmTitleMember1(@jakarta.annotation.Nullable final TasksPostRequestBodyActionsConfirmTitleMember1 value) {
-            this.tasksPostRequestBodyActionsConfirmTitleMember1 = value;
-        }
-    }
-    /**
-     * Composed type wrapper for classes {@link String}, {@link TasksPostRequestBodyActionsIconMember1}
-     */
-    @jakarta.annotation.Generated("com.microsoft.kiota")
-    public static class TasksPostRequestBodyActionsIcon implements ComposedTypeWrapper, Parsable {
-        /**
-         * Composed type representation for type {@link String}
-         */
-        private String string;
-        /**
-         * Composed type representation for type {@link TasksPostRequestBodyActionsIconMember1}
-         */
-        private TasksPostRequestBodyActionsIconMember1 tasksPostRequestBodyActionsIconMember1;
-        /**
-         * Creates a new instance of the appropriate class based on discriminator value
-         * @param parseNode The parse node to use to read the discriminator value and create the object
-         * @return a {@link TasksPostRequestBodyActionsIcon}
-         */
-        @jakarta.annotation.Nonnull
-        public static TasksPostRequestBodyActionsIcon createFromDiscriminatorValue(@jakarta.annotation.Nonnull final ParseNode parseNode) {
-            Objects.requireNonNull(parseNode);
-            final TasksPostRequestBodyActionsIcon result = new TasksPostRequestBodyActionsIcon();
-            if (parseNode.getStringValue() != null) {
-                result.setString(parseNode.getStringValue());
-            } else {
-                result.setTasksPostRequestBodyActionsIconMember1(new TasksPostRequestBodyActionsIconMember1());
-            }
-            return result;
-        }
-        /**
-         * The deserialization information for the current model
-         * @return a {@link Map<String, java.util.function.Consumer<ParseNode>>}
-         */
-        @jakarta.annotation.Nonnull
-        public Map<String, java.util.function.Consumer<ParseNode>> getFieldDeserializers() {
-            if (this.getTasksPostRequestBodyActionsIconMember1() != null) {
-                return ParseNodeHelper.mergeDeserializersForIntersectionWrapper(this.getTasksPostRequestBodyActionsIconMember1());
-            }
-            return new HashMap<String, java.util.function.Consumer<ParseNode>>();
-        }
-        /**
-         * Gets the string property value. Composed type representation for type {@link String}
-         * @return a {@link String}
-         */
-        @jakarta.annotation.Nullable
-        public String getString() {
-            return this.string;
-        }
-        /**
-         * Gets the tasksPostRequestBody_actions_iconMember1 property value. Composed type representation for type {@link TasksPostRequestBodyActionsIconMember1}
-         * @return a {@link TasksPostRequestBodyActionsIconMember1}
-         */
-        @jakarta.annotation.Nullable
-        public TasksPostRequestBodyActionsIconMember1 getTasksPostRequestBodyActionsIconMember1() {
-            return this.tasksPostRequestBodyActionsIconMember1;
-        }
-        /**
-         * Serializes information the current object
-         * @param writer Serialization writer to use to serialize this model
-         */
-        public void serialize(@jakarta.annotation.Nonnull final SerializationWriter writer) {
-            Objects.requireNonNull(writer);
-            if (this.getString() != null) {
-                writer.writeStringValue(null, this.getString());
-            } else {
-                writer.writeObjectValue(null, this.getTasksPostRequestBodyActionsIconMember1());
-            }
-        }
-        /**
-         * Sets the string property value. Composed type representation for type {@link String}
-         * @param value Value to set for the string property.
-         */
-        public void setString(@jakarta.annotation.Nullable final String value) {
-            this.string = value;
-        }
-        /**
-         * Sets the tasksPostRequestBody_actions_iconMember1 property value. Composed type representation for type {@link TasksPostRequestBodyActionsIconMember1}
-         * @param value Value to set for the tasksPostRequestBody_actions_iconMember1 property.
-         */
-        public void setTasksPostRequestBodyActionsIconMember1(@jakarta.annotation.Nullable final TasksPostRequestBodyActionsIconMember1 value) {
-            this.tasksPostRequestBodyActionsIconMember1 = value;
-        }
-    }
-    /**
-     * Composed type wrapper for classes {@link String}, {@link TasksPostRequestBodyActionsKeyMember1}
-     */
-    @jakarta.annotation.Generated("com.microsoft.kiota")
-    public static class TasksPostRequestBodyActionsKey implements ComposedTypeWrapper, Parsable {
-        /**
-         * Composed type representation for type {@link String}
-         */
-        private String string;
-        /**
-         * Composed type representation for type {@link TasksPostRequestBodyActionsKeyMember1}
-         */
-        private TasksPostRequestBodyActionsKeyMember1 tasksPostRequestBodyActionsKeyMember1;
-        /**
-         * Creates a new instance of the appropriate class based on discriminator value
-         * @param parseNode The parse node to use to read the discriminator value and create the object
-         * @return a {@link TasksPostRequestBodyActionsKey}
-         */
-        @jakarta.annotation.Nonnull
-        public static TasksPostRequestBodyActionsKey createFromDiscriminatorValue(@jakarta.annotation.Nonnull final ParseNode parseNode) {
-            Objects.requireNonNull(parseNode);
-            final TasksPostRequestBodyActionsKey result = new TasksPostRequestBodyActionsKey();
-            if (parseNode.getStringValue() != null) {
-                result.setString(parseNode.getStringValue());
-            } else {
-                result.setTasksPostRequestBodyActionsKeyMember1(new TasksPostRequestBodyActionsKeyMember1());
-            }
-            return result;
-        }
-        /**
-         * The deserialization information for the current model
-         * @return a {@link Map<String, java.util.function.Consumer<ParseNode>>}
-         */
-        @jakarta.annotation.Nonnull
-        public Map<String, java.util.function.Consumer<ParseNode>> getFieldDeserializers() {
-            if (this.getTasksPostRequestBodyActionsKeyMember1() != null) {
-                return ParseNodeHelper.mergeDeserializersForIntersectionWrapper(this.getTasksPostRequestBodyActionsKeyMember1());
-            }
-            return new HashMap<String, java.util.function.Consumer<ParseNode>>();
-        }
-        /**
-         * Gets the string property value. Composed type representation for type {@link String}
-         * @return a {@link String}
-         */
-        @jakarta.annotation.Nullable
-        public String getString() {
-            return this.string;
-        }
-        /**
-         * Gets the tasksPostRequestBody_actions_keyMember1 property value. Composed type representation for type {@link TasksPostRequestBodyActionsKeyMember1}
-         * @return a {@link TasksPostRequestBodyActionsKeyMember1}
-         */
-        @jakarta.annotation.Nullable
-        public TasksPostRequestBodyActionsKeyMember1 getTasksPostRequestBodyActionsKeyMember1() {
-            return this.tasksPostRequestBodyActionsKeyMember1;
-        }
-        /**
-         * Serializes information the current object
-         * @param writer Serialization writer to use to serialize this model
-         */
-        public void serialize(@jakarta.annotation.Nonnull final SerializationWriter writer) {
-            Objects.requireNonNull(writer);
-            if (this.getString() != null) {
-                writer.writeStringValue(null, this.getString());
-            } else {
-                writer.writeObjectValue(null, this.getTasksPostRequestBodyActionsKeyMember1());
-            }
-        }
-        /**
-         * Sets the string property value. Composed type representation for type {@link String}
-         * @param value Value to set for the string property.
-         */
-        public void setString(@jakarta.annotation.Nullable final String value) {
-            this.string = value;
-        }
-        /**
-         * Sets the tasksPostRequestBody_actions_keyMember1 property value. Composed type representation for type {@link TasksPostRequestBodyActionsKeyMember1}
-         * @param value Value to set for the tasksPostRequestBody_actions_keyMember1 property.
-         */
-        public void setTasksPostRequestBodyActionsKeyMember1(@jakarta.annotation.Nullable final TasksPostRequestBodyActionsKeyMember1 value) {
-            this.tasksPostRequestBodyActionsKeyMember1 = value;
-        }
     }
 }

@@ -1,10 +1,8 @@
 package eu.tillor.sdk.generated.models;
 
 import com.microsoft.kiota.serialization.AdditionalDataHolder;
-import com.microsoft.kiota.serialization.ComposedTypeWrapper;
 import com.microsoft.kiota.serialization.Parsable;
 import com.microsoft.kiota.serialization.ParseNode;
-import com.microsoft.kiota.serialization.ParseNodeHelper;
 import com.microsoft.kiota.serialization.SerializationWriter;
 import com.microsoft.kiota.serialization.UntypedNode;
 import java.time.OffsetDateTime;
@@ -361,81 +359,5 @@ public class InvoiceItemWithRelationsProduct implements AdditionalDataHolder, Pa
      */
     public void setUpdatedAt(@jakarta.annotation.Nullable final OffsetDateTime value) {
         this.updatedAt = value;
-    }
-    /**
-     * Composed type wrapper for classes {@link InvoiceItemWithRelationsProductMetadataMember1}, {@link InvoiceItemWithRelationsProductMetadataMember2}
-     */
-    @jakarta.annotation.Generated("com.microsoft.kiota")
-    public static class InvoiceItemWithRelationsProductMetadata implements ComposedTypeWrapper, Parsable {
-        /**
-         * Composed type representation for type {@link InvoiceItemWithRelationsProductMetadataMember1}
-         */
-        private InvoiceItemWithRelationsProductMetadataMember1 invoiceItemWithRelationsProductMetadataMember1;
-        /**
-         * Composed type representation for type {@link InvoiceItemWithRelationsProductMetadataMember2}
-         */
-        private InvoiceItemWithRelationsProductMetadataMember2 invoiceItemWithRelationsProductMetadataMember2;
-        /**
-         * Creates a new instance of the appropriate class based on discriminator value
-         * @param parseNode The parse node to use to read the discriminator value and create the object
-         * @return a {@link InvoiceItemWithRelationsProductMetadata}
-         */
-        @jakarta.annotation.Nonnull
-        public static InvoiceItemWithRelationsProductMetadata createFromDiscriminatorValue(@jakarta.annotation.Nonnull final ParseNode parseNode) {
-            Objects.requireNonNull(parseNode);
-            final InvoiceItemWithRelationsProductMetadata result = new InvoiceItemWithRelationsProductMetadata();
-            result.setInvoiceItemWithRelationsProductMetadataMember1(new InvoiceItemWithRelationsProductMetadataMember1());
-            result.setInvoiceItemWithRelationsProductMetadataMember2(new InvoiceItemWithRelationsProductMetadataMember2());
-            return result;
-        }
-        /**
-         * The deserialization information for the current model
-         * @return a {@link Map<String, java.util.function.Consumer<ParseNode>>}
-         */
-        @jakarta.annotation.Nonnull
-        public Map<String, java.util.function.Consumer<ParseNode>> getFieldDeserializers() {
-            if (this.getInvoiceItemWithRelationsProductMetadataMember1() != null || this.getInvoiceItemWithRelationsProductMetadataMember2() != null) {
-                return ParseNodeHelper.mergeDeserializersForIntersectionWrapper(this.getInvoiceItemWithRelationsProductMetadataMember1(), this.getInvoiceItemWithRelationsProductMetadataMember2());
-            }
-            return new HashMap<String, java.util.function.Consumer<ParseNode>>();
-        }
-        /**
-         * Gets the InvoiceItemWithRelations_product_metadataMember1 property value. Composed type representation for type {@link InvoiceItemWithRelationsProductMetadataMember1}
-         * @return a {@link InvoiceItemWithRelationsProductMetadataMember1}
-         */
-        @jakarta.annotation.Nullable
-        public InvoiceItemWithRelationsProductMetadataMember1 getInvoiceItemWithRelationsProductMetadataMember1() {
-            return this.invoiceItemWithRelationsProductMetadataMember1;
-        }
-        /**
-         * Gets the InvoiceItemWithRelations_product_metadataMember2 property value. Composed type representation for type {@link InvoiceItemWithRelationsProductMetadataMember2}
-         * @return a {@link InvoiceItemWithRelationsProductMetadataMember2}
-         */
-        @jakarta.annotation.Nullable
-        public InvoiceItemWithRelationsProductMetadataMember2 getInvoiceItemWithRelationsProductMetadataMember2() {
-            return this.invoiceItemWithRelationsProductMetadataMember2;
-        }
-        /**
-         * Serializes information the current object
-         * @param writer Serialization writer to use to serialize this model
-         */
-        public void serialize(@jakarta.annotation.Nonnull final SerializationWriter writer) {
-            Objects.requireNonNull(writer);
-            writer.writeObjectValue(null, this.getInvoiceItemWithRelationsProductMetadataMember1(), this.getInvoiceItemWithRelationsProductMetadataMember2());
-        }
-        /**
-         * Sets the InvoiceItemWithRelations_product_metadataMember1 property value. Composed type representation for type {@link InvoiceItemWithRelationsProductMetadataMember1}
-         * @param value Value to set for the InvoiceItemWithRelations_product_metadataMember1 property.
-         */
-        public void setInvoiceItemWithRelationsProductMetadataMember1(@jakarta.annotation.Nullable final InvoiceItemWithRelationsProductMetadataMember1 value) {
-            this.invoiceItemWithRelationsProductMetadataMember1 = value;
-        }
-        /**
-         * Sets the InvoiceItemWithRelations_product_metadataMember2 property value. Composed type representation for type {@link InvoiceItemWithRelationsProductMetadataMember2}
-         * @param value Value to set for the InvoiceItemWithRelations_product_metadataMember2 property.
-         */
-        public void setInvoiceItemWithRelationsProductMetadataMember2(@jakarta.annotation.Nullable final InvoiceItemWithRelationsProductMetadataMember2 value) {
-            this.invoiceItemWithRelationsProductMetadataMember2 = value;
-        }
     }
 }

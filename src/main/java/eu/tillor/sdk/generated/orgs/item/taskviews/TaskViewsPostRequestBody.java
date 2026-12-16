@@ -1,10 +1,8 @@
 package eu.tillor.sdk.generated.orgs.item.taskviews;
 
 import com.microsoft.kiota.serialization.AdditionalDataHolder;
-import com.microsoft.kiota.serialization.ComposedTypeWrapper;
 import com.microsoft.kiota.serialization.Parsable;
 import com.microsoft.kiota.serialization.ParseNode;
-import com.microsoft.kiota.serialization.ParseNodeHelper;
 import com.microsoft.kiota.serialization.SerializationWriter;
 import java.util.HashMap;
 import java.util.Map;
@@ -26,11 +24,11 @@ public class TaskViewsPostRequestBody implements AdditionalDataHolder, Parsable 
     /**
      * The description property
      */
-    private TaskViewsPostRequestBodyDescription description;
+    private String description;
     /**
      * The icon property
      */
-    private TaskViewsPostRequestBodyIcon icon;
+    private String icon;
     /**
      * The kind property
      */
@@ -99,10 +97,10 @@ public class TaskViewsPostRequestBody implements AdditionalDataHolder, Parsable 
     }
     /**
      * Gets the description property value. The description property
-     * @return a {@link TaskViewsPostRequestBodyDescription}
+     * @return a {@link String}
      */
     @jakarta.annotation.Nullable
-    public TaskViewsPostRequestBodyDescription getDescription() {
+    public String getDescription() {
         return this.description;
     }
     /**
@@ -112,10 +110,10 @@ public class TaskViewsPostRequestBody implements AdditionalDataHolder, Parsable 
     @jakarta.annotation.Nonnull
     public Map<String, java.util.function.Consumer<ParseNode>> getFieldDeserializers() {
         final HashMap<String, java.util.function.Consumer<ParseNode>> deserializerMap = new HashMap<String, java.util.function.Consumer<ParseNode>>(10);
-        deserializerMap.put("color", (n) -> { this.setColor(n.getObjectValue(TaskViewsPostRequestBodyColor::createFromDiscriminatorValue)); });
+        deserializerMap.put("color", (n) -> { this.setColor(n.getEnumValue(TaskViewsPostRequestBodyColor::forValue)); });
         deserializerMap.put("definition", (n) -> { this.setDefinition(n.getObjectValue(TaskViewsPostRequestBodyDefinition::createFromDiscriminatorValue)); });
-        deserializerMap.put("description", (n) -> { this.setDescription(n.getObjectValue(TaskViewsPostRequestBodyDescription::createFromDiscriminatorValue)); });
-        deserializerMap.put("icon", (n) -> { this.setIcon(n.getObjectValue(TaskViewsPostRequestBodyIcon::createFromDiscriminatorValue)); });
+        deserializerMap.put("description", (n) -> { this.setDescription(n.getStringValue()); });
+        deserializerMap.put("icon", (n) -> { this.setIcon(n.getStringValue()); });
         deserializerMap.put("kind", (n) -> { this.setKind(n.getEnumValue(TaskViewsPostRequestBodyKind::forValue)); });
         deserializerMap.put("name", (n) -> { this.setName(n.getStringValue()); });
         deserializerMap.put("scope", (n) -> { this.setScope(n.getEnumValue(TaskViewsPostRequestBodyScope::forValue)); });
@@ -126,10 +124,10 @@ public class TaskViewsPostRequestBody implements AdditionalDataHolder, Parsable 
     }
     /**
      * Gets the icon property value. The icon property
-     * @return a {@link TaskViewsPostRequestBodyIcon}
+     * @return a {@link String}
      */
     @jakarta.annotation.Nullable
-    public TaskViewsPostRequestBodyIcon getIcon() {
+    public String getIcon() {
         return this.icon;
     }
     /**
@@ -186,10 +184,10 @@ public class TaskViewsPostRequestBody implements AdditionalDataHolder, Parsable 
      */
     public void serialize(@jakarta.annotation.Nonnull final SerializationWriter writer) {
         Objects.requireNonNull(writer);
-        writer.writeObjectValue("color", this.getColor());
+        writer.writeEnumValue("color", this.getColor());
         writer.writeObjectValue("definition", this.getDefinition());
-        writer.writeObjectValue("description", this.getDescription());
-        writer.writeObjectValue("icon", this.getIcon());
+        writer.writeStringValue("description", this.getDescription());
+        writer.writeStringValue("icon", this.getIcon());
         writer.writeEnumValue("kind", this.getKind());
         writer.writeStringValue("name", this.getName());
         writer.writeEnumValue("scope", this.getScope());
@@ -223,14 +221,14 @@ public class TaskViewsPostRequestBody implements AdditionalDataHolder, Parsable 
      * Sets the description property value. The description property
      * @param value Value to set for the description property.
      */
-    public void setDescription(@jakarta.annotation.Nullable final TaskViewsPostRequestBodyDescription value) {
+    public void setDescription(@jakarta.annotation.Nullable final String value) {
         this.description = value;
     }
     /**
      * Sets the icon property value. The icon property
      * @param value Value to set for the icon property.
      */
-    public void setIcon(@jakarta.annotation.Nullable final TaskViewsPostRequestBodyIcon value) {
+    public void setIcon(@jakarta.annotation.Nullable final String value) {
         this.icon = value;
     }
     /**
@@ -274,254 +272,5 @@ public class TaskViewsPostRequestBody implements AdditionalDataHolder, Parsable 
      */
     public void setTaskIds(@jakarta.annotation.Nullable final java.util.List<String> value) {
         this.taskIds = value;
-    }
-    /**
-     * Composed type wrapper for classes {@link String}, {@link TaskViewsPostRequestBodyColorMember1}
-     */
-    @jakarta.annotation.Generated("com.microsoft.kiota")
-    public static class TaskViewsPostRequestBodyColor implements ComposedTypeWrapper, Parsable {
-        /**
-         * Composed type representation for type {@link String}
-         */
-        private String string;
-        /**
-         * Composed type representation for type {@link TaskViewsPostRequestBodyColorMember1}
-         */
-        private TaskViewsPostRequestBodyColorMember1 taskViewsPostRequestBodyColorMember1;
-        /**
-         * Creates a new instance of the appropriate class based on discriminator value
-         * @param parseNode The parse node to use to read the discriminator value and create the object
-         * @return a {@link TaskViewsPostRequestBodyColor}
-         */
-        @jakarta.annotation.Nonnull
-        public static TaskViewsPostRequestBodyColor createFromDiscriminatorValue(@jakarta.annotation.Nonnull final ParseNode parseNode) {
-            Objects.requireNonNull(parseNode);
-            final TaskViewsPostRequestBodyColor result = new TaskViewsPostRequestBodyColor();
-            if (parseNode.getStringValue() != null) {
-                result.setString(parseNode.getStringValue());
-            } else {
-                result.setTaskViewsPostRequestBodyColorMember1(new TaskViewsPostRequestBodyColorMember1());
-            }
-            return result;
-        }
-        /**
-         * The deserialization information for the current model
-         * @return a {@link Map<String, java.util.function.Consumer<ParseNode>>}
-         */
-        @jakarta.annotation.Nonnull
-        public Map<String, java.util.function.Consumer<ParseNode>> getFieldDeserializers() {
-            if (this.getTaskViewsPostRequestBodyColorMember1() != null) {
-                return ParseNodeHelper.mergeDeserializersForIntersectionWrapper(this.getTaskViewsPostRequestBodyColorMember1());
-            }
-            return new HashMap<String, java.util.function.Consumer<ParseNode>>();
-        }
-        /**
-         * Gets the string property value. Composed type representation for type {@link String}
-         * @return a {@link String}
-         */
-        @jakarta.annotation.Nullable
-        public String getString() {
-            return this.string;
-        }
-        /**
-         * Gets the taskViewsPostRequestBody_colorMember1 property value. Composed type representation for type {@link TaskViewsPostRequestBodyColorMember1}
-         * @return a {@link TaskViewsPostRequestBodyColorMember1}
-         */
-        @jakarta.annotation.Nullable
-        public TaskViewsPostRequestBodyColorMember1 getTaskViewsPostRequestBodyColorMember1() {
-            return this.taskViewsPostRequestBodyColorMember1;
-        }
-        /**
-         * Serializes information the current object
-         * @param writer Serialization writer to use to serialize this model
-         */
-        public void serialize(@jakarta.annotation.Nonnull final SerializationWriter writer) {
-            Objects.requireNonNull(writer);
-            if (this.getString() != null) {
-                writer.writeStringValue(null, this.getString());
-            } else {
-                writer.writeObjectValue(null, this.getTaskViewsPostRequestBodyColorMember1());
-            }
-        }
-        /**
-         * Sets the string property value. Composed type representation for type {@link String}
-         * @param value Value to set for the string property.
-         */
-        public void setString(@jakarta.annotation.Nullable final String value) {
-            this.string = value;
-        }
-        /**
-         * Sets the taskViewsPostRequestBody_colorMember1 property value. Composed type representation for type {@link TaskViewsPostRequestBodyColorMember1}
-         * @param value Value to set for the taskViewsPostRequestBody_colorMember1 property.
-         */
-        public void setTaskViewsPostRequestBodyColorMember1(@jakarta.annotation.Nullable final TaskViewsPostRequestBodyColorMember1 value) {
-            this.taskViewsPostRequestBodyColorMember1 = value;
-        }
-    }
-    /**
-     * Composed type wrapper for classes {@link String}, {@link TaskViewsPostRequestBodyDescriptionMember1}
-     */
-    @jakarta.annotation.Generated("com.microsoft.kiota")
-    public static class TaskViewsPostRequestBodyDescription implements ComposedTypeWrapper, Parsable {
-        /**
-         * Composed type representation for type {@link String}
-         */
-        private String string;
-        /**
-         * Composed type representation for type {@link TaskViewsPostRequestBodyDescriptionMember1}
-         */
-        private TaskViewsPostRequestBodyDescriptionMember1 taskViewsPostRequestBodyDescriptionMember1;
-        /**
-         * Creates a new instance of the appropriate class based on discriminator value
-         * @param parseNode The parse node to use to read the discriminator value and create the object
-         * @return a {@link TaskViewsPostRequestBodyDescription}
-         */
-        @jakarta.annotation.Nonnull
-        public static TaskViewsPostRequestBodyDescription createFromDiscriminatorValue(@jakarta.annotation.Nonnull final ParseNode parseNode) {
-            Objects.requireNonNull(parseNode);
-            final TaskViewsPostRequestBodyDescription result = new TaskViewsPostRequestBodyDescription();
-            if (parseNode.getStringValue() != null) {
-                result.setString(parseNode.getStringValue());
-            } else {
-                result.setTaskViewsPostRequestBodyDescriptionMember1(new TaskViewsPostRequestBodyDescriptionMember1());
-            }
-            return result;
-        }
-        /**
-         * The deserialization information for the current model
-         * @return a {@link Map<String, java.util.function.Consumer<ParseNode>>}
-         */
-        @jakarta.annotation.Nonnull
-        public Map<String, java.util.function.Consumer<ParseNode>> getFieldDeserializers() {
-            if (this.getTaskViewsPostRequestBodyDescriptionMember1() != null) {
-                return ParseNodeHelper.mergeDeserializersForIntersectionWrapper(this.getTaskViewsPostRequestBodyDescriptionMember1());
-            }
-            return new HashMap<String, java.util.function.Consumer<ParseNode>>();
-        }
-        /**
-         * Gets the string property value. Composed type representation for type {@link String}
-         * @return a {@link String}
-         */
-        @jakarta.annotation.Nullable
-        public String getString() {
-            return this.string;
-        }
-        /**
-         * Gets the taskViewsPostRequestBody_descriptionMember1 property value. Composed type representation for type {@link TaskViewsPostRequestBodyDescriptionMember1}
-         * @return a {@link TaskViewsPostRequestBodyDescriptionMember1}
-         */
-        @jakarta.annotation.Nullable
-        public TaskViewsPostRequestBodyDescriptionMember1 getTaskViewsPostRequestBodyDescriptionMember1() {
-            return this.taskViewsPostRequestBodyDescriptionMember1;
-        }
-        /**
-         * Serializes information the current object
-         * @param writer Serialization writer to use to serialize this model
-         */
-        public void serialize(@jakarta.annotation.Nonnull final SerializationWriter writer) {
-            Objects.requireNonNull(writer);
-            if (this.getString() != null) {
-                writer.writeStringValue(null, this.getString());
-            } else {
-                writer.writeObjectValue(null, this.getTaskViewsPostRequestBodyDescriptionMember1());
-            }
-        }
-        /**
-         * Sets the string property value. Composed type representation for type {@link String}
-         * @param value Value to set for the string property.
-         */
-        public void setString(@jakarta.annotation.Nullable final String value) {
-            this.string = value;
-        }
-        /**
-         * Sets the taskViewsPostRequestBody_descriptionMember1 property value. Composed type representation for type {@link TaskViewsPostRequestBodyDescriptionMember1}
-         * @param value Value to set for the taskViewsPostRequestBody_descriptionMember1 property.
-         */
-        public void setTaskViewsPostRequestBodyDescriptionMember1(@jakarta.annotation.Nullable final TaskViewsPostRequestBodyDescriptionMember1 value) {
-            this.taskViewsPostRequestBodyDescriptionMember1 = value;
-        }
-    }
-    /**
-     * Composed type wrapper for classes {@link String}, {@link TaskViewsPostRequestBodyIconMember1}
-     */
-    @jakarta.annotation.Generated("com.microsoft.kiota")
-    public static class TaskViewsPostRequestBodyIcon implements ComposedTypeWrapper, Parsable {
-        /**
-         * Composed type representation for type {@link String}
-         */
-        private String string;
-        /**
-         * Composed type representation for type {@link TaskViewsPostRequestBodyIconMember1}
-         */
-        private TaskViewsPostRequestBodyIconMember1 taskViewsPostRequestBodyIconMember1;
-        /**
-         * Creates a new instance of the appropriate class based on discriminator value
-         * @param parseNode The parse node to use to read the discriminator value and create the object
-         * @return a {@link TaskViewsPostRequestBodyIcon}
-         */
-        @jakarta.annotation.Nonnull
-        public static TaskViewsPostRequestBodyIcon createFromDiscriminatorValue(@jakarta.annotation.Nonnull final ParseNode parseNode) {
-            Objects.requireNonNull(parseNode);
-            final TaskViewsPostRequestBodyIcon result = new TaskViewsPostRequestBodyIcon();
-            if (parseNode.getStringValue() != null) {
-                result.setString(parseNode.getStringValue());
-            } else {
-                result.setTaskViewsPostRequestBodyIconMember1(new TaskViewsPostRequestBodyIconMember1());
-            }
-            return result;
-        }
-        /**
-         * The deserialization information for the current model
-         * @return a {@link Map<String, java.util.function.Consumer<ParseNode>>}
-         */
-        @jakarta.annotation.Nonnull
-        public Map<String, java.util.function.Consumer<ParseNode>> getFieldDeserializers() {
-            if (this.getTaskViewsPostRequestBodyIconMember1() != null) {
-                return ParseNodeHelper.mergeDeserializersForIntersectionWrapper(this.getTaskViewsPostRequestBodyIconMember1());
-            }
-            return new HashMap<String, java.util.function.Consumer<ParseNode>>();
-        }
-        /**
-         * Gets the string property value. Composed type representation for type {@link String}
-         * @return a {@link String}
-         */
-        @jakarta.annotation.Nullable
-        public String getString() {
-            return this.string;
-        }
-        /**
-         * Gets the taskViewsPostRequestBody_iconMember1 property value. Composed type representation for type {@link TaskViewsPostRequestBodyIconMember1}
-         * @return a {@link TaskViewsPostRequestBodyIconMember1}
-         */
-        @jakarta.annotation.Nullable
-        public TaskViewsPostRequestBodyIconMember1 getTaskViewsPostRequestBodyIconMember1() {
-            return this.taskViewsPostRequestBodyIconMember1;
-        }
-        /**
-         * Serializes information the current object
-         * @param writer Serialization writer to use to serialize this model
-         */
-        public void serialize(@jakarta.annotation.Nonnull final SerializationWriter writer) {
-            Objects.requireNonNull(writer);
-            if (this.getString() != null) {
-                writer.writeStringValue(null, this.getString());
-            } else {
-                writer.writeObjectValue(null, this.getTaskViewsPostRequestBodyIconMember1());
-            }
-        }
-        /**
-         * Sets the string property value. Composed type representation for type {@link String}
-         * @param value Value to set for the string property.
-         */
-        public void setString(@jakarta.annotation.Nullable final String value) {
-            this.string = value;
-        }
-        /**
-         * Sets the taskViewsPostRequestBody_iconMember1 property value. Composed type representation for type {@link TaskViewsPostRequestBodyIconMember1}
-         * @param value Value to set for the taskViewsPostRequestBody_iconMember1 property.
-         */
-        public void setTaskViewsPostRequestBodyIconMember1(@jakarta.annotation.Nullable final TaskViewsPostRequestBodyIconMember1 value) {
-            this.taskViewsPostRequestBodyIconMember1 = value;
-        }
     }
 }

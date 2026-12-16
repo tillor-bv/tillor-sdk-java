@@ -1,10 +1,8 @@
 package eu.tillor.sdk.generated.orgs.item.customers.item.ledgeropeningbalances;
 
 import com.microsoft.kiota.serialization.AdditionalDataHolder;
-import com.microsoft.kiota.serialization.ComposedTypeWrapper;
 import com.microsoft.kiota.serialization.Parsable;
 import com.microsoft.kiota.serialization.ParseNode;
-import com.microsoft.kiota.serialization.ParseNodeHelper;
 import com.microsoft.kiota.serialization.SerializationWriter;
 import java.time.LocalDate;
 import java.util.HashMap;
@@ -35,7 +33,7 @@ public class LedgerOpeningBalancesPostRequestBody implements AdditionalDataHolde
     /**
      * The note property
      */
-    private LedgerOpeningBalancesPostRequestBodyNote note;
+    private String note;
     /**
      * The reference property
      */
@@ -91,7 +89,7 @@ public class LedgerOpeningBalancesPostRequestBody implements AdditionalDataHolde
         deserializerMap.put("asOfDate", (n) -> { this.setAsOfDate(n.getLocalDateValue()); });
         deserializerMap.put("ledger", (n) -> { this.setLedger(n.getIntegerValue()); });
         deserializerMap.put("ledgerBalanceOverride", (n) -> { this.setLedgerBalanceOverride(n.getObjectValue(LedgerOpeningBalancesPostRequestBodyLedgerBalanceOverride::createFromDiscriminatorValue)); });
-        deserializerMap.put("note", (n) -> { this.setNote(n.getObjectValue(LedgerOpeningBalancesPostRequestBodyNote::createFromDiscriminatorValue)); });
+        deserializerMap.put("note", (n) -> { this.setNote(n.getStringValue()); });
         deserializerMap.put("reference", (n) -> { this.setReference(n.getStringValue()); });
         return deserializerMap;
     }
@@ -113,10 +111,10 @@ public class LedgerOpeningBalancesPostRequestBody implements AdditionalDataHolde
     }
     /**
      * Gets the note property value. The note property
-     * @return a {@link LedgerOpeningBalancesPostRequestBodyNote}
+     * @return a {@link String}
      */
     @jakarta.annotation.Nullable
-    public LedgerOpeningBalancesPostRequestBodyNote getNote() {
+    public String getNote() {
         return this.note;
     }
     /**
@@ -137,7 +135,7 @@ public class LedgerOpeningBalancesPostRequestBody implements AdditionalDataHolde
         writer.writeLocalDateValue("asOfDate", this.getAsOfDate());
         writer.writeIntegerValue("ledger", this.getLedger());
         writer.writeObjectValue("ledgerBalanceOverride", this.getLedgerBalanceOverride());
-        writer.writeObjectValue("note", this.getNote());
+        writer.writeStringValue("note", this.getNote());
         writer.writeStringValue("reference", this.getReference());
         writer.writeAdditionalData(eu.tillor.sdk.internal.Json.nodeValues(this.getAdditionalData()));
     }
@@ -180,7 +178,7 @@ public class LedgerOpeningBalancesPostRequestBody implements AdditionalDataHolde
      * Sets the note property value. The note property
      * @param value Value to set for the note property.
      */
-    public void setNote(@jakarta.annotation.Nullable final LedgerOpeningBalancesPostRequestBodyNote value) {
+    public void setNote(@jakarta.annotation.Nullable final String value) {
         this.note = value;
     }
     /**
@@ -189,88 +187,5 @@ public class LedgerOpeningBalancesPostRequestBody implements AdditionalDataHolde
      */
     public void setReference(@jakarta.annotation.Nullable final String value) {
         this.reference = value;
-    }
-    /**
-     * Composed type wrapper for classes {@link LedgerOpeningBalancesPostRequestBodyNoteMember1}, {@link String}
-     */
-    @jakarta.annotation.Generated("com.microsoft.kiota")
-    public static class LedgerOpeningBalancesPostRequestBodyNote implements ComposedTypeWrapper, Parsable {
-        /**
-         * Composed type representation for type {@link LedgerOpeningBalancesPostRequestBodyNoteMember1}
-         */
-        private LedgerOpeningBalancesPostRequestBodyNoteMember1 ledgerOpeningBalancesPostRequestBodyNoteMember1;
-        /**
-         * Composed type representation for type {@link String}
-         */
-        private String string;
-        /**
-         * Creates a new instance of the appropriate class based on discriminator value
-         * @param parseNode The parse node to use to read the discriminator value and create the object
-         * @return a {@link LedgerOpeningBalancesPostRequestBodyNote}
-         */
-        @jakarta.annotation.Nonnull
-        public static LedgerOpeningBalancesPostRequestBodyNote createFromDiscriminatorValue(@jakarta.annotation.Nonnull final ParseNode parseNode) {
-            Objects.requireNonNull(parseNode);
-            final LedgerOpeningBalancesPostRequestBodyNote result = new LedgerOpeningBalancesPostRequestBodyNote();
-            if (parseNode.getStringValue() != null) {
-                result.setString(parseNode.getStringValue());
-            } else {
-                result.setLedgerOpeningBalancesPostRequestBodyNoteMember1(new LedgerOpeningBalancesPostRequestBodyNoteMember1());
-            }
-            return result;
-        }
-        /**
-         * The deserialization information for the current model
-         * @return a {@link Map<String, java.util.function.Consumer<ParseNode>>}
-         */
-        @jakarta.annotation.Nonnull
-        public Map<String, java.util.function.Consumer<ParseNode>> getFieldDeserializers() {
-            if (this.getLedgerOpeningBalancesPostRequestBodyNoteMember1() != null) {
-                return ParseNodeHelper.mergeDeserializersForIntersectionWrapper(this.getLedgerOpeningBalancesPostRequestBodyNoteMember1());
-            }
-            return new HashMap<String, java.util.function.Consumer<ParseNode>>();
-        }
-        /**
-         * Gets the ledgerOpeningBalancesPostRequestBody_noteMember1 property value. Composed type representation for type {@link LedgerOpeningBalancesPostRequestBodyNoteMember1}
-         * @return a {@link LedgerOpeningBalancesPostRequestBodyNoteMember1}
-         */
-        @jakarta.annotation.Nullable
-        public LedgerOpeningBalancesPostRequestBodyNoteMember1 getLedgerOpeningBalancesPostRequestBodyNoteMember1() {
-            return this.ledgerOpeningBalancesPostRequestBodyNoteMember1;
-        }
-        /**
-         * Gets the string property value. Composed type representation for type {@link String}
-         * @return a {@link String}
-         */
-        @jakarta.annotation.Nullable
-        public String getString() {
-            return this.string;
-        }
-        /**
-         * Serializes information the current object
-         * @param writer Serialization writer to use to serialize this model
-         */
-        public void serialize(@jakarta.annotation.Nonnull final SerializationWriter writer) {
-            Objects.requireNonNull(writer);
-            if (this.getString() != null) {
-                writer.writeStringValue(null, this.getString());
-            } else {
-                writer.writeObjectValue(null, this.getLedgerOpeningBalancesPostRequestBodyNoteMember1());
-            }
-        }
-        /**
-         * Sets the ledgerOpeningBalancesPostRequestBody_noteMember1 property value. Composed type representation for type {@link LedgerOpeningBalancesPostRequestBodyNoteMember1}
-         * @param value Value to set for the ledgerOpeningBalancesPostRequestBody_noteMember1 property.
-         */
-        public void setLedgerOpeningBalancesPostRequestBodyNoteMember1(@jakarta.annotation.Nullable final LedgerOpeningBalancesPostRequestBodyNoteMember1 value) {
-            this.ledgerOpeningBalancesPostRequestBodyNoteMember1 = value;
-        }
-        /**
-         * Sets the string property value. Composed type representation for type {@link String}
-         * @param value Value to set for the string property.
-         */
-        public void setString(@jakarta.annotation.Nullable final String value) {
-            this.string = value;
-        }
     }
 }

@@ -1,10 +1,8 @@
 package eu.tillor.sdk.generated.orgs.item.terrains;
 
 import com.microsoft.kiota.serialization.AdditionalDataHolder;
-import com.microsoft.kiota.serialization.ComposedTypeWrapper;
 import com.microsoft.kiota.serialization.Parsable;
 import com.microsoft.kiota.serialization.ParseNode;
-import com.microsoft.kiota.serialization.ParseNodeHelper;
 import com.microsoft.kiota.serialization.SerializationWriter;
 import com.microsoft.kiota.serialization.UntypedNode;
 import java.time.OffsetDateTime;
@@ -361,81 +359,5 @@ public class TerrainsGetResponseItemsOccupation implements AdditionalDataHolder,
      */
     public void setUpdatedAt(@jakarta.annotation.Nullable final OffsetDateTime value) {
         this.updatedAt = value;
-    }
-    /**
-     * Composed type wrapper for classes {@link TerrainsGetResponseItemsOccupationRentPeriodMember1}, {@link TerrainsGetResponseItemsOccupationRentPeriodMember2}
-     */
-    @jakarta.annotation.Generated("com.microsoft.kiota")
-    public static class TerrainsGetResponseItemsOccupationRentPeriod implements ComposedTypeWrapper, Parsable {
-        /**
-         * Composed type representation for type {@link TerrainsGetResponseItemsOccupationRentPeriodMember1}
-         */
-        private TerrainsGetResponseItemsOccupationRentPeriodMember1 terrainsGetResponseItemsOccupationRentPeriodMember1;
-        /**
-         * Composed type representation for type {@link TerrainsGetResponseItemsOccupationRentPeriodMember2}
-         */
-        private TerrainsGetResponseItemsOccupationRentPeriodMember2 terrainsGetResponseItemsOccupationRentPeriodMember2;
-        /**
-         * Creates a new instance of the appropriate class based on discriminator value
-         * @param parseNode The parse node to use to read the discriminator value and create the object
-         * @return a {@link TerrainsGetResponseItemsOccupationRentPeriod}
-         */
-        @jakarta.annotation.Nonnull
-        public static TerrainsGetResponseItemsOccupationRentPeriod createFromDiscriminatorValue(@jakarta.annotation.Nonnull final ParseNode parseNode) {
-            Objects.requireNonNull(parseNode);
-            final TerrainsGetResponseItemsOccupationRentPeriod result = new TerrainsGetResponseItemsOccupationRentPeriod();
-            result.setTerrainsGetResponseItemsOccupationRentPeriodMember1(new TerrainsGetResponseItemsOccupationRentPeriodMember1());
-            result.setTerrainsGetResponseItemsOccupationRentPeriodMember2(new TerrainsGetResponseItemsOccupationRentPeriodMember2());
-            return result;
-        }
-        /**
-         * The deserialization information for the current model
-         * @return a {@link Map<String, java.util.function.Consumer<ParseNode>>}
-         */
-        @jakarta.annotation.Nonnull
-        public Map<String, java.util.function.Consumer<ParseNode>> getFieldDeserializers() {
-            if (this.getTerrainsGetResponseItemsOccupationRentPeriodMember1() != null || this.getTerrainsGetResponseItemsOccupationRentPeriodMember2() != null) {
-                return ParseNodeHelper.mergeDeserializersForIntersectionWrapper(this.getTerrainsGetResponseItemsOccupationRentPeriodMember1(), this.getTerrainsGetResponseItemsOccupationRentPeriodMember2());
-            }
-            return new HashMap<String, java.util.function.Consumer<ParseNode>>();
-        }
-        /**
-         * Gets the terrainsGetResponse_items_occupation_rentPeriodMember1 property value. Composed type representation for type {@link TerrainsGetResponseItemsOccupationRentPeriodMember1}
-         * @return a {@link TerrainsGetResponseItemsOccupationRentPeriodMember1}
-         */
-        @jakarta.annotation.Nullable
-        public TerrainsGetResponseItemsOccupationRentPeriodMember1 getTerrainsGetResponseItemsOccupationRentPeriodMember1() {
-            return this.terrainsGetResponseItemsOccupationRentPeriodMember1;
-        }
-        /**
-         * Gets the terrainsGetResponse_items_occupation_rentPeriodMember2 property value. Composed type representation for type {@link TerrainsGetResponseItemsOccupationRentPeriodMember2}
-         * @return a {@link TerrainsGetResponseItemsOccupationRentPeriodMember2}
-         */
-        @jakarta.annotation.Nullable
-        public TerrainsGetResponseItemsOccupationRentPeriodMember2 getTerrainsGetResponseItemsOccupationRentPeriodMember2() {
-            return this.terrainsGetResponseItemsOccupationRentPeriodMember2;
-        }
-        /**
-         * Serializes information the current object
-         * @param writer Serialization writer to use to serialize this model
-         */
-        public void serialize(@jakarta.annotation.Nonnull final SerializationWriter writer) {
-            Objects.requireNonNull(writer);
-            writer.writeObjectValue(null, this.getTerrainsGetResponseItemsOccupationRentPeriodMember1(), this.getTerrainsGetResponseItemsOccupationRentPeriodMember2());
-        }
-        /**
-         * Sets the terrainsGetResponse_items_occupation_rentPeriodMember1 property value. Composed type representation for type {@link TerrainsGetResponseItemsOccupationRentPeriodMember1}
-         * @param value Value to set for the terrainsGetResponse_items_occupation_rentPeriodMember1 property.
-         */
-        public void setTerrainsGetResponseItemsOccupationRentPeriodMember1(@jakarta.annotation.Nullable final TerrainsGetResponseItemsOccupationRentPeriodMember1 value) {
-            this.terrainsGetResponseItemsOccupationRentPeriodMember1 = value;
-        }
-        /**
-         * Sets the terrainsGetResponse_items_occupation_rentPeriodMember2 property value. Composed type representation for type {@link TerrainsGetResponseItemsOccupationRentPeriodMember2}
-         * @param value Value to set for the terrainsGetResponse_items_occupation_rentPeriodMember2 property.
-         */
-        public void setTerrainsGetResponseItemsOccupationRentPeriodMember2(@jakarta.annotation.Nullable final TerrainsGetResponseItemsOccupationRentPeriodMember2 value) {
-            this.terrainsGetResponseItemsOccupationRentPeriodMember2 = value;
-        }
     }
 }

@@ -27,7 +27,7 @@ public class WithRequestPatchRequestBody implements AdditionalDataHolder, Parsab
     /**
      * The message property
      */
-    private WithRequestPatchRequestBodyMessage message;
+    private String message;
     /**
      * The reminderAfterDays property
      */
@@ -81,7 +81,7 @@ public class WithRequestPatchRequestBody implements AdditionalDataHolder, Parsab
         final HashMap<String, java.util.function.Consumer<ParseNode>> deserializerMap = new HashMap<String, java.util.function.Consumer<ParseNode>>(6);
         deserializerMap.put("expiresAt", (n) -> { this.setExpiresAt(n.getOffsetDateTimeValue()); });
         deserializerMap.put("fields", (n) -> { this.setFields(n.getCollectionOfObjectValues(WithRequestPatchRequestBodyFields::createFromDiscriminatorValue)); });
-        deserializerMap.put("message", (n) -> { this.setMessage(n.getObjectValue(WithRequestPatchRequestBodyMessage::createFromDiscriminatorValue)); });
+        deserializerMap.put("message", (n) -> { this.setMessage(n.getStringValue()); });
         deserializerMap.put("reminderAfterDays", (n) -> { this.setReminderAfterDays(n.getIntegerValue()); });
         deserializerMap.put("signers", (n) -> { this.setSigners(n.getCollectionOfObjectValues(WithRequestPatchRequestBodySigners::createFromDiscriminatorValue)); });
         deserializerMap.put("title", (n) -> { this.setTitle(n.getStringValue()); });
@@ -97,10 +97,10 @@ public class WithRequestPatchRequestBody implements AdditionalDataHolder, Parsab
     }
     /**
      * Gets the message property value. The message property
-     * @return a {@link WithRequestPatchRequestBodyMessage}
+     * @return a {@link String}
      */
     @jakarta.annotation.Nullable
-    public WithRequestPatchRequestBodyMessage getMessage() {
+    public String getMessage() {
         return this.message;
     }
     /**
@@ -135,7 +135,7 @@ public class WithRequestPatchRequestBody implements AdditionalDataHolder, Parsab
         Objects.requireNonNull(writer);
         writer.writeOffsetDateTimeValue("expiresAt", this.getExpiresAt());
         writer.writeCollectionOfObjectValues("fields", this.getFields());
-        writer.writeObjectValue("message", this.getMessage());
+        writer.writeStringValue("message", this.getMessage());
         writer.writeIntegerValue("reminderAfterDays", this.getReminderAfterDays());
         writer.writeCollectionOfObjectValues("signers", this.getSigners());
         writer.writeStringValue("title", this.getTitle());
@@ -166,7 +166,7 @@ public class WithRequestPatchRequestBody implements AdditionalDataHolder, Parsab
      * Sets the message property value. The message property
      * @param value Value to set for the message property.
      */
-    public void setMessage(@jakarta.annotation.Nullable final WithRequestPatchRequestBodyMessage value) {
+    public void setMessage(@jakarta.annotation.Nullable final String value) {
         this.message = value;
     }
     /**
@@ -189,89 +189,6 @@ public class WithRequestPatchRequestBody implements AdditionalDataHolder, Parsab
      */
     public void setTitle(@jakarta.annotation.Nullable final String value) {
         this.title = value;
-    }
-    /**
-     * Composed type wrapper for classes {@link String}, {@link WithRequestPatchRequestBodyMessageMember1}
-     */
-    @jakarta.annotation.Generated("com.microsoft.kiota")
-    public static class WithRequestPatchRequestBodyMessage implements ComposedTypeWrapper, Parsable {
-        /**
-         * Composed type representation for type {@link String}
-         */
-        private String string;
-        /**
-         * Composed type representation for type {@link WithRequestPatchRequestBodyMessageMember1}
-         */
-        private WithRequestPatchRequestBodyMessageMember1 withRequestPatchRequestBodyMessageMember1;
-        /**
-         * Creates a new instance of the appropriate class based on discriminator value
-         * @param parseNode The parse node to use to read the discriminator value and create the object
-         * @return a {@link WithRequestPatchRequestBodyMessage}
-         */
-        @jakarta.annotation.Nonnull
-        public static WithRequestPatchRequestBodyMessage createFromDiscriminatorValue(@jakarta.annotation.Nonnull final ParseNode parseNode) {
-            Objects.requireNonNull(parseNode);
-            final WithRequestPatchRequestBodyMessage result = new WithRequestPatchRequestBodyMessage();
-            if (parseNode.getStringValue() != null) {
-                result.setString(parseNode.getStringValue());
-            } else {
-                result.setWithRequestPatchRequestBodyMessageMember1(new WithRequestPatchRequestBodyMessageMember1());
-            }
-            return result;
-        }
-        /**
-         * The deserialization information for the current model
-         * @return a {@link Map<String, java.util.function.Consumer<ParseNode>>}
-         */
-        @jakarta.annotation.Nonnull
-        public Map<String, java.util.function.Consumer<ParseNode>> getFieldDeserializers() {
-            if (this.getWithRequestPatchRequestBodyMessageMember1() != null) {
-                return ParseNodeHelper.mergeDeserializersForIntersectionWrapper(this.getWithRequestPatchRequestBodyMessageMember1());
-            }
-            return new HashMap<String, java.util.function.Consumer<ParseNode>>();
-        }
-        /**
-         * Gets the string property value. Composed type representation for type {@link String}
-         * @return a {@link String}
-         */
-        @jakarta.annotation.Nullable
-        public String getString() {
-            return this.string;
-        }
-        /**
-         * Gets the WithRequestPatchRequestBody_messageMember1 property value. Composed type representation for type {@link WithRequestPatchRequestBodyMessageMember1}
-         * @return a {@link WithRequestPatchRequestBodyMessageMember1}
-         */
-        @jakarta.annotation.Nullable
-        public WithRequestPatchRequestBodyMessageMember1 getWithRequestPatchRequestBodyMessageMember1() {
-            return this.withRequestPatchRequestBodyMessageMember1;
-        }
-        /**
-         * Serializes information the current object
-         * @param writer Serialization writer to use to serialize this model
-         */
-        public void serialize(@jakarta.annotation.Nonnull final SerializationWriter writer) {
-            Objects.requireNonNull(writer);
-            if (this.getString() != null) {
-                writer.writeStringValue(null, this.getString());
-            } else {
-                writer.writeObjectValue(null, this.getWithRequestPatchRequestBodyMessageMember1());
-            }
-        }
-        /**
-         * Sets the string property value. Composed type representation for type {@link String}
-         * @param value Value to set for the string property.
-         */
-        public void setString(@jakarta.annotation.Nullable final String value) {
-            this.string = value;
-        }
-        /**
-         * Sets the WithRequestPatchRequestBody_messageMember1 property value. Composed type representation for type {@link WithRequestPatchRequestBodyMessageMember1}
-         * @param value Value to set for the WithRequestPatchRequestBody_messageMember1 property.
-         */
-        public void setWithRequestPatchRequestBodyMessageMember1(@jakarta.annotation.Nullable final WithRequestPatchRequestBodyMessageMember1 value) {
-            this.withRequestPatchRequestBodyMessageMember1 = value;
-        }
     }
     /**
      * Composed type wrapper for classes {@link WithRequestPatchRequestBodySignersMember1}, {@link WithRequestPatchRequestBodySignersMember2}, {@link WithRequestPatchRequestBodySignersMember3}, {@link WithRequestPatchRequestBodySignersMember4}

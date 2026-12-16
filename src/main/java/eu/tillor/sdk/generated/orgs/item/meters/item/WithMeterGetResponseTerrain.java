@@ -321,7 +321,7 @@ public class WithMeterGetResponseTerrain implements AdditionalDataHolder, Parsab
         this.updatedAt = value;
     }
     /**
-     * Composed type wrapper for classes {@link WithMeterGetResponseTerrainGeoJsonMember1}, {@link WithMeterGetResponseTerrainGeoJsonMember2}, {@link WithMeterGetResponseTerrainGeoJsonMember3}, {@link WithMeterGetResponseTerrainGeoJsonMember4}
+     * Composed type wrapper for classes {@link WithMeterGetResponseTerrainGeoJsonMember1}, {@link WithMeterGetResponseTerrainGeoJsonMember2}, {@link WithMeterGetResponseTerrainGeoJsonMember3}, {@link WithMeterGetResponseTerrainGeoJsonMember4}, {@link WithMeterGetResponseTerrainGeoJsonMember5}, {@link WithMeterGetResponseTerrainGeoJsonMember6}, {@link WithMeterGetResponseTerrainGeoJsonMember7}, {@link WithMeterGetResponseTerrainGeoJsonMember8}, {@link WithMeterGetResponseTerrainGeoJsonMember9}
      */
     @jakarta.annotation.Generated("com.microsoft.kiota")
     public static class WithMeterGetResponseTerrainGeoJson implements ComposedTypeWrapper, Parsable {
@@ -342,6 +342,26 @@ public class WithMeterGetResponseTerrain implements AdditionalDataHolder, Parsab
          */
         private WithMeterGetResponseTerrainGeoJsonMember4 withMeterGetResponseTerrainGeoJsonMember4;
         /**
+         * Composed type representation for type {@link WithMeterGetResponseTerrainGeoJsonMember5}
+         */
+        private WithMeterGetResponseTerrainGeoJsonMember5 withMeterGetResponseTerrainGeoJsonMember5;
+        /**
+         * Composed type representation for type {@link WithMeterGetResponseTerrainGeoJsonMember6}
+         */
+        private WithMeterGetResponseTerrainGeoJsonMember6 withMeterGetResponseTerrainGeoJsonMember6;
+        /**
+         * Composed type representation for type {@link WithMeterGetResponseTerrainGeoJsonMember7}
+         */
+        private WithMeterGetResponseTerrainGeoJsonMember7 withMeterGetResponseTerrainGeoJsonMember7;
+        /**
+         * Composed type representation for type {@link WithMeterGetResponseTerrainGeoJsonMember8}
+         */
+        private WithMeterGetResponseTerrainGeoJsonMember8 withMeterGetResponseTerrainGeoJsonMember8;
+        /**
+         * Composed type representation for type {@link WithMeterGetResponseTerrainGeoJsonMember9}
+         */
+        private WithMeterGetResponseTerrainGeoJsonMember9 withMeterGetResponseTerrainGeoJsonMember9;
+        /**
          * Creates a new instance of the appropriate class based on discriminator value
          * @param parseNode The parse node to use to read the discriminator value and create the object
          * @return a {@link WithMeterGetResponseTerrainGeoJson}
@@ -354,6 +374,11 @@ public class WithMeterGetResponseTerrain implements AdditionalDataHolder, Parsab
             result.setWithMeterGetResponseTerrainGeoJsonMember2(new WithMeterGetResponseTerrainGeoJsonMember2());
             result.setWithMeterGetResponseTerrainGeoJsonMember3(new WithMeterGetResponseTerrainGeoJsonMember3());
             result.setWithMeterGetResponseTerrainGeoJsonMember4(new WithMeterGetResponseTerrainGeoJsonMember4());
+            result.setWithMeterGetResponseTerrainGeoJsonMember5(new WithMeterGetResponseTerrainGeoJsonMember5());
+            result.setWithMeterGetResponseTerrainGeoJsonMember6(new WithMeterGetResponseTerrainGeoJsonMember6());
+            result.setWithMeterGetResponseTerrainGeoJsonMember7(new WithMeterGetResponseTerrainGeoJsonMember7());
+            result.setWithMeterGetResponseTerrainGeoJsonMember8(new WithMeterGetResponseTerrainGeoJsonMember8());
+            result.setWithMeterGetResponseTerrainGeoJsonMember9(new WithMeterGetResponseTerrainGeoJsonMember9());
             return result;
         }
         /**
@@ -362,8 +387,8 @@ public class WithMeterGetResponseTerrain implements AdditionalDataHolder, Parsab
          */
         @jakarta.annotation.Nonnull
         public Map<String, java.util.function.Consumer<ParseNode>> getFieldDeserializers() {
-            if (this.getWithMeterGetResponseTerrainGeoJsonMember1() != null || this.getWithMeterGetResponseTerrainGeoJsonMember2() != null || this.getWithMeterGetResponseTerrainGeoJsonMember3() != null || this.getWithMeterGetResponseTerrainGeoJsonMember4() != null) {
-                return ParseNodeHelper.mergeDeserializersForIntersectionWrapper(this.getWithMeterGetResponseTerrainGeoJsonMember1(), this.getWithMeterGetResponseTerrainGeoJsonMember2(), this.getWithMeterGetResponseTerrainGeoJsonMember3(), this.getWithMeterGetResponseTerrainGeoJsonMember4());
+            if (this.getWithMeterGetResponseTerrainGeoJsonMember1() != null || this.getWithMeterGetResponseTerrainGeoJsonMember2() != null || this.getWithMeterGetResponseTerrainGeoJsonMember3() != null || this.getWithMeterGetResponseTerrainGeoJsonMember4() != null || this.getWithMeterGetResponseTerrainGeoJsonMember5() != null || this.getWithMeterGetResponseTerrainGeoJsonMember6() != null || this.getWithMeterGetResponseTerrainGeoJsonMember7() != null || this.getWithMeterGetResponseTerrainGeoJsonMember8() != null || this.getWithMeterGetResponseTerrainGeoJsonMember9() != null) {
+                return ParseNodeHelper.mergeDeserializersForIntersectionWrapper(this.getWithMeterGetResponseTerrainGeoJsonMember1(), this.getWithMeterGetResponseTerrainGeoJsonMember2(), this.getWithMeterGetResponseTerrainGeoJsonMember3(), this.getWithMeterGetResponseTerrainGeoJsonMember4(), this.getWithMeterGetResponseTerrainGeoJsonMember5(), this.getWithMeterGetResponseTerrainGeoJsonMember6(), this.getWithMeterGetResponseTerrainGeoJsonMember7(), this.getWithMeterGetResponseTerrainGeoJsonMember8(), this.getWithMeterGetResponseTerrainGeoJsonMember9());
             }
             return new HashMap<String, java.util.function.Consumer<ParseNode>>();
         }
@@ -400,12 +425,52 @@ public class WithMeterGetResponseTerrain implements AdditionalDataHolder, Parsab
             return this.withMeterGetResponseTerrainGeoJsonMember4;
         }
         /**
+         * Gets the WithMeterGetResponse_terrain_geoJsonMember5 property value. Composed type representation for type {@link WithMeterGetResponseTerrainGeoJsonMember5}
+         * @return a {@link WithMeterGetResponseTerrainGeoJsonMember5}
+         */
+        @jakarta.annotation.Nullable
+        public WithMeterGetResponseTerrainGeoJsonMember5 getWithMeterGetResponseTerrainGeoJsonMember5() {
+            return this.withMeterGetResponseTerrainGeoJsonMember5;
+        }
+        /**
+         * Gets the WithMeterGetResponse_terrain_geoJsonMember6 property value. Composed type representation for type {@link WithMeterGetResponseTerrainGeoJsonMember6}
+         * @return a {@link WithMeterGetResponseTerrainGeoJsonMember6}
+         */
+        @jakarta.annotation.Nullable
+        public WithMeterGetResponseTerrainGeoJsonMember6 getWithMeterGetResponseTerrainGeoJsonMember6() {
+            return this.withMeterGetResponseTerrainGeoJsonMember6;
+        }
+        /**
+         * Gets the WithMeterGetResponse_terrain_geoJsonMember7 property value. Composed type representation for type {@link WithMeterGetResponseTerrainGeoJsonMember7}
+         * @return a {@link WithMeterGetResponseTerrainGeoJsonMember7}
+         */
+        @jakarta.annotation.Nullable
+        public WithMeterGetResponseTerrainGeoJsonMember7 getWithMeterGetResponseTerrainGeoJsonMember7() {
+            return this.withMeterGetResponseTerrainGeoJsonMember7;
+        }
+        /**
+         * Gets the WithMeterGetResponse_terrain_geoJsonMember8 property value. Composed type representation for type {@link WithMeterGetResponseTerrainGeoJsonMember8}
+         * @return a {@link WithMeterGetResponseTerrainGeoJsonMember8}
+         */
+        @jakarta.annotation.Nullable
+        public WithMeterGetResponseTerrainGeoJsonMember8 getWithMeterGetResponseTerrainGeoJsonMember8() {
+            return this.withMeterGetResponseTerrainGeoJsonMember8;
+        }
+        /**
+         * Gets the WithMeterGetResponse_terrain_geoJsonMember9 property value. Composed type representation for type {@link WithMeterGetResponseTerrainGeoJsonMember9}
+         * @return a {@link WithMeterGetResponseTerrainGeoJsonMember9}
+         */
+        @jakarta.annotation.Nullable
+        public WithMeterGetResponseTerrainGeoJsonMember9 getWithMeterGetResponseTerrainGeoJsonMember9() {
+            return this.withMeterGetResponseTerrainGeoJsonMember9;
+        }
+        /**
          * Serializes information the current object
          * @param writer Serialization writer to use to serialize this model
          */
         public void serialize(@jakarta.annotation.Nonnull final SerializationWriter writer) {
             Objects.requireNonNull(writer);
-            writer.writeObjectValue(null, this.getWithMeterGetResponseTerrainGeoJsonMember1(), this.getWithMeterGetResponseTerrainGeoJsonMember2(), this.getWithMeterGetResponseTerrainGeoJsonMember3(), this.getWithMeterGetResponseTerrainGeoJsonMember4());
+            writer.writeObjectValue(null, this.getWithMeterGetResponseTerrainGeoJsonMember1(), this.getWithMeterGetResponseTerrainGeoJsonMember2(), this.getWithMeterGetResponseTerrainGeoJsonMember3(), this.getWithMeterGetResponseTerrainGeoJsonMember4(), this.getWithMeterGetResponseTerrainGeoJsonMember5(), this.getWithMeterGetResponseTerrainGeoJsonMember6(), this.getWithMeterGetResponseTerrainGeoJsonMember7(), this.getWithMeterGetResponseTerrainGeoJsonMember8(), this.getWithMeterGetResponseTerrainGeoJsonMember9());
         }
         /**
          * Sets the WithMeterGetResponse_terrain_geoJsonMember1 property value. Composed type representation for type {@link WithMeterGetResponseTerrainGeoJsonMember1}
@@ -434,6 +499,41 @@ public class WithMeterGetResponseTerrain implements AdditionalDataHolder, Parsab
          */
         public void setWithMeterGetResponseTerrainGeoJsonMember4(@jakarta.annotation.Nullable final WithMeterGetResponseTerrainGeoJsonMember4 value) {
             this.withMeterGetResponseTerrainGeoJsonMember4 = value;
+        }
+        /**
+         * Sets the WithMeterGetResponse_terrain_geoJsonMember5 property value. Composed type representation for type {@link WithMeterGetResponseTerrainGeoJsonMember5}
+         * @param value Value to set for the WithMeterGetResponse_terrain_geoJsonMember5 property.
+         */
+        public void setWithMeterGetResponseTerrainGeoJsonMember5(@jakarta.annotation.Nullable final WithMeterGetResponseTerrainGeoJsonMember5 value) {
+            this.withMeterGetResponseTerrainGeoJsonMember5 = value;
+        }
+        /**
+         * Sets the WithMeterGetResponse_terrain_geoJsonMember6 property value. Composed type representation for type {@link WithMeterGetResponseTerrainGeoJsonMember6}
+         * @param value Value to set for the WithMeterGetResponse_terrain_geoJsonMember6 property.
+         */
+        public void setWithMeterGetResponseTerrainGeoJsonMember6(@jakarta.annotation.Nullable final WithMeterGetResponseTerrainGeoJsonMember6 value) {
+            this.withMeterGetResponseTerrainGeoJsonMember6 = value;
+        }
+        /**
+         * Sets the WithMeterGetResponse_terrain_geoJsonMember7 property value. Composed type representation for type {@link WithMeterGetResponseTerrainGeoJsonMember7}
+         * @param value Value to set for the WithMeterGetResponse_terrain_geoJsonMember7 property.
+         */
+        public void setWithMeterGetResponseTerrainGeoJsonMember7(@jakarta.annotation.Nullable final WithMeterGetResponseTerrainGeoJsonMember7 value) {
+            this.withMeterGetResponseTerrainGeoJsonMember7 = value;
+        }
+        /**
+         * Sets the WithMeterGetResponse_terrain_geoJsonMember8 property value. Composed type representation for type {@link WithMeterGetResponseTerrainGeoJsonMember8}
+         * @param value Value to set for the WithMeterGetResponse_terrain_geoJsonMember8 property.
+         */
+        public void setWithMeterGetResponseTerrainGeoJsonMember8(@jakarta.annotation.Nullable final WithMeterGetResponseTerrainGeoJsonMember8 value) {
+            this.withMeterGetResponseTerrainGeoJsonMember8 = value;
+        }
+        /**
+         * Sets the WithMeterGetResponse_terrain_geoJsonMember9 property value. Composed type representation for type {@link WithMeterGetResponseTerrainGeoJsonMember9}
+         * @param value Value to set for the WithMeterGetResponse_terrain_geoJsonMember9 property.
+         */
+        public void setWithMeterGetResponseTerrainGeoJsonMember9(@jakarta.annotation.Nullable final WithMeterGetResponseTerrainGeoJsonMember9 value) {
+            this.withMeterGetResponseTerrainGeoJsonMember9 = value;
         }
     }
 }

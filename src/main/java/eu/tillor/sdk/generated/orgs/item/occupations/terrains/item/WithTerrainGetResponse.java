@@ -1,10 +1,8 @@
 package eu.tillor.sdk.generated.orgs.item.occupations.terrains.item;
 
 import com.microsoft.kiota.serialization.AdditionalDataHolder;
-import com.microsoft.kiota.serialization.ComposedTypeWrapper;
 import com.microsoft.kiota.serialization.Parsable;
 import com.microsoft.kiota.serialization.ParseNode;
-import com.microsoft.kiota.serialization.ParseNodeHelper;
 import com.microsoft.kiota.serialization.SerializationWriter;
 import com.microsoft.kiota.serialization.UntypedNode;
 import java.time.OffsetDateTime;
@@ -379,81 +377,5 @@ public class WithTerrainGetResponse implements AdditionalDataHolder, Parsable {
      */
     public void setUpdatedAt(@jakarta.annotation.Nullable final OffsetDateTime value) {
         this.updatedAt = value;
-    }
-    /**
-     * Composed type wrapper for classes {@link WithTerrainGetResponseRentPeriodMember1}, {@link WithTerrainGetResponseRentPeriodMember2}
-     */
-    @jakarta.annotation.Generated("com.microsoft.kiota")
-    public static class WithTerrainGetResponseRentPeriod implements ComposedTypeWrapper, Parsable {
-        /**
-         * Composed type representation for type {@link WithTerrainGetResponseRentPeriodMember1}
-         */
-        private WithTerrainGetResponseRentPeriodMember1 withTerrainGetResponseRentPeriodMember1;
-        /**
-         * Composed type representation for type {@link WithTerrainGetResponseRentPeriodMember2}
-         */
-        private WithTerrainGetResponseRentPeriodMember2 withTerrainGetResponseRentPeriodMember2;
-        /**
-         * Creates a new instance of the appropriate class based on discriminator value
-         * @param parseNode The parse node to use to read the discriminator value and create the object
-         * @return a {@link WithTerrainGetResponseRentPeriod}
-         */
-        @jakarta.annotation.Nonnull
-        public static WithTerrainGetResponseRentPeriod createFromDiscriminatorValue(@jakarta.annotation.Nonnull final ParseNode parseNode) {
-            Objects.requireNonNull(parseNode);
-            final WithTerrainGetResponseRentPeriod result = new WithTerrainGetResponseRentPeriod();
-            result.setWithTerrainGetResponseRentPeriodMember1(new WithTerrainGetResponseRentPeriodMember1());
-            result.setWithTerrainGetResponseRentPeriodMember2(new WithTerrainGetResponseRentPeriodMember2());
-            return result;
-        }
-        /**
-         * The deserialization information for the current model
-         * @return a {@link Map<String, java.util.function.Consumer<ParseNode>>}
-         */
-        @jakarta.annotation.Nonnull
-        public Map<String, java.util.function.Consumer<ParseNode>> getFieldDeserializers() {
-            if (this.getWithTerrainGetResponseRentPeriodMember1() != null || this.getWithTerrainGetResponseRentPeriodMember2() != null) {
-                return ParseNodeHelper.mergeDeserializersForIntersectionWrapper(this.getWithTerrainGetResponseRentPeriodMember1(), this.getWithTerrainGetResponseRentPeriodMember2());
-            }
-            return new HashMap<String, java.util.function.Consumer<ParseNode>>();
-        }
-        /**
-         * Gets the WithTerrainGetResponse_rentPeriodMember1 property value. Composed type representation for type {@link WithTerrainGetResponseRentPeriodMember1}
-         * @return a {@link WithTerrainGetResponseRentPeriodMember1}
-         */
-        @jakarta.annotation.Nullable
-        public WithTerrainGetResponseRentPeriodMember1 getWithTerrainGetResponseRentPeriodMember1() {
-            return this.withTerrainGetResponseRentPeriodMember1;
-        }
-        /**
-         * Gets the WithTerrainGetResponse_rentPeriodMember2 property value. Composed type representation for type {@link WithTerrainGetResponseRentPeriodMember2}
-         * @return a {@link WithTerrainGetResponseRentPeriodMember2}
-         */
-        @jakarta.annotation.Nullable
-        public WithTerrainGetResponseRentPeriodMember2 getWithTerrainGetResponseRentPeriodMember2() {
-            return this.withTerrainGetResponseRentPeriodMember2;
-        }
-        /**
-         * Serializes information the current object
-         * @param writer Serialization writer to use to serialize this model
-         */
-        public void serialize(@jakarta.annotation.Nonnull final SerializationWriter writer) {
-            Objects.requireNonNull(writer);
-            writer.writeObjectValue(null, this.getWithTerrainGetResponseRentPeriodMember1(), this.getWithTerrainGetResponseRentPeriodMember2());
-        }
-        /**
-         * Sets the WithTerrainGetResponse_rentPeriodMember1 property value. Composed type representation for type {@link WithTerrainGetResponseRentPeriodMember1}
-         * @param value Value to set for the WithTerrainGetResponse_rentPeriodMember1 property.
-         */
-        public void setWithTerrainGetResponseRentPeriodMember1(@jakarta.annotation.Nullable final WithTerrainGetResponseRentPeriodMember1 value) {
-            this.withTerrainGetResponseRentPeriodMember1 = value;
-        }
-        /**
-         * Sets the WithTerrainGetResponse_rentPeriodMember2 property value. Composed type representation for type {@link WithTerrainGetResponseRentPeriodMember2}
-         * @param value Value to set for the WithTerrainGetResponse_rentPeriodMember2 property.
-         */
-        public void setWithTerrainGetResponseRentPeriodMember2(@jakarta.annotation.Nullable final WithTerrainGetResponseRentPeriodMember2 value) {
-            this.withTerrainGetResponseRentPeriodMember2 = value;
-        }
     }
 }

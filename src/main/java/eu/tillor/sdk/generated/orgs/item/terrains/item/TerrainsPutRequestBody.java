@@ -38,7 +38,7 @@ public class TerrainsPutRequestBody implements AdditionalDataHolder, Parsable {
     /**
      * The terrainTypeId property
      */
-    private TerrainsPutRequestBodyTerrainTypeId terrainTypeId;
+    private String terrainTypeId;
     /**
      * Instantiates a new {@link TerrainsPutRequestBody} and sets the default values.
      */
@@ -99,7 +99,7 @@ public class TerrainsPutRequestBody implements AdditionalDataHolder, Parsable {
         deserializerMap.put("description", (n) -> { this.setDescription(n.getStringValue()); });
         deserializerMap.put("geoJson", (n) -> { this.setGeoJson(n.getObjectValue(TerrainsPutRequestBodyGeoJson::createFromDiscriminatorValue)); });
         deserializerMap.put("name", (n) -> { this.setName(n.getStringValue()); });
-        deserializerMap.put("terrainTypeId", (n) -> { this.setTerrainTypeId(n.getObjectValue(TerrainsPutRequestBodyTerrainTypeId::createFromDiscriminatorValue)); });
+        deserializerMap.put("terrainTypeId", (n) -> { this.setTerrainTypeId(n.getStringValue()); });
         return deserializerMap;
     }
     /**
@@ -120,10 +120,10 @@ public class TerrainsPutRequestBody implements AdditionalDataHolder, Parsable {
     }
     /**
      * Gets the terrainTypeId property value. The terrainTypeId property
-     * @return a {@link TerrainsPutRequestBodyTerrainTypeId}
+     * @return a {@link String}
      */
     @jakarta.annotation.Nullable
-    public TerrainsPutRequestBodyTerrainTypeId getTerrainTypeId() {
+    public String getTerrainTypeId() {
         return this.terrainTypeId;
     }
     /**
@@ -137,7 +137,7 @@ public class TerrainsPutRequestBody implements AdditionalDataHolder, Parsable {
         writer.writeStringValue("description", this.getDescription());
         writer.writeObjectValue("geoJson", this.getGeoJson());
         writer.writeStringValue("name", this.getName());
-        writer.writeObjectValue("terrainTypeId", this.getTerrainTypeId());
+        writer.writeStringValue("terrainTypeId", this.getTerrainTypeId());
         writer.writeAdditionalData(eu.tillor.sdk.internal.Json.nodeValues(this.getAdditionalData()));
     }
     /**
@@ -186,7 +186,7 @@ public class TerrainsPutRequestBody implements AdditionalDataHolder, Parsable {
      * Sets the terrainTypeId property value. The terrainTypeId property
      * @param value Value to set for the terrainTypeId property.
      */
-    public void setTerrainTypeId(@jakarta.annotation.Nullable final TerrainsPutRequestBodyTerrainTypeId value) {
+    public void setTerrainTypeId(@jakarta.annotation.Nullable final String value) {
         this.terrainTypeId = value;
     }
     /**
@@ -283,89 +283,6 @@ public class TerrainsPutRequestBody implements AdditionalDataHolder, Parsable {
          */
         public void setTerrainsPutRequestBodyGeoJsonMember3(@jakarta.annotation.Nullable final TerrainsPutRequestBodyGeoJsonMember3 value) {
             this.terrainsPutRequestBodyGeoJsonMember3 = value;
-        }
-    }
-    /**
-     * Composed type wrapper for classes {@link String}, {@link TerrainsPutRequestBodyTerrainTypeIdMember1}
-     */
-    @jakarta.annotation.Generated("com.microsoft.kiota")
-    public static class TerrainsPutRequestBodyTerrainTypeId implements ComposedTypeWrapper, Parsable {
-        /**
-         * Composed type representation for type {@link String}
-         */
-        private String string;
-        /**
-         * Composed type representation for type {@link TerrainsPutRequestBodyTerrainTypeIdMember1}
-         */
-        private TerrainsPutRequestBodyTerrainTypeIdMember1 terrainsPutRequestBodyTerrainTypeIdMember1;
-        /**
-         * Creates a new instance of the appropriate class based on discriminator value
-         * @param parseNode The parse node to use to read the discriminator value and create the object
-         * @return a {@link TerrainsPutRequestBodyTerrainTypeId}
-         */
-        @jakarta.annotation.Nonnull
-        public static TerrainsPutRequestBodyTerrainTypeId createFromDiscriminatorValue(@jakarta.annotation.Nonnull final ParseNode parseNode) {
-            Objects.requireNonNull(parseNode);
-            final TerrainsPutRequestBodyTerrainTypeId result = new TerrainsPutRequestBodyTerrainTypeId();
-            if (parseNode.getStringValue() != null) {
-                result.setString(parseNode.getStringValue());
-            } else {
-                result.setTerrainsPutRequestBodyTerrainTypeIdMember1(new TerrainsPutRequestBodyTerrainTypeIdMember1());
-            }
-            return result;
-        }
-        /**
-         * The deserialization information for the current model
-         * @return a {@link Map<String, java.util.function.Consumer<ParseNode>>}
-         */
-        @jakarta.annotation.Nonnull
-        public Map<String, java.util.function.Consumer<ParseNode>> getFieldDeserializers() {
-            if (this.getTerrainsPutRequestBodyTerrainTypeIdMember1() != null) {
-                return ParseNodeHelper.mergeDeserializersForIntersectionWrapper(this.getTerrainsPutRequestBodyTerrainTypeIdMember1());
-            }
-            return new HashMap<String, java.util.function.Consumer<ParseNode>>();
-        }
-        /**
-         * Gets the string property value. Composed type representation for type {@link String}
-         * @return a {@link String}
-         */
-        @jakarta.annotation.Nullable
-        public String getString() {
-            return this.string;
-        }
-        /**
-         * Gets the TerrainsPutRequestBody_terrainTypeIdMember1 property value. Composed type representation for type {@link TerrainsPutRequestBodyTerrainTypeIdMember1}
-         * @return a {@link TerrainsPutRequestBodyTerrainTypeIdMember1}
-         */
-        @jakarta.annotation.Nullable
-        public TerrainsPutRequestBodyTerrainTypeIdMember1 getTerrainsPutRequestBodyTerrainTypeIdMember1() {
-            return this.terrainsPutRequestBodyTerrainTypeIdMember1;
-        }
-        /**
-         * Serializes information the current object
-         * @param writer Serialization writer to use to serialize this model
-         */
-        public void serialize(@jakarta.annotation.Nonnull final SerializationWriter writer) {
-            Objects.requireNonNull(writer);
-            if (this.getString() != null) {
-                writer.writeStringValue(null, this.getString());
-            } else {
-                writer.writeObjectValue(null, this.getTerrainsPutRequestBodyTerrainTypeIdMember1());
-            }
-        }
-        /**
-         * Sets the string property value. Composed type representation for type {@link String}
-         * @param value Value to set for the string property.
-         */
-        public void setString(@jakarta.annotation.Nullable final String value) {
-            this.string = value;
-        }
-        /**
-         * Sets the TerrainsPutRequestBody_terrainTypeIdMember1 property value. Composed type representation for type {@link TerrainsPutRequestBodyTerrainTypeIdMember1}
-         * @param value Value to set for the TerrainsPutRequestBody_terrainTypeIdMember1 property.
-         */
-        public void setTerrainsPutRequestBodyTerrainTypeIdMember1(@jakarta.annotation.Nullable final TerrainsPutRequestBodyTerrainTypeIdMember1 value) {
-            this.terrainsPutRequestBodyTerrainTypeIdMember1 = value;
         }
     }
 }
