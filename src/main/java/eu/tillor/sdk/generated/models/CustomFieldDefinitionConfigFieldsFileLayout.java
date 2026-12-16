@@ -51,7 +51,7 @@ public class CustomFieldDefinitionConfigFieldsFileLayout implements AdditionalDa
      */
     @jakarta.annotation.Nonnull
     public Map<String, Object> getAdditionalData() {
-        return this.additionalData;
+        return eu.tillor.sdk.internal.Json.nativeValues(this.additionalData);
     }
     /**
      * Gets the anchor property value. The anchor property
@@ -108,7 +108,7 @@ public class CustomFieldDefinitionConfigFieldsFileLayout implements AdditionalDa
         writer.writeEnumValue("position", this.getPosition());
         writer.writeDoubleValue("span", this.getSpan());
         writer.writeEnumValue("width", this.getWidth());
-        writer.writeAdditionalData(this.getAdditionalData());
+        writer.writeAdditionalData(eu.tillor.sdk.internal.Json.nodeValues(this.getAdditionalData()));
     }
     /**
      * Sets the AdditionalData property value. Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.

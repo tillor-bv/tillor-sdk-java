@@ -89,7 +89,7 @@ public class PreviewBundleLines implements AdditionalDataHolder, Parsable {
      */
     @jakarta.annotation.Nonnull
     public Map<String, Object> getAdditionalData() {
-        return this.additionalData;
+        return eu.tillor.sdk.internal.Json.nativeValues(this.additionalData);
     }
     /**
      * Gets the amountPerUnit property value. The amountPerUnit property
@@ -208,7 +208,7 @@ public class PreviewBundleLines implements AdditionalDataHolder, Parsable {
         writer.writeDoubleValue("quantity", this.getQuantity());
         writer.writeEnumValue("style", this.getStyle());
         writer.writeDoubleValue("taxPercentage", this.getTaxPercentage());
-        writer.writeAdditionalData(this.getAdditionalData());
+        writer.writeAdditionalData(eu.tillor.sdk.internal.Json.nodeValues(this.getAdditionalData()));
     }
     /**
      * Sets the actions property value. The actions property

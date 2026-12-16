@@ -14,13 +14,669 @@ public final class InvoicesResource {
         this.ctx = ctx;
     }
 
-    /**
-     * List Invoices
-     *
-     * Lists all invoices in the system with pagination support.
-     */
-    public eu.tillor.sdk.Page<eu.tillor.sdk.generated.orgs.item.invoices.InvoicesGetResponseItems> page(Consumer<eu.tillor.sdk.generated.orgs.item.invoices.InvoicesRequestBuilder.GetQueryParameters> options, RequestOptions request) {
-        return ctx.page(Ops.O246, new String[] {}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.invoices.InvoicesRequestBuilder(p, a), (b, c, page) -> b.get(rc -> { c.accept(rc); if (options != null) options.accept(rc.queryParameters); if (page != null) rc.queryParameters.page = page; }), r -> r.getItems(), r -> r.getMeta(), request);
+    /** Query parameters of {@code invoices.list}. Unset fields are not sent. */
+    public static final class ListQuery implements eu.tillor.sdk.internal.TillorQuery {
+        /**
+         * Accepts: integer.
+         */
+        public Integer page;
+        /**
+         * Accepts: integer.
+         */
+        public Integer limit;
+        /**
+         * Accepts: "id" | "displayId" | "status" | "type" | "paymentStatus" | "invoiceDate" | "dueDate" | "paidDate" | "amountSubtotal" | "amountTax" | "amountPaid" | "amountTotal" | "amountOutstanding" | "note" | "internalNote" | "currency" | "createdAt" | "updatedAt" | "customerId" | "structuredCommunication" | "originalDisplayId" | "reversedFromInvoiceId" | "bookedById" | "mandateId" | "mandateCollectionScheduledAt" | "excludeFromAutomatedReminders" | "excludeFromAutomatedRemindersUntil" | "peppolProvider" | "peppolDocumentId" | "peppolUblFolder" | "peppolUblKey".
+         * The values are in {@link SortBy}.
+         */
+        public SortBy sortBy;
+        /**
+         * Accepts: "asc" | "desc".
+         * The values are in {@link SortDir}.
+         */
+        public SortDir sortDir;
+        /**
+         * Accepts: ("customer" | "items" | "payments" | "paymentGroups" | "reversedFromInvoice" | "reversalInvoices" | "bookedBy" | "mandate" | "eventLogs" | "auditLogs" | "notificationDeliveries" | "comments" | "tasks" | "meterConsumptionBatches" | "printQueueJobs" | "reservations" | "reservationGroups" | "paymentInfo")[].
+         * The values are in {@link Include}.
+         */
+        public java.util.List<Include> include;
+        /**
+         * Accepts: string | string[] | null.
+         * Build it with {@link eu.tillor.sdk.Filter}.
+         */
+        public eu.tillor.sdk.Filter originalDisplayId;
+        /**
+         * Accepts: string | string[] | null.
+         * Build it with {@link eu.tillor.sdk.Filter}.
+         */
+        public eu.tillor.sdk.Filter reversedFromInvoiceId;
+        /**
+         * Accepts: string | string[] | null.
+         * Build it with {@link eu.tillor.sdk.Filter}.
+         */
+        public eu.tillor.sdk.Filter bookedById;
+        /**
+         * Accepts: string | string[] | null.
+         * Build it with {@link eu.tillor.sdk.Filter}.
+         */
+        public eu.tillor.sdk.Filter mandateId;
+        /**
+         * Accepts: string | string[] | null.
+         * Build it with {@link eu.tillor.sdk.Filter}.
+         */
+        public eu.tillor.sdk.Filter peppolDocumentId;
+        /**
+         * Accepts: "DRAFT" | "BOOKED" | ("DRAFT" | "BOOKED")[] | {in, notIn}.
+         * Build it with {@link eu.tillor.sdk.Filter}; the values are in {@link Status}.
+         */
+        public eu.tillor.sdk.Filter status;
+        /**
+         * Accepts: "INVOICE" | "CREDIT_NOTE" | ("INVOICE" | "CREDIT_NOTE")[] | {in, notIn}.
+         * Build it with {@link eu.tillor.sdk.Filter}; the values are in {@link Type}.
+         */
+        public eu.tillor.sdk.Filter type;
+        /**
+         * Accepts: "UNPAID" | "PARTIALLY_PAID" | "PENDING" | "PAID" | ("UNPAID" | "PARTIALLY_PAID" | "PENDING" | "PAID")[] | {in, notIn}.
+         * Build it with {@link eu.tillor.sdk.Filter}; the values are in {@link PaymentStatus}.
+         */
+        public eu.tillor.sdk.Filter paymentStatus;
+        /**
+         * Accepts: "SCRADA" | "RECOMMAND" | ("SCRADA" | "RECOMMAND")[] | {in, notIn}.
+         * Build it with {@link eu.tillor.sdk.Filter}; the values are in {@link PeppolProvider}.
+         */
+        public eu.tillor.sdk.Filter peppolProvider;
+        /**
+         * Accepts: boolean.
+         */
+        public Boolean excludeFromAutomatedReminders;
+        /**
+         * Accepts: number | {or} | {min, max, eq}.
+         * Build it with {@link eu.tillor.sdk.Filter}.
+         */
+        public eu.tillor.sdk.Filter amountSubtotal;
+        /**
+         * Accepts: number | {or} | {min, max, eq}.
+         * Build it with {@link eu.tillor.sdk.Filter}.
+         */
+        public eu.tillor.sdk.Filter amountTax;
+        /**
+         * Accepts: number | {or} | {min, max, eq}.
+         * Build it with {@link eu.tillor.sdk.Filter}.
+         */
+        public eu.tillor.sdk.Filter amountPaid;
+        /**
+         * Accepts: number | {or} | {min, max, eq}.
+         * Build it with {@link eu.tillor.sdk.Filter}.
+         */
+        public eu.tillor.sdk.Filter amountTotal;
+        /**
+         * Accepts: number | {or} | {min, max, eq}.
+         * Build it with {@link eu.tillor.sdk.Filter}.
+         */
+        public eu.tillor.sdk.Filter amountOutstanding;
+        /**
+         * Accepts: {from, to} | null.
+         * Build it with {@link eu.tillor.sdk.Filter}.
+         */
+        public eu.tillor.sdk.Filter invoiceDate;
+        /**
+         * Accepts: {from, to} | null.
+         * Build it with {@link eu.tillor.sdk.Filter}.
+         */
+        public eu.tillor.sdk.Filter dueDate;
+        /**
+         * Accepts: {from, to} | null.
+         * Build it with {@link eu.tillor.sdk.Filter}.
+         */
+        public eu.tillor.sdk.Filter paidDate;
+        /**
+         * Accepts: {from, to} | null.
+         * Build it with {@link eu.tillor.sdk.Filter}.
+         */
+        public eu.tillor.sdk.Filter createdAt;
+        /**
+         * Accepts: {from, to} | null.
+         * Build it with {@link eu.tillor.sdk.Filter}.
+         */
+        public eu.tillor.sdk.Filter updatedAt;
+        /**
+         * Accepts: {from, to} | null.
+         * Build it with {@link eu.tillor.sdk.Filter}.
+         */
+        public eu.tillor.sdk.Filter mandateCollectionScheduledAt;
+        /**
+         * Accepts: {from, to} | null.
+         * Build it with {@link eu.tillor.sdk.Filter}.
+         */
+        public eu.tillor.sdk.Filter excludeFromAutomatedRemindersUntil;
+        /**
+         * Accepts: string | string[] | {in, contains, startsWith, endsWith, mode}.
+         * Build it with {@link eu.tillor.sdk.Filter}.
+         */
+        public eu.tillor.sdk.Filter displayId;
+        /**
+         * Accepts: string | string[] | {in, contains, startsWith, endsWith, mode}.
+         * Build it with {@link eu.tillor.sdk.Filter}.
+         */
+        public eu.tillor.sdk.Filter note;
+        /**
+         * Accepts: string | string[] | {in, contains, startsWith, endsWith, mode}.
+         * Build it with {@link eu.tillor.sdk.Filter}.
+         */
+        public eu.tillor.sdk.Filter internalNote;
+        /**
+         * Accepts: string | string[] | {in, contains, startsWith, endsWith, mode}.
+         * Build it with {@link eu.tillor.sdk.Filter}.
+         */
+        public eu.tillor.sdk.Filter currency;
+        /**
+         * Accepts: string | string[] | {in, contains, startsWith, endsWith, mode}.
+         * Build it with {@link eu.tillor.sdk.Filter}.
+         */
+        public eu.tillor.sdk.Filter customerId;
+        /**
+         * Accepts: string | string[] | {in, contains, startsWith, endsWith, mode}.
+         * Build it with {@link eu.tillor.sdk.Filter}.
+         */
+        public eu.tillor.sdk.Filter structuredCommunication;
+        /**
+         * Accepts: string | string[] | {in, contains, startsWith, endsWith, mode}.
+         * Build it with {@link eu.tillor.sdk.Filter}.
+         */
+        public eu.tillor.sdk.Filter peppolUblFolder;
+        /**
+         * Accepts: string | string[] | {in, contains, startsWith, endsWith, mode}.
+         * Build it with {@link eu.tillor.sdk.Filter}.
+         */
+        public eu.tillor.sdk.Filter peppolUblKey;
+        /**
+         * Accepts: boolean.
+         */
+        public Boolean hasItems;
+        /**
+         * Accepts: boolean.
+         */
+        public Boolean hasNoItems;
+        /**
+         * Accepts: boolean.
+         */
+        public Boolean hasPayments;
+        /**
+         * Accepts: boolean.
+         */
+        public Boolean hasNoPayments;
+        /**
+         * Accepts: boolean.
+         */
+        public Boolean hasPaymentGroups;
+        /**
+         * Accepts: boolean.
+         */
+        public Boolean hasNoPaymentGroups;
+        /**
+         * Accepts: boolean.
+         */
+        public Boolean hasReversalInvoices;
+        /**
+         * Accepts: boolean.
+         */
+        public Boolean hasNoReversalInvoices;
+        /**
+         * Accepts: boolean.
+         */
+        public Boolean hasEventLogs;
+        /**
+         * Accepts: boolean.
+         */
+        public Boolean hasNoEventLogs;
+        /**
+         * Accepts: boolean.
+         */
+        public Boolean hasAuditLogs;
+        /**
+         * Accepts: boolean.
+         */
+        public Boolean hasNoAuditLogs;
+        /**
+         * Accepts: boolean.
+         */
+        public Boolean hasNotificationDeliveries;
+        /**
+         * Accepts: boolean.
+         */
+        public Boolean hasNoNotificationDeliveries;
+        /**
+         * Accepts: boolean.
+         */
+        public Boolean hasComments;
+        /**
+         * Accepts: boolean.
+         */
+        public Boolean hasNoComments;
+        /**
+         * Accepts: boolean.
+         */
+        public Boolean hasTasks;
+        /**
+         * Accepts: boolean.
+         */
+        public Boolean hasNoTasks;
+        /**
+         * Accepts: boolean.
+         */
+        public Boolean hasMeterConsumptionBatches;
+        /**
+         * Accepts: boolean.
+         */
+        public Boolean hasNoMeterConsumptionBatches;
+        /**
+         * Accepts: boolean.
+         */
+        public Boolean hasPrintQueueJobs;
+        /**
+         * Accepts: boolean.
+         */
+        public Boolean hasNoPrintQueueJobs;
+        /**
+         * Accepts: boolean.
+         */
+        public Boolean hasReservations;
+        /**
+         * Accepts: boolean.
+         */
+        public Boolean hasNoReservations;
+        /**
+         * Accepts: boolean.
+         */
+        public Boolean hasReservationGroups;
+        /**
+         * Accepts: boolean.
+         */
+        public Boolean hasNoReservationGroups;
+        /**
+         * Accepts: string | string[] | {in, contains, startsWith, endsWith, mode}.
+         * Build it with {@link eu.tillor.sdk.Filter}.
+         */
+        public eu.tillor.sdk.Filter itemId;
+        /**
+         * Accepts: string | string[] | {in, contains, startsWith, endsWith, mode}.
+         * Build it with {@link eu.tillor.sdk.Filter}.
+         */
+        public eu.tillor.sdk.Filter paymentId;
+        /**
+         * Accepts: string | string[] | {in, contains, startsWith, endsWith, mode}.
+         * Build it with {@link eu.tillor.sdk.Filter}.
+         */
+        public eu.tillor.sdk.Filter paymentGroupId;
+        /**
+         * Accepts: string | string[] | {in, contains, startsWith, endsWith, mode}.
+         * Build it with {@link eu.tillor.sdk.Filter}.
+         */
+        public eu.tillor.sdk.Filter reversalInvoiceId;
+        /**
+         * Accepts: string | string[] | {in, contains, startsWith, endsWith, mode}.
+         * Build it with {@link eu.tillor.sdk.Filter}.
+         */
+        public eu.tillor.sdk.Filter eventLogId;
+        /**
+         * Accepts: string | string[] | {in, contains, startsWith, endsWith, mode}.
+         * Build it with {@link eu.tillor.sdk.Filter}.
+         */
+        public eu.tillor.sdk.Filter auditLogId;
+        /**
+         * Accepts: string | string[] | {in, contains, startsWith, endsWith, mode}.
+         * Build it with {@link eu.tillor.sdk.Filter}.
+         */
+        public eu.tillor.sdk.Filter notificationDeliveryId;
+        /**
+         * Accepts: string | string[] | {in, contains, startsWith, endsWith, mode}.
+         * Build it with {@link eu.tillor.sdk.Filter}.
+         */
+        public eu.tillor.sdk.Filter commentId;
+        /**
+         * Accepts: string | string[] | {in, contains, startsWith, endsWith, mode}.
+         * Build it with {@link eu.tillor.sdk.Filter}.
+         */
+        public eu.tillor.sdk.Filter taskId;
+        /**
+         * Accepts: string | string[] | {in, contains, startsWith, endsWith, mode}.
+         * Build it with {@link eu.tillor.sdk.Filter}.
+         */
+        public eu.tillor.sdk.Filter meterConsumptionBatchId;
+        /**
+         * Accepts: string | string[] | {in, contains, startsWith, endsWith, mode}.
+         * Build it with {@link eu.tillor.sdk.Filter}.
+         */
+        public eu.tillor.sdk.Filter printQueueJobId;
+        /**
+         * Accepts: string | string[] | {in, contains, startsWith, endsWith, mode}.
+         * Build it with {@link eu.tillor.sdk.Filter}.
+         */
+        public eu.tillor.sdk.Filter reservationId;
+        /**
+         * Accepts: string | string[] | {in, contains, startsWith, endsWith, mode}.
+         * Build it with {@link eu.tillor.sdk.Filter}.
+         */
+        public eu.tillor.sdk.Filter reservationGroupId;
+        /**
+         * Accepts: boolean.
+         */
+        public Boolean hasReversedFromInvoice;
+        /**
+         * Accepts: boolean.
+         */
+        public Boolean hasNoReversedFromInvoice;
+        /**
+         * Accepts: boolean.
+         */
+        public Boolean hasBookedBy;
+        /**
+         * Accepts: boolean.
+         */
+        public Boolean hasNoBookedBy;
+        /**
+         * Accepts: boolean.
+         */
+        public Boolean hasMandate;
+        /**
+         * Accepts: boolean.
+         */
+        public Boolean hasNoMandate;
+        /**
+         * Accepts: string.
+         */
+        public String search;
+        /**
+         * Accepts: ("STANDARD" | "WORKER_RENTAL_CARAVAN" | "WORKER_TOWING_CARAVAN")[] | "STANDARD" | "WORKER_RENTAL_CARAVAN" | "WORKER_TOWING_CARAVAN".
+         * The values are in {@link CustomerType}.
+         */
+        public java.util.List<CustomerType> customerType;
+        /**
+         * Accepts: string | string[].
+         */
+        public java.util.List<String> productId;
+        /**
+         * Accepts: boolean.
+         */
+        public Boolean hasOutstandingBalance;
+        /**
+         * Accepts: integer.
+         */
+        public Integer lastReminderMinDaysAgo;
+
+        /** Values the API accepts for {@code sortBy}. */
+        public enum SortBy implements com.microsoft.kiota.serialization.ValuedEnum {
+            Id("id"),
+            DisplayId("displayId"),
+            Status("status"),
+            Type("type"),
+            PaymentStatus("paymentStatus"),
+            InvoiceDate("invoiceDate"),
+            DueDate("dueDate"),
+            PaidDate("paidDate"),
+            AmountSubtotal("amountSubtotal"),
+            AmountTax("amountTax"),
+            AmountPaid("amountPaid"),
+            AmountTotal("amountTotal"),
+            AmountOutstanding("amountOutstanding"),
+            Note("note"),
+            InternalNote("internalNote"),
+            Currency("currency"),
+            CreatedAt("createdAt"),
+            UpdatedAt("updatedAt"),
+            CustomerId("customerId"),
+            StructuredCommunication("structuredCommunication"),
+            OriginalDisplayId("originalDisplayId"),
+            ReversedFromInvoiceId("reversedFromInvoiceId"),
+            BookedById("bookedById"),
+            MandateId("mandateId"),
+            MandateCollectionScheduledAt("mandateCollectionScheduledAt"),
+            ExcludeFromAutomatedReminders("excludeFromAutomatedReminders"),
+            ExcludeFromAutomatedRemindersUntil("excludeFromAutomatedRemindersUntil"),
+            PeppolProvider("peppolProvider"),
+            PeppolDocumentId("peppolDocumentId"),
+            PeppolUblFolder("peppolUblFolder"),
+            PeppolUblKey("peppolUblKey");
+
+            private final String value;
+
+            SortBy(String value) {
+                this.value = value;
+            }
+
+            @Override
+            public String getValue() {
+                return value;
+            }
+        }
+
+        /** Values the API accepts for {@code sortDir}. */
+        public enum SortDir implements com.microsoft.kiota.serialization.ValuedEnum {
+            Asc("asc"),
+            Desc("desc");
+
+            private final String value;
+
+            SortDir(String value) {
+                this.value = value;
+            }
+
+            @Override
+            public String getValue() {
+                return value;
+            }
+        }
+
+        /** Values the API accepts for {@code include}. */
+        public enum Include implements com.microsoft.kiota.serialization.ValuedEnum {
+            Customer("customer"),
+            Items("items"),
+            Payments("payments"),
+            PaymentGroups("paymentGroups"),
+            ReversedFromInvoice("reversedFromInvoice"),
+            ReversalInvoices("reversalInvoices"),
+            BookedBy("bookedBy"),
+            Mandate("mandate"),
+            EventLogs("eventLogs"),
+            AuditLogs("auditLogs"),
+            NotificationDeliveries("notificationDeliveries"),
+            Comments("comments"),
+            Tasks("tasks"),
+            MeterConsumptionBatches("meterConsumptionBatches"),
+            PrintQueueJobs("printQueueJobs"),
+            Reservations("reservations"),
+            ReservationGroups("reservationGroups"),
+            PaymentInfo("paymentInfo");
+
+            private final String value;
+
+            Include(String value) {
+                this.value = value;
+            }
+
+            @Override
+            public String getValue() {
+                return value;
+            }
+        }
+
+        /** Values the API accepts for {@code status}. */
+        public enum Status implements com.microsoft.kiota.serialization.ValuedEnum {
+            DRAFT("DRAFT"),
+            BOOKED("BOOKED");
+
+            private final String value;
+
+            Status(String value) {
+                this.value = value;
+            }
+
+            @Override
+            public String getValue() {
+                return value;
+            }
+        }
+
+        /** Values the API accepts for {@code type}. */
+        public enum Type implements com.microsoft.kiota.serialization.ValuedEnum {
+            INVOICE("INVOICE"),
+            CREDIT_NOTE("CREDIT_NOTE");
+
+            private final String value;
+
+            Type(String value) {
+                this.value = value;
+            }
+
+            @Override
+            public String getValue() {
+                return value;
+            }
+        }
+
+        /** Values the API accepts for {@code paymentStatus}. */
+        public enum PaymentStatus implements com.microsoft.kiota.serialization.ValuedEnum {
+            UNPAID("UNPAID"),
+            PARTIALLY_PAID("PARTIALLY_PAID"),
+            PENDING("PENDING"),
+            PAID("PAID");
+
+            private final String value;
+
+            PaymentStatus(String value) {
+                this.value = value;
+            }
+
+            @Override
+            public String getValue() {
+                return value;
+            }
+        }
+
+        /** Values the API accepts for {@code peppolProvider}. */
+        public enum PeppolProvider implements com.microsoft.kiota.serialization.ValuedEnum {
+            SCRADA("SCRADA"),
+            RECOMMAND("RECOMMAND");
+
+            private final String value;
+
+            PeppolProvider(String value) {
+                this.value = value;
+            }
+
+            @Override
+            public String getValue() {
+                return value;
+            }
+        }
+
+        /** Values the API accepts for {@code customerType}. */
+        public enum CustomerType implements com.microsoft.kiota.serialization.ValuedEnum {
+            STANDARD("STANDARD"),
+            WORKER_RENTAL_CARAVAN("WORKER_RENTAL_CARAVAN"),
+            WORKER_TOWING_CARAVAN("WORKER_TOWING_CARAVAN");
+
+            private final String value;
+
+            CustomerType(String value) {
+                this.value = value;
+            }
+
+            @Override
+            public String getValue() {
+                return value;
+            }
+        }
+
+        @Override
+        public java.util.LinkedHashMap<String, Object> toQueryMap() {
+            java.util.LinkedHashMap<String, Object> query = new java.util.LinkedHashMap<>();
+            query.put("page", page);
+            query.put("limit", limit);
+            query.put("sortBy", sortBy);
+            query.put("sortDir", sortDir);
+            query.put("include", include);
+            query.put("originalDisplayId", originalDisplayId);
+            query.put("reversedFromInvoiceId", reversedFromInvoiceId);
+            query.put("bookedById", bookedById);
+            query.put("mandateId", mandateId);
+            query.put("peppolDocumentId", peppolDocumentId);
+            query.put("status", status);
+            query.put("type", type);
+            query.put("paymentStatus", paymentStatus);
+            query.put("peppolProvider", peppolProvider);
+            query.put("excludeFromAutomatedReminders", excludeFromAutomatedReminders);
+            query.put("amountSubtotal", amountSubtotal);
+            query.put("amountTax", amountTax);
+            query.put("amountPaid", amountPaid);
+            query.put("amountTotal", amountTotal);
+            query.put("amountOutstanding", amountOutstanding);
+            query.put("invoiceDate", invoiceDate);
+            query.put("dueDate", dueDate);
+            query.put("paidDate", paidDate);
+            query.put("createdAt", createdAt);
+            query.put("updatedAt", updatedAt);
+            query.put("mandateCollectionScheduledAt", mandateCollectionScheduledAt);
+            query.put("excludeFromAutomatedRemindersUntil", excludeFromAutomatedRemindersUntil);
+            query.put("displayId", displayId);
+            query.put("note", note);
+            query.put("internalNote", internalNote);
+            query.put("currency", currency);
+            query.put("customerId", customerId);
+            query.put("structuredCommunication", structuredCommunication);
+            query.put("peppolUblFolder", peppolUblFolder);
+            query.put("peppolUblKey", peppolUblKey);
+            query.put("hasItems", hasItems);
+            query.put("hasNoItems", hasNoItems);
+            query.put("hasPayments", hasPayments);
+            query.put("hasNoPayments", hasNoPayments);
+            query.put("hasPaymentGroups", hasPaymentGroups);
+            query.put("hasNoPaymentGroups", hasNoPaymentGroups);
+            query.put("hasReversalInvoices", hasReversalInvoices);
+            query.put("hasNoReversalInvoices", hasNoReversalInvoices);
+            query.put("hasEventLogs", hasEventLogs);
+            query.put("hasNoEventLogs", hasNoEventLogs);
+            query.put("hasAuditLogs", hasAuditLogs);
+            query.put("hasNoAuditLogs", hasNoAuditLogs);
+            query.put("hasNotificationDeliveries", hasNotificationDeliveries);
+            query.put("hasNoNotificationDeliveries", hasNoNotificationDeliveries);
+            query.put("hasComments", hasComments);
+            query.put("hasNoComments", hasNoComments);
+            query.put("hasTasks", hasTasks);
+            query.put("hasNoTasks", hasNoTasks);
+            query.put("hasMeterConsumptionBatches", hasMeterConsumptionBatches);
+            query.put("hasNoMeterConsumptionBatches", hasNoMeterConsumptionBatches);
+            query.put("hasPrintQueueJobs", hasPrintQueueJobs);
+            query.put("hasNoPrintQueueJobs", hasNoPrintQueueJobs);
+            query.put("hasReservations", hasReservations);
+            query.put("hasNoReservations", hasNoReservations);
+            query.put("hasReservationGroups", hasReservationGroups);
+            query.put("hasNoReservationGroups", hasNoReservationGroups);
+            query.put("itemId", itemId);
+            query.put("paymentId", paymentId);
+            query.put("paymentGroupId", paymentGroupId);
+            query.put("reversalInvoiceId", reversalInvoiceId);
+            query.put("eventLogId", eventLogId);
+            query.put("auditLogId", auditLogId);
+            query.put("notificationDeliveryId", notificationDeliveryId);
+            query.put("commentId", commentId);
+            query.put("taskId", taskId);
+            query.put("meterConsumptionBatchId", meterConsumptionBatchId);
+            query.put("printQueueJobId", printQueueJobId);
+            query.put("reservationId", reservationId);
+            query.put("reservationGroupId", reservationGroupId);
+            query.put("hasReversedFromInvoice", hasReversedFromInvoice);
+            query.put("hasNoReversedFromInvoice", hasNoReversedFromInvoice);
+            query.put("hasBookedBy", hasBookedBy);
+            query.put("hasNoBookedBy", hasNoBookedBy);
+            query.put("hasMandate", hasMandate);
+            query.put("hasNoMandate", hasNoMandate);
+            query.put("search", search);
+            query.put("customerType", customerType);
+            query.put("productId", productId);
+            query.put("hasOutstandingBalance", hasOutstandingBalance);
+            query.put("lastReminderMinDaysAgo", lastReminderMinDaysAgo);
+            return query;
+        }
     }
 
     /**
@@ -28,7 +684,16 @@ public final class InvoicesResource {
      *
      * Lists all invoices in the system with pagination support.
      */
-    public eu.tillor.sdk.Page<eu.tillor.sdk.generated.orgs.item.invoices.InvoicesGetResponseItems> page(Consumer<eu.tillor.sdk.generated.orgs.item.invoices.InvoicesRequestBuilder.GetQueryParameters> options) {
+    public eu.tillor.sdk.Page<eu.tillor.sdk.generated.orgs.item.invoices.InvoicesGetResponseItems> page(Consumer<ListQuery> options, RequestOptions request) {
+        return ctx.page(Ops.O246, new String[] {}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.invoices.InvoicesRequestBuilder(p, a), (b, c) -> b.get(rc -> c.accept(rc)), r -> r.getItems(), r -> r.getMeta(), ClientContext.query(new ListQuery(), options), request);
+    }
+
+    /**
+     * List Invoices
+     *
+     * Lists all invoices in the system with pagination support.
+     */
+    public eu.tillor.sdk.Page<eu.tillor.sdk.generated.orgs.item.invoices.InvoicesGetResponseItems> page(Consumer<ListQuery> options) {
         return page(options, null);
     }
 
@@ -46,8 +711,8 @@ public final class InvoicesResource {
      *
      * Lists all invoices in the system with pagination support.
      */
-    public eu.tillor.sdk.PageIterable<eu.tillor.sdk.generated.orgs.item.invoices.InvoicesGetResponseItems> iterate(Consumer<eu.tillor.sdk.generated.orgs.item.invoices.InvoicesRequestBuilder.GetQueryParameters> options, RequestOptions request) {
-        return ctx.iterate(Ops.O246, new String[] {}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.invoices.InvoicesRequestBuilder(p, a), (b, c, page) -> b.get(rc -> { c.accept(rc); if (options != null) options.accept(rc.queryParameters); if (page != null) rc.queryParameters.page = page; }), r -> r.getItems(), r -> r.getMeta(), request);
+    public eu.tillor.sdk.PageIterable<eu.tillor.sdk.generated.orgs.item.invoices.InvoicesGetResponseItems> iterate(Consumer<ListQuery> options, RequestOptions request) {
+        return ctx.iterate(Ops.O246, new String[] {}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.invoices.InvoicesRequestBuilder(p, a), (b, c) -> b.get(rc -> c.accept(rc)), r -> r.getItems(), r -> r.getMeta(), ClientContext.query(new ListQuery(), options), request);
     }
 
     /**
@@ -55,7 +720,7 @@ public final class InvoicesResource {
      *
      * Lists all invoices in the system with pagination support.
      */
-    public eu.tillor.sdk.PageIterable<eu.tillor.sdk.generated.orgs.item.invoices.InvoicesGetResponseItems> iterate(Consumer<eu.tillor.sdk.generated.orgs.item.invoices.InvoicesRequestBuilder.GetQueryParameters> options) {
+    public eu.tillor.sdk.PageIterable<eu.tillor.sdk.generated.orgs.item.invoices.InvoicesGetResponseItems> iterate(Consumer<ListQuery> options) {
         return iterate(options, null);
     }
 
@@ -74,7 +739,7 @@ public final class InvoicesResource {
      * Creates a new invoice with the provided data.
      */
     public eu.tillor.sdk.generated.models.InvoiceWithItems create(eu.tillor.sdk.generated.orgs.item.invoices.InvoicesPostRequestBody body, RequestOptions request) {
-        return ctx.send(Ops.O247, new String[] {}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.invoices.InvoicesRequestBuilder(p, a), (b, c, page) -> b.post(body, rc -> c.accept(rc)), request);
+        return ctx.send(Ops.O247, new String[] {}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.invoices.InvoicesRequestBuilder(p, a), (b, c) -> b.post(body, rc -> c.accept(rc)), null, request);
     }
 
     /**
@@ -92,7 +757,7 @@ public final class InvoicesResource {
      * Returns total invoice count, open and overdue counts (unpaid or partially paid booked invoices, credit notes excluded), and the sum of outstanding amounts for open booked invoices and credit notes in the organization's currency.
      */
     public eu.tillor.sdk.generated.orgs.item.invoices.dashboardstats.DashboardStatsGetResponse getDashboardStats(RequestOptions request) {
-        return ctx.send(Ops.O248, new String[] {}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.invoices.dashboardstats.DashboardStatsRequestBuilder(p, a), (b, c, page) -> b.get(rc -> c.accept(rc)), request);
+        return ctx.send(Ops.O248, new String[] {}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.invoices.dashboardstats.DashboardStatsRequestBuilder(p, a), (b, c) -> b.get(rc -> c.accept(rc)), null, request);
     }
 
     /**
@@ -104,13 +769,52 @@ public final class InvoicesResource {
         return getDashboardStats(null);
     }
 
-    /**
-     * Get Invoice
-     *
-     * Gets an invoice by its ID with optional includes. Use include parameter to include relations like items, customer.
-     */
-    public eu.tillor.sdk.generated.orgs.item.invoices.item.GetResponse get(String id, Consumer<eu.tillor.sdk.generated.orgs.item.invoices.item.ItemRequestBuilder.GetQueryParameters> options, RequestOptions request) {
-        return ctx.send(Ops.O249, new String[] {id}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.invoices.item.ItemRequestBuilder(p, a), (b, c, page) -> b.get(rc -> { c.accept(rc); if (options != null) options.accept(rc.queryParameters); }), request);
+    /** Query parameters of {@code invoices.get}. Unset fields are not sent. */
+    public static final class GetQuery implements eu.tillor.sdk.internal.TillorQuery {
+        /**
+         * Accepts: ("customer" | "items" | "payments" | "paymentGroups" | "reversedFromInvoice" | "reversalInvoices" | "bookedBy" | "mandate" | "eventLogs" | "auditLogs" | "notificationDeliveries" | "comments" | "tasks" | "meterConsumptionBatches" | "printQueueJobs" | "reservations" | "reservationGroups")[].
+         * The values are in {@link Include}.
+         */
+        public java.util.List<Include> include;
+
+        /** Values the API accepts for {@code include}. */
+        public enum Include implements com.microsoft.kiota.serialization.ValuedEnum {
+            Customer("customer"),
+            Items("items"),
+            Payments("payments"),
+            PaymentGroups("paymentGroups"),
+            ReversedFromInvoice("reversedFromInvoice"),
+            ReversalInvoices("reversalInvoices"),
+            BookedBy("bookedBy"),
+            Mandate("mandate"),
+            EventLogs("eventLogs"),
+            AuditLogs("auditLogs"),
+            NotificationDeliveries("notificationDeliveries"),
+            Comments("comments"),
+            Tasks("tasks"),
+            MeterConsumptionBatches("meterConsumptionBatches"),
+            PrintQueueJobs("printQueueJobs"),
+            Reservations("reservations"),
+            ReservationGroups("reservationGroups");
+
+            private final String value;
+
+            Include(String value) {
+                this.value = value;
+            }
+
+            @Override
+            public String getValue() {
+                return value;
+            }
+        }
+
+        @Override
+        public java.util.LinkedHashMap<String, Object> toQueryMap() {
+            java.util.LinkedHashMap<String, Object> query = new java.util.LinkedHashMap<>();
+            query.put("include", include);
+            return query;
+        }
     }
 
     /**
@@ -118,7 +822,16 @@ public final class InvoicesResource {
      *
      * Gets an invoice by its ID with optional includes. Use include parameter to include relations like items, customer.
      */
-    public eu.tillor.sdk.generated.orgs.item.invoices.item.GetResponse get(String id, Consumer<eu.tillor.sdk.generated.orgs.item.invoices.item.ItemRequestBuilder.GetQueryParameters> options) {
+    public eu.tillor.sdk.generated.orgs.item.invoices.item.GetResponse get(String id, Consumer<GetQuery> options, RequestOptions request) {
+        return ctx.send(Ops.O249, new String[] {id}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.invoices.item.ItemRequestBuilder(p, a), (b, c) -> b.get(rc -> c.accept(rc)), ClientContext.query(new GetQuery(), options), request);
+    }
+
+    /**
+     * Get Invoice
+     *
+     * Gets an invoice by its ID with optional includes. Use include parameter to include relations like items, customer.
+     */
+    public eu.tillor.sdk.generated.orgs.item.invoices.item.GetResponse get(String id, Consumer<GetQuery> options) {
         return get(id, options, null);
     }
 
@@ -137,7 +850,7 @@ public final class InvoicesResource {
      * Replaces an existing invoice with new data. For lines whose product defines metadata.invoiceBundle, bundle child rows are regenerated server-side only when that anchor's product, quantity, or (Extend occupation period) occupation changed versus the stored invoice; otherwise the submitted bundle children are preserved.
      */
     public eu.tillor.sdk.generated.models.InvoiceWithItemsAndPayments replace(String id, eu.tillor.sdk.generated.orgs.item.invoices.item.PutRequestBody body, RequestOptions request) {
-        return ctx.send(Ops.O250, new String[] {id}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.invoices.item.ItemRequestBuilder(p, a), (b, c, page) -> b.put(body, rc -> c.accept(rc)), request);
+        return ctx.send(Ops.O250, new String[] {id}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.invoices.item.ItemRequestBuilder(p, a), (b, c) -> b.put(body, rc -> c.accept(rc)), null, request);
     }
 
     /**
@@ -155,7 +868,7 @@ public final class InvoicesResource {
      * Deletes an invoice by its ID.
      */
     public eu.tillor.sdk.generated.models.Invoice delete(String id, RequestOptions request) {
-        return ctx.send(Ops.O251, new String[] {id}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.invoices.item.ItemRequestBuilder(p, a), (b, c, page) -> b.delete(rc -> c.accept(rc)), request);
+        return ctx.send(Ops.O251, new String[] {id}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.invoices.item.ItemRequestBuilder(p, a), (b, c) -> b.delete(rc -> c.accept(rc)), null, request);
     }
 
     /**
@@ -173,7 +886,7 @@ public final class InvoicesResource {
      * Generates and returns a PDF for the specified invoice.
      */
     public String getPdf(String id, RequestOptions request) {
-        return ctx.send(Ops.O252, new String[] {id}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.invoices.item.pdf.PdfRequestBuilder(p, a), (b, c, page) -> b.get(rc -> c.accept(rc)), request);
+        return ctx.send(Ops.O252, new String[] {id}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.invoices.item.pdf.PdfRequestBuilder(p, a), (b, c) -> b.get(rc -> c.accept(rc)), null, request);
     }
 
     /**
@@ -191,7 +904,7 @@ public final class InvoicesResource {
      * Generates a personal URL for accessing the invoice.
      */
     public String generatePersonalUrl(String id, eu.tillor.sdk.generated.orgs.item.invoices.item.personalurl.PersonalUrlPostRequestBody body, RequestOptions request) {
-        return ctx.send(Ops.O253, new String[] {id}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.invoices.item.personalurl.PersonalUrlRequestBuilder(p, a), (b, c, page) -> b.post(body, rc -> c.accept(rc)), request);
+        return ctx.send(Ops.O253, new String[] {id}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.invoices.item.personalurl.PersonalUrlRequestBuilder(p, a), (b, c) -> b.post(body, rc -> c.accept(rc)), null, request);
     }
 
     /**
@@ -209,7 +922,7 @@ public final class InvoicesResource {
      * Couples a customer mandate to the invoice, or clears it. Credit notes cannot use mandates. On booked invoices this creates a pending mandate payment immediately and sends it to the bank two days later.
      */
     public eu.tillor.sdk.generated.models.Invoice updateMandate(String id, eu.tillor.sdk.generated.orgs.item.invoices.item.mandate.MandatePostRequestBody body, RequestOptions request) {
-        return ctx.send(Ops.O254, new String[] {id}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.invoices.item.mandate.MandateRequestBuilder(p, a), (b, c, page) -> b.post(body, rc -> c.accept(rc)), request);
+        return ctx.send(Ops.O254, new String[] {id}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.invoices.item.mandate.MandateRequestBuilder(p, a), (b, c) -> b.post(body, rc -> c.accept(rc)), null, request);
     }
 
     /**
@@ -227,7 +940,7 @@ public final class InvoicesResource {
      * Keeps this invoice out of automated overdue reminder flows, or lets it take part again. An optional end date brings it back into those flows after that day. Other invoices of the customer are not affected.
      */
     public eu.tillor.sdk.generated.orgs.item.invoices.item.automatedreminders.AutomatedRemindersPostResponse updateAutomatedReminders(String id, eu.tillor.sdk.generated.orgs.item.invoices.item.automatedreminders.AutomatedRemindersPostRequestBody body, RequestOptions request) {
-        return ctx.send(Ops.O255, new String[] {id}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.invoices.item.automatedreminders.AutomatedRemindersRequestBuilder(p, a), (b, c, page) -> b.post(body, rc -> c.accept(rc)), request);
+        return ctx.send(Ops.O255, new String[] {id}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.invoices.item.automatedreminders.AutomatedRemindersRequestBuilder(p, a), (b, c) -> b.post(body, rc -> c.accept(rc)), null, request);
     }
 
     /**
@@ -245,7 +958,7 @@ public final class InvoicesResource {
      * Resolves bundle child lines for a product with metadata.invoiceBundle using the same resolver and expand rules as replaceInvoice when that invoice rebuild runs for an anchor. Pass anchorLineQuantity when bundle steps use quantityScale anchor_line_quantity so preview matches the extend-occupation / period main line. When the anchor is Extend occupation period, pass terrainId so ICY meter steps match that terrain, and invoiceBillingAnchorEndDateIso (anchor endDate) when steps use extendAccessMethod. Pass invoiceItemsForBillOnceContext and anchorItemListIndex together so steps with billOncePerInvoice behave like replaceInvoice (shared steps only under the first eligible anchor in array order). Optional existingAnchorSnapshots aligns regenerate detection with the last-loaded invoice for preview.
      */
     public java.util.List<eu.tillor.sdk.generated.orgs.item.invoices.previewbundlelines.PreviewBundleLines> previewBundleLines(eu.tillor.sdk.generated.orgs.item.invoices.previewbundlelines.PreviewBundleLinesPostRequestBody body, RequestOptions request) {
-        return ctx.send(Ops.O256, new String[] {}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.invoices.previewbundlelines.PreviewBundleLinesRequestBuilder(p, a), (b, c, page) -> b.post(body, rc -> c.accept(rc)), request);
+        return ctx.send(Ops.O256, new String[] {}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.invoices.previewbundlelines.PreviewBundleLinesRequestBuilder(p, a), (b, c) -> b.post(body, rc -> c.accept(rc)), null, request);
     }
 
     /**
@@ -263,7 +976,7 @@ public final class InvoicesResource {
      * Books an invoice, transitioning it from draft to final state. With force: true, users with invoicing:correct may book offer-only extend-occupation lines. With ledgerBalanceOverride, users with invoicing:override-ledger-balance may take a customer's balance on a guarded ledger below zero; the motivation is recorded on the timeline.
      */
     public eu.tillor.sdk.generated.models.InvoiceWithItems book(String id, eu.tillor.sdk.generated.orgs.item.invoices.item.book.BookPostRequestBody body, RequestOptions request) {
-        return ctx.send(Ops.O257, new String[] {id}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.invoices.item.book.BookRequestBuilder(p, a), (b, c, page) -> b.post(body, rc -> c.accept(rc)), request);
+        return ctx.send(Ops.O257, new String[] {id}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.invoices.item.book.BookRequestBuilder(p, a), (b, c) -> b.post(body, rc -> c.accept(rc)), null, request);
     }
 
     /**
@@ -281,7 +994,7 @@ public final class InvoicesResource {
      * Gets navigation information for an invoice.
      */
     public eu.tillor.sdk.generated.orgs.item.invoices.item.navigation.NavigationGetResponse getNavigation(String id, RequestOptions request) {
-        return ctx.send(Ops.O258, new String[] {id}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.invoices.item.navigation.NavigationRequestBuilder(p, a), (b, c, page) -> b.get(rc -> c.accept(rc)), request);
+        return ctx.send(Ops.O258, new String[] {id}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.invoices.item.navigation.NavigationRequestBuilder(p, a), (b, c) -> b.get(rc -> c.accept(rc)), null, request);
     }
 
     /**
@@ -299,7 +1012,7 @@ public final class InvoicesResource {
      * Prints an invoice PDF.
      */
     public java.io.InputStream sendPdfToPrinter(String id, eu.tillor.sdk.generated.orgs.item.invoices.item.printpdf.PrintPdfPostRequestBody body, RequestOptions request) {
-        return ctx.send(Ops.O259, new String[] {id}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.invoices.item.printpdf.PrintPdfRequestBuilder(p, a), (b, c, page) -> b.post(body, rc -> c.accept(rc)), request);
+        return ctx.send(Ops.O259, new String[] {id}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.invoices.item.printpdf.PrintPdfRequestBuilder(p, a), (b, c) -> b.post(body, rc -> c.accept(rc)), null, request);
     }
 
     /**
@@ -317,7 +1030,7 @@ public final class InvoicesResource {
      * Gets payment information for an invoice.
      */
     public eu.tillor.sdk.generated.orgs.item.invoices.item.paymentinfo.PaymentInfoGetResponse getPaymentInformation(String id, RequestOptions request) {
-        return ctx.send(Ops.O260, new String[] {id}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.invoices.item.paymentinfo.PaymentInfoRequestBuilder(p, a), (b, c, page) -> b.get(rc -> c.accept(rc)), request);
+        return ctx.send(Ops.O260, new String[] {id}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.invoices.item.paymentinfo.PaymentInfoRequestBuilder(p, a), (b, c) -> b.get(rc -> c.accept(rc)), null, request);
     }
 
     /**
@@ -335,7 +1048,7 @@ public final class InvoicesResource {
      * Manually sends a new invoice notification for the specified invoice.
      */
     public eu.tillor.sdk.generated.orgs.item.invoices.item.sendnotification.SendNotificationPostResponse sendNewNotification(String id, eu.tillor.sdk.generated.orgs.item.invoices.item.sendnotification.SendNotificationPostRequestBody body, RequestOptions request) {
-        return ctx.send(Ops.O261, new String[] {id}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.invoices.item.sendnotification.SendNotificationRequestBuilder(p, a), (b, c, page) -> b.post(body, rc -> c.accept(rc)), request);
+        return ctx.send(Ops.O261, new String[] {id}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.invoices.item.sendnotification.SendNotificationRequestBuilder(p, a), (b, c) -> b.post(body, rc -> c.accept(rc)), null, request);
     }
 
     /**
@@ -353,7 +1066,7 @@ public final class InvoicesResource {
      * Manually sends a reminder notification for the specified invoice.
      */
     public eu.tillor.sdk.generated.orgs.item.invoices.item.sendreminder.SendReminderPostResponse sendReminderNotification(String id, eu.tillor.sdk.generated.orgs.item.invoices.item.sendreminder.SendReminderPostRequestBody body, RequestOptions request) {
-        return ctx.send(Ops.O262, new String[] {id}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.invoices.item.sendreminder.SendReminderRequestBuilder(p, a), (b, c, page) -> b.post(body, rc -> c.accept(rc)), request);
+        return ctx.send(Ops.O262, new String[] {id}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.invoices.item.sendreminder.SendReminderRequestBuilder(p, a), (b, c) -> b.post(body, rc -> c.accept(rc)), null, request);
     }
 
     /**
@@ -371,7 +1084,7 @@ public final class InvoicesResource {
      * Creates a new draft invoice with the same items as the source invoice.
      */
     public eu.tillor.sdk.generated.models.InvoiceWithItems copy(String id, RequestOptions request) {
-        return ctx.send(Ops.O263, new String[] {id}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.invoices.item.copy.CopyRequestBuilder(p, a), (b, c, page) -> b.post(rc -> c.accept(rc)), request);
+        return ctx.send(Ops.O263, new String[] {id}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.invoices.item.copy.CopyRequestBuilder(p, a), (b, c) -> b.post(rc -> c.accept(rc)), null, request);
     }
 
     /**
@@ -389,7 +1102,7 @@ public final class InvoicesResource {
      * Creates a new draft invoice with reversed type (credit note becomes invoice, invoice becomes credit note) and negated amounts.
      */
     public eu.tillor.sdk.generated.models.InvoiceWithItems reverse(String id, RequestOptions request) {
-        return ctx.send(Ops.O264, new String[] {id}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.invoices.item.reverse.ReverseRequestBuilder(p, a), (b, c, page) -> b.post(rc -> c.accept(rc)), request);
+        return ctx.send(Ops.O264, new String[] {id}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.invoices.item.reverse.ReverseRequestBuilder(p, a), (b, c) -> b.post(rc -> c.accept(rc)), null, request);
     }
 
     /**
@@ -407,7 +1120,7 @@ public final class InvoicesResource {
      * Recalculates all amounts for an invoice including subtotal, tax, total, amount paid, and outstanding amount. Also updates payment status.
      */
     public eu.tillor.sdk.generated.models.InvoiceWithItemsAndPayments recalculate(String id, RequestOptions request) {
-        return ctx.send(Ops.O265, new String[] {id}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.invoices.item.recalculate.RecalculateRequestBuilder(p, a), (b, c, page) -> b.post(rc -> c.accept(rc)), request);
+        return ctx.send(Ops.O265, new String[] {id}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.invoices.item.recalculate.RecalculateRequestBuilder(p, a), (b, c) -> b.post(rc -> c.accept(rc)), null, request);
     }
 
     /**
@@ -425,7 +1138,7 @@ public final class InvoicesResource {
      * Reverts a booked invoice to DRAFT state, preserving the original displayId for rebooking. By default, only if no notifications have been sent, not on Peppol, and within one week. With force: true, super admins may bypass those rules. With ledgerBalanceOverride, users with invoicing:override-ledger-balance may take a customer's balance on a guarded ledger below zero; the motivation is recorded on the timeline.
      */
     public eu.tillor.sdk.generated.models.Invoice revertToDraft(String id, eu.tillor.sdk.generated.orgs.item.invoices.item.reverttodraft.RevertToDraftPostRequestBody body, RequestOptions request) {
-        return ctx.send(Ops.O266, new String[] {id}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.invoices.item.reverttodraft.RevertToDraftRequestBuilder(p, a), (b, c, page) -> b.post(body, rc -> c.accept(rc)), request);
+        return ctx.send(Ops.O266, new String[] {id}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.invoices.item.reverttodraft.RevertToDraftRequestBuilder(p, a), (b, c) -> b.post(body, rc -> c.accept(rc)), null, request);
     }
 
     /**
@@ -443,7 +1156,7 @@ public final class InvoicesResource {
      * Restores the invoice lines and product actions captured on an earlier revert-to-draft event. If the invoice is currently booked it is reverted to draft first (with force: true, super admins may bypass the revert window).
      */
     public eu.tillor.sdk.generated.models.InvoiceWithItemsAndPayments restoreVersion(String id, eu.tillor.sdk.generated.orgs.item.invoices.item.restoreversion.RestoreVersionPostRequestBody body, RequestOptions request) {
-        return ctx.send(Ops.O267, new String[] {id}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.invoices.item.restoreversion.RestoreVersionRequestBuilder(p, a), (b, c, page) -> b.post(body, rc -> c.accept(rc)), request);
+        return ctx.send(Ops.O267, new String[] {id}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.invoices.item.restoreversion.RestoreVersionRequestBuilder(p, a), (b, c) -> b.post(body, rc -> c.accept(rc)), null, request);
     }
 
     /**
@@ -461,7 +1174,7 @@ public final class InvoicesResource {
      * Relocates an invoice to a different customer: updates the invoice, linked payments, meter consumption batches linked to the invoice, and invoice comments that referred to the previous customer. For booked invoices, queues a job to export the invoice to the installed accounting integration. Blocked when a Peppol document id is set.
      */
     public eu.tillor.sdk.generated.orgs.item.invoices.item.movetocustomer.MoveToCustomerPostResponse moveToCustomer(String id, eu.tillor.sdk.generated.orgs.item.invoices.item.movetocustomer.MoveToCustomerPostRequestBody body, RequestOptions request) {
-        return ctx.send(Ops.O268, new String[] {id}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.invoices.item.movetocustomer.MoveToCustomerRequestBuilder(p, a), (b, c, page) -> b.post(body, rc -> c.accept(rc)), request);
+        return ctx.send(Ops.O268, new String[] {id}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.invoices.item.movetocustomer.MoveToCustomerRequestBuilder(p, a), (b, c) -> b.post(body, rc -> c.accept(rc)), null, request);
     }
 
     /**
@@ -479,7 +1192,7 @@ public final class InvoicesResource {
      * Exports a booked invoice to the organization's installed accounting integration.
      */
     public eu.tillor.sdk.generated.orgs.item.invoices.item.exporttoaccounting.ExportToAccountingPostResponse export(String id, RequestOptions request) {
-        return ctx.send(Ops.O269, new String[] {id}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.invoices.item.exporttoaccounting.ExportToAccountingRequestBuilder(p, a), (b, c, page) -> b.post(rc -> c.accept(rc)), request);
+        return ctx.send(Ops.O269, new String[] {id}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.invoices.item.exporttoaccounting.ExportToAccountingRequestBuilder(p, a), (b, c) -> b.post(rc -> c.accept(rc)), null, request);
     }
 
     /**
@@ -497,7 +1210,7 @@ public final class InvoicesResource {
      * Sends the invoice PDF to iPad devices via realtime event.
      */
     public eu.tillor.sdk.generated.orgs.item.invoices.item.sendpdftoipad.SendPdfToIpadPostResponse sendPdfToIpad(String id, RequestOptions request) {
-        return ctx.send(Ops.O270, new String[] {id}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.invoices.item.sendpdftoipad.SendPdfToIpadRequestBuilder(p, a), (b, c, page) -> b.post(rc -> c.accept(rc)), request);
+        return ctx.send(Ops.O270, new String[] {id}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.invoices.item.sendpdftoipad.SendPdfToIpadRequestBuilder(p, a), (b, c) -> b.post(rc -> c.accept(rc)), null, request);
     }
 
     /**
@@ -515,7 +1228,7 @@ public final class InvoicesResource {
      * Manually sends a booked invoice over Peppol after confirming eligibility (booked, not yet sent, customer has a Peppol recipient id). Recovers invoices whose automatic send on booking did not go out.
      */
     public java.io.InputStream sendOverPeppol(String id, RequestOptions request) {
-        return ctx.send(Ops.O271, new String[] {id}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.invoices.item.sendoverpeppol.SendOverPeppolRequestBuilder(p, a), (b, c, page) -> b.post(rc -> c.accept(rc)), request);
+        return ctx.send(Ops.O271, new String[] {id}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.invoices.item.sendoverpeppol.SendOverPeppolRequestBuilder(p, a), (b, c) -> b.post(rc -> c.accept(rc)), null, request);
     }
 
     /**
@@ -533,7 +1246,7 @@ public final class InvoicesResource {
      * Lists all terminal payments for an invoice.
      */
     public java.util.List<eu.tillor.sdk.generated.models.Payment> listPayments(String invoiceId, RequestOptions request) {
-        return ctx.send(Ops.O272, new String[] {invoiceId}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.invoices.item.terminalpayments.TerminalPaymentsRequestBuilder(p, a), (b, c, page) -> b.get(rc -> c.accept(rc)), request);
+        return ctx.send(Ops.O272, new String[] {invoiceId}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.invoices.item.terminalpayments.TerminalPaymentsRequestBuilder(p, a), (b, c) -> b.get(rc -> c.accept(rc)), null, request);
     }
 
     /**
@@ -551,7 +1264,7 @@ public final class InvoicesResource {
      * Creates a payment link for an invoice.
      */
     public String createPaymentLink(String invoiceId, eu.tillor.sdk.generated.orgs.item.invoices.item.paymentlink.PaymentLinkPostRequestBody body, RequestOptions request) {
-        return ctx.send(Ops.O273, new String[] {invoiceId}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.invoices.item.paymentlink.PaymentLinkRequestBuilder(p, a), (b, c, page) -> b.post(body, rc -> c.accept(rc)), request);
+        return ctx.send(Ops.O273, new String[] {invoiceId}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.invoices.item.paymentlink.PaymentLinkRequestBuilder(p, a), (b, c) -> b.post(body, rc -> c.accept(rc)), null, request);
     }
 
     /**

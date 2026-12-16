@@ -27,7 +27,7 @@ public class KeyInfoGetResponseAlarmedMeters implements AdditionalDataHolder, Pa
     /**
      * The customFields property
      */
-    private UntypedNode customFields;
+    private Object customFields;
     /**
      * The icyMetadata property
      */
@@ -43,7 +43,7 @@ public class KeyInfoGetResponseAlarmedMeters implements AdditionalDataHolder, Pa
     /**
      * The manualMetadata property
      */
-    private UntypedNode manualMetadata;
+    private Object manualMetadata;
     /**
      * The meterCabinetId property
      */
@@ -94,7 +94,7 @@ public class KeyInfoGetResponseAlarmedMeters implements AdditionalDataHolder, Pa
      */
     @jakarta.annotation.Nonnull
     public Map<String, Object> getAdditionalData() {
-        return this.additionalData;
+        return eu.tillor.sdk.internal.Json.nativeValues(this.additionalData);
     }
     /**
      * Gets the alarms property value. The alarms property
@@ -114,10 +114,10 @@ public class KeyInfoGetResponseAlarmedMeters implements AdditionalDataHolder, Pa
     }
     /**
      * Gets the customFields property value. The customFields property
-     * @return a {@link UntypedNode}
+     * @return a {@link Object}: a Map, List, String, Number, Boolean or null
      */
     @jakarta.annotation.Nullable
-    public UntypedNode getCustomFields() {
+    public Object getCustomFields() {
         return this.customFields;
     }
     /**
@@ -129,11 +129,11 @@ public class KeyInfoGetResponseAlarmedMeters implements AdditionalDataHolder, Pa
         final HashMap<String, java.util.function.Consumer<ParseNode>> deserializerMap = new HashMap<String, java.util.function.Consumer<ParseNode>>(14);
         deserializerMap.put("alarms", (n) -> { this.setAlarms(n.getCollectionOfObjectValues(IntegrationAlarm::createFromDiscriminatorValue)); });
         deserializerMap.put("createdAt", (n) -> { this.setCreatedAt(n.getOffsetDateTimeValue()); });
-        deserializerMap.put("customFields", (n) -> { this.setCustomFields(n.getObjectValue(UntypedNode::createFromDiscriminatorValue)); });
+        deserializerMap.put("customFields", (n) -> { this.setCustomFields(eu.tillor.sdk.internal.Json.toNative(n.getObjectValue(UntypedNode::createFromDiscriminatorValue))); });
         deserializerMap.put("icyMetadata", (n) -> { this.setIcyMetadata(n.getObjectValue(KeyInfoGetResponseAlarmedMetersIcyMetadata::createFromDiscriminatorValue)); });
         deserializerMap.put("id", (n) -> { this.setId(n.getStringValue()); });
         deserializerMap.put("lastReadingId", (n) -> { this.setLastReadingId(n.getStringValue()); });
-        deserializerMap.put("manualMetadata", (n) -> { this.setManualMetadata(n.getObjectValue(UntypedNode::createFromDiscriminatorValue)); });
+        deserializerMap.put("manualMetadata", (n) -> { this.setManualMetadata(eu.tillor.sdk.internal.Json.toNative(n.getObjectValue(UntypedNode::createFromDiscriminatorValue))); });
         deserializerMap.put("meterCabinetId", (n) -> { this.setMeterCabinetId(n.getStringValue()); });
         deserializerMap.put("name", (n) -> { this.setName(n.getStringValue()); });
         deserializerMap.put("provider", (n) -> { this.setProvider(n.getEnumValue(KeyInfoGetResponseAlarmedMetersProvider::forValue)); });
@@ -169,10 +169,10 @@ public class KeyInfoGetResponseAlarmedMeters implements AdditionalDataHolder, Pa
     }
     /**
      * Gets the manualMetadata property value. The manualMetadata property
-     * @return a {@link UntypedNode}
+     * @return a {@link Object}: a Map, List, String, Number, Boolean or null
      */
     @jakarta.annotation.Nullable
-    public UntypedNode getManualMetadata() {
+    public Object getManualMetadata() {
         return this.manualMetadata;
     }
     /**
@@ -239,11 +239,11 @@ public class KeyInfoGetResponseAlarmedMeters implements AdditionalDataHolder, Pa
         Objects.requireNonNull(writer);
         writer.writeCollectionOfObjectValues("alarms", this.getAlarms());
         writer.writeOffsetDateTimeValue("createdAt", this.getCreatedAt());
-        writer.writeObjectValue("customFields", this.getCustomFields());
+        writer.writeObjectValue("customFields", eu.tillor.sdk.internal.Json.toNode(this.getCustomFields()));
         writer.writeObjectValue("icyMetadata", this.getIcyMetadata());
         writer.writeStringValue("id", this.getId());
         writer.writeStringValue("lastReadingId", this.getLastReadingId());
-        writer.writeObjectValue("manualMetadata", this.getManualMetadata());
+        writer.writeObjectValue("manualMetadata", eu.tillor.sdk.internal.Json.toNode(this.getManualMetadata()));
         writer.writeStringValue("meterCabinetId", this.getMeterCabinetId());
         writer.writeStringValue("name", this.getName());
         writer.writeEnumValue("provider", this.getProvider());
@@ -251,7 +251,7 @@ public class KeyInfoGetResponseAlarmedMeters implements AdditionalDataHolder, Pa
         writer.writeStringValue("terrainId", this.getTerrainId());
         writer.writeEnumValue("type", this.getType());
         writer.writeOffsetDateTimeValue("updatedAt", this.getUpdatedAt());
-        writer.writeAdditionalData(this.getAdditionalData());
+        writer.writeAdditionalData(eu.tillor.sdk.internal.Json.nodeValues(this.getAdditionalData()));
     }
     /**
      * Sets the AdditionalData property value. Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.
@@ -278,7 +278,7 @@ public class KeyInfoGetResponseAlarmedMeters implements AdditionalDataHolder, Pa
      * Sets the customFields property value. The customFields property
      * @param value Value to set for the customFields property.
      */
-    public void setCustomFields(@jakarta.annotation.Nullable final UntypedNode value) {
+    public void setCustomFields(@jakarta.annotation.Nullable final Object value) {
         this.customFields = value;
     }
     /**
@@ -306,7 +306,7 @@ public class KeyInfoGetResponseAlarmedMeters implements AdditionalDataHolder, Pa
      * Sets the manualMetadata property value. The manualMetadata property
      * @param value Value to set for the manualMetadata property.
      */
-    public void setManualMetadata(@jakarta.annotation.Nullable final UntypedNode value) {
+    public void setManualMetadata(@jakarta.annotation.Nullable final Object value) {
         this.manualMetadata = value;
     }
     /**

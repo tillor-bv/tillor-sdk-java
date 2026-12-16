@@ -14,13 +14,67 @@ public final class HolidaysResource {
         this.ctx = ctx;
     }
 
-    /**
-     * List holidays
-     *
-     * Lists public or school holidays for the organization country and locale from OpenHolidays API. Country and language default from organization settings; optional overrides apply per request.
-     */
-    public eu.tillor.sdk.generated.orgs.item.holidays.HolidaysGetResponse list(Consumer<eu.tillor.sdk.generated.orgs.item.holidays.HolidaysRequestBuilder.GetQueryParameters> options, RequestOptions request) {
-        return ctx.send(Ops.O386, new String[] {}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.holidays.HolidaysRequestBuilder(p, a), (b, c, page) -> b.get(rc -> { c.accept(rc); if (options != null) options.accept(rc.queryParameters); }), request);
+    /** Query parameters of {@code holidays.list}. Unset fields are not sent. */
+    public static final class ListQuery implements eu.tillor.sdk.internal.TillorQuery {
+        /**
+         * Accepts: string.
+         */
+        public String validFrom;
+        /**
+         * Accepts: string.
+         */
+        public String validTo;
+        /**
+         * Accepts: "school" | "public".
+         * The values are in {@link Kind}.
+         */
+        public Kind kind;
+        /**
+         * Accepts: string.
+         */
+        public String countryIsoCode;
+        /**
+         * Accepts: string.
+         */
+        public String languageIsoCode;
+        /**
+         * Accepts: string.
+         */
+        public String subdivisionCode;
+        /**
+         * Accepts: string.
+         */
+        public String groupCode;
+
+        /** Values the API accepts for {@code kind}. */
+        public enum Kind implements com.microsoft.kiota.serialization.ValuedEnum {
+            School("school"),
+            Public("public");
+
+            private final String value;
+
+            Kind(String value) {
+                this.value = value;
+            }
+
+            @Override
+            public String getValue() {
+                return value;
+            }
+        }
+
+        @Override
+        public java.util.LinkedHashMap<String, Object> toQueryMap() {
+            java.util.LinkedHashMap<String, Object> query = new java.util.LinkedHashMap<>();
+            query.put("validFrom", validFrom);
+            query.put("validTo", validTo);
+            query.put("kind", kind);
+            query.put("countryIsoCode", countryIsoCode);
+            query.put("languageIsoCode", languageIsoCode);
+            query.put("subdivisionCode", subdivisionCode);
+            query.put("groupCode", groupCode);
+            return query;
+        }
     }
 
     /**
@@ -28,7 +82,16 @@ public final class HolidaysResource {
      *
      * Lists public or school holidays for the organization country and locale from OpenHolidays API. Country and language default from organization settings; optional overrides apply per request.
      */
-    public eu.tillor.sdk.generated.orgs.item.holidays.HolidaysGetResponse list(Consumer<eu.tillor.sdk.generated.orgs.item.holidays.HolidaysRequestBuilder.GetQueryParameters> options) {
+    public eu.tillor.sdk.generated.orgs.item.holidays.HolidaysGetResponse list(Consumer<ListQuery> options, RequestOptions request) {
+        return ctx.send(Ops.O386, new String[] {}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.holidays.HolidaysRequestBuilder(p, a), (b, c) -> b.get(rc -> c.accept(rc)), ClientContext.query(new ListQuery(), options), request);
+    }
+
+    /**
+     * List holidays
+     *
+     * Lists public or school holidays for the organization country and locale from OpenHolidays API. Country and language default from organization settings; optional overrides apply per request.
+     */
+    public eu.tillor.sdk.generated.orgs.item.holidays.HolidaysGetResponse list(Consumer<ListQuery> options) {
         return list(options, null);
     }
 

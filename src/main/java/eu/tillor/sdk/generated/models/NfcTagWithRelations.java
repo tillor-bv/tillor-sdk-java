@@ -66,7 +66,7 @@ public class NfcTagWithRelations implements AdditionalDataHolder, Parsable {
     /**
      * The metadata property
      */
-    private UntypedNode metadata;
+    private Object metadata;
     /**
      * The ndefUrl property
      */
@@ -145,7 +145,7 @@ public class NfcTagWithRelations implements AdditionalDataHolder, Parsable {
      */
     @jakarta.annotation.Nonnull
     public Map<String, Object> getAdditionalData() {
-        return this.additionalData;
+        return eu.tillor.sdk.internal.Json.nativeValues(this.additionalData);
     }
     /**
      * Gets the auditLogs property value. Only in the response when the request has `include=auditLogs`.
@@ -238,7 +238,7 @@ public class NfcTagWithRelations implements AdditionalDataHolder, Parsable {
         deserializerMap.put("displayName", (n) -> { this.setDisplayName(n.getStringValue()); });
         deserializerMap.put("eventLogs", (n) -> { this.setEventLogs(n.getCollectionOfObjectValues(EventLog::createFromDiscriminatorValue)); });
         deserializerMap.put("id", (n) -> { this.setId(n.getStringValue()); });
-        deserializerMap.put("metadata", (n) -> { this.setMetadata(n.getObjectValue(UntypedNode::createFromDiscriminatorValue)); });
+        deserializerMap.put("metadata", (n) -> { this.setMetadata(eu.tillor.sdk.internal.Json.toNative(n.getObjectValue(UntypedNode::createFromDiscriminatorValue))); });
         deserializerMap.put("ndefUrl", (n) -> { this.setNdefUrl(n.getStringValue()); });
         deserializerMap.put("ndefUrlSeenAt", (n) -> { this.setNdefUrlSeenAt(n.getOffsetDateTimeValue()); });
         deserializerMap.put("physicalBalance", (n) -> { this.setPhysicalBalance(n.getDoubleValue()); });
@@ -261,10 +261,10 @@ public class NfcTagWithRelations implements AdditionalDataHolder, Parsable {
     }
     /**
      * Gets the metadata property value. The metadata property
-     * @return a {@link UntypedNode}
+     * @return a {@link Object}: a Map, List, String, Number, Boolean or null
      */
     @jakarta.annotation.Nullable
-    public UntypedNode getMetadata() {
+    public Object getMetadata() {
         return this.metadata;
     }
     /**
@@ -365,7 +365,7 @@ public class NfcTagWithRelations implements AdditionalDataHolder, Parsable {
         writer.writeStringValue("displayName", this.getDisplayName());
         writer.writeCollectionOfObjectValues("eventLogs", this.getEventLogs());
         writer.writeStringValue("id", this.getId());
-        writer.writeObjectValue("metadata", this.getMetadata());
+        writer.writeObjectValue("metadata", eu.tillor.sdk.internal.Json.toNode(this.getMetadata()));
         writer.writeStringValue("ndefUrl", this.getNdefUrl());
         writer.writeOffsetDateTimeValue("ndefUrlSeenAt", this.getNdefUrlSeenAt());
         writer.writeDoubleValue("physicalBalance", this.getPhysicalBalance());
@@ -376,7 +376,7 @@ public class NfcTagWithRelations implements AdditionalDataHolder, Parsable {
         writer.writeStringValue("uid", this.getUid());
         writer.writeOffsetDateTimeValue("updatedAt", this.getUpdatedAt());
         writer.writeCollectionOfObjectValues("walletPasses", this.getWalletPasses());
-        writer.writeAdditionalData(this.getAdditionalData());
+        writer.writeAdditionalData(eu.tillor.sdk.internal.Json.nodeValues(this.getAdditionalData()));
     }
     /**
      * Sets the activatedFrom property value. The activatedFrom property
@@ -473,7 +473,7 @@ public class NfcTagWithRelations implements AdditionalDataHolder, Parsable {
      * Sets the metadata property value. The metadata property
      * @param value Value to set for the metadata property.
      */
-    public void setMetadata(@jakarta.annotation.Nullable final UntypedNode value) {
+    public void setMetadata(@jakarta.annotation.Nullable final Object value) {
         this.metadata = value;
     }
     /**

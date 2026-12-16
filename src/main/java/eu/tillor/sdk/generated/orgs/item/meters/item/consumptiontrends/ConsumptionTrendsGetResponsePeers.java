@@ -59,7 +59,7 @@ public class ConsumptionTrendsGetResponsePeers implements AdditionalDataHolder, 
      */
     @jakarta.annotation.Nonnull
     public Map<String, Object> getAdditionalData() {
-        return this.additionalData;
+        return eu.tillor.sdk.internal.Json.nativeValues(this.additionalData);
     }
     /**
      * Gets the consumption property value. The consumption property
@@ -108,7 +108,7 @@ public class ConsumptionTrendsGetResponsePeers implements AdditionalDataHolder, 
         writer.writeDoubleValue("consumption", this.getConsumption());
         writer.writeDoubleValue("medianConsumption", this.getMedianConsumption());
         writer.writeDoubleValue("percentile", this.getPercentile());
-        writer.writeAdditionalData(this.getAdditionalData());
+        writer.writeAdditionalData(eu.tillor.sdk.internal.Json.nodeValues(this.getAdditionalData()));
     }
     /**
      * Sets the activeMeterCount property value. The activeMeterCount property

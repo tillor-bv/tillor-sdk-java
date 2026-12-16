@@ -63,7 +63,7 @@ public class CustomFieldDefinitionDateConfig implements AdditionalDataHolder, Pa
      */
     @jakarta.annotation.Nonnull
     public Map<String, Object> getAdditionalData() {
-        return this.additionalData;
+        return eu.tillor.sdk.internal.Json.nativeValues(this.additionalData);
     }
     /**
      * Gets the errorMessage property value. The errorMessage property
@@ -150,7 +150,7 @@ public class CustomFieldDefinitionDateConfig implements AdditionalDataHolder, Pa
         writer.writeBooleanValue("notInPast", this.getNotInPast());
         writer.writeStringValue("placeholder", this.getPlaceholder());
         writer.writeDoubleValue("withinDays", this.getWithinDays());
-        writer.writeAdditionalData(this.getAdditionalData());
+        writer.writeAdditionalData(eu.tillor.sdk.internal.Json.nodeValues(this.getAdditionalData()));
     }
     /**
      * Sets the AdditionalData property value. Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.

@@ -20,7 +20,7 @@ public final class PaymentsResource {
      * Payment methods the provider is currently reporting problems with. Returns an empty list when the provider status source is unavailable.
      */
     public java.util.List<eu.tillor.sdk.generated.orgs.item.payments.methodstatuses.MethodStatuses> listMethodStatuses(RequestOptions request) {
-        return ctx.send(Ops.O438, new String[] {}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.payments.methodstatuses.MethodStatusesRequestBuilder(p, a), (b, c, page) -> b.get(rc -> c.accept(rc)), request);
+        return ctx.send(Ops.O438, new String[] {}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.payments.methodstatuses.MethodStatusesRequestBuilder(p, a), (b, c) -> b.get(rc -> c.accept(rc)), null, request);
     }
 
     /**
@@ -38,7 +38,7 @@ public final class PaymentsResource {
      * Generates an in-memory PDF with organization header, payment details, and bank transfer evidence when available.
      */
     public java.io.InputStream getPdf(String id, RequestOptions request) {
-        return ctx.send(Ops.O439, new String[] {id}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.payments.item.pdf.PdfRequestBuilder(p, a), (b, c, page) -> b.get(rc -> c.accept(rc)), request);
+        return ctx.send(Ops.O439, new String[] {id}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.payments.item.pdf.PdfRequestBuilder(p, a), (b, c) -> b.get(rc -> c.accept(rc)), null, request);
     }
 
     /**
@@ -56,7 +56,7 @@ public final class PaymentsResource {
      * Generates the payment evidence PDF and sends it to iPad devices.
      */
     public eu.tillor.sdk.generated.orgs.item.payments.item.sendpdftoipad.SendPdfToIpadPostResponse sendPdfToIpad(String id, RequestOptions request) {
-        return ctx.send(Ops.O440, new String[] {id}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.payments.item.sendpdftoipad.SendPdfToIpadRequestBuilder(p, a), (b, c, page) -> b.post(rc -> c.accept(rc)), request);
+        return ctx.send(Ops.O440, new String[] {id}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.payments.item.sendpdftoipad.SendPdfToIpadRequestBuilder(p, a), (b, c) -> b.post(rc -> c.accept(rc)), null, request);
     }
 
     /**
@@ -74,7 +74,7 @@ public final class PaymentsResource {
      * Emails the customer that their bank transfer was matched to the invoice by hand and asks them to use the invoice's structured communication next time. The payment must be a bank transfer linked to a booked invoice (not a credit note) whose customer has an email address and which has a structured communication.
      */
     public java.io.InputStream sendManualBankTransferReminder(String id, RequestOptions request) {
-        return ctx.send(Ops.O441, new String[] {id}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.payments.item.sendmanualbanktransferreminder.SendManualBankTransferReminderRequestBuilder(p, a), (b, c, page) -> b.post(rc -> c.accept(rc)), request);
+        return ctx.send(Ops.O441, new String[] {id}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.payments.item.sendmanualbanktransferreminder.SendManualBankTransferReminderRequestBuilder(p, a), (b, c) -> b.post(rc -> c.accept(rc)), null, request);
     }
 
     /**
@@ -86,13 +86,594 @@ public final class PaymentsResource {
         return sendManualBankTransferReminder(id, null);
     }
 
-    /**
-     * List Payments
-     *
-     * Lists payments with filtering, sorting, pagination, optional includes, and relation-exists filters (`has{Relation}` style). Search matches Tillor payment IDs, references, descriptions, customers, and invoices. Use `cardFingerprint` for an exact match on Mollie `channelInfo.details.cardFingerprint`, `maskedNumber` for an exact match on `channelInfo.details.maskedNumber` or `cardMaskedNumber`, or pass the same values via `search`. Json path filters such as `channelInfo.details.maskedNumber` are also supported.
-     */
-    public eu.tillor.sdk.Page<eu.tillor.sdk.generated.models.PaymentWithRelations> page(Consumer<eu.tillor.sdk.generated.orgs.item.payments.PaymentsRequestBuilder.GetQueryParameters> options, RequestOptions request) {
-        return ctx.page(Ops.O442, new String[] {}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.payments.PaymentsRequestBuilder(p, a), (b, c, page) -> b.get(rc -> { c.accept(rc); if (options != null) options.accept(rc.queryParameters); if (page != null) rc.queryParameters.page = page; }), r -> r.getItems(), r -> r.getMeta(), request);
+    /** Query parameters of {@code payments.list}. Unset fields are not sent. */
+    public static final class ListQuery implements eu.tillor.sdk.internal.TillorQuery {
+        /**
+         * Accepts: integer.
+         */
+        public Integer page;
+        /**
+         * Accepts: integer.
+         */
+        public Integer limit;
+        /**
+         * Accepts: "id" | "amount" | "amountRefunded" | "amountRemaining" | "currency" | "description" | "reference" | "createdAt" | "updatedAt" | "expiresAt" | "paidAt" | "delayUntil" | "errorMessage" | "errorMessageTranslationKey" | "status" | "method" | "channel" | "provider" | "channelInfo" | "accountingSoftwareProvider" | "accountingSoftwareMetadata" | "createdById" | "invoiceId" | "customerId" | "mandateId" | "paymentReportId" | "paymentGroupId".
+         * The values are in {@link SortBy}.
+         */
+        public SortBy sortBy;
+        /**
+         * Accepts: "asc" | "desc".
+         * The values are in {@link SortDir}.
+         */
+        public SortDir sortDir;
+        /**
+         * Accepts: ("createdBy" | "invoice" | "customer" | "statusChanges" | "setupMandate" | "mandate" | "eventLogs" | "auditLogs" | "notificationDeliveries" | "comments" | "paymentReport" | "paymentGroup" | "bankAccountTransaction")[].
+         * The values are in {@link Include}.
+         */
+        public java.util.List<Include> include;
+        /**
+         * Accepts: string | string[] | null.
+         * Build it with {@link eu.tillor.sdk.Filter}.
+         */
+        public eu.tillor.sdk.Filter createdById;
+        /**
+         * Accepts: string | string[] | null.
+         * Build it with {@link eu.tillor.sdk.Filter}.
+         */
+        public eu.tillor.sdk.Filter invoiceId;
+        /**
+         * Accepts: string | string[] | null.
+         * Build it with {@link eu.tillor.sdk.Filter}.
+         */
+        public eu.tillor.sdk.Filter customerId;
+        /**
+         * Accepts: string | string[] | null.
+         * Build it with {@link eu.tillor.sdk.Filter}.
+         */
+        public eu.tillor.sdk.Filter mandateId;
+        /**
+         * Accepts: string | string[] | null.
+         * Build it with {@link eu.tillor.sdk.Filter}.
+         */
+        public eu.tillor.sdk.Filter paymentReportId;
+        /**
+         * Accepts: string | string[] | null.
+         * Build it with {@link eu.tillor.sdk.Filter}.
+         */
+        public eu.tillor.sdk.Filter paymentGroupId;
+        /**
+         * Accepts: "PENDING" | "AUTHORIZED" | "PAID" | "CANCELED" | "FAILED" | "EXPIRED" | "REFUNDED" | "PARTIALLY_REFUNDED" | "REFUND_PENDING" | "PARTIAL_REFUND_PENDING" | "CHARGED_BACK" | ("PENDING" | "AUTHORIZED" | "PAID" | "CANCELED" | "FAILED" | "EXPIRED" | "REFUNDED" | "PARTIALLY_REFUNDED" | "REFUND_PENDING" | "PARTIAL_REFUND_PENDING" | "CHARGED_BACK")[] | {in, notIn}.
+         * Build it with {@link eu.tillor.sdk.Filter}; the values are in {@link Status}.
+         */
+        public eu.tillor.sdk.Filter status;
+        /**
+         * Accepts: "UNKNOWN" | "ACH" | "APPLE_PAY" | "BACS" | "BANCONTACT" | "BANK_TRANSFER" | "PONTO_BANK_TRANSFER" | "ENABLE_BANKING_BANK_TRANSFER" | "INTERNAL_TRANSFER" | "CASH" | "CREDITCARD" | "EPS" | "GIFT_CARD" | "GIROPAY" | "GOOGLE_PAY" | "IDEAL" | "KLARNA" | "MASTERCARD" | "MEASTRO" | "PAYPAL" | "POINT_OF_SALE" | "SEPA" | "SOFORT" | "SWIFT" | "VISA" | "VPAY" | "VOUCHER" | "PAY_BY_BANK" | "AMERICAN_EXPRESS" | "CARTA_SI" | "CARTE_BLEUE" | "DANKORT" | "DINERS_CLUB" | "DISCOVER" | "JCB" | "LASER" | "UNIONPAY" | "ALMA" | "BANCOMATPAY" | "BILLIE" | "BILLINK" | "BLIK" | "RIVERTY" | "SATISPAY" | "SWISH" | "TRUSTLY" | "TWINT" | "MBWAY" | "MULTIBANCO" | "PAYCONIQ" | "BIZUM" | "KLARNA_SLICE_IT" | "MOBILEPAY" | "VIPPS" | "WERO" | "PAYSAFECARD" | "PRZELEWY24" | "CARTES_BANCAIRES" | "OTHERS" | ("UNKNOWN" | "ACH" | "APPLE_PAY" | "BACS" | "BANCONTACT" | "BANK_TRANSFER" | "PONTO_BANK_TRANSFER" | "ENABLE_BANKING_BANK_TRANSFER" | "INTERNAL_TRANSFER" | "CASH" | "CREDITCARD" | "EPS" | "GIFT_CARD" | "GIROPAY" | "GOOGLE_PAY" | "IDEAL" | "KLARNA" | "MASTERCARD" | "MEASTRO" | "PAYPAL" | "POINT_OF_SALE" | "SEPA" | "SOFORT" | "SWIFT" | "VISA" | "VPAY" | "VOUCHER" | "PAY_BY_BANK" | "AMERICAN_EXPRESS" | "CARTA_SI" | "CARTE_BLEUE" | "DANKORT" | "DINERS_CLUB" | "DISCOVER" | "JCB" | "LASER" | "UNIONPAY" | "ALMA" | "BANCOMATPAY" | "BILLIE" | "BILLINK" | "BLIK" | "RIVERTY" | "SATISPAY" | "SWISH" | "TRUSTLY" | "TWINT" | "MBWAY" | "MULTIBANCO" | "PAYCONIQ" | "BIZUM" | "KLARNA_SLICE_IT" | "MOBILEPAY" | "VIPPS" | "WERO" | "PAYSAFECARD" | "PRZELEWY24" | "CARTES_BANCAIRES" | "OTHERS")[] | {in, notIn}.
+         * Build it with {@link eu.tillor.sdk.Filter}; the values are in {@link Method}.
+         */
+        public eu.tillor.sdk.Filter method;
+        /**
+         * Accepts: "MANUAL" | "BANK_TRANSFER" | "TERMINAL" | "ONLINE" | "MANDATE" | ("MANUAL" | "BANK_TRANSFER" | "TERMINAL" | "ONLINE" | "MANDATE")[] | {in, notIn}.
+         * Build it with {@link eu.tillor.sdk.Filter}; the values are in {@link Channel}.
+         */
+        public eu.tillor.sdk.Filter channel;
+        /**
+         * Accepts: "MOLLIE" | "PONTO" | "ENABLE_BANKING" | "MANUAL" | ("MOLLIE" | "PONTO" | "ENABLE_BANKING" | "MANUAL")[] | {in, notIn}.
+         * Build it with {@link eu.tillor.sdk.Filter}; the values are in {@link Provider}.
+         */
+        public eu.tillor.sdk.Filter provider;
+        /**
+         * Accepts: "ADMISOL" | "ODOO" | ("ADMISOL" | "ODOO")[] | {in, notIn}.
+         * Build it with {@link eu.tillor.sdk.Filter}; the values are in {@link AccountingSoftwareProvider}.
+         */
+        public eu.tillor.sdk.Filter accountingSoftwareProvider;
+        /**
+         * Accepts: number | {or} | {min, max, eq}.
+         * Build it with {@link eu.tillor.sdk.Filter}.
+         */
+        public eu.tillor.sdk.Filter amount;
+        /**
+         * Accepts: number | {or} | {min, max, eq}.
+         * Build it with {@link eu.tillor.sdk.Filter}.
+         */
+        public eu.tillor.sdk.Filter amountRefunded;
+        /**
+         * Accepts: number | {or} | {min, max, eq}.
+         * Build it with {@link eu.tillor.sdk.Filter}.
+         */
+        public eu.tillor.sdk.Filter amountRemaining;
+        /**
+         * Accepts: {from, to} | null.
+         * Build it with {@link eu.tillor.sdk.Filter}.
+         */
+        public eu.tillor.sdk.Filter createdAt;
+        /**
+         * Accepts: {from, to} | null.
+         * Build it with {@link eu.tillor.sdk.Filter}.
+         */
+        public eu.tillor.sdk.Filter updatedAt;
+        /**
+         * Accepts: {from, to} | null.
+         * Build it with {@link eu.tillor.sdk.Filter}.
+         */
+        public eu.tillor.sdk.Filter expiresAt;
+        /**
+         * Accepts: {from, to} | null.
+         * Build it with {@link eu.tillor.sdk.Filter}.
+         */
+        public eu.tillor.sdk.Filter paidAt;
+        /**
+         * Accepts: {from, to} | null.
+         * Build it with {@link eu.tillor.sdk.Filter}.
+         */
+        public eu.tillor.sdk.Filter delayUntil;
+        /**
+         * Accepts: string | string[] | {in, contains, startsWith, endsWith, mode}.
+         * Build it with {@link eu.tillor.sdk.Filter}.
+         */
+        public eu.tillor.sdk.Filter currency;
+        /**
+         * Accepts: string | string[] | {in, contains, startsWith, endsWith, mode}.
+         * Build it with {@link eu.tillor.sdk.Filter}.
+         */
+        public eu.tillor.sdk.Filter description;
+        /**
+         * Accepts: string | string[] | {in, contains, startsWith, endsWith, mode}.
+         * Build it with {@link eu.tillor.sdk.Filter}.
+         */
+        public eu.tillor.sdk.Filter reference;
+        /**
+         * Accepts: string | string[] | {in, contains, startsWith, endsWith, mode}.
+         * Build it with {@link eu.tillor.sdk.Filter}.
+         */
+        public eu.tillor.sdk.Filter errorMessage;
+        /**
+         * Accepts: string | string[] | {in, contains, startsWith, endsWith, mode}.
+         * Build it with {@link eu.tillor.sdk.Filter}.
+         */
+        public eu.tillor.sdk.Filter errorMessageTranslationKey;
+        /**
+         * Accepts: {key: value}.
+         */
+        public java.util.Map<String, Object> channelInfo;
+        /**
+         * Accepts: {key: value}.
+         */
+        public java.util.Map<String, Object> accountingSoftwareMetadata;
+        /**
+         * Accepts: boolean.
+         */
+        public Boolean hasStatusChanges;
+        /**
+         * Accepts: boolean.
+         */
+        public Boolean hasNoStatusChanges;
+        /**
+         * Accepts: boolean.
+         */
+        public Boolean hasEventLogs;
+        /**
+         * Accepts: boolean.
+         */
+        public Boolean hasNoEventLogs;
+        /**
+         * Accepts: boolean.
+         */
+        public Boolean hasAuditLogs;
+        /**
+         * Accepts: boolean.
+         */
+        public Boolean hasNoAuditLogs;
+        /**
+         * Accepts: boolean.
+         */
+        public Boolean hasNotificationDeliveries;
+        /**
+         * Accepts: boolean.
+         */
+        public Boolean hasNoNotificationDeliveries;
+        /**
+         * Accepts: boolean.
+         */
+        public Boolean hasComments;
+        /**
+         * Accepts: boolean.
+         */
+        public Boolean hasNoComments;
+        /**
+         * Accepts: string | string[] | {in, contains, startsWith, endsWith, mode}.
+         * Build it with {@link eu.tillor.sdk.Filter}.
+         */
+        public eu.tillor.sdk.Filter statusChangeId;
+        /**
+         * Accepts: string | string[] | {in, contains, startsWith, endsWith, mode}.
+         * Build it with {@link eu.tillor.sdk.Filter}.
+         */
+        public eu.tillor.sdk.Filter eventLogId;
+        /**
+         * Accepts: string | string[] | {in, contains, startsWith, endsWith, mode}.
+         * Build it with {@link eu.tillor.sdk.Filter}.
+         */
+        public eu.tillor.sdk.Filter auditLogId;
+        /**
+         * Accepts: string | string[] | {in, contains, startsWith, endsWith, mode}.
+         * Build it with {@link eu.tillor.sdk.Filter}.
+         */
+        public eu.tillor.sdk.Filter notificationDeliveryId;
+        /**
+         * Accepts: string | string[] | {in, contains, startsWith, endsWith, mode}.
+         * Build it with {@link eu.tillor.sdk.Filter}.
+         */
+        public eu.tillor.sdk.Filter commentId;
+        /**
+         * Accepts: boolean.
+         */
+        public Boolean hasCreatedBy;
+        /**
+         * Accepts: boolean.
+         */
+        public Boolean hasNoCreatedBy;
+        /**
+         * Accepts: boolean.
+         */
+        public Boolean hasInvoice;
+        /**
+         * Accepts: boolean.
+         */
+        public Boolean hasNoInvoice;
+        /**
+         * Accepts: boolean.
+         */
+        public Boolean hasCustomer;
+        /**
+         * Accepts: boolean.
+         */
+        public Boolean hasNoCustomer;
+        /**
+         * Accepts: boolean.
+         */
+        public Boolean hasMandate;
+        /**
+         * Accepts: boolean.
+         */
+        public Boolean hasNoMandate;
+        /**
+         * Accepts: boolean.
+         */
+        public Boolean hasPaymentReport;
+        /**
+         * Accepts: boolean.
+         */
+        public Boolean hasNoPaymentReport;
+        /**
+         * Accepts: boolean.
+         */
+        public Boolean hasPaymentGroup;
+        /**
+         * Accepts: boolean.
+         */
+        public Boolean hasNoPaymentGroup;
+        /**
+         * Accepts: string.
+         */
+        public String search;
+        /**
+         * Accepts: string.
+         */
+        public String cardFingerprint;
+        /**
+         * Accepts: string.
+         */
+        public String maskedNumber;
+
+        /** Values the API accepts for {@code sortBy}. */
+        public enum SortBy implements com.microsoft.kiota.serialization.ValuedEnum {
+            Id("id"),
+            Amount("amount"),
+            AmountRefunded("amountRefunded"),
+            AmountRemaining("amountRemaining"),
+            Currency("currency"),
+            Description("description"),
+            Reference("reference"),
+            CreatedAt("createdAt"),
+            UpdatedAt("updatedAt"),
+            ExpiresAt("expiresAt"),
+            PaidAt("paidAt"),
+            DelayUntil("delayUntil"),
+            ErrorMessage("errorMessage"),
+            ErrorMessageTranslationKey("errorMessageTranslationKey"),
+            Status("status"),
+            Method("method"),
+            Channel("channel"),
+            Provider("provider"),
+            ChannelInfo("channelInfo"),
+            AccountingSoftwareProvider("accountingSoftwareProvider"),
+            AccountingSoftwareMetadata("accountingSoftwareMetadata"),
+            CreatedById("createdById"),
+            InvoiceId("invoiceId"),
+            CustomerId("customerId"),
+            MandateId("mandateId"),
+            PaymentReportId("paymentReportId"),
+            PaymentGroupId("paymentGroupId");
+
+            private final String value;
+
+            SortBy(String value) {
+                this.value = value;
+            }
+
+            @Override
+            public String getValue() {
+                return value;
+            }
+        }
+
+        /** Values the API accepts for {@code sortDir}. */
+        public enum SortDir implements com.microsoft.kiota.serialization.ValuedEnum {
+            Asc("asc"),
+            Desc("desc");
+
+            private final String value;
+
+            SortDir(String value) {
+                this.value = value;
+            }
+
+            @Override
+            public String getValue() {
+                return value;
+            }
+        }
+
+        /** Values the API accepts for {@code include}. */
+        public enum Include implements com.microsoft.kiota.serialization.ValuedEnum {
+            CreatedBy("createdBy"),
+            Invoice("invoice"),
+            Customer("customer"),
+            StatusChanges("statusChanges"),
+            SetupMandate("setupMandate"),
+            Mandate("mandate"),
+            EventLogs("eventLogs"),
+            AuditLogs("auditLogs"),
+            NotificationDeliveries("notificationDeliveries"),
+            Comments("comments"),
+            PaymentReport("paymentReport"),
+            PaymentGroup("paymentGroup"),
+            BankAccountTransaction("bankAccountTransaction");
+
+            private final String value;
+
+            Include(String value) {
+                this.value = value;
+            }
+
+            @Override
+            public String getValue() {
+                return value;
+            }
+        }
+
+        /** Values the API accepts for {@code status}. */
+        public enum Status implements com.microsoft.kiota.serialization.ValuedEnum {
+            PENDING("PENDING"),
+            AUTHORIZED("AUTHORIZED"),
+            PAID("PAID"),
+            CANCELED("CANCELED"),
+            FAILED("FAILED"),
+            EXPIRED("EXPIRED"),
+            REFUNDED("REFUNDED"),
+            PARTIALLY_REFUNDED("PARTIALLY_REFUNDED"),
+            REFUND_PENDING("REFUND_PENDING"),
+            PARTIAL_REFUND_PENDING("PARTIAL_REFUND_PENDING"),
+            CHARGED_BACK("CHARGED_BACK");
+
+            private final String value;
+
+            Status(String value) {
+                this.value = value;
+            }
+
+            @Override
+            public String getValue() {
+                return value;
+            }
+        }
+
+        /** Values the API accepts for {@code method}. */
+        public enum Method implements com.microsoft.kiota.serialization.ValuedEnum {
+            UNKNOWN("UNKNOWN"),
+            ACH("ACH"),
+            APPLE_PAY("APPLE_PAY"),
+            BACS("BACS"),
+            BANCONTACT("BANCONTACT"),
+            BANK_TRANSFER("BANK_TRANSFER"),
+            PONTO_BANK_TRANSFER("PONTO_BANK_TRANSFER"),
+            ENABLE_BANKING_BANK_TRANSFER("ENABLE_BANKING_BANK_TRANSFER"),
+            INTERNAL_TRANSFER("INTERNAL_TRANSFER"),
+            CASH("CASH"),
+            CREDITCARD("CREDITCARD"),
+            EPS("EPS"),
+            GIFT_CARD("GIFT_CARD"),
+            GIROPAY("GIROPAY"),
+            GOOGLE_PAY("GOOGLE_PAY"),
+            IDEAL("IDEAL"),
+            KLARNA("KLARNA"),
+            MASTERCARD("MASTERCARD"),
+            MEASTRO("MEASTRO"),
+            PAYPAL("PAYPAL"),
+            POINT_OF_SALE("POINT_OF_SALE"),
+            SEPA("SEPA"),
+            SOFORT("SOFORT"),
+            SWIFT("SWIFT"),
+            VISA("VISA"),
+            VPAY("VPAY"),
+            VOUCHER("VOUCHER"),
+            PAY_BY_BANK("PAY_BY_BANK"),
+            AMERICAN_EXPRESS("AMERICAN_EXPRESS"),
+            CARTA_SI("CARTA_SI"),
+            CARTE_BLEUE("CARTE_BLEUE"),
+            DANKORT("DANKORT"),
+            DINERS_CLUB("DINERS_CLUB"),
+            DISCOVER("DISCOVER"),
+            JCB("JCB"),
+            LASER("LASER"),
+            UNIONPAY("UNIONPAY"),
+            ALMA("ALMA"),
+            BANCOMATPAY("BANCOMATPAY"),
+            BILLIE("BILLIE"),
+            BILLINK("BILLINK"),
+            BLIK("BLIK"),
+            RIVERTY("RIVERTY"),
+            SATISPAY("SATISPAY"),
+            SWISH("SWISH"),
+            TRUSTLY("TRUSTLY"),
+            TWINT("TWINT"),
+            MBWAY("MBWAY"),
+            MULTIBANCO("MULTIBANCO"),
+            PAYCONIQ("PAYCONIQ"),
+            BIZUM("BIZUM"),
+            KLARNA_SLICE_IT("KLARNA_SLICE_IT"),
+            MOBILEPAY("MOBILEPAY"),
+            VIPPS("VIPPS"),
+            WERO("WERO"),
+            PAYSAFECARD("PAYSAFECARD"),
+            PRZELEWY24("PRZELEWY24"),
+            CARTES_BANCAIRES("CARTES_BANCAIRES"),
+            OTHERS("OTHERS");
+
+            private final String value;
+
+            Method(String value) {
+                this.value = value;
+            }
+
+            @Override
+            public String getValue() {
+                return value;
+            }
+        }
+
+        /** Values the API accepts for {@code channel}. */
+        public enum Channel implements com.microsoft.kiota.serialization.ValuedEnum {
+            MANUAL("MANUAL"),
+            BANK_TRANSFER("BANK_TRANSFER"),
+            TERMINAL("TERMINAL"),
+            ONLINE("ONLINE"),
+            MANDATE("MANDATE");
+
+            private final String value;
+
+            Channel(String value) {
+                this.value = value;
+            }
+
+            @Override
+            public String getValue() {
+                return value;
+            }
+        }
+
+        /** Values the API accepts for {@code provider}. */
+        public enum Provider implements com.microsoft.kiota.serialization.ValuedEnum {
+            MOLLIE("MOLLIE"),
+            PONTO("PONTO"),
+            ENABLE_BANKING("ENABLE_BANKING"),
+            MANUAL("MANUAL");
+
+            private final String value;
+
+            Provider(String value) {
+                this.value = value;
+            }
+
+            @Override
+            public String getValue() {
+                return value;
+            }
+        }
+
+        /** Values the API accepts for {@code accountingSoftwareProvider}. */
+        public enum AccountingSoftwareProvider implements com.microsoft.kiota.serialization.ValuedEnum {
+            ADMISOL("ADMISOL"),
+            ODOO("ODOO");
+
+            private final String value;
+
+            AccountingSoftwareProvider(String value) {
+                this.value = value;
+            }
+
+            @Override
+            public String getValue() {
+                return value;
+            }
+        }
+
+        @Override
+        public java.util.LinkedHashMap<String, Object> toQueryMap() {
+            java.util.LinkedHashMap<String, Object> query = new java.util.LinkedHashMap<>();
+            query.put("page", page);
+            query.put("limit", limit);
+            query.put("sortBy", sortBy);
+            query.put("sortDir", sortDir);
+            query.put("include", include);
+            query.put("createdById", createdById);
+            query.put("invoiceId", invoiceId);
+            query.put("customerId", customerId);
+            query.put("mandateId", mandateId);
+            query.put("paymentReportId", paymentReportId);
+            query.put("paymentGroupId", paymentGroupId);
+            query.put("status", status);
+            query.put("method", method);
+            query.put("channel", channel);
+            query.put("provider", provider);
+            query.put("accountingSoftwareProvider", accountingSoftwareProvider);
+            query.put("amount", amount);
+            query.put("amountRefunded", amountRefunded);
+            query.put("amountRemaining", amountRemaining);
+            query.put("createdAt", createdAt);
+            query.put("updatedAt", updatedAt);
+            query.put("expiresAt", expiresAt);
+            query.put("paidAt", paidAt);
+            query.put("delayUntil", delayUntil);
+            query.put("currency", currency);
+            query.put("description", description);
+            query.put("reference", reference);
+            query.put("errorMessage", errorMessage);
+            query.put("errorMessageTranslationKey", errorMessageTranslationKey);
+            query.put("channelInfo", channelInfo);
+            query.put("accountingSoftwareMetadata", accountingSoftwareMetadata);
+            query.put("hasStatusChanges", hasStatusChanges);
+            query.put("hasNoStatusChanges", hasNoStatusChanges);
+            query.put("hasEventLogs", hasEventLogs);
+            query.put("hasNoEventLogs", hasNoEventLogs);
+            query.put("hasAuditLogs", hasAuditLogs);
+            query.put("hasNoAuditLogs", hasNoAuditLogs);
+            query.put("hasNotificationDeliveries", hasNotificationDeliveries);
+            query.put("hasNoNotificationDeliveries", hasNoNotificationDeliveries);
+            query.put("hasComments", hasComments);
+            query.put("hasNoComments", hasNoComments);
+            query.put("statusChangeId", statusChangeId);
+            query.put("eventLogId", eventLogId);
+            query.put("auditLogId", auditLogId);
+            query.put("notificationDeliveryId", notificationDeliveryId);
+            query.put("commentId", commentId);
+            query.put("hasCreatedBy", hasCreatedBy);
+            query.put("hasNoCreatedBy", hasNoCreatedBy);
+            query.put("hasInvoice", hasInvoice);
+            query.put("hasNoInvoice", hasNoInvoice);
+            query.put("hasCustomer", hasCustomer);
+            query.put("hasNoCustomer", hasNoCustomer);
+            query.put("hasMandate", hasMandate);
+            query.put("hasNoMandate", hasNoMandate);
+            query.put("hasPaymentReport", hasPaymentReport);
+            query.put("hasNoPaymentReport", hasNoPaymentReport);
+            query.put("hasPaymentGroup", hasPaymentGroup);
+            query.put("hasNoPaymentGroup", hasNoPaymentGroup);
+            query.put("search", search);
+            query.put("cardFingerprint", cardFingerprint);
+            query.put("maskedNumber", maskedNumber);
+            return query;
+        }
     }
 
     /**
@@ -100,7 +681,16 @@ public final class PaymentsResource {
      *
      * Lists payments with filtering, sorting, pagination, optional includes, and relation-exists filters (`has{Relation}` style). Search matches Tillor payment IDs, references, descriptions, customers, and invoices. Use `cardFingerprint` for an exact match on Mollie `channelInfo.details.cardFingerprint`, `maskedNumber` for an exact match on `channelInfo.details.maskedNumber` or `cardMaskedNumber`, or pass the same values via `search`. Json path filters such as `channelInfo.details.maskedNumber` are also supported.
      */
-    public eu.tillor.sdk.Page<eu.tillor.sdk.generated.models.PaymentWithRelations> page(Consumer<eu.tillor.sdk.generated.orgs.item.payments.PaymentsRequestBuilder.GetQueryParameters> options) {
+    public eu.tillor.sdk.Page<eu.tillor.sdk.generated.models.PaymentWithRelations> page(Consumer<ListQuery> options, RequestOptions request) {
+        return ctx.page(Ops.O442, new String[] {}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.payments.PaymentsRequestBuilder(p, a), (b, c) -> b.get(rc -> c.accept(rc)), r -> r.getItems(), r -> r.getMeta(), ClientContext.query(new ListQuery(), options), request);
+    }
+
+    /**
+     * List Payments
+     *
+     * Lists payments with filtering, sorting, pagination, optional includes, and relation-exists filters (`has{Relation}` style). Search matches Tillor payment IDs, references, descriptions, customers, and invoices. Use `cardFingerprint` for an exact match on Mollie `channelInfo.details.cardFingerprint`, `maskedNumber` for an exact match on `channelInfo.details.maskedNumber` or `cardMaskedNumber`, or pass the same values via `search`. Json path filters such as `channelInfo.details.maskedNumber` are also supported.
+     */
+    public eu.tillor.sdk.Page<eu.tillor.sdk.generated.models.PaymentWithRelations> page(Consumer<ListQuery> options) {
         return page(options, null);
     }
 
@@ -118,8 +708,8 @@ public final class PaymentsResource {
      *
      * Lists payments with filtering, sorting, pagination, optional includes, and relation-exists filters (`has{Relation}` style). Search matches Tillor payment IDs, references, descriptions, customers, and invoices. Use `cardFingerprint` for an exact match on Mollie `channelInfo.details.cardFingerprint`, `maskedNumber` for an exact match on `channelInfo.details.maskedNumber` or `cardMaskedNumber`, or pass the same values via `search`. Json path filters such as `channelInfo.details.maskedNumber` are also supported.
      */
-    public eu.tillor.sdk.PageIterable<eu.tillor.sdk.generated.models.PaymentWithRelations> iterate(Consumer<eu.tillor.sdk.generated.orgs.item.payments.PaymentsRequestBuilder.GetQueryParameters> options, RequestOptions request) {
-        return ctx.iterate(Ops.O442, new String[] {}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.payments.PaymentsRequestBuilder(p, a), (b, c, page) -> b.get(rc -> { c.accept(rc); if (options != null) options.accept(rc.queryParameters); if (page != null) rc.queryParameters.page = page; }), r -> r.getItems(), r -> r.getMeta(), request);
+    public eu.tillor.sdk.PageIterable<eu.tillor.sdk.generated.models.PaymentWithRelations> iterate(Consumer<ListQuery> options, RequestOptions request) {
+        return ctx.iterate(Ops.O442, new String[] {}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.payments.PaymentsRequestBuilder(p, a), (b, c) -> b.get(rc -> c.accept(rc)), r -> r.getItems(), r -> r.getMeta(), ClientContext.query(new ListQuery(), options), request);
     }
 
     /**
@@ -127,7 +717,7 @@ public final class PaymentsResource {
      *
      * Lists payments with filtering, sorting, pagination, optional includes, and relation-exists filters (`has{Relation}` style). Search matches Tillor payment IDs, references, descriptions, customers, and invoices. Use `cardFingerprint` for an exact match on Mollie `channelInfo.details.cardFingerprint`, `maskedNumber` for an exact match on `channelInfo.details.maskedNumber` or `cardMaskedNumber`, or pass the same values via `search`. Json path filters such as `channelInfo.details.maskedNumber` are also supported.
      */
-    public eu.tillor.sdk.PageIterable<eu.tillor.sdk.generated.models.PaymentWithRelations> iterate(Consumer<eu.tillor.sdk.generated.orgs.item.payments.PaymentsRequestBuilder.GetQueryParameters> options) {
+    public eu.tillor.sdk.PageIterable<eu.tillor.sdk.generated.models.PaymentWithRelations> iterate(Consumer<ListQuery> options) {
         return iterate(options, null);
     }
 
@@ -140,13 +730,48 @@ public final class PaymentsResource {
         return iterate(null, null);
     }
 
-    /**
-     * Get Payment
-     *
-     * Returns a single payment by ID with optional relation includes (e.g. customer, invoice).
-     */
-    public eu.tillor.sdk.generated.models.PaymentWithRelations get(String id, Consumer<eu.tillor.sdk.generated.orgs.item.payments.item.ItemRequestBuilder.GetQueryParameters> options, RequestOptions request) {
-        return ctx.send(Ops.O443, new String[] {id}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.payments.item.ItemRequestBuilder(p, a), (b, c, page) -> b.get(rc -> { c.accept(rc); if (options != null) options.accept(rc.queryParameters); }), request);
+    /** Query parameters of {@code payments.get}. Unset fields are not sent. */
+    public static final class GetQuery implements eu.tillor.sdk.internal.TillorQuery {
+        /**
+         * Accepts: ("createdBy" | "invoice" | "customer" | "statusChanges" | "setupMandate" | "mandate" | "eventLogs" | "auditLogs" | "notificationDeliveries" | "comments" | "paymentReport" | "paymentGroup" | "bankAccountTransaction")[].
+         * The values are in {@link Include}.
+         */
+        public java.util.List<Include> include;
+
+        /** Values the API accepts for {@code include}. */
+        public enum Include implements com.microsoft.kiota.serialization.ValuedEnum {
+            CreatedBy("createdBy"),
+            Invoice("invoice"),
+            Customer("customer"),
+            StatusChanges("statusChanges"),
+            SetupMandate("setupMandate"),
+            Mandate("mandate"),
+            EventLogs("eventLogs"),
+            AuditLogs("auditLogs"),
+            NotificationDeliveries("notificationDeliveries"),
+            Comments("comments"),
+            PaymentReport("paymentReport"),
+            PaymentGroup("paymentGroup"),
+            BankAccountTransaction("bankAccountTransaction");
+
+            private final String value;
+
+            Include(String value) {
+                this.value = value;
+            }
+
+            @Override
+            public String getValue() {
+                return value;
+            }
+        }
+
+        @Override
+        public java.util.LinkedHashMap<String, Object> toQueryMap() {
+            java.util.LinkedHashMap<String, Object> query = new java.util.LinkedHashMap<>();
+            query.put("include", include);
+            return query;
+        }
     }
 
     /**
@@ -154,7 +779,16 @@ public final class PaymentsResource {
      *
      * Returns a single payment by ID with optional relation includes (e.g. customer, invoice).
      */
-    public eu.tillor.sdk.generated.models.PaymentWithRelations get(String id, Consumer<eu.tillor.sdk.generated.orgs.item.payments.item.ItemRequestBuilder.GetQueryParameters> options) {
+    public eu.tillor.sdk.generated.models.PaymentWithRelations get(String id, Consumer<GetQuery> options, RequestOptions request) {
+        return ctx.send(Ops.O443, new String[] {id}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.payments.item.ItemRequestBuilder(p, a), (b, c) -> b.get(rc -> c.accept(rc)), ClientContext.query(new GetQuery(), options), request);
+    }
+
+    /**
+     * Get Payment
+     *
+     * Returns a single payment by ID with optional relation includes (e.g. customer, invoice).
+     */
+    public eu.tillor.sdk.generated.models.PaymentWithRelations get(String id, Consumer<GetQuery> options) {
         return get(id, options, null);
     }
 
@@ -167,13 +801,19 @@ public final class PaymentsResource {
         return get(id, null, null);
     }
 
-    /**
-     * EPC QR to pay a credit note
-     *
-     * Builds an EPC QR code that pays a booked credit note of the same customer back to the IBAN of this bank transfer. The structured communication is the credit note's, so the outgoing transfer can be matched when the bank syncs it.
-     */
-    public eu.tillor.sdk.generated.orgs.item.payments.item.creditrefundepcqr.CreditRefundEpcQrGetResponse getCreditRefundEpcQr(String paymentId, Consumer<eu.tillor.sdk.generated.orgs.item.payments.item.creditrefundepcqr.CreditRefundEpcQrRequestBuilder.GetQueryParameters> options, RequestOptions request) {
-        return ctx.send(Ops.O444, new String[] {paymentId}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.payments.item.creditrefundepcqr.CreditRefundEpcQrRequestBuilder(p, a), (b, c, page) -> b.get(rc -> { c.accept(rc); if (options != null) options.accept(rc.queryParameters); }), request);
+    /** Query parameters of {@code payments.getCreditRefundEpcQr}. Unset fields are not sent. */
+    public static final class GetCreditRefundEpcQrQuery implements eu.tillor.sdk.internal.TillorQuery {
+        /**
+         * Accepts: string.
+         */
+        public String creditInvoiceId;
+
+        @Override
+        public java.util.LinkedHashMap<String, Object> toQueryMap() {
+            java.util.LinkedHashMap<String, Object> query = new java.util.LinkedHashMap<>();
+            query.put("creditInvoiceId", creditInvoiceId);
+            return query;
+        }
     }
 
     /**
@@ -181,7 +821,16 @@ public final class PaymentsResource {
      *
      * Builds an EPC QR code that pays a booked credit note of the same customer back to the IBAN of this bank transfer. The structured communication is the credit note's, so the outgoing transfer can be matched when the bank syncs it.
      */
-    public eu.tillor.sdk.generated.orgs.item.payments.item.creditrefundepcqr.CreditRefundEpcQrGetResponse getCreditRefundEpcQr(String paymentId, Consumer<eu.tillor.sdk.generated.orgs.item.payments.item.creditrefundepcqr.CreditRefundEpcQrRequestBuilder.GetQueryParameters> options) {
+    public eu.tillor.sdk.generated.orgs.item.payments.item.creditrefundepcqr.CreditRefundEpcQrGetResponse getCreditRefundEpcQr(String paymentId, Consumer<GetCreditRefundEpcQrQuery> options, RequestOptions request) {
+        return ctx.send(Ops.O444, new String[] {paymentId}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.payments.item.creditrefundepcqr.CreditRefundEpcQrRequestBuilder(p, a), (b, c) -> b.get(rc -> c.accept(rc)), ClientContext.query(new GetCreditRefundEpcQrQuery(), options), request);
+    }
+
+    /**
+     * EPC QR to pay a credit note
+     *
+     * Builds an EPC QR code that pays a booked credit note of the same customer back to the IBAN of this bank transfer. The structured communication is the credit note's, so the outgoing transfer can be matched when the bank syncs it.
+     */
+    public eu.tillor.sdk.generated.orgs.item.payments.item.creditrefundepcqr.CreditRefundEpcQrGetResponse getCreditRefundEpcQr(String paymentId, Consumer<GetCreditRefundEpcQrQuery> options) {
         return getCreditRefundEpcQr(paymentId, options, null);
     }
 
@@ -200,7 +849,7 @@ public final class PaymentsResource {
      * For a Tillor payment backed by a supported provider, fetches latest state from the provider and reapplies webhook-equivalent processing. The server derives the provider transaction id from stored payment fields.
      */
     public java.io.InputStream sync(String paymentId, RequestOptions request) {
-        return ctx.send(Ops.O445, new String[] {paymentId}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.payments.item.sync.SyncRequestBuilder(p, a), (b, c, page) -> b.post(rc -> c.accept(rc)), request);
+        return ctx.send(Ops.O445, new String[] {paymentId}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.payments.item.sync.SyncRequestBuilder(p, a), (b, c) -> b.post(rc -> c.accept(rc)), null, request);
     }
 
     /**
@@ -218,7 +867,7 @@ public final class PaymentsResource {
      * Provider-discriminated ingest. `MOLLIE`: returns an existing Tillor payment when `channelInfo.externalId` matches `paymentId`, otherwise fetches from Mollie using `paymentId` + `profileId`. `MANUAL`: upserts a PAID transferrable payment by `externalId` and assigns it to an OPEN PaymentGroup (`paymentGroupName` / `paymentGroupExternalId`). Requires invoice correction permission.
      */
     public eu.tillor.sdk.generated.orgs.item.payments.ingestexternal.IngestExternalPostResponse ingestExternal(eu.tillor.sdk.generated.orgs.item.payments.ingestexternal.IngestExternalRequestBuilder.IngestExternalPostRequestBody body, RequestOptions request) {
-        return ctx.send(Ops.O446, new String[] {}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.payments.ingestexternal.IngestExternalRequestBuilder(p, a), (b, c, page) -> b.post(body, rc -> c.accept(rc)), request);
+        return ctx.send(Ops.O446, new String[] {}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.payments.ingestexternal.IngestExternalRequestBuilder(p, a), (b, c) -> b.post(body, rc -> c.accept(rc)), null, request);
     }
 
     /**
@@ -236,7 +885,7 @@ public final class PaymentsResource {
      * Deletes a transferrable MANUAL payment previously ingested via `POST /payments/ingest-external` when `channelInfo.externalId` matches. No-ops with `deleted: false` when missing. Requires invoice correction permission.
      */
     public eu.tillor.sdk.generated.orgs.item.payments.external.item.WithExternalDeleteResponse deleteExternal(String externalId, RequestOptions request) {
-        return ctx.send(Ops.O447, new String[] {externalId}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.payments.external.item.WithExternalItemRequestBuilder(p, a), (b, c, page) -> b.delete(rc -> c.accept(rc)), request);
+        return ctx.send(Ops.O447, new String[] {externalId}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.payments.external.item.WithExternalItemRequestBuilder(p, a), (b, c) -> b.delete(rc -> c.accept(rc)), null, request);
     }
 
     /**
@@ -248,13 +897,24 @@ public final class PaymentsResource {
         return deleteExternal(externalId, null);
     }
 
-    /**
-     * List Unassigned Payments
-     *
-     * Lists payments that can be assigned to an invoice. Returns transferrable payments (Mollie synced, Ponto transactions, external MANUAL) in PAID status that have no invoice assigned.
-     */
-    public java.util.List<eu.tillor.sdk.generated.orgs.item.payments.unassigned.Unassigned> listUnassigned(Consumer<eu.tillor.sdk.generated.orgs.item.payments.unassigned.UnassignedRequestBuilder.GetQueryParameters> options, RequestOptions request) {
-        return ctx.send(Ops.O448, new String[] {}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.payments.unassigned.UnassignedRequestBuilder(p, a), (b, c, page) -> b.get(rc -> { c.accept(rc); if (options != null) options.accept(rc.queryParameters); }), request);
+    /** Query parameters of {@code payments.listUnassigned}. Unset fields are not sent. */
+    public static final class ListUnassignedQuery implements eu.tillor.sdk.internal.TillorQuery {
+        /**
+         * Accepts: string.
+         */
+        public String customerId;
+        /**
+         * Accepts: number.
+         */
+        public Double limit;
+
+        @Override
+        public java.util.LinkedHashMap<String, Object> toQueryMap() {
+            java.util.LinkedHashMap<String, Object> query = new java.util.LinkedHashMap<>();
+            query.put("customerId", customerId);
+            query.put("limit", limit);
+            return query;
+        }
     }
 
     /**
@@ -262,7 +922,16 @@ public final class PaymentsResource {
      *
      * Lists payments that can be assigned to an invoice. Returns transferrable payments (Mollie synced, Ponto transactions, external MANUAL) in PAID status that have no invoice assigned.
      */
-    public java.util.List<eu.tillor.sdk.generated.orgs.item.payments.unassigned.Unassigned> listUnassigned(Consumer<eu.tillor.sdk.generated.orgs.item.payments.unassigned.UnassignedRequestBuilder.GetQueryParameters> options) {
+    public java.util.List<eu.tillor.sdk.generated.orgs.item.payments.unassigned.Unassigned> listUnassigned(Consumer<ListUnassignedQuery> options, RequestOptions request) {
+        return ctx.send(Ops.O448, new String[] {}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.payments.unassigned.UnassignedRequestBuilder(p, a), (b, c) -> b.get(rc -> c.accept(rc)), ClientContext.query(new ListUnassignedQuery(), options), request);
+    }
+
+    /**
+     * List Unassigned Payments
+     *
+     * Lists payments that can be assigned to an invoice. Returns transferrable payments (Mollie synced, Ponto transactions, external MANUAL) in PAID status that have no invoice assigned.
+     */
+    public java.util.List<eu.tillor.sdk.generated.orgs.item.payments.unassigned.Unassigned> listUnassigned(Consumer<ListUnassignedQuery> options) {
         return listUnassigned(options, null);
     }
 
@@ -281,7 +950,7 @@ public final class PaymentsResource {
      * Updates the invoice assignment for a transferrable payment. When an invoice is assigned, the payment's customerId is automatically set from the invoice. Passing invoiceId null unassigns the payment. Payments that belong to a payment group cannot be changed here. With force: true, super admins may reassign non-transferrable Mollie payments.
      */
     public eu.tillor.sdk.generated.models.Payment updateInvoiceAssignment(String paymentId, eu.tillor.sdk.generated.orgs.item.payments.item.invoice.InvoicePatchRequestBody body, RequestOptions request) {
-        return ctx.send(Ops.O449, new String[] {paymentId}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.payments.item.invoice.InvoiceRequestBuilder(p, a), (b, c, page) -> b.patch(body, rc -> c.accept(rc)), request);
+        return ctx.send(Ops.O449, new String[] {paymentId}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.payments.item.invoice.InvoiceRequestBuilder(p, a), (b, c) -> b.patch(body, rc -> c.accept(rc)), null, request);
     }
 
     /**
@@ -299,7 +968,7 @@ public final class PaymentsResource {
      * Creates a new manual payment.
      */
     public eu.tillor.sdk.generated.models.Payment create(eu.tillor.sdk.generated.orgs.item.payments.manual.ManualPostRequestBody body, RequestOptions request) {
-        return ctx.send(Ops.O450, new String[] {}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.payments.manual.ManualRequestBuilder(p, a), (b, c, page) -> b.post(body, rc -> c.accept(rc)), request);
+        return ctx.send(Ops.O450, new String[] {}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.payments.manual.ManualRequestBuilder(p, a), (b, c) -> b.post(body, rc -> c.accept(rc)), null, request);
     }
 
     /**
@@ -317,7 +986,7 @@ public final class PaymentsResource {
      * Deletes a manual payment.
      */
     public eu.tillor.sdk.generated.models.Payment delete(String id, RequestOptions request) {
-        return ctx.send(Ops.O451, new String[] {id}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.payments.manual.item.ManualItemRequestBuilder(p, a), (b, c, page) -> b.delete(rc -> c.accept(rc)), request);
+        return ctx.send(Ops.O451, new String[] {id}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.payments.manual.item.ManualItemRequestBuilder(p, a), (b, c) -> b.delete(rc -> c.accept(rc)), null, request);
     }
 
     /**
@@ -335,7 +1004,7 @@ public final class PaymentsResource {
      * Sends a delayed mandate payment to the bank immediately.
      */
     public eu.tillor.sdk.generated.models.Payment skipDelay(String paymentId, RequestOptions request) {
-        return ctx.send(Ops.O452, new String[] {paymentId}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.payments.item.skipdelay.SkipDelayRequestBuilder(p, a), (b, c, page) -> b.post(rc -> c.accept(rc)), request);
+        return ctx.send(Ops.O452, new String[] {paymentId}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.payments.item.skipdelay.SkipDelayRequestBuilder(p, a), (b, c) -> b.post(rc -> c.accept(rc)), null, request);
     }
 
     /**

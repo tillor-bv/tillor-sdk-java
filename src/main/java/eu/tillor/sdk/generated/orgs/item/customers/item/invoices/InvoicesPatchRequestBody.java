@@ -62,7 +62,7 @@ public class InvoicesPatchRequestBody implements AdditionalDataHolder, Parsable 
      */
     @jakarta.annotation.Nonnull
     public Map<String, Object> getAdditionalData() {
-        return this.additionalData;
+        return eu.tillor.sdk.internal.Json.nativeValues(this.additionalData);
     }
     /**
      * Gets the autoGenerateUtilityInvoicesDayOfMonth property value. Day of the month (1-31) on which utility invoices will be automatically generated and sent. If 31 is chosen and the month is shorter, invoices are sent on the last day.
@@ -139,7 +139,7 @@ public class InvoicesPatchRequestBody implements AdditionalDataHolder, Parsable 
         writer.writeObjectValue("excludeFromAutomatedRemindersUntil", this.getExcludeFromAutomatedRemindersUntil());
         writer.writeStringValue("peppolRecipientId", this.getPeppolRecipientId());
         writer.writeObjectValue("utilityBillMandateId", this.getUtilityBillMandateId());
-        writer.writeAdditionalData(this.getAdditionalData());
+        writer.writeAdditionalData(eu.tillor.sdk.internal.Json.nodeValues(this.getAdditionalData()));
     }
     /**
      * Sets the AdditionalData property value. Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.

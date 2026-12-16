@@ -14,13 +14,188 @@ public final class TaskLabelsResource {
         this.ctx = ctx;
     }
 
-    /**
-     * List Task Labels
-     *
-     * Lists available task labels.
-     */
-    public eu.tillor.sdk.Page<eu.tillor.sdk.generated.orgs.item.tasklabels.TaskLabelsGetResponseItems> listLabels(Consumer<eu.tillor.sdk.generated.orgs.item.tasklabels.TaskLabelsRequestBuilder.GetQueryParameters> options, RequestOptions request) {
-        return ctx.page(Ops.O97, new String[] {}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.tasklabels.TaskLabelsRequestBuilder(p, a), (b, c, page) -> b.get(rc -> { c.accept(rc); if (options != null) options.accept(rc.queryParameters); if (page != null) rc.queryParameters.page = page; }), r -> r.getItems(), r -> r.getMeta(), request);
+    /** Query parameters of {@code taskLabels.listLabels}. Unset fields are not sent. */
+    public static final class ListLabelsQuery implements eu.tillor.sdk.internal.TillorQuery {
+        /**
+         * Accepts: integer.
+         */
+        public Integer page;
+        /**
+         * Accepts: integer.
+         */
+        public Integer limit;
+        /**
+         * Accepts: "id" | "name" | "description" | "color" | "targetDays" | "createdAt" | "updatedAt".
+         * The values are in {@link SortBy}.
+         */
+        public SortBy sortBy;
+        /**
+         * Accepts: "asc" | "desc".
+         * The values are in {@link SortDir}.
+         */
+        public SortDir sortDir;
+        /**
+         * Accepts: ("tasks" | "eventLogs" | "auditLogs")[].
+         * The values are in {@link Include}.
+         */
+        public java.util.List<Include> include;
+        /**
+         * Accepts: number | {or} | {min, max, eq}.
+         * Build it with {@link eu.tillor.sdk.Filter}.
+         */
+        public eu.tillor.sdk.Filter targetDays;
+        /**
+         * Accepts: {from, to} | null.
+         * Build it with {@link eu.tillor.sdk.Filter}.
+         */
+        public eu.tillor.sdk.Filter createdAt;
+        /**
+         * Accepts: {from, to} | null.
+         * Build it with {@link eu.tillor.sdk.Filter}.
+         */
+        public eu.tillor.sdk.Filter updatedAt;
+        /**
+         * Accepts: string | string[] | {in, contains, startsWith, endsWith, mode}.
+         * Build it with {@link eu.tillor.sdk.Filter}.
+         */
+        public eu.tillor.sdk.Filter name;
+        /**
+         * Accepts: string | string[] | {in, contains, startsWith, endsWith, mode}.
+         * Build it with {@link eu.tillor.sdk.Filter}.
+         */
+        public eu.tillor.sdk.Filter description;
+        /**
+         * Accepts: string | string[] | {in, contains, startsWith, endsWith, mode}.
+         * Build it with {@link eu.tillor.sdk.Filter}.
+         */
+        public eu.tillor.sdk.Filter color;
+        /**
+         * Accepts: boolean.
+         */
+        public Boolean hasTasks;
+        /**
+         * Accepts: boolean.
+         */
+        public Boolean hasNoTasks;
+        /**
+         * Accepts: boolean.
+         */
+        public Boolean hasEventLogs;
+        /**
+         * Accepts: boolean.
+         */
+        public Boolean hasNoEventLogs;
+        /**
+         * Accepts: boolean.
+         */
+        public Boolean hasAuditLogs;
+        /**
+         * Accepts: boolean.
+         */
+        public Boolean hasNoAuditLogs;
+        /**
+         * Accepts: string | string[] | {in, contains, startsWith, endsWith, mode}.
+         * Build it with {@link eu.tillor.sdk.Filter}.
+         */
+        public eu.tillor.sdk.Filter taskId;
+        /**
+         * Accepts: string | string[] | {in, contains, startsWith, endsWith, mode}.
+         * Build it with {@link eu.tillor.sdk.Filter}.
+         */
+        public eu.tillor.sdk.Filter eventLogId;
+        /**
+         * Accepts: string | string[] | {in, contains, startsWith, endsWith, mode}.
+         * Build it with {@link eu.tillor.sdk.Filter}.
+         */
+        public eu.tillor.sdk.Filter auditLogId;
+        /**
+         * Accepts: string.
+         */
+        public String search;
+
+        /** Values the API accepts for {@code sortBy}. */
+        public enum SortBy implements com.microsoft.kiota.serialization.ValuedEnum {
+            Id("id"),
+            Name("name"),
+            Description("description"),
+            Color("color"),
+            TargetDays("targetDays"),
+            CreatedAt("createdAt"),
+            UpdatedAt("updatedAt");
+
+            private final String value;
+
+            SortBy(String value) {
+                this.value = value;
+            }
+
+            @Override
+            public String getValue() {
+                return value;
+            }
+        }
+
+        /** Values the API accepts for {@code sortDir}. */
+        public enum SortDir implements com.microsoft.kiota.serialization.ValuedEnum {
+            Asc("asc"),
+            Desc("desc");
+
+            private final String value;
+
+            SortDir(String value) {
+                this.value = value;
+            }
+
+            @Override
+            public String getValue() {
+                return value;
+            }
+        }
+
+        /** Values the API accepts for {@code include}. */
+        public enum Include implements com.microsoft.kiota.serialization.ValuedEnum {
+            Tasks("tasks"),
+            EventLogs("eventLogs"),
+            AuditLogs("auditLogs");
+
+            private final String value;
+
+            Include(String value) {
+                this.value = value;
+            }
+
+            @Override
+            public String getValue() {
+                return value;
+            }
+        }
+
+        @Override
+        public java.util.LinkedHashMap<String, Object> toQueryMap() {
+            java.util.LinkedHashMap<String, Object> query = new java.util.LinkedHashMap<>();
+            query.put("page", page);
+            query.put("limit", limit);
+            query.put("sortBy", sortBy);
+            query.put("sortDir", sortDir);
+            query.put("include", include);
+            query.put("targetDays", targetDays);
+            query.put("createdAt", createdAt);
+            query.put("updatedAt", updatedAt);
+            query.put("name", name);
+            query.put("description", description);
+            query.put("color", color);
+            query.put("hasTasks", hasTasks);
+            query.put("hasNoTasks", hasNoTasks);
+            query.put("hasEventLogs", hasEventLogs);
+            query.put("hasNoEventLogs", hasNoEventLogs);
+            query.put("hasAuditLogs", hasAuditLogs);
+            query.put("hasNoAuditLogs", hasNoAuditLogs);
+            query.put("taskId", taskId);
+            query.put("eventLogId", eventLogId);
+            query.put("auditLogId", auditLogId);
+            query.put("search", search);
+            return query;
+        }
     }
 
     /**
@@ -28,7 +203,16 @@ public final class TaskLabelsResource {
      *
      * Lists available task labels.
      */
-    public eu.tillor.sdk.Page<eu.tillor.sdk.generated.orgs.item.tasklabels.TaskLabelsGetResponseItems> listLabels(Consumer<eu.tillor.sdk.generated.orgs.item.tasklabels.TaskLabelsRequestBuilder.GetQueryParameters> options) {
+    public eu.tillor.sdk.Page<eu.tillor.sdk.generated.orgs.item.tasklabels.TaskLabelsGetResponseItems> listLabels(Consumer<ListLabelsQuery> options, RequestOptions request) {
+        return ctx.page(Ops.O97, new String[] {}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.tasklabels.TaskLabelsRequestBuilder(p, a), (b, c) -> b.get(rc -> c.accept(rc)), r -> r.getItems(), r -> r.getMeta(), ClientContext.query(new ListLabelsQuery(), options), request);
+    }
+
+    /**
+     * List Task Labels
+     *
+     * Lists available task labels.
+     */
+    public eu.tillor.sdk.Page<eu.tillor.sdk.generated.orgs.item.tasklabels.TaskLabelsGetResponseItems> listLabels(Consumer<ListLabelsQuery> options) {
         return listLabels(options, null);
     }
 
@@ -46,8 +230,8 @@ public final class TaskLabelsResource {
      *
      * Lists available task labels.
      */
-    public eu.tillor.sdk.PageIterable<eu.tillor.sdk.generated.orgs.item.tasklabels.TaskLabelsGetResponseItems> iterateLabels(Consumer<eu.tillor.sdk.generated.orgs.item.tasklabels.TaskLabelsRequestBuilder.GetQueryParameters> options, RequestOptions request) {
-        return ctx.iterate(Ops.O97, new String[] {}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.tasklabels.TaskLabelsRequestBuilder(p, a), (b, c, page) -> b.get(rc -> { c.accept(rc); if (options != null) options.accept(rc.queryParameters); if (page != null) rc.queryParameters.page = page; }), r -> r.getItems(), r -> r.getMeta(), request);
+    public eu.tillor.sdk.PageIterable<eu.tillor.sdk.generated.orgs.item.tasklabels.TaskLabelsGetResponseItems> iterateLabels(Consumer<ListLabelsQuery> options, RequestOptions request) {
+        return ctx.iterate(Ops.O97, new String[] {}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.tasklabels.TaskLabelsRequestBuilder(p, a), (b, c) -> b.get(rc -> c.accept(rc)), r -> r.getItems(), r -> r.getMeta(), ClientContext.query(new ListLabelsQuery(), options), request);
     }
 
     /**
@@ -55,7 +239,7 @@ public final class TaskLabelsResource {
      *
      * Lists available task labels.
      */
-    public eu.tillor.sdk.PageIterable<eu.tillor.sdk.generated.orgs.item.tasklabels.TaskLabelsGetResponseItems> iterateLabels(Consumer<eu.tillor.sdk.generated.orgs.item.tasklabels.TaskLabelsRequestBuilder.GetQueryParameters> options) {
+    public eu.tillor.sdk.PageIterable<eu.tillor.sdk.generated.orgs.item.tasklabels.TaskLabelsGetResponseItems> iterateLabels(Consumer<ListLabelsQuery> options) {
         return iterateLabels(options, null);
     }
 
@@ -74,7 +258,7 @@ public final class TaskLabelsResource {
      * Creates a task label.
      */
     public eu.tillor.sdk.generated.orgs.item.tasklabels.TaskLabelsPostResponse createLabel(eu.tillor.sdk.generated.orgs.item.tasklabels.TaskLabelsPostRequestBody body, RequestOptions request) {
-        return ctx.send(Ops.O98, new String[] {}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.tasklabels.TaskLabelsRequestBuilder(p, a), (b, c, page) -> b.post(body, rc -> c.accept(rc)), request);
+        return ctx.send(Ops.O98, new String[] {}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.tasklabels.TaskLabelsRequestBuilder(p, a), (b, c) -> b.post(body, rc -> c.accept(rc)), null, request);
     }
 
     /**
@@ -92,7 +276,7 @@ public final class TaskLabelsResource {
      * Gets a task label by its ID.
      */
     public eu.tillor.sdk.generated.orgs.item.tasklabels.item.TaskLabelsGetResponse getLabel(String id, RequestOptions request) {
-        return ctx.send(Ops.O99, new String[] {id}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.tasklabels.item.TaskLabelsItemRequestBuilder(p, a), (b, c, page) -> b.get(rc -> c.accept(rc)), request);
+        return ctx.send(Ops.O99, new String[] {id}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.tasklabels.item.TaskLabelsItemRequestBuilder(p, a), (b, c) -> b.get(rc -> c.accept(rc)), null, request);
     }
 
     /**
@@ -110,7 +294,7 @@ public final class TaskLabelsResource {
      * Deletes a task label. Tasks keep their other labels.
      */
     public eu.tillor.sdk.generated.orgs.item.tasklabels.item.TaskLabelsDeleteResponse deleteLabel(String id, RequestOptions request) {
-        return ctx.send(Ops.O100, new String[] {id}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.tasklabels.item.TaskLabelsItemRequestBuilder(p, a), (b, c, page) -> b.delete(rc -> c.accept(rc)), request);
+        return ctx.send(Ops.O100, new String[] {id}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.tasklabels.item.TaskLabelsItemRequestBuilder(p, a), (b, c) -> b.delete(rc -> c.accept(rc)), null, request);
     }
 
     /**
@@ -128,7 +312,7 @@ public final class TaskLabelsResource {
      * Updates a task label.
      */
     public eu.tillor.sdk.generated.orgs.item.tasklabels.item.TaskLabelsPatchResponse updateLabel(String id, eu.tillor.sdk.generated.orgs.item.tasklabels.item.TaskLabelsPatchRequestBody body, RequestOptions request) {
-        return ctx.send(Ops.O101, new String[] {id}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.tasklabels.item.TaskLabelsItemRequestBuilder(p, a), (b, c, page) -> b.patch(body, rc -> c.accept(rc)), request);
+        return ctx.send(Ops.O101, new String[] {id}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.tasklabels.item.TaskLabelsItemRequestBuilder(p, a), (b, c) -> b.patch(body, rc -> c.accept(rc)), null, request);
     }
 
     /**

@@ -102,7 +102,7 @@ public class NfcTagTransactionWithControllerAndNfcTag implements AdditionalDataH
     /**
      * The reasonTranslationData property
      */
-    private UntypedNode reasonTranslationData;
+    private Object reasonTranslationData;
     /**
      * The reasonTranslationKey property
      */
@@ -165,7 +165,7 @@ public class NfcTagTransactionWithControllerAndNfcTag implements AdditionalDataH
      */
     @jakarta.annotation.Nonnull
     public Map<String, Object> getAdditionalData() {
-        return this.additionalData;
+        return eu.tillor.sdk.internal.Json.nativeValues(this.additionalData);
     }
     /**
      * Gets the amount property value. The amount property
@@ -291,7 +291,7 @@ public class NfcTagTransactionWithControllerAndNfcTag implements AdditionalDataH
         deserializerMap.put("occurredAt", (n) -> { this.setOccurredAt(n.getOffsetDateTimeValue()); });
         deserializerMap.put("origin", (n) -> { this.setOrigin(n.getEnumValue(NfcTagTransactionWithControllerAndNfcTagOrigin::forValue)); });
         deserializerMap.put("projectedBalance", (n) -> { this.setProjectedBalance(n.getDoubleValue()); });
-        deserializerMap.put("reasonTranslationData", (n) -> { this.setReasonTranslationData(n.getObjectValue(UntypedNode::createFromDiscriminatorValue)); });
+        deserializerMap.put("reasonTranslationData", (n) -> { this.setReasonTranslationData(eu.tillor.sdk.internal.Json.toNative(n.getObjectValue(UntypedNode::createFromDiscriminatorValue))); });
         deserializerMap.put("reasonTranslationKey", (n) -> { this.setReasonTranslationKey(n.getStringValue()); });
         deserializerMap.put("status", (n) -> { this.setStatus(n.getEnumValue(NfcTagTransactionWithControllerAndNfcTagStatus::forValue)); });
         deserializerMap.put("syncedAt", (n) -> { this.setSyncedAt(n.getOffsetDateTimeValue()); });
@@ -358,10 +358,10 @@ public class NfcTagTransactionWithControllerAndNfcTag implements AdditionalDataH
     }
     /**
      * Gets the reasonTranslationData property value. The reasonTranslationData property
-     * @return a {@link UntypedNode}
+     * @return a {@link Object}: a Map, List, String, Number, Boolean or null
      */
     @jakarta.annotation.Nullable
-    public UntypedNode getReasonTranslationData() {
+    public Object getReasonTranslationData() {
         return this.reasonTranslationData;
     }
     /**
@@ -439,14 +439,14 @@ public class NfcTagTransactionWithControllerAndNfcTag implements AdditionalDataH
         writer.writeOffsetDateTimeValue("occurredAt", this.getOccurredAt());
         writer.writeEnumValue("origin", this.getOrigin());
         writer.writeDoubleValue("projectedBalance", this.getProjectedBalance());
-        writer.writeObjectValue("reasonTranslationData", this.getReasonTranslationData());
+        writer.writeObjectValue("reasonTranslationData", eu.tillor.sdk.internal.Json.toNode(this.getReasonTranslationData()));
         writer.writeStringValue("reasonTranslationKey", this.getReasonTranslationKey());
         writer.writeEnumValue("status", this.getStatus());
         writer.writeOffsetDateTimeValue("syncedAt", this.getSyncedAt());
         writer.writeStringValue("tapId", this.getTapId());
         writer.writeStringValue("transactionId", this.getTransactionId());
         writer.writeOffsetDateTimeValue("updatedAt", this.getUpdatedAt());
-        writer.writeAdditionalData(this.getAdditionalData());
+        writer.writeAdditionalData(eu.tillor.sdk.internal.Json.nodeValues(this.getAdditionalData()));
     }
     /**
      * Sets the actorId property value. The actorId property
@@ -606,7 +606,7 @@ public class NfcTagTransactionWithControllerAndNfcTag implements AdditionalDataH
      * Sets the reasonTranslationData property value. The reasonTranslationData property
      * @param value Value to set for the reasonTranslationData property.
      */
-    public void setReasonTranslationData(@jakarta.annotation.Nullable final UntypedNode value) {
+    public void setReasonTranslationData(@jakarta.annotation.Nullable final Object value) {
         this.reasonTranslationData = value;
     }
     /**

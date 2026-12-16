@@ -33,7 +33,7 @@ public class EventLogWithRelationsStaffGroup implements AdditionalDataHolder, Pa
     /**
      * The permissionOverrides property
      */
-    private UntypedNode permissionOverrides;
+    private Object permissionOverrides;
     /**
      * The updatedAt property
      */
@@ -60,7 +60,7 @@ public class EventLogWithRelationsStaffGroup implements AdditionalDataHolder, Pa
      */
     @jakarta.annotation.Nonnull
     public Map<String, Object> getAdditionalData() {
-        return this.additionalData;
+        return eu.tillor.sdk.internal.Json.nativeValues(this.additionalData);
     }
     /**
      * Gets the createdAt property value. The createdAt property
@@ -80,7 +80,7 @@ public class EventLogWithRelationsStaffGroup implements AdditionalDataHolder, Pa
         deserializerMap.put("createdAt", (n) -> { this.setCreatedAt(n.getOffsetDateTimeValue()); });
         deserializerMap.put("id", (n) -> { this.setId(n.getStringValue()); });
         deserializerMap.put("name", (n) -> { this.setName(n.getStringValue()); });
-        deserializerMap.put("permissionOverrides", (n) -> { this.setPermissionOverrides(n.getObjectValue(UntypedNode::createFromDiscriminatorValue)); });
+        deserializerMap.put("permissionOverrides", (n) -> { this.setPermissionOverrides(eu.tillor.sdk.internal.Json.toNative(n.getObjectValue(UntypedNode::createFromDiscriminatorValue))); });
         deserializerMap.put("updatedAt", (n) -> { this.setUpdatedAt(n.getOffsetDateTimeValue()); });
         return deserializerMap;
     }
@@ -102,10 +102,10 @@ public class EventLogWithRelationsStaffGroup implements AdditionalDataHolder, Pa
     }
     /**
      * Gets the permissionOverrides property value. The permissionOverrides property
-     * @return a {@link UntypedNode}
+     * @return a {@link Object}: a Map, List, String, Number, Boolean or null
      */
     @jakarta.annotation.Nullable
-    public UntypedNode getPermissionOverrides() {
+    public Object getPermissionOverrides() {
         return this.permissionOverrides;
     }
     /**
@@ -125,9 +125,9 @@ public class EventLogWithRelationsStaffGroup implements AdditionalDataHolder, Pa
         writer.writeOffsetDateTimeValue("createdAt", this.getCreatedAt());
         writer.writeStringValue("id", this.getId());
         writer.writeStringValue("name", this.getName());
-        writer.writeObjectValue("permissionOverrides", this.getPermissionOverrides());
+        writer.writeObjectValue("permissionOverrides", eu.tillor.sdk.internal.Json.toNode(this.getPermissionOverrides()));
         writer.writeOffsetDateTimeValue("updatedAt", this.getUpdatedAt());
-        writer.writeAdditionalData(this.getAdditionalData());
+        writer.writeAdditionalData(eu.tillor.sdk.internal.Json.nodeValues(this.getAdditionalData()));
     }
     /**
      * Sets the AdditionalData property value. Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.
@@ -161,7 +161,7 @@ public class EventLogWithRelationsStaffGroup implements AdditionalDataHolder, Pa
      * Sets the permissionOverrides property value. The permissionOverrides property
      * @param value Value to set for the permissionOverrides property.
      */
-    public void setPermissionOverrides(@jakarta.annotation.Nullable final UntypedNode value) {
+    public void setPermissionOverrides(@jakarta.annotation.Nullable final Object value) {
         this.permissionOverrides = value;
     }
     /**

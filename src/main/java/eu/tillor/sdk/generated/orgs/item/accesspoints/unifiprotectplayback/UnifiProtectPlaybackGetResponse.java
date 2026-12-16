@@ -51,7 +51,7 @@ public class UnifiProtectPlaybackGetResponse implements AdditionalDataHolder, Pa
      */
     @jakarta.annotation.Nonnull
     public Map<String, Object> getAdditionalData() {
-        return this.additionalData;
+        return eu.tillor.sdk.internal.Json.nativeValues(this.additionalData);
     }
     /**
      * Gets the consoleId property value. The consoleId property
@@ -80,7 +80,7 @@ public class UnifiProtectPlaybackGetResponse implements AdditionalDataHolder, Pa
         Objects.requireNonNull(writer);
         writer.writeObjectValue("accessPointCameras", this.getAccessPointCameras());
         writer.writeStringValue("consoleId", this.getConsoleId());
-        writer.writeAdditionalData(this.getAdditionalData());
+        writer.writeAdditionalData(eu.tillor.sdk.internal.Json.nodeValues(this.getAdditionalData()));
     }
     /**
      * Sets the accessPointCameras property value. The accessPointCameras property

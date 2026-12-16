@@ -43,7 +43,7 @@ public class TerrainsPatchRequestBodyGeoJsonMember1GeometriesMember1 implements 
      */
     @jakarta.annotation.Nonnull
     public Map<String, Object> getAdditionalData() {
-        return this.additionalData;
+        return eu.tillor.sdk.internal.Json.nativeValues(this.additionalData);
     }
     /**
      * Gets the coordinates property value. The coordinates property
@@ -80,7 +80,7 @@ public class TerrainsPatchRequestBodyGeoJsonMember1GeometriesMember1 implements 
         Objects.requireNonNull(writer);
         writer.writeCollectionOfPrimitiveValues("coordinates", this.getCoordinates());
         writer.writeStringValue("type", this.getType());
-        writer.writeAdditionalData(this.getAdditionalData());
+        writer.writeAdditionalData(eu.tillor.sdk.internal.Json.nodeValues(this.getAdditionalData()));
     }
     /**
      * Sets the AdditionalData property value. Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.

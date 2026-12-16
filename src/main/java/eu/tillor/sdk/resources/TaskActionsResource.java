@@ -20,7 +20,7 @@ public final class TaskActionsResource {
      * Chooses one of a task's actions, which completes the task. The choice is final: it continues the automation waiting on the task and starts the automation linked to the action. Assignees of the task and administrators.
      */
     public eu.tillor.sdk.generated.models.Task choose(String id, String actionId, eu.tillor.sdk.generated.orgs.item.tasks.item.actions.item.choose.ChoosePostRequestBody body, RequestOptions request) {
-        return ctx.send(Ops.O96, new String[] {id, actionId}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.tasks.item.actions.item.choose.ChooseRequestBuilder(p, a), (b, c, page) -> b.post(body, rc -> c.accept(rc)), request);
+        return ctx.send(Ops.O96, new String[] {id, actionId}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.tasks.item.actions.item.choose.ChooseRequestBuilder(p, a), (b, c) -> b.post(body, rc -> c.accept(rc)), null, request);
     }
 
     /**

@@ -39,7 +39,7 @@ public class OccupationsGetResponseItems implements AdditionalDataHolder, Parsab
     /**
      * The customFields property
      */
-    private UntypedNode customFields;
+    private Object customFields;
     /**
      * The description property
      */
@@ -126,7 +126,7 @@ public class OccupationsGetResponseItems implements AdditionalDataHolder, Parsab
      */
     @jakarta.annotation.Nonnull
     public Map<String, Object> getAdditionalData() {
-        return this.additionalData;
+        return eu.tillor.sdk.internal.Json.nativeValues(this.additionalData);
     }
     /**
      * Gets the auditLogs property value. Only in the response when the request has `include=auditLogs`.
@@ -162,10 +162,10 @@ public class OccupationsGetResponseItems implements AdditionalDataHolder, Parsab
     }
     /**
      * Gets the customFields property value. The customFields property
-     * @return a {@link UntypedNode}
+     * @return a {@link Object}: a Map, List, String, Number, Boolean or null
      */
     @jakarta.annotation.Nullable
-    public UntypedNode getCustomFields() {
+    public Object getCustomFields() {
         return this.customFields;
     }
     /**
@@ -209,7 +209,7 @@ public class OccupationsGetResponseItems implements AdditionalDataHolder, Parsab
         final HashMap<String, java.util.function.Consumer<ParseNode>> deserializerMap = new HashMap<String, java.util.function.Consumer<ParseNode>>(21);
         deserializerMap.put("auditLogs", (n) -> { this.setAuditLogs(n.getCollectionOfObjectValues(AuditLog::createFromDiscriminatorValue)); });
         deserializerMap.put("createdAt", (n) -> { this.setCreatedAt(n.getOffsetDateTimeValue()); });
-        deserializerMap.put("customFields", (n) -> { this.setCustomFields(n.getObjectValue(UntypedNode::createFromDiscriminatorValue)); });
+        deserializerMap.put("customFields", (n) -> { this.setCustomFields(eu.tillor.sdk.internal.Json.toNative(n.getObjectValue(UntypedNode::createFromDiscriminatorValue))); });
         deserializerMap.put("customer", (n) -> { this.setCustomer(n.getObjectValue(OccupationsGetResponseItemsCustomer::createFromDiscriminatorValue)); });
         deserializerMap.put("customerId", (n) -> { this.setCustomerId(n.getStringValue()); });
         deserializerMap.put("description", (n) -> { this.setDescription(n.getStringValue()); });
@@ -336,7 +336,7 @@ public class OccupationsGetResponseItems implements AdditionalDataHolder, Parsab
         writer.writeOffsetDateTimeValue("createdAt", this.getCreatedAt());
         writer.writeObjectValue("customer", this.getCustomer());
         writer.writeStringValue("customerId", this.getCustomerId());
-        writer.writeObjectValue("customFields", this.getCustomFields());
+        writer.writeObjectValue("customFields", eu.tillor.sdk.internal.Json.toNode(this.getCustomFields()));
         writer.writeStringValue("description", this.getDescription());
         writer.writeCollectionOfObjectValues("eventLogs", this.getEventLogs());
         writer.writeObjectValue("extendProduct", this.getExtendProduct());
@@ -353,7 +353,7 @@ public class OccupationsGetResponseItems implements AdditionalDataHolder, Parsab
         writer.writeObjectValue("terrain", this.getTerrain());
         writer.writeStringValue("terrainId", this.getTerrainId());
         writer.writeOffsetDateTimeValue("updatedAt", this.getUpdatedAt());
-        writer.writeAdditionalData(this.getAdditionalData());
+        writer.writeAdditionalData(eu.tillor.sdk.internal.Json.nodeValues(this.getAdditionalData()));
     }
     /**
      * Sets the AdditionalData property value. Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.
@@ -394,7 +394,7 @@ public class OccupationsGetResponseItems implements AdditionalDataHolder, Parsab
      * Sets the customFields property value. The customFields property
      * @param value Value to set for the customFields property.
      */
-    public void setCustomFields(@jakarta.annotation.Nullable final UntypedNode value) {
+    public void setCustomFields(@jakarta.annotation.Nullable final Object value) {
         this.customFields = value;
     }
     /**

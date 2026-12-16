@@ -21,7 +21,7 @@ public class MembershipsGetResponseItems implements AdditionalDataHolder, Parsab
     /**
      * The notificationPreferences property
      */
-    private UntypedNode notificationPreferences;
+    private Object notificationPreferences;
     /**
      * Only in the response when the request has `include=organization`.
      */
@@ -64,7 +64,7 @@ public class MembershipsGetResponseItems implements AdditionalDataHolder, Parsab
      */
     @jakarta.annotation.Nonnull
     public Map<String, Object> getAdditionalData() {
-        return this.additionalData;
+        return eu.tillor.sdk.internal.Json.nativeValues(this.additionalData);
     }
     /**
      * The deserialization information for the current model
@@ -74,7 +74,7 @@ public class MembershipsGetResponseItems implements AdditionalDataHolder, Parsab
     public Map<String, java.util.function.Consumer<ParseNode>> getFieldDeserializers() {
         final HashMap<String, java.util.function.Consumer<ParseNode>> deserializerMap = new HashMap<String, java.util.function.Consumer<ParseNode>>(7);
         deserializerMap.put("id", (n) -> { this.setId(n.getStringValue()); });
-        deserializerMap.put("notificationPreferences", (n) -> { this.setNotificationPreferences(n.getObjectValue(UntypedNode::createFromDiscriminatorValue)); });
+        deserializerMap.put("notificationPreferences", (n) -> { this.setNotificationPreferences(eu.tillor.sdk.internal.Json.toNative(n.getObjectValue(UntypedNode::createFromDiscriminatorValue))); });
         deserializerMap.put("organization", (n) -> { this.setOrganization(n.getObjectValue(MembershipsGetResponseItemsOrganization::createFromDiscriminatorValue)); });
         deserializerMap.put("organizationId", (n) -> { this.setOrganizationId(n.getStringValue()); });
         deserializerMap.put("permissions", (n) -> { this.setPermissions(n.getCollectionOfPrimitiveValues(String.class)); });
@@ -92,10 +92,10 @@ public class MembershipsGetResponseItems implements AdditionalDataHolder, Parsab
     }
     /**
      * Gets the notificationPreferences property value. The notificationPreferences property
-     * @return a {@link UntypedNode}
+     * @return a {@link Object}: a Map, List, String, Number, Boolean or null
      */
     @jakarta.annotation.Nullable
-    public UntypedNode getNotificationPreferences() {
+    public Object getNotificationPreferences() {
         return this.notificationPreferences;
     }
     /**
@@ -145,13 +145,13 @@ public class MembershipsGetResponseItems implements AdditionalDataHolder, Parsab
     public void serialize(@jakarta.annotation.Nonnull final SerializationWriter writer) {
         Objects.requireNonNull(writer);
         writer.writeStringValue("id", this.getId());
-        writer.writeObjectValue("notificationPreferences", this.getNotificationPreferences());
+        writer.writeObjectValue("notificationPreferences", eu.tillor.sdk.internal.Json.toNode(this.getNotificationPreferences()));
         writer.writeObjectValue("organization", this.getOrganization());
         writer.writeStringValue("organizationId", this.getOrganizationId());
         writer.writeCollectionOfPrimitiveValues("permissions", this.getPermissions());
         writer.writeObjectValue("user", this.getUser());
         writer.writeStringValue("userId", this.getUserId());
-        writer.writeAdditionalData(this.getAdditionalData());
+        writer.writeAdditionalData(eu.tillor.sdk.internal.Json.nodeValues(this.getAdditionalData()));
     }
     /**
      * Sets the AdditionalData property value. Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.
@@ -171,7 +171,7 @@ public class MembershipsGetResponseItems implements AdditionalDataHolder, Parsab
      * Sets the notificationPreferences property value. The notificationPreferences property
      * @param value Value to set for the notificationPreferences property.
      */
-    public void setNotificationPreferences(@jakarta.annotation.Nullable final UntypedNode value) {
+    public void setNotificationPreferences(@jakarta.annotation.Nullable final Object value) {
         this.notificationPreferences = value;
     }
     /**

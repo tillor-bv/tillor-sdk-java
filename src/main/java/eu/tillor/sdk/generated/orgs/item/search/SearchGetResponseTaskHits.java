@@ -56,7 +56,7 @@ public class SearchGetResponseTaskHits implements AdditionalDataHolder, Parsable
     /**
      * The customFields property
      */
-    private UntypedNode customFields;
+    private Object customFields;
     /**
      * The deadlineNotifiedAt property
      */
@@ -179,7 +179,7 @@ public class SearchGetResponseTaskHits implements AdditionalDataHolder, Parsable
      */
     @jakarta.annotation.Nonnull
     public Map<String, Object> getAdditionalData() {
-        return this.additionalData;
+        return eu.tillor.sdk.internal.Json.nativeValues(this.additionalData);
     }
     /**
      * Gets the chosenActionId property value. The chosenActionId property
@@ -231,10 +231,10 @@ public class SearchGetResponseTaskHits implements AdditionalDataHolder, Parsable
     }
     /**
      * Gets the customFields property value. The customFields property
-     * @return a {@link UntypedNode}
+     * @return a {@link Object}: a Map, List, String, Number, Boolean or null
      */
     @jakarta.annotation.Nullable
-    public UntypedNode getCustomFields() {
+    public Object getCustomFields() {
         return this.customFields;
     }
     /**
@@ -277,7 +277,7 @@ public class SearchGetResponseTaskHits implements AdditionalDataHolder, Parsable
         deserializerMap.put("completionLocked", (n) -> { this.setCompletionLocked(n.getBooleanValue()); });
         deserializerMap.put("createdAt", (n) -> { this.setCreatedAt(n.getOffsetDateTimeValue()); });
         deserializerMap.put("createdById", (n) -> { this.setCreatedById(n.getStringValue()); });
-        deserializerMap.put("customFields", (n) -> { this.setCustomFields(n.getObjectValue(UntypedNode::createFromDiscriminatorValue)); });
+        deserializerMap.put("customFields", (n) -> { this.setCustomFields(eu.tillor.sdk.internal.Json.toNative(n.getObjectValue(UntypedNode::createFromDiscriminatorValue))); });
         deserializerMap.put("deadlineNotifiedAt", (n) -> { this.setDeadlineNotifiedAt(n.getOffsetDateTimeValue()); });
         deserializerMap.put("description", (n) -> { this.setDescription(n.getStringValue()); });
         deserializerMap.put("dueDate", (n) -> { this.setDueDate(n.getOffsetDateTimeValue()); });
@@ -442,7 +442,7 @@ public class SearchGetResponseTaskHits implements AdditionalDataHolder, Parsable
         writer.writeBooleanValue("completionLocked", this.getCompletionLocked());
         writer.writeOffsetDateTimeValue("createdAt", this.getCreatedAt());
         writer.writeStringValue("createdById", this.getCreatedById());
-        writer.writeObjectValue("customFields", this.getCustomFields());
+        writer.writeObjectValue("customFields", eu.tillor.sdk.internal.Json.toNode(this.getCustomFields()));
         writer.writeOffsetDateTimeValue("deadlineNotifiedAt", this.getDeadlineNotifiedAt());
         writer.writeStringValue("description", this.getDescription());
         writer.writeOffsetDateTimeValue("dueDate", this.getDueDate());
@@ -462,7 +462,7 @@ public class SearchGetResponseTaskHits implements AdditionalDataHolder, Parsable
         writer.writeStringValue("title", this.getTitle());
         writer.writeOffsetDateTimeValue("updatedAt", this.getUpdatedAt());
         writer.writeStringValue("url", this.getUrl());
-        writer.writeAdditionalData(this.getAdditionalData());
+        writer.writeAdditionalData(eu.tillor.sdk.internal.Json.nodeValues(this.getAdditionalData()));
     }
     /**
      * Sets the actionChosenAt property value. The actionChosenAt property
@@ -538,7 +538,7 @@ public class SearchGetResponseTaskHits implements AdditionalDataHolder, Parsable
      * Sets the customFields property value. The customFields property
      * @param value Value to set for the customFields property.
      */
-    public void setCustomFields(@jakarta.annotation.Nullable final UntypedNode value) {
+    public void setCustomFields(@jakarta.annotation.Nullable final Object value) {
         this.customFields = value;
     }
     /**

@@ -20,7 +20,7 @@ public final class EmailNotificationDeliveryAttachmentsResource {
      * Returns a short-lived download URL for an attachment of a sent email. Links to stored files are signed again on every call, so they keep working after the link in the email expired.
      */
     public eu.tillor.sdk.generated.orgs.item.emailnotificationdeliveries.item.attachments.item.url.UrlGetResponse getUrl(String id, String index, RequestOptions request) {
-        return ctx.send(Ops.O662, new String[] {id, index}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.emailnotificationdeliveries.item.attachments.item.url.UrlRequestBuilder(p, a), (b, c, page) -> b.get(rc -> c.accept(rc)), request);
+        return ctx.send(Ops.O662, new String[] {id, index}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.emailnotificationdeliveries.item.attachments.item.url.UrlRequestBuilder(p, a), (b, c) -> b.get(rc -> c.accept(rc)), null, request);
     }
 
     /**

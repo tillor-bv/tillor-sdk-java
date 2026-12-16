@@ -51,7 +51,7 @@ public class ImportPostResponse implements AdditionalDataHolder, Parsable {
      */
     @jakarta.annotation.Nonnull
     public Map<String, Object> getAdditionalData() {
-        return this.additionalData;
+        return eu.tillor.sdk.internal.Json.nativeValues(this.additionalData);
     }
     /**
      * Gets the created property value. The created property
@@ -108,7 +108,7 @@ public class ImportPostResponse implements AdditionalDataHolder, Parsable {
         writer.writeDoubleValue("skipped", this.getSkipped());
         writer.writeDoubleValue("unchanged", this.getUnchanged());
         writer.writeDoubleValue("updated", this.getUpdated());
-        writer.writeAdditionalData(this.getAdditionalData());
+        writer.writeAdditionalData(eu.tillor.sdk.internal.Json.nodeValues(this.getAdditionalData()));
     }
     /**
      * Sets the AdditionalData property value. Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.

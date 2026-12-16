@@ -25,7 +25,9 @@ Tillor tillor = Tillor.builder().apiKey(System.getenv("TILLOR_API_KEY")).organiz
 var page = tillor.customers().page(q -> { q.search = "Peeters"; q.limit = 25; });
 ```
 
-`organization` takes the organization's id or its slug.
+`organization` takes the organization's id or its slug. The base URL defaults to
+`https://api.tillor.eu`; `https://tillor.eu/api` (or any base with a path, with or without a
+trailing slash) works the same: `Tillor.builder().baseUrl("https://tillor.eu/api")`.
 
 ## Organizations and credentials
 
@@ -52,14 +54,43 @@ Tillor platform = Tillor.builder()
 ## Pagination
 
 ```java
-var first = tillor.customers().page(q -> q.status = "ACTIVE");
+var first = tillor.customers().page(q -> q.status = Filter.of(CustomersResource.ListQuery.Status.VIP));
 var second = first.nextPage();                  // null on the last page
 
-for (var customer : tillor.customers().iterate(q -> q.status = "ACTIVE")) {
+for (var customer : tillor.customers().iterate(q -> q.search = "Peeters")) {
     System.out.println(customer.getId());
 }
 var ten = tillor.customers().iterate().stream().limit(10).toList();
 ```
+
+## Filters
+
+Every list and get call takes a lambda that fills its query object (`PaymentGroupsResource.ListQuery`,
+...), whose fields are typed from the API spec. Fields that accept more than one shape take a
+`Filter`; each field's Javadoc lists the shapes and its enum holds the values.
+
+```java
+import eu.tillor.sdk.Filter;
+import eu.tillor.sdk.resources.InvoicesResource.ListQuery.PaymentStatus;
+
+tillor.paymentGroups().page(q -> q.metadata = Map.of("externalShiftId", shiftId));
+// ?metadata[externalShiftId]=...
+tillor.invoices().page(q -> {
+    q.paymentStatus = Filter.in(PaymentStatus.UNPAID, PaymentStatus.PARTIALLY_PAID);
+    q.createdAt = Filter.range(OffsetDateTime.parse("2026-01-01T00:00:00Z"), null);
+});
+// ?paymentStatus[in][0]=UNPAID&paymentStatus[in][1]=PARTIALLY_PAID&createdAt[from]=2026-01-01T00%3A00%3A00Z
+tillor.customers().page(q -> q.lastName = Filter.contains("peet").with("mode", "insensitive"));
+tillor.paymentGroups().page(q -> q.invoiceId = Filter.isNull());   // ?invoiceId=null
+```
+
+A value the query string cannot carry (an empty list, a key with `[` or `]`, NaN, an object the
+SDK does not know) throws `TillorConfigurationException` before the request; nothing is left out
+silently.
+
+Free-form JSON fields (`metadata`, `customFields`, ...) come back as plain Java values: a
+`Map<String, Object>` for an object, `List<Object>` for an array, `String`, `Long` or `Double`,
+`Boolean` and `null`. The same goes for unknown properties in `getAdditionalData()`.
 
 ## Errors
 

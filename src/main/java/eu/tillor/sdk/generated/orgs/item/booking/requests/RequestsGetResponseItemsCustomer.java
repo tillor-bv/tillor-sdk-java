@@ -54,7 +54,7 @@ public class RequestsGetResponseItemsCustomer implements AdditionalDataHolder, P
     /**
      * The customFields property
      */
-    private UntypedNode customFields;
+    private Object customFields;
     /**
      * The displayId property
      */
@@ -82,7 +82,7 @@ public class RequestsGetResponseItemsCustomer implements AdditionalDataHolder, P
     /**
      * The metadata property
      */
-    private UntypedNode metadata;
+    private Object metadata;
     /**
      * The notes property
      */
@@ -141,7 +141,7 @@ public class RequestsGetResponseItemsCustomer implements AdditionalDataHolder, P
      */
     @jakarta.annotation.Nonnull
     public Map<String, Object> getAdditionalData() {
-        return this.additionalData;
+        return eu.tillor.sdk.internal.Json.nativeValues(this.additionalData);
     }
     /**
      * Gets the address property value. The address property
@@ -217,10 +217,10 @@ public class RequestsGetResponseItemsCustomer implements AdditionalDataHolder, P
     }
     /**
      * Gets the customFields property value. The customFields property
-     * @return a {@link UntypedNode}
+     * @return a {@link Object}: a Map, List, String, Number, Boolean or null
      */
     @jakarta.annotation.Nullable
-    public UntypedNode getCustomFields() {
+    public Object getCustomFields() {
         return this.customFields;
     }
     /**
@@ -254,7 +254,7 @@ public class RequestsGetResponseItemsCustomer implements AdditionalDataHolder, P
         deserializerMap.put("consentToMarketing", (n) -> { this.setConsentToMarketing(n.getBooleanValue()); });
         deserializerMap.put("country", (n) -> { this.setCountry(n.getStringValue()); });
         deserializerMap.put("createdAt", (n) -> { this.setCreatedAt(n.getOffsetDateTimeValue()); });
-        deserializerMap.put("customFields", (n) -> { this.setCustomFields(n.getObjectValue(UntypedNode::createFromDiscriminatorValue)); });
+        deserializerMap.put("customFields", (n) -> { this.setCustomFields(eu.tillor.sdk.internal.Json.toNative(n.getObjectValue(UntypedNode::createFromDiscriminatorValue))); });
         deserializerMap.put("customerType", (n) -> { this.setCustomerType(n.getEnumValue(RequestsGetResponseItemsCustomerCustomerType::forValue)); });
         deserializerMap.put("displayId", (n) -> { this.setDisplayId(n.getDoubleValue()); });
         deserializerMap.put("email", (n) -> { this.setEmail(n.getStringValue()); });
@@ -262,7 +262,7 @@ public class RequestsGetResponseItemsCustomer implements AdditionalDataHolder, P
         deserializerMap.put("id", (n) -> { this.setId(n.getStringValue()); });
         deserializerMap.put("lastName", (n) -> { this.setLastName(n.getStringValue()); });
         deserializerMap.put("locale", (n) -> { this.setLocale(n.getStringValue()); });
-        deserializerMap.put("metadata", (n) -> { this.setMetadata(n.getObjectValue(UntypedNode::createFromDiscriminatorValue)); });
+        deserializerMap.put("metadata", (n) -> { this.setMetadata(eu.tillor.sdk.internal.Json.toNative(n.getObjectValue(UntypedNode::createFromDiscriminatorValue))); });
         deserializerMap.put("notes", (n) -> { this.setNotes(n.getStringValue()); });
         deserializerMap.put("personalNumber", (n) -> { this.setPersonalNumber(n.getStringValue()); });
         deserializerMap.put("phone", (n) -> { this.setPhone(n.getStringValue()); });
@@ -308,10 +308,10 @@ public class RequestsGetResponseItemsCustomer implements AdditionalDataHolder, P
     }
     /**
      * Gets the metadata property value. The metadata property
-     * @return a {@link UntypedNode}
+     * @return a {@link Object}: a Map, List, String, Number, Boolean or null
      */
     @jakarta.annotation.Nullable
-    public UntypedNode getMetadata() {
+    public Object getMetadata() {
         return this.metadata;
     }
     /**
@@ -401,14 +401,14 @@ public class RequestsGetResponseItemsCustomer implements AdditionalDataHolder, P
         writer.writeStringValue("country", this.getCountry());
         writer.writeOffsetDateTimeValue("createdAt", this.getCreatedAt());
         writer.writeEnumValue("customerType", this.getCustomerType());
-        writer.writeObjectValue("customFields", this.getCustomFields());
+        writer.writeObjectValue("customFields", eu.tillor.sdk.internal.Json.toNode(this.getCustomFields()));
         writer.writeDoubleValue("displayId", this.getDisplayId());
         writer.writeStringValue("email", this.getEmail());
         writer.writeStringValue("firstName", this.getFirstName());
         writer.writeStringValue("id", this.getId());
         writer.writeStringValue("lastName", this.getLastName());
         writer.writeStringValue("locale", this.getLocale());
-        writer.writeObjectValue("metadata", this.getMetadata());
+        writer.writeObjectValue("metadata", eu.tillor.sdk.internal.Json.toNode(this.getMetadata()));
         writer.writeStringValue("notes", this.getNotes());
         writer.writeStringValue("personalNumber", this.getPersonalNumber());
         writer.writeStringValue("phone", this.getPhone());
@@ -418,7 +418,7 @@ public class RequestsGetResponseItemsCustomer implements AdditionalDataHolder, P
         writer.writeOffsetDateTimeValue("updatedAt", this.getUpdatedAt());
         writer.writeStringValue("vatNumber", this.getVatNumber());
         writer.writeStringValue("zipCode", this.getZipCode());
-        writer.writeAdditionalData(this.getAdditionalData());
+        writer.writeAdditionalData(eu.tillor.sdk.internal.Json.nodeValues(this.getAdditionalData()));
     }
     /**
      * Sets the AdditionalData property value. Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.
@@ -494,7 +494,7 @@ public class RequestsGetResponseItemsCustomer implements AdditionalDataHolder, P
      * Sets the customFields property value. The customFields property
      * @param value Value to set for the customFields property.
      */
-    public void setCustomFields(@jakarta.annotation.Nullable final UntypedNode value) {
+    public void setCustomFields(@jakarta.annotation.Nullable final Object value) {
         this.customFields = value;
     }
     /**
@@ -543,7 +543,7 @@ public class RequestsGetResponseItemsCustomer implements AdditionalDataHolder, P
      * Sets the metadata property value. The metadata property
      * @param value Value to set for the metadata property.
      */
-    public void setMetadata(@jakarta.annotation.Nullable final UntypedNode value) {
+    public void setMetadata(@jakarta.annotation.Nullable final Object value) {
         this.metadata = value;
     }
     /**

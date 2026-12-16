@@ -49,7 +49,7 @@ public class ThermostatsPostRequestBody implements AdditionalDataHolder, Parsabl
      */
     @jakarta.annotation.Nonnull
     public Map<String, Object> getAdditionalData() {
-        return this.additionalData;
+        return eu.tillor.sdk.internal.Json.nativeValues(this.additionalData);
     }
     /**
      * Gets the devEui property value. The devEui property
@@ -96,7 +96,7 @@ public class ThermostatsPostRequestBody implements AdditionalDataHolder, Parsabl
         writer.writeStringValue("devEui", this.getDevEui());
         writer.writeStringValue("name", this.getName());
         writer.writeObjectValue("terrainId", this.getTerrainId());
-        writer.writeAdditionalData(this.getAdditionalData());
+        writer.writeAdditionalData(eu.tillor.sdk.internal.Json.nodeValues(this.getAdditionalData()));
     }
     /**
      * Sets the AdditionalData property value. Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.

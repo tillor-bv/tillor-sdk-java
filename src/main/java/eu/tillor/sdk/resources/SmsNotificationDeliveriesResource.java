@@ -14,13 +14,162 @@ public final class SmsNotificationDeliveriesResource {
         this.ctx = ctx;
     }
 
-    /**
-     * List SMS Notification Deliveries
-     *
-     * Lists SMS notification deliveries with pagination, filtering, sorting, and includes. Use include for relations.
-     */
-    public eu.tillor.sdk.Page<eu.tillor.sdk.generated.models.SmsNotificationDeliveryWithNotificationDelivery> page(Consumer<eu.tillor.sdk.generated.orgs.item.smsnotificationdeliveries.SmsNotificationDeliveriesRequestBuilder.GetQueryParameters> options, RequestOptions request) {
-        return ctx.page(Ops.O663, new String[] {}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.smsnotificationdeliveries.SmsNotificationDeliveriesRequestBuilder(p, a), (b, c, page) -> b.get(rc -> { c.accept(rc); if (options != null) options.accept(rc.queryParameters); if (page != null) rc.queryParameters.page = page; }), r -> r.getItems(), r -> r.getMeta(), request);
+    /** Query parameters of {@code smsNotificationDeliveries.list}. Unset fields are not sent. */
+    public static final class ListQuery implements eu.tillor.sdk.internal.TillorQuery {
+        /**
+         * Accepts: integer.
+         */
+        public Integer page;
+        /**
+         * Accepts: integer.
+         */
+        public Integer limit;
+        /**
+         * Accepts: "id" | "notificationDeliveryId" | "status" | "externalId" | "clickedAt" | "createdAt" | "updatedAt" | "sentAt".
+         * The values are in {@link SortBy}.
+         */
+        public SortBy sortBy;
+        /**
+         * Accepts: "asc" | "desc".
+         * The values are in {@link SortDir}.
+         */
+        public SortDir sortDir;
+        /**
+         * Accepts: "notificationDelivery"[].
+         * The values are in {@link Include}.
+         */
+        public java.util.List<Include> include;
+        /**
+         * Accepts: string | string[] | null.
+         * Build it with {@link eu.tillor.sdk.Filter}.
+         */
+        public eu.tillor.sdk.Filter externalId;
+        /**
+         * Accepts: "PENDING" | "DELAYED" | "SENT" | "FAILED" | "SKIPPED" | "BOUNCED" | "COMPLAINED" | ("PENDING" | "DELAYED" | "SENT" | "FAILED" | "SKIPPED" | "BOUNCED" | "COMPLAINED")[] | {in, notIn}.
+         * Build it with {@link eu.tillor.sdk.Filter}; the values are in {@link Status}.
+         */
+        public eu.tillor.sdk.Filter status;
+        /**
+         * Accepts: {from, to} | null.
+         * Build it with {@link eu.tillor.sdk.Filter}.
+         */
+        public eu.tillor.sdk.Filter clickedAt;
+        /**
+         * Accepts: {from, to} | null.
+         * Build it with {@link eu.tillor.sdk.Filter}.
+         */
+        public eu.tillor.sdk.Filter createdAt;
+        /**
+         * Accepts: {from, to} | null.
+         * Build it with {@link eu.tillor.sdk.Filter}.
+         */
+        public eu.tillor.sdk.Filter updatedAt;
+        /**
+         * Accepts: {from, to} | null.
+         * Build it with {@link eu.tillor.sdk.Filter}.
+         */
+        public eu.tillor.sdk.Filter sentAt;
+        /**
+         * Accepts: string | string[] | {in, contains, startsWith, endsWith, mode}.
+         * Build it with {@link eu.tillor.sdk.Filter}.
+         */
+        public eu.tillor.sdk.Filter notificationDeliveryId;
+
+        /** Values the API accepts for {@code sortBy}. */
+        public enum SortBy implements com.microsoft.kiota.serialization.ValuedEnum {
+            Id("id"),
+            NotificationDeliveryId("notificationDeliveryId"),
+            Status("status"),
+            ExternalId("externalId"),
+            ClickedAt("clickedAt"),
+            CreatedAt("createdAt"),
+            UpdatedAt("updatedAt"),
+            SentAt("sentAt");
+
+            private final String value;
+
+            SortBy(String value) {
+                this.value = value;
+            }
+
+            @Override
+            public String getValue() {
+                return value;
+            }
+        }
+
+        /** Values the API accepts for {@code sortDir}. */
+        public enum SortDir implements com.microsoft.kiota.serialization.ValuedEnum {
+            Asc("asc"),
+            Desc("desc");
+
+            private final String value;
+
+            SortDir(String value) {
+                this.value = value;
+            }
+
+            @Override
+            public String getValue() {
+                return value;
+            }
+        }
+
+        /** Values the API accepts for {@code include}. */
+        public enum Include implements com.microsoft.kiota.serialization.ValuedEnum {
+            NotificationDelivery("notificationDelivery");
+
+            private final String value;
+
+            Include(String value) {
+                this.value = value;
+            }
+
+            @Override
+            public String getValue() {
+                return value;
+            }
+        }
+
+        /** Values the API accepts for {@code status}. */
+        public enum Status implements com.microsoft.kiota.serialization.ValuedEnum {
+            PENDING("PENDING"),
+            DELAYED("DELAYED"),
+            SENT("SENT"),
+            FAILED("FAILED"),
+            SKIPPED("SKIPPED"),
+            BOUNCED("BOUNCED"),
+            COMPLAINED("COMPLAINED");
+
+            private final String value;
+
+            Status(String value) {
+                this.value = value;
+            }
+
+            @Override
+            public String getValue() {
+                return value;
+            }
+        }
+
+        @Override
+        public java.util.LinkedHashMap<String, Object> toQueryMap() {
+            java.util.LinkedHashMap<String, Object> query = new java.util.LinkedHashMap<>();
+            query.put("page", page);
+            query.put("limit", limit);
+            query.put("sortBy", sortBy);
+            query.put("sortDir", sortDir);
+            query.put("include", include);
+            query.put("externalId", externalId);
+            query.put("status", status);
+            query.put("clickedAt", clickedAt);
+            query.put("createdAt", createdAt);
+            query.put("updatedAt", updatedAt);
+            query.put("sentAt", sentAt);
+            query.put("notificationDeliveryId", notificationDeliveryId);
+            return query;
+        }
     }
 
     /**
@@ -28,7 +177,16 @@ public final class SmsNotificationDeliveriesResource {
      *
      * Lists SMS notification deliveries with pagination, filtering, sorting, and includes. Use include for relations.
      */
-    public eu.tillor.sdk.Page<eu.tillor.sdk.generated.models.SmsNotificationDeliveryWithNotificationDelivery> page(Consumer<eu.tillor.sdk.generated.orgs.item.smsnotificationdeliveries.SmsNotificationDeliveriesRequestBuilder.GetQueryParameters> options) {
+    public eu.tillor.sdk.Page<eu.tillor.sdk.generated.models.SmsNotificationDeliveryWithNotificationDelivery> page(Consumer<ListQuery> options, RequestOptions request) {
+        return ctx.page(Ops.O663, new String[] {}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.smsnotificationdeliveries.SmsNotificationDeliveriesRequestBuilder(p, a), (b, c) -> b.get(rc -> c.accept(rc)), r -> r.getItems(), r -> r.getMeta(), ClientContext.query(new ListQuery(), options), request);
+    }
+
+    /**
+     * List SMS Notification Deliveries
+     *
+     * Lists SMS notification deliveries with pagination, filtering, sorting, and includes. Use include for relations.
+     */
+    public eu.tillor.sdk.Page<eu.tillor.sdk.generated.models.SmsNotificationDeliveryWithNotificationDelivery> page(Consumer<ListQuery> options) {
         return page(options, null);
     }
 
@@ -46,8 +204,8 @@ public final class SmsNotificationDeliveriesResource {
      *
      * Lists SMS notification deliveries with pagination, filtering, sorting, and includes. Use include for relations.
      */
-    public eu.tillor.sdk.PageIterable<eu.tillor.sdk.generated.models.SmsNotificationDeliveryWithNotificationDelivery> iterate(Consumer<eu.tillor.sdk.generated.orgs.item.smsnotificationdeliveries.SmsNotificationDeliveriesRequestBuilder.GetQueryParameters> options, RequestOptions request) {
-        return ctx.iterate(Ops.O663, new String[] {}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.smsnotificationdeliveries.SmsNotificationDeliveriesRequestBuilder(p, a), (b, c, page) -> b.get(rc -> { c.accept(rc); if (options != null) options.accept(rc.queryParameters); if (page != null) rc.queryParameters.page = page; }), r -> r.getItems(), r -> r.getMeta(), request);
+    public eu.tillor.sdk.PageIterable<eu.tillor.sdk.generated.models.SmsNotificationDeliveryWithNotificationDelivery> iterate(Consumer<ListQuery> options, RequestOptions request) {
+        return ctx.iterate(Ops.O663, new String[] {}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.smsnotificationdeliveries.SmsNotificationDeliveriesRequestBuilder(p, a), (b, c) -> b.get(rc -> c.accept(rc)), r -> r.getItems(), r -> r.getMeta(), ClientContext.query(new ListQuery(), options), request);
     }
 
     /**
@@ -55,7 +213,7 @@ public final class SmsNotificationDeliveriesResource {
      *
      * Lists SMS notification deliveries with pagination, filtering, sorting, and includes. Use include for relations.
      */
-    public eu.tillor.sdk.PageIterable<eu.tillor.sdk.generated.models.SmsNotificationDeliveryWithNotificationDelivery> iterate(Consumer<eu.tillor.sdk.generated.orgs.item.smsnotificationdeliveries.SmsNotificationDeliveriesRequestBuilder.GetQueryParameters> options) {
+    public eu.tillor.sdk.PageIterable<eu.tillor.sdk.generated.models.SmsNotificationDeliveryWithNotificationDelivery> iterate(Consumer<ListQuery> options) {
         return iterate(options, null);
     }
 
@@ -68,13 +226,36 @@ public final class SmsNotificationDeliveriesResource {
         return iterate(null, null);
     }
 
-    /**
-     * Get SMS Notification Delivery
-     *
-     * Retrieves an SMS notification delivery by its ID. Use include for relations.
-     */
-    public eu.tillor.sdk.generated.models.SmsNotificationDeliveryWithNotificationDelivery get(String id, Consumer<eu.tillor.sdk.generated.orgs.item.smsnotificationdeliveries.item.SmsNotificationDeliveriesItemRequestBuilder.GetQueryParameters> options, RequestOptions request) {
-        return ctx.send(Ops.O664, new String[] {id}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.smsnotificationdeliveries.item.SmsNotificationDeliveriesItemRequestBuilder(p, a), (b, c, page) -> b.get(rc -> { c.accept(rc); if (options != null) options.accept(rc.queryParameters); }), request);
+    /** Query parameters of {@code smsNotificationDeliveries.get}. Unset fields are not sent. */
+    public static final class GetQuery implements eu.tillor.sdk.internal.TillorQuery {
+        /**
+         * Accepts: "notificationDelivery"[].
+         * The values are in {@link Include}.
+         */
+        public java.util.List<Include> include;
+
+        /** Values the API accepts for {@code include}. */
+        public enum Include implements com.microsoft.kiota.serialization.ValuedEnum {
+            NotificationDelivery("notificationDelivery");
+
+            private final String value;
+
+            Include(String value) {
+                this.value = value;
+            }
+
+            @Override
+            public String getValue() {
+                return value;
+            }
+        }
+
+        @Override
+        public java.util.LinkedHashMap<String, Object> toQueryMap() {
+            java.util.LinkedHashMap<String, Object> query = new java.util.LinkedHashMap<>();
+            query.put("include", include);
+            return query;
+        }
     }
 
     /**
@@ -82,7 +263,16 @@ public final class SmsNotificationDeliveriesResource {
      *
      * Retrieves an SMS notification delivery by its ID. Use include for relations.
      */
-    public eu.tillor.sdk.generated.models.SmsNotificationDeliveryWithNotificationDelivery get(String id, Consumer<eu.tillor.sdk.generated.orgs.item.smsnotificationdeliveries.item.SmsNotificationDeliveriesItemRequestBuilder.GetQueryParameters> options) {
+    public eu.tillor.sdk.generated.models.SmsNotificationDeliveryWithNotificationDelivery get(String id, Consumer<GetQuery> options, RequestOptions request) {
+        return ctx.send(Ops.O664, new String[] {id}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.smsnotificationdeliveries.item.SmsNotificationDeliveriesItemRequestBuilder(p, a), (b, c) -> b.get(rc -> c.accept(rc)), ClientContext.query(new GetQuery(), options), request);
+    }
+
+    /**
+     * Get SMS Notification Delivery
+     *
+     * Retrieves an SMS notification delivery by its ID. Use include for relations.
+     */
+    public eu.tillor.sdk.generated.models.SmsNotificationDeliveryWithNotificationDelivery get(String id, Consumer<GetQuery> options) {
         return get(id, options, null);
     }
 

@@ -60,7 +60,7 @@ public class CommentWithRelationsEmailReplyTokens implements AdditionalDataHolde
      */
     @jakarta.annotation.Nonnull
     public Map<String, Object> getAdditionalData() {
-        return this.additionalData;
+        return eu.tillor.sdk.internal.Json.nativeValues(this.additionalData);
     }
     /**
      * Gets the commentId property value. The commentId property
@@ -137,7 +137,7 @@ public class CommentWithRelationsEmailReplyTokens implements AdditionalDataHolde
         writer.writeStringValue("threadId", this.getThreadId());
         writer.writeStringValue("token", this.getToken());
         writer.writeStringValue("userId", this.getUserId());
-        writer.writeAdditionalData(this.getAdditionalData());
+        writer.writeAdditionalData(eu.tillor.sdk.internal.Json.nodeValues(this.getAdditionalData()));
     }
     /**
      * Sets the AdditionalData property value. Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.

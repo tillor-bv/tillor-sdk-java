@@ -77,7 +77,7 @@ public class AccessControllersPostRequestBody implements AdditionalDataHolder, P
      */
     @jakarta.annotation.Nonnull
     public Map<String, Object> getAdditionalData() {
-        return this.additionalData;
+        return eu.tillor.sdk.internal.Json.nativeValues(this.additionalData);
     }
     /**
      * Gets the commandConfig property value. The commandConfig property
@@ -138,7 +138,7 @@ public class AccessControllersPostRequestBody implements AdditionalDataHolder, P
         writer.writeEnumValue("controllerType", this.getControllerType());
         writer.writeBooleanValue("isActive", this.getIsActive());
         writer.writeStringValue("name", this.getName());
-        writer.writeAdditionalData(this.getAdditionalData());
+        writer.writeAdditionalData(eu.tillor.sdk.internal.Json.nodeValues(this.getAdditionalData()));
     }
     /**
      * Sets the accessMethodTypes property value. The accessMethodTypes property

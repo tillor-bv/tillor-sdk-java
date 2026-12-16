@@ -75,7 +75,7 @@ public class RestoreFromTempPostRequestBody implements AdditionalDataHolder, Par
      */
     @jakarta.annotation.Nonnull
     public Map<String, Object> getAdditionalData() {
-        return this.additionalData;
+        return eu.tillor.sdk.internal.Json.nativeValues(this.additionalData);
     }
     /**
      * Gets the archive property value. The archive property
@@ -192,7 +192,7 @@ public class RestoreFromTempPostRequestBody implements AdditionalDataHolder, Par
         writer.writeStringValue("source", this.getSource());
         writer.writeStringValue("tempKey", this.getTempKey());
         writer.writeObjectValue("userMetadata", this.getUserMetadata());
-        writer.writeAdditionalData(this.getAdditionalData());
+        writer.writeAdditionalData(eu.tillor.sdk.internal.Json.nodeValues(this.getAdditionalData()));
     }
     /**
      * Sets the AdditionalData property value. Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.

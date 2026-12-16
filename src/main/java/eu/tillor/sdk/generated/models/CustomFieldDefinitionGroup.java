@@ -122,7 +122,7 @@ public class CustomFieldDefinitionGroup implements AdditionalDataHolder, Parsabl
      */
     @jakarta.annotation.Nonnull
     public Map<String, Object> getAdditionalData() {
-        return this.additionalData;
+        return eu.tillor.sdk.internal.Json.nativeValues(this.additionalData);
     }
     /**
      * Gets the apiOnly property value. The apiOnly property
@@ -349,7 +349,7 @@ public class CustomFieldDefinitionGroup implements AdditionalDataHolder, Parsabl
         writer.writeOffsetDateTimeValue("updatedAt", this.getUpdatedAt());
         writer.writeObjectValue("visibleWhen", this.getVisibleWhen());
         writer.writeObjectValue("writeAccess", this.getWriteAccess());
-        writer.writeAdditionalData(this.getAdditionalData());
+        writer.writeAdditionalData(eu.tillor.sdk.internal.Json.nodeValues(this.getAdditionalData()));
     }
     /**
      * Sets the AdditionalData property value. Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.

@@ -63,7 +63,7 @@ public class AutomationRunsGetResponseItemsInheritedStepsRules implements Additi
      */
     @jakarta.annotation.Nonnull
     public Map<String, Object> getAdditionalData() {
-        return this.additionalData;
+        return eu.tillor.sdk.internal.Json.nativeValues(this.additionalData);
     }
     /**
      * Gets the expected property value. The expected property
@@ -122,7 +122,7 @@ public class AutomationRunsGetResponseItemsInheritedStepsRules implements Additi
         writer.writeStringValue("field", this.getField());
         writer.writeEnumValue("operator", this.getOperator());
         writer.writeBooleanValue("passed", this.getPassed());
-        writer.writeAdditionalData(this.getAdditionalData());
+        writer.writeAdditionalData(eu.tillor.sdk.internal.Json.nodeValues(this.getAdditionalData()));
     }
     /**
      * Sets the actual property value. The actual property

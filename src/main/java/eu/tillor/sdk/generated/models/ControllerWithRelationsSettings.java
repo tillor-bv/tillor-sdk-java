@@ -85,7 +85,7 @@ public class ControllerWithRelationsSettings implements AdditionalDataHolder, Pa
     /**
      * The wifiNetworks property
      */
-    private UntypedNode wifiNetworks;
+    private Object wifiNetworks;
     /**
      * Instantiates a new {@link ControllerWithRelationsSettings} and sets the default values.
      */
@@ -132,7 +132,7 @@ public class ControllerWithRelationsSettings implements AdditionalDataHolder, Pa
      */
     @jakarta.annotation.Nonnull
     public Map<String, Object> getAdditionalData() {
-        return this.additionalData;
+        return eu.tillor.sdk.internal.Json.nativeValues(this.additionalData);
     }
     /**
      * The deserialization information for the current model
@@ -157,7 +157,7 @@ public class ControllerWithRelationsSettings implements AdditionalDataHolder, Pa
         deserializerMap.put("updateFrequency", (n) -> { this.setUpdateFrequency(n.getEnumValue(ControllerWithRelationsSettingsUpdateFrequency::forValue)); });
         deserializerMap.put("updatePeriodFrom", (n) -> { this.setUpdatePeriodFrom(n.getOffsetDateTimeValue()); });
         deserializerMap.put("updatePeriodTo", (n) -> { this.setUpdatePeriodTo(n.getOffsetDateTimeValue()); });
-        deserializerMap.put("wifiNetworks", (n) -> { this.setWifiNetworks(n.getObjectValue(UntypedNode::createFromDiscriminatorValue)); });
+        deserializerMap.put("wifiNetworks", (n) -> { this.setWifiNetworks(eu.tillor.sdk.internal.Json.toNative(n.getObjectValue(UntypedNode::createFromDiscriminatorValue))); });
         return deserializerMap;
     }
     /**
@@ -266,10 +266,10 @@ public class ControllerWithRelationsSettings implements AdditionalDataHolder, Pa
     }
     /**
      * Gets the wifiNetworks property value. The wifiNetworks property
-     * @return a {@link UntypedNode}
+     * @return a {@link Object}: a Map, List, String, Number, Boolean or null
      */
     @jakarta.annotation.Nullable
-    public UntypedNode getWifiNetworks() {
+    public Object getWifiNetworks() {
         return this.wifiNetworks;
     }
     /**
@@ -294,8 +294,8 @@ public class ControllerWithRelationsSettings implements AdditionalDataHolder, Pa
         writer.writeEnumValue("updateFrequency", this.getUpdateFrequency());
         writer.writeOffsetDateTimeValue("updatePeriodFrom", this.getUpdatePeriodFrom());
         writer.writeOffsetDateTimeValue("updatePeriodTo", this.getUpdatePeriodTo());
-        writer.writeObjectValue("wifiNetworks", this.getWifiNetworks());
-        writer.writeAdditionalData(this.getAdditionalData());
+        writer.writeObjectValue("wifiNetworks", eu.tillor.sdk.internal.Json.toNode(this.getWifiNetworks()));
+        writer.writeAdditionalData(eu.tillor.sdk.internal.Json.nodeValues(this.getAdditionalData()));
     }
     /**
      * Sets the aclApiTimeout property value. The aclApiTimeout property
@@ -420,7 +420,7 @@ public class ControllerWithRelationsSettings implements AdditionalDataHolder, Pa
      * Sets the wifiNetworks property value. The wifiNetworks property
      * @param value Value to set for the wifiNetworks property.
      */
-    public void setWifiNetworks(@jakarta.annotation.Nullable final UntypedNode value) {
+    public void setWifiNetworks(@jakarta.annotation.Nullable final Object value) {
         this.wifiNetworks = value;
     }
 }

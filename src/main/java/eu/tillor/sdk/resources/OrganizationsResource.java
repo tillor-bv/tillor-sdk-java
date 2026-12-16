@@ -19,8 +19,8 @@ public final class OrganizationsResource {
      *
      * Returns a list of organizations the user is a member of
      */
-    public com.microsoft.kiota.serialization.UntypedNode list(RequestOptions request) {
-        return ctx.send(Ops.O0, new String[] {}, (a, p) -> new eu.tillor.sdk.generated.organizations.OrganizationsRequestBuilder(p, a), (b, c, page) -> b.get(rc -> c.accept(rc)), request);
+    public Object list(RequestOptions request) {
+        return ctx.send(Ops.O0, new String[] {}, (a, p) -> new eu.tillor.sdk.generated.organizations.OrganizationsRequestBuilder(p, a), (b, c) -> eu.tillor.sdk.internal.Json.toNative(b.get(rc -> c.accept(rc))), null, request);
     }
 
     /**
@@ -28,7 +28,7 @@ public final class OrganizationsResource {
      *
      * Returns a list of organizations the user is a member of
      */
-    public com.microsoft.kiota.serialization.UntypedNode list() {
+    public Object list() {
         return list(null);
     }
 
@@ -38,7 +38,7 @@ public final class OrganizationsResource {
      * Returns an organization by ID if the user has access.
      */
     public eu.tillor.sdk.generated.organizations.item.GetResponse get(String id, RequestOptions request) {
-        return ctx.send(Ops.O1, new String[] {id}, (a, p) -> new eu.tillor.sdk.generated.organizations.item.ItemRequestBuilder(p, a), (b, c, page) -> b.get(rc -> c.accept(rc)), request);
+        return ctx.send(Ops.O1, new String[] {id}, (a, p) -> new eu.tillor.sdk.generated.organizations.item.ItemRequestBuilder(p, a), (b, c) -> b.get(rc -> c.accept(rc)), null, request);
     }
 
     /**

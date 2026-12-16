@@ -30,7 +30,7 @@ public class AccessPointWithRelationsStateEvents implements AdditionalDataHolder
     /**
      * The metadata property
      */
-    private UntypedNode metadata;
+    private Object metadata;
     /**
      * The source property
      */
@@ -69,7 +69,7 @@ public class AccessPointWithRelationsStateEvents implements AdditionalDataHolder
      */
     @jakarta.annotation.Nonnull
     public Map<String, Object> getAdditionalData() {
-        return this.additionalData;
+        return eu.tillor.sdk.internal.Json.nativeValues(this.additionalData);
     }
     /**
      * Gets the createdAt property value. The createdAt property
@@ -89,7 +89,7 @@ public class AccessPointWithRelationsStateEvents implements AdditionalDataHolder
         deserializerMap.put("accessPointId", (n) -> { this.setAccessPointId(n.getStringValue()); });
         deserializerMap.put("createdAt", (n) -> { this.setCreatedAt(n.getOffsetDateTimeValue()); });
         deserializerMap.put("id", (n) -> { this.setId(n.getStringValue()); });
-        deserializerMap.put("metadata", (n) -> { this.setMetadata(n.getObjectValue(UntypedNode::createFromDiscriminatorValue)); });
+        deserializerMap.put("metadata", (n) -> { this.setMetadata(eu.tillor.sdk.internal.Json.toNative(n.getObjectValue(UntypedNode::createFromDiscriminatorValue))); });
         deserializerMap.put("source", (n) -> { this.setSource(n.getStringValue()); });
         deserializerMap.put("state", (n) -> { this.setState(n.getEnumValue(AccessPointWithRelationsStateEventsState::forValue)); });
         return deserializerMap;
@@ -104,10 +104,10 @@ public class AccessPointWithRelationsStateEvents implements AdditionalDataHolder
     }
     /**
      * Gets the metadata property value. The metadata property
-     * @return a {@link UntypedNode}
+     * @return a {@link Object}: a Map, List, String, Number, Boolean or null
      */
     @jakarta.annotation.Nullable
-    public UntypedNode getMetadata() {
+    public Object getMetadata() {
         return this.metadata;
     }
     /**
@@ -135,10 +135,10 @@ public class AccessPointWithRelationsStateEvents implements AdditionalDataHolder
         writer.writeStringValue("accessPointId", this.getAccessPointId());
         writer.writeOffsetDateTimeValue("createdAt", this.getCreatedAt());
         writer.writeStringValue("id", this.getId());
-        writer.writeObjectValue("metadata", this.getMetadata());
+        writer.writeObjectValue("metadata", eu.tillor.sdk.internal.Json.toNode(this.getMetadata()));
         writer.writeStringValue("source", this.getSource());
         writer.writeEnumValue("state", this.getState());
-        writer.writeAdditionalData(this.getAdditionalData());
+        writer.writeAdditionalData(eu.tillor.sdk.internal.Json.nodeValues(this.getAdditionalData()));
     }
     /**
      * Sets the accessPointId property value. The accessPointId property
@@ -172,7 +172,7 @@ public class AccessPointWithRelationsStateEvents implements AdditionalDataHolder
      * Sets the metadata property value. The metadata property
      * @param value Value to set for the metadata property.
      */
-    public void setMetadata(@jakarta.annotation.Nullable final UntypedNode value) {
+    public void setMetadata(@jakarta.annotation.Nullable final Object value) {
         this.metadata = value;
     }
     /**

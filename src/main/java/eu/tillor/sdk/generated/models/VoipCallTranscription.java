@@ -38,7 +38,7 @@ public class VoipCallTranscription implements AdditionalDataHolder, Parsable {
     /**
      * The speech property
      */
-    private UntypedNode speech;
+    private Object speech;
     /**
      * The status property
      */
@@ -77,7 +77,7 @@ public class VoipCallTranscription implements AdditionalDataHolder, Parsable {
      */
     @jakarta.annotation.Nonnull
     public Map<String, Object> getAdditionalData() {
-        return this.additionalData;
+        return eu.tillor.sdk.internal.Json.nativeValues(this.additionalData);
     }
     /**
      * Gets the createdAt property value. The createdAt property
@@ -107,7 +107,7 @@ public class VoipCallTranscription implements AdditionalDataHolder, Parsable {
         deserializerMap.put("id", (n) -> { this.setId(n.getStringValue()); });
         deserializerMap.put("model", (n) -> { this.setModel(n.getStringValue()); });
         deserializerMap.put("provider", (n) -> { this.setProvider(n.getEnumValue(VoipCallTranscriptionProvider::forValue)); });
-        deserializerMap.put("speech", (n) -> { this.setSpeech(n.getObjectValue(UntypedNode::createFromDiscriminatorValue)); });
+        deserializerMap.put("speech", (n) -> { this.setSpeech(eu.tillor.sdk.internal.Json.toNative(n.getObjectValue(UntypedNode::createFromDiscriminatorValue))); });
         deserializerMap.put("status", (n) -> { this.setStatus(n.getEnumValue(VoipCallTranscriptionStatus::forValue)); });
         deserializerMap.put("text", (n) -> { this.setText(n.getStringValue()); });
         deserializerMap.put("updatedAt", (n) -> { this.setUpdatedAt(n.getOffsetDateTimeValue()); });
@@ -140,10 +140,10 @@ public class VoipCallTranscription implements AdditionalDataHolder, Parsable {
     }
     /**
      * Gets the speech property value. The speech property
-     * @return a {@link UntypedNode}
+     * @return a {@link Object}: a Map, List, String, Number, Boolean or null
      */
     @jakarta.annotation.Nullable
-    public UntypedNode getSpeech() {
+    public Object getSpeech() {
         return this.speech;
     }
     /**
@@ -189,12 +189,12 @@ public class VoipCallTranscription implements AdditionalDataHolder, Parsable {
         writer.writeStringValue("id", this.getId());
         writer.writeStringValue("model", this.getModel());
         writer.writeEnumValue("provider", this.getProvider());
-        writer.writeObjectValue("speech", this.getSpeech());
+        writer.writeObjectValue("speech", eu.tillor.sdk.internal.Json.toNode(this.getSpeech()));
         writer.writeEnumValue("status", this.getStatus());
         writer.writeStringValue("text", this.getText());
         writer.writeOffsetDateTimeValue("updatedAt", this.getUpdatedAt());
         writer.writeStringValue("voipCallId", this.getVoipCallId());
-        writer.writeAdditionalData(this.getAdditionalData());
+        writer.writeAdditionalData(eu.tillor.sdk.internal.Json.nodeValues(this.getAdditionalData()));
     }
     /**
      * Sets the AdditionalData property value. Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.
@@ -242,7 +242,7 @@ public class VoipCallTranscription implements AdditionalDataHolder, Parsable {
      * Sets the speech property value. The speech property
      * @param value Value to set for the speech property.
      */
-    public void setSpeech(@jakarta.annotation.Nullable final UntypedNode value) {
+    public void setSpeech(@jakarta.annotation.Nullable final Object value) {
         this.speech = value;
     }
     /**

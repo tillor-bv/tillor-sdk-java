@@ -53,7 +53,7 @@ public class ApiKeysPostRequestBody implements AdditionalDataHolder, Parsable {
      */
     @jakarta.annotation.Nonnull
     public Map<String, Object> getAdditionalData() {
-        return this.additionalData;
+        return eu.tillor.sdk.internal.Json.nativeValues(this.additionalData);
     }
     /**
      * Gets the description property value. The description property
@@ -110,7 +110,7 @@ public class ApiKeysPostRequestBody implements AdditionalDataHolder, Parsable {
         writer.writeStringValue("name", this.getName());
         writer.writeObjectValue("organizationIds", this.getOrganizationIds());
         writer.writeObjectValue("scopes", this.getScopes());
-        writer.writeAdditionalData(this.getAdditionalData());
+        writer.writeAdditionalData(eu.tillor.sdk.internal.Json.nodeValues(this.getAdditionalData()));
     }
     /**
      * Sets the AdditionalData property value. Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.

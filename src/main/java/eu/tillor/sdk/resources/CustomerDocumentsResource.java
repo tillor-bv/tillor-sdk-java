@@ -14,13 +14,319 @@ public final class CustomerDocumentsResource {
         this.ctx = ctx;
     }
 
-    /**
-     * List Customer Documents
-     *
-     * Lists documents for a customer with pagination, filtering, and sorting.
-     */
-    public eu.tillor.sdk.Page<eu.tillor.sdk.generated.models.DocumentWithRelations> page(String customerId, Consumer<eu.tillor.sdk.generated.orgs.item.customers.item.documents.DocumentsRequestBuilder.GetQueryParameters> options, RequestOptions request) {
-        return ctx.page(Ops.O425, new String[] {customerId}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.customers.item.documents.DocumentsRequestBuilder(p, a), (b, c, page) -> b.get(rc -> { c.accept(rc); if (options != null) options.accept(rc.queryParameters); if (page != null) rc.queryParameters.page = page; }), r -> r.getItems(), r -> r.getMeta(), request);
+    /** Query parameters of {@code customerDocuments.list}. Unset fields are not sent. */
+    public static final class ListQuery implements eu.tillor.sdk.internal.TillorQuery {
+        /**
+         * Accepts: integer.
+         */
+        public Integer page;
+        /**
+         * Accepts: integer.
+         */
+        public Integer limit;
+        /**
+         * Accepts: "id" | "customerId" | "name" | "status" | "userMetadata" | "customFields" | "externalId" | "source" | "key" | "previewKey" | "storageClass" | "versionId" | "contentType" | "size" | "etag" | "sha256" | "filename" | "extension" | "createdAt" | "updatedAt" | "metadata".
+         * The values are in {@link SortBy}.
+         */
+        public SortBy sortBy;
+        /**
+         * Accepts: "asc" | "desc".
+         * The values are in {@link SortDir}.
+         */
+        public SortDir sortDir;
+        /**
+         * Accepts: ("customer" | "mandateAgreement" | "signatureRequestSources" | "signatureRequestSigned" | "eventLogs" | "auditLogs" | "printQueueJobs")[].
+         * The values are in {@link Include}.
+         */
+        public java.util.List<Include> include;
+        /**
+         * Accepts: string | string[] | null.
+         * Build it with {@link eu.tillor.sdk.Filter}.
+         */
+        public eu.tillor.sdk.Filter externalId;
+        /**
+         * Accepts: string | string[] | null.
+         * Build it with {@link eu.tillor.sdk.Filter}.
+         */
+        public eu.tillor.sdk.Filter versionId;
+        /**
+         * Accepts: "ACTIVE" | "ARCHIVED" | ("ACTIVE" | "ARCHIVED")[] | {in, notIn}.
+         * Build it with {@link eu.tillor.sdk.Filter}; the values are in {@link Status}.
+         */
+        public eu.tillor.sdk.Filter status;
+        /**
+         * Accepts: {from, to} | null.
+         * Build it with {@link eu.tillor.sdk.Filter}.
+         */
+        public eu.tillor.sdk.Filter createdAt;
+        /**
+         * Accepts: {from, to} | null.
+         * Build it with {@link eu.tillor.sdk.Filter}.
+         */
+        public eu.tillor.sdk.Filter updatedAt;
+        /**
+         * Accepts: string | string[] | {in, contains, startsWith, endsWith, mode}.
+         * Build it with {@link eu.tillor.sdk.Filter}.
+         */
+        public eu.tillor.sdk.Filter name;
+        /**
+         * Accepts: string | string[] | {in, contains, startsWith, endsWith, mode}.
+         * Build it with {@link eu.tillor.sdk.Filter}.
+         */
+        public eu.tillor.sdk.Filter source;
+        /**
+         * Accepts: string | string[] | {in, contains, startsWith, endsWith, mode}.
+         * Build it with {@link eu.tillor.sdk.Filter}.
+         */
+        public eu.tillor.sdk.Filter key;
+        /**
+         * Accepts: string | string[] | {in, contains, startsWith, endsWith, mode}.
+         * Build it with {@link eu.tillor.sdk.Filter}.
+         */
+        public eu.tillor.sdk.Filter previewKey;
+        /**
+         * Accepts: string | string[] | {in, contains, startsWith, endsWith, mode}.
+         * Build it with {@link eu.tillor.sdk.Filter}.
+         */
+        public eu.tillor.sdk.Filter storageClass;
+        /**
+         * Accepts: string | string[] | {in, contains, startsWith, endsWith, mode}.
+         * Build it with {@link eu.tillor.sdk.Filter}.
+         */
+        public eu.tillor.sdk.Filter contentType;
+        /**
+         * Accepts: string | string[] | {in, contains, startsWith, endsWith, mode}.
+         * Build it with {@link eu.tillor.sdk.Filter}.
+         */
+        public eu.tillor.sdk.Filter size;
+        /**
+         * Accepts: string | string[] | {in, contains, startsWith, endsWith, mode}.
+         * Build it with {@link eu.tillor.sdk.Filter}.
+         */
+        public eu.tillor.sdk.Filter etag;
+        /**
+         * Accepts: string | string[] | {in, contains, startsWith, endsWith, mode}.
+         * Build it with {@link eu.tillor.sdk.Filter}.
+         */
+        public eu.tillor.sdk.Filter sha256;
+        /**
+         * Accepts: string | string[] | {in, contains, startsWith, endsWith, mode}.
+         * Build it with {@link eu.tillor.sdk.Filter}.
+         */
+        public eu.tillor.sdk.Filter filename;
+        /**
+         * Accepts: string | string[] | {in, contains, startsWith, endsWith, mode}.
+         * Build it with {@link eu.tillor.sdk.Filter}.
+         */
+        public eu.tillor.sdk.Filter extension;
+        /**
+         * Accepts: {key: value}.
+         */
+        public java.util.Map<String, Object> userMetadata;
+        /**
+         * Accepts: {key: value}.
+         */
+        public java.util.Map<String, Object> customFields;
+        /**
+         * Accepts: {key: value}.
+         */
+        public java.util.Map<String, Object> metadata;
+        /**
+         * Accepts: boolean.
+         */
+        public Boolean hasSignatureRequestSources;
+        /**
+         * Accepts: boolean.
+         */
+        public Boolean hasNoSignatureRequestSources;
+        /**
+         * Accepts: boolean.
+         */
+        public Boolean hasEventLogs;
+        /**
+         * Accepts: boolean.
+         */
+        public Boolean hasNoEventLogs;
+        /**
+         * Accepts: boolean.
+         */
+        public Boolean hasAuditLogs;
+        /**
+         * Accepts: boolean.
+         */
+        public Boolean hasNoAuditLogs;
+        /**
+         * Accepts: boolean.
+         */
+        public Boolean hasPrintQueueJobs;
+        /**
+         * Accepts: boolean.
+         */
+        public Boolean hasNoPrintQueueJobs;
+        /**
+         * Accepts: string | string[] | {in, contains, startsWith, endsWith, mode}.
+         * Build it with {@link eu.tillor.sdk.Filter}.
+         */
+        public eu.tillor.sdk.Filter signatureRequestSourceId;
+        /**
+         * Accepts: string | string[] | {in, contains, startsWith, endsWith, mode}.
+         * Build it with {@link eu.tillor.sdk.Filter}.
+         */
+        public eu.tillor.sdk.Filter eventLogId;
+        /**
+         * Accepts: string | string[] | {in, contains, startsWith, endsWith, mode}.
+         * Build it with {@link eu.tillor.sdk.Filter}.
+         */
+        public eu.tillor.sdk.Filter auditLogId;
+        /**
+         * Accepts: string | string[] | {in, contains, startsWith, endsWith, mode}.
+         * Build it with {@link eu.tillor.sdk.Filter}.
+         */
+        public eu.tillor.sdk.Filter printQueueJobId;
+        /**
+         * Accepts: boolean.
+         */
+        public Boolean hasCustomer;
+        /**
+         * Accepts: boolean.
+         */
+        public Boolean hasNoCustomer;
+
+        /** Values the API accepts for {@code sortBy}. */
+        public enum SortBy implements com.microsoft.kiota.serialization.ValuedEnum {
+            Id("id"),
+            CustomerId("customerId"),
+            Name("name"),
+            Status("status"),
+            UserMetadata("userMetadata"),
+            CustomFields("customFields"),
+            ExternalId("externalId"),
+            Source("source"),
+            Key("key"),
+            PreviewKey("previewKey"),
+            StorageClass("storageClass"),
+            VersionId("versionId"),
+            ContentType("contentType"),
+            Size("size"),
+            Etag("etag"),
+            Sha256("sha256"),
+            Filename("filename"),
+            Extension("extension"),
+            CreatedAt("createdAt"),
+            UpdatedAt("updatedAt"),
+            Metadata("metadata");
+
+            private final String value;
+
+            SortBy(String value) {
+                this.value = value;
+            }
+
+            @Override
+            public String getValue() {
+                return value;
+            }
+        }
+
+        /** Values the API accepts for {@code sortDir}. */
+        public enum SortDir implements com.microsoft.kiota.serialization.ValuedEnum {
+            Asc("asc"),
+            Desc("desc");
+
+            private final String value;
+
+            SortDir(String value) {
+                this.value = value;
+            }
+
+            @Override
+            public String getValue() {
+                return value;
+            }
+        }
+
+        /** Values the API accepts for {@code include}. */
+        public enum Include implements com.microsoft.kiota.serialization.ValuedEnum {
+            Customer("customer"),
+            MandateAgreement("mandateAgreement"),
+            SignatureRequestSources("signatureRequestSources"),
+            SignatureRequestSigned("signatureRequestSigned"),
+            EventLogs("eventLogs"),
+            AuditLogs("auditLogs"),
+            PrintQueueJobs("printQueueJobs");
+
+            private final String value;
+
+            Include(String value) {
+                this.value = value;
+            }
+
+            @Override
+            public String getValue() {
+                return value;
+            }
+        }
+
+        /** Values the API accepts for {@code status}. */
+        public enum Status implements com.microsoft.kiota.serialization.ValuedEnum {
+            ACTIVE("ACTIVE"),
+            ARCHIVED("ARCHIVED");
+
+            private final String value;
+
+            Status(String value) {
+                this.value = value;
+            }
+
+            @Override
+            public String getValue() {
+                return value;
+            }
+        }
+
+        @Override
+        public java.util.LinkedHashMap<String, Object> toQueryMap() {
+            java.util.LinkedHashMap<String, Object> query = new java.util.LinkedHashMap<>();
+            query.put("page", page);
+            query.put("limit", limit);
+            query.put("sortBy", sortBy);
+            query.put("sortDir", sortDir);
+            query.put("include", include);
+            query.put("externalId", externalId);
+            query.put("versionId", versionId);
+            query.put("status", status);
+            query.put("createdAt", createdAt);
+            query.put("updatedAt", updatedAt);
+            query.put("name", name);
+            query.put("source", source);
+            query.put("key", key);
+            query.put("previewKey", previewKey);
+            query.put("storageClass", storageClass);
+            query.put("contentType", contentType);
+            query.put("size", size);
+            query.put("etag", etag);
+            query.put("sha256", sha256);
+            query.put("filename", filename);
+            query.put("extension", extension);
+            query.put("userMetadata", userMetadata);
+            query.put("customFields", customFields);
+            query.put("metadata", metadata);
+            query.put("hasSignatureRequestSources", hasSignatureRequestSources);
+            query.put("hasNoSignatureRequestSources", hasNoSignatureRequestSources);
+            query.put("hasEventLogs", hasEventLogs);
+            query.put("hasNoEventLogs", hasNoEventLogs);
+            query.put("hasAuditLogs", hasAuditLogs);
+            query.put("hasNoAuditLogs", hasNoAuditLogs);
+            query.put("hasPrintQueueJobs", hasPrintQueueJobs);
+            query.put("hasNoPrintQueueJobs", hasNoPrintQueueJobs);
+            query.put("signatureRequestSourceId", signatureRequestSourceId);
+            query.put("eventLogId", eventLogId);
+            query.put("auditLogId", auditLogId);
+            query.put("printQueueJobId", printQueueJobId);
+            query.put("hasCustomer", hasCustomer);
+            query.put("hasNoCustomer", hasNoCustomer);
+            return query;
+        }
     }
 
     /**
@@ -28,7 +334,16 @@ public final class CustomerDocumentsResource {
      *
      * Lists documents for a customer with pagination, filtering, and sorting.
      */
-    public eu.tillor.sdk.Page<eu.tillor.sdk.generated.models.DocumentWithRelations> page(String customerId, Consumer<eu.tillor.sdk.generated.orgs.item.customers.item.documents.DocumentsRequestBuilder.GetQueryParameters> options) {
+    public eu.tillor.sdk.Page<eu.tillor.sdk.generated.models.DocumentWithRelations> page(String customerId, Consumer<ListQuery> options, RequestOptions request) {
+        return ctx.page(Ops.O425, new String[] {customerId}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.customers.item.documents.DocumentsRequestBuilder(p, a), (b, c) -> b.get(rc -> c.accept(rc)), r -> r.getItems(), r -> r.getMeta(), ClientContext.query(new ListQuery(), options), request);
+    }
+
+    /**
+     * List Customer Documents
+     *
+     * Lists documents for a customer with pagination, filtering, and sorting.
+     */
+    public eu.tillor.sdk.Page<eu.tillor.sdk.generated.models.DocumentWithRelations> page(String customerId, Consumer<ListQuery> options) {
         return page(customerId, options, null);
     }
 
@@ -46,8 +361,8 @@ public final class CustomerDocumentsResource {
      *
      * Lists documents for a customer with pagination, filtering, and sorting.
      */
-    public eu.tillor.sdk.PageIterable<eu.tillor.sdk.generated.models.DocumentWithRelations> iterate(String customerId, Consumer<eu.tillor.sdk.generated.orgs.item.customers.item.documents.DocumentsRequestBuilder.GetQueryParameters> options, RequestOptions request) {
-        return ctx.iterate(Ops.O425, new String[] {customerId}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.customers.item.documents.DocumentsRequestBuilder(p, a), (b, c, page) -> b.get(rc -> { c.accept(rc); if (options != null) options.accept(rc.queryParameters); if (page != null) rc.queryParameters.page = page; }), r -> r.getItems(), r -> r.getMeta(), request);
+    public eu.tillor.sdk.PageIterable<eu.tillor.sdk.generated.models.DocumentWithRelations> iterate(String customerId, Consumer<ListQuery> options, RequestOptions request) {
+        return ctx.iterate(Ops.O425, new String[] {customerId}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.customers.item.documents.DocumentsRequestBuilder(p, a), (b, c) -> b.get(rc -> c.accept(rc)), r -> r.getItems(), r -> r.getMeta(), ClientContext.query(new ListQuery(), options), request);
     }
 
     /**
@@ -55,7 +370,7 @@ public final class CustomerDocumentsResource {
      *
      * Lists documents for a customer with pagination, filtering, and sorting.
      */
-    public eu.tillor.sdk.PageIterable<eu.tillor.sdk.generated.models.DocumentWithRelations> iterate(String customerId, Consumer<eu.tillor.sdk.generated.orgs.item.customers.item.documents.DocumentsRequestBuilder.GetQueryParameters> options) {
+    public eu.tillor.sdk.PageIterable<eu.tillor.sdk.generated.models.DocumentWithRelations> iterate(String customerId, Consumer<ListQuery> options) {
         return iterate(customerId, options, null);
     }
 

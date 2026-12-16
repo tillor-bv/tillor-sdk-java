@@ -47,7 +47,7 @@ public class MoveToCustomerPostResponse implements AdditionalDataHolder, Parsabl
      */
     @jakarta.annotation.Nonnull
     public Map<String, Object> getAdditionalData() {
-        return this.additionalData;
+        return eu.tillor.sdk.internal.Json.nativeValues(this.additionalData);
     }
     /**
      * Gets the customerId property value. The customerId property
@@ -94,7 +94,7 @@ public class MoveToCustomerPostResponse implements AdditionalDataHolder, Parsabl
         writer.writeStringValue("customerId", this.getCustomerId());
         writer.writeStringValue("displayId", this.getDisplayId());
         writer.writeStringValue("invoiceId", this.getInvoiceId());
-        writer.writeAdditionalData(this.getAdditionalData());
+        writer.writeAdditionalData(eu.tillor.sdk.internal.Json.nodeValues(this.getAdditionalData()));
     }
     /**
      * Sets the AdditionalData property value. Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.

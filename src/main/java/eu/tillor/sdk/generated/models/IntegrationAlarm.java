@@ -38,7 +38,7 @@ public class IntegrationAlarm implements AdditionalDataHolder, Parsable {
     /**
      * The metadata property
      */
-    private UntypedNode metadata;
+    private Object metadata;
     /**
      * The meterId property
      */
@@ -77,7 +77,7 @@ public class IntegrationAlarm implements AdditionalDataHolder, Parsable {
      */
     @jakarta.annotation.Nonnull
     public Map<String, Object> getAdditionalData() {
-        return this.additionalData;
+        return eu.tillor.sdk.internal.Json.nativeValues(this.additionalData);
     }
     /**
      * Gets the createdAt property value. The createdAt property
@@ -107,7 +107,7 @@ public class IntegrationAlarm implements AdditionalDataHolder, Parsable {
         deserializerMap.put("icyControllerId", (n) -> { this.setIcyControllerId(n.getStringValue()); });
         deserializerMap.put("id", (n) -> { this.setId(n.getStringValue()); });
         deserializerMap.put("message", (n) -> { this.setMessage(n.getStringValue()); });
-        deserializerMap.put("metadata", (n) -> { this.setMetadata(n.getObjectValue(UntypedNode::createFromDiscriminatorValue)); });
+        deserializerMap.put("metadata", (n) -> { this.setMetadata(eu.tillor.sdk.internal.Json.toNative(n.getObjectValue(UntypedNode::createFromDiscriminatorValue))); });
         deserializerMap.put("meterId", (n) -> { this.setMeterId(n.getStringValue()); });
         deserializerMap.put("resolvedAt", (n) -> { this.setResolvedAt(n.getOffsetDateTimeValue()); });
         deserializerMap.put("startedAt", (n) -> { this.setStartedAt(n.getOffsetDateTimeValue()); });
@@ -140,10 +140,10 @@ public class IntegrationAlarm implements AdditionalDataHolder, Parsable {
     }
     /**
      * Gets the metadata property value. The metadata property
-     * @return a {@link UntypedNode}
+     * @return a {@link Object}: a Map, List, String, Number, Boolean or null
      */
     @jakarta.annotation.Nullable
-    public UntypedNode getMetadata() {
+    public Object getMetadata() {
         return this.metadata;
     }
     /**
@@ -189,12 +189,12 @@ public class IntegrationAlarm implements AdditionalDataHolder, Parsable {
         writer.writeStringValue("icyControllerId", this.getIcyControllerId());
         writer.writeStringValue("id", this.getId());
         writer.writeStringValue("message", this.getMessage());
-        writer.writeObjectValue("metadata", this.getMetadata());
+        writer.writeObjectValue("metadata", eu.tillor.sdk.internal.Json.toNode(this.getMetadata()));
         writer.writeStringValue("meterId", this.getMeterId());
         writer.writeOffsetDateTimeValue("resolvedAt", this.getResolvedAt());
         writer.writeOffsetDateTimeValue("startedAt", this.getStartedAt());
         writer.writeOffsetDateTimeValue("updatedAt", this.getUpdatedAt());
-        writer.writeAdditionalData(this.getAdditionalData());
+        writer.writeAdditionalData(eu.tillor.sdk.internal.Json.nodeValues(this.getAdditionalData()));
     }
     /**
      * Sets the AdditionalData property value. Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.
@@ -242,7 +242,7 @@ public class IntegrationAlarm implements AdditionalDataHolder, Parsable {
      * Sets the metadata property value. The metadata property
      * @param value Value to set for the metadata property.
      */
-    public void setMetadata(@jakarta.annotation.Nullable final UntypedNode value) {
+    public void setMetadata(@jakarta.annotation.Nullable final Object value) {
         this.metadata = value;
     }
     /**

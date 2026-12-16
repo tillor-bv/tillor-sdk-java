@@ -91,7 +91,7 @@ public class OrganizationSettingsPatchRequestBody implements Parsable {
     /**
      * The mapCenter property
      */
-    private UntypedNode mapCenter;
+    private Object mapCenter;
     /**
      * The nfcTopUpProductId property
      */
@@ -272,7 +272,7 @@ public class OrganizationSettingsPatchRequestBody implements Parsable {
         deserializerMap.put("lprExitGraceDays", (n) -> { this.setLprExitGraceDays(n.getIntegerValue()); });
         deserializerMap.put("lprExitGraceEnabled", (n) -> { this.setLprExitGraceEnabled(n.getBooleanValue()); });
         deserializerMap.put("mapBearing", (n) -> { this.setMapBearing(n.getDoubleValue()); });
-        deserializerMap.put("mapCenter", (n) -> { this.setMapCenter(n.getObjectValue(UntypedNode::createFromDiscriminatorValue)); });
+        deserializerMap.put("mapCenter", (n) -> { this.setMapCenter(eu.tillor.sdk.internal.Json.toNative(n.getObjectValue(UntypedNode::createFromDiscriminatorValue))); });
         deserializerMap.put("nfcTopUpProductId", (n) -> { this.setNfcTopUpProductId(n.getObjectValue(OrganizationSettingsPatchRequestBodyNfcTopUpProductId::createFromDiscriminatorValue)); });
         deserializerMap.put("occupationRentPeriods", (n) -> { this.setOccupationRentPeriods(n.getCollectionOfObjectValues(OrganizationSettingsPatchRequestBodyOccupationRentPeriods::createFromDiscriminatorValue)); });
         deserializerMap.put("openingHoursSchedule", (n) -> { this.setOpeningHoursSchedule(n.getObjectValue(OrganizationSettingsPatchRequestBodyOpeningHoursSchedule::createFromDiscriminatorValue)); });
@@ -375,10 +375,10 @@ public class OrganizationSettingsPatchRequestBody implements Parsable {
     }
     /**
      * Gets the mapCenter property value. The mapCenter property
-     * @return a {@link UntypedNode}
+     * @return a {@link Object}: a Map, List, String, Number, Boolean or null
      */
     @jakarta.annotation.Nullable
-    public UntypedNode getMapCenter() {
+    public Object getMapCenter() {
         return this.mapCenter;
     }
     /**
@@ -550,7 +550,7 @@ public class OrganizationSettingsPatchRequestBody implements Parsable {
         writer.writeIntegerValue("lprExitGraceDays", this.getLprExitGraceDays());
         writer.writeBooleanValue("lprExitGraceEnabled", this.getLprExitGraceEnabled());
         writer.writeDoubleValue("mapBearing", this.getMapBearing());
-        writer.writeObjectValue("mapCenter", this.getMapCenter());
+        writer.writeObjectValue("mapCenter", eu.tillor.sdk.internal.Json.toNode(this.getMapCenter()));
         writer.writeObjectValue("nfcTopUpProductId", this.getNfcTopUpProductId());
         writer.writeCollectionOfObjectValues("occupationRentPeriods", this.getOccupationRentPeriods());
         writer.writeObjectValue("openingHoursSchedule", this.getOpeningHoursSchedule());
@@ -707,7 +707,7 @@ public class OrganizationSettingsPatchRequestBody implements Parsable {
      * Sets the mapCenter property value. The mapCenter property
      * @param value Value to set for the mapCenter property.
      */
-    public void setMapCenter(@jakarta.annotation.Nullable final UntypedNode value) {
+    public void setMapCenter(@jakarta.annotation.Nullable final Object value) {
         this.mapCenter = value;
     }
     /**

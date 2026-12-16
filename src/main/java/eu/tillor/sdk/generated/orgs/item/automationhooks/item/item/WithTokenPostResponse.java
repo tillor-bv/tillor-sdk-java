@@ -51,7 +51,7 @@ public class WithTokenPostResponse implements AdditionalDataHolder, Parsable {
      */
     @jakarta.annotation.Nonnull
     public Map<String, Object> getAdditionalData() {
-        return this.additionalData;
+        return eu.tillor.sdk.internal.Json.nativeValues(this.additionalData);
     }
     /**
      * Gets the duplicate property value. The duplicate property
@@ -80,7 +80,7 @@ public class WithTokenPostResponse implements AdditionalDataHolder, Parsable {
         Objects.requireNonNull(writer);
         writer.writeBooleanValue("accepted", this.getAccepted());
         writer.writeBooleanValue("duplicate", this.getDuplicate());
-        writer.writeAdditionalData(this.getAdditionalData());
+        writer.writeAdditionalData(eu.tillor.sdk.internal.Json.nodeValues(this.getAdditionalData()));
     }
     /**
      * Sets the accepted property value. The accepted property

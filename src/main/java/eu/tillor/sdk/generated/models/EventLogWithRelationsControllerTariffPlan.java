@@ -63,7 +63,7 @@ public class EventLogWithRelationsControllerTariffPlan implements AdditionalData
      */
     @jakarta.annotation.Nonnull
     public Map<String, Object> getAdditionalData() {
-        return this.additionalData;
+        return eu.tillor.sdk.internal.Json.nativeValues(this.additionalData);
     }
     /**
      * Gets the createdAt property value. The createdAt property
@@ -140,7 +140,7 @@ public class EventLogWithRelationsControllerTariffPlan implements AdditionalData
         writer.writeDoubleValue("pricePerSecond", this.getPricePerSecond());
         writer.writeDoubleValue("startPrice", this.getStartPrice());
         writer.writeOffsetDateTimeValue("updatedAt", this.getUpdatedAt());
-        writer.writeAdditionalData(this.getAdditionalData());
+        writer.writeAdditionalData(eu.tillor.sdk.internal.Json.nodeValues(this.getAdditionalData()));
     }
     /**
      * Sets the AdditionalData property value. Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.

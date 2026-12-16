@@ -65,7 +65,7 @@ public class RegisterProvisionPostRequestBody implements AdditionalDataHolder, P
      */
     @jakarta.annotation.Nonnull
     public Map<String, Object> getAdditionalData() {
-        return this.additionalData;
+        return eu.tillor.sdk.internal.Json.nativeValues(this.additionalData);
     }
     /**
      * Gets the cardKeyHex property value. The cardKeyHex property
@@ -152,7 +152,7 @@ public class RegisterProvisionPostRequestBody implements AdditionalDataHolder, P
         writer.writeEnumValue("provisionOutcome", this.getProvisionOutcome());
         writer.writeEnumValue("provisionSource", this.getProvisionSource());
         writer.writeStringValue("uid", this.getUid());
-        writer.writeAdditionalData(this.getAdditionalData());
+        writer.writeAdditionalData(eu.tillor.sdk.internal.Json.nodeValues(this.getAdditionalData()));
     }
     /**
      * Sets the AdditionalData property value. Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.

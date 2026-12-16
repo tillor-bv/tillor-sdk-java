@@ -72,7 +72,7 @@ public class TaskWithRelationsForGetTaskByIdTimeTrackers implements AdditionalDa
      */
     @jakarta.annotation.Nonnull
     public Map<String, Object> getAdditionalData() {
-        return this.additionalData;
+        return eu.tillor.sdk.internal.Json.nativeValues(this.additionalData);
     }
     /**
      * The deserialization information for the current model
@@ -151,7 +151,7 @@ public class TaskWithRelationsForGetTaskByIdTimeTrackers implements AdditionalDa
         writer.writeStringValue("taskId", this.getTaskId());
         writer.writeOffsetDateTimeValue("updatedAt", this.getUpdatedAt());
         writer.writeStringValue("userId", this.getUserId());
-        writer.writeAdditionalData(this.getAdditionalData());
+        writer.writeAdditionalData(eu.tillor.sdk.internal.Json.nodeValues(this.getAdditionalData()));
     }
     /**
      * Sets the accumulatedMs property value. The accumulatedMs property

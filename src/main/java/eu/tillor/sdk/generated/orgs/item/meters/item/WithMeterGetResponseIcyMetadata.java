@@ -95,7 +95,7 @@ public class WithMeterGetResponseIcyMetadata implements AdditionalDataHolder, Pa
      */
     @jakarta.annotation.Nonnull
     public Map<String, Object> getAdditionalData() {
-        return this.additionalData;
+        return eu.tillor.sdk.internal.Json.nativeValues(this.additionalData);
     }
     /**
      * Gets the amperage property value. The amperage property
@@ -252,7 +252,7 @@ public class WithMeterGetResponseIcyMetadata implements AdditionalDataHolder, Pa
         writer.writeStringValue("meterId", this.getMeterId());
         writer.writeDoubleValue("offTimeSeconds", this.getOffTimeSeconds());
         writer.writeBooleanValue("switchState", this.getSwitchState());
-        writer.writeAdditionalData(this.getAdditionalData());
+        writer.writeAdditionalData(eu.tillor.sdk.internal.Json.nodeValues(this.getAdditionalData()));
     }
     /**
      * Sets the AdditionalData property value. Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.

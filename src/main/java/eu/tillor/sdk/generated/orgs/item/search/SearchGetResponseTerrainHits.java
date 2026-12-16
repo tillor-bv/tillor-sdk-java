@@ -24,7 +24,7 @@ public class SearchGetResponseTerrainHits implements AdditionalDataHolder, Parsa
     /**
      * The calculatedTariff property
      */
-    private UntypedNode calculatedTariff;
+    private Object calculatedTariff;
     /**
      * The createdAt property
      */
@@ -32,7 +32,7 @@ public class SearchGetResponseTerrainHits implements AdditionalDataHolder, Parsa
     /**
      * The customFields property
      */
-    private UntypedNode customFields;
+    private Object customFields;
     /**
      * The description property
      */
@@ -48,7 +48,7 @@ public class SearchGetResponseTerrainHits implements AdditionalDataHolder, Parsa
     /**
      * The metadata property
      */
-    private UntypedNode metadata;
+    private Object metadata;
     /**
      * The name property
      */
@@ -99,7 +99,7 @@ public class SearchGetResponseTerrainHits implements AdditionalDataHolder, Parsa
      */
     @jakarta.annotation.Nonnull
     public Map<String, Object> getAdditionalData() {
-        return this.additionalData;
+        return eu.tillor.sdk.internal.Json.nativeValues(this.additionalData);
     }
     /**
      * Gets the bookable property value. The bookable property
@@ -111,10 +111,10 @@ public class SearchGetResponseTerrainHits implements AdditionalDataHolder, Parsa
     }
     /**
      * Gets the calculatedTariff property value. The calculatedTariff property
-     * @return a {@link UntypedNode}
+     * @return a {@link Object}: a Map, List, String, Number, Boolean or null
      */
     @jakarta.annotation.Nullable
-    public UntypedNode getCalculatedTariff() {
+    public Object getCalculatedTariff() {
         return this.calculatedTariff;
     }
     /**
@@ -127,10 +127,10 @@ public class SearchGetResponseTerrainHits implements AdditionalDataHolder, Parsa
     }
     /**
      * Gets the customFields property value. The customFields property
-     * @return a {@link UntypedNode}
+     * @return a {@link Object}: a Map, List, String, Number, Boolean or null
      */
     @jakarta.annotation.Nullable
-    public UntypedNode getCustomFields() {
+    public Object getCustomFields() {
         return this.customFields;
     }
     /**
@@ -149,13 +149,13 @@ public class SearchGetResponseTerrainHits implements AdditionalDataHolder, Parsa
     public Map<String, java.util.function.Consumer<ParseNode>> getFieldDeserializers() {
         final HashMap<String, java.util.function.Consumer<ParseNode>> deserializerMap = new HashMap<String, java.util.function.Consumer<ParseNode>>(15);
         deserializerMap.put("bookable", (n) -> { this.setBookable(n.getBooleanValue()); });
-        deserializerMap.put("calculatedTariff", (n) -> { this.setCalculatedTariff(n.getObjectValue(UntypedNode::createFromDiscriminatorValue)); });
+        deserializerMap.put("calculatedTariff", (n) -> { this.setCalculatedTariff(eu.tillor.sdk.internal.Json.toNative(n.getObjectValue(UntypedNode::createFromDiscriminatorValue))); });
         deserializerMap.put("createdAt", (n) -> { this.setCreatedAt(n.getOffsetDateTimeValue()); });
-        deserializerMap.put("customFields", (n) -> { this.setCustomFields(n.getObjectValue(UntypedNode::createFromDiscriminatorValue)); });
+        deserializerMap.put("customFields", (n) -> { this.setCustomFields(eu.tillor.sdk.internal.Json.toNative(n.getObjectValue(UntypedNode::createFromDiscriminatorValue))); });
         deserializerMap.put("description", (n) -> { this.setDescription(n.getStringValue()); });
         deserializerMap.put("geoJson", (n) -> { this.setGeoJson(n.getObjectValue(SearchGetResponseTerrainHitsGeoJson::createFromDiscriminatorValue)); });
         deserializerMap.put("id", (n) -> { this.setId(n.getStringValue()); });
-        deserializerMap.put("metadata", (n) -> { this.setMetadata(n.getObjectValue(UntypedNode::createFromDiscriminatorValue)); });
+        deserializerMap.put("metadata", (n) -> { this.setMetadata(eu.tillor.sdk.internal.Json.toNative(n.getObjectValue(UntypedNode::createFromDiscriminatorValue))); });
         deserializerMap.put("name", (n) -> { this.setName(n.getStringValue()); });
         deserializerMap.put("score", (n) -> { this.setScore(n.getDoubleValue()); });
         deserializerMap.put("surfaceArea", (n) -> { this.setSurfaceArea(n.getDoubleValue()); });
@@ -183,10 +183,10 @@ public class SearchGetResponseTerrainHits implements AdditionalDataHolder, Parsa
     }
     /**
      * Gets the metadata property value. The metadata property
-     * @return a {@link UntypedNode}
+     * @return a {@link Object}: a Map, List, String, Number, Boolean or null
      */
     @jakarta.annotation.Nullable
-    public UntypedNode getMetadata() {
+    public Object getMetadata() {
         return this.metadata;
     }
     /**
@@ -252,13 +252,13 @@ public class SearchGetResponseTerrainHits implements AdditionalDataHolder, Parsa
     public void serialize(@jakarta.annotation.Nonnull final SerializationWriter writer) {
         Objects.requireNonNull(writer);
         writer.writeBooleanValue("bookable", this.getBookable());
-        writer.writeObjectValue("calculatedTariff", this.getCalculatedTariff());
+        writer.writeObjectValue("calculatedTariff", eu.tillor.sdk.internal.Json.toNode(this.getCalculatedTariff()));
         writer.writeOffsetDateTimeValue("createdAt", this.getCreatedAt());
-        writer.writeObjectValue("customFields", this.getCustomFields());
+        writer.writeObjectValue("customFields", eu.tillor.sdk.internal.Json.toNode(this.getCustomFields()));
         writer.writeStringValue("description", this.getDescription());
         writer.writeObjectValue("geoJson", this.getGeoJson());
         writer.writeStringValue("id", this.getId());
-        writer.writeObjectValue("metadata", this.getMetadata());
+        writer.writeObjectValue("metadata", eu.tillor.sdk.internal.Json.toNode(this.getMetadata()));
         writer.writeStringValue("name", this.getName());
         writer.writeDoubleValue("score", this.getScore());
         writer.writeDoubleValue("surfaceArea", this.getSurfaceArea());
@@ -266,7 +266,7 @@ public class SearchGetResponseTerrainHits implements AdditionalDataHolder, Parsa
         writer.writeStringValue("title", this.getTitle());
         writer.writeOffsetDateTimeValue("updatedAt", this.getUpdatedAt());
         writer.writeStringValue("url", this.getUrl());
-        writer.writeAdditionalData(this.getAdditionalData());
+        writer.writeAdditionalData(eu.tillor.sdk.internal.Json.nodeValues(this.getAdditionalData()));
     }
     /**
      * Sets the AdditionalData property value. Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.
@@ -286,7 +286,7 @@ public class SearchGetResponseTerrainHits implements AdditionalDataHolder, Parsa
      * Sets the calculatedTariff property value. The calculatedTariff property
      * @param value Value to set for the calculatedTariff property.
      */
-    public void setCalculatedTariff(@jakarta.annotation.Nullable final UntypedNode value) {
+    public void setCalculatedTariff(@jakarta.annotation.Nullable final Object value) {
         this.calculatedTariff = value;
     }
     /**
@@ -300,7 +300,7 @@ public class SearchGetResponseTerrainHits implements AdditionalDataHolder, Parsa
      * Sets the customFields property value. The customFields property
      * @param value Value to set for the customFields property.
      */
-    public void setCustomFields(@jakarta.annotation.Nullable final UntypedNode value) {
+    public void setCustomFields(@jakarta.annotation.Nullable final Object value) {
         this.customFields = value;
     }
     /**
@@ -328,7 +328,7 @@ public class SearchGetResponseTerrainHits implements AdditionalDataHolder, Parsa
      * Sets the metadata property value. The metadata property
      * @param value Value to set for the metadata property.
      */
-    public void setMetadata(@jakarta.annotation.Nullable final UntypedNode value) {
+    public void setMetadata(@jakarta.annotation.Nullable final Object value) {
         this.metadata = value;
     }
     /**

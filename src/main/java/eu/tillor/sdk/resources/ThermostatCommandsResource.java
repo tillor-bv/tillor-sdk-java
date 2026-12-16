@@ -14,13 +14,254 @@ public final class ThermostatCommandsResource {
         this.ctx = ctx;
     }
 
-    /**
-     * List Thermostat Commands
-     *
-     * Lists a thermostat's commands and how far each is confirmed, newest first.
-     */
-    public eu.tillor.sdk.Page<eu.tillor.sdk.generated.orgs.item.thermostats.item.commands.CommandsGetResponseItems> page(String id, Consumer<eu.tillor.sdk.generated.orgs.item.thermostats.item.commands.CommandsRequestBuilder.GetQueryParameters> options, RequestOptions request) {
-        return ctx.page(Ops.O353, new String[] {id}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.thermostats.item.commands.CommandsRequestBuilder(p, a), (b, c, page) -> b.get(rc -> { c.accept(rc); if (options != null) options.accept(rc.queryParameters); if (page != null) rc.queryParameters.page = page; }), r -> r.getItems(), r -> r.getMeta(), request);
+    /** Query parameters of {@code thermostatCommands.list}. Unset fields are not sent. */
+    public static final class ListQuery implements eu.tillor.sdk.internal.TillorQuery {
+        /**
+         * Accepts: integer.
+         */
+        public Integer page;
+        /**
+         * Accepts: integer.
+         */
+        public Integer limit;
+        /**
+         * Accepts: "id" | "thermostatId" | "kind" | "settingKey" | "type" | "parameters" | "payload" | "status" | "attempts" | "nextAttemptAt" | "firstSentAt" | "lastSentAt" | "lastError" | "evidence" | "createdById" | "createdAt" | "finishedAt".
+         * The values are in {@link SortBy}.
+         */
+        public SortBy sortBy;
+        /**
+         * Accepts: "asc" | "desc".
+         * The values are in {@link SortDir}.
+         */
+        public SortDir sortDir;
+        /**
+         * Accepts: "thermostat"[].
+         * The values are in {@link Include}.
+         */
+        public java.util.List<Include> include;
+        /**
+         * Accepts: string | string[] | null.
+         * Build it with {@link eu.tillor.sdk.Filter}.
+         */
+        public eu.tillor.sdk.Filter createdById;
+        /**
+         * Accepts: "SETTING" | "ACTION" | ("SETTING" | "ACTION")[] | {in, notIn}.
+         * Build it with {@link eu.tillor.sdk.Filter}; the values are in {@link Kind}.
+         */
+        public eu.tillor.sdk.Filter kind;
+        /**
+         * Accepts: "PENDING" | "SENT" | "APPLIED" | "REJECTED" | "UNCONFIRMED" | "FAILED" | "SUPERSEDED" | "CANCELED" | ("PENDING" | "SENT" | "APPLIED" | "REJECTED" | "UNCONFIRMED" | "FAILED" | "SUPERSEDED" | "CANCELED")[] | {in, notIn}.
+         * Build it with {@link eu.tillor.sdk.Filter}; the values are in {@link Status}.
+         */
+        public eu.tillor.sdk.Filter status;
+        /**
+         * Accepts: "ACK" | "RESPONSE" | "REPORT" | ("ACK" | "RESPONSE" | "REPORT")[] | {in, notIn}.
+         * Build it with {@link eu.tillor.sdk.Filter}; the values are in {@link Evidence}.
+         */
+        public eu.tillor.sdk.Filter evidence;
+        /**
+         * Accepts: number | {or} | {min, max, eq}.
+         * Build it with {@link eu.tillor.sdk.Filter}.
+         */
+        public eu.tillor.sdk.Filter attempts;
+        /**
+         * Accepts: {from, to} | null.
+         * Build it with {@link eu.tillor.sdk.Filter}.
+         */
+        public eu.tillor.sdk.Filter nextAttemptAt;
+        /**
+         * Accepts: {from, to} | null.
+         * Build it with {@link eu.tillor.sdk.Filter}.
+         */
+        public eu.tillor.sdk.Filter firstSentAt;
+        /**
+         * Accepts: {from, to} | null.
+         * Build it with {@link eu.tillor.sdk.Filter}.
+         */
+        public eu.tillor.sdk.Filter lastSentAt;
+        /**
+         * Accepts: {from, to} | null.
+         * Build it with {@link eu.tillor.sdk.Filter}.
+         */
+        public eu.tillor.sdk.Filter createdAt;
+        /**
+         * Accepts: {from, to} | null.
+         * Build it with {@link eu.tillor.sdk.Filter}.
+         */
+        public eu.tillor.sdk.Filter finishedAt;
+        /**
+         * Accepts: string | string[] | {in, contains, startsWith, endsWith, mode}.
+         * Build it with {@link eu.tillor.sdk.Filter}.
+         */
+        public eu.tillor.sdk.Filter settingKey;
+        /**
+         * Accepts: string | string[] | {in, contains, startsWith, endsWith, mode}.
+         * Build it with {@link eu.tillor.sdk.Filter}.
+         */
+        public eu.tillor.sdk.Filter type;
+        /**
+         * Accepts: string | string[] | {in, contains, startsWith, endsWith, mode}.
+         * Build it with {@link eu.tillor.sdk.Filter}.
+         */
+        public eu.tillor.sdk.Filter payload;
+        /**
+         * Accepts: string | string[] | {in, contains, startsWith, endsWith, mode}.
+         * Build it with {@link eu.tillor.sdk.Filter}.
+         */
+        public eu.tillor.sdk.Filter lastError;
+        /**
+         * Accepts: {key: value}.
+         */
+        public java.util.Map<String, Object> parameters;
+
+        /** Values the API accepts for {@code sortBy}. */
+        public enum SortBy implements com.microsoft.kiota.serialization.ValuedEnum {
+            Id("id"),
+            ThermostatId("thermostatId"),
+            Kind("kind"),
+            SettingKey("settingKey"),
+            Type("type"),
+            Parameters("parameters"),
+            Payload("payload"),
+            Status("status"),
+            Attempts("attempts"),
+            NextAttemptAt("nextAttemptAt"),
+            FirstSentAt("firstSentAt"),
+            LastSentAt("lastSentAt"),
+            LastError("lastError"),
+            Evidence("evidence"),
+            CreatedById("createdById"),
+            CreatedAt("createdAt"),
+            FinishedAt("finishedAt");
+
+            private final String value;
+
+            SortBy(String value) {
+                this.value = value;
+            }
+
+            @Override
+            public String getValue() {
+                return value;
+            }
+        }
+
+        /** Values the API accepts for {@code sortDir}. */
+        public enum SortDir implements com.microsoft.kiota.serialization.ValuedEnum {
+            Asc("asc"),
+            Desc("desc");
+
+            private final String value;
+
+            SortDir(String value) {
+                this.value = value;
+            }
+
+            @Override
+            public String getValue() {
+                return value;
+            }
+        }
+
+        /** Values the API accepts for {@code include}. */
+        public enum Include implements com.microsoft.kiota.serialization.ValuedEnum {
+            Thermostat("thermostat");
+
+            private final String value;
+
+            Include(String value) {
+                this.value = value;
+            }
+
+            @Override
+            public String getValue() {
+                return value;
+            }
+        }
+
+        /** Values the API accepts for {@code kind}. */
+        public enum Kind implements com.microsoft.kiota.serialization.ValuedEnum {
+            SETTING("SETTING"),
+            ACTION("ACTION");
+
+            private final String value;
+
+            Kind(String value) {
+                this.value = value;
+            }
+
+            @Override
+            public String getValue() {
+                return value;
+            }
+        }
+
+        /** Values the API accepts for {@code status}. */
+        public enum Status implements com.microsoft.kiota.serialization.ValuedEnum {
+            PENDING("PENDING"),
+            SENT("SENT"),
+            APPLIED("APPLIED"),
+            REJECTED("REJECTED"),
+            UNCONFIRMED("UNCONFIRMED"),
+            FAILED("FAILED"),
+            SUPERSEDED("SUPERSEDED"),
+            CANCELED("CANCELED");
+
+            private final String value;
+
+            Status(String value) {
+                this.value = value;
+            }
+
+            @Override
+            public String getValue() {
+                return value;
+            }
+        }
+
+        /** Values the API accepts for {@code evidence}. */
+        public enum Evidence implements com.microsoft.kiota.serialization.ValuedEnum {
+            ACK("ACK"),
+            RESPONSE("RESPONSE"),
+            REPORT("REPORT");
+
+            private final String value;
+
+            Evidence(String value) {
+                this.value = value;
+            }
+
+            @Override
+            public String getValue() {
+                return value;
+            }
+        }
+
+        @Override
+        public java.util.LinkedHashMap<String, Object> toQueryMap() {
+            java.util.LinkedHashMap<String, Object> query = new java.util.LinkedHashMap<>();
+            query.put("page", page);
+            query.put("limit", limit);
+            query.put("sortBy", sortBy);
+            query.put("sortDir", sortDir);
+            query.put("include", include);
+            query.put("createdById", createdById);
+            query.put("kind", kind);
+            query.put("status", status);
+            query.put("evidence", evidence);
+            query.put("attempts", attempts);
+            query.put("nextAttemptAt", nextAttemptAt);
+            query.put("firstSentAt", firstSentAt);
+            query.put("lastSentAt", lastSentAt);
+            query.put("createdAt", createdAt);
+            query.put("finishedAt", finishedAt);
+            query.put("settingKey", settingKey);
+            query.put("type", type);
+            query.put("payload", payload);
+            query.put("lastError", lastError);
+            query.put("parameters", parameters);
+            return query;
+        }
     }
 
     /**
@@ -28,7 +269,16 @@ public final class ThermostatCommandsResource {
      *
      * Lists a thermostat's commands and how far each is confirmed, newest first.
      */
-    public eu.tillor.sdk.Page<eu.tillor.sdk.generated.orgs.item.thermostats.item.commands.CommandsGetResponseItems> page(String id, Consumer<eu.tillor.sdk.generated.orgs.item.thermostats.item.commands.CommandsRequestBuilder.GetQueryParameters> options) {
+    public eu.tillor.sdk.Page<eu.tillor.sdk.generated.orgs.item.thermostats.item.commands.CommandsGetResponseItems> page(String id, Consumer<ListQuery> options, RequestOptions request) {
+        return ctx.page(Ops.O353, new String[] {id}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.thermostats.item.commands.CommandsRequestBuilder(p, a), (b, c) -> b.get(rc -> c.accept(rc)), r -> r.getItems(), r -> r.getMeta(), ClientContext.query(new ListQuery(), options), request);
+    }
+
+    /**
+     * List Thermostat Commands
+     *
+     * Lists a thermostat's commands and how far each is confirmed, newest first.
+     */
+    public eu.tillor.sdk.Page<eu.tillor.sdk.generated.orgs.item.thermostats.item.commands.CommandsGetResponseItems> page(String id, Consumer<ListQuery> options) {
         return page(id, options, null);
     }
 
@@ -46,8 +296,8 @@ public final class ThermostatCommandsResource {
      *
      * Lists a thermostat's commands and how far each is confirmed, newest first.
      */
-    public eu.tillor.sdk.PageIterable<eu.tillor.sdk.generated.orgs.item.thermostats.item.commands.CommandsGetResponseItems> iterate(String id, Consumer<eu.tillor.sdk.generated.orgs.item.thermostats.item.commands.CommandsRequestBuilder.GetQueryParameters> options, RequestOptions request) {
-        return ctx.iterate(Ops.O353, new String[] {id}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.thermostats.item.commands.CommandsRequestBuilder(p, a), (b, c, page) -> b.get(rc -> { c.accept(rc); if (options != null) options.accept(rc.queryParameters); if (page != null) rc.queryParameters.page = page; }), r -> r.getItems(), r -> r.getMeta(), request);
+    public eu.tillor.sdk.PageIterable<eu.tillor.sdk.generated.orgs.item.thermostats.item.commands.CommandsGetResponseItems> iterate(String id, Consumer<ListQuery> options, RequestOptions request) {
+        return ctx.iterate(Ops.O353, new String[] {id}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.thermostats.item.commands.CommandsRequestBuilder(p, a), (b, c) -> b.get(rc -> c.accept(rc)), r -> r.getItems(), r -> r.getMeta(), ClientContext.query(new ListQuery(), options), request);
     }
 
     /**
@@ -55,7 +305,7 @@ public final class ThermostatCommandsResource {
      *
      * Lists a thermostat's commands and how far each is confirmed, newest first.
      */
-    public eu.tillor.sdk.PageIterable<eu.tillor.sdk.generated.orgs.item.thermostats.item.commands.CommandsGetResponseItems> iterate(String id, Consumer<eu.tillor.sdk.generated.orgs.item.thermostats.item.commands.CommandsRequestBuilder.GetQueryParameters> options) {
+    public eu.tillor.sdk.PageIterable<eu.tillor.sdk.generated.orgs.item.thermostats.item.commands.CommandsGetResponseItems> iterate(String id, Consumer<ListQuery> options) {
         return iterate(id, options, null);
     }
 
@@ -74,7 +324,7 @@ public final class ThermostatCommandsResource {
      * Saves a command and returns at once; it is sent right away, or once the previous downlink to the device is settled. A setting becomes the desired value, replaces the unconfirmed one before it and is sent again until the device confirms it; an action is sent once. Returns the saved commands: one per schedule slot, plan, button or other entry, and none when a setting is only set back to what the device reports before anything was sent. Commands that touch the installation also need `thermostats:write`.
      */
     public java.util.List<eu.tillor.sdk.generated.models.ThermostatCommand> send(String id, eu.tillor.sdk.generated.orgs.item.thermostats.item.commands.CommandsPostRequestBody body, RequestOptions request) {
-        return ctx.send(Ops.O354, new String[] {id}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.thermostats.item.commands.CommandsRequestBuilder(p, a), (b, c, page) -> b.post(body, rc -> c.accept(rc)), request);
+        return ctx.send(Ops.O354, new String[] {id}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.thermostats.item.commands.CommandsRequestBuilder(p, a), (b, c) -> b.post(body, rc -> c.accept(rc)), null, request);
     }
 
     /**
@@ -92,7 +342,7 @@ public final class ThermostatCommandsResource {
      * Discards an unconfirmed desired value, which is then no longer sent, or an action that was not sent yet. What the device already received stays. Needs the permissions that sending the command needs.
      */
     public eu.tillor.sdk.generated.models.ThermostatCommand cancel(String id, String commandId, RequestOptions request) {
-        return ctx.send(Ops.O355, new String[] {id, commandId}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.thermostats.item.commands.item.cancel.CancelRequestBuilder(p, a), (b, c, page) -> b.post(rc -> c.accept(rc)), request);
+        return ctx.send(Ops.O355, new String[] {id, commandId}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.thermostats.item.commands.item.cancel.CancelRequestBuilder(p, a), (b, c) -> b.post(rc -> c.accept(rc)), null, request);
     }
 
     /**

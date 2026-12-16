@@ -67,7 +67,7 @@ public class OpeningHoursGetResponseItems implements AdditionalDataHolder, Parsa
      */
     @jakarta.annotation.Nonnull
     public Map<String, Object> getAdditionalData() {
-        return this.additionalData;
+        return eu.tillor.sdk.internal.Json.nativeValues(this.additionalData);
     }
     /**
      * Gets the blocks property value. The blocks property
@@ -164,7 +164,7 @@ public class OpeningHoursGetResponseItems implements AdditionalDataHolder, Parsa
         writer.writeStringValue("periodLabel", this.getPeriodLabel());
         writer.writeEnumValue("source", this.getSource());
         writer.writeEnumValue("weekday", this.getWeekday());
-        writer.writeAdditionalData(this.getAdditionalData());
+        writer.writeAdditionalData(eu.tillor.sdk.internal.Json.nodeValues(this.getAdditionalData()));
     }
     /**
      * Sets the AdditionalData property value. Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.

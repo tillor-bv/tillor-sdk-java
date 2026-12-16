@@ -20,7 +20,7 @@ public final class ReservationGuestSegmentsResource {
      * Periods of the stay where a different party is present.
      */
     public java.util.List<eu.tillor.sdk.generated.models.ReservationGuestSegment> list(String reservationId, RequestOptions request) {
-        return ctx.send(Ops.O373, new String[] {reservationId}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.reservations.item.guestsegments.GuestSegmentsRequestBuilder(p, a), (b, c, page) -> b.get(rc -> c.accept(rc)), request);
+        return ctx.send(Ops.O373, new String[] {reservationId}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.reservations.item.guestsegments.GuestSegmentsRequestBuilder(p, a), (b, c) -> b.get(rc -> c.accept(rc)), null, request);
     }
 
     /**
@@ -38,7 +38,7 @@ public final class ReservationGuestSegmentsResource {
      * Sets who is there for part of the stay; the segment must lie inside the stay and not overlap another.
      */
     public eu.tillor.sdk.generated.models.ReservationGuestSegment upsert(String reservationId, eu.tillor.sdk.generated.orgs.item.reservations.item.guestsegments.GuestSegmentsPostRequestBody body, RequestOptions request) {
-        return ctx.send(Ops.O374, new String[] {reservationId}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.reservations.item.guestsegments.GuestSegmentsRequestBuilder(p, a), (b, c, page) -> b.post(body, rc -> c.accept(rc)), request);
+        return ctx.send(Ops.O374, new String[] {reservationId}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.reservations.item.guestsegments.GuestSegmentsRequestBuilder(p, a), (b, c) -> b.post(body, rc -> c.accept(rc)), null, request);
     }
 
     /**
@@ -56,7 +56,7 @@ public final class ReservationGuestSegmentsResource {
      * The reservation's own counts apply again on those nights.
      */
     public eu.tillor.sdk.generated.orgs.item.reservations.item.guestsegments.item.GuestSegmentsDeleteResponse delete(String reservationId, String id, RequestOptions request) {
-        return ctx.send(Ops.O375, new String[] {reservationId, id}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.reservations.item.guestsegments.item.GuestSegmentsItemRequestBuilder(p, a), (b, c, page) -> b.delete(rc -> c.accept(rc)), request);
+        return ctx.send(Ops.O375, new String[] {reservationId, id}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.reservations.item.guestsegments.item.GuestSegmentsItemRequestBuilder(p, a), (b, c) -> b.delete(rc -> c.accept(rc)), null, request);
     }
 
     /**

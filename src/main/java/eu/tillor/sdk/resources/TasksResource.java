@@ -14,13 +14,19 @@ public final class TasksResource {
         this.ctx = ctx;
     }
 
-    /**
-     * List Task Shares
-     *
-     * Lists this user's share links for their assigned tasks, or for one saved view, including links that have been invalidated.
-     */
-    public java.util.List<eu.tillor.sdk.generated.models.TaskShareLink> listShares(Consumer<eu.tillor.sdk.generated.orgs.item.tasks.shares.SharesRequestBuilder.GetQueryParameters> options, RequestOptions request) {
-        return ctx.send(Ops.O55, new String[] {}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.tasks.shares.SharesRequestBuilder(p, a), (b, c, page) -> b.get(rc -> { c.accept(rc); if (options != null) options.accept(rc.queryParameters); }), request);
+    /** Query parameters of {@code tasks.listShares}. Unset fields are not sent. */
+    public static final class ListSharesQuery implements eu.tillor.sdk.internal.TillorQuery {
+        /**
+         * Accepts: string.
+         */
+        public String viewId;
+
+        @Override
+        public java.util.LinkedHashMap<String, Object> toQueryMap() {
+            java.util.LinkedHashMap<String, Object> query = new java.util.LinkedHashMap<>();
+            query.put("viewId", viewId);
+            return query;
+        }
     }
 
     /**
@@ -28,7 +34,16 @@ public final class TasksResource {
      *
      * Lists this user's share links for their assigned tasks, or for one saved view, including links that have been invalidated.
      */
-    public java.util.List<eu.tillor.sdk.generated.models.TaskShareLink> listShares(Consumer<eu.tillor.sdk.generated.orgs.item.tasks.shares.SharesRequestBuilder.GetQueryParameters> options) {
+    public java.util.List<eu.tillor.sdk.generated.models.TaskShareLink> listShares(Consumer<ListSharesQuery> options, RequestOptions request) {
+        return ctx.send(Ops.O55, new String[] {}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.tasks.shares.SharesRequestBuilder(p, a), (b, c) -> b.get(rc -> c.accept(rc)), ClientContext.query(new ListSharesQuery(), options), request);
+    }
+
+    /**
+     * List Task Shares
+     *
+     * Lists this user's share links for their assigned tasks, or for one saved view, including links that have been invalidated.
+     */
+    public java.util.List<eu.tillor.sdk.generated.models.TaskShareLink> listShares(Consumer<ListSharesQuery> options) {
         return listShares(options, null);
     }
 
@@ -47,7 +62,7 @@ public final class TasksResource {
      * Creates a new private link, either a view-only task board or an ICS subscription. Earlier links keep working until they are invalidated.
      */
     public eu.tillor.sdk.generated.models.TaskShareLink createShare(eu.tillor.sdk.generated.orgs.item.tasks.shares.SharesPostRequestBody body, RequestOptions request) {
-        return ctx.send(Ops.O56, new String[] {}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.tasks.shares.SharesRequestBuilder(p, a), (b, c, page) -> b.post(body, rc -> c.accept(rc)), request);
+        return ctx.send(Ops.O56, new String[] {}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.tasks.shares.SharesRequestBuilder(p, a), (b, c) -> b.post(body, rc -> c.accept(rc)), null, request);
     }
 
     /**
@@ -65,7 +80,7 @@ public final class TasksResource {
      * Invalidates one of this user's share links. Other links are left as they are.
      */
     public eu.tillor.sdk.generated.models.TaskShareLink revokeShare(String id, RequestOptions request) {
-        return ctx.send(Ops.O57, new String[] {id}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.tasks.shares.item.revoke.RevokeRequestBuilder(p, a), (b, c, page) -> b.post(rc -> c.accept(rc)), request);
+        return ctx.send(Ops.O57, new String[] {id}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.tasks.shares.item.revoke.RevokeRequestBuilder(p, a), (b, c) -> b.post(rc -> c.accept(rc)), null, request);
     }
 
     /**
@@ -83,7 +98,7 @@ public final class TasksResource {
      * Lists the time logged on a task, newest day first.
      */
     public java.util.List<eu.tillor.sdk.generated.models.TaskTimeEntryWithUser> listTimeEntries(String taskId, RequestOptions request) {
-        return ctx.send(Ops.O58, new String[] {taskId}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.tasks.item.timeentries.TimeEntriesRequestBuilder(p, a), (b, c, page) -> b.get(rc -> c.accept(rc)), request);
+        return ctx.send(Ops.O58, new String[] {taskId}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.tasks.item.timeentries.TimeEntriesRequestBuilder(p, a), (b, c) -> b.get(rc -> c.accept(rc)), null, request);
     }
 
     /**
@@ -101,7 +116,7 @@ public final class TasksResource {
      * Logs time the current user spent on a task on a given day.
      */
     public eu.tillor.sdk.generated.models.TaskTimeEntryWithUser createTimeEntry(String taskId, eu.tillor.sdk.generated.orgs.item.tasks.item.timeentries.TimeEntriesPostRequestBody body, RequestOptions request) {
-        return ctx.send(Ops.O59, new String[] {taskId}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.tasks.item.timeentries.TimeEntriesRequestBuilder(p, a), (b, c, page) -> b.post(body, rc -> c.accept(rc)), request);
+        return ctx.send(Ops.O59, new String[] {taskId}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.tasks.item.timeentries.TimeEntriesRequestBuilder(p, a), (b, c) -> b.post(body, rc -> c.accept(rc)), null, request);
     }
 
     /**
@@ -119,7 +134,7 @@ public final class TasksResource {
      * Deletes a time entry the current user logged.
      */
     public eu.tillor.sdk.generated.models.TaskTimeEntry deleteTimeEntry(String id, RequestOptions request) {
-        return ctx.send(Ops.O60, new String[] {id}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.tasks.timeentries.item.TimeEntriesItemRequestBuilder(p, a), (b, c, page) -> b.delete(rc -> c.accept(rc)), request);
+        return ctx.send(Ops.O60, new String[] {id}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.tasks.timeentries.item.TimeEntriesItemRequestBuilder(p, a), (b, c) -> b.delete(rc -> c.accept(rc)), null, request);
     }
 
     /**
@@ -137,7 +152,7 @@ public final class TasksResource {
      * Lists in-progress timers on a task, so colleagues can see who is working.
      */
     public java.util.List<eu.tillor.sdk.generated.models.TaskTimeTrackerWithUser> listTimeTrackers(String taskId, RequestOptions request) {
-        return ctx.send(Ops.O61, new String[] {taskId}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.tasks.item.timetrackers.TimeTrackersRequestBuilder(p, a), (b, c, page) -> b.get(rc -> c.accept(rc)), request);
+        return ctx.send(Ops.O61, new String[] {taskId}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.tasks.item.timetrackers.TimeTrackersRequestBuilder(p, a), (b, c) -> b.get(rc -> c.accept(rc)), null, request);
     }
 
     /**
@@ -155,7 +170,7 @@ public final class TasksResource {
      * Stores the current user's in-progress timer so colleagues can see it.
      */
     public eu.tillor.sdk.generated.models.TaskTimeTrackerWithUser syncTimeTracker(eu.tillor.sdk.generated.orgs.item.tasks.timetracker.TimeTrackerPutRequestBody body, RequestOptions request) {
-        return ctx.send(Ops.O62, new String[] {}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.tasks.timetracker.TimeTrackerRequestBuilder(p, a), (b, c, page) -> b.put(body, rc -> c.accept(rc)), request);
+        return ctx.send(Ops.O62, new String[] {}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.tasks.timetracker.TimeTrackerRequestBuilder(p, a), (b, c) -> b.put(body, rc -> c.accept(rc)), null, request);
     }
 
     /**
@@ -173,7 +188,7 @@ public final class TasksResource {
      * Removes the current user's in-progress timer.
      */
     public eu.tillor.sdk.generated.orgs.item.tasks.timetracker.TimeTrackerDeleteResponse clearTimeTracker(RequestOptions request) {
-        return ctx.send(Ops.O63, new String[] {}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.tasks.timetracker.TimeTrackerRequestBuilder(p, a), (b, c, page) -> b.delete(rc -> c.accept(rc)), request);
+        return ctx.send(Ops.O63, new String[] {}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.tasks.timetracker.TimeTrackerRequestBuilder(p, a), (b, c) -> b.delete(rc -> c.accept(rc)), null, request);
     }
 
     /**
@@ -185,13 +200,799 @@ public final class TasksResource {
         return clearTimeTracker(null);
     }
 
-    /**
-     * List Tasks
-     *
-     * Lists tasks with pagination, filtering, and sorting.
-     */
-    public eu.tillor.sdk.Page<eu.tillor.sdk.generated.models.TaskWithRelationsForGetTaskById> page(Consumer<eu.tillor.sdk.generated.orgs.item.tasks.TasksRequestBuilder.GetQueryParameters> options, RequestOptions request) {
-        return ctx.page(Ops.O64, new String[] {}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.tasks.TasksRequestBuilder(p, a), (b, c, page) -> b.get(rc -> { c.accept(rc); if (options != null) options.accept(rc.queryParameters); if (page != null) rc.queryParameters.page = page; }), r -> r.getItems(), r -> r.getMeta(), request);
+    /** Query parameters of {@code tasks.list}. Unset fields are not sent. */
+    public static final class ListQuery implements eu.tillor.sdk.internal.TillorQuery {
+        /**
+         * Accepts: integer.
+         */
+        public Integer page;
+        /**
+         * Accepts: integer.
+         */
+        public Integer limit;
+        /**
+         * Accepts: "id" | "name" | "description" | "status" | "priority" | "sortOrder" | "createdAt" | "updatedAt" | "completedAt" | "dueDate" | "remindAt" | "reminderSentAt" | "remindByEmail" | "remindByPush" | "remindRrule" | "deadlineNotifiedAt" | "commentId" | "parentId" | "metadata" | "customFields" | "chosenActionId" | "actionChosenAt" | "actionChosenById" | "actionNote" | "completionLocked" | "createdById".
+         * The values are in {@link SortBy}.
+         */
+        public SortBy sortBy;
+        /**
+         * Accepts: "asc" | "desc".
+         * The values are in {@link SortDir}.
+         */
+        public SortDir sortDir;
+        /**
+         * Accepts: ("actions" | "chosenAction" | "actionChosenBy" | "createdBy" | "customers" | "comment" | "inboxThreads" | "terrains" | "invoices" | "reservations" | "meters" | "voipCalls" | "bankAccountTransactions" | "products" | "parent" | "subtasks" | "blockedBy" | "blocking" | "assignees" | "assigneeGroups" | "assigneeOrders" | "viewMemberships" | "labels" | "comments" | "threadComments" | "attachments" | "timeEntries" | "timeTrackers" | "eventLogs" | "auditLogs" | "printQueueJobs")[].
+         * The values are in {@link Include}.
+         */
+        public java.util.List<Include> include;
+        /**
+         * Accepts: string | string[] | null.
+         * Build it with {@link eu.tillor.sdk.Filter}.
+         */
+        public eu.tillor.sdk.Filter commentId;
+        /**
+         * Accepts: string | string[] | null.
+         * Build it with {@link eu.tillor.sdk.Filter}.
+         */
+        public eu.tillor.sdk.Filter parentId;
+        /**
+         * Accepts: string | string[] | null.
+         * Build it with {@link eu.tillor.sdk.Filter}.
+         */
+        public eu.tillor.sdk.Filter chosenActionId;
+        /**
+         * Accepts: string | string[] | null.
+         * Build it with {@link eu.tillor.sdk.Filter}.
+         */
+        public eu.tillor.sdk.Filter actionChosenById;
+        /**
+         * Accepts: string | string[] | null.
+         * Build it with {@link eu.tillor.sdk.Filter}.
+         */
+        public eu.tillor.sdk.Filter createdById;
+        /**
+         * Accepts: "PENDING" | "IN_PROGRESS" | "WAITING" | "COMPLETED" | ("PENDING" | "IN_PROGRESS" | "WAITING" | "COMPLETED")[] | {in, notIn}.
+         * Build it with {@link eu.tillor.sdk.Filter}; the values are in {@link Status}.
+         */
+        public eu.tillor.sdk.Filter status;
+        /**
+         * Accepts: "LOW" | "MEDIUM" | "HIGH" | "URGENT" | ("LOW" | "MEDIUM" | "HIGH" | "URGENT")[] | {in, notIn}.
+         * Build it with {@link eu.tillor.sdk.Filter}; the values are in {@link Priority}.
+         */
+        public eu.tillor.sdk.Filter priority;
+        /**
+         * Accepts: boolean.
+         */
+        public Boolean remindByEmail;
+        /**
+         * Accepts: boolean.
+         */
+        public Boolean remindByPush;
+        /**
+         * Accepts: boolean.
+         */
+        public Boolean completionLocked;
+        /**
+         * Accepts: number | {or} | {min, max, eq}.
+         * Build it with {@link eu.tillor.sdk.Filter}.
+         */
+        public eu.tillor.sdk.Filter sortOrder;
+        /**
+         * Accepts: {from, to} | null.
+         * Build it with {@link eu.tillor.sdk.Filter}.
+         */
+        public eu.tillor.sdk.Filter createdAt;
+        /**
+         * Accepts: {from, to} | null.
+         * Build it with {@link eu.tillor.sdk.Filter}.
+         */
+        public eu.tillor.sdk.Filter updatedAt;
+        /**
+         * Accepts: {from, to} | null.
+         * Build it with {@link eu.tillor.sdk.Filter}.
+         */
+        public eu.tillor.sdk.Filter completedAt;
+        /**
+         * Accepts: {from, to} | null.
+         * Build it with {@link eu.tillor.sdk.Filter}.
+         */
+        public eu.tillor.sdk.Filter dueDate;
+        /**
+         * Accepts: {from, to} | null.
+         * Build it with {@link eu.tillor.sdk.Filter}.
+         */
+        public eu.tillor.sdk.Filter remindAt;
+        /**
+         * Accepts: {from, to} | null.
+         * Build it with {@link eu.tillor.sdk.Filter}.
+         */
+        public eu.tillor.sdk.Filter reminderSentAt;
+        /**
+         * Accepts: {from, to} | null.
+         * Build it with {@link eu.tillor.sdk.Filter}.
+         */
+        public eu.tillor.sdk.Filter deadlineNotifiedAt;
+        /**
+         * Accepts: {from, to} | null.
+         * Build it with {@link eu.tillor.sdk.Filter}.
+         */
+        public eu.tillor.sdk.Filter actionChosenAt;
+        /**
+         * Accepts: string | string[] | {in, contains, startsWith, endsWith, mode}.
+         * Build it with {@link eu.tillor.sdk.Filter}.
+         */
+        public eu.tillor.sdk.Filter name;
+        /**
+         * Accepts: string | string[] | {in, contains, startsWith, endsWith, mode}.
+         * Build it with {@link eu.tillor.sdk.Filter}.
+         */
+        public eu.tillor.sdk.Filter description;
+        /**
+         * Accepts: string | string[] | {in, contains, startsWith, endsWith, mode}.
+         * Build it with {@link eu.tillor.sdk.Filter}.
+         */
+        public eu.tillor.sdk.Filter remindRrule;
+        /**
+         * Accepts: string | string[] | {in, contains, startsWith, endsWith, mode}.
+         * Build it with {@link eu.tillor.sdk.Filter}.
+         */
+        public eu.tillor.sdk.Filter actionNote;
+        /**
+         * Accepts: {key: value}.
+         */
+        public java.util.Map<String, Object> metadata;
+        /**
+         * Accepts: {key: value}.
+         */
+        public java.util.Map<String, Object> customFields;
+        /**
+         * Accepts: boolean.
+         */
+        public Boolean hasActions;
+        /**
+         * Accepts: boolean.
+         */
+        public Boolean hasNoActions;
+        /**
+         * Accepts: boolean.
+         */
+        public Boolean hasCustomers;
+        /**
+         * Accepts: boolean.
+         */
+        public Boolean hasNoCustomers;
+        /**
+         * Accepts: boolean.
+         */
+        public Boolean hasInboxThreads;
+        /**
+         * Accepts: boolean.
+         */
+        public Boolean hasNoInboxThreads;
+        /**
+         * Accepts: boolean.
+         */
+        public Boolean hasTerrains;
+        /**
+         * Accepts: boolean.
+         */
+        public Boolean hasNoTerrains;
+        /**
+         * Accepts: boolean.
+         */
+        public Boolean hasInvoices;
+        /**
+         * Accepts: boolean.
+         */
+        public Boolean hasNoInvoices;
+        /**
+         * Accepts: boolean.
+         */
+        public Boolean hasReservations;
+        /**
+         * Accepts: boolean.
+         */
+        public Boolean hasNoReservations;
+        /**
+         * Accepts: boolean.
+         */
+        public Boolean hasMeters;
+        /**
+         * Accepts: boolean.
+         */
+        public Boolean hasNoMeters;
+        /**
+         * Accepts: boolean.
+         */
+        public Boolean hasVoipCalls;
+        /**
+         * Accepts: boolean.
+         */
+        public Boolean hasNoVoipCalls;
+        /**
+         * Accepts: boolean.
+         */
+        public Boolean hasBankAccountTransactions;
+        /**
+         * Accepts: boolean.
+         */
+        public Boolean hasNoBankAccountTransactions;
+        /**
+         * Accepts: boolean.
+         */
+        public Boolean hasProducts;
+        /**
+         * Accepts: boolean.
+         */
+        public Boolean hasNoProducts;
+        /**
+         * Accepts: boolean.
+         */
+        public Boolean hasSubtasks;
+        /**
+         * Accepts: boolean.
+         */
+        public Boolean hasNoSubtasks;
+        /**
+         * Accepts: boolean.
+         */
+        public Boolean hasBlockedBy;
+        /**
+         * Accepts: boolean.
+         */
+        public Boolean hasNoBlockedBy;
+        /**
+         * Accepts: boolean.
+         */
+        public Boolean hasBlocking;
+        /**
+         * Accepts: boolean.
+         */
+        public Boolean hasNoBlocking;
+        /**
+         * Accepts: boolean.
+         */
+        public Boolean hasAssignees;
+        /**
+         * Accepts: boolean.
+         */
+        public Boolean hasNoAssignees;
+        /**
+         * Accepts: boolean.
+         */
+        public Boolean hasAssigneeGroups;
+        /**
+         * Accepts: boolean.
+         */
+        public Boolean hasNoAssigneeGroups;
+        /**
+         * Accepts: boolean.
+         */
+        public Boolean hasAssigneeOrders;
+        /**
+         * Accepts: boolean.
+         */
+        public Boolean hasNoAssigneeOrders;
+        /**
+         * Accepts: boolean.
+         */
+        public Boolean hasViewMemberships;
+        /**
+         * Accepts: boolean.
+         */
+        public Boolean hasNoViewMemberships;
+        /**
+         * Accepts: boolean.
+         */
+        public Boolean hasLabels;
+        /**
+         * Accepts: boolean.
+         */
+        public Boolean hasNoLabels;
+        /**
+         * Accepts: boolean.
+         */
+        public Boolean hasComments;
+        /**
+         * Accepts: boolean.
+         */
+        public Boolean hasNoComments;
+        /**
+         * Accepts: boolean.
+         */
+        public Boolean hasThreadComments;
+        /**
+         * Accepts: boolean.
+         */
+        public Boolean hasNoThreadComments;
+        /**
+         * Accepts: boolean.
+         */
+        public Boolean hasAttachments;
+        /**
+         * Accepts: boolean.
+         */
+        public Boolean hasNoAttachments;
+        /**
+         * Accepts: boolean.
+         */
+        public Boolean hasTimeEntries;
+        /**
+         * Accepts: boolean.
+         */
+        public Boolean hasNoTimeEntries;
+        /**
+         * Accepts: boolean.
+         */
+        public Boolean hasTimeTrackers;
+        /**
+         * Accepts: boolean.
+         */
+        public Boolean hasNoTimeTrackers;
+        /**
+         * Accepts: boolean.
+         */
+        public Boolean hasEventLogs;
+        /**
+         * Accepts: boolean.
+         */
+        public Boolean hasNoEventLogs;
+        /**
+         * Accepts: boolean.
+         */
+        public Boolean hasAuditLogs;
+        /**
+         * Accepts: boolean.
+         */
+        public Boolean hasNoAuditLogs;
+        /**
+         * Accepts: boolean.
+         */
+        public Boolean hasPrintQueueJobs;
+        /**
+         * Accepts: boolean.
+         */
+        public Boolean hasNoPrintQueueJobs;
+        /**
+         * Accepts: string | string[] | {in, contains, startsWith, endsWith, mode}.
+         * Build it with {@link eu.tillor.sdk.Filter}.
+         */
+        public eu.tillor.sdk.Filter actionId;
+        /**
+         * Accepts: string | string[] | {in, contains, startsWith, endsWith, mode}.
+         * Build it with {@link eu.tillor.sdk.Filter}.
+         */
+        public eu.tillor.sdk.Filter customerId;
+        /**
+         * Accepts: string | string[] | {in, contains, startsWith, endsWith, mode}.
+         * Build it with {@link eu.tillor.sdk.Filter}.
+         */
+        public eu.tillor.sdk.Filter inboxThreadId;
+        /**
+         * Accepts: string | string[] | {in, contains, startsWith, endsWith, mode}.
+         * Build it with {@link eu.tillor.sdk.Filter}.
+         */
+        public eu.tillor.sdk.Filter terrainId;
+        /**
+         * Accepts: string | string[] | {in, contains, startsWith, endsWith, mode}.
+         * Build it with {@link eu.tillor.sdk.Filter}.
+         */
+        public eu.tillor.sdk.Filter invoiceId;
+        /**
+         * Accepts: string | string[] | {in, contains, startsWith, endsWith, mode}.
+         * Build it with {@link eu.tillor.sdk.Filter}.
+         */
+        public eu.tillor.sdk.Filter reservationId;
+        /**
+         * Accepts: string | string[] | {in, contains, startsWith, endsWith, mode}.
+         * Build it with {@link eu.tillor.sdk.Filter}.
+         */
+        public eu.tillor.sdk.Filter meterId;
+        /**
+         * Accepts: string | string[] | {in, contains, startsWith, endsWith, mode}.
+         * Build it with {@link eu.tillor.sdk.Filter}.
+         */
+        public eu.tillor.sdk.Filter voipCallId;
+        /**
+         * Accepts: string | string[] | {in, contains, startsWith, endsWith, mode}.
+         * Build it with {@link eu.tillor.sdk.Filter}.
+         */
+        public eu.tillor.sdk.Filter bankAccountTransactionId;
+        /**
+         * Accepts: string | string[] | {in, contains, startsWith, endsWith, mode}.
+         * Build it with {@link eu.tillor.sdk.Filter}.
+         */
+        public eu.tillor.sdk.Filter productId;
+        /**
+         * Accepts: string | string[] | {in, contains, startsWith, endsWith, mode}.
+         * Build it with {@link eu.tillor.sdk.Filter}.
+         */
+        public eu.tillor.sdk.Filter subtaskId;
+        /**
+         * Accepts: string | string[] | {in, contains, startsWith, endsWith, mode}.
+         * Build it with {@link eu.tillor.sdk.Filter}.
+         */
+        public eu.tillor.sdk.Filter blockedById;
+        /**
+         * Accepts: string | string[] | {in, contains, startsWith, endsWith, mode}.
+         * Build it with {@link eu.tillor.sdk.Filter}.
+         */
+        public eu.tillor.sdk.Filter blockingId;
+        /**
+         * Accepts: string | string[] | {in, contains, startsWith, endsWith, mode}.
+         * Build it with {@link eu.tillor.sdk.Filter}.
+         */
+        public eu.tillor.sdk.Filter assigneeId;
+        /**
+         * Accepts: string | string[] | {in, contains, startsWith, endsWith, mode}.
+         * Build it with {@link eu.tillor.sdk.Filter}.
+         */
+        public eu.tillor.sdk.Filter assigneeGroupId;
+        /**
+         * Accepts: string | string[] | {in, contains, startsWith, endsWith, mode}.
+         * Build it with {@link eu.tillor.sdk.Filter}.
+         */
+        public eu.tillor.sdk.Filter assigneeOrderId;
+        /**
+         * Accepts: string | string[] | {in, contains, startsWith, endsWith, mode}.
+         * Build it with {@link eu.tillor.sdk.Filter}.
+         */
+        public eu.tillor.sdk.Filter viewMembershipId;
+        /**
+         * Accepts: string | string[] | {in, contains, startsWith, endsWith, mode}.
+         * Build it with {@link eu.tillor.sdk.Filter}.
+         */
+        public eu.tillor.sdk.Filter labelId;
+        /**
+         * Accepts: string | string[] | {in, contains, startsWith, endsWith, mode}.
+         * Build it with {@link eu.tillor.sdk.Filter}.
+         */
+        public eu.tillor.sdk.Filter threadCommentId;
+        /**
+         * Accepts: string | string[] | {in, contains, startsWith, endsWith, mode}.
+         * Build it with {@link eu.tillor.sdk.Filter}.
+         */
+        public eu.tillor.sdk.Filter attachmentId;
+        /**
+         * Accepts: string | string[] | {in, contains, startsWith, endsWith, mode}.
+         * Build it with {@link eu.tillor.sdk.Filter}.
+         */
+        public eu.tillor.sdk.Filter timeEntryId;
+        /**
+         * Accepts: string | string[] | {in, contains, startsWith, endsWith, mode}.
+         * Build it with {@link eu.tillor.sdk.Filter}.
+         */
+        public eu.tillor.sdk.Filter timeTrackerId;
+        /**
+         * Accepts: string | string[] | {in, contains, startsWith, endsWith, mode}.
+         * Build it with {@link eu.tillor.sdk.Filter}.
+         */
+        public eu.tillor.sdk.Filter eventLogId;
+        /**
+         * Accepts: string | string[] | {in, contains, startsWith, endsWith, mode}.
+         * Build it with {@link eu.tillor.sdk.Filter}.
+         */
+        public eu.tillor.sdk.Filter auditLogId;
+        /**
+         * Accepts: string | string[] | {in, contains, startsWith, endsWith, mode}.
+         * Build it with {@link eu.tillor.sdk.Filter}.
+         */
+        public eu.tillor.sdk.Filter printQueueJobId;
+        /**
+         * Accepts: boolean.
+         */
+        public Boolean hasComment;
+        /**
+         * Accepts: boolean.
+         */
+        public Boolean hasNoComment;
+        /**
+         * Accepts: boolean.
+         */
+        public Boolean hasParent;
+        /**
+         * Accepts: boolean.
+         */
+        public Boolean hasNoParent;
+        /**
+         * Accepts: boolean.
+         */
+        public Boolean hasChosenAction;
+        /**
+         * Accepts: boolean.
+         */
+        public Boolean hasNoChosenAction;
+        /**
+         * Accepts: boolean.
+         */
+        public Boolean hasActionChosenBy;
+        /**
+         * Accepts: boolean.
+         */
+        public Boolean hasNoActionChosenBy;
+        /**
+         * Accepts: boolean.
+         */
+        public Boolean hasCreatedBy;
+        /**
+         * Accepts: boolean.
+         */
+        public Boolean hasNoCreatedBy;
+        /**
+         * Accepts: string.
+         */
+        public String search;
+        /**
+         * Accepts: {match, conditions}.
+         */
+        public java.util.Map<String, Object> filter;
+
+        /** Values the API accepts for {@code sortBy}. */
+        public enum SortBy implements com.microsoft.kiota.serialization.ValuedEnum {
+            Id("id"),
+            Name("name"),
+            Description("description"),
+            Status("status"),
+            Priority("priority"),
+            SortOrder("sortOrder"),
+            CreatedAt("createdAt"),
+            UpdatedAt("updatedAt"),
+            CompletedAt("completedAt"),
+            DueDate("dueDate"),
+            RemindAt("remindAt"),
+            ReminderSentAt("reminderSentAt"),
+            RemindByEmail("remindByEmail"),
+            RemindByPush("remindByPush"),
+            RemindRrule("remindRrule"),
+            DeadlineNotifiedAt("deadlineNotifiedAt"),
+            CommentId("commentId"),
+            ParentId("parentId"),
+            Metadata("metadata"),
+            CustomFields("customFields"),
+            ChosenActionId("chosenActionId"),
+            ActionChosenAt("actionChosenAt"),
+            ActionChosenById("actionChosenById"),
+            ActionNote("actionNote"),
+            CompletionLocked("completionLocked"),
+            CreatedById("createdById");
+
+            private final String value;
+
+            SortBy(String value) {
+                this.value = value;
+            }
+
+            @Override
+            public String getValue() {
+                return value;
+            }
+        }
+
+        /** Values the API accepts for {@code sortDir}. */
+        public enum SortDir implements com.microsoft.kiota.serialization.ValuedEnum {
+            Asc("asc"),
+            Desc("desc");
+
+            private final String value;
+
+            SortDir(String value) {
+                this.value = value;
+            }
+
+            @Override
+            public String getValue() {
+                return value;
+            }
+        }
+
+        /** Values the API accepts for {@code include}. */
+        public enum Include implements com.microsoft.kiota.serialization.ValuedEnum {
+            Actions("actions"),
+            ChosenAction("chosenAction"),
+            ActionChosenBy("actionChosenBy"),
+            CreatedBy("createdBy"),
+            Customers("customers"),
+            Comment("comment"),
+            InboxThreads("inboxThreads"),
+            Terrains("terrains"),
+            Invoices("invoices"),
+            Reservations("reservations"),
+            Meters("meters"),
+            VoipCalls("voipCalls"),
+            BankAccountTransactions("bankAccountTransactions"),
+            Products("products"),
+            Parent("parent"),
+            Subtasks("subtasks"),
+            BlockedBy("blockedBy"),
+            Blocking("blocking"),
+            Assignees("assignees"),
+            AssigneeGroups("assigneeGroups"),
+            AssigneeOrders("assigneeOrders"),
+            ViewMemberships("viewMemberships"),
+            Labels("labels"),
+            Comments("comments"),
+            ThreadComments("threadComments"),
+            Attachments("attachments"),
+            TimeEntries("timeEntries"),
+            TimeTrackers("timeTrackers"),
+            EventLogs("eventLogs"),
+            AuditLogs("auditLogs"),
+            PrintQueueJobs("printQueueJobs");
+
+            private final String value;
+
+            Include(String value) {
+                this.value = value;
+            }
+
+            @Override
+            public String getValue() {
+                return value;
+            }
+        }
+
+        /** Values the API accepts for {@code status}. */
+        public enum Status implements com.microsoft.kiota.serialization.ValuedEnum {
+            PENDING("PENDING"),
+            IN_PROGRESS("IN_PROGRESS"),
+            WAITING("WAITING"),
+            COMPLETED("COMPLETED");
+
+            private final String value;
+
+            Status(String value) {
+                this.value = value;
+            }
+
+            @Override
+            public String getValue() {
+                return value;
+            }
+        }
+
+        /** Values the API accepts for {@code priority}. */
+        public enum Priority implements com.microsoft.kiota.serialization.ValuedEnum {
+            LOW("LOW"),
+            MEDIUM("MEDIUM"),
+            HIGH("HIGH"),
+            URGENT("URGENT");
+
+            private final String value;
+
+            Priority(String value) {
+                this.value = value;
+            }
+
+            @Override
+            public String getValue() {
+                return value;
+            }
+        }
+
+        @Override
+        public java.util.LinkedHashMap<String, Object> toQueryMap() {
+            java.util.LinkedHashMap<String, Object> query = new java.util.LinkedHashMap<>();
+            query.put("page", page);
+            query.put("limit", limit);
+            query.put("sortBy", sortBy);
+            query.put("sortDir", sortDir);
+            query.put("include", include);
+            query.put("commentId", commentId);
+            query.put("parentId", parentId);
+            query.put("chosenActionId", chosenActionId);
+            query.put("actionChosenById", actionChosenById);
+            query.put("createdById", createdById);
+            query.put("status", status);
+            query.put("priority", priority);
+            query.put("remindByEmail", remindByEmail);
+            query.put("remindByPush", remindByPush);
+            query.put("completionLocked", completionLocked);
+            query.put("sortOrder", sortOrder);
+            query.put("createdAt", createdAt);
+            query.put("updatedAt", updatedAt);
+            query.put("completedAt", completedAt);
+            query.put("dueDate", dueDate);
+            query.put("remindAt", remindAt);
+            query.put("reminderSentAt", reminderSentAt);
+            query.put("deadlineNotifiedAt", deadlineNotifiedAt);
+            query.put("actionChosenAt", actionChosenAt);
+            query.put("name", name);
+            query.put("description", description);
+            query.put("remindRrule", remindRrule);
+            query.put("actionNote", actionNote);
+            query.put("metadata", metadata);
+            query.put("customFields", customFields);
+            query.put("hasActions", hasActions);
+            query.put("hasNoActions", hasNoActions);
+            query.put("hasCustomers", hasCustomers);
+            query.put("hasNoCustomers", hasNoCustomers);
+            query.put("hasInboxThreads", hasInboxThreads);
+            query.put("hasNoInboxThreads", hasNoInboxThreads);
+            query.put("hasTerrains", hasTerrains);
+            query.put("hasNoTerrains", hasNoTerrains);
+            query.put("hasInvoices", hasInvoices);
+            query.put("hasNoInvoices", hasNoInvoices);
+            query.put("hasReservations", hasReservations);
+            query.put("hasNoReservations", hasNoReservations);
+            query.put("hasMeters", hasMeters);
+            query.put("hasNoMeters", hasNoMeters);
+            query.put("hasVoipCalls", hasVoipCalls);
+            query.put("hasNoVoipCalls", hasNoVoipCalls);
+            query.put("hasBankAccountTransactions", hasBankAccountTransactions);
+            query.put("hasNoBankAccountTransactions", hasNoBankAccountTransactions);
+            query.put("hasProducts", hasProducts);
+            query.put("hasNoProducts", hasNoProducts);
+            query.put("hasSubtasks", hasSubtasks);
+            query.put("hasNoSubtasks", hasNoSubtasks);
+            query.put("hasBlockedBy", hasBlockedBy);
+            query.put("hasNoBlockedBy", hasNoBlockedBy);
+            query.put("hasBlocking", hasBlocking);
+            query.put("hasNoBlocking", hasNoBlocking);
+            query.put("hasAssignees", hasAssignees);
+            query.put("hasNoAssignees", hasNoAssignees);
+            query.put("hasAssigneeGroups", hasAssigneeGroups);
+            query.put("hasNoAssigneeGroups", hasNoAssigneeGroups);
+            query.put("hasAssigneeOrders", hasAssigneeOrders);
+            query.put("hasNoAssigneeOrders", hasNoAssigneeOrders);
+            query.put("hasViewMemberships", hasViewMemberships);
+            query.put("hasNoViewMemberships", hasNoViewMemberships);
+            query.put("hasLabels", hasLabels);
+            query.put("hasNoLabels", hasNoLabels);
+            query.put("hasComments", hasComments);
+            query.put("hasNoComments", hasNoComments);
+            query.put("hasThreadComments", hasThreadComments);
+            query.put("hasNoThreadComments", hasNoThreadComments);
+            query.put("hasAttachments", hasAttachments);
+            query.put("hasNoAttachments", hasNoAttachments);
+            query.put("hasTimeEntries", hasTimeEntries);
+            query.put("hasNoTimeEntries", hasNoTimeEntries);
+            query.put("hasTimeTrackers", hasTimeTrackers);
+            query.put("hasNoTimeTrackers", hasNoTimeTrackers);
+            query.put("hasEventLogs", hasEventLogs);
+            query.put("hasNoEventLogs", hasNoEventLogs);
+            query.put("hasAuditLogs", hasAuditLogs);
+            query.put("hasNoAuditLogs", hasNoAuditLogs);
+            query.put("hasPrintQueueJobs", hasPrintQueueJobs);
+            query.put("hasNoPrintQueueJobs", hasNoPrintQueueJobs);
+            query.put("actionId", actionId);
+            query.put("customerId", customerId);
+            query.put("inboxThreadId", inboxThreadId);
+            query.put("terrainId", terrainId);
+            query.put("invoiceId", invoiceId);
+            query.put("reservationId", reservationId);
+            query.put("meterId", meterId);
+            query.put("voipCallId", voipCallId);
+            query.put("bankAccountTransactionId", bankAccountTransactionId);
+            query.put("productId", productId);
+            query.put("subtaskId", subtaskId);
+            query.put("blockedById", blockedById);
+            query.put("blockingId", blockingId);
+            query.put("assigneeId", assigneeId);
+            query.put("assigneeGroupId", assigneeGroupId);
+            query.put("assigneeOrderId", assigneeOrderId);
+            query.put("viewMembershipId", viewMembershipId);
+            query.put("labelId", labelId);
+            query.put("threadCommentId", threadCommentId);
+            query.put("attachmentId", attachmentId);
+            query.put("timeEntryId", timeEntryId);
+            query.put("timeTrackerId", timeTrackerId);
+            query.put("eventLogId", eventLogId);
+            query.put("auditLogId", auditLogId);
+            query.put("printQueueJobId", printQueueJobId);
+            query.put("hasComment", hasComment);
+            query.put("hasNoComment", hasNoComment);
+            query.put("hasParent", hasParent);
+            query.put("hasNoParent", hasNoParent);
+            query.put("hasChosenAction", hasChosenAction);
+            query.put("hasNoChosenAction", hasNoChosenAction);
+            query.put("hasActionChosenBy", hasActionChosenBy);
+            query.put("hasNoActionChosenBy", hasNoActionChosenBy);
+            query.put("hasCreatedBy", hasCreatedBy);
+            query.put("hasNoCreatedBy", hasNoCreatedBy);
+            query.put("search", search);
+            query.put("filter", filter);
+            return query;
+        }
     }
 
     /**
@@ -199,7 +1000,16 @@ public final class TasksResource {
      *
      * Lists tasks with pagination, filtering, and sorting.
      */
-    public eu.tillor.sdk.Page<eu.tillor.sdk.generated.models.TaskWithRelationsForGetTaskById> page(Consumer<eu.tillor.sdk.generated.orgs.item.tasks.TasksRequestBuilder.GetQueryParameters> options) {
+    public eu.tillor.sdk.Page<eu.tillor.sdk.generated.models.TaskWithRelationsForGetTaskById> page(Consumer<ListQuery> options, RequestOptions request) {
+        return ctx.page(Ops.O64, new String[] {}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.tasks.TasksRequestBuilder(p, a), (b, c) -> b.get(rc -> c.accept(rc)), r -> r.getItems(), r -> r.getMeta(), ClientContext.query(new ListQuery(), options), request);
+    }
+
+    /**
+     * List Tasks
+     *
+     * Lists tasks with pagination, filtering, and sorting.
+     */
+    public eu.tillor.sdk.Page<eu.tillor.sdk.generated.models.TaskWithRelationsForGetTaskById> page(Consumer<ListQuery> options) {
         return page(options, null);
     }
 
@@ -217,8 +1027,8 @@ public final class TasksResource {
      *
      * Lists tasks with pagination, filtering, and sorting.
      */
-    public eu.tillor.sdk.PageIterable<eu.tillor.sdk.generated.models.TaskWithRelationsForGetTaskById> iterate(Consumer<eu.tillor.sdk.generated.orgs.item.tasks.TasksRequestBuilder.GetQueryParameters> options, RequestOptions request) {
-        return ctx.iterate(Ops.O64, new String[] {}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.tasks.TasksRequestBuilder(p, a), (b, c, page) -> b.get(rc -> { c.accept(rc); if (options != null) options.accept(rc.queryParameters); if (page != null) rc.queryParameters.page = page; }), r -> r.getItems(), r -> r.getMeta(), request);
+    public eu.tillor.sdk.PageIterable<eu.tillor.sdk.generated.models.TaskWithRelationsForGetTaskById> iterate(Consumer<ListQuery> options, RequestOptions request) {
+        return ctx.iterate(Ops.O64, new String[] {}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.tasks.TasksRequestBuilder(p, a), (b, c) -> b.get(rc -> c.accept(rc)), r -> r.getItems(), r -> r.getMeta(), ClientContext.query(new ListQuery(), options), request);
     }
 
     /**
@@ -226,7 +1036,7 @@ public final class TasksResource {
      *
      * Lists tasks with pagination, filtering, and sorting.
      */
-    public eu.tillor.sdk.PageIterable<eu.tillor.sdk.generated.models.TaskWithRelationsForGetTaskById> iterate(Consumer<eu.tillor.sdk.generated.orgs.item.tasks.TasksRequestBuilder.GetQueryParameters> options) {
+    public eu.tillor.sdk.PageIterable<eu.tillor.sdk.generated.models.TaskWithRelationsForGetTaskById> iterate(Consumer<ListQuery> options) {
         return iterate(options, null);
     }
 
@@ -245,7 +1055,7 @@ public final class TasksResource {
      * Creates a new task.
      */
     public eu.tillor.sdk.generated.models.TaskWithRelations create(eu.tillor.sdk.generated.orgs.item.tasks.TasksPostRequestBody body, RequestOptions request) {
-        return ctx.send(Ops.O65, new String[] {}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.tasks.TasksRequestBuilder(p, a), (b, c, page) -> b.post(body, rc -> c.accept(rc)), request);
+        return ctx.send(Ops.O65, new String[] {}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.tasks.TasksRequestBuilder(p, a), (b, c) -> b.post(body, rc -> c.accept(rc)), null, request);
     }
 
     /**
@@ -257,13 +1067,44 @@ public final class TasksResource {
         return create(body, null);
     }
 
-    /**
-     * List Open Entity Tasks
-     *
-     * Lists the open tasks linked to one customer, terrain, meter, invoice, reservation or product, in the same order as List Tasks.
-     */
-    public java.util.List<eu.tillor.sdk.generated.models.TaskWithRelations> listOpenEntity(Consumer<eu.tillor.sdk.generated.orgs.item.tasks.open.OpenRequestBuilder.GetQueryParameters> options, RequestOptions request) {
-        return ctx.send(Ops.O66, new String[] {}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.tasks.open.OpenRequestBuilder(p, a), (b, c, page) -> b.get(rc -> { c.accept(rc); if (options != null) options.accept(rc.queryParameters); }), request);
+    /** Query parameters of {@code tasks.listOpenEntity}. Unset fields are not sent. */
+    public static final class ListOpenEntityQuery implements eu.tillor.sdk.internal.TillorQuery {
+        /**
+         * Accepts: string.
+         */
+        public String customerId;
+        /**
+         * Accepts: string.
+         */
+        public String terrainId;
+        /**
+         * Accepts: string.
+         */
+        public String meterId;
+        /**
+         * Accepts: string.
+         */
+        public String invoiceId;
+        /**
+         * Accepts: string.
+         */
+        public String reservationId;
+        /**
+         * Accepts: string.
+         */
+        public String productId;
+
+        @Override
+        public java.util.LinkedHashMap<String, Object> toQueryMap() {
+            java.util.LinkedHashMap<String, Object> query = new java.util.LinkedHashMap<>();
+            query.put("customerId", customerId);
+            query.put("terrainId", terrainId);
+            query.put("meterId", meterId);
+            query.put("invoiceId", invoiceId);
+            query.put("reservationId", reservationId);
+            query.put("productId", productId);
+            return query;
+        }
     }
 
     /**
@@ -271,7 +1112,16 @@ public final class TasksResource {
      *
      * Lists the open tasks linked to one customer, terrain, meter, invoice, reservation or product, in the same order as List Tasks.
      */
-    public java.util.List<eu.tillor.sdk.generated.models.TaskWithRelations> listOpenEntity(Consumer<eu.tillor.sdk.generated.orgs.item.tasks.open.OpenRequestBuilder.GetQueryParameters> options) {
+    public java.util.List<eu.tillor.sdk.generated.models.TaskWithRelations> listOpenEntity(Consumer<ListOpenEntityQuery> options, RequestOptions request) {
+        return ctx.send(Ops.O66, new String[] {}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.tasks.open.OpenRequestBuilder(p, a), (b, c) -> b.get(rc -> c.accept(rc)), ClientContext.query(new ListOpenEntityQuery(), options), request);
+    }
+
+    /**
+     * List Open Entity Tasks
+     *
+     * Lists the open tasks linked to one customer, terrain, meter, invoice, reservation or product, in the same order as List Tasks.
+     */
+    public java.util.List<eu.tillor.sdk.generated.models.TaskWithRelations> listOpenEntity(Consumer<ListOpenEntityQuery> options) {
         return listOpenEntity(options, null);
     }
 
@@ -284,13 +1134,29 @@ public final class TasksResource {
         return listOpenEntity(null, null);
     }
 
-    /**
-     * List Assigned Tasks
-     *
-     * Lists tasks assigned to the current user, ordered by their personal order. `openOnly` leaves out completed tasks, `limit` returns only the first ones.
-     */
-    public java.util.List<eu.tillor.sdk.generated.models.TaskWithRelations> listAssigned(Consumer<eu.tillor.sdk.generated.orgs.item.tasks.assigned.AssignedRequestBuilder.GetQueryParameters> options, RequestOptions request) {
-        return ctx.send(Ops.O67, new String[] {}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.tasks.assigned.AssignedRequestBuilder(p, a), (b, c, page) -> b.get(rc -> { c.accept(rc); if (options != null) options.accept(rc.queryParameters); }), request);
+    /** Query parameters of {@code tasks.listAssigned}. Unset fields are not sent. */
+    public static final class ListAssignedQuery implements eu.tillor.sdk.internal.TillorQuery {
+        /**
+         * Accepts: string.
+         */
+        public String assigneeId;
+        /**
+         * Accepts: boolean.
+         */
+        public Boolean openOnly;
+        /**
+         * Accepts: integer.
+         */
+        public Integer limit;
+
+        @Override
+        public java.util.LinkedHashMap<String, Object> toQueryMap() {
+            java.util.LinkedHashMap<String, Object> query = new java.util.LinkedHashMap<>();
+            query.put("assigneeId", assigneeId);
+            query.put("openOnly", openOnly);
+            query.put("limit", limit);
+            return query;
+        }
     }
 
     /**
@@ -298,7 +1164,16 @@ public final class TasksResource {
      *
      * Lists tasks assigned to the current user, ordered by their personal order. `openOnly` leaves out completed tasks, `limit` returns only the first ones.
      */
-    public java.util.List<eu.tillor.sdk.generated.models.TaskWithRelations> listAssigned(Consumer<eu.tillor.sdk.generated.orgs.item.tasks.assigned.AssignedRequestBuilder.GetQueryParameters> options) {
+    public java.util.List<eu.tillor.sdk.generated.models.TaskWithRelations> listAssigned(Consumer<ListAssignedQuery> options, RequestOptions request) {
+        return ctx.send(Ops.O67, new String[] {}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.tasks.assigned.AssignedRequestBuilder(p, a), (b, c) -> b.get(rc -> c.accept(rc)), ClientContext.query(new ListAssignedQuery(), options), request);
+    }
+
+    /**
+     * List Assigned Tasks
+     *
+     * Lists tasks assigned to the current user, ordered by their personal order. `openOnly` leaves out completed tasks, `limit` returns only the first ones.
+     */
+    public java.util.List<eu.tillor.sdk.generated.models.TaskWithRelations> listAssigned(Consumer<ListAssignedQuery> options) {
         return listAssigned(options, null);
     }
 
@@ -317,7 +1192,7 @@ public final class TasksResource {
      * Persists the current user's personal order for their assigned tasks.
      */
     public java.io.InputStream reorderAssigned(eu.tillor.sdk.generated.orgs.item.tasks.assigned.reorder.ReorderPostRequestBody body, RequestOptions request) {
-        return ctx.send(Ops.O68, new String[] {}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.tasks.assigned.reorder.ReorderRequestBuilder(p, a), (b, c, page) -> b.post(body, rc -> c.accept(rc)), request);
+        return ctx.send(Ops.O68, new String[] {}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.tasks.assigned.reorder.ReorderRequestBuilder(p, a), (b, c) -> b.post(body, rc -> c.accept(rc)), null, request);
     }
 
     /**
@@ -335,7 +1210,7 @@ public final class TasksResource {
      * Persists the order of a task's subtasks.
      */
     public java.io.InputStream reorderSub(String parentId, eu.tillor.sdk.generated.orgs.item.tasks.item.subtasks.reorder.ReorderPostRequestBody body, RequestOptions request) {
-        return ctx.send(Ops.O69, new String[] {parentId}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.tasks.item.subtasks.reorder.ReorderRequestBuilder(p, a), (b, c, page) -> b.post(body, rc -> c.accept(rc)), request);
+        return ctx.send(Ops.O69, new String[] {parentId}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.tasks.item.subtasks.reorder.ReorderRequestBuilder(p, a), (b, c) -> b.post(body, rc -> c.accept(rc)), null, request);
     }
 
     /**
@@ -347,13 +1222,66 @@ public final class TasksResource {
         return reorderSub(parentId, body, null);
     }
 
-    /**
-     * Get Task
-     *
-     * Gets a task by its ID.
-     */
-    public eu.tillor.sdk.generated.models.TaskWithRelationsForGetTaskById get(String id, Consumer<eu.tillor.sdk.generated.orgs.item.tasks.item.ItemRequestBuilder.GetQueryParameters> options, RequestOptions request) {
-        return ctx.send(Ops.O70, new String[] {id}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.tasks.item.ItemRequestBuilder(p, a), (b, c, page) -> b.get(rc -> { c.accept(rc); if (options != null) options.accept(rc.queryParameters); }), request);
+    /** Query parameters of {@code tasks.get}. Unset fields are not sent. */
+    public static final class GetQuery implements eu.tillor.sdk.internal.TillorQuery {
+        /**
+         * Accepts: ("actions" | "chosenAction" | "actionChosenBy" | "createdBy" | "customers" | "comment" | "inboxThreads" | "terrains" | "invoices" | "reservations" | "meters" | "voipCalls" | "bankAccountTransactions" | "products" | "parent" | "subtasks" | "blockedBy" | "blocking" | "assignees" | "assigneeGroups" | "assigneeOrders" | "viewMemberships" | "labels" | "comments" | "threadComments" | "attachments" | "timeEntries" | "timeTrackers" | "eventLogs" | "auditLogs" | "printQueueJobs")[].
+         * The values are in {@link Include}.
+         */
+        public java.util.List<Include> include;
+
+        /** Values the API accepts for {@code include}. */
+        public enum Include implements com.microsoft.kiota.serialization.ValuedEnum {
+            Actions("actions"),
+            ChosenAction("chosenAction"),
+            ActionChosenBy("actionChosenBy"),
+            CreatedBy("createdBy"),
+            Customers("customers"),
+            Comment("comment"),
+            InboxThreads("inboxThreads"),
+            Terrains("terrains"),
+            Invoices("invoices"),
+            Reservations("reservations"),
+            Meters("meters"),
+            VoipCalls("voipCalls"),
+            BankAccountTransactions("bankAccountTransactions"),
+            Products("products"),
+            Parent("parent"),
+            Subtasks("subtasks"),
+            BlockedBy("blockedBy"),
+            Blocking("blocking"),
+            Assignees("assignees"),
+            AssigneeGroups("assigneeGroups"),
+            AssigneeOrders("assigneeOrders"),
+            ViewMemberships("viewMemberships"),
+            Labels("labels"),
+            Comments("comments"),
+            ThreadComments("threadComments"),
+            Attachments("attachments"),
+            TimeEntries("timeEntries"),
+            TimeTrackers("timeTrackers"),
+            EventLogs("eventLogs"),
+            AuditLogs("auditLogs"),
+            PrintQueueJobs("printQueueJobs");
+
+            private final String value;
+
+            Include(String value) {
+                this.value = value;
+            }
+
+            @Override
+            public String getValue() {
+                return value;
+            }
+        }
+
+        @Override
+        public java.util.LinkedHashMap<String, Object> toQueryMap() {
+            java.util.LinkedHashMap<String, Object> query = new java.util.LinkedHashMap<>();
+            query.put("include", include);
+            return query;
+        }
     }
 
     /**
@@ -361,7 +1289,16 @@ public final class TasksResource {
      *
      * Gets a task by its ID.
      */
-    public eu.tillor.sdk.generated.models.TaskWithRelationsForGetTaskById get(String id, Consumer<eu.tillor.sdk.generated.orgs.item.tasks.item.ItemRequestBuilder.GetQueryParameters> options) {
+    public eu.tillor.sdk.generated.models.TaskWithRelationsForGetTaskById get(String id, Consumer<GetQuery> options, RequestOptions request) {
+        return ctx.send(Ops.O70, new String[] {id}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.tasks.item.ItemRequestBuilder(p, a), (b, c) -> b.get(rc -> c.accept(rc)), ClientContext.query(new GetQuery(), options), request);
+    }
+
+    /**
+     * Get Task
+     *
+     * Gets a task by its ID.
+     */
+    public eu.tillor.sdk.generated.models.TaskWithRelationsForGetTaskById get(String id, Consumer<GetQuery> options) {
         return get(id, options, null);
     }
 
@@ -380,7 +1317,7 @@ public final class TasksResource {
      * Deletes a task by its ID. Needs tasks:delete, which no preset grants. Deleting a task its automation locked fails the automation run waiting on it.
      */
     public eu.tillor.sdk.generated.models.Task delete(String id, RequestOptions request) {
-        return ctx.send(Ops.O71, new String[] {id}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.tasks.item.ItemRequestBuilder(p, a), (b, c, page) -> b.delete(rc -> c.accept(rc)), request);
+        return ctx.send(Ops.O71, new String[] {id}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.tasks.item.ItemRequestBuilder(p, a), (b, c) -> b.delete(rc -> c.accept(rc)), null, request);
     }
 
     /**
@@ -398,7 +1335,7 @@ public final class TasksResource {
      * Updates a task's fields, assignees, and labels.
      */
     public eu.tillor.sdk.generated.models.Task update(String id, eu.tillor.sdk.generated.orgs.item.tasks.item.PatchRequestBody body, RequestOptions request) {
-        return ctx.send(Ops.O72, new String[] {id}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.tasks.item.ItemRequestBuilder(p, a), (b, c, page) -> b.patch(body, rc -> c.accept(rc)), request);
+        return ctx.send(Ops.O72, new String[] {id}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.tasks.item.ItemRequestBuilder(p, a), (b, c) -> b.patch(body, rc -> c.accept(rc)), null, request);
     }
 
     /**
@@ -410,13 +1347,66 @@ public final class TasksResource {
         return update(id, body, null);
     }
 
-    /**
-     * Get Task Card
-     *
-     * Gets a task with every relation the task card and dialog render.
-     */
-    public eu.tillor.sdk.generated.orgs.item.tasks.item.card.CardGetResponse getCard(String id, Consumer<eu.tillor.sdk.generated.orgs.item.tasks.item.card.CardRequestBuilder.GetQueryParameters> options, RequestOptions request) {
-        return ctx.send(Ops.O73, new String[] {id}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.tasks.item.card.CardRequestBuilder(p, a), (b, c, page) -> b.get(rc -> { c.accept(rc); if (options != null) options.accept(rc.queryParameters); }), request);
+    /** Query parameters of {@code tasks.getCard}. Unset fields are not sent. */
+    public static final class GetCardQuery implements eu.tillor.sdk.internal.TillorQuery {
+        /**
+         * Accepts: ("actions" | "chosenAction" | "actionChosenBy" | "createdBy" | "customers" | "comment" | "inboxThreads" | "terrains" | "invoices" | "reservations" | "meters" | "voipCalls" | "bankAccountTransactions" | "products" | "parent" | "subtasks" | "blockedBy" | "blocking" | "assignees" | "assigneeGroups" | "assigneeOrders" | "viewMemberships" | "labels" | "comments" | "threadComments" | "attachments" | "timeEntries" | "timeTrackers" | "eventLogs" | "auditLogs" | "printQueueJobs")[].
+         * The values are in {@link Include}.
+         */
+        public java.util.List<Include> include;
+
+        /** Values the API accepts for {@code include}. */
+        public enum Include implements com.microsoft.kiota.serialization.ValuedEnum {
+            Actions("actions"),
+            ChosenAction("chosenAction"),
+            ActionChosenBy("actionChosenBy"),
+            CreatedBy("createdBy"),
+            Customers("customers"),
+            Comment("comment"),
+            InboxThreads("inboxThreads"),
+            Terrains("terrains"),
+            Invoices("invoices"),
+            Reservations("reservations"),
+            Meters("meters"),
+            VoipCalls("voipCalls"),
+            BankAccountTransactions("bankAccountTransactions"),
+            Products("products"),
+            Parent("parent"),
+            Subtasks("subtasks"),
+            BlockedBy("blockedBy"),
+            Blocking("blocking"),
+            Assignees("assignees"),
+            AssigneeGroups("assigneeGroups"),
+            AssigneeOrders("assigneeOrders"),
+            ViewMemberships("viewMemberships"),
+            Labels("labels"),
+            Comments("comments"),
+            ThreadComments("threadComments"),
+            Attachments("attachments"),
+            TimeEntries("timeEntries"),
+            TimeTrackers("timeTrackers"),
+            EventLogs("eventLogs"),
+            AuditLogs("auditLogs"),
+            PrintQueueJobs("printQueueJobs");
+
+            private final String value;
+
+            Include(String value) {
+                this.value = value;
+            }
+
+            @Override
+            public String getValue() {
+                return value;
+            }
+        }
+
+        @Override
+        public java.util.LinkedHashMap<String, Object> toQueryMap() {
+            java.util.LinkedHashMap<String, Object> query = new java.util.LinkedHashMap<>();
+            query.put("include", include);
+            return query;
+        }
     }
 
     /**
@@ -424,7 +1414,16 @@ public final class TasksResource {
      *
      * Gets a task with every relation the task card and dialog render.
      */
-    public eu.tillor.sdk.generated.orgs.item.tasks.item.card.CardGetResponse getCard(String id, Consumer<eu.tillor.sdk.generated.orgs.item.tasks.item.card.CardRequestBuilder.GetQueryParameters> options) {
+    public eu.tillor.sdk.generated.orgs.item.tasks.item.card.CardGetResponse getCard(String id, Consumer<GetCardQuery> options, RequestOptions request) {
+        return ctx.send(Ops.O73, new String[] {id}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.tasks.item.card.CardRequestBuilder(p, a), (b, c) -> b.get(rc -> c.accept(rc)), ClientContext.query(new GetCardQuery(), options), request);
+    }
+
+    /**
+     * Get Task Card
+     *
+     * Gets a task with every relation the task card and dialog render.
+     */
+    public eu.tillor.sdk.generated.orgs.item.tasks.item.card.CardGetResponse getCard(String id, Consumer<GetCardQuery> options) {
         return getCard(id, options, null);
     }
 
@@ -443,7 +1442,7 @@ public final class TasksResource {
      * Moves a task to a column and position on a grouped board, as used by drag and drop.
      */
     public eu.tillor.sdk.generated.models.Task move(String id, eu.tillor.sdk.generated.orgs.item.tasks.item.move.MovePostRequestBody body, RequestOptions request) {
-        return ctx.send(Ops.O74, new String[] {id}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.tasks.item.move.MoveRequestBuilder(p, a), (b, c, page) -> b.post(body, rc -> c.accept(rc)), request);
+        return ctx.send(Ops.O74, new String[] {id}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.tasks.item.move.MoveRequestBuilder(p, a), (b, c) -> b.post(body, rc -> c.accept(rc)), null, request);
     }
 
     /**
@@ -461,7 +1460,7 @@ public final class TasksResource {
      * Renders the task as an A4 PDF and returns a preview URL for the browser.
      */
     public String getPdf(String id, RequestOptions request) {
-        return ctx.send(Ops.O75, new String[] {id}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.tasks.item.pdf.PdfRequestBuilder(p, a), (b, c, page) -> b.get(rc -> c.accept(rc)), request);
+        return ctx.send(Ops.O75, new String[] {id}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.tasks.item.pdf.PdfRequestBuilder(p, a), (b, c) -> b.get(rc -> c.accept(rc)), null, request);
     }
 
     /**
@@ -479,7 +1478,7 @@ public final class TasksResource {
      * Enqueues a task print job for the A4 network printer or the POS/thermal printer.
      */
     public java.io.InputStream sendPdfToPrinter(String id, eu.tillor.sdk.generated.orgs.item.tasks.item.printpdf.PrintPdfPostRequestBody body, RequestOptions request) {
-        return ctx.send(Ops.O76, new String[] {id}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.tasks.item.printpdf.PrintPdfRequestBuilder(p, a), (b, c, page) -> b.post(body, rc -> c.accept(rc)), request);
+        return ctx.send(Ops.O76, new String[] {id}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.tasks.item.printpdf.PrintPdfRequestBuilder(p, a), (b, c) -> b.post(body, rc -> c.accept(rc)), null, request);
     }
 
     /**

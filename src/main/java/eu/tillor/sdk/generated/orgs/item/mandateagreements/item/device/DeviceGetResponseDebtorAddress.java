@@ -51,7 +51,7 @@ public class DeviceGetResponseDebtorAddress implements AdditionalDataHolder, Par
      */
     @jakarta.annotation.Nonnull
     public Map<String, Object> getAdditionalData() {
-        return this.additionalData;
+        return eu.tillor.sdk.internal.Json.nativeValues(this.additionalData);
     }
     /**
      * Gets the address property value. The address property
@@ -108,7 +108,7 @@ public class DeviceGetResponseDebtorAddress implements AdditionalDataHolder, Par
         writer.writeStringValue("city", this.getCity());
         writer.writeStringValue("country", this.getCountry());
         writer.writeStringValue("zipCode", this.getZipCode());
-        writer.writeAdditionalData(this.getAdditionalData());
+        writer.writeAdditionalData(eu.tillor.sdk.internal.Json.nodeValues(this.getAdditionalData()));
     }
     /**
      * Sets the AdditionalData property value. Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.

@@ -120,7 +120,7 @@ public class VoipCallWithRelations implements AdditionalDataHolder, Parsable {
      */
     @jakarta.annotation.Nonnull
     public Map<String, Object> getAdditionalData() {
-        return this.additionalData;
+        return eu.tillor.sdk.internal.Json.nativeValues(this.additionalData);
     }
     /**
      * Gets the contact property value. Only in the response when the request has `include=contact`.
@@ -347,7 +347,7 @@ public class VoipCallWithRelations implements AdditionalDataHolder, Parsable {
         writer.writeStringValue("to", this.getTo());
         writer.writeCollectionOfObjectValues("transcriptions", this.getTranscriptions());
         writer.writeOffsetDateTimeValue("updatedAt", this.getUpdatedAt());
-        writer.writeAdditionalData(this.getAdditionalData());
+        writer.writeAdditionalData(eu.tillor.sdk.internal.Json.nodeValues(this.getAdditionalData()));
     }
     /**
      * Sets the AdditionalData property value. Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.

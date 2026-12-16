@@ -20,7 +20,7 @@ public final class AccountResource {
      * Returns the current user's session information
      */
     public eu.tillor.sdk.generated.account.me.MeGetResponse me(RequestOptions request) {
-        return ctx.send(Ops.O9, new String[] {}, (a, p) -> new eu.tillor.sdk.generated.account.me.MeRequestBuilder(p, a), (b, c, page) -> b.get(rc -> c.accept(rc)), request);
+        return ctx.send(Ops.O9, new String[] {}, (a, p) -> new eu.tillor.sdk.generated.account.me.MeRequestBuilder(p, a), (b, c) -> b.get(rc -> c.accept(rc)), null, request);
     }
 
     /**
@@ -38,7 +38,7 @@ public final class AccountResource {
      * Updates the authenticated user's locale preference in the database
      */
     public eu.tillor.sdk.generated.models.User updateLocale(eu.tillor.sdk.generated.account.updatelocale.UpdateLocalePostRequestBody body, RequestOptions request) {
-        return ctx.send(Ops.O10, new String[] {}, (a, p) -> new eu.tillor.sdk.generated.account.updatelocale.UpdateLocaleRequestBuilder(p, a), (b, c, page) -> b.post(body, rc -> c.accept(rc)), request);
+        return ctx.send(Ops.O10, new String[] {}, (a, p) -> new eu.tillor.sdk.generated.account.updatelocale.UpdateLocaleRequestBuilder(p, a), (b, c) -> b.post(body, rc -> c.accept(rc)), null, request);
     }
 
     /**
@@ -56,7 +56,7 @@ public final class AccountResource {
      * Updates the authenticated user's phone number in the database
      */
     public eu.tillor.sdk.generated.models.User updatePhone(eu.tillor.sdk.generated.account.updatephone.UpdatePhonePostRequestBody body, RequestOptions request) {
-        return ctx.send(Ops.O11, new String[] {}, (a, p) -> new eu.tillor.sdk.generated.account.updatephone.UpdatePhoneRequestBuilder(p, a), (b, c, page) -> b.post(body, rc -> c.accept(rc)), request);
+        return ctx.send(Ops.O11, new String[] {}, (a, p) -> new eu.tillor.sdk.generated.account.updatephone.UpdatePhoneRequestBuilder(p, a), (b, c) -> b.post(body, rc -> c.accept(rc)), null, request);
     }
 
     /**
@@ -74,7 +74,7 @@ public final class AccountResource {
      * Returns the authenticated user's own app settings, with defaults filled in
      */
     public eu.tillor.sdk.generated.account.settings.SettingsGetResponse settings(RequestOptions request) {
-        return ctx.send(Ops.O12, new String[] {}, (a, p) -> new eu.tillor.sdk.generated.account.settings.SettingsRequestBuilder(p, a), (b, c, page) -> b.get(rc -> c.accept(rc)), request);
+        return ctx.send(Ops.O12, new String[] {}, (a, p) -> new eu.tillor.sdk.generated.account.settings.SettingsRequestBuilder(p, a), (b, c) -> b.get(rc -> c.accept(rc)), null, request);
     }
 
     /**
@@ -92,7 +92,7 @@ public final class AccountResource {
      * Changes the given app settings of the authenticated user; others stay as they are
      */
     public eu.tillor.sdk.generated.account.settings.SettingsPostResponse updateSettings(eu.tillor.sdk.generated.account.settings.SettingsPostRequestBody body, RequestOptions request) {
-        return ctx.send(Ops.O13, new String[] {}, (a, p) -> new eu.tillor.sdk.generated.account.settings.SettingsRequestBuilder(p, a), (b, c, page) -> b.post(body, rc -> c.accept(rc)), request);
+        return ctx.send(Ops.O13, new String[] {}, (a, p) -> new eu.tillor.sdk.generated.account.settings.SettingsRequestBuilder(p, a), (b, c) -> b.post(body, rc -> c.accept(rc)), null, request);
     }
 
     /**
@@ -110,7 +110,7 @@ public final class AccountResource {
      * Returns a user by their ID. Only returns profile data if the user shares an organization with the caller.
      */
     public eu.tillor.sdk.generated.account.user.item.UserItemRequestBuilder.UserGetResponse getUser(String id, RequestOptions request) {
-        return ctx.send(Ops.O14, new String[] {id}, (a, p) -> new eu.tillor.sdk.generated.account.user.item.UserItemRequestBuilder(p, a), (b, c, page) -> b.get(rc -> c.accept(rc)), request);
+        return ctx.send(Ops.O14, new String[] {id}, (a, p) -> new eu.tillor.sdk.generated.account.user.item.UserItemRequestBuilder(p, a), (b, c) -> b.get(rc -> c.accept(rc)), null, request);
     }
 
     /**
@@ -128,7 +128,7 @@ public final class AccountResource {
      * Returns all active sessions for the current user (without session tokens), including app metadata when available.
      */
     public java.util.List<eu.tillor.sdk.generated.account.sessions.Sessions> listSessions(RequestOptions request) {
-        return ctx.send(Ops.O15, new String[] {}, (a, p) -> new eu.tillor.sdk.generated.account.sessions.SessionsRequestBuilder(p, a), (b, c, page) -> b.get(rc -> c.accept(rc)), request);
+        return ctx.send(Ops.O15, new String[] {}, (a, p) -> new eu.tillor.sdk.generated.account.sessions.SessionsRequestBuilder(p, a), (b, c) -> b.get(rc -> c.accept(rc)), null, request);
     }
 
     /**
@@ -146,7 +146,7 @@ public final class AccountResource {
      * Deletes an active session for the current user. Does not return session tokens.
      */
     public eu.tillor.sdk.generated.account.revokesession.RevokeSessionPostResponse revokeSession(eu.tillor.sdk.generated.account.revokesession.RevokeSessionPostRequestBody body, RequestOptions request) {
-        return ctx.send(Ops.O16, new String[] {}, (a, p) -> new eu.tillor.sdk.generated.account.revokesession.RevokeSessionRequestBuilder(p, a), (b, c, page) -> b.post(body, rc -> c.accept(rc)), request);
+        return ctx.send(Ops.O16, new String[] {}, (a, p) -> new eu.tillor.sdk.generated.account.revokesession.RevokeSessionRequestBuilder(p, a), (b, c) -> b.post(body, rc -> c.accept(rc)), null, request);
     }
 
     /**

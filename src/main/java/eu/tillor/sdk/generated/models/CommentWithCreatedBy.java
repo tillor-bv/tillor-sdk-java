@@ -120,7 +120,7 @@ public class CommentWithCreatedBy implements AdditionalDataHolder, Parsable {
      */
     @jakarta.annotation.Nonnull
     public Map<String, Object> getAdditionalData() {
-        return this.additionalData;
+        return eu.tillor.sdk.internal.Json.nativeValues(this.additionalData);
     }
     /**
      * Gets the content property value. The content property
@@ -347,7 +347,7 @@ public class CommentWithCreatedBy implements AdditionalDataHolder, Parsable {
         writer.writeStringValue("taskId", this.getTaskId());
         writer.writeStringValue("terrainId", this.getTerrainId());
         writer.writeOffsetDateTimeValue("updatedAt", this.getUpdatedAt());
-        writer.writeAdditionalData(this.getAdditionalData());
+        writer.writeAdditionalData(eu.tillor.sdk.internal.Json.nodeValues(this.getAdditionalData()));
     }
     /**
      * Sets the AdditionalData property value. Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.

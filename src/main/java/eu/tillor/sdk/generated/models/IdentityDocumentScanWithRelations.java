@@ -98,7 +98,7 @@ public class IdentityDocumentScanWithRelations implements AdditionalDataHolder, 
     /**
      * The metadata property
      */
-    private UntypedNode metadata;
+    private Object metadata;
     /**
      * The mrzPersonalNumber property
      */
@@ -153,7 +153,7 @@ public class IdentityDocumentScanWithRelations implements AdditionalDataHolder, 
      */
     @jakarta.annotation.Nonnull
     public Map<String, Object> getAdditionalData() {
-        return this.additionalData;
+        return eu.tillor.sdk.internal.Json.nativeValues(this.additionalData);
     }
     /**
      * Gets the auditLogs property value. Only in the response when the request has `include=auditLogs`.
@@ -286,7 +286,7 @@ public class IdentityDocumentScanWithRelations implements AdditionalDataHolder, 
         deserializerMap.put("matchingByPersonalNumber", (n) -> { this.setMatchingByPersonalNumber(n.getBooleanValue()); });
         deserializerMap.put("matchingCustomer", (n) -> { this.setMatchingCustomer(n.getObjectValue(IdentityDocumentScanWithRelationsMatchingCustomer::createFromDiscriminatorValue)); });
         deserializerMap.put("matchingCustomerId", (n) -> { this.setMatchingCustomerId(n.getStringValue()); });
-        deserializerMap.put("metadata", (n) -> { this.setMetadata(n.getObjectValue(UntypedNode::createFromDiscriminatorValue)); });
+        deserializerMap.put("metadata", (n) -> { this.setMetadata(eu.tillor.sdk.internal.Json.toNative(n.getObjectValue(UntypedNode::createFromDiscriminatorValue))); });
         deserializerMap.put("mrzPersonalNumber", (n) -> { this.setMrzPersonalNumber(n.getStringValue()); });
         deserializerMap.put("nationality", (n) -> { this.setNationality(n.getStringValue()); });
         deserializerMap.put("printQueueJobs", (n) -> { this.setPrintQueueJobs(n.getCollectionOfObjectValues(PrintQueueJob::createFromDiscriminatorValue)); });
@@ -355,10 +355,10 @@ public class IdentityDocumentScanWithRelations implements AdditionalDataHolder, 
     }
     /**
      * Gets the metadata property value. The metadata property
-     * @return a {@link UntypedNode}
+     * @return a {@link Object}: a Map, List, String, Number, Boolean or null
      */
     @jakarta.annotation.Nullable
-    public UntypedNode getMetadata() {
+    public Object getMetadata() {
         return this.metadata;
     }
     /**
@@ -451,7 +451,7 @@ public class IdentityDocumentScanWithRelations implements AdditionalDataHolder, 
         writer.writeBooleanValue("matchingByPersonalNumber", this.getMatchingByPersonalNumber());
         writer.writeObjectValue("matchingCustomer", this.getMatchingCustomer());
         writer.writeStringValue("matchingCustomerId", this.getMatchingCustomerId());
-        writer.writeObjectValue("metadata", this.getMetadata());
+        writer.writeObjectValue("metadata", eu.tillor.sdk.internal.Json.toNode(this.getMetadata()));
         writer.writeStringValue("mrzPersonalNumber", this.getMrzPersonalNumber());
         writer.writeStringValue("nationality", this.getNationality());
         writer.writeCollectionOfObjectValues("printQueueJobs", this.getPrintQueueJobs());
@@ -460,7 +460,7 @@ public class IdentityDocumentScanWithRelations implements AdditionalDataHolder, 
         writer.writeStringValue("sex", this.getSex());
         writer.writeStringValue("storageFolder", this.getStorageFolder());
         writer.writeStringValue("surname", this.getSurname());
-        writer.writeAdditionalData(this.getAdditionalData());
+        writer.writeAdditionalData(eu.tillor.sdk.internal.Json.nodeValues(this.getAdditionalData()));
     }
     /**
      * Sets the AdditionalData property value. Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.
@@ -613,7 +613,7 @@ public class IdentityDocumentScanWithRelations implements AdditionalDataHolder, 
      * Sets the metadata property value. The metadata property
      * @param value Value to set for the metadata property.
      */
-    public void setMetadata(@jakarta.annotation.Nullable final UntypedNode value) {
+    public void setMetadata(@jakarta.annotation.Nullable final Object value) {
         this.metadata = value;
     }
     /**

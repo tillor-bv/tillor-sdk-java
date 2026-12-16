@@ -55,7 +55,7 @@ public class NavigationGetResponse implements AdditionalDataHolder, Parsable {
      */
     @jakarta.annotation.Nonnull
     public Map<String, Object> getAdditionalData() {
-        return this.additionalData;
+        return eu.tillor.sdk.internal.Json.nativeValues(this.additionalData);
     }
     /**
      * Gets the currentIndex property value. The currentIndex property
@@ -122,7 +122,7 @@ public class NavigationGetResponse implements AdditionalDataHolder, Parsable {
         writer.writeObjectValue("nextInvoice", this.getNextInvoice());
         writer.writeObjectValue("previousInvoice", this.getPreviousInvoice());
         writer.writeDoubleValue("totalInvoices", this.getTotalInvoices());
-        writer.writeAdditionalData(this.getAdditionalData());
+        writer.writeAdditionalData(eu.tillor.sdk.internal.Json.nodeValues(this.getAdditionalData()));
     }
     /**
      * Sets the AdditionalData property value. Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.

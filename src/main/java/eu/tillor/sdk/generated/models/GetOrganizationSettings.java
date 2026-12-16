@@ -14,7 +14,7 @@ public class GetOrganizationSettings implements AdditionalDataHolder, Parsable {
     /**
      * The accessPointLocation property
      */
-    private UntypedNode accessPointLocation;
+    private Object accessPointLocation;
     /**
      * Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.
      */
@@ -102,7 +102,7 @@ public class GetOrganizationSettings implements AdditionalDataHolder, Parsable {
     /**
      * The mapCenter property
      */
-    private UntypedNode mapCenter;
+    private Object mapCenter;
     /**
      * The nativeDeviceSounds property
      */
@@ -213,10 +213,10 @@ public class GetOrganizationSettings implements AdditionalDataHolder, Parsable {
     }
     /**
      * Gets the accessPointLocation property value. The accessPointLocation property
-     * @return a {@link UntypedNode}
+     * @return a {@link Object}: a Map, List, String, Number, Boolean or null
      */
     @jakarta.annotation.Nullable
-    public UntypedNode getAccessPointLocation() {
+    public Object getAccessPointLocation() {
         return this.accessPointLocation;
     }
     /**
@@ -225,7 +225,7 @@ public class GetOrganizationSettings implements AdditionalDataHolder, Parsable {
      */
     @jakarta.annotation.Nonnull
     public Map<String, Object> getAdditionalData() {
-        return this.additionalData;
+        return eu.tillor.sdk.internal.Json.nativeValues(this.additionalData);
     }
     /**
      * Gets the allTasksViewDefinition property value. The allTasksViewDefinition property
@@ -314,7 +314,7 @@ public class GetOrganizationSettings implements AdditionalDataHolder, Parsable {
     @jakarta.annotation.Nonnull
     public Map<String, java.util.function.Consumer<ParseNode>> getFieldDeserializers() {
         final HashMap<String, java.util.function.Consumer<ParseNode>> deserializerMap = new HashMap<String, java.util.function.Consumer<ParseNode>>(45);
-        deserializerMap.put("accessPointLocation", (n) -> { this.setAccessPointLocation(n.getObjectValue(UntypedNode::createFromDiscriminatorValue)); });
+        deserializerMap.put("accessPointLocation", (n) -> { this.setAccessPointLocation(eu.tillor.sdk.internal.Json.toNative(n.getObjectValue(UntypedNode::createFromDiscriminatorValue))); });
         deserializerMap.put("allTasksViewDefinition", (n) -> { this.setAllTasksViewDefinition(n.getObjectValue(GetOrganizationSettingsAllTasksViewDefinition::createFromDiscriminatorValue)); });
         deserializerMap.put("autoGenerateUtilityInvoicesMinimumAmount", (n) -> { this.setAutoGenerateUtilityInvoicesMinimumAmount(n.getDoubleValue()); });
         deserializerMap.put("autoPrintIdentityDocumentScanOnLink", (n) -> { this.setAutoPrintIdentityDocumentScanOnLink(n.getBooleanValue()); });
@@ -335,7 +335,7 @@ public class GetOrganizationSettings implements AdditionalDataHolder, Parsable {
         deserializerMap.put("lprExitGraceDays", (n) -> { this.setLprExitGraceDays(n.getDoubleValue()); });
         deserializerMap.put("lprExitGraceEnabled", (n) -> { this.setLprExitGraceEnabled(n.getBooleanValue()); });
         deserializerMap.put("mapBearing", (n) -> { this.setMapBearing(n.getDoubleValue()); });
-        deserializerMap.put("mapCenter", (n) -> { this.setMapCenter(n.getObjectValue(UntypedNode::createFromDiscriminatorValue)); });
+        deserializerMap.put("mapCenter", (n) -> { this.setMapCenter(eu.tillor.sdk.internal.Json.toNative(n.getObjectValue(UntypedNode::createFromDiscriminatorValue))); });
         deserializerMap.put("nativeDeviceSounds", (n) -> { this.setNativeDeviceSounds(n.getObjectValue(GetOrganizationSettingsNativeDeviceSounds::createFromDiscriminatorValue)); });
         deserializerMap.put("nfcTopUpProductId", (n) -> { this.setNfcTopUpProductId(n.getStringValue()); });
         deserializerMap.put("occupationRentPeriods", (n) -> { this.setOccupationRentPeriods(n.getCollectionOfObjectValues(GetOrganizationSettingsOccupationRentPeriods::createFromDiscriminatorValue)); });
@@ -443,10 +443,10 @@ public class GetOrganizationSettings implements AdditionalDataHolder, Parsable {
     }
     /**
      * Gets the mapCenter property value. The mapCenter property
-     * @return a {@link UntypedNode}
+     * @return a {@link Object}: a Map, List, String, Number, Boolean or null
      */
     @jakarta.annotation.Nullable
-    public UntypedNode getMapCenter() {
+    public Object getMapCenter() {
         return this.mapCenter;
     }
     /**
@@ -639,7 +639,7 @@ public class GetOrganizationSettings implements AdditionalDataHolder, Parsable {
      */
     public void serialize(@jakarta.annotation.Nonnull final SerializationWriter writer) {
         Objects.requireNonNull(writer);
-        writer.writeObjectValue("accessPointLocation", this.getAccessPointLocation());
+        writer.writeObjectValue("accessPointLocation", eu.tillor.sdk.internal.Json.toNode(this.getAccessPointLocation()));
         writer.writeObjectValue("allTasksViewDefinition", this.getAllTasksViewDefinition());
         writer.writeDoubleValue("autoGenerateUtilityInvoicesMinimumAmount", this.getAutoGenerateUtilityInvoicesMinimumAmount());
         writer.writeBooleanValue("autoPrintIdentityDocumentScanOnLink", this.getAutoPrintIdentityDocumentScanOnLink());
@@ -660,7 +660,7 @@ public class GetOrganizationSettings implements AdditionalDataHolder, Parsable {
         writer.writeDoubleValue("lprExitGraceDays", this.getLprExitGraceDays());
         writer.writeBooleanValue("lprExitGraceEnabled", this.getLprExitGraceEnabled());
         writer.writeDoubleValue("mapBearing", this.getMapBearing());
-        writer.writeObjectValue("mapCenter", this.getMapCenter());
+        writer.writeObjectValue("mapCenter", eu.tillor.sdk.internal.Json.toNode(this.getMapCenter()));
         writer.writeObjectValue("nativeDeviceSounds", this.getNativeDeviceSounds());
         writer.writeStringValue("nfcTopUpProductId", this.getNfcTopUpProductId());
         writer.writeCollectionOfObjectValues("occupationRentPeriods", this.getOccupationRentPeriods());
@@ -684,13 +684,13 @@ public class GetOrganizationSettings implements AdditionalDataHolder, Parsable {
         writer.writeDoubleValue("walletPassBackgroundRevision", this.getWalletPassBackgroundRevision());
         writer.writeStringValue("walletPassBackgroundS3Bucket", this.getWalletPassBackgroundS3Bucket());
         writer.writeStringValue("walletPassBackgroundS3Key", this.getWalletPassBackgroundS3Key());
-        writer.writeAdditionalData(this.getAdditionalData());
+        writer.writeAdditionalData(eu.tillor.sdk.internal.Json.nodeValues(this.getAdditionalData()));
     }
     /**
      * Sets the accessPointLocation property value. The accessPointLocation property
      * @param value Value to set for the accessPointLocation property.
      */
-    public void setAccessPointLocation(@jakarta.annotation.Nullable final UntypedNode value) {
+    public void setAccessPointLocation(@jakarta.annotation.Nullable final Object value) {
         this.accessPointLocation = value;
     }
     /**
@@ -844,7 +844,7 @@ public class GetOrganizationSettings implements AdditionalDataHolder, Parsable {
      * Sets the mapCenter property value. The mapCenter property
      * @param value Value to set for the mapCenter property.
      */
-    public void setMapCenter(@jakarta.annotation.Nullable final UntypedNode value) {
+    public void setMapCenter(@jakarta.annotation.Nullable final Object value) {
         this.mapCenter = value;
     }
     /**

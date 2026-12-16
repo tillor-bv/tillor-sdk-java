@@ -14,13 +14,67 @@ public final class CustomFieldsResource {
         this.ctx = ctx;
     }
 
-    /**
-     * List Custom Field Definitions
-     *
-     * Lists the organization's custom field definitions, ordered per entity by position.
-     */
-    public java.util.List<eu.tillor.sdk.generated.orgs.item.customfields.definitions.DefinitionsRequestBuilder.Definitions> listDefinitions(Consumer<eu.tillor.sdk.generated.orgs.item.customfields.definitions.DefinitionsRequestBuilder.GetQueryParameters> options, RequestOptions request) {
-        return ctx.send(Ops.O106, new String[] {}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.customfields.definitions.DefinitionsRequestBuilder(p, a), (b, c, page) -> b.get(rc -> { c.accept(rc); if (options != null) options.accept(rc.queryParameters); }), request);
+    /** Query parameters of {@code customFields.listDefinitions}. Unset fields are not sent. */
+    public static final class ListDefinitionsQuery implements eu.tillor.sdk.internal.TillorQuery {
+        /**
+         * Accepts: "CUSTOMER" | "TERRAIN" | "OCCUPATION" | "METER" | "TASK" | "PRODUCT" | "DOCUMENT" | "RESERVATION" | "ACCESS_METHOD".
+         * The values are in {@link Entity}.
+         */
+        public Entity entity;
+        /**
+         * Accepts: "visible" | "all".
+         * The values are in {@link Scope}.
+         */
+        public Scope scope;
+
+        /** Values the API accepts for {@code entity}. */
+        public enum Entity implements com.microsoft.kiota.serialization.ValuedEnum {
+            CUSTOMER("CUSTOMER"),
+            TERRAIN("TERRAIN"),
+            OCCUPATION("OCCUPATION"),
+            METER("METER"),
+            TASK("TASK"),
+            PRODUCT("PRODUCT"),
+            DOCUMENT("DOCUMENT"),
+            RESERVATION("RESERVATION"),
+            ACCESS_METHOD("ACCESS_METHOD");
+
+            private final String value;
+
+            Entity(String value) {
+                this.value = value;
+            }
+
+            @Override
+            public String getValue() {
+                return value;
+            }
+        }
+
+        /** Values the API accepts for {@code scope}. */
+        public enum Scope implements com.microsoft.kiota.serialization.ValuedEnum {
+            Visible("visible"),
+            All("all");
+
+            private final String value;
+
+            Scope(String value) {
+                this.value = value;
+            }
+
+            @Override
+            public String getValue() {
+                return value;
+            }
+        }
+
+        @Override
+        public java.util.LinkedHashMap<String, Object> toQueryMap() {
+            java.util.LinkedHashMap<String, Object> query = new java.util.LinkedHashMap<>();
+            query.put("entity", entity);
+            query.put("scope", scope);
+            return query;
+        }
     }
 
     /**
@@ -28,7 +82,16 @@ public final class CustomFieldsResource {
      *
      * Lists the organization's custom field definitions, ordered per entity by position.
      */
-    public java.util.List<eu.tillor.sdk.generated.orgs.item.customfields.definitions.DefinitionsRequestBuilder.Definitions> listDefinitions(Consumer<eu.tillor.sdk.generated.orgs.item.customfields.definitions.DefinitionsRequestBuilder.GetQueryParameters> options) {
+    public java.util.List<eu.tillor.sdk.generated.orgs.item.customfields.definitions.DefinitionsRequestBuilder.Definitions> listDefinitions(Consumer<ListDefinitionsQuery> options, RequestOptions request) {
+        return ctx.send(Ops.O106, new String[] {}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.customfields.definitions.DefinitionsRequestBuilder(p, a), (b, c) -> b.get(rc -> c.accept(rc)), ClientContext.query(new ListDefinitionsQuery(), options), request);
+    }
+
+    /**
+     * List Custom Field Definitions
+     *
+     * Lists the organization's custom field definitions, ordered per entity by position.
+     */
+    public java.util.List<eu.tillor.sdk.generated.orgs.item.customfields.definitions.DefinitionsRequestBuilder.Definitions> listDefinitions(Consumer<ListDefinitionsQuery> options) {
         return listDefinitions(options, null);
     }
 
@@ -47,7 +110,7 @@ public final class CustomFieldsResource {
      * Adds a custom field to an entity. The key is immutable afterwards.
      */
     public eu.tillor.sdk.generated.orgs.item.customfields.definitions.DefinitionsRequestBuilder.DefinitionsPostResponse createDefinition(eu.tillor.sdk.generated.orgs.item.customfields.definitions.DefinitionsPostRequestBody body, RequestOptions request) {
-        return ctx.send(Ops.O107, new String[] {}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.customfields.definitions.DefinitionsRequestBuilder(p, a), (b, c, page) -> b.post(body, rc -> c.accept(rc)), request);
+        return ctx.send(Ops.O107, new String[] {}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.customfields.definitions.DefinitionsRequestBuilder(p, a), (b, c) -> b.post(body, rc -> c.accept(rc)), null, request);
     }
 
     /**
@@ -65,7 +128,7 @@ public final class CustomFieldsResource {
      * Removes a custom field. Stored values stay in the entities' JSON but are hidden.
      */
     public eu.tillor.sdk.generated.orgs.item.customfields.definitions.item.DefinitionsDeleteResponse deleteDefinition(String id, RequestOptions request) {
-        return ctx.send(Ops.O108, new String[] {id}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.customfields.definitions.item.DefinitionsItemRequestBuilder(p, a), (b, c, page) -> b.delete(rc -> c.accept(rc)), request);
+        return ctx.send(Ops.O108, new String[] {id}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.customfields.definitions.item.DefinitionsItemRequestBuilder(p, a), (b, c) -> b.delete(rc -> c.accept(rc)), null, request);
     }
 
     /**
@@ -83,7 +146,7 @@ public final class CustomFieldsResource {
      * Changes label, description, required flag or configuration. The key never changes; the type changes through the convert endpoint.
      */
     public eu.tillor.sdk.generated.orgs.item.customfields.definitions.item.DefinitionsItemRequestBuilder.DefinitionsPatchResponse updateDefinition(String id, eu.tillor.sdk.generated.orgs.item.customfields.definitions.item.DefinitionsPatchRequestBody body, RequestOptions request) {
-        return ctx.send(Ops.O109, new String[] {id}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.customfields.definitions.item.DefinitionsItemRequestBuilder(p, a), (b, c, page) -> b.patch(body, rc -> c.accept(rc)), request);
+        return ctx.send(Ops.O109, new String[] {id}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.customfields.definitions.item.DefinitionsItemRequestBuilder(p, a), (b, c) -> b.patch(body, rc -> c.accept(rc)), null, request);
     }
 
     /**
@@ -95,13 +158,63 @@ public final class CustomFieldsResource {
         return updateDefinition(id, body, null);
     }
 
-    /**
-     * Preview Custom Field Type Conversion
-     *
-     * Counts how the stored values would convert to another type, groups the values that would not, and lists the fields whose conditions read this one. Writes nothing.
-     */
-    public eu.tillor.sdk.generated.orgs.item.customfields.definitions.item.convert.preview.PreviewGetResponse previewDefinitionTypeConversion(String id, Consumer<eu.tillor.sdk.generated.orgs.item.customfields.definitions.item.convert.preview.PreviewRequestBuilder.GetQueryParameters> options, RequestOptions request) {
-        return ctx.send(Ops.O110, new String[] {id}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.customfields.definitions.item.convert.preview.PreviewRequestBuilder(p, a), (b, c, page) -> b.get(rc -> { c.accept(rc); if (options != null) options.accept(rc.queryParameters); }), request);
+    /** Query parameters of {@code customFields.previewDefinitionTypeConversion}. Unset fields are not sent. */
+    public static final class PreviewDefinitionTypeConversionQuery implements eu.tillor.sdk.internal.TillorQuery {
+        /**
+         * Accepts: string.
+         */
+        public String memberPath;
+        /**
+         * Accepts: "TEXT" | "LONG_TEXT" | "NUMBER" | "CURRENCY" | "BOOLEAN" | "DATE" | "SELECT" | "MULTI_SELECT" | "REFERENCE" | "GROUP" | "LIST" | "FILE" | "JSON".
+         * The values are in {@link Type}.
+         */
+        public Type type;
+        /**
+         * Accepts: string.
+         */
+        public String enumId;
+        /**
+         * Accepts: boolean.
+         */
+        public Boolean createEnumFromValues;
+
+        /** Values the API accepts for {@code type}. */
+        public enum Type implements com.microsoft.kiota.serialization.ValuedEnum {
+            TEXT("TEXT"),
+            LONG_TEXT("LONG_TEXT"),
+            NUMBER("NUMBER"),
+            CURRENCY("CURRENCY"),
+            BOOLEAN("BOOLEAN"),
+            DATE("DATE"),
+            SELECT("SELECT"),
+            MULTI_SELECT("MULTI_SELECT"),
+            REFERENCE("REFERENCE"),
+            GROUP("GROUP"),
+            LIST("LIST"),
+            FILE("FILE"),
+            JSON("JSON");
+
+            private final String value;
+
+            Type(String value) {
+                this.value = value;
+            }
+
+            @Override
+            public String getValue() {
+                return value;
+            }
+        }
+
+        @Override
+        public java.util.LinkedHashMap<String, Object> toQueryMap() {
+            java.util.LinkedHashMap<String, Object> query = new java.util.LinkedHashMap<>();
+            query.put("memberPath", memberPath);
+            query.put("type", type);
+            query.put("enumId", enumId);
+            query.put("createEnumFromValues", createEnumFromValues);
+            return query;
+        }
     }
 
     /**
@@ -109,7 +222,16 @@ public final class CustomFieldsResource {
      *
      * Counts how the stored values would convert to another type, groups the values that would not, and lists the fields whose conditions read this one. Writes nothing.
      */
-    public eu.tillor.sdk.generated.orgs.item.customfields.definitions.item.convert.preview.PreviewGetResponse previewDefinitionTypeConversion(String id, Consumer<eu.tillor.sdk.generated.orgs.item.customfields.definitions.item.convert.preview.PreviewRequestBuilder.GetQueryParameters> options) {
+    public eu.tillor.sdk.generated.orgs.item.customfields.definitions.item.convert.preview.PreviewGetResponse previewDefinitionTypeConversion(String id, Consumer<PreviewDefinitionTypeConversionQuery> options, RequestOptions request) {
+        return ctx.send(Ops.O110, new String[] {id}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.customfields.definitions.item.convert.preview.PreviewRequestBuilder(p, a), (b, c) -> b.get(rc -> c.accept(rc)), ClientContext.query(new PreviewDefinitionTypeConversionQuery(), options), request);
+    }
+
+    /**
+     * Preview Custom Field Type Conversion
+     *
+     * Counts how the stored values would convert to another type, groups the values that would not, and lists the fields whose conditions read this one. Writes nothing.
+     */
+    public eu.tillor.sdk.generated.orgs.item.customfields.definitions.item.convert.preview.PreviewGetResponse previewDefinitionTypeConversion(String id, Consumer<PreviewDefinitionTypeConversionQuery> options) {
         return previewDefinitionTypeConversion(id, options, null);
     }
 
@@ -128,7 +250,7 @@ public final class CustomFieldsResource {
      * Changes the field's type and rewrites every stored value in one transaction. Text, numbers, amounts, yes/no, dates and pick lists convert into each other; a value that does not fit refuses the change (409) unless clearUnconvertible clears it.
      */
     public eu.tillor.sdk.generated.orgs.item.customfields.definitions.item.convert.ConvertRequestBuilder.ConvertPostResponse convertDefinitionType(String id, eu.tillor.sdk.generated.orgs.item.customfields.definitions.item.convert.ConvertPostRequestBody body, RequestOptions request) {
-        return ctx.send(Ops.O111, new String[] {id}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.customfields.definitions.item.convert.ConvertRequestBuilder(p, a), (b, c, page) -> b.post(body, rc -> c.accept(rc)), request);
+        return ctx.send(Ops.O111, new String[] {id}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.customfields.definitions.item.convert.ConvertRequestBuilder(p, a), (b, c) -> b.post(body, rc -> c.accept(rc)), null, request);
     }
 
     /**
@@ -146,7 +268,7 @@ public final class CustomFieldsResource {
      * Sets the display order of an entity's custom fields.
      */
     public java.util.List<eu.tillor.sdk.generated.orgs.item.customfields.definitions.reorder.ReorderRequestBuilder.Reorder> reorderDefinitions(eu.tillor.sdk.generated.orgs.item.customfields.definitions.reorder.ReorderPostRequestBody body, RequestOptions request) {
-        return ctx.send(Ops.O112, new String[] {}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.customfields.definitions.reorder.ReorderRequestBuilder(p, a), (b, c, page) -> b.post(body, rc -> c.accept(rc)), request);
+        return ctx.send(Ops.O112, new String[] {}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.customfields.definitions.reorder.ReorderRequestBuilder(p, a), (b, c) -> b.post(body, rc -> c.accept(rc)), null, request);
     }
 
     /**
@@ -158,13 +280,56 @@ public final class CustomFieldsResource {
         return reorderDefinitions(body, null);
     }
 
-    /**
-     * Resolve Custom Field References
-     *
-     * Display names for the records a REFERENCE field points at; a deleted record yields a null label.
-     */
-    public java.util.List<eu.tillor.sdk.generated.orgs.item.customfields.references.References> resolveReferences(Consumer<eu.tillor.sdk.generated.orgs.item.customfields.references.ReferencesRequestBuilder.GetQueryParameters> options, RequestOptions request) {
-        return ctx.send(Ops.O113, new String[] {}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.customfields.references.ReferencesRequestBuilder(p, a), (b, c, page) -> b.get(rc -> { c.accept(rc); if (options != null) options.accept(rc.queryParameters); }), request);
+    /** Query parameters of {@code customFields.resolveReferences}. Unset fields are not sent. */
+    public static final class ResolveReferencesQuery implements eu.tillor.sdk.internal.TillorQuery {
+        /**
+         * Accepts: "CUSTOMER" | "TERRAIN" | "OCCUPATION" | "METER" | "TASK" | "INVOICE" | "RESERVATION" | "PAYMENT_REPORT" | "VOIP_CALL" | "CONTACT" | "PRODUCT" | "METER_CABINET" | "PAYMENT" | "DOCUMENT" | "NFC_TAG" | "ACCESS_METHOD".
+         * The values are in {@link Target}.
+         */
+        public Target target;
+        /**
+         * Accepts: string[] | string.
+         */
+        public java.util.List<String> ids;
+
+        /** Values the API accepts for {@code target}. */
+        public enum Target implements com.microsoft.kiota.serialization.ValuedEnum {
+            CUSTOMER("CUSTOMER"),
+            TERRAIN("TERRAIN"),
+            OCCUPATION("OCCUPATION"),
+            METER("METER"),
+            TASK("TASK"),
+            INVOICE("INVOICE"),
+            RESERVATION("RESERVATION"),
+            PAYMENT_REPORT("PAYMENT_REPORT"),
+            VOIP_CALL("VOIP_CALL"),
+            CONTACT("CONTACT"),
+            PRODUCT("PRODUCT"),
+            METER_CABINET("METER_CABINET"),
+            PAYMENT("PAYMENT"),
+            DOCUMENT("DOCUMENT"),
+            NFC_TAG("NFC_TAG"),
+            ACCESS_METHOD("ACCESS_METHOD");
+
+            private final String value;
+
+            Target(String value) {
+                this.value = value;
+            }
+
+            @Override
+            public String getValue() {
+                return value;
+            }
+        }
+
+        @Override
+        public java.util.LinkedHashMap<String, Object> toQueryMap() {
+            java.util.LinkedHashMap<String, Object> query = new java.util.LinkedHashMap<>();
+            query.put("target", target);
+            query.put("ids", ids);
+            return query;
+        }
     }
 
     /**
@@ -172,7 +337,16 @@ public final class CustomFieldsResource {
      *
      * Display names for the records a REFERENCE field points at; a deleted record yields a null label.
      */
-    public java.util.List<eu.tillor.sdk.generated.orgs.item.customfields.references.References> resolveReferences(Consumer<eu.tillor.sdk.generated.orgs.item.customfields.references.ReferencesRequestBuilder.GetQueryParameters> options) {
+    public java.util.List<eu.tillor.sdk.generated.orgs.item.customfields.references.References> resolveReferences(Consumer<ResolveReferencesQuery> options, RequestOptions request) {
+        return ctx.send(Ops.O113, new String[] {}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.customfields.references.ReferencesRequestBuilder(p, a), (b, c) -> b.get(rc -> c.accept(rc)), ClientContext.query(new ResolveReferencesQuery(), options), request);
+    }
+
+    /**
+     * Resolve Custom Field References
+     *
+     * Display names for the records a REFERENCE field points at; a deleted record yields a null label.
+     */
+    public java.util.List<eu.tillor.sdk.generated.orgs.item.customfields.references.References> resolveReferences(Consumer<ResolveReferencesQuery> options) {
         return resolveReferences(options, null);
     }
 
@@ -191,7 +365,7 @@ public final class CustomFieldsResource {
      * Lists the organization's reusable pick lists with their options.
      */
     public java.util.List<eu.tillor.sdk.generated.models.CustomEnumWithOptions> listCustomEnums(RequestOptions request) {
-        return ctx.send(Ops.O114, new String[] {}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.customfields.enums.EnumsRequestBuilder(p, a), (b, c, page) -> b.get(rc -> c.accept(rc)), request);
+        return ctx.send(Ops.O114, new String[] {}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.customfields.enums.EnumsRequestBuilder(p, a), (b, c) -> b.get(rc -> c.accept(rc)), null, request);
     }
 
     /**
@@ -209,7 +383,7 @@ public final class CustomFieldsResource {
      * Creates a reusable pick list. The key and the option values are immutable.
      */
     public eu.tillor.sdk.generated.models.CustomEnumWithOptions createCustomEnum(eu.tillor.sdk.generated.orgs.item.customfields.enums.EnumsPostRequestBody body, RequestOptions request) {
-        return ctx.send(Ops.O115, new String[] {}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.customfields.enums.EnumsRequestBuilder(p, a), (b, c, page) -> b.post(body, rc -> c.accept(rc)), request);
+        return ctx.send(Ops.O115, new String[] {}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.customfields.enums.EnumsRequestBuilder(p, a), (b, c) -> b.post(body, rc -> c.accept(rc)), null, request);
     }
 
     /**
@@ -227,7 +401,7 @@ public final class CustomFieldsResource {
      * Deletes a pick list. Refused (409) while a custom field still uses it.
      */
     public eu.tillor.sdk.generated.orgs.item.customfields.enums.item.EnumsDeleteResponse deleteCustomEnum(String id, RequestOptions request) {
-        return ctx.send(Ops.O116, new String[] {id}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.customfields.enums.item.EnumsItemRequestBuilder(p, a), (b, c, page) -> b.delete(rc -> c.accept(rc)), request);
+        return ctx.send(Ops.O116, new String[] {id}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.customfields.enums.item.EnumsItemRequestBuilder(p, a), (b, c) -> b.delete(rc -> c.accept(rc)), null, request);
     }
 
     /**
@@ -245,7 +419,7 @@ public final class CustomFieldsResource {
      * Changes label, description and options. Options are matched by value; a value that is left out is removed.
      */
     public eu.tillor.sdk.generated.models.CustomEnumWithOptions updateCustomEnum(String id, eu.tillor.sdk.generated.orgs.item.customfields.enums.item.EnumsPatchRequestBody body, RequestOptions request) {
-        return ctx.send(Ops.O117, new String[] {id}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.customfields.enums.item.EnumsItemRequestBuilder(p, a), (b, c, page) -> b.patch(body, rc -> c.accept(rc)), request);
+        return ctx.send(Ops.O117, new String[] {id}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.customfields.enums.item.EnumsItemRequestBuilder(p, a), (b, c) -> b.patch(body, rc -> c.accept(rc)), null, request);
     }
 
     /**

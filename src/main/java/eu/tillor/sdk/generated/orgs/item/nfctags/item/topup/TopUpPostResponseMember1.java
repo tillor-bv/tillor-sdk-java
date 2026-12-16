@@ -78,7 +78,7 @@ public class TopUpPostResponseMember1 implements AdditionalDataHolder, Parsable 
     /**
      * The invoice property
      */
-    private UntypedNode invoice;
+    private Object invoice;
     /**
      * The invoiceDate property
      */
@@ -169,7 +169,7 @@ public class TopUpPostResponseMember1 implements AdditionalDataHolder, Parsable 
      */
     @jakarta.annotation.Nonnull
     public Map<String, Object> getAdditionalData() {
-        return this.additionalData;
+        return eu.tillor.sdk.internal.Json.nativeValues(this.additionalData);
     }
     /**
      * Gets the amountOutstanding property value. The amountOutstanding property
@@ -297,7 +297,7 @@ public class TopUpPostResponseMember1 implements AdditionalDataHolder, Parsable 
         deserializerMap.put("excludeFromAutomatedRemindersUntil", (n) -> { this.setExcludeFromAutomatedRemindersUntil(n.getOffsetDateTimeValue()); });
         deserializerMap.put("id", (n) -> { this.setId(n.getStringValue()); });
         deserializerMap.put("internalNote", (n) -> { this.setInternalNote(n.getStringValue()); });
-        deserializerMap.put("invoice", (n) -> { this.setInvoice(n.getObjectValue(UntypedNode::createFromDiscriminatorValue)); });
+        deserializerMap.put("invoice", (n) -> { this.setInvoice(eu.tillor.sdk.internal.Json.toNative(n.getObjectValue(UntypedNode::createFromDiscriminatorValue))); });
         deserializerMap.put("invoiceDate", (n) -> { this.setInvoiceDate(n.getOffsetDateTimeValue()); });
         deserializerMap.put("mandateCollectionScheduledAt", (n) -> { this.setMandateCollectionScheduledAt(n.getOffsetDateTimeValue()); });
         deserializerMap.put("mandateId", (n) -> { this.setMandateId(n.getStringValue()); });
@@ -335,10 +335,10 @@ public class TopUpPostResponseMember1 implements AdditionalDataHolder, Parsable 
     }
     /**
      * Gets the invoice property value. The invoice property
-     * @return a {@link UntypedNode}
+     * @return a {@link Object}: a Map, List, String, Number, Boolean or null
      */
     @jakarta.annotation.Nullable
-    public UntypedNode getInvoice() {
+    public Object getInvoice() {
         return this.invoice;
     }
     /**
@@ -498,7 +498,7 @@ public class TopUpPostResponseMember1 implements AdditionalDataHolder, Parsable 
         writer.writeOffsetDateTimeValue("excludeFromAutomatedRemindersUntil", this.getExcludeFromAutomatedRemindersUntil());
         writer.writeStringValue("id", this.getId());
         writer.writeStringValue("internalNote", this.getInternalNote());
-        writer.writeObjectValue("invoice", this.getInvoice());
+        writer.writeObjectValue("invoice", eu.tillor.sdk.internal.Json.toNode(this.getInvoice()));
         writer.writeOffsetDateTimeValue("invoiceDate", this.getInvoiceDate());
         writer.writeOffsetDateTimeValue("mandateCollectionScheduledAt", this.getMandateCollectionScheduledAt());
         writer.writeStringValue("mandateId", this.getMandateId());
@@ -516,7 +516,7 @@ public class TopUpPostResponseMember1 implements AdditionalDataHolder, Parsable 
         writer.writeStringValue("structuredCommunication", this.getStructuredCommunication());
         writer.writeEnumValue("type", this.getType());
         writer.writeOffsetDateTimeValue("updatedAt", this.getUpdatedAt());
-        writer.writeAdditionalData(this.getAdditionalData());
+        writer.writeAdditionalData(eu.tillor.sdk.internal.Json.nodeValues(this.getAdditionalData()));
     }
     /**
      * Sets the AdditionalData property value. Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.
@@ -634,7 +634,7 @@ public class TopUpPostResponseMember1 implements AdditionalDataHolder, Parsable 
      * Sets the invoice property value. The invoice property
      * @param value Value to set for the invoice property.
      */
-    public void setInvoice(@jakarta.annotation.Nullable final UntypedNode value) {
+    public void setInvoice(@jakarta.annotation.Nullable final Object value) {
         this.invoice = value;
     }
     /**

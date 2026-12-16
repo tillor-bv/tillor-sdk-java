@@ -62,7 +62,7 @@ public class AuditLog implements AdditionalDataHolder, Parsable {
     /**
      * The after property
      */
-    private UntypedNode after;
+    private Object after;
     /**
      * The apiKeyId property
      */
@@ -74,7 +74,7 @@ public class AuditLog implements AdditionalDataHolder, Parsable {
     /**
      * The before property
      */
-    private UntypedNode before;
+    private Object before;
     /**
      * The bookingClosureId property
      */
@@ -198,7 +198,7 @@ public class AuditLog implements AdditionalDataHolder, Parsable {
     /**
      * The metadata property
      */
-    private UntypedNode metadata;
+    private Object metadata;
     /**
      * The meterCabinetId property
      */
@@ -433,14 +433,14 @@ public class AuditLog implements AdditionalDataHolder, Parsable {
      */
     @jakarta.annotation.Nonnull
     public Map<String, Object> getAdditionalData() {
-        return this.additionalData;
+        return eu.tillor.sdk.internal.Json.nativeValues(this.additionalData);
     }
     /**
      * Gets the after property value. The after property
-     * @return a {@link UntypedNode}
+     * @return a {@link Object}: a Map, List, String, Number, Boolean or null
      */
     @jakarta.annotation.Nullable
-    public UntypedNode getAfter() {
+    public Object getAfter() {
         return this.after;
     }
     /**
@@ -461,10 +461,10 @@ public class AuditLog implements AdditionalDataHolder, Parsable {
     }
     /**
      * Gets the before property value. The before property
-     * @return a {@link UntypedNode}
+     * @return a {@link Object}: a Map, List, String, Number, Boolean or null
      */
     @jakarta.annotation.Nullable
-    public UntypedNode getBefore() {
+    public Object getBefore() {
         return this.before;
     }
     /**
@@ -677,10 +677,10 @@ public class AuditLog implements AdditionalDataHolder, Parsable {
         deserializerMap.put("actorKind", (n) -> { this.setActorKind(n.getEnumValue(AuditLogActorKind::forValue)); });
         deserializerMap.put("actorOauthClientId", (n) -> { this.setActorOauthClientId(n.getStringValue()); });
         deserializerMap.put("actorUserId", (n) -> { this.setActorUserId(n.getStringValue()); });
-        deserializerMap.put("after", (n) -> { this.setAfter(n.getObjectValue(UntypedNode::createFromDiscriminatorValue)); });
+        deserializerMap.put("after", (n) -> { this.setAfter(eu.tillor.sdk.internal.Json.toNative(n.getObjectValue(UntypedNode::createFromDiscriminatorValue))); });
         deserializerMap.put("apiKeyId", (n) -> { this.setApiKeyId(n.getStringValue()); });
         deserializerMap.put("automationId", (n) -> { this.setAutomationId(n.getStringValue()); });
-        deserializerMap.put("before", (n) -> { this.setBefore(n.getObjectValue(UntypedNode::createFromDiscriminatorValue)); });
+        deserializerMap.put("before", (n) -> { this.setBefore(eu.tillor.sdk.internal.Json.toNative(n.getObjectValue(UntypedNode::createFromDiscriminatorValue))); });
         deserializerMap.put("bookingClosureId", (n) -> { this.setBookingClosureId(n.getStringValue()); });
         deserializerMap.put("bookingExtraId", (n) -> { this.setBookingExtraId(n.getStringValue()); });
         deserializerMap.put("bookingPromoCodeId", (n) -> { this.setBookingPromoCodeId(n.getStringValue()); });
@@ -711,7 +711,7 @@ public class AuditLog implements AdditionalDataHolder, Parsable {
         deserializerMap.put("integrationInstallationId", (n) -> { this.setIntegrationInstallationId(n.getStringValue()); });
         deserializerMap.put("invoiceId", (n) -> { this.setInvoiceId(n.getStringValue()); });
         deserializerMap.put("mandateId", (n) -> { this.setMandateId(n.getStringValue()); });
-        deserializerMap.put("metadata", (n) -> { this.setMetadata(n.getObjectValue(UntypedNode::createFromDiscriminatorValue)); });
+        deserializerMap.put("metadata", (n) -> { this.setMetadata(eu.tillor.sdk.internal.Json.toNative(n.getObjectValue(UntypedNode::createFromDiscriminatorValue))); });
         deserializerMap.put("meterCabinetId", (n) -> { this.setMeterCabinetId(n.getStringValue()); });
         deserializerMap.put("meterId", (n) -> { this.setMeterId(n.getStringValue()); });
         deserializerMap.put("meterReadingId", (n) -> { this.setMeterReadingId(n.getStringValue()); });
@@ -795,10 +795,10 @@ public class AuditLog implements AdditionalDataHolder, Parsable {
     }
     /**
      * Gets the metadata property value. The metadata property
-     * @return a {@link UntypedNode}
+     * @return a {@link Object}: a Map, List, String, Number, Boolean or null
      */
     @jakarta.annotation.Nullable
-    public UntypedNode getMetadata() {
+    public Object getMetadata() {
         return this.metadata;
     }
     /**
@@ -1066,10 +1066,10 @@ public class AuditLog implements AdditionalDataHolder, Parsable {
         writer.writeEnumValue("actorKind", this.getActorKind());
         writer.writeStringValue("actorOauthClientId", this.getActorOauthClientId());
         writer.writeStringValue("actorUserId", this.getActorUserId());
-        writer.writeObjectValue("after", this.getAfter());
+        writer.writeObjectValue("after", eu.tillor.sdk.internal.Json.toNode(this.getAfter()));
         writer.writeStringValue("apiKeyId", this.getApiKeyId());
         writer.writeStringValue("automationId", this.getAutomationId());
-        writer.writeObjectValue("before", this.getBefore());
+        writer.writeObjectValue("before", eu.tillor.sdk.internal.Json.toNode(this.getBefore()));
         writer.writeStringValue("bookingClosureId", this.getBookingClosureId());
         writer.writeStringValue("bookingExtraId", this.getBookingExtraId());
         writer.writeStringValue("bookingPromoCodeId", this.getBookingPromoCodeId());
@@ -1100,7 +1100,7 @@ public class AuditLog implements AdditionalDataHolder, Parsable {
         writer.writeStringValue("integrationInstallationId", this.getIntegrationInstallationId());
         writer.writeStringValue("invoiceId", this.getInvoiceId());
         writer.writeStringValue("mandateId", this.getMandateId());
-        writer.writeObjectValue("metadata", this.getMetadata());
+        writer.writeObjectValue("metadata", eu.tillor.sdk.internal.Json.toNode(this.getMetadata()));
         writer.writeStringValue("meterCabinetId", this.getMeterCabinetId());
         writer.writeStringValue("meterId", this.getMeterId());
         writer.writeStringValue("meterReadingId", this.getMeterReadingId());
@@ -1132,7 +1132,7 @@ public class AuditLog implements AdditionalDataHolder, Parsable {
         writer.writeStringValue("triggeredById", this.getTriggeredById());
         writer.writeOffsetDateTimeValue("updatedAt", this.getUpdatedAt());
         writer.writeStringValue("webhookId", this.getWebhookId());
-        writer.writeAdditionalData(this.getAdditionalData());
+        writer.writeAdditionalData(eu.tillor.sdk.internal.Json.nodeValues(this.getAdditionalData()));
     }
     /**
      * Sets the accessControllerId property value. The accessControllerId property
@@ -1222,7 +1222,7 @@ public class AuditLog implements AdditionalDataHolder, Parsable {
      * Sets the after property value. The after property
      * @param value Value to set for the after property.
      */
-    public void setAfter(@jakarta.annotation.Nullable final UntypedNode value) {
+    public void setAfter(@jakarta.annotation.Nullable final Object value) {
         this.after = value;
     }
     /**
@@ -1243,7 +1243,7 @@ public class AuditLog implements AdditionalDataHolder, Parsable {
      * Sets the before property value. The before property
      * @param value Value to set for the before property.
      */
-    public void setBefore(@jakarta.annotation.Nullable final UntypedNode value) {
+    public void setBefore(@jakarta.annotation.Nullable final Object value) {
         this.before = value;
     }
     /**
@@ -1460,7 +1460,7 @@ public class AuditLog implements AdditionalDataHolder, Parsable {
      * Sets the metadata property value. The metadata property
      * @param value Value to set for the metadata property.
      */
-    public void setMetadata(@jakarta.annotation.Nullable final UntypedNode value) {
+    public void setMetadata(@jakarta.annotation.Nullable final Object value) {
         this.metadata = value;
     }
     /**

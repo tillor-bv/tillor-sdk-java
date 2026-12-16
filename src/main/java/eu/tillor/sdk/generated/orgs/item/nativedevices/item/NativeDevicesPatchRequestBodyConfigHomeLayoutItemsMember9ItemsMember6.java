@@ -21,7 +21,7 @@ public class NativeDevicesPatchRequestBodyConfigHomeLayoutItemsMember9ItemsMembe
     /**
      * The items property
      */
-    private UntypedNode items;
+    private Object items;
     /**
      * The label property
      */
@@ -56,7 +56,7 @@ public class NativeDevicesPatchRequestBodyConfigHomeLayoutItemsMember9ItemsMembe
      */
     @jakarta.annotation.Nonnull
     public Map<String, Object> getAdditionalData() {
-        return this.additionalData;
+        return eu.tillor.sdk.internal.Json.nativeValues(this.additionalData);
     }
     /**
      * The deserialization information for the current model
@@ -66,7 +66,7 @@ public class NativeDevicesPatchRequestBodyConfigHomeLayoutItemsMember9ItemsMembe
     public Map<String, java.util.function.Consumer<ParseNode>> getFieldDeserializers() {
         final HashMap<String, java.util.function.Consumer<ParseNode>> deserializerMap = new HashMap<String, java.util.function.Consumer<ParseNode>>(5);
         deserializerMap.put("id", (n) -> { this.setId(n.getStringValue()); });
-        deserializerMap.put("items", (n) -> { this.setItems(n.getObjectValue(UntypedNode::createFromDiscriminatorValue)); });
+        deserializerMap.put("items", (n) -> { this.setItems(eu.tillor.sdk.internal.Json.toNative(n.getObjectValue(UntypedNode::createFromDiscriminatorValue))); });
         deserializerMap.put("label", (n) -> { this.setLabel(n.getStringValue()); });
         deserializerMap.put("layout", (n) -> { this.setLayout(n.getEnumValue(NativeDevicesPatchRequestBodyConfigHomeLayoutItemsMember9ItemsMember6Layout::forValue)); });
         deserializerMap.put("type", (n) -> { this.setType(n.getStringValue()); });
@@ -82,10 +82,10 @@ public class NativeDevicesPatchRequestBodyConfigHomeLayoutItemsMember9ItemsMembe
     }
     /**
      * Gets the items property value. The items property
-     * @return a {@link UntypedNode}
+     * @return a {@link Object}: a Map, List, String, Number, Boolean or null
      */
     @jakarta.annotation.Nullable
-    public UntypedNode getItems() {
+    public Object getItems() {
         return this.items;
     }
     /**
@@ -119,11 +119,11 @@ public class NativeDevicesPatchRequestBodyConfigHomeLayoutItemsMember9ItemsMembe
     public void serialize(@jakarta.annotation.Nonnull final SerializationWriter writer) {
         Objects.requireNonNull(writer);
         writer.writeStringValue("id", this.getId());
-        writer.writeObjectValue("items", this.getItems());
+        writer.writeObjectValue("items", eu.tillor.sdk.internal.Json.toNode(this.getItems()));
         writer.writeStringValue("label", this.getLabel());
         writer.writeEnumValue("layout", this.getLayout());
         writer.writeStringValue("type", this.getType());
-        writer.writeAdditionalData(this.getAdditionalData());
+        writer.writeAdditionalData(eu.tillor.sdk.internal.Json.nodeValues(this.getAdditionalData()));
     }
     /**
      * Sets the AdditionalData property value. Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.
@@ -143,7 +143,7 @@ public class NativeDevicesPatchRequestBodyConfigHomeLayoutItemsMember9ItemsMembe
      * Sets the items property value. The items property
      * @param value Value to set for the items property.
      */
-    public void setItems(@jakarta.annotation.Nullable final UntypedNode value) {
+    public void setItems(@jakarta.annotation.Nullable final Object value) {
         this.items = value;
     }
     /**

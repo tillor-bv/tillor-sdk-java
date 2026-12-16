@@ -51,7 +51,7 @@ public class WithRequestPatchRequestBodySignersMember2 implements AdditionalData
      */
     @jakarta.annotation.Nonnull
     public Map<String, Object> getAdditionalData() {
-        return this.additionalData;
+        return eu.tillor.sdk.internal.Json.nativeValues(this.additionalData);
     }
     /**
      * Gets the contactId property value. The contactId property
@@ -108,7 +108,7 @@ public class WithRequestPatchRequestBodySignersMember2 implements AdditionalData
         writer.writeStringValue("key", this.getKey());
         writer.writeStringValue("kind", this.getKind());
         writer.writeStringValue("role", this.getRole());
-        writer.writeAdditionalData(this.getAdditionalData());
+        writer.writeAdditionalData(eu.tillor.sdk.internal.Json.nodeValues(this.getAdditionalData()));
     }
     /**
      * Sets the AdditionalData property value. Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.

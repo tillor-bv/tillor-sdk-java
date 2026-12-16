@@ -87,7 +87,7 @@ public class AutomationRunsGetResponseItemsInheritedSteps implements AdditionalD
      */
     @jakarta.annotation.Nonnull
     public Map<String, Object> getAdditionalData() {
-        return this.additionalData;
+        return eu.tillor.sdk.internal.Json.nativeValues(this.additionalData);
     }
     /**
      * Gets the at property value. The at property
@@ -234,7 +234,7 @@ public class AutomationRunsGetResponseItemsInheritedSteps implements AdditionalD
         writer.writeStringValue("triggerRunId", this.getTriggerRunId());
         writer.writeEnumValue("type", this.getType());
         writer.writeObjectValue("values", this.getValues());
-        writer.writeAdditionalData(this.getAdditionalData());
+        writer.writeAdditionalData(eu.tillor.sdk.internal.Json.nodeValues(this.getAdditionalData()));
     }
     /**
      * Sets the AdditionalData property value. Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.

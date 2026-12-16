@@ -14,13 +14,346 @@ public final class TerrainTypesResource {
         this.ctx = ctx;
     }
 
-    /**
-     * List Terrain Types
-     *
-     * Lists all terrain types with optional filtering and sorting.
-     */
-    public eu.tillor.sdk.Page<eu.tillor.sdk.generated.models.TerrainType> page(Consumer<eu.tillor.sdk.generated.orgs.item.terraintypes.TerrainTypesRequestBuilder.GetQueryParameters> options, RequestOptions request) {
-        return ctx.page(Ops.O50, new String[] {}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.terraintypes.TerrainTypesRequestBuilder(p, a), (b, c, page) -> b.get(rc -> { c.accept(rc); if (options != null) options.accept(rc.queryParameters); if (page != null) rc.queryParameters.page = page; }), r -> r.getItems(), r -> r.getMeta(), request);
+    /** Query parameters of {@code terrainTypes.list}. Unset fields are not sent. */
+    public static final class ListQuery implements eu.tillor.sdk.internal.TillorQuery {
+        /**
+         * Accepts: integer.
+         */
+        public Integer page;
+        /**
+         * Accepts: integer.
+         */
+        public Integer limit;
+        /**
+         * Accepts: "id" | "name" | "description" | "color" | "createdAt" | "updatedAt" | "bookableOnline" | "publicDescription" | "maxPersons" | "includedPersons" | "basePricePerNight" | "pricePerAdultPerNight" | "pricePerChildPerNight" | "pricePerAnimalPerNight" | "minNights" | "maxNights" | "taxPercentage" | "imageUrls" | "amenities" | "sortOrder".
+         * The values are in {@link SortBy}.
+         */
+        public SortBy sortBy;
+        /**
+         * Accepts: "asc" | "desc".
+         * The values are in {@link SortDir}.
+         */
+        public SortDir sortDir;
+        /**
+         * Accepts: ("terrains" | "eventLogs" | "auditLogs" | "bookingRates" | "bookingClosures" | "bookingPromoCodes" | "bookingExtras")[].
+         * The values are in {@link Include}.
+         */
+        public java.util.List<Include> include;
+        /**
+         * Accepts: boolean.
+         */
+        public Boolean bookableOnline;
+        /**
+         * Accepts: number | {or} | {min, max, eq}.
+         * Build it with {@link eu.tillor.sdk.Filter}.
+         */
+        public eu.tillor.sdk.Filter maxPersons;
+        /**
+         * Accepts: number | {or} | {min, max, eq}.
+         * Build it with {@link eu.tillor.sdk.Filter}.
+         */
+        public eu.tillor.sdk.Filter includedPersons;
+        /**
+         * Accepts: number | {or} | {min, max, eq}.
+         * Build it with {@link eu.tillor.sdk.Filter}.
+         */
+        public eu.tillor.sdk.Filter basePricePerNight;
+        /**
+         * Accepts: number | {or} | {min, max, eq}.
+         * Build it with {@link eu.tillor.sdk.Filter}.
+         */
+        public eu.tillor.sdk.Filter pricePerAdultPerNight;
+        /**
+         * Accepts: number | {or} | {min, max, eq}.
+         * Build it with {@link eu.tillor.sdk.Filter}.
+         */
+        public eu.tillor.sdk.Filter pricePerChildPerNight;
+        /**
+         * Accepts: number | {or} | {min, max, eq}.
+         * Build it with {@link eu.tillor.sdk.Filter}.
+         */
+        public eu.tillor.sdk.Filter pricePerAnimalPerNight;
+        /**
+         * Accepts: number | {or} | {min, max, eq}.
+         * Build it with {@link eu.tillor.sdk.Filter}.
+         */
+        public eu.tillor.sdk.Filter minNights;
+        /**
+         * Accepts: number | {or} | {min, max, eq}.
+         * Build it with {@link eu.tillor.sdk.Filter}.
+         */
+        public eu.tillor.sdk.Filter maxNights;
+        /**
+         * Accepts: number | {or} | {min, max, eq}.
+         * Build it with {@link eu.tillor.sdk.Filter}.
+         */
+        public eu.tillor.sdk.Filter taxPercentage;
+        /**
+         * Accepts: number | {or} | {min, max, eq}.
+         * Build it with {@link eu.tillor.sdk.Filter}.
+         */
+        public eu.tillor.sdk.Filter sortOrder;
+        /**
+         * Accepts: {from, to} | null.
+         * Build it with {@link eu.tillor.sdk.Filter}.
+         */
+        public eu.tillor.sdk.Filter createdAt;
+        /**
+         * Accepts: {from, to} | null.
+         * Build it with {@link eu.tillor.sdk.Filter}.
+         */
+        public eu.tillor.sdk.Filter updatedAt;
+        /**
+         * Accepts: string | string[] | {in, contains, startsWith, endsWith, mode}.
+         * Build it with {@link eu.tillor.sdk.Filter}.
+         */
+        public eu.tillor.sdk.Filter name;
+        /**
+         * Accepts: string | string[] | {in, contains, startsWith, endsWith, mode}.
+         * Build it with {@link eu.tillor.sdk.Filter}.
+         */
+        public eu.tillor.sdk.Filter description;
+        /**
+         * Accepts: string | string[] | {in, contains, startsWith, endsWith, mode}.
+         * Build it with {@link eu.tillor.sdk.Filter}.
+         */
+        public eu.tillor.sdk.Filter color;
+        /**
+         * Accepts: string | string[] | {in, contains, startsWith, endsWith, mode}.
+         * Build it with {@link eu.tillor.sdk.Filter}.
+         */
+        public eu.tillor.sdk.Filter publicDescription;
+        /**
+         * Accepts: string | string[] | {in, contains, startsWith, endsWith, mode}.
+         * Build it with {@link eu.tillor.sdk.Filter}.
+         */
+        public eu.tillor.sdk.Filter imageUrls;
+        /**
+         * Accepts: string | string[] | {in, contains, startsWith, endsWith, mode}.
+         * Build it with {@link eu.tillor.sdk.Filter}.
+         */
+        public eu.tillor.sdk.Filter amenities;
+        /**
+         * Accepts: boolean.
+         */
+        public Boolean hasTerrains;
+        /**
+         * Accepts: boolean.
+         */
+        public Boolean hasNoTerrains;
+        /**
+         * Accepts: boolean.
+         */
+        public Boolean hasEventLogs;
+        /**
+         * Accepts: boolean.
+         */
+        public Boolean hasNoEventLogs;
+        /**
+         * Accepts: boolean.
+         */
+        public Boolean hasAuditLogs;
+        /**
+         * Accepts: boolean.
+         */
+        public Boolean hasNoAuditLogs;
+        /**
+         * Accepts: boolean.
+         */
+        public Boolean hasBookingRates;
+        /**
+         * Accepts: boolean.
+         */
+        public Boolean hasNoBookingRates;
+        /**
+         * Accepts: boolean.
+         */
+        public Boolean hasBookingClosures;
+        /**
+         * Accepts: boolean.
+         */
+        public Boolean hasNoBookingClosures;
+        /**
+         * Accepts: boolean.
+         */
+        public Boolean hasBookingPromoCodes;
+        /**
+         * Accepts: boolean.
+         */
+        public Boolean hasNoBookingPromoCodes;
+        /**
+         * Accepts: boolean.
+         */
+        public Boolean hasBookingExtras;
+        /**
+         * Accepts: boolean.
+         */
+        public Boolean hasNoBookingExtras;
+        /**
+         * Accepts: string | string[] | {in, contains, startsWith, endsWith, mode}.
+         * Build it with {@link eu.tillor.sdk.Filter}.
+         */
+        public eu.tillor.sdk.Filter terrainId;
+        /**
+         * Accepts: string | string[] | {in, contains, startsWith, endsWith, mode}.
+         * Build it with {@link eu.tillor.sdk.Filter}.
+         */
+        public eu.tillor.sdk.Filter eventLogId;
+        /**
+         * Accepts: string | string[] | {in, contains, startsWith, endsWith, mode}.
+         * Build it with {@link eu.tillor.sdk.Filter}.
+         */
+        public eu.tillor.sdk.Filter auditLogId;
+        /**
+         * Accepts: string | string[] | {in, contains, startsWith, endsWith, mode}.
+         * Build it with {@link eu.tillor.sdk.Filter}.
+         */
+        public eu.tillor.sdk.Filter bookingRateId;
+        /**
+         * Accepts: string | string[] | {in, contains, startsWith, endsWith, mode}.
+         * Build it with {@link eu.tillor.sdk.Filter}.
+         */
+        public eu.tillor.sdk.Filter bookingClosureId;
+        /**
+         * Accepts: string | string[] | {in, contains, startsWith, endsWith, mode}.
+         * Build it with {@link eu.tillor.sdk.Filter}.
+         */
+        public eu.tillor.sdk.Filter bookingPromoCodeId;
+        /**
+         * Accepts: string | string[] | {in, contains, startsWith, endsWith, mode}.
+         * Build it with {@link eu.tillor.sdk.Filter}.
+         */
+        public eu.tillor.sdk.Filter bookingExtraId;
+        /**
+         * Accepts: string.
+         */
+        public String search;
+
+        /** Values the API accepts for {@code sortBy}. */
+        public enum SortBy implements com.microsoft.kiota.serialization.ValuedEnum {
+            Id("id"),
+            Name("name"),
+            Description("description"),
+            Color("color"),
+            CreatedAt("createdAt"),
+            UpdatedAt("updatedAt"),
+            BookableOnline("bookableOnline"),
+            PublicDescription("publicDescription"),
+            MaxPersons("maxPersons"),
+            IncludedPersons("includedPersons"),
+            BasePricePerNight("basePricePerNight"),
+            PricePerAdultPerNight("pricePerAdultPerNight"),
+            PricePerChildPerNight("pricePerChildPerNight"),
+            PricePerAnimalPerNight("pricePerAnimalPerNight"),
+            MinNights("minNights"),
+            MaxNights("maxNights"),
+            TaxPercentage("taxPercentage"),
+            ImageUrls("imageUrls"),
+            Amenities("amenities"),
+            SortOrder("sortOrder");
+
+            private final String value;
+
+            SortBy(String value) {
+                this.value = value;
+            }
+
+            @Override
+            public String getValue() {
+                return value;
+            }
+        }
+
+        /** Values the API accepts for {@code sortDir}. */
+        public enum SortDir implements com.microsoft.kiota.serialization.ValuedEnum {
+            Asc("asc"),
+            Desc("desc");
+
+            private final String value;
+
+            SortDir(String value) {
+                this.value = value;
+            }
+
+            @Override
+            public String getValue() {
+                return value;
+            }
+        }
+
+        /** Values the API accepts for {@code include}. */
+        public enum Include implements com.microsoft.kiota.serialization.ValuedEnum {
+            Terrains("terrains"),
+            EventLogs("eventLogs"),
+            AuditLogs("auditLogs"),
+            BookingRates("bookingRates"),
+            BookingClosures("bookingClosures"),
+            BookingPromoCodes("bookingPromoCodes"),
+            BookingExtras("bookingExtras");
+
+            private final String value;
+
+            Include(String value) {
+                this.value = value;
+            }
+
+            @Override
+            public String getValue() {
+                return value;
+            }
+        }
+
+        @Override
+        public java.util.LinkedHashMap<String, Object> toQueryMap() {
+            java.util.LinkedHashMap<String, Object> query = new java.util.LinkedHashMap<>();
+            query.put("page", page);
+            query.put("limit", limit);
+            query.put("sortBy", sortBy);
+            query.put("sortDir", sortDir);
+            query.put("include", include);
+            query.put("bookableOnline", bookableOnline);
+            query.put("maxPersons", maxPersons);
+            query.put("includedPersons", includedPersons);
+            query.put("basePricePerNight", basePricePerNight);
+            query.put("pricePerAdultPerNight", pricePerAdultPerNight);
+            query.put("pricePerChildPerNight", pricePerChildPerNight);
+            query.put("pricePerAnimalPerNight", pricePerAnimalPerNight);
+            query.put("minNights", minNights);
+            query.put("maxNights", maxNights);
+            query.put("taxPercentage", taxPercentage);
+            query.put("sortOrder", sortOrder);
+            query.put("createdAt", createdAt);
+            query.put("updatedAt", updatedAt);
+            query.put("name", name);
+            query.put("description", description);
+            query.put("color", color);
+            query.put("publicDescription", publicDescription);
+            query.put("imageUrls", imageUrls);
+            query.put("amenities", amenities);
+            query.put("hasTerrains", hasTerrains);
+            query.put("hasNoTerrains", hasNoTerrains);
+            query.put("hasEventLogs", hasEventLogs);
+            query.put("hasNoEventLogs", hasNoEventLogs);
+            query.put("hasAuditLogs", hasAuditLogs);
+            query.put("hasNoAuditLogs", hasNoAuditLogs);
+            query.put("hasBookingRates", hasBookingRates);
+            query.put("hasNoBookingRates", hasNoBookingRates);
+            query.put("hasBookingClosures", hasBookingClosures);
+            query.put("hasNoBookingClosures", hasNoBookingClosures);
+            query.put("hasBookingPromoCodes", hasBookingPromoCodes);
+            query.put("hasNoBookingPromoCodes", hasNoBookingPromoCodes);
+            query.put("hasBookingExtras", hasBookingExtras);
+            query.put("hasNoBookingExtras", hasNoBookingExtras);
+            query.put("terrainId", terrainId);
+            query.put("eventLogId", eventLogId);
+            query.put("auditLogId", auditLogId);
+            query.put("bookingRateId", bookingRateId);
+            query.put("bookingClosureId", bookingClosureId);
+            query.put("bookingPromoCodeId", bookingPromoCodeId);
+            query.put("bookingExtraId", bookingExtraId);
+            query.put("search", search);
+            return query;
+        }
     }
 
     /**
@@ -28,7 +361,16 @@ public final class TerrainTypesResource {
      *
      * Lists all terrain types with optional filtering and sorting.
      */
-    public eu.tillor.sdk.Page<eu.tillor.sdk.generated.models.TerrainType> page(Consumer<eu.tillor.sdk.generated.orgs.item.terraintypes.TerrainTypesRequestBuilder.GetQueryParameters> options) {
+    public eu.tillor.sdk.Page<eu.tillor.sdk.generated.models.TerrainType> page(Consumer<ListQuery> options, RequestOptions request) {
+        return ctx.page(Ops.O50, new String[] {}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.terraintypes.TerrainTypesRequestBuilder(p, a), (b, c) -> b.get(rc -> c.accept(rc)), r -> r.getItems(), r -> r.getMeta(), ClientContext.query(new ListQuery(), options), request);
+    }
+
+    /**
+     * List Terrain Types
+     *
+     * Lists all terrain types with optional filtering and sorting.
+     */
+    public eu.tillor.sdk.Page<eu.tillor.sdk.generated.models.TerrainType> page(Consumer<ListQuery> options) {
         return page(options, null);
     }
 
@@ -46,8 +388,8 @@ public final class TerrainTypesResource {
      *
      * Lists all terrain types with optional filtering and sorting.
      */
-    public eu.tillor.sdk.PageIterable<eu.tillor.sdk.generated.models.TerrainType> iterate(Consumer<eu.tillor.sdk.generated.orgs.item.terraintypes.TerrainTypesRequestBuilder.GetQueryParameters> options, RequestOptions request) {
-        return ctx.iterate(Ops.O50, new String[] {}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.terraintypes.TerrainTypesRequestBuilder(p, a), (b, c, page) -> b.get(rc -> { c.accept(rc); if (options != null) options.accept(rc.queryParameters); if (page != null) rc.queryParameters.page = page; }), r -> r.getItems(), r -> r.getMeta(), request);
+    public eu.tillor.sdk.PageIterable<eu.tillor.sdk.generated.models.TerrainType> iterate(Consumer<ListQuery> options, RequestOptions request) {
+        return ctx.iterate(Ops.O50, new String[] {}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.terraintypes.TerrainTypesRequestBuilder(p, a), (b, c) -> b.get(rc -> c.accept(rc)), r -> r.getItems(), r -> r.getMeta(), ClientContext.query(new ListQuery(), options), request);
     }
 
     /**
@@ -55,7 +397,7 @@ public final class TerrainTypesResource {
      *
      * Lists all terrain types with optional filtering and sorting.
      */
-    public eu.tillor.sdk.PageIterable<eu.tillor.sdk.generated.models.TerrainType> iterate(Consumer<eu.tillor.sdk.generated.orgs.item.terraintypes.TerrainTypesRequestBuilder.GetQueryParameters> options) {
+    public eu.tillor.sdk.PageIterable<eu.tillor.sdk.generated.models.TerrainType> iterate(Consumer<ListQuery> options) {
         return iterate(options, null);
     }
 
@@ -74,7 +416,7 @@ public final class TerrainTypesResource {
      * Creates a new terrain type.
      */
     public eu.tillor.sdk.generated.models.TerrainType create(eu.tillor.sdk.generated.orgs.item.terraintypes.TerrainTypesPostRequestBody body, RequestOptions request) {
-        return ctx.send(Ops.O51, new String[] {}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.terraintypes.TerrainTypesRequestBuilder(p, a), (b, c, page) -> b.post(body, rc -> c.accept(rc)), request);
+        return ctx.send(Ops.O51, new String[] {}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.terraintypes.TerrainTypesRequestBuilder(p, a), (b, c) -> b.post(body, rc -> c.accept(rc)), null, request);
     }
 
     /**
@@ -86,13 +428,42 @@ public final class TerrainTypesResource {
         return create(body, null);
     }
 
-    /**
-     * Get Terrain Type
-     *
-     * Retrieves a terrain type by its ID.
-     */
-    public eu.tillor.sdk.generated.orgs.item.terraintypes.item.TerrainTypesGetResponse get(String id, Consumer<eu.tillor.sdk.generated.orgs.item.terraintypes.item.TerrainTypesItemRequestBuilder.GetQueryParameters> options, RequestOptions request) {
-        return ctx.send(Ops.O52, new String[] {id}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.terraintypes.item.TerrainTypesItemRequestBuilder(p, a), (b, c, page) -> b.get(rc -> { c.accept(rc); if (options != null) options.accept(rc.queryParameters); }), request);
+    /** Query parameters of {@code terrainTypes.get}. Unset fields are not sent. */
+    public static final class GetQuery implements eu.tillor.sdk.internal.TillorQuery {
+        /**
+         * Accepts: ("terrains" | "eventLogs" | "auditLogs" | "bookingRates" | "bookingClosures" | "bookingPromoCodes" | "bookingExtras")[].
+         * The values are in {@link Include}.
+         */
+        public java.util.List<Include> include;
+
+        /** Values the API accepts for {@code include}. */
+        public enum Include implements com.microsoft.kiota.serialization.ValuedEnum {
+            Terrains("terrains"),
+            EventLogs("eventLogs"),
+            AuditLogs("auditLogs"),
+            BookingRates("bookingRates"),
+            BookingClosures("bookingClosures"),
+            BookingPromoCodes("bookingPromoCodes"),
+            BookingExtras("bookingExtras");
+
+            private final String value;
+
+            Include(String value) {
+                this.value = value;
+            }
+
+            @Override
+            public String getValue() {
+                return value;
+            }
+        }
+
+        @Override
+        public java.util.LinkedHashMap<String, Object> toQueryMap() {
+            java.util.LinkedHashMap<String, Object> query = new java.util.LinkedHashMap<>();
+            query.put("include", include);
+            return query;
+        }
     }
 
     /**
@@ -100,7 +471,16 @@ public final class TerrainTypesResource {
      *
      * Retrieves a terrain type by its ID.
      */
-    public eu.tillor.sdk.generated.orgs.item.terraintypes.item.TerrainTypesGetResponse get(String id, Consumer<eu.tillor.sdk.generated.orgs.item.terraintypes.item.TerrainTypesItemRequestBuilder.GetQueryParameters> options) {
+    public eu.tillor.sdk.generated.orgs.item.terraintypes.item.TerrainTypesGetResponse get(String id, Consumer<GetQuery> options, RequestOptions request) {
+        return ctx.send(Ops.O52, new String[] {id}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.terraintypes.item.TerrainTypesItemRequestBuilder(p, a), (b, c) -> b.get(rc -> c.accept(rc)), ClientContext.query(new GetQuery(), options), request);
+    }
+
+    /**
+     * Get Terrain Type
+     *
+     * Retrieves a terrain type by its ID.
+     */
+    public eu.tillor.sdk.generated.orgs.item.terraintypes.item.TerrainTypesGetResponse get(String id, Consumer<GetQuery> options) {
         return get(id, options, null);
     }
 
@@ -119,7 +499,7 @@ public final class TerrainTypesResource {
      * Updates an existing terrain type.
      */
     public eu.tillor.sdk.generated.models.TerrainType update(String id, eu.tillor.sdk.generated.orgs.item.terraintypes.item.TerrainTypesPutRequestBody body, RequestOptions request) {
-        return ctx.send(Ops.O53, new String[] {id}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.terraintypes.item.TerrainTypesItemRequestBuilder(p, a), (b, c, page) -> b.put(body, rc -> c.accept(rc)), request);
+        return ctx.send(Ops.O53, new String[] {id}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.terraintypes.item.TerrainTypesItemRequestBuilder(p, a), (b, c) -> b.put(body, rc -> c.accept(rc)), null, request);
     }
 
     /**
@@ -137,7 +517,7 @@ public final class TerrainTypesResource {
      * Deletes a terrain type by its ID. Terrains using it become untyped.
      */
     public eu.tillor.sdk.generated.models.TerrainType delete(String id, RequestOptions request) {
-        return ctx.send(Ops.O54, new String[] {id}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.terraintypes.item.TerrainTypesItemRequestBuilder(p, a), (b, c, page) -> b.delete(rc -> c.accept(rc)), request);
+        return ctx.send(Ops.O54, new String[] {id}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.terraintypes.item.TerrainTypesItemRequestBuilder(p, a), (b, c) -> b.delete(rc -> c.accept(rc)), null, request);
     }
 
     /**

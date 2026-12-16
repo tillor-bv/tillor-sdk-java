@@ -20,7 +20,7 @@ public final class MqttResource {
      * Generates JWT credentials for MQTT client connections. Tokens allow publish and subscribe under tillor/{env}/{orgId}/integration/# (or a narrower topic prefix). A clientId of your own must start with tillor-{orgId}-.
      */
     public eu.tillor.sdk.generated.orgs.item.mqtt.credentials.CredentialsPostResponse getCredentials(eu.tillor.sdk.generated.orgs.item.mqtt.credentials.CredentialsPostRequestBody body, RequestOptions request) {
-        return ctx.send(Ops.O483, new String[] {}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.mqtt.credentials.CredentialsRequestBuilder(p, a), (b, c, page) -> b.post(body, rc -> c.accept(rc)), request);
+        return ctx.send(Ops.O483, new String[] {}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.mqtt.credentials.CredentialsRequestBuilder(p, a), (b, c) -> b.post(body, rc -> c.accept(rc)), null, request);
     }
 
     /**
@@ -38,7 +38,7 @@ public final class MqttResource {
      * Lists static (long-lived) MQTT credentials for this organization.
      */
     public java.util.List<eu.tillor.sdk.generated.orgs.item.mqtt.staticcredentials.StaticCredentials> listStaticCredentials(RequestOptions request) {
-        return ctx.send(Ops.O484, new String[] {}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.mqtt.staticcredentials.StaticCredentialsRequestBuilder(p, a), (b, c, page) -> b.get(rc -> c.accept(rc)), request);
+        return ctx.send(Ops.O484, new String[] {}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.mqtt.staticcredentials.StaticCredentialsRequestBuilder(p, a), (b, c) -> b.get(rc -> c.accept(rc)), null, request);
     }
 
     /**
@@ -56,7 +56,7 @@ public final class MqttResource {
      * Creates static (long-lived) MQTT credentials. Password is returned once and cannot be retrieved later. topicPrefix must stay inside the organization namespace; omitted means the integration prefix.
      */
     public eu.tillor.sdk.generated.orgs.item.mqtt.staticcredentials.StaticCredentialsPostResponse createStaticCredentials(eu.tillor.sdk.generated.orgs.item.mqtt.staticcredentials.StaticCredentialsPostRequestBody body, RequestOptions request) {
-        return ctx.send(Ops.O485, new String[] {}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.mqtt.staticcredentials.StaticCredentialsRequestBuilder(p, a), (b, c, page) -> b.post(body, rc -> c.accept(rc)), request);
+        return ctx.send(Ops.O485, new String[] {}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.mqtt.staticcredentials.StaticCredentialsRequestBuilder(p, a), (b, c) -> b.post(body, rc -> c.accept(rc)), null, request);
     }
 
     /**
@@ -74,7 +74,7 @@ public final class MqttResource {
      * Deletes static MQTT credentials and disconnects the client if it is connected.
      */
     public eu.tillor.sdk.generated.orgs.item.mqtt.staticcredentials.item.StaticCredentialsDeleteResponse deleteStaticCredentials(String id, RequestOptions request) {
-        return ctx.send(Ops.O486, new String[] {id}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.mqtt.staticcredentials.item.StaticCredentialsItemRequestBuilder(p, a), (b, c, page) -> b.delete(rc -> c.accept(rc)), request);
+        return ctx.send(Ops.O486, new String[] {id}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.mqtt.staticcredentials.item.StaticCredentialsItemRequestBuilder(p, a), (b, c) -> b.delete(rc -> c.accept(rc)), null, request);
     }
 
     /**

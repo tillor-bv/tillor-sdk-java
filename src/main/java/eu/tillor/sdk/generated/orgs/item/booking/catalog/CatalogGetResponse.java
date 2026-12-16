@@ -63,7 +63,7 @@ public class CatalogGetResponse implements AdditionalDataHolder, Parsable {
      */
     @jakarta.annotation.Nonnull
     public Map<String, Object> getAdditionalData() {
-        return this.additionalData;
+        return eu.tillor.sdk.internal.Json.nativeValues(this.additionalData);
     }
     /**
      * Gets the closures property value. The closures property
@@ -122,7 +122,7 @@ public class CatalogGetResponse implements AdditionalDataHolder, Parsable {
         writer.writeCollectionOfObjectValues("extras", this.getExtras());
         writer.writeCollectionOfObjectValues("promoCodes", this.getPromoCodes());
         writer.writeCollectionOfObjectValues("rates", this.getRates());
-        writer.writeAdditionalData(this.getAdditionalData());
+        writer.writeAdditionalData(eu.tillor.sdk.internal.Json.nodeValues(this.getAdditionalData()));
     }
     /**
      * Sets the accommodations property value. The accommodations property

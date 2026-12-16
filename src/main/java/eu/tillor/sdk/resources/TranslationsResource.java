@@ -14,13 +14,49 @@ public final class TranslationsResource {
         this.ctx = ctx;
     }
 
-    /**
-     * Get Frontend-Safe Translations
-     *
-     * Fetches frontend-safe translations for a specific locale. Optionally filters by a JSON path (e.g., 'modules.customers'). Notifications are excluded for security reasons.
-     */
-    public eu.tillor.sdk.generated.translations.TranslationsRequestBuilder.TranslationsGetResponse get(Consumer<eu.tillor.sdk.generated.translations.TranslationsRequestBuilder.GetQueryParameters> options, RequestOptions request) {
-        return ctx.send(Ops.O31, new String[] {}, (a, p) -> new eu.tillor.sdk.generated.translations.TranslationsRequestBuilder(p, a), (b, c, page) -> b.get(rc -> { c.accept(rc); if (options != null) options.accept(rc.queryParameters); }), request);
+    /** Query parameters of {@code translations.get}. Unset fields are not sent. */
+    public static final class GetQuery implements eu.tillor.sdk.internal.TillorQuery {
+        /**
+         * Accepts: "nl" | "fr" | "en" | "de" | "es" | "it" | "pl" | "pt" | "ro".
+         * The values are in {@link Locale}.
+         */
+        public Locale locale;
+        /**
+         * Accepts: string.
+         */
+        public String path;
+
+        /** Values the API accepts for {@code locale}. */
+        public enum Locale implements com.microsoft.kiota.serialization.ValuedEnum {
+            Nl("nl"),
+            Fr("fr"),
+            En("en"),
+            De("de"),
+            Es("es"),
+            It("it"),
+            Pl("pl"),
+            Pt("pt"),
+            Ro("ro");
+
+            private final String value;
+
+            Locale(String value) {
+                this.value = value;
+            }
+
+            @Override
+            public String getValue() {
+                return value;
+            }
+        }
+
+        @Override
+        public java.util.LinkedHashMap<String, Object> toQueryMap() {
+            java.util.LinkedHashMap<String, Object> query = new java.util.LinkedHashMap<>();
+            query.put("locale", locale);
+            query.put("path", path);
+            return query;
+        }
     }
 
     /**
@@ -28,7 +64,16 @@ public final class TranslationsResource {
      *
      * Fetches frontend-safe translations for a specific locale. Optionally filters by a JSON path (e.g., 'modules.customers'). Notifications are excluded for security reasons.
      */
-    public eu.tillor.sdk.generated.translations.TranslationsRequestBuilder.TranslationsGetResponse get(Consumer<eu.tillor.sdk.generated.translations.TranslationsRequestBuilder.GetQueryParameters> options) {
+    public eu.tillor.sdk.generated.translations.TranslationsRequestBuilder.TranslationsGetResponse get(Consumer<GetQuery> options, RequestOptions request) {
+        return ctx.send(Ops.O31, new String[] {}, (a, p) -> new eu.tillor.sdk.generated.translations.TranslationsRequestBuilder(p, a), (b, c) -> b.get(rc -> c.accept(rc)), ClientContext.query(new GetQuery(), options), request);
+    }
+
+    /**
+     * Get Frontend-Safe Translations
+     *
+     * Fetches frontend-safe translations for a specific locale. Optionally filters by a JSON path (e.g., 'modules.customers'). Notifications are excluded for security reasons.
+     */
+    public eu.tillor.sdk.generated.translations.TranslationsRequestBuilder.TranslationsGetResponse get(Consumer<GetQuery> options) {
         return get(options, null);
     }
 

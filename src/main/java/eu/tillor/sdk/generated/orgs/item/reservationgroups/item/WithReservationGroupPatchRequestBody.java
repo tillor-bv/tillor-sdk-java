@@ -45,7 +45,7 @@ public class WithReservationGroupPatchRequestBody implements AdditionalDataHolde
      */
     @jakarta.annotation.Nonnull
     public Map<String, Object> getAdditionalData() {
-        return this.additionalData;
+        return eu.tillor.sdk.internal.Json.nativeValues(this.additionalData);
     }
     /**
      * The deserialization information for the current model
@@ -82,7 +82,7 @@ public class WithReservationGroupPatchRequestBody implements AdditionalDataHolde
         Objects.requireNonNull(writer);
         writer.writeObjectValue("name", this.getName());
         writer.writeObjectValue("note", this.getNote());
-        writer.writeAdditionalData(this.getAdditionalData());
+        writer.writeAdditionalData(eu.tillor.sdk.internal.Json.nodeValues(this.getAdditionalData()));
     }
     /**
      * Sets the AdditionalData property value. Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.

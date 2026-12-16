@@ -14,13 +14,179 @@ public final class IntegrationAlarmsResource {
         this.ctx = ctx;
     }
 
-    /**
-     * List Integration Alarms
-     *
-     * Lists alarms raised by integrated systems, on a meter or on an ICY controller, with pagination, filtering, and sorting. Filter by meter, controller, resolution state, dates, and message. Optional search matches message, external ID, or meter name. Include `meter` or `icyController` for the device the alarm is on; exactly one of `meterId` and `icyControllerId` is set.
-     */
-    public eu.tillor.sdk.Page<eu.tillor.sdk.generated.models.IntegrationAlarmWithIcyControllerAndMeter> page(Consumer<eu.tillor.sdk.generated.orgs.item.integrationalarms.IntegrationAlarmsRequestBuilder.GetQueryParameters> options, RequestOptions request) {
-        return ctx.page(Ops.O307, new String[] {}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.integrationalarms.IntegrationAlarmsRequestBuilder(p, a), (b, c, page) -> b.get(rc -> { c.accept(rc); if (options != null) options.accept(rc.queryParameters); if (page != null) rc.queryParameters.page = page; }), r -> r.getItems(), r -> r.getMeta(), request);
+    /** Query parameters of {@code integrationAlarms.list}. Unset fields are not sent. */
+    public static final class ListQuery implements eu.tillor.sdk.internal.TillorQuery {
+        /**
+         * Accepts: integer.
+         */
+        public Integer page;
+        /**
+         * Accepts: integer.
+         */
+        public Integer limit;
+        /**
+         * Accepts: "id" | "externalId" | "message" | "startedAt" | "resolvedAt" | "metadata" | "meterId" | "icyControllerId" | "createdAt" | "updatedAt".
+         * The values are in {@link SortBy}.
+         */
+        public SortBy sortBy;
+        /**
+         * Accepts: "asc" | "desc".
+         * The values are in {@link SortDir}.
+         */
+        public SortDir sortDir;
+        /**
+         * Accepts: ("meter" | "icyController")[].
+         * The values are in {@link Include}.
+         */
+        public java.util.List<Include> include;
+        /**
+         * Accepts: string | string[] | null.
+         * Build it with {@link eu.tillor.sdk.Filter}.
+         */
+        public eu.tillor.sdk.Filter externalId;
+        /**
+         * Accepts: string | string[] | null.
+         * Build it with {@link eu.tillor.sdk.Filter}.
+         */
+        public eu.tillor.sdk.Filter meterId;
+        /**
+         * Accepts: string | string[] | null.
+         * Build it with {@link eu.tillor.sdk.Filter}.
+         */
+        public eu.tillor.sdk.Filter icyControllerId;
+        /**
+         * Accepts: {from, to} | null.
+         * Build it with {@link eu.tillor.sdk.Filter}.
+         */
+        public eu.tillor.sdk.Filter startedAt;
+        /**
+         * Accepts: {from, to} | null.
+         * Build it with {@link eu.tillor.sdk.Filter}.
+         */
+        public eu.tillor.sdk.Filter resolvedAt;
+        /**
+         * Accepts: {from, to} | null.
+         * Build it with {@link eu.tillor.sdk.Filter}.
+         */
+        public eu.tillor.sdk.Filter createdAt;
+        /**
+         * Accepts: {from, to} | null.
+         * Build it with {@link eu.tillor.sdk.Filter}.
+         */
+        public eu.tillor.sdk.Filter updatedAt;
+        /**
+         * Accepts: string | string[] | {in, contains, startsWith, endsWith, mode}.
+         * Build it with {@link eu.tillor.sdk.Filter}.
+         */
+        public eu.tillor.sdk.Filter message;
+        /**
+         * Accepts: {key: value}.
+         */
+        public java.util.Map<String, Object> metadata;
+        /**
+         * Accepts: boolean.
+         */
+        public Boolean hasMeter;
+        /**
+         * Accepts: boolean.
+         */
+        public Boolean hasNoMeter;
+        /**
+         * Accepts: boolean.
+         */
+        public Boolean hasIcyController;
+        /**
+         * Accepts: boolean.
+         */
+        public Boolean hasNoIcyController;
+        /**
+         * Accepts: string.
+         */
+        public String search;
+
+        /** Values the API accepts for {@code sortBy}. */
+        public enum SortBy implements com.microsoft.kiota.serialization.ValuedEnum {
+            Id("id"),
+            ExternalId("externalId"),
+            Message("message"),
+            StartedAt("startedAt"),
+            ResolvedAt("resolvedAt"),
+            Metadata("metadata"),
+            MeterId("meterId"),
+            IcyControllerId("icyControllerId"),
+            CreatedAt("createdAt"),
+            UpdatedAt("updatedAt");
+
+            private final String value;
+
+            SortBy(String value) {
+                this.value = value;
+            }
+
+            @Override
+            public String getValue() {
+                return value;
+            }
+        }
+
+        /** Values the API accepts for {@code sortDir}. */
+        public enum SortDir implements com.microsoft.kiota.serialization.ValuedEnum {
+            Asc("asc"),
+            Desc("desc");
+
+            private final String value;
+
+            SortDir(String value) {
+                this.value = value;
+            }
+
+            @Override
+            public String getValue() {
+                return value;
+            }
+        }
+
+        /** Values the API accepts for {@code include}. */
+        public enum Include implements com.microsoft.kiota.serialization.ValuedEnum {
+            Meter("meter"),
+            IcyController("icyController");
+
+            private final String value;
+
+            Include(String value) {
+                this.value = value;
+            }
+
+            @Override
+            public String getValue() {
+                return value;
+            }
+        }
+
+        @Override
+        public java.util.LinkedHashMap<String, Object> toQueryMap() {
+            java.util.LinkedHashMap<String, Object> query = new java.util.LinkedHashMap<>();
+            query.put("page", page);
+            query.put("limit", limit);
+            query.put("sortBy", sortBy);
+            query.put("sortDir", sortDir);
+            query.put("include", include);
+            query.put("externalId", externalId);
+            query.put("meterId", meterId);
+            query.put("icyControllerId", icyControllerId);
+            query.put("startedAt", startedAt);
+            query.put("resolvedAt", resolvedAt);
+            query.put("createdAt", createdAt);
+            query.put("updatedAt", updatedAt);
+            query.put("message", message);
+            query.put("metadata", metadata);
+            query.put("hasMeter", hasMeter);
+            query.put("hasNoMeter", hasNoMeter);
+            query.put("hasIcyController", hasIcyController);
+            query.put("hasNoIcyController", hasNoIcyController);
+            query.put("search", search);
+            return query;
+        }
     }
 
     /**
@@ -28,7 +194,16 @@ public final class IntegrationAlarmsResource {
      *
      * Lists alarms raised by integrated systems, on a meter or on an ICY controller, with pagination, filtering, and sorting. Filter by meter, controller, resolution state, dates, and message. Optional search matches message, external ID, or meter name. Include `meter` or `icyController` for the device the alarm is on; exactly one of `meterId` and `icyControllerId` is set.
      */
-    public eu.tillor.sdk.Page<eu.tillor.sdk.generated.models.IntegrationAlarmWithIcyControllerAndMeter> page(Consumer<eu.tillor.sdk.generated.orgs.item.integrationalarms.IntegrationAlarmsRequestBuilder.GetQueryParameters> options) {
+    public eu.tillor.sdk.Page<eu.tillor.sdk.generated.models.IntegrationAlarmWithIcyControllerAndMeter> page(Consumer<ListQuery> options, RequestOptions request) {
+        return ctx.page(Ops.O307, new String[] {}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.integrationalarms.IntegrationAlarmsRequestBuilder(p, a), (b, c) -> b.get(rc -> c.accept(rc)), r -> r.getItems(), r -> r.getMeta(), ClientContext.query(new ListQuery(), options), request);
+    }
+
+    /**
+     * List Integration Alarms
+     *
+     * Lists alarms raised by integrated systems, on a meter or on an ICY controller, with pagination, filtering, and sorting. Filter by meter, controller, resolution state, dates, and message. Optional search matches message, external ID, or meter name. Include `meter` or `icyController` for the device the alarm is on; exactly one of `meterId` and `icyControllerId` is set.
+     */
+    public eu.tillor.sdk.Page<eu.tillor.sdk.generated.models.IntegrationAlarmWithIcyControllerAndMeter> page(Consumer<ListQuery> options) {
         return page(options, null);
     }
 
@@ -46,8 +221,8 @@ public final class IntegrationAlarmsResource {
      *
      * Lists alarms raised by integrated systems, on a meter or on an ICY controller, with pagination, filtering, and sorting. Filter by meter, controller, resolution state, dates, and message. Optional search matches message, external ID, or meter name. Include `meter` or `icyController` for the device the alarm is on; exactly one of `meterId` and `icyControllerId` is set.
      */
-    public eu.tillor.sdk.PageIterable<eu.tillor.sdk.generated.models.IntegrationAlarmWithIcyControllerAndMeter> iterate(Consumer<eu.tillor.sdk.generated.orgs.item.integrationalarms.IntegrationAlarmsRequestBuilder.GetQueryParameters> options, RequestOptions request) {
-        return ctx.iterate(Ops.O307, new String[] {}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.integrationalarms.IntegrationAlarmsRequestBuilder(p, a), (b, c, page) -> b.get(rc -> { c.accept(rc); if (options != null) options.accept(rc.queryParameters); if (page != null) rc.queryParameters.page = page; }), r -> r.getItems(), r -> r.getMeta(), request);
+    public eu.tillor.sdk.PageIterable<eu.tillor.sdk.generated.models.IntegrationAlarmWithIcyControllerAndMeter> iterate(Consumer<ListQuery> options, RequestOptions request) {
+        return ctx.iterate(Ops.O307, new String[] {}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.integrationalarms.IntegrationAlarmsRequestBuilder(p, a), (b, c) -> b.get(rc -> c.accept(rc)), r -> r.getItems(), r -> r.getMeta(), ClientContext.query(new ListQuery(), options), request);
     }
 
     /**
@@ -55,7 +230,7 @@ public final class IntegrationAlarmsResource {
      *
      * Lists alarms raised by integrated systems, on a meter or on an ICY controller, with pagination, filtering, and sorting. Filter by meter, controller, resolution state, dates, and message. Optional search matches message, external ID, or meter name. Include `meter` or `icyController` for the device the alarm is on; exactly one of `meterId` and `icyControllerId` is set.
      */
-    public eu.tillor.sdk.PageIterable<eu.tillor.sdk.generated.models.IntegrationAlarmWithIcyControllerAndMeter> iterate(Consumer<eu.tillor.sdk.generated.orgs.item.integrationalarms.IntegrationAlarmsRequestBuilder.GetQueryParameters> options) {
+    public eu.tillor.sdk.PageIterable<eu.tillor.sdk.generated.models.IntegrationAlarmWithIcyControllerAndMeter> iterate(Consumer<ListQuery> options) {
         return iterate(options, null);
     }
 
@@ -68,13 +243,37 @@ public final class IntegrationAlarmsResource {
         return iterate(null, null);
     }
 
-    /**
-     * Get Integration Alarm
-     *
-     * Gets an alarm by ID. Use include to load the meter or the ICY controller the alarm is on.
-     */
-    public eu.tillor.sdk.generated.models.IntegrationAlarmWithIcyControllerAndMeter get(String id, Consumer<eu.tillor.sdk.generated.orgs.item.integrationalarms.item.IntegrationAlarmsItemRequestBuilder.GetQueryParameters> options, RequestOptions request) {
-        return ctx.send(Ops.O308, new String[] {id}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.integrationalarms.item.IntegrationAlarmsItemRequestBuilder(p, a), (b, c, page) -> b.get(rc -> { c.accept(rc); if (options != null) options.accept(rc.queryParameters); }), request);
+    /** Query parameters of {@code integrationAlarms.get}. Unset fields are not sent. */
+    public static final class GetQuery implements eu.tillor.sdk.internal.TillorQuery {
+        /**
+         * Accepts: ("meter" | "icyController")[].
+         * The values are in {@link Include}.
+         */
+        public java.util.List<Include> include;
+
+        /** Values the API accepts for {@code include}. */
+        public enum Include implements com.microsoft.kiota.serialization.ValuedEnum {
+            Meter("meter"),
+            IcyController("icyController");
+
+            private final String value;
+
+            Include(String value) {
+                this.value = value;
+            }
+
+            @Override
+            public String getValue() {
+                return value;
+            }
+        }
+
+        @Override
+        public java.util.LinkedHashMap<String, Object> toQueryMap() {
+            java.util.LinkedHashMap<String, Object> query = new java.util.LinkedHashMap<>();
+            query.put("include", include);
+            return query;
+        }
     }
 
     /**
@@ -82,7 +281,16 @@ public final class IntegrationAlarmsResource {
      *
      * Gets an alarm by ID. Use include to load the meter or the ICY controller the alarm is on.
      */
-    public eu.tillor.sdk.generated.models.IntegrationAlarmWithIcyControllerAndMeter get(String id, Consumer<eu.tillor.sdk.generated.orgs.item.integrationalarms.item.IntegrationAlarmsItemRequestBuilder.GetQueryParameters> options) {
+    public eu.tillor.sdk.generated.models.IntegrationAlarmWithIcyControllerAndMeter get(String id, Consumer<GetQuery> options, RequestOptions request) {
+        return ctx.send(Ops.O308, new String[] {id}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.integrationalarms.item.IntegrationAlarmsItemRequestBuilder(p, a), (b, c) -> b.get(rc -> c.accept(rc)), ClientContext.query(new GetQuery(), options), request);
+    }
+
+    /**
+     * Get Integration Alarm
+     *
+     * Gets an alarm by ID. Use include to load the meter or the ICY controller the alarm is on.
+     */
+    public eu.tillor.sdk.generated.models.IntegrationAlarmWithIcyControllerAndMeter get(String id, Consumer<GetQuery> options) {
         return get(id, options, null);
     }
 

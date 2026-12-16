@@ -53,7 +53,7 @@ public class NfcTagTransactionWithControllerAndNfcTagNfcTag implements Additiona
     /**
      * The metadata property
      */
-    private UntypedNode metadata;
+    private Object metadata;
     /**
      * The ndefUrl property
      */
@@ -120,7 +120,7 @@ public class NfcTagTransactionWithControllerAndNfcTagNfcTag implements Additiona
      */
     @jakarta.annotation.Nonnull
     public Map<String, Object> getAdditionalData() {
-        return this.additionalData;
+        return eu.tillor.sdk.internal.Json.nativeValues(this.additionalData);
     }
     /**
      * Gets the balance property value. The balance property
@@ -177,7 +177,7 @@ public class NfcTagTransactionWithControllerAndNfcTagNfcTag implements Additiona
         deserializerMap.put("customerId", (n) -> { this.setCustomerId(n.getStringValue()); });
         deserializerMap.put("displayName", (n) -> { this.setDisplayName(n.getStringValue()); });
         deserializerMap.put("id", (n) -> { this.setId(n.getStringValue()); });
-        deserializerMap.put("metadata", (n) -> { this.setMetadata(n.getObjectValue(UntypedNode::createFromDiscriminatorValue)); });
+        deserializerMap.put("metadata", (n) -> { this.setMetadata(eu.tillor.sdk.internal.Json.toNative(n.getObjectValue(UntypedNode::createFromDiscriminatorValue))); });
         deserializerMap.put("ndefUrl", (n) -> { this.setNdefUrl(n.getStringValue()); });
         deserializerMap.put("ndefUrlSeenAt", (n) -> { this.setNdefUrlSeenAt(n.getOffsetDateTimeValue()); });
         deserializerMap.put("physicalBalance", (n) -> { this.setPhysicalBalance(n.getDoubleValue()); });
@@ -197,10 +197,10 @@ public class NfcTagTransactionWithControllerAndNfcTagNfcTag implements Additiona
     }
     /**
      * Gets the metadata property value. The metadata property
-     * @return a {@link UntypedNode}
+     * @return a {@link Object}: a Map, List, String, Number, Boolean or null
      */
     @jakarta.annotation.Nullable
-    public UntypedNode getMetadata() {
+    public Object getMetadata() {
         return this.metadata;
     }
     /**
@@ -273,7 +273,7 @@ public class NfcTagTransactionWithControllerAndNfcTagNfcTag implements Additiona
         writer.writeStringValue("customerId", this.getCustomerId());
         writer.writeStringValue("displayName", this.getDisplayName());
         writer.writeStringValue("id", this.getId());
-        writer.writeObjectValue("metadata", this.getMetadata());
+        writer.writeObjectValue("metadata", eu.tillor.sdk.internal.Json.toNode(this.getMetadata()));
         writer.writeStringValue("ndefUrl", this.getNdefUrl());
         writer.writeOffsetDateTimeValue("ndefUrlSeenAt", this.getNdefUrlSeenAt());
         writer.writeDoubleValue("physicalBalance", this.getPhysicalBalance());
@@ -281,7 +281,7 @@ public class NfcTagTransactionWithControllerAndNfcTagNfcTag implements Additiona
         writer.writeEnumValue("type", this.getType());
         writer.writeStringValue("uid", this.getUid());
         writer.writeOffsetDateTimeValue("updatedAt", this.getUpdatedAt());
-        writer.writeAdditionalData(this.getAdditionalData());
+        writer.writeAdditionalData(eu.tillor.sdk.internal.Json.nodeValues(this.getAdditionalData()));
     }
     /**
      * Sets the activatedFrom property value. The activatedFrom property
@@ -350,7 +350,7 @@ public class NfcTagTransactionWithControllerAndNfcTagNfcTag implements Additiona
      * Sets the metadata property value. The metadata property
      * @param value Value to set for the metadata property.
      */
-    public void setMetadata(@jakarta.annotation.Nullable final UntypedNode value) {
+    public void setMetadata(@jakarta.annotation.Nullable final Object value) {
         this.metadata = value;
     }
     /**

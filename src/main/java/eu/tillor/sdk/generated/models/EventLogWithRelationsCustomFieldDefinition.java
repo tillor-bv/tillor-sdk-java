@@ -29,7 +29,7 @@ public class EventLogWithRelationsCustomFieldDefinition implements AdditionalDat
     /**
      * The config property
      */
-    private UntypedNode config;
+    private Object config;
     /**
      * The createdAt property
      */
@@ -61,7 +61,7 @@ public class EventLogWithRelationsCustomFieldDefinition implements AdditionalDat
     /**
      * The layout property
      */
-    private UntypedNode layout;
+    private Object layout;
     /**
      * The position property
      */
@@ -69,7 +69,7 @@ public class EventLogWithRelationsCustomFieldDefinition implements AdditionalDat
     /**
      * The readAccess property
      */
-    private UntypedNode readAccess;
+    private Object readAccess;
     /**
      * The required property
      */
@@ -77,11 +77,11 @@ public class EventLogWithRelationsCustomFieldDefinition implements AdditionalDat
     /**
      * The requiredWhen property
      */
-    private UntypedNode requiredWhen;
+    private Object requiredWhen;
     /**
      * The rules property
      */
-    private UntypedNode rules;
+    private Object rules;
     /**
      * The type property
      */
@@ -93,11 +93,11 @@ public class EventLogWithRelationsCustomFieldDefinition implements AdditionalDat
     /**
      * The visibleWhen property
      */
-    private UntypedNode visibleWhen;
+    private Object visibleWhen;
     /**
      * The writeAccess property
      */
-    private UntypedNode writeAccess;
+    private Object writeAccess;
     /**
      * Instantiates a new {@link EventLogWithRelationsCustomFieldDefinition} and sets the default values.
      */
@@ -120,7 +120,7 @@ public class EventLogWithRelationsCustomFieldDefinition implements AdditionalDat
      */
     @jakarta.annotation.Nonnull
     public Map<String, Object> getAdditionalData() {
-        return this.additionalData;
+        return eu.tillor.sdk.internal.Json.nativeValues(this.additionalData);
     }
     /**
      * Gets the apiOnly property value. The apiOnly property
@@ -140,10 +140,10 @@ public class EventLogWithRelationsCustomFieldDefinition implements AdditionalDat
     }
     /**
      * Gets the config property value. The config property
-     * @return a {@link UntypedNode}
+     * @return a {@link Object}: a Map, List, String, Number, Boolean or null
      */
     @jakarta.annotation.Nullable
-    public UntypedNode getConfig() {
+    public Object getConfig() {
         return this.config;
     }
     /**
@@ -187,7 +187,7 @@ public class EventLogWithRelationsCustomFieldDefinition implements AdditionalDat
         final HashMap<String, java.util.function.Consumer<ParseNode>> deserializerMap = new HashMap<String, java.util.function.Consumer<ParseNode>>(20);
         deserializerMap.put("apiOnly", (n) -> { this.setApiOnly(n.getBooleanValue()); });
         deserializerMap.put("apiOnlyReadOnly", (n) -> { this.setApiOnlyReadOnly(n.getBooleanValue()); });
-        deserializerMap.put("config", (n) -> { this.setConfig(n.getObjectValue(UntypedNode::createFromDiscriminatorValue)); });
+        deserializerMap.put("config", (n) -> { this.setConfig(eu.tillor.sdk.internal.Json.toNative(n.getObjectValue(UntypedNode::createFromDiscriminatorValue))); });
         deserializerMap.put("createdAt", (n) -> { this.setCreatedAt(n.getOffsetDateTimeValue()); });
         deserializerMap.put("description", (n) -> { this.setDescription(n.getStringValue()); });
         deserializerMap.put("encrypted", (n) -> { this.setEncrypted(n.getBooleanValue()); });
@@ -195,16 +195,16 @@ public class EventLogWithRelationsCustomFieldDefinition implements AdditionalDat
         deserializerMap.put("id", (n) -> { this.setId(n.getStringValue()); });
         deserializerMap.put("key", (n) -> { this.setKey(n.getStringValue()); });
         deserializerMap.put("label", (n) -> { this.setLabel(n.getStringValue()); });
-        deserializerMap.put("layout", (n) -> { this.setLayout(n.getObjectValue(UntypedNode::createFromDiscriminatorValue)); });
+        deserializerMap.put("layout", (n) -> { this.setLayout(eu.tillor.sdk.internal.Json.toNative(n.getObjectValue(UntypedNode::createFromDiscriminatorValue))); });
         deserializerMap.put("position", (n) -> { this.setPosition(n.getDoubleValue()); });
-        deserializerMap.put("readAccess", (n) -> { this.setReadAccess(n.getObjectValue(UntypedNode::createFromDiscriminatorValue)); });
+        deserializerMap.put("readAccess", (n) -> { this.setReadAccess(eu.tillor.sdk.internal.Json.toNative(n.getObjectValue(UntypedNode::createFromDiscriminatorValue))); });
         deserializerMap.put("required", (n) -> { this.setRequired(n.getBooleanValue()); });
-        deserializerMap.put("requiredWhen", (n) -> { this.setRequiredWhen(n.getObjectValue(UntypedNode::createFromDiscriminatorValue)); });
-        deserializerMap.put("rules", (n) -> { this.setRules(n.getObjectValue(UntypedNode::createFromDiscriminatorValue)); });
+        deserializerMap.put("requiredWhen", (n) -> { this.setRequiredWhen(eu.tillor.sdk.internal.Json.toNative(n.getObjectValue(UntypedNode::createFromDiscriminatorValue))); });
+        deserializerMap.put("rules", (n) -> { this.setRules(eu.tillor.sdk.internal.Json.toNative(n.getObjectValue(UntypedNode::createFromDiscriminatorValue))); });
         deserializerMap.put("type", (n) -> { this.setType(n.getEnumValue(EventLogWithRelationsCustomFieldDefinitionType::forValue)); });
         deserializerMap.put("updatedAt", (n) -> { this.setUpdatedAt(n.getOffsetDateTimeValue()); });
-        deserializerMap.put("visibleWhen", (n) -> { this.setVisibleWhen(n.getObjectValue(UntypedNode::createFromDiscriminatorValue)); });
-        deserializerMap.put("writeAccess", (n) -> { this.setWriteAccess(n.getObjectValue(UntypedNode::createFromDiscriminatorValue)); });
+        deserializerMap.put("visibleWhen", (n) -> { this.setVisibleWhen(eu.tillor.sdk.internal.Json.toNative(n.getObjectValue(UntypedNode::createFromDiscriminatorValue))); });
+        deserializerMap.put("writeAccess", (n) -> { this.setWriteAccess(eu.tillor.sdk.internal.Json.toNative(n.getObjectValue(UntypedNode::createFromDiscriminatorValue))); });
         return deserializerMap;
     }
     /**
@@ -233,10 +233,10 @@ public class EventLogWithRelationsCustomFieldDefinition implements AdditionalDat
     }
     /**
      * Gets the layout property value. The layout property
-     * @return a {@link UntypedNode}
+     * @return a {@link Object}: a Map, List, String, Number, Boolean or null
      */
     @jakarta.annotation.Nullable
-    public UntypedNode getLayout() {
+    public Object getLayout() {
         return this.layout;
     }
     /**
@@ -249,10 +249,10 @@ public class EventLogWithRelationsCustomFieldDefinition implements AdditionalDat
     }
     /**
      * Gets the readAccess property value. The readAccess property
-     * @return a {@link UntypedNode}
+     * @return a {@link Object}: a Map, List, String, Number, Boolean or null
      */
     @jakarta.annotation.Nullable
-    public UntypedNode getReadAccess() {
+    public Object getReadAccess() {
         return this.readAccess;
     }
     /**
@@ -265,18 +265,18 @@ public class EventLogWithRelationsCustomFieldDefinition implements AdditionalDat
     }
     /**
      * Gets the requiredWhen property value. The requiredWhen property
-     * @return a {@link UntypedNode}
+     * @return a {@link Object}: a Map, List, String, Number, Boolean or null
      */
     @jakarta.annotation.Nullable
-    public UntypedNode getRequiredWhen() {
+    public Object getRequiredWhen() {
         return this.requiredWhen;
     }
     /**
      * Gets the rules property value. The rules property
-     * @return a {@link UntypedNode}
+     * @return a {@link Object}: a Map, List, String, Number, Boolean or null
      */
     @jakarta.annotation.Nullable
-    public UntypedNode getRules() {
+    public Object getRules() {
         return this.rules;
     }
     /**
@@ -297,18 +297,18 @@ public class EventLogWithRelationsCustomFieldDefinition implements AdditionalDat
     }
     /**
      * Gets the visibleWhen property value. The visibleWhen property
-     * @return a {@link UntypedNode}
+     * @return a {@link Object}: a Map, List, String, Number, Boolean or null
      */
     @jakarta.annotation.Nullable
-    public UntypedNode getVisibleWhen() {
+    public Object getVisibleWhen() {
         return this.visibleWhen;
     }
     /**
      * Gets the writeAccess property value. The writeAccess property
-     * @return a {@link UntypedNode}
+     * @return a {@link Object}: a Map, List, String, Number, Boolean or null
      */
     @jakarta.annotation.Nullable
-    public UntypedNode getWriteAccess() {
+    public Object getWriteAccess() {
         return this.writeAccess;
     }
     /**
@@ -319,7 +319,7 @@ public class EventLogWithRelationsCustomFieldDefinition implements AdditionalDat
         Objects.requireNonNull(writer);
         writer.writeBooleanValue("apiOnly", this.getApiOnly());
         writer.writeBooleanValue("apiOnlyReadOnly", this.getApiOnlyReadOnly());
-        writer.writeObjectValue("config", this.getConfig());
+        writer.writeObjectValue("config", eu.tillor.sdk.internal.Json.toNode(this.getConfig()));
         writer.writeOffsetDateTimeValue("createdAt", this.getCreatedAt());
         writer.writeStringValue("description", this.getDescription());
         writer.writeBooleanValue("encrypted", this.getEncrypted());
@@ -327,17 +327,17 @@ public class EventLogWithRelationsCustomFieldDefinition implements AdditionalDat
         writer.writeStringValue("id", this.getId());
         writer.writeStringValue("key", this.getKey());
         writer.writeStringValue("label", this.getLabel());
-        writer.writeObjectValue("layout", this.getLayout());
+        writer.writeObjectValue("layout", eu.tillor.sdk.internal.Json.toNode(this.getLayout()));
         writer.writeDoubleValue("position", this.getPosition());
-        writer.writeObjectValue("readAccess", this.getReadAccess());
+        writer.writeObjectValue("readAccess", eu.tillor.sdk.internal.Json.toNode(this.getReadAccess()));
         writer.writeBooleanValue("required", this.getRequired());
-        writer.writeObjectValue("requiredWhen", this.getRequiredWhen());
-        writer.writeObjectValue("rules", this.getRules());
+        writer.writeObjectValue("requiredWhen", eu.tillor.sdk.internal.Json.toNode(this.getRequiredWhen()));
+        writer.writeObjectValue("rules", eu.tillor.sdk.internal.Json.toNode(this.getRules()));
         writer.writeEnumValue("type", this.getType());
         writer.writeOffsetDateTimeValue("updatedAt", this.getUpdatedAt());
-        writer.writeObjectValue("visibleWhen", this.getVisibleWhen());
-        writer.writeObjectValue("writeAccess", this.getWriteAccess());
-        writer.writeAdditionalData(this.getAdditionalData());
+        writer.writeObjectValue("visibleWhen", eu.tillor.sdk.internal.Json.toNode(this.getVisibleWhen()));
+        writer.writeObjectValue("writeAccess", eu.tillor.sdk.internal.Json.toNode(this.getWriteAccess()));
+        writer.writeAdditionalData(eu.tillor.sdk.internal.Json.nodeValues(this.getAdditionalData()));
     }
     /**
      * Sets the AdditionalData property value. Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.
@@ -364,7 +364,7 @@ public class EventLogWithRelationsCustomFieldDefinition implements AdditionalDat
      * Sets the config property value. The config property
      * @param value Value to set for the config property.
      */
-    public void setConfig(@jakarta.annotation.Nullable final UntypedNode value) {
+    public void setConfig(@jakarta.annotation.Nullable final Object value) {
         this.config = value;
     }
     /**
@@ -420,7 +420,7 @@ public class EventLogWithRelationsCustomFieldDefinition implements AdditionalDat
      * Sets the layout property value. The layout property
      * @param value Value to set for the layout property.
      */
-    public void setLayout(@jakarta.annotation.Nullable final UntypedNode value) {
+    public void setLayout(@jakarta.annotation.Nullable final Object value) {
         this.layout = value;
     }
     /**
@@ -434,7 +434,7 @@ public class EventLogWithRelationsCustomFieldDefinition implements AdditionalDat
      * Sets the readAccess property value. The readAccess property
      * @param value Value to set for the readAccess property.
      */
-    public void setReadAccess(@jakarta.annotation.Nullable final UntypedNode value) {
+    public void setReadAccess(@jakarta.annotation.Nullable final Object value) {
         this.readAccess = value;
     }
     /**
@@ -448,14 +448,14 @@ public class EventLogWithRelationsCustomFieldDefinition implements AdditionalDat
      * Sets the requiredWhen property value. The requiredWhen property
      * @param value Value to set for the requiredWhen property.
      */
-    public void setRequiredWhen(@jakarta.annotation.Nullable final UntypedNode value) {
+    public void setRequiredWhen(@jakarta.annotation.Nullable final Object value) {
         this.requiredWhen = value;
     }
     /**
      * Sets the rules property value. The rules property
      * @param value Value to set for the rules property.
      */
-    public void setRules(@jakarta.annotation.Nullable final UntypedNode value) {
+    public void setRules(@jakarta.annotation.Nullable final Object value) {
         this.rules = value;
     }
     /**
@@ -476,14 +476,14 @@ public class EventLogWithRelationsCustomFieldDefinition implements AdditionalDat
      * Sets the visibleWhen property value. The visibleWhen property
      * @param value Value to set for the visibleWhen property.
      */
-    public void setVisibleWhen(@jakarta.annotation.Nullable final UntypedNode value) {
+    public void setVisibleWhen(@jakarta.annotation.Nullable final Object value) {
         this.visibleWhen = value;
     }
     /**
      * Sets the writeAccess property value. The writeAccess property
      * @param value Value to set for the writeAccess property.
      */
-    public void setWriteAccess(@jakarta.annotation.Nullable final UntypedNode value) {
+    public void setWriteAccess(@jakarta.annotation.Nullable final Object value) {
         this.writeAccess = value;
     }
 }

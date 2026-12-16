@@ -47,7 +47,7 @@ public class IngestExternalPostRequestBodyMember1 implements AdditionalDataHolde
      */
     @jakarta.annotation.Nonnull
     public Map<String, Object> getAdditionalData() {
-        return this.additionalData;
+        return eu.tillor.sdk.internal.Json.nativeValues(this.additionalData);
     }
     /**
      * The deserialization information for the current model
@@ -94,7 +94,7 @@ public class IngestExternalPostRequestBodyMember1 implements AdditionalDataHolde
         writer.writeStringValue("paymentId", this.getPaymentId());
         writer.writeStringValue("profileId", this.getProfileId());
         writer.writeStringValue("provider", this.getProvider());
-        writer.writeAdditionalData(this.getAdditionalData());
+        writer.writeAdditionalData(eu.tillor.sdk.internal.Json.nodeValues(this.getAdditionalData()));
     }
     /**
      * Sets the AdditionalData property value. Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.

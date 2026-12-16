@@ -14,13 +14,324 @@ public final class InvoiceItemsResource {
         this.ctx = ctx;
     }
 
-    /**
-     * List Invoice Items
-     *
-     * Lists invoice line items with pagination, sorting, and filters. Optional `search` matches line description, invoice display id, product name, and numeric quantity or amounts. Default sort follows display sequence.
-     */
-    public eu.tillor.sdk.Page<eu.tillor.sdk.generated.models.InvoiceItemWithRelations> page(Consumer<eu.tillor.sdk.generated.orgs.item.invoiceitems.InvoiceItemsRequestBuilder.GetQueryParameters> options, RequestOptions request) {
-        return ctx.page(Ops.O274, new String[] {}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.invoiceitems.InvoiceItemsRequestBuilder(p, a), (b, c, page) -> b.get(rc -> { c.accept(rc); if (options != null) options.accept(rc.queryParameters); if (page != null) rc.queryParameters.page = page; }), r -> r.getItems(), r -> r.getMeta(), request);
+    /** Query parameters of {@code invoiceItems.list}. Unset fields are not sent. */
+    public static final class ListQuery implements eu.tillor.sdk.internal.TillorQuery {
+        /**
+         * Accepts: integer.
+         */
+        public Integer page;
+        /**
+         * Accepts: integer.
+         */
+        public Integer limit;
+        /**
+         * Accepts: "id" | "description" | "style" | "quantity" | "taxPercentage" | "taxRegime" | "ledger" | "amountPerUnit" | "amountPerUnitWithTax" | "amountSubtotal" | "amountTax" | "amountTotal" | "displaySequence" | "createdAt" | "updatedAt" | "invoiceId" | "productId" | "parentItemId" | "reservationId" | "quoteLineKey".
+         * The values are in {@link SortBy}.
+         */
+        public SortBy sortBy;
+        /**
+         * Accepts: "asc" | "desc".
+         * The values are in {@link SortDir}.
+         */
+        public SortDir sortDir;
+        /**
+         * Accepts: ("invoice" | "product" | "actions" | "parentLine" | "childLines" | "reservation")[].
+         * The values are in {@link Include}.
+         */
+        public java.util.List<Include> include;
+        /**
+         * Accepts: string | string[] | null.
+         * Build it with {@link eu.tillor.sdk.Filter}.
+         */
+        public eu.tillor.sdk.Filter productId;
+        /**
+         * Accepts: string | string[] | null.
+         * Build it with {@link eu.tillor.sdk.Filter}.
+         */
+        public eu.tillor.sdk.Filter parentItemId;
+        /**
+         * Accepts: string | string[] | null.
+         * Build it with {@link eu.tillor.sdk.Filter}.
+         */
+        public eu.tillor.sdk.Filter reservationId;
+        /**
+         * Accepts: "DEFAULT" | "INFO" | ("DEFAULT" | "INFO")[] | {in, notIn}.
+         * Build it with {@link eu.tillor.sdk.Filter}; the values are in {@link Style}.
+         */
+        public eu.tillor.sdk.Filter style;
+        /**
+         * Accepts: "STANDARD" | "EU_REVERSE_CHARGE" | "CO_CONTRACTOR" | "INTRA_COMMUNITY_SUPPLY" | "EXPORT" | "EXEMPT" | ("STANDARD" | "EU_REVERSE_CHARGE" | "CO_CONTRACTOR" | "INTRA_COMMUNITY_SUPPLY" | "EXPORT" | "EXEMPT")[] | {in, notIn}.
+         * Build it with {@link eu.tillor.sdk.Filter}; the values are in {@link TaxRegime}.
+         */
+        public eu.tillor.sdk.Filter taxRegime;
+        /**
+         * Accepts: number | {or} | {min, max, eq}.
+         * Build it with {@link eu.tillor.sdk.Filter}.
+         */
+        public eu.tillor.sdk.Filter quantity;
+        /**
+         * Accepts: number | {or} | {min, max, eq}.
+         * Build it with {@link eu.tillor.sdk.Filter}.
+         */
+        public eu.tillor.sdk.Filter taxPercentage;
+        /**
+         * Accepts: number | {or} | {min, max, eq}.
+         * Build it with {@link eu.tillor.sdk.Filter}.
+         */
+        public eu.tillor.sdk.Filter ledger;
+        /**
+         * Accepts: number | {or} | {min, max, eq}.
+         * Build it with {@link eu.tillor.sdk.Filter}.
+         */
+        public eu.tillor.sdk.Filter amountPerUnit;
+        /**
+         * Accepts: number | {or} | {min, max, eq}.
+         * Build it with {@link eu.tillor.sdk.Filter}.
+         */
+        public eu.tillor.sdk.Filter amountPerUnitWithTax;
+        /**
+         * Accepts: number | {or} | {min, max, eq}.
+         * Build it with {@link eu.tillor.sdk.Filter}.
+         */
+        public eu.tillor.sdk.Filter amountSubtotal;
+        /**
+         * Accepts: number | {or} | {min, max, eq}.
+         * Build it with {@link eu.tillor.sdk.Filter}.
+         */
+        public eu.tillor.sdk.Filter amountTax;
+        /**
+         * Accepts: number | {or} | {min, max, eq}.
+         * Build it with {@link eu.tillor.sdk.Filter}.
+         */
+        public eu.tillor.sdk.Filter amountTotal;
+        /**
+         * Accepts: number | {or} | {min, max, eq}.
+         * Build it with {@link eu.tillor.sdk.Filter}.
+         */
+        public eu.tillor.sdk.Filter displaySequence;
+        /**
+         * Accepts: {from, to} | null.
+         * Build it with {@link eu.tillor.sdk.Filter}.
+         */
+        public eu.tillor.sdk.Filter createdAt;
+        /**
+         * Accepts: {from, to} | null.
+         * Build it with {@link eu.tillor.sdk.Filter}.
+         */
+        public eu.tillor.sdk.Filter updatedAt;
+        /**
+         * Accepts: string | string[] | {in, contains, startsWith, endsWith, mode}.
+         * Build it with {@link eu.tillor.sdk.Filter}.
+         */
+        public eu.tillor.sdk.Filter description;
+        /**
+         * Accepts: string | string[] | {in, contains, startsWith, endsWith, mode}.
+         * Build it with {@link eu.tillor.sdk.Filter}.
+         */
+        public eu.tillor.sdk.Filter invoiceId;
+        /**
+         * Accepts: string | string[] | {in, contains, startsWith, endsWith, mode}.
+         * Build it with {@link eu.tillor.sdk.Filter}.
+         */
+        public eu.tillor.sdk.Filter quoteLineKey;
+        /**
+         * Accepts: boolean.
+         */
+        public Boolean hasActions;
+        /**
+         * Accepts: boolean.
+         */
+        public Boolean hasNoActions;
+        /**
+         * Accepts: boolean.
+         */
+        public Boolean hasChildLines;
+        /**
+         * Accepts: boolean.
+         */
+        public Boolean hasNoChildLines;
+        /**
+         * Accepts: string | string[] | {in, contains, startsWith, endsWith, mode}.
+         * Build it with {@link eu.tillor.sdk.Filter}.
+         */
+        public eu.tillor.sdk.Filter actionId;
+        /**
+         * Accepts: string | string[] | {in, contains, startsWith, endsWith, mode}.
+         * Build it with {@link eu.tillor.sdk.Filter}.
+         */
+        public eu.tillor.sdk.Filter childLineId;
+        /**
+         * Accepts: boolean.
+         */
+        public Boolean hasProduct;
+        /**
+         * Accepts: boolean.
+         */
+        public Boolean hasNoProduct;
+        /**
+         * Accepts: boolean.
+         */
+        public Boolean hasReservation;
+        /**
+         * Accepts: boolean.
+         */
+        public Boolean hasNoReservation;
+        /**
+         * Accepts: string.
+         */
+        public String search;
+
+        /** Values the API accepts for {@code sortBy}. */
+        public enum SortBy implements com.microsoft.kiota.serialization.ValuedEnum {
+            Id("id"),
+            Description("description"),
+            Style("style"),
+            Quantity("quantity"),
+            TaxPercentage("taxPercentage"),
+            TaxRegime("taxRegime"),
+            Ledger("ledger"),
+            AmountPerUnit("amountPerUnit"),
+            AmountPerUnitWithTax("amountPerUnitWithTax"),
+            AmountSubtotal("amountSubtotal"),
+            AmountTax("amountTax"),
+            AmountTotal("amountTotal"),
+            DisplaySequence("displaySequence"),
+            CreatedAt("createdAt"),
+            UpdatedAt("updatedAt"),
+            InvoiceId("invoiceId"),
+            ProductId("productId"),
+            ParentItemId("parentItemId"),
+            ReservationId("reservationId"),
+            QuoteLineKey("quoteLineKey");
+
+            private final String value;
+
+            SortBy(String value) {
+                this.value = value;
+            }
+
+            @Override
+            public String getValue() {
+                return value;
+            }
+        }
+
+        /** Values the API accepts for {@code sortDir}. */
+        public enum SortDir implements com.microsoft.kiota.serialization.ValuedEnum {
+            Asc("asc"),
+            Desc("desc");
+
+            private final String value;
+
+            SortDir(String value) {
+                this.value = value;
+            }
+
+            @Override
+            public String getValue() {
+                return value;
+            }
+        }
+
+        /** Values the API accepts for {@code include}. */
+        public enum Include implements com.microsoft.kiota.serialization.ValuedEnum {
+            Invoice("invoice"),
+            Product("product"),
+            Actions("actions"),
+            ParentLine("parentLine"),
+            ChildLines("childLines"),
+            Reservation("reservation");
+
+            private final String value;
+
+            Include(String value) {
+                this.value = value;
+            }
+
+            @Override
+            public String getValue() {
+                return value;
+            }
+        }
+
+        /** Values the API accepts for {@code style}. */
+        public enum Style implements com.microsoft.kiota.serialization.ValuedEnum {
+            DEFAULT("DEFAULT"),
+            INFO("INFO");
+
+            private final String value;
+
+            Style(String value) {
+                this.value = value;
+            }
+
+            @Override
+            public String getValue() {
+                return value;
+            }
+        }
+
+        /** Values the API accepts for {@code taxRegime}. */
+        public enum TaxRegime implements com.microsoft.kiota.serialization.ValuedEnum {
+            STANDARD("STANDARD"),
+            EU_REVERSE_CHARGE("EU_REVERSE_CHARGE"),
+            CO_CONTRACTOR("CO_CONTRACTOR"),
+            INTRA_COMMUNITY_SUPPLY("INTRA_COMMUNITY_SUPPLY"),
+            EXPORT("EXPORT"),
+            EXEMPT("EXEMPT");
+
+            private final String value;
+
+            TaxRegime(String value) {
+                this.value = value;
+            }
+
+            @Override
+            public String getValue() {
+                return value;
+            }
+        }
+
+        @Override
+        public java.util.LinkedHashMap<String, Object> toQueryMap() {
+            java.util.LinkedHashMap<String, Object> query = new java.util.LinkedHashMap<>();
+            query.put("page", page);
+            query.put("limit", limit);
+            query.put("sortBy", sortBy);
+            query.put("sortDir", sortDir);
+            query.put("include", include);
+            query.put("productId", productId);
+            query.put("parentItemId", parentItemId);
+            query.put("reservationId", reservationId);
+            query.put("style", style);
+            query.put("taxRegime", taxRegime);
+            query.put("quantity", quantity);
+            query.put("taxPercentage", taxPercentage);
+            query.put("ledger", ledger);
+            query.put("amountPerUnit", amountPerUnit);
+            query.put("amountPerUnitWithTax", amountPerUnitWithTax);
+            query.put("amountSubtotal", amountSubtotal);
+            query.put("amountTax", amountTax);
+            query.put("amountTotal", amountTotal);
+            query.put("displaySequence", displaySequence);
+            query.put("createdAt", createdAt);
+            query.put("updatedAt", updatedAt);
+            query.put("description", description);
+            query.put("invoiceId", invoiceId);
+            query.put("quoteLineKey", quoteLineKey);
+            query.put("hasActions", hasActions);
+            query.put("hasNoActions", hasNoActions);
+            query.put("hasChildLines", hasChildLines);
+            query.put("hasNoChildLines", hasNoChildLines);
+            query.put("actionId", actionId);
+            query.put("childLineId", childLineId);
+            query.put("hasProduct", hasProduct);
+            query.put("hasNoProduct", hasNoProduct);
+            query.put("hasReservation", hasReservation);
+            query.put("hasNoReservation", hasNoReservation);
+            query.put("search", search);
+            return query;
+        }
     }
 
     /**
@@ -28,7 +339,16 @@ public final class InvoiceItemsResource {
      *
      * Lists invoice line items with pagination, sorting, and filters. Optional `search` matches line description, invoice display id, product name, and numeric quantity or amounts. Default sort follows display sequence.
      */
-    public eu.tillor.sdk.Page<eu.tillor.sdk.generated.models.InvoiceItemWithRelations> page(Consumer<eu.tillor.sdk.generated.orgs.item.invoiceitems.InvoiceItemsRequestBuilder.GetQueryParameters> options) {
+    public eu.tillor.sdk.Page<eu.tillor.sdk.generated.models.InvoiceItemWithRelations> page(Consumer<ListQuery> options, RequestOptions request) {
+        return ctx.page(Ops.O274, new String[] {}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.invoiceitems.InvoiceItemsRequestBuilder(p, a), (b, c) -> b.get(rc -> c.accept(rc)), r -> r.getItems(), r -> r.getMeta(), ClientContext.query(new ListQuery(), options), request);
+    }
+
+    /**
+     * List Invoice Items
+     *
+     * Lists invoice line items with pagination, sorting, and filters. Optional `search` matches line description, invoice display id, product name, and numeric quantity or amounts. Default sort follows display sequence.
+     */
+    public eu.tillor.sdk.Page<eu.tillor.sdk.generated.models.InvoiceItemWithRelations> page(Consumer<ListQuery> options) {
         return page(options, null);
     }
 
@@ -46,8 +366,8 @@ public final class InvoiceItemsResource {
      *
      * Lists invoice line items with pagination, sorting, and filters. Optional `search` matches line description, invoice display id, product name, and numeric quantity or amounts. Default sort follows display sequence.
      */
-    public eu.tillor.sdk.PageIterable<eu.tillor.sdk.generated.models.InvoiceItemWithRelations> iterate(Consumer<eu.tillor.sdk.generated.orgs.item.invoiceitems.InvoiceItemsRequestBuilder.GetQueryParameters> options, RequestOptions request) {
-        return ctx.iterate(Ops.O274, new String[] {}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.invoiceitems.InvoiceItemsRequestBuilder(p, a), (b, c, page) -> b.get(rc -> { c.accept(rc); if (options != null) options.accept(rc.queryParameters); if (page != null) rc.queryParameters.page = page; }), r -> r.getItems(), r -> r.getMeta(), request);
+    public eu.tillor.sdk.PageIterable<eu.tillor.sdk.generated.models.InvoiceItemWithRelations> iterate(Consumer<ListQuery> options, RequestOptions request) {
+        return ctx.iterate(Ops.O274, new String[] {}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.invoiceitems.InvoiceItemsRequestBuilder(p, a), (b, c) -> b.get(rc -> c.accept(rc)), r -> r.getItems(), r -> r.getMeta(), ClientContext.query(new ListQuery(), options), request);
     }
 
     /**
@@ -55,7 +375,7 @@ public final class InvoiceItemsResource {
      *
      * Lists invoice line items with pagination, sorting, and filters. Optional `search` matches line description, invoice display id, product name, and numeric quantity or amounts. Default sort follows display sequence.
      */
-    public eu.tillor.sdk.PageIterable<eu.tillor.sdk.generated.models.InvoiceItemWithRelations> iterate(Consumer<eu.tillor.sdk.generated.orgs.item.invoiceitems.InvoiceItemsRequestBuilder.GetQueryParameters> options) {
+    public eu.tillor.sdk.PageIterable<eu.tillor.sdk.generated.models.InvoiceItemWithRelations> iterate(Consumer<ListQuery> options) {
         return iterate(options, null);
     }
 
@@ -68,13 +388,41 @@ public final class InvoiceItemsResource {
         return iterate(null, null);
     }
 
-    /**
-     * Get Invoice Item
-     *
-     * Returns a single invoice line item by ID. Optional includes: invoice, product.
-     */
-    public eu.tillor.sdk.generated.models.InvoiceItemWithRelations get(String id, Consumer<eu.tillor.sdk.generated.orgs.item.invoiceitems.item.InvoiceItemsItemRequestBuilder.GetQueryParameters> options, RequestOptions request) {
-        return ctx.send(Ops.O275, new String[] {id}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.invoiceitems.item.InvoiceItemsItemRequestBuilder(p, a), (b, c, page) -> b.get(rc -> { c.accept(rc); if (options != null) options.accept(rc.queryParameters); }), request);
+    /** Query parameters of {@code invoiceItems.get}. Unset fields are not sent. */
+    public static final class GetQuery implements eu.tillor.sdk.internal.TillorQuery {
+        /**
+         * Accepts: ("invoice" | "product" | "actions" | "parentLine" | "childLines" | "reservation")[].
+         * The values are in {@link Include}.
+         */
+        public java.util.List<Include> include;
+
+        /** Values the API accepts for {@code include}. */
+        public enum Include implements com.microsoft.kiota.serialization.ValuedEnum {
+            Invoice("invoice"),
+            Product("product"),
+            Actions("actions"),
+            ParentLine("parentLine"),
+            ChildLines("childLines"),
+            Reservation("reservation");
+
+            private final String value;
+
+            Include(String value) {
+                this.value = value;
+            }
+
+            @Override
+            public String getValue() {
+                return value;
+            }
+        }
+
+        @Override
+        public java.util.LinkedHashMap<String, Object> toQueryMap() {
+            java.util.LinkedHashMap<String, Object> query = new java.util.LinkedHashMap<>();
+            query.put("include", include);
+            return query;
+        }
     }
 
     /**
@@ -82,7 +430,16 @@ public final class InvoiceItemsResource {
      *
      * Returns a single invoice line item by ID. Optional includes: invoice, product.
      */
-    public eu.tillor.sdk.generated.models.InvoiceItemWithRelations get(String id, Consumer<eu.tillor.sdk.generated.orgs.item.invoiceitems.item.InvoiceItemsItemRequestBuilder.GetQueryParameters> options) {
+    public eu.tillor.sdk.generated.models.InvoiceItemWithRelations get(String id, Consumer<GetQuery> options, RequestOptions request) {
+        return ctx.send(Ops.O275, new String[] {id}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.invoiceitems.item.InvoiceItemsItemRequestBuilder(p, a), (b, c) -> b.get(rc -> c.accept(rc)), ClientContext.query(new GetQuery(), options), request);
+    }
+
+    /**
+     * Get Invoice Item
+     *
+     * Returns a single invoice line item by ID. Optional includes: invoice, product.
+     */
+    public eu.tillor.sdk.generated.models.InvoiceItemWithRelations get(String id, Consumer<GetQuery> options) {
         return get(id, options, null);
     }
 

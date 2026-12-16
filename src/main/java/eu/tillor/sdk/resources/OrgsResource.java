@@ -19,8 +19,8 @@ public final class OrgsResource {
      *
      * Returns the organizations the user is a member of (every organization for a super admin). Same result as `GET /organizations`.
      */
-    public com.microsoft.kiota.serialization.UntypedNode list(RequestOptions request) {
-        return ctx.send(Ops.O2, new String[] {}, (a, p) -> new eu.tillor.sdk.generated.orgs.OrgsRequestBuilder(p, a), (b, c, page) -> b.get(rc -> c.accept(rc)), request);
+    public Object list(RequestOptions request) {
+        return ctx.send(Ops.O2, new String[] {}, (a, p) -> new eu.tillor.sdk.generated.orgs.OrgsRequestBuilder(p, a), (b, c) -> eu.tillor.sdk.internal.Json.toNative(b.get(rc -> c.accept(rc))), null, request);
     }
 
     /**
@@ -28,7 +28,7 @@ public final class OrgsResource {
      *
      * Returns the organizations the user is a member of (every organization for a super admin). Same result as `GET /organizations`.
      */
-    public com.microsoft.kiota.serialization.UntypedNode list() {
+    public Object list() {
         return list(null);
     }
 }

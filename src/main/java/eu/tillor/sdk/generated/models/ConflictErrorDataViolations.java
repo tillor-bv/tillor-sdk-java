@@ -59,7 +59,7 @@ public class ConflictErrorDataViolations implements AdditionalDataHolder, Parsab
      */
     @jakarta.annotation.Nonnull
     public Map<String, Object> getAdditionalData() {
-        return this.additionalData;
+        return eu.tillor.sdk.internal.Json.nativeValues(this.additionalData);
     }
     /**
      * Gets the balance property value. The balance property
@@ -136,7 +136,7 @@ public class ConflictErrorDataViolations implements AdditionalDataHolder, Parsab
         writer.writeCollectionOfPrimitiveValues("ledgers", this.getLedgers());
         writer.writeCollectionOfPrimitiveValues("productNames", this.getProductNames());
         writer.writeDoubleValue("projected", this.getProjected());
-        writer.writeAdditionalData(this.getAdditionalData());
+        writer.writeAdditionalData(eu.tillor.sdk.internal.Json.nodeValues(this.getAdditionalData()));
     }
     /**
      * Sets the AdditionalData property value. Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.

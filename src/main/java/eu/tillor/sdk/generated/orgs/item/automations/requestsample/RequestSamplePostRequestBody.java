@@ -43,7 +43,7 @@ public class RequestSamplePostRequestBody implements AdditionalDataHolder, Parsa
      */
     @jakarta.annotation.Nonnull
     public Map<String, Object> getAdditionalData() {
-        return this.additionalData;
+        return eu.tillor.sdk.internal.Json.nativeValues(this.additionalData);
     }
     /**
      * Gets the config property value. The config property
@@ -80,7 +80,7 @@ public class RequestSamplePostRequestBody implements AdditionalDataHolder, Parsa
         Objects.requireNonNull(writer);
         writer.writeObjectValue("config", this.getConfig());
         writer.writeObjectValue("context", this.getContext());
-        writer.writeAdditionalData(this.getAdditionalData());
+        writer.writeAdditionalData(eu.tillor.sdk.internal.Json.nodeValues(this.getAdditionalData()));
     }
     /**
      * Sets the AdditionalData property value. Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.

@@ -20,7 +20,7 @@ public final class MeterAssignResource {
      * Assigns a meter to a terrain.
      */
     public eu.tillor.sdk.generated.models.Meter assign(String meterId, String terrainId, RequestOptions request) {
-        return ctx.send(Ops.O306, new String[] {meterId, terrainId}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.meters.item.assign.item.WithTerrainItemRequestBuilder(p, a), (b, c, page) -> b.put(rc -> c.accept(rc)), request);
+        return ctx.send(Ops.O306, new String[] {meterId, terrainId}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.meters.item.assign.item.WithTerrainItemRequestBuilder(p, a), (b, c) -> b.put(rc -> c.accept(rc)), null, request);
     }
 
     /**

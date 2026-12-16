@@ -21,7 +21,7 @@ public class DefinitionsPostRequestBodyDefinitionMember11Config implements Addit
     /**
      * The fields property
      */
-    private UntypedNode fields;
+    private Object fields;
     /**
      * The maxItems property
      */
@@ -52,7 +52,7 @@ public class DefinitionsPostRequestBodyDefinitionMember11Config implements Addit
      */
     @jakarta.annotation.Nonnull
     public Map<String, Object> getAdditionalData() {
-        return this.additionalData;
+        return eu.tillor.sdk.internal.Json.nativeValues(this.additionalData);
     }
     /**
      * Gets the errorMessage property value. The errorMessage property
@@ -70,17 +70,17 @@ public class DefinitionsPostRequestBodyDefinitionMember11Config implements Addit
     public Map<String, java.util.function.Consumer<ParseNode>> getFieldDeserializers() {
         final HashMap<String, java.util.function.Consumer<ParseNode>> deserializerMap = new HashMap<String, java.util.function.Consumer<ParseNode>>(4);
         deserializerMap.put("errorMessage", (n) -> { this.setErrorMessage(n.getStringValue()); });
-        deserializerMap.put("fields", (n) -> { this.setFields(n.getObjectValue(UntypedNode::createFromDiscriminatorValue)); });
+        deserializerMap.put("fields", (n) -> { this.setFields(eu.tillor.sdk.internal.Json.toNative(n.getObjectValue(UntypedNode::createFromDiscriminatorValue))); });
         deserializerMap.put("maxItems", (n) -> { this.setMaxItems(n.getIntegerValue()); });
         deserializerMap.put("minItems", (n) -> { this.setMinItems(n.getIntegerValue()); });
         return deserializerMap;
     }
     /**
      * Gets the fields property value. The fields property
-     * @return a {@link UntypedNode}
+     * @return a {@link Object}: a Map, List, String, Number, Boolean or null
      */
     @jakarta.annotation.Nullable
-    public UntypedNode getFields() {
+    public Object getFields() {
         return this.fields;
     }
     /**
@@ -106,10 +106,10 @@ public class DefinitionsPostRequestBodyDefinitionMember11Config implements Addit
     public void serialize(@jakarta.annotation.Nonnull final SerializationWriter writer) {
         Objects.requireNonNull(writer);
         writer.writeStringValue("errorMessage", this.getErrorMessage());
-        writer.writeObjectValue("fields", this.getFields());
+        writer.writeObjectValue("fields", eu.tillor.sdk.internal.Json.toNode(this.getFields()));
         writer.writeIntegerValue("maxItems", this.getMaxItems());
         writer.writeIntegerValue("minItems", this.getMinItems());
-        writer.writeAdditionalData(this.getAdditionalData());
+        writer.writeAdditionalData(eu.tillor.sdk.internal.Json.nodeValues(this.getAdditionalData()));
     }
     /**
      * Sets the AdditionalData property value. Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.
@@ -129,7 +129,7 @@ public class DefinitionsPostRequestBodyDefinitionMember11Config implements Addit
      * Sets the fields property value. The fields property
      * @param value Value to set for the fields property.
      */
-    public void setFields(@jakarta.annotation.Nullable final UntypedNode value) {
+    public void setFields(@jakarta.annotation.Nullable final Object value) {
         this.fields = value;
     }
     /**

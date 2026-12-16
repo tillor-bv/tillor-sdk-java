@@ -14,13 +14,328 @@ public final class AttachmentsResource {
         this.ctx = ctx;
     }
 
-    /**
-     * List attachments
-     *
-     * Lists the attachments the caller may read, with filtering, sorting, and pagination: inbox attachments need `inbox:read`, task attachments `tasks:read` and a visible task, comment attachments `comments:read`, meter reading pictures `meters:read`, event log attachments read access to the entry; an upload not linked to anything yet only its uploader.
-     */
-    public eu.tillor.sdk.Page<eu.tillor.sdk.generated.models.AttachmentWithRelations> page(Consumer<eu.tillor.sdk.generated.orgs.item.attachments.AttachmentsRequestBuilder.GetQueryParameters> options, RequestOptions request) {
-        return ctx.page(Ops.O568, new String[] {}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.attachments.AttachmentsRequestBuilder(p, a), (b, c, page) -> b.get(rc -> { c.accept(rc); if (options != null) options.accept(rc.queryParameters); if (page != null) rc.queryParameters.page = page; }), r -> r.getItems(), r -> r.getMeta(), request);
+    /** Query parameters of {@code attachments.list}. Unset fields are not sent. */
+    public static final class ListQuery implements eu.tillor.sdk.internal.TillorQuery {
+        /**
+         * Accepts: integer.
+         */
+        public Integer page;
+        /**
+         * Accepts: integer.
+         */
+        public Integer limit;
+        /**
+         * Accepts: "id" | "size" | "mimeType" | "storageType" | "s3Folder" | "s3Key" | "previewS3Key" | "commentId" | "taskId" | "inboxMessageId" | "eventLogId" | "meterReadingId" | "tillieKnowledgeSourceId" | "customFieldEntity" | "customFieldPath" | "createdById" | "createdAt" | "updatedAt".
+         * The values are in {@link SortBy}.
+         */
+        public SortBy sortBy;
+        /**
+         * Accepts: "asc" | "desc".
+         * The values are in {@link SortDir}.
+         */
+        public SortDir sortDir;
+        /**
+         * Accepts: ("comment" | "task" | "inboxMessage" | "eventLog" | "meterReading" | "tillieKnowledgeSource" | "createdBy")[].
+         * The values are in {@link Include}.
+         */
+        public java.util.List<Include> include;
+        /**
+         * Accepts: string | string[] | null.
+         * Build it with {@link eu.tillor.sdk.Filter}.
+         */
+        public eu.tillor.sdk.Filter commentId;
+        /**
+         * Accepts: string | string[] | null.
+         * Build it with {@link eu.tillor.sdk.Filter}.
+         */
+        public eu.tillor.sdk.Filter taskId;
+        /**
+         * Accepts: string | string[] | null.
+         * Build it with {@link eu.tillor.sdk.Filter}.
+         */
+        public eu.tillor.sdk.Filter inboxMessageId;
+        /**
+         * Accepts: string | string[] | null.
+         * Build it with {@link eu.tillor.sdk.Filter}.
+         */
+        public eu.tillor.sdk.Filter eventLogId;
+        /**
+         * Accepts: string | string[] | null.
+         * Build it with {@link eu.tillor.sdk.Filter}.
+         */
+        public eu.tillor.sdk.Filter meterReadingId;
+        /**
+         * Accepts: string | string[] | null.
+         * Build it with {@link eu.tillor.sdk.Filter}.
+         */
+        public eu.tillor.sdk.Filter tillieKnowledgeSourceId;
+        /**
+         * Accepts: string | string[] | null.
+         * Build it with {@link eu.tillor.sdk.Filter}.
+         */
+        public eu.tillor.sdk.Filter createdById;
+        /**
+         * Accepts: "S3" | "DIRECT" | "LINK" | ("S3" | "DIRECT" | "LINK")[] | {in, notIn}.
+         * Build it with {@link eu.tillor.sdk.Filter}; the values are in {@link StorageType}.
+         */
+        public eu.tillor.sdk.Filter storageType;
+        /**
+         * Accepts: "CUSTOMER" | "TERRAIN" | "OCCUPATION" | "METER" | "TASK" | "PRODUCT" | "DOCUMENT" | "RESERVATION" | "ACCESS_METHOD" | ("CUSTOMER" | "TERRAIN" | "OCCUPATION" | "METER" | "TASK" | "PRODUCT" | "DOCUMENT" | "RESERVATION" | "ACCESS_METHOD")[] | {in, notIn}.
+         * Build it with {@link eu.tillor.sdk.Filter}; the values are in {@link CustomFieldEntity}.
+         */
+        public eu.tillor.sdk.Filter customFieldEntity;
+        /**
+         * Accepts: number | {or} | {min, max, eq}.
+         * Build it with {@link eu.tillor.sdk.Filter}.
+         */
+        public eu.tillor.sdk.Filter size;
+        /**
+         * Accepts: {from, to} | null.
+         * Build it with {@link eu.tillor.sdk.Filter}.
+         */
+        public eu.tillor.sdk.Filter createdAt;
+        /**
+         * Accepts: {from, to} | null.
+         * Build it with {@link eu.tillor.sdk.Filter}.
+         */
+        public eu.tillor.sdk.Filter updatedAt;
+        /**
+         * Accepts: string | string[] | {in, contains, startsWith, endsWith, mode}.
+         * Build it with {@link eu.tillor.sdk.Filter}.
+         */
+        public eu.tillor.sdk.Filter mimeType;
+        /**
+         * Accepts: string | string[] | {in, contains, startsWith, endsWith, mode}.
+         * Build it with {@link eu.tillor.sdk.Filter}.
+         */
+        public eu.tillor.sdk.Filter s3Folder;
+        /**
+         * Accepts: string | string[] | {in, contains, startsWith, endsWith, mode}.
+         * Build it with {@link eu.tillor.sdk.Filter}.
+         */
+        public eu.tillor.sdk.Filter s3Key;
+        /**
+         * Accepts: string | string[] | {in, contains, startsWith, endsWith, mode}.
+         * Build it with {@link eu.tillor.sdk.Filter}.
+         */
+        public eu.tillor.sdk.Filter previewS3Key;
+        /**
+         * Accepts: string | string[] | {in, contains, startsWith, endsWith, mode}.
+         * Build it with {@link eu.tillor.sdk.Filter}.
+         */
+        public eu.tillor.sdk.Filter customFieldPath;
+        /**
+         * Accepts: boolean.
+         */
+        public Boolean hasComment;
+        /**
+         * Accepts: boolean.
+         */
+        public Boolean hasNoComment;
+        /**
+         * Accepts: boolean.
+         */
+        public Boolean hasTask;
+        /**
+         * Accepts: boolean.
+         */
+        public Boolean hasNoTask;
+        /**
+         * Accepts: boolean.
+         */
+        public Boolean hasInboxMessage;
+        /**
+         * Accepts: boolean.
+         */
+        public Boolean hasNoInboxMessage;
+        /**
+         * Accepts: boolean.
+         */
+        public Boolean hasEventLog;
+        /**
+         * Accepts: boolean.
+         */
+        public Boolean hasNoEventLog;
+        /**
+         * Accepts: boolean.
+         */
+        public Boolean hasMeterReading;
+        /**
+         * Accepts: boolean.
+         */
+        public Boolean hasNoMeterReading;
+        /**
+         * Accepts: boolean.
+         */
+        public Boolean hasTillieKnowledgeSource;
+        /**
+         * Accepts: boolean.
+         */
+        public Boolean hasNoTillieKnowledgeSource;
+        /**
+         * Accepts: boolean.
+         */
+        public Boolean hasCreatedBy;
+        /**
+         * Accepts: boolean.
+         */
+        public Boolean hasNoCreatedBy;
+
+        /** Values the API accepts for {@code sortBy}. */
+        public enum SortBy implements com.microsoft.kiota.serialization.ValuedEnum {
+            Id("id"),
+            Size("size"),
+            MimeType("mimeType"),
+            StorageType("storageType"),
+            S3Folder("s3Folder"),
+            S3Key("s3Key"),
+            PreviewS3Key("previewS3Key"),
+            CommentId("commentId"),
+            TaskId("taskId"),
+            InboxMessageId("inboxMessageId"),
+            EventLogId("eventLogId"),
+            MeterReadingId("meterReadingId"),
+            TillieKnowledgeSourceId("tillieKnowledgeSourceId"),
+            CustomFieldEntity("customFieldEntity"),
+            CustomFieldPath("customFieldPath"),
+            CreatedById("createdById"),
+            CreatedAt("createdAt"),
+            UpdatedAt("updatedAt");
+
+            private final String value;
+
+            SortBy(String value) {
+                this.value = value;
+            }
+
+            @Override
+            public String getValue() {
+                return value;
+            }
+        }
+
+        /** Values the API accepts for {@code sortDir}. */
+        public enum SortDir implements com.microsoft.kiota.serialization.ValuedEnum {
+            Asc("asc"),
+            Desc("desc");
+
+            private final String value;
+
+            SortDir(String value) {
+                this.value = value;
+            }
+
+            @Override
+            public String getValue() {
+                return value;
+            }
+        }
+
+        /** Values the API accepts for {@code include}. */
+        public enum Include implements com.microsoft.kiota.serialization.ValuedEnum {
+            Comment("comment"),
+            Task("task"),
+            InboxMessage("inboxMessage"),
+            EventLog("eventLog"),
+            MeterReading("meterReading"),
+            TillieKnowledgeSource("tillieKnowledgeSource"),
+            CreatedBy("createdBy");
+
+            private final String value;
+
+            Include(String value) {
+                this.value = value;
+            }
+
+            @Override
+            public String getValue() {
+                return value;
+            }
+        }
+
+        /** Values the API accepts for {@code storageType}. */
+        public enum StorageType implements com.microsoft.kiota.serialization.ValuedEnum {
+            S3("S3"),
+            DIRECT("DIRECT"),
+            LINK("LINK");
+
+            private final String value;
+
+            StorageType(String value) {
+                this.value = value;
+            }
+
+            @Override
+            public String getValue() {
+                return value;
+            }
+        }
+
+        /** Values the API accepts for {@code customFieldEntity}. */
+        public enum CustomFieldEntity implements com.microsoft.kiota.serialization.ValuedEnum {
+            CUSTOMER("CUSTOMER"),
+            TERRAIN("TERRAIN"),
+            OCCUPATION("OCCUPATION"),
+            METER("METER"),
+            TASK("TASK"),
+            PRODUCT("PRODUCT"),
+            DOCUMENT("DOCUMENT"),
+            RESERVATION("RESERVATION"),
+            ACCESS_METHOD("ACCESS_METHOD");
+
+            private final String value;
+
+            CustomFieldEntity(String value) {
+                this.value = value;
+            }
+
+            @Override
+            public String getValue() {
+                return value;
+            }
+        }
+
+        @Override
+        public java.util.LinkedHashMap<String, Object> toQueryMap() {
+            java.util.LinkedHashMap<String, Object> query = new java.util.LinkedHashMap<>();
+            query.put("page", page);
+            query.put("limit", limit);
+            query.put("sortBy", sortBy);
+            query.put("sortDir", sortDir);
+            query.put("include", include);
+            query.put("commentId", commentId);
+            query.put("taskId", taskId);
+            query.put("inboxMessageId", inboxMessageId);
+            query.put("eventLogId", eventLogId);
+            query.put("meterReadingId", meterReadingId);
+            query.put("tillieKnowledgeSourceId", tillieKnowledgeSourceId);
+            query.put("createdById", createdById);
+            query.put("storageType", storageType);
+            query.put("customFieldEntity", customFieldEntity);
+            query.put("size", size);
+            query.put("createdAt", createdAt);
+            query.put("updatedAt", updatedAt);
+            query.put("mimeType", mimeType);
+            query.put("s3Folder", s3Folder);
+            query.put("s3Key", s3Key);
+            query.put("previewS3Key", previewS3Key);
+            query.put("customFieldPath", customFieldPath);
+            query.put("hasComment", hasComment);
+            query.put("hasNoComment", hasNoComment);
+            query.put("hasTask", hasTask);
+            query.put("hasNoTask", hasNoTask);
+            query.put("hasInboxMessage", hasInboxMessage);
+            query.put("hasNoInboxMessage", hasNoInboxMessage);
+            query.put("hasEventLog", hasEventLog);
+            query.put("hasNoEventLog", hasNoEventLog);
+            query.put("hasMeterReading", hasMeterReading);
+            query.put("hasNoMeterReading", hasNoMeterReading);
+            query.put("hasTillieKnowledgeSource", hasTillieKnowledgeSource);
+            query.put("hasNoTillieKnowledgeSource", hasNoTillieKnowledgeSource);
+            query.put("hasCreatedBy", hasCreatedBy);
+            query.put("hasNoCreatedBy", hasNoCreatedBy);
+            return query;
+        }
     }
 
     /**
@@ -28,7 +343,16 @@ public final class AttachmentsResource {
      *
      * Lists the attachments the caller may read, with filtering, sorting, and pagination: inbox attachments need `inbox:read`, task attachments `tasks:read` and a visible task, comment attachments `comments:read`, meter reading pictures `meters:read`, event log attachments read access to the entry; an upload not linked to anything yet only its uploader.
      */
-    public eu.tillor.sdk.Page<eu.tillor.sdk.generated.models.AttachmentWithRelations> page(Consumer<eu.tillor.sdk.generated.orgs.item.attachments.AttachmentsRequestBuilder.GetQueryParameters> options) {
+    public eu.tillor.sdk.Page<eu.tillor.sdk.generated.models.AttachmentWithRelations> page(Consumer<ListQuery> options, RequestOptions request) {
+        return ctx.page(Ops.O568, new String[] {}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.attachments.AttachmentsRequestBuilder(p, a), (b, c) -> b.get(rc -> c.accept(rc)), r -> r.getItems(), r -> r.getMeta(), ClientContext.query(new ListQuery(), options), request);
+    }
+
+    /**
+     * List attachments
+     *
+     * Lists the attachments the caller may read, with filtering, sorting, and pagination: inbox attachments need `inbox:read`, task attachments `tasks:read` and a visible task, comment attachments `comments:read`, meter reading pictures `meters:read`, event log attachments read access to the entry; an upload not linked to anything yet only its uploader.
+     */
+    public eu.tillor.sdk.Page<eu.tillor.sdk.generated.models.AttachmentWithRelations> page(Consumer<ListQuery> options) {
         return page(options, null);
     }
 
@@ -46,8 +370,8 @@ public final class AttachmentsResource {
      *
      * Lists the attachments the caller may read, with filtering, sorting, and pagination: inbox attachments need `inbox:read`, task attachments `tasks:read` and a visible task, comment attachments `comments:read`, meter reading pictures `meters:read`, event log attachments read access to the entry; an upload not linked to anything yet only its uploader.
      */
-    public eu.tillor.sdk.PageIterable<eu.tillor.sdk.generated.models.AttachmentWithRelations> iterate(Consumer<eu.tillor.sdk.generated.orgs.item.attachments.AttachmentsRequestBuilder.GetQueryParameters> options, RequestOptions request) {
-        return ctx.iterate(Ops.O568, new String[] {}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.attachments.AttachmentsRequestBuilder(p, a), (b, c, page) -> b.get(rc -> { c.accept(rc); if (options != null) options.accept(rc.queryParameters); if (page != null) rc.queryParameters.page = page; }), r -> r.getItems(), r -> r.getMeta(), request);
+    public eu.tillor.sdk.PageIterable<eu.tillor.sdk.generated.models.AttachmentWithRelations> iterate(Consumer<ListQuery> options, RequestOptions request) {
+        return ctx.iterate(Ops.O568, new String[] {}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.attachments.AttachmentsRequestBuilder(p, a), (b, c) -> b.get(rc -> c.accept(rc)), r -> r.getItems(), r -> r.getMeta(), ClientContext.query(new ListQuery(), options), request);
     }
 
     /**
@@ -55,7 +379,7 @@ public final class AttachmentsResource {
      *
      * Lists the attachments the caller may read, with filtering, sorting, and pagination: inbox attachments need `inbox:read`, task attachments `tasks:read` and a visible task, comment attachments `comments:read`, meter reading pictures `meters:read`, event log attachments read access to the entry; an upload not linked to anything yet only its uploader.
      */
-    public eu.tillor.sdk.PageIterable<eu.tillor.sdk.generated.models.AttachmentWithRelations> iterate(Consumer<eu.tillor.sdk.generated.orgs.item.attachments.AttachmentsRequestBuilder.GetQueryParameters> options) {
+    public eu.tillor.sdk.PageIterable<eu.tillor.sdk.generated.models.AttachmentWithRelations> iterate(Consumer<ListQuery> options) {
         return iterate(options, null);
     }
 
@@ -68,13 +392,42 @@ public final class AttachmentsResource {
         return iterate(null, null);
     }
 
-    /**
-     * Get attachment
-     *
-     * Retrieves an attachment by its ID. Needs read access to what it belongs to, as for the list.
-     */
-    public eu.tillor.sdk.generated.models.AttachmentWithRelations get(String id, Consumer<eu.tillor.sdk.generated.orgs.item.attachments.item.AttachmentItemRequestBuilder.GetQueryParameters> options, RequestOptions request) {
-        return ctx.send(Ops.O569, new String[] {id}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.attachments.item.AttachmentItemRequestBuilder(p, a), (b, c, page) -> b.get(rc -> { c.accept(rc); if (options != null) options.accept(rc.queryParameters); }), request);
+    /** Query parameters of {@code attachments.get}. Unset fields are not sent. */
+    public static final class GetQuery implements eu.tillor.sdk.internal.TillorQuery {
+        /**
+         * Accepts: ("comment" | "task" | "inboxMessage" | "eventLog" | "meterReading" | "tillieKnowledgeSource" | "createdBy")[].
+         * The values are in {@link Include}.
+         */
+        public java.util.List<Include> include;
+
+        /** Values the API accepts for {@code include}. */
+        public enum Include implements com.microsoft.kiota.serialization.ValuedEnum {
+            Comment("comment"),
+            Task("task"),
+            InboxMessage("inboxMessage"),
+            EventLog("eventLog"),
+            MeterReading("meterReading"),
+            TillieKnowledgeSource("tillieKnowledgeSource"),
+            CreatedBy("createdBy");
+
+            private final String value;
+
+            Include(String value) {
+                this.value = value;
+            }
+
+            @Override
+            public String getValue() {
+                return value;
+            }
+        }
+
+        @Override
+        public java.util.LinkedHashMap<String, Object> toQueryMap() {
+            java.util.LinkedHashMap<String, Object> query = new java.util.LinkedHashMap<>();
+            query.put("include", include);
+            return query;
+        }
     }
 
     /**
@@ -82,7 +435,16 @@ public final class AttachmentsResource {
      *
      * Retrieves an attachment by its ID. Needs read access to what it belongs to, as for the list.
      */
-    public eu.tillor.sdk.generated.models.AttachmentWithRelations get(String id, Consumer<eu.tillor.sdk.generated.orgs.item.attachments.item.AttachmentItemRequestBuilder.GetQueryParameters> options) {
+    public eu.tillor.sdk.generated.models.AttachmentWithRelations get(String id, Consumer<GetQuery> options, RequestOptions request) {
+        return ctx.send(Ops.O569, new String[] {id}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.attachments.item.AttachmentItemRequestBuilder(p, a), (b, c) -> b.get(rc -> c.accept(rc)), ClientContext.query(new GetQuery(), options), request);
+    }
+
+    /**
+     * Get attachment
+     *
+     * Retrieves an attachment by its ID. Needs read access to what it belongs to, as for the list.
+     */
+    public eu.tillor.sdk.generated.models.AttachmentWithRelations get(String id, Consumer<GetQuery> options) {
         return get(id, options, null);
     }
 
@@ -101,7 +463,7 @@ public final class AttachmentsResource {
      * Deletes an attachment that is not yet linked to a sent inbox message. A task's attachment needs `tasks:write` and a visible task; any other one its uploader or a super admin.
      */
     public eu.tillor.sdk.generated.models.Attachment delete(String id, RequestOptions request) {
-        return ctx.send(Ops.O570, new String[] {id}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.attachments.item.AttachmentItemRequestBuilder(p, a), (b, c, page) -> b.delete(rc -> c.accept(rc)), request);
+        return ctx.send(Ops.O570, new String[] {id}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.attachments.item.AttachmentItemRequestBuilder(p, a), (b, c) -> b.delete(rc -> c.accept(rc)), null, request);
     }
 
     /**
@@ -119,7 +481,7 @@ public final class AttachmentsResource {
      * Renames an attachment that is not linked to a sent inbox message or event log. A task's attachment needs `tasks:write` and a visible task; any other one its uploader or a super admin.
      */
     public eu.tillor.sdk.generated.models.Attachment update(String id, eu.tillor.sdk.generated.orgs.item.attachments.item.AttachmentPatchRequestBody body, RequestOptions request) {
-        return ctx.send(Ops.O571, new String[] {id}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.attachments.item.AttachmentItemRequestBuilder(p, a), (b, c, page) -> b.patch(body, rc -> c.accept(rc)), request);
+        return ctx.send(Ops.O571, new String[] {id}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.attachments.item.AttachmentItemRequestBuilder(p, a), (b, c) -> b.patch(body, rc -> c.accept(rc)), null, request);
     }
 
     /**
@@ -137,7 +499,7 @@ public final class AttachmentsResource {
      * Uploads a file as an orphan attachment. Pass purpose so inbox uploads require `inbox:write`, task uploads `tasks:write` and a visible task, meter reading pictures `meters:write`. Types a browser could render as markup or script are stored as `application/octet-stream`. With purpose `customField` (plus customFieldEntity and customFieldPath) the file is for a FILE custom field: the field's write access, type and size limits apply; save the returned id as the field's value, an upload no record holds is deleted after a day. Blobs are always encrypted at rest (AES-256-GCM).
      */
     public eu.tillor.sdk.generated.orgs.item.attachments.upload.UploadPostResponse upload(java.util.Map<String, ?> body, RequestOptions request) {
-        return ctx.send(Ops.O572, new String[] {}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.attachments.upload.UploadRequestBuilder(p, a), (b, c, page) -> b.post(ClientContext.multipart(body), rc -> c.accept(rc)), request);
+        return ctx.send(Ops.O572, new String[] {}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.attachments.upload.UploadRequestBuilder(p, a), (b, c) -> b.post(ClientContext.multipart(body), rc -> c.accept(rc)), null, request);
     }
 
     /**
@@ -155,7 +517,7 @@ public final class AttachmentsResource {
      * Adds an https link (a SharePoint or OneDrive file, any web page) as an orphan attachment, to pass in a task's or comment's attachmentIds. Only the URL is stored: Tillor never fetches it, so download and preview refuse it and readers open `linkUrl`. Purpose `task` needs `tasks:write` and a visible task. Without a name, the file name in the URL or else its host is used.
      */
     public eu.tillor.sdk.generated.orgs.item.attachments.link.LinkPostResponse addLink(eu.tillor.sdk.generated.orgs.item.attachments.link.LinkPostRequestBody body, RequestOptions request) {
-        return ctx.send(Ops.O573, new String[] {}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.attachments.link.LinkRequestBuilder(p, a), (b, c, page) -> b.post(body, rc -> c.accept(rc)), request);
+        return ctx.send(Ops.O573, new String[] {}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.attachments.link.LinkRequestBuilder(p, a), (b, c) -> b.post(body, rc -> c.accept(rc)), null, request);
     }
 
     /**
@@ -173,7 +535,7 @@ public final class AttachmentsResource {
      * Downloads an attachment. PDFs, raster images and mp4/webm videos keep their type; every other file is sent as `application/octet-stream`.
      */
     public java.io.InputStream download(String attachmentId, RequestOptions request) {
-        return ctx.send(Ops.O574, new String[] {attachmentId}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.attachments.item.download.DownloadRequestBuilder(p, a), (b, c, page) -> b.get(rc -> c.accept(rc)), request);
+        return ctx.send(Ops.O574, new String[] {attachmentId}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.attachments.item.download.DownloadRequestBuilder(p, a), (b, c) -> b.get(rc -> c.accept(rc)), null, request);
     }
 
     /**
@@ -191,7 +553,7 @@ public final class AttachmentsResource {
      * Returns a signed preview URL for the attachment. Open in a browser to view PDFs/images inline.
      */
     public String preview(String attachmentId, RequestOptions request) {
-        return ctx.send(Ops.O575, new String[] {attachmentId}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.attachments.item.preview.PreviewRequestBuilder(p, a), (b, c, page) -> b.get(rc -> c.accept(rc)), request);
+        return ctx.send(Ops.O575, new String[] {attachmentId}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.attachments.item.preview.PreviewRequestBuilder(p, a), (b, c) -> b.get(rc -> c.accept(rc)), null, request);
     }
 
     /**
@@ -209,7 +571,7 @@ public final class AttachmentsResource {
      * Returns how to show the attachment in a browser (image or PDF rendition). Starts PDF generation for office files and Outlook messages when the rendition is missing; poll while the status is `generating`.
      */
     public eu.tillor.sdk.generated.orgs.item.attachments.item.preview.PreviewPostResponse ensurePreview(String attachmentId, RequestOptions request) {
-        return ctx.send(Ops.O576, new String[] {attachmentId}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.attachments.item.preview.PreviewRequestBuilder(p, a), (b, c, page) -> b.post(rc -> c.accept(rc)), request);
+        return ctx.send(Ops.O576, new String[] {attachmentId}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.attachments.item.preview.PreviewRequestBuilder(p, a), (b, c) -> b.post(rc -> c.accept(rc)), null, request);
     }
 
     /**

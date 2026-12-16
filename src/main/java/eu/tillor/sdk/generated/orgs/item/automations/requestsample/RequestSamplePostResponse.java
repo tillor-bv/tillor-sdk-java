@@ -17,7 +17,7 @@ public class RequestSamplePostResponse implements AdditionalDataHolder, Parsable
     /**
      * The data property
      */
-    private UntypedNode data;
+    private Object data;
     /**
      * The status property
      */
@@ -44,14 +44,14 @@ public class RequestSamplePostResponse implements AdditionalDataHolder, Parsable
      */
     @jakarta.annotation.Nonnull
     public Map<String, Object> getAdditionalData() {
-        return this.additionalData;
+        return eu.tillor.sdk.internal.Json.nativeValues(this.additionalData);
     }
     /**
      * Gets the data property value. The data property
-     * @return a {@link UntypedNode}
+     * @return a {@link Object}: a Map, List, String, Number, Boolean or null
      */
     @jakarta.annotation.Nullable
-    public UntypedNode getData() {
+    public Object getData() {
         return this.data;
     }
     /**
@@ -61,7 +61,7 @@ public class RequestSamplePostResponse implements AdditionalDataHolder, Parsable
     @jakarta.annotation.Nonnull
     public Map<String, java.util.function.Consumer<ParseNode>> getFieldDeserializers() {
         final HashMap<String, java.util.function.Consumer<ParseNode>> deserializerMap = new HashMap<String, java.util.function.Consumer<ParseNode>>(2);
-        deserializerMap.put("data", (n) -> { this.setData(n.getObjectValue(UntypedNode::createFromDiscriminatorValue)); });
+        deserializerMap.put("data", (n) -> { this.setData(eu.tillor.sdk.internal.Json.toNative(n.getObjectValue(UntypedNode::createFromDiscriminatorValue))); });
         deserializerMap.put("status", (n) -> { this.setStatus(n.getIntegerValue()); });
         return deserializerMap;
     }
@@ -79,9 +79,9 @@ public class RequestSamplePostResponse implements AdditionalDataHolder, Parsable
      */
     public void serialize(@jakarta.annotation.Nonnull final SerializationWriter writer) {
         Objects.requireNonNull(writer);
-        writer.writeObjectValue("data", this.getData());
+        writer.writeObjectValue("data", eu.tillor.sdk.internal.Json.toNode(this.getData()));
         writer.writeIntegerValue("status", this.getStatus());
-        writer.writeAdditionalData(this.getAdditionalData());
+        writer.writeAdditionalData(eu.tillor.sdk.internal.Json.nodeValues(this.getAdditionalData()));
     }
     /**
      * Sets the AdditionalData property value. Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.
@@ -94,7 +94,7 @@ public class RequestSamplePostResponse implements AdditionalDataHolder, Parsable
      * Sets the data property value. The data property
      * @param value Value to set for the data property.
      */
-    public void setData(@jakarta.annotation.Nullable final UntypedNode value) {
+    public void setData(@jakarta.annotation.Nullable final Object value) {
         this.data = value;
     }
     /**

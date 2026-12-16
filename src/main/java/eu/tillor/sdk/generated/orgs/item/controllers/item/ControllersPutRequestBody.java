@@ -61,7 +61,7 @@ public class ControllersPutRequestBody implements AdditionalDataHolder, Parsable
      */
     @jakarta.annotation.Nonnull
     public Map<String, Object> getAdditionalData() {
-        return this.additionalData;
+        return eu.tillor.sdk.internal.Json.nativeValues(this.additionalData);
     }
     /**
      * Gets the controllerGroupId property value. The controllerGroupId property
@@ -138,7 +138,7 @@ public class ControllersPutRequestBody implements AdditionalDataHolder, Parsable
         writer.writeObjectValue("settings", this.getSettings());
         writer.writeObjectValue("tariffPlanId", this.getTariffPlanId());
         writer.writeEnumValue("type", this.getType());
-        writer.writeAdditionalData(this.getAdditionalData());
+        writer.writeAdditionalData(eu.tillor.sdk.internal.Json.nodeValues(this.getAdditionalData()));
     }
     /**
      * Sets the AdditionalData property value. Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.

@@ -34,7 +34,7 @@ public class InboxEventWithAiHandoff implements AdditionalDataHolder, Parsable {
     /**
      * The metadata property
      */
-    private UntypedNode metadata;
+    private Object metadata;
     /**
      * The threadId property
      */
@@ -69,7 +69,7 @@ public class InboxEventWithAiHandoff implements AdditionalDataHolder, Parsable {
      */
     @jakarta.annotation.Nonnull
     public Map<String, Object> getAdditionalData() {
-        return this.additionalData;
+        return eu.tillor.sdk.internal.Json.nativeValues(this.additionalData);
     }
     /**
      * Gets the aiHandoff property value. The aiHandoff property
@@ -106,7 +106,7 @@ public class InboxEventWithAiHandoff implements AdditionalDataHolder, Parsable {
         deserializerMap.put("createdAt", (n) -> { this.setCreatedAt(n.getOffsetDateTimeValue()); });
         deserializerMap.put("dedupeKey", (n) -> { this.setDedupeKey(n.getStringValue()); });
         deserializerMap.put("id", (n) -> { this.setId(n.getStringValue()); });
-        deserializerMap.put("metadata", (n) -> { this.setMetadata(n.getObjectValue(UntypedNode::createFromDiscriminatorValue)); });
+        deserializerMap.put("metadata", (n) -> { this.setMetadata(eu.tillor.sdk.internal.Json.toNative(n.getObjectValue(UntypedNode::createFromDiscriminatorValue))); });
         deserializerMap.put("threadId", (n) -> { this.setThreadId(n.getStringValue()); });
         deserializerMap.put("type", (n) -> { this.setType(n.getEnumValue(InboxEventWithAiHandoffType::forValue)); });
         deserializerMap.put("url", (n) -> { this.setUrl(n.getStringValue()); });
@@ -122,10 +122,10 @@ public class InboxEventWithAiHandoff implements AdditionalDataHolder, Parsable {
     }
     /**
      * Gets the metadata property value. The metadata property
-     * @return a {@link UntypedNode}
+     * @return a {@link Object}: a Map, List, String, Number, Boolean or null
      */
     @jakarta.annotation.Nullable
-    public UntypedNode getMetadata() {
+    public Object getMetadata() {
         return this.metadata;
     }
     /**
@@ -162,11 +162,11 @@ public class InboxEventWithAiHandoff implements AdditionalDataHolder, Parsable {
         writer.writeOffsetDateTimeValue("createdAt", this.getCreatedAt());
         writer.writeStringValue("dedupeKey", this.getDedupeKey());
         writer.writeStringValue("id", this.getId());
-        writer.writeObjectValue("metadata", this.getMetadata());
+        writer.writeObjectValue("metadata", eu.tillor.sdk.internal.Json.toNode(this.getMetadata()));
         writer.writeStringValue("threadId", this.getThreadId());
         writer.writeEnumValue("type", this.getType());
         writer.writeStringValue("url", this.getUrl());
-        writer.writeAdditionalData(this.getAdditionalData());
+        writer.writeAdditionalData(eu.tillor.sdk.internal.Json.nodeValues(this.getAdditionalData()));
     }
     /**
      * Sets the AdditionalData property value. Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.
@@ -207,7 +207,7 @@ public class InboxEventWithAiHandoff implements AdditionalDataHolder, Parsable {
      * Sets the metadata property value. The metadata property
      * @param value Value to set for the metadata property.
      */
-    public void setMetadata(@jakarta.annotation.Nullable final UntypedNode value) {
+    public void setMetadata(@jakarta.annotation.Nullable final Object value) {
         this.metadata = value;
     }
     /**

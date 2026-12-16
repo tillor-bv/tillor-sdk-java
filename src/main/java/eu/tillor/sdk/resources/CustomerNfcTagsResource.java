@@ -14,13 +14,354 @@ public final class CustomerNfcTagsResource {
         this.ctx = ctx;
     }
 
-    /**
-     * List Customer NFC Tags
-     *
-     * Lists NFC tags for a customer with pagination, filtering, and sorting.
-     */
-    public eu.tillor.sdk.Page<eu.tillor.sdk.generated.models.NfcTagWithRelations> page(String customerId, Consumer<eu.tillor.sdk.generated.orgs.item.customers.item.nfctags.NfcTagsRequestBuilder.GetQueryParameters> options, RequestOptions request) {
-        return ctx.page(Ops.O147, new String[] {customerId}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.customers.item.nfctags.NfcTagsRequestBuilder(p, a), (b, c, page) -> b.get(rc -> { c.accept(rc); if (options != null) options.accept(rc.queryParameters); if (page != null) rc.queryParameters.page = page; }), r -> r.getItems(), r -> r.getMeta(), request);
+    /** Query parameters of {@code customerNfcTags.list}. Unset fields are not sent. */
+    public static final class ListQuery implements eu.tillor.sdk.internal.TillorQuery {
+        /**
+         * Accepts: integer.
+         */
+        public Integer page;
+        /**
+         * Accepts: integer.
+         */
+        public Integer limit;
+        /**
+         * Accepts: "id" | "uid" | "type" | "createdAt" | "updatedAt" | "balance" | "blockedAt" | "activatedFrom" | "activatedUntil" | "physicalBalance" | "physicalCheckedAt" | "ndefUrl" | "ndefUrlSeenAt" | "displayName" | "customerId".
+         * The values are in {@link SortBy}.
+         */
+        public SortBy sortBy;
+        /**
+         * Accepts: "asc" | "desc".
+         * The values are in {@link SortDir}.
+         */
+        public SortDir sortDir;
+        /**
+         * Accepts: ("authorizedGroups" | "customer" | "transactions" | "physicalCheckReceipts" | "walletPasses" | "eventLogs" | "auditLogs")[].
+         * The values are in {@link Include}.
+         */
+        public java.util.List<Include> include;
+        /**
+         * Accepts: "CARD" | "BRACELET" | "STICKER" | "KEY_FOB" | "WALLET" | ("CARD" | "BRACELET" | "STICKER" | "KEY_FOB" | "WALLET")[] | {in, notIn}.
+         * Build it with {@link eu.tillor.sdk.Filter}; the values are in {@link Type}.
+         */
+        public eu.tillor.sdk.Filter type;
+        /**
+         * Accepts: number | {or} | {min, max, eq}.
+         * Build it with {@link eu.tillor.sdk.Filter}.
+         */
+        public eu.tillor.sdk.Filter balance;
+        /**
+         * Accepts: number | {or} | {min, max, eq}.
+         * Build it with {@link eu.tillor.sdk.Filter}.
+         */
+        public eu.tillor.sdk.Filter physicalBalance;
+        /**
+         * Accepts: {from, to} | null.
+         * Build it with {@link eu.tillor.sdk.Filter}.
+         */
+        public eu.tillor.sdk.Filter createdAt;
+        /**
+         * Accepts: {from, to} | null.
+         * Build it with {@link eu.tillor.sdk.Filter}.
+         */
+        public eu.tillor.sdk.Filter updatedAt;
+        /**
+         * Accepts: {from, to} | null.
+         * Build it with {@link eu.tillor.sdk.Filter}.
+         */
+        public eu.tillor.sdk.Filter blockedAt;
+        /**
+         * Accepts: {from, to} | null.
+         * Build it with {@link eu.tillor.sdk.Filter}.
+         */
+        public eu.tillor.sdk.Filter activatedFrom;
+        /**
+         * Accepts: {from, to} | null.
+         * Build it with {@link eu.tillor.sdk.Filter}.
+         */
+        public eu.tillor.sdk.Filter activatedUntil;
+        /**
+         * Accepts: {from, to} | null.
+         * Build it with {@link eu.tillor.sdk.Filter}.
+         */
+        public eu.tillor.sdk.Filter physicalCheckedAt;
+        /**
+         * Accepts: {from, to} | null.
+         * Build it with {@link eu.tillor.sdk.Filter}.
+         */
+        public eu.tillor.sdk.Filter ndefUrlSeenAt;
+        /**
+         * Accepts: string | string[] | {in, contains, startsWith, endsWith, mode}.
+         * Build it with {@link eu.tillor.sdk.Filter}.
+         */
+        public eu.tillor.sdk.Filter uid;
+        /**
+         * Accepts: string | string[] | {in, contains, startsWith, endsWith, mode}.
+         * Build it with {@link eu.tillor.sdk.Filter}.
+         */
+        public eu.tillor.sdk.Filter ndefUrl;
+        /**
+         * Accepts: string | string[] | {in, contains, startsWith, endsWith, mode}.
+         * Build it with {@link eu.tillor.sdk.Filter}.
+         */
+        public eu.tillor.sdk.Filter displayName;
+        /**
+         * Accepts: boolean.
+         */
+        public Boolean hasAuthorizedGroups;
+        /**
+         * Accepts: boolean.
+         */
+        public Boolean hasNoAuthorizedGroups;
+        /**
+         * Accepts: boolean.
+         */
+        public Boolean hasTransactions;
+        /**
+         * Accepts: boolean.
+         */
+        public Boolean hasNoTransactions;
+        /**
+         * Accepts: boolean.
+         */
+        public Boolean hasPhysicalCheckReceipts;
+        /**
+         * Accepts: boolean.
+         */
+        public Boolean hasNoPhysicalCheckReceipts;
+        /**
+         * Accepts: boolean.
+         */
+        public Boolean hasWalletPasses;
+        /**
+         * Accepts: boolean.
+         */
+        public Boolean hasNoWalletPasses;
+        /**
+         * Accepts: boolean.
+         */
+        public Boolean hasEventLogs;
+        /**
+         * Accepts: boolean.
+         */
+        public Boolean hasNoEventLogs;
+        /**
+         * Accepts: boolean.
+         */
+        public Boolean hasAuditLogs;
+        /**
+         * Accepts: boolean.
+         */
+        public Boolean hasNoAuditLogs;
+        /**
+         * Accepts: string | string[] | {in, contains, startsWith, endsWith, mode}.
+         * Build it with {@link eu.tillor.sdk.Filter}.
+         */
+        public eu.tillor.sdk.Filter authorizedGroupId;
+        /**
+         * Accepts: string | string[] | {in, contains, startsWith, endsWith, mode}.
+         * Build it with {@link eu.tillor.sdk.Filter}.
+         */
+        public eu.tillor.sdk.Filter transactionId;
+        /**
+         * Accepts: string | string[] | {in, contains, startsWith, endsWith, mode}.
+         * Build it with {@link eu.tillor.sdk.Filter}.
+         */
+        public eu.tillor.sdk.Filter physicalCheckReceiptId;
+        /**
+         * Accepts: string | string[] | {in, contains, startsWith, endsWith, mode}.
+         * Build it with {@link eu.tillor.sdk.Filter}.
+         */
+        public eu.tillor.sdk.Filter walletPassId;
+        /**
+         * Accepts: string | string[] | {in, contains, startsWith, endsWith, mode}.
+         * Build it with {@link eu.tillor.sdk.Filter}.
+         */
+        public eu.tillor.sdk.Filter eventLogId;
+        /**
+         * Accepts: string | string[] | {in, contains, startsWith, endsWith, mode}.
+         * Build it with {@link eu.tillor.sdk.Filter}.
+         */
+        public eu.tillor.sdk.Filter auditLogId;
+        /**
+         * Accepts: boolean.
+         */
+        public Boolean hasCustomer;
+        /**
+         * Accepts: boolean.
+         */
+        public Boolean hasNoCustomer;
+        /**
+         * Accepts: string.
+         */
+        public String search;
+        /**
+         * Accepts: "ACTIVE" | "INACTIVE" | "BLOCKED" | ("ACTIVE" | "INACTIVE" | "BLOCKED")[] | {in, notIn}.
+         * Build it with {@link eu.tillor.sdk.Filter}; the values are in {@link Status}.
+         */
+        public eu.tillor.sdk.Filter status;
+        /**
+         * Accepts: boolean.
+         */
+        public Boolean physicalChecked;
+        /**
+         * Accepts: boolean.
+         */
+        public Boolean physicalUnchecked;
+
+        /** Values the API accepts for {@code sortBy}. */
+        public enum SortBy implements com.microsoft.kiota.serialization.ValuedEnum {
+            Id("id"),
+            Uid("uid"),
+            Type("type"),
+            CreatedAt("createdAt"),
+            UpdatedAt("updatedAt"),
+            Balance("balance"),
+            BlockedAt("blockedAt"),
+            ActivatedFrom("activatedFrom"),
+            ActivatedUntil("activatedUntil"),
+            PhysicalBalance("physicalBalance"),
+            PhysicalCheckedAt("physicalCheckedAt"),
+            NdefUrl("ndefUrl"),
+            NdefUrlSeenAt("ndefUrlSeenAt"),
+            DisplayName("displayName"),
+            CustomerId("customerId");
+
+            private final String value;
+
+            SortBy(String value) {
+                this.value = value;
+            }
+
+            @Override
+            public String getValue() {
+                return value;
+            }
+        }
+
+        /** Values the API accepts for {@code sortDir}. */
+        public enum SortDir implements com.microsoft.kiota.serialization.ValuedEnum {
+            Asc("asc"),
+            Desc("desc");
+
+            private final String value;
+
+            SortDir(String value) {
+                this.value = value;
+            }
+
+            @Override
+            public String getValue() {
+                return value;
+            }
+        }
+
+        /** Values the API accepts for {@code include}. */
+        public enum Include implements com.microsoft.kiota.serialization.ValuedEnum {
+            AuthorizedGroups("authorizedGroups"),
+            Customer("customer"),
+            Transactions("transactions"),
+            PhysicalCheckReceipts("physicalCheckReceipts"),
+            WalletPasses("walletPasses"),
+            EventLogs("eventLogs"),
+            AuditLogs("auditLogs");
+
+            private final String value;
+
+            Include(String value) {
+                this.value = value;
+            }
+
+            @Override
+            public String getValue() {
+                return value;
+            }
+        }
+
+        /** Values the API accepts for {@code type}. */
+        public enum Type implements com.microsoft.kiota.serialization.ValuedEnum {
+            CARD("CARD"),
+            BRACELET("BRACELET"),
+            STICKER("STICKER"),
+            KEY_FOB("KEY_FOB"),
+            WALLET("WALLET");
+
+            private final String value;
+
+            Type(String value) {
+                this.value = value;
+            }
+
+            @Override
+            public String getValue() {
+                return value;
+            }
+        }
+
+        /** Values the API accepts for {@code status}. */
+        public enum Status implements com.microsoft.kiota.serialization.ValuedEnum {
+            ACTIVE("ACTIVE"),
+            INACTIVE("INACTIVE"),
+            BLOCKED("BLOCKED");
+
+            private final String value;
+
+            Status(String value) {
+                this.value = value;
+            }
+
+            @Override
+            public String getValue() {
+                return value;
+            }
+        }
+
+        @Override
+        public java.util.LinkedHashMap<String, Object> toQueryMap() {
+            java.util.LinkedHashMap<String, Object> query = new java.util.LinkedHashMap<>();
+            query.put("page", page);
+            query.put("limit", limit);
+            query.put("sortBy", sortBy);
+            query.put("sortDir", sortDir);
+            query.put("include", include);
+            query.put("type", type);
+            query.put("balance", balance);
+            query.put("physicalBalance", physicalBalance);
+            query.put("createdAt", createdAt);
+            query.put("updatedAt", updatedAt);
+            query.put("blockedAt", blockedAt);
+            query.put("activatedFrom", activatedFrom);
+            query.put("activatedUntil", activatedUntil);
+            query.put("physicalCheckedAt", physicalCheckedAt);
+            query.put("ndefUrlSeenAt", ndefUrlSeenAt);
+            query.put("uid", uid);
+            query.put("ndefUrl", ndefUrl);
+            query.put("displayName", displayName);
+            query.put("hasAuthorizedGroups", hasAuthorizedGroups);
+            query.put("hasNoAuthorizedGroups", hasNoAuthorizedGroups);
+            query.put("hasTransactions", hasTransactions);
+            query.put("hasNoTransactions", hasNoTransactions);
+            query.put("hasPhysicalCheckReceipts", hasPhysicalCheckReceipts);
+            query.put("hasNoPhysicalCheckReceipts", hasNoPhysicalCheckReceipts);
+            query.put("hasWalletPasses", hasWalletPasses);
+            query.put("hasNoWalletPasses", hasNoWalletPasses);
+            query.put("hasEventLogs", hasEventLogs);
+            query.put("hasNoEventLogs", hasNoEventLogs);
+            query.put("hasAuditLogs", hasAuditLogs);
+            query.put("hasNoAuditLogs", hasNoAuditLogs);
+            query.put("authorizedGroupId", authorizedGroupId);
+            query.put("transactionId", transactionId);
+            query.put("physicalCheckReceiptId", physicalCheckReceiptId);
+            query.put("walletPassId", walletPassId);
+            query.put("eventLogId", eventLogId);
+            query.put("auditLogId", auditLogId);
+            query.put("hasCustomer", hasCustomer);
+            query.put("hasNoCustomer", hasNoCustomer);
+            query.put("search", search);
+            query.put("status", status);
+            query.put("physicalChecked", physicalChecked);
+            query.put("physicalUnchecked", physicalUnchecked);
+            return query;
+        }
     }
 
     /**
@@ -28,7 +369,16 @@ public final class CustomerNfcTagsResource {
      *
      * Lists NFC tags for a customer with pagination, filtering, and sorting.
      */
-    public eu.tillor.sdk.Page<eu.tillor.sdk.generated.models.NfcTagWithRelations> page(String customerId, Consumer<eu.tillor.sdk.generated.orgs.item.customers.item.nfctags.NfcTagsRequestBuilder.GetQueryParameters> options) {
+    public eu.tillor.sdk.Page<eu.tillor.sdk.generated.models.NfcTagWithRelations> page(String customerId, Consumer<ListQuery> options, RequestOptions request) {
+        return ctx.page(Ops.O147, new String[] {customerId}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.customers.item.nfctags.NfcTagsRequestBuilder(p, a), (b, c) -> b.get(rc -> c.accept(rc)), r -> r.getItems(), r -> r.getMeta(), ClientContext.query(new ListQuery(), options), request);
+    }
+
+    /**
+     * List Customer NFC Tags
+     *
+     * Lists NFC tags for a customer with pagination, filtering, and sorting.
+     */
+    public eu.tillor.sdk.Page<eu.tillor.sdk.generated.models.NfcTagWithRelations> page(String customerId, Consumer<ListQuery> options) {
         return page(customerId, options, null);
     }
 
@@ -46,8 +396,8 @@ public final class CustomerNfcTagsResource {
      *
      * Lists NFC tags for a customer with pagination, filtering, and sorting.
      */
-    public eu.tillor.sdk.PageIterable<eu.tillor.sdk.generated.models.NfcTagWithRelations> iterate(String customerId, Consumer<eu.tillor.sdk.generated.orgs.item.customers.item.nfctags.NfcTagsRequestBuilder.GetQueryParameters> options, RequestOptions request) {
-        return ctx.iterate(Ops.O147, new String[] {customerId}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.customers.item.nfctags.NfcTagsRequestBuilder(p, a), (b, c, page) -> b.get(rc -> { c.accept(rc); if (options != null) options.accept(rc.queryParameters); if (page != null) rc.queryParameters.page = page; }), r -> r.getItems(), r -> r.getMeta(), request);
+    public eu.tillor.sdk.PageIterable<eu.tillor.sdk.generated.models.NfcTagWithRelations> iterate(String customerId, Consumer<ListQuery> options, RequestOptions request) {
+        return ctx.iterate(Ops.O147, new String[] {customerId}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.customers.item.nfctags.NfcTagsRequestBuilder(p, a), (b, c) -> b.get(rc -> c.accept(rc)), r -> r.getItems(), r -> r.getMeta(), ClientContext.query(new ListQuery(), options), request);
     }
 
     /**
@@ -55,7 +405,7 @@ public final class CustomerNfcTagsResource {
      *
      * Lists NFC tags for a customer with pagination, filtering, and sorting.
      */
-    public eu.tillor.sdk.PageIterable<eu.tillor.sdk.generated.models.NfcTagWithRelations> iterate(String customerId, Consumer<eu.tillor.sdk.generated.orgs.item.customers.item.nfctags.NfcTagsRequestBuilder.GetQueryParameters> options) {
+    public eu.tillor.sdk.PageIterable<eu.tillor.sdk.generated.models.NfcTagWithRelations> iterate(String customerId, Consumer<ListQuery> options) {
         return iterate(customerId, options, null);
     }
 

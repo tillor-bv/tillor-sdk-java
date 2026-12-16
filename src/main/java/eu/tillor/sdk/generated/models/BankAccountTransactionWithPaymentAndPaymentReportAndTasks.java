@@ -122,7 +122,7 @@ public class BankAccountTransactionWithPaymentAndPaymentReportAndTasks implement
     /**
      * The rawData property
      */
-    private UntypedNode rawData;
+    private Object rawData;
     /**
      * The remittanceInformation property
      */
@@ -173,7 +173,7 @@ public class BankAccountTransactionWithPaymentAndPaymentReportAndTasks implement
      */
     @jakarta.annotation.Nonnull
     public Map<String, Object> getAdditionalData() {
-        return this.additionalData;
+        return eu.tillor.sdk.internal.Json.nativeValues(this.additionalData);
     }
     /**
      * Gets the additionalInformation property value. The additionalInformation property
@@ -336,7 +336,7 @@ public class BankAccountTransactionWithPaymentAndPaymentReportAndTasks implement
         deserializerMap.put("paymentReportId", (n) -> { this.setPaymentReportId(n.getStringValue()); });
         deserializerMap.put("proprietaryBankTransactionCode", (n) -> { this.setProprietaryBankTransactionCode(n.getStringValue()); });
         deserializerMap.put("purposeCode", (n) -> { this.setPurposeCode(n.getStringValue()); });
-        deserializerMap.put("rawData", (n) -> { this.setRawData(n.getObjectValue(UntypedNode::createFromDiscriminatorValue)); });
+        deserializerMap.put("rawData", (n) -> { this.setRawData(eu.tillor.sdk.internal.Json.toNative(n.getObjectValue(UntypedNode::createFromDiscriminatorValue))); });
         deserializerMap.put("remittanceInformation", (n) -> { this.setRemittanceInformation(n.getStringValue()); });
         deserializerMap.put("remittanceInformationType", (n) -> { this.setRemittanceInformationType(n.getStringValue()); });
         deserializerMap.put("tasks", (n) -> { this.setTasks(n.getCollectionOfObjectValues(Task::createFromDiscriminatorValue)); });
@@ -418,10 +418,10 @@ public class BankAccountTransactionWithPaymentAndPaymentReportAndTasks implement
     }
     /**
      * Gets the rawData property value. The rawData property
-     * @return a {@link UntypedNode}
+     * @return a {@link Object}: a Map, List, String, Number, Boolean or null
      */
     @jakarta.annotation.Nullable
-    public UntypedNode getRawData() {
+    public Object getRawData() {
         return this.rawData;
     }
     /**
@@ -496,13 +496,13 @@ public class BankAccountTransactionWithPaymentAndPaymentReportAndTasks implement
         writer.writeStringValue("paymentReportId", this.getPaymentReportId());
         writer.writeStringValue("proprietaryBankTransactionCode", this.getProprietaryBankTransactionCode());
         writer.writeStringValue("purposeCode", this.getPurposeCode());
-        writer.writeObjectValue("rawData", this.getRawData());
+        writer.writeObjectValue("rawData", eu.tillor.sdk.internal.Json.toNode(this.getRawData()));
         writer.writeStringValue("remittanceInformation", this.getRemittanceInformation());
         writer.writeStringValue("remittanceInformationType", this.getRemittanceInformationType());
         writer.writeCollectionOfObjectValues("tasks", this.getTasks());
         writer.writeOffsetDateTimeValue("updatedAt", this.getUpdatedAt());
         writer.writeOffsetDateTimeValue("valueDate", this.getValueDate());
-        writer.writeAdditionalData(this.getAdditionalData());
+        writer.writeAdditionalData(eu.tillor.sdk.internal.Json.nodeValues(this.getAdditionalData()));
     }
     /**
      * Sets the accountId property value. The accountId property
@@ -697,7 +697,7 @@ public class BankAccountTransactionWithPaymentAndPaymentReportAndTasks implement
      * Sets the rawData property value. The rawData property
      * @param value Value to set for the rawData property.
      */
-    public void setRawData(@jakarta.annotation.Nullable final UntypedNode value) {
+    public void setRawData(@jakarta.annotation.Nullable final Object value) {
         this.rawData = value;
     }
     /**

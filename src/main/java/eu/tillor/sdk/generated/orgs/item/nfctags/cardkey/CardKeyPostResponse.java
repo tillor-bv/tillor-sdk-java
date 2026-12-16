@@ -17,11 +17,11 @@ public class CardKeyPostResponse implements AdditionalDataHolder, Parsable {
     /**
      * The cardKeyHex property
      */
-    private UntypedNode cardKeyHex;
+    private Object cardKeyHex;
     /**
      * The factoryKeyHex property
      */
-    private UntypedNode factoryKeyHex;
+    private Object factoryKeyHex;
     /**
      * The keyScheme property
      */
@@ -33,7 +33,7 @@ public class CardKeyPostResponse implements AdditionalDataHolder, Parsable {
     /**
      * The previousCardKeyHexes property
      */
-    private UntypedNode previousCardKeyHexes;
+    private Object previousCardKeyHexes;
     /**
      * The uid property
      */
@@ -60,22 +60,22 @@ public class CardKeyPostResponse implements AdditionalDataHolder, Parsable {
      */
     @jakarta.annotation.Nonnull
     public Map<String, Object> getAdditionalData() {
-        return this.additionalData;
+        return eu.tillor.sdk.internal.Json.nativeValues(this.additionalData);
     }
     /**
      * Gets the cardKeyHex property value. The cardKeyHex property
-     * @return a {@link UntypedNode}
+     * @return a {@link Object}: a Map, List, String, Number, Boolean or null
      */
     @jakarta.annotation.Nullable
-    public UntypedNode getCardKeyHex() {
+    public Object getCardKeyHex() {
         return this.cardKeyHex;
     }
     /**
      * Gets the factoryKeyHex property value. The factoryKeyHex property
-     * @return a {@link UntypedNode}
+     * @return a {@link Object}: a Map, List, String, Number, Boolean or null
      */
     @jakarta.annotation.Nullable
-    public UntypedNode getFactoryKeyHex() {
+    public Object getFactoryKeyHex() {
         return this.factoryKeyHex;
     }
     /**
@@ -85,11 +85,11 @@ public class CardKeyPostResponse implements AdditionalDataHolder, Parsable {
     @jakarta.annotation.Nonnull
     public Map<String, java.util.function.Consumer<ParseNode>> getFieldDeserializers() {
         final HashMap<String, java.util.function.Consumer<ParseNode>> deserializerMap = new HashMap<String, java.util.function.Consumer<ParseNode>>(6);
-        deserializerMap.put("cardKeyHex", (n) -> { this.setCardKeyHex(n.getObjectValue(UntypedNode::createFromDiscriminatorValue)); });
-        deserializerMap.put("factoryKeyHex", (n) -> { this.setFactoryKeyHex(n.getObjectValue(UntypedNode::createFromDiscriminatorValue)); });
+        deserializerMap.put("cardKeyHex", (n) -> { this.setCardKeyHex(eu.tillor.sdk.internal.Json.toNative(n.getObjectValue(UntypedNode::createFromDiscriminatorValue))); });
+        deserializerMap.put("factoryKeyHex", (n) -> { this.setFactoryKeyHex(eu.tillor.sdk.internal.Json.toNative(n.getObjectValue(UntypedNode::createFromDiscriminatorValue))); });
         deserializerMap.put("keyScheme", (n) -> { this.setKeyScheme(n.getStringValue()); });
         deserializerMap.put("keyVersion", (n) -> { this.setKeyVersion(n.getIntegerValue()); });
-        deserializerMap.put("previousCardKeyHexes", (n) -> { this.setPreviousCardKeyHexes(n.getObjectValue(UntypedNode::createFromDiscriminatorValue)); });
+        deserializerMap.put("previousCardKeyHexes", (n) -> { this.setPreviousCardKeyHexes(eu.tillor.sdk.internal.Json.toNative(n.getObjectValue(UntypedNode::createFromDiscriminatorValue))); });
         deserializerMap.put("uid", (n) -> { this.setUid(n.getStringValue()); });
         return deserializerMap;
     }
@@ -111,10 +111,10 @@ public class CardKeyPostResponse implements AdditionalDataHolder, Parsable {
     }
     /**
      * Gets the previousCardKeyHexes property value. The previousCardKeyHexes property
-     * @return a {@link UntypedNode}
+     * @return a {@link Object}: a Map, List, String, Number, Boolean or null
      */
     @jakarta.annotation.Nullable
-    public UntypedNode getPreviousCardKeyHexes() {
+    public Object getPreviousCardKeyHexes() {
         return this.previousCardKeyHexes;
     }
     /**
@@ -131,13 +131,13 @@ public class CardKeyPostResponse implements AdditionalDataHolder, Parsable {
      */
     public void serialize(@jakarta.annotation.Nonnull final SerializationWriter writer) {
         Objects.requireNonNull(writer);
-        writer.writeObjectValue("cardKeyHex", this.getCardKeyHex());
-        writer.writeObjectValue("factoryKeyHex", this.getFactoryKeyHex());
+        writer.writeObjectValue("cardKeyHex", eu.tillor.sdk.internal.Json.toNode(this.getCardKeyHex()));
+        writer.writeObjectValue("factoryKeyHex", eu.tillor.sdk.internal.Json.toNode(this.getFactoryKeyHex()));
         writer.writeStringValue("keyScheme", this.getKeyScheme());
         writer.writeIntegerValue("keyVersion", this.getKeyVersion());
-        writer.writeObjectValue("previousCardKeyHexes", this.getPreviousCardKeyHexes());
+        writer.writeObjectValue("previousCardKeyHexes", eu.tillor.sdk.internal.Json.toNode(this.getPreviousCardKeyHexes()));
         writer.writeStringValue("uid", this.getUid());
-        writer.writeAdditionalData(this.getAdditionalData());
+        writer.writeAdditionalData(eu.tillor.sdk.internal.Json.nodeValues(this.getAdditionalData()));
     }
     /**
      * Sets the AdditionalData property value. Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.
@@ -150,14 +150,14 @@ public class CardKeyPostResponse implements AdditionalDataHolder, Parsable {
      * Sets the cardKeyHex property value. The cardKeyHex property
      * @param value Value to set for the cardKeyHex property.
      */
-    public void setCardKeyHex(@jakarta.annotation.Nullable final UntypedNode value) {
+    public void setCardKeyHex(@jakarta.annotation.Nullable final Object value) {
         this.cardKeyHex = value;
     }
     /**
      * Sets the factoryKeyHex property value. The factoryKeyHex property
      * @param value Value to set for the factoryKeyHex property.
      */
-    public void setFactoryKeyHex(@jakarta.annotation.Nullable final UntypedNode value) {
+    public void setFactoryKeyHex(@jakarta.annotation.Nullable final Object value) {
         this.factoryKeyHex = value;
     }
     /**
@@ -178,7 +178,7 @@ public class CardKeyPostResponse implements AdditionalDataHolder, Parsable {
      * Sets the previousCardKeyHexes property value. The previousCardKeyHexes property
      * @param value Value to set for the previousCardKeyHexes property.
      */
-    public void setPreviousCardKeyHexes(@jakarta.annotation.Nullable final UntypedNode value) {
+    public void setPreviousCardKeyHexes(@jakarta.annotation.Nullable final Object value) {
         this.previousCardKeyHexes = value;
     }
     /**

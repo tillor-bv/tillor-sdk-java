@@ -14,13 +14,412 @@ public final class AccessMethodsResource {
         this.ctx = ctx;
     }
 
-    /**
-     * List Access Methods
-     *
-     * Lists all access methods with filtering, sorting, and pagination
-     */
-    public eu.tillor.sdk.Page<eu.tillor.sdk.generated.models.AccessMethodWithRelations> page(Consumer<eu.tillor.sdk.generated.orgs.item.accessmethods.AccessMethodsRequestBuilder.GetQueryParameters> options, RequestOptions request) {
-        return ctx.page(Ops.O529, new String[] {}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.accessmethods.AccessMethodsRequestBuilder(p, a), (b, c, page) -> b.get(rc -> { c.accept(rc); if (options != null) options.accept(rc.queryParameters); if (page != null) rc.queryParameters.page = page; }), r -> r.getItems(), r -> r.getMeta(), request);
+    /** Query parameters of {@code accessMethods.list}. Unset fields are not sent. */
+    public static final class ListQuery implements eu.tillor.sdk.internal.TillorQuery {
+        /**
+         * Accepts: integer.
+         */
+        public Integer page;
+        /**
+         * Accepts: integer.
+         */
+        public Integer limit;
+        /**
+         * Accepts: "id" | "customerId" | "type" | "value" | "status" | "brand" | "color" | "model" | "periodFrom" | "periodTo" | "comments" | "reservationId" | "doNotAutoExtend" | "autoConvertToLpr" | "metadata" | "customFields" | "lastSyncedAt" | "lastAccessLogEntryId" | "lastAccessLogAt" | "createdAt" | "updatedAt".
+         * The values are in {@link SortBy}.
+         */
+        public SortBy sortBy;
+        /**
+         * Accepts: "asc" | "desc".
+         * The values are in {@link SortDir}.
+         */
+        public SortDir sortDir;
+        /**
+         * Accepts: ("customer" | "reservation" | "lastAccessLogEntry" | "accessLogEntries" | "operations" | "walletPasses" | "printQueueJobs" | "vehiclePresences" | "eventLogs" | "auditLogs" | "cardLabel")[].
+         * The values are in {@link Include}.
+         */
+        public java.util.List<Include> include;
+        /**
+         * Accepts: string | string[] | null.
+         * Build it with {@link eu.tillor.sdk.Filter}.
+         */
+        public eu.tillor.sdk.Filter reservationId;
+        /**
+         * Accepts: string | string[] | null.
+         * Build it with {@link eu.tillor.sdk.Filter}.
+         */
+        public eu.tillor.sdk.Filter lastAccessLogEntryId;
+        /**
+         * Accepts: "NFC" | "QR_CODE" | "LPR" | "PIN_CODE" | ("NFC" | "QR_CODE" | "LPR" | "PIN_CODE")[] | {in, notIn}.
+         * Build it with {@link eu.tillor.sdk.Filter}; the values are in {@link Type}.
+         */
+        public eu.tillor.sdk.Filter type;
+        /**
+         * Accepts: "BLOCKED" | "INACTIVE" | "SOFT_BLOCKED" | "ACTIVE" | ("BLOCKED" | "INACTIVE" | "SOFT_BLOCKED" | "ACTIVE")[] | {in, notIn}.
+         * Build it with {@link eu.tillor.sdk.Filter}; the values are in {@link Status}.
+         */
+        public eu.tillor.sdk.Filter status;
+        /**
+         * Accepts: boolean.
+         */
+        public Boolean doNotAutoExtend;
+        /**
+         * Accepts: boolean.
+         */
+        public Boolean autoConvertToLpr;
+        /**
+         * Accepts: {from, to} | null.
+         * Build it with {@link eu.tillor.sdk.Filter}.
+         */
+        public eu.tillor.sdk.Filter periodFrom;
+        /**
+         * Accepts: {from, to} | null.
+         * Build it with {@link eu.tillor.sdk.Filter}.
+         */
+        public eu.tillor.sdk.Filter periodTo;
+        /**
+         * Accepts: {from, to} | null.
+         * Build it with {@link eu.tillor.sdk.Filter}.
+         */
+        public eu.tillor.sdk.Filter lastSyncedAt;
+        /**
+         * Accepts: {from, to} | null.
+         * Build it with {@link eu.tillor.sdk.Filter}.
+         */
+        public eu.tillor.sdk.Filter lastAccessLogAt;
+        /**
+         * Accepts: {from, to} | null.
+         * Build it with {@link eu.tillor.sdk.Filter}.
+         */
+        public eu.tillor.sdk.Filter createdAt;
+        /**
+         * Accepts: {from, to} | null.
+         * Build it with {@link eu.tillor.sdk.Filter}.
+         */
+        public eu.tillor.sdk.Filter updatedAt;
+        /**
+         * Accepts: string | string[] | {in, contains, startsWith, endsWith, mode}.
+         * Build it with {@link eu.tillor.sdk.Filter}.
+         */
+        public eu.tillor.sdk.Filter customerId;
+        /**
+         * Accepts: string | string[] | {in, contains, startsWith, endsWith, mode}.
+         * Build it with {@link eu.tillor.sdk.Filter}.
+         */
+        public eu.tillor.sdk.Filter value;
+        /**
+         * Accepts: string | string[] | {in, contains, startsWith, endsWith, mode}.
+         * Build it with {@link eu.tillor.sdk.Filter}.
+         */
+        public eu.tillor.sdk.Filter brand;
+        /**
+         * Accepts: string | string[] | {in, contains, startsWith, endsWith, mode}.
+         * Build it with {@link eu.tillor.sdk.Filter}.
+         */
+        public eu.tillor.sdk.Filter color;
+        /**
+         * Accepts: string | string[] | {in, contains, startsWith, endsWith, mode}.
+         * Build it with {@link eu.tillor.sdk.Filter}.
+         */
+        public eu.tillor.sdk.Filter model;
+        /**
+         * Accepts: string | string[] | {in, contains, startsWith, endsWith, mode}.
+         * Build it with {@link eu.tillor.sdk.Filter}.
+         */
+        public eu.tillor.sdk.Filter comments;
+        /**
+         * Accepts: {key: value}.
+         */
+        public java.util.Map<String, Object> metadata;
+        /**
+         * Accepts: {key: value}.
+         */
+        public java.util.Map<String, Object> customFields;
+        /**
+         * Accepts: boolean.
+         */
+        public Boolean hasAccessLogEntries;
+        /**
+         * Accepts: boolean.
+         */
+        public Boolean hasNoAccessLogEntries;
+        /**
+         * Accepts: boolean.
+         */
+        public Boolean hasOperations;
+        /**
+         * Accepts: boolean.
+         */
+        public Boolean hasNoOperations;
+        /**
+         * Accepts: boolean.
+         */
+        public Boolean hasWalletPasses;
+        /**
+         * Accepts: boolean.
+         */
+        public Boolean hasNoWalletPasses;
+        /**
+         * Accepts: boolean.
+         */
+        public Boolean hasPrintQueueJobs;
+        /**
+         * Accepts: boolean.
+         */
+        public Boolean hasNoPrintQueueJobs;
+        /**
+         * Accepts: boolean.
+         */
+        public Boolean hasVehiclePresences;
+        /**
+         * Accepts: boolean.
+         */
+        public Boolean hasNoVehiclePresences;
+        /**
+         * Accepts: boolean.
+         */
+        public Boolean hasEventLogs;
+        /**
+         * Accepts: boolean.
+         */
+        public Boolean hasNoEventLogs;
+        /**
+         * Accepts: boolean.
+         */
+        public Boolean hasAuditLogs;
+        /**
+         * Accepts: boolean.
+         */
+        public Boolean hasNoAuditLogs;
+        /**
+         * Accepts: string | string[] | {in, contains, startsWith, endsWith, mode}.
+         * Build it with {@link eu.tillor.sdk.Filter}.
+         */
+        public eu.tillor.sdk.Filter accessLogEntryId;
+        /**
+         * Accepts: string | string[] | {in, contains, startsWith, endsWith, mode}.
+         * Build it with {@link eu.tillor.sdk.Filter}.
+         */
+        public eu.tillor.sdk.Filter operationId;
+        /**
+         * Accepts: string | string[] | {in, contains, startsWith, endsWith, mode}.
+         * Build it with {@link eu.tillor.sdk.Filter}.
+         */
+        public eu.tillor.sdk.Filter walletPassId;
+        /**
+         * Accepts: string | string[] | {in, contains, startsWith, endsWith, mode}.
+         * Build it with {@link eu.tillor.sdk.Filter}.
+         */
+        public eu.tillor.sdk.Filter printQueueJobId;
+        /**
+         * Accepts: string | string[] | {in, contains, startsWith, endsWith, mode}.
+         * Build it with {@link eu.tillor.sdk.Filter}.
+         */
+        public eu.tillor.sdk.Filter vehiclePresenceId;
+        /**
+         * Accepts: string | string[] | {in, contains, startsWith, endsWith, mode}.
+         * Build it with {@link eu.tillor.sdk.Filter}.
+         */
+        public eu.tillor.sdk.Filter eventLogId;
+        /**
+         * Accepts: string | string[] | {in, contains, startsWith, endsWith, mode}.
+         * Build it with {@link eu.tillor.sdk.Filter}.
+         */
+        public eu.tillor.sdk.Filter auditLogId;
+        /**
+         * Accepts: boolean.
+         */
+        public Boolean hasReservation;
+        /**
+         * Accepts: boolean.
+         */
+        public Boolean hasNoReservation;
+        /**
+         * Accepts: boolean.
+         */
+        public Boolean hasLastAccessLogEntry;
+        /**
+         * Accepts: boolean.
+         */
+        public Boolean hasNoLastAccessLogEntry;
+        /**
+         * Accepts: string.
+         */
+        public String search;
+
+        /** Values the API accepts for {@code sortBy}. */
+        public enum SortBy implements com.microsoft.kiota.serialization.ValuedEnum {
+            Id("id"),
+            CustomerId("customerId"),
+            Type("type"),
+            Value("value"),
+            Status("status"),
+            Brand("brand"),
+            Color("color"),
+            Model("model"),
+            PeriodFrom("periodFrom"),
+            PeriodTo("periodTo"),
+            Comments("comments"),
+            ReservationId("reservationId"),
+            DoNotAutoExtend("doNotAutoExtend"),
+            AutoConvertToLpr("autoConvertToLpr"),
+            Metadata("metadata"),
+            CustomFields("customFields"),
+            LastSyncedAt("lastSyncedAt"),
+            LastAccessLogEntryId("lastAccessLogEntryId"),
+            LastAccessLogAt("lastAccessLogAt"),
+            CreatedAt("createdAt"),
+            UpdatedAt("updatedAt");
+
+            private final String value;
+
+            SortBy(String value) {
+                this.value = value;
+            }
+
+            @Override
+            public String getValue() {
+                return value;
+            }
+        }
+
+        /** Values the API accepts for {@code sortDir}. */
+        public enum SortDir implements com.microsoft.kiota.serialization.ValuedEnum {
+            Asc("asc"),
+            Desc("desc");
+
+            private final String value;
+
+            SortDir(String value) {
+                this.value = value;
+            }
+
+            @Override
+            public String getValue() {
+                return value;
+            }
+        }
+
+        /** Values the API accepts for {@code include}. */
+        public enum Include implements com.microsoft.kiota.serialization.ValuedEnum {
+            Customer("customer"),
+            Reservation("reservation"),
+            LastAccessLogEntry("lastAccessLogEntry"),
+            AccessLogEntries("accessLogEntries"),
+            Operations("operations"),
+            WalletPasses("walletPasses"),
+            PrintQueueJobs("printQueueJobs"),
+            VehiclePresences("vehiclePresences"),
+            EventLogs("eventLogs"),
+            AuditLogs("auditLogs"),
+            CardLabel("cardLabel");
+
+            private final String value;
+
+            Include(String value) {
+                this.value = value;
+            }
+
+            @Override
+            public String getValue() {
+                return value;
+            }
+        }
+
+        /** Values the API accepts for {@code type}. */
+        public enum Type implements com.microsoft.kiota.serialization.ValuedEnum {
+            NFC("NFC"),
+            QR_CODE("QR_CODE"),
+            LPR("LPR"),
+            PIN_CODE("PIN_CODE");
+
+            private final String value;
+
+            Type(String value) {
+                this.value = value;
+            }
+
+            @Override
+            public String getValue() {
+                return value;
+            }
+        }
+
+        /** Values the API accepts for {@code status}. */
+        public enum Status implements com.microsoft.kiota.serialization.ValuedEnum {
+            BLOCKED("BLOCKED"),
+            INACTIVE("INACTIVE"),
+            SOFT_BLOCKED("SOFT_BLOCKED"),
+            ACTIVE("ACTIVE");
+
+            private final String value;
+
+            Status(String value) {
+                this.value = value;
+            }
+
+            @Override
+            public String getValue() {
+                return value;
+            }
+        }
+
+        @Override
+        public java.util.LinkedHashMap<String, Object> toQueryMap() {
+            java.util.LinkedHashMap<String, Object> query = new java.util.LinkedHashMap<>();
+            query.put("page", page);
+            query.put("limit", limit);
+            query.put("sortBy", sortBy);
+            query.put("sortDir", sortDir);
+            query.put("include", include);
+            query.put("reservationId", reservationId);
+            query.put("lastAccessLogEntryId", lastAccessLogEntryId);
+            query.put("type", type);
+            query.put("status", status);
+            query.put("doNotAutoExtend", doNotAutoExtend);
+            query.put("autoConvertToLpr", autoConvertToLpr);
+            query.put("periodFrom", periodFrom);
+            query.put("periodTo", periodTo);
+            query.put("lastSyncedAt", lastSyncedAt);
+            query.put("lastAccessLogAt", lastAccessLogAt);
+            query.put("createdAt", createdAt);
+            query.put("updatedAt", updatedAt);
+            query.put("customerId", customerId);
+            query.put("value", value);
+            query.put("brand", brand);
+            query.put("color", color);
+            query.put("model", model);
+            query.put("comments", comments);
+            query.put("metadata", metadata);
+            query.put("customFields", customFields);
+            query.put("hasAccessLogEntries", hasAccessLogEntries);
+            query.put("hasNoAccessLogEntries", hasNoAccessLogEntries);
+            query.put("hasOperations", hasOperations);
+            query.put("hasNoOperations", hasNoOperations);
+            query.put("hasWalletPasses", hasWalletPasses);
+            query.put("hasNoWalletPasses", hasNoWalletPasses);
+            query.put("hasPrintQueueJobs", hasPrintQueueJobs);
+            query.put("hasNoPrintQueueJobs", hasNoPrintQueueJobs);
+            query.put("hasVehiclePresences", hasVehiclePresences);
+            query.put("hasNoVehiclePresences", hasNoVehiclePresences);
+            query.put("hasEventLogs", hasEventLogs);
+            query.put("hasNoEventLogs", hasNoEventLogs);
+            query.put("hasAuditLogs", hasAuditLogs);
+            query.put("hasNoAuditLogs", hasNoAuditLogs);
+            query.put("accessLogEntryId", accessLogEntryId);
+            query.put("operationId", operationId);
+            query.put("walletPassId", walletPassId);
+            query.put("printQueueJobId", printQueueJobId);
+            query.put("vehiclePresenceId", vehiclePresenceId);
+            query.put("eventLogId", eventLogId);
+            query.put("auditLogId", auditLogId);
+            query.put("hasReservation", hasReservation);
+            query.put("hasNoReservation", hasNoReservation);
+            query.put("hasLastAccessLogEntry", hasLastAccessLogEntry);
+            query.put("hasNoLastAccessLogEntry", hasNoLastAccessLogEntry);
+            query.put("search", search);
+            return query;
+        }
     }
 
     /**
@@ -28,7 +427,16 @@ public final class AccessMethodsResource {
      *
      * Lists all access methods with filtering, sorting, and pagination
      */
-    public eu.tillor.sdk.Page<eu.tillor.sdk.generated.models.AccessMethodWithRelations> page(Consumer<eu.tillor.sdk.generated.orgs.item.accessmethods.AccessMethodsRequestBuilder.GetQueryParameters> options) {
+    public eu.tillor.sdk.Page<eu.tillor.sdk.generated.models.AccessMethodWithRelations> page(Consumer<ListQuery> options, RequestOptions request) {
+        return ctx.page(Ops.O529, new String[] {}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.accessmethods.AccessMethodsRequestBuilder(p, a), (b, c) -> b.get(rc -> c.accept(rc)), r -> r.getItems(), r -> r.getMeta(), ClientContext.query(new ListQuery(), options), request);
+    }
+
+    /**
+     * List Access Methods
+     *
+     * Lists all access methods with filtering, sorting, and pagination
+     */
+    public eu.tillor.sdk.Page<eu.tillor.sdk.generated.models.AccessMethodWithRelations> page(Consumer<ListQuery> options) {
         return page(options, null);
     }
 
@@ -46,8 +454,8 @@ public final class AccessMethodsResource {
      *
      * Lists all access methods with filtering, sorting, and pagination
      */
-    public eu.tillor.sdk.PageIterable<eu.tillor.sdk.generated.models.AccessMethodWithRelations> iterate(Consumer<eu.tillor.sdk.generated.orgs.item.accessmethods.AccessMethodsRequestBuilder.GetQueryParameters> options, RequestOptions request) {
-        return ctx.iterate(Ops.O529, new String[] {}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.accessmethods.AccessMethodsRequestBuilder(p, a), (b, c, page) -> b.get(rc -> { c.accept(rc); if (options != null) options.accept(rc.queryParameters); if (page != null) rc.queryParameters.page = page; }), r -> r.getItems(), r -> r.getMeta(), request);
+    public eu.tillor.sdk.PageIterable<eu.tillor.sdk.generated.models.AccessMethodWithRelations> iterate(Consumer<ListQuery> options, RequestOptions request) {
+        return ctx.iterate(Ops.O529, new String[] {}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.accessmethods.AccessMethodsRequestBuilder(p, a), (b, c) -> b.get(rc -> c.accept(rc)), r -> r.getItems(), r -> r.getMeta(), ClientContext.query(new ListQuery(), options), request);
     }
 
     /**
@@ -55,7 +463,7 @@ public final class AccessMethodsResource {
      *
      * Lists all access methods with filtering, sorting, and pagination
      */
-    public eu.tillor.sdk.PageIterable<eu.tillor.sdk.generated.models.AccessMethodWithRelations> iterate(Consumer<eu.tillor.sdk.generated.orgs.item.accessmethods.AccessMethodsRequestBuilder.GetQueryParameters> options) {
+    public eu.tillor.sdk.PageIterable<eu.tillor.sdk.generated.models.AccessMethodWithRelations> iterate(Consumer<ListQuery> options) {
         return iterate(options, null);
     }
 
@@ -74,7 +482,7 @@ public final class AccessMethodsResource {
      * Adds one or more access methods. For QR_CODE, optional quantity creates multiple distinct QR methods with generated values; optional printThermalOnCreate queues a thermal ticket print per created QR.
      */
     public eu.tillor.sdk.generated.orgs.item.accessmethods.AccessMethodsPostResponse add(eu.tillor.sdk.generated.orgs.item.accessmethods.AccessMethodsPostRequestBody body, RequestOptions request) {
-        return ctx.send(Ops.O530, new String[] {}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.accessmethods.AccessMethodsRequestBuilder(p, a), (b, c, page) -> b.post(body, rc -> c.accept(rc)), request);
+        return ctx.send(Ops.O530, new String[] {}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.accessmethods.AccessMethodsRequestBuilder(p, a), (b, c) -> b.post(body, rc -> c.accept(rc)), null, request);
     }
 
     /**
@@ -86,13 +494,46 @@ public final class AccessMethodsResource {
         return add(body, null);
     }
 
-    /**
-     * Get Access Method by ID
-     *
-     * Gets an access method by its ID
-     */
-    public eu.tillor.sdk.generated.models.AccessMethodWithRelations get(String id, Consumer<eu.tillor.sdk.generated.orgs.item.accessmethods.item.AccessMethodsItemRequestBuilder.GetQueryParameters> options, RequestOptions request) {
-        return ctx.send(Ops.O531, new String[] {id}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.accessmethods.item.AccessMethodsItemRequestBuilder(p, a), (b, c, page) -> b.get(rc -> { c.accept(rc); if (options != null) options.accept(rc.queryParameters); }), request);
+    /** Query parameters of {@code accessMethods.get}. Unset fields are not sent. */
+    public static final class GetQuery implements eu.tillor.sdk.internal.TillorQuery {
+        /**
+         * Accepts: ("customer" | "reservation" | "lastAccessLogEntry" | "accessLogEntries" | "operations" | "walletPasses" | "printQueueJobs" | "vehiclePresences" | "eventLogs" | "auditLogs" | "cardLabel")[].
+         * The values are in {@link Include}.
+         */
+        public java.util.List<Include> include;
+
+        /** Values the API accepts for {@code include}. */
+        public enum Include implements com.microsoft.kiota.serialization.ValuedEnum {
+            Customer("customer"),
+            Reservation("reservation"),
+            LastAccessLogEntry("lastAccessLogEntry"),
+            AccessLogEntries("accessLogEntries"),
+            Operations("operations"),
+            WalletPasses("walletPasses"),
+            PrintQueueJobs("printQueueJobs"),
+            VehiclePresences("vehiclePresences"),
+            EventLogs("eventLogs"),
+            AuditLogs("auditLogs"),
+            CardLabel("cardLabel");
+
+            private final String value;
+
+            Include(String value) {
+                this.value = value;
+            }
+
+            @Override
+            public String getValue() {
+                return value;
+            }
+        }
+
+        @Override
+        public java.util.LinkedHashMap<String, Object> toQueryMap() {
+            java.util.LinkedHashMap<String, Object> query = new java.util.LinkedHashMap<>();
+            query.put("include", include);
+            return query;
+        }
     }
 
     /**
@@ -100,7 +541,16 @@ public final class AccessMethodsResource {
      *
      * Gets an access method by its ID
      */
-    public eu.tillor.sdk.generated.models.AccessMethodWithRelations get(String id, Consumer<eu.tillor.sdk.generated.orgs.item.accessmethods.item.AccessMethodsItemRequestBuilder.GetQueryParameters> options) {
+    public eu.tillor.sdk.generated.models.AccessMethodWithRelations get(String id, Consumer<GetQuery> options, RequestOptions request) {
+        return ctx.send(Ops.O531, new String[] {id}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.accessmethods.item.AccessMethodsItemRequestBuilder(p, a), (b, c) -> b.get(rc -> c.accept(rc)), ClientContext.query(new GetQuery(), options), request);
+    }
+
+    /**
+     * Get Access Method by ID
+     *
+     * Gets an access method by its ID
+     */
+    public eu.tillor.sdk.generated.models.AccessMethodWithRelations get(String id, Consumer<GetQuery> options) {
         return get(id, options, null);
     }
 
@@ -119,7 +569,7 @@ public final class AccessMethodsResource {
      * Updates an access method
      */
     public eu.tillor.sdk.generated.models.AccessMethod update(String id, eu.tillor.sdk.generated.orgs.item.accessmethods.item.AccessMethodsPutRequestBody body, RequestOptions request) {
-        return ctx.send(Ops.O532, new String[] {id}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.accessmethods.item.AccessMethodsItemRequestBuilder(p, a), (b, c, page) -> b.put(body, rc -> c.accept(rc)), request);
+        return ctx.send(Ops.O532, new String[] {id}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.accessmethods.item.AccessMethodsItemRequestBuilder(p, a), (b, c) -> b.put(body, rc -> c.accept(rc)), null, request);
     }
 
     /**
@@ -137,7 +587,7 @@ public final class AccessMethodsResource {
      * Deletes an access method
      */
     public java.io.InputStream deleteAccessMethod(String id, RequestOptions request) {
-        return ctx.send(Ops.O533, new String[] {id}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.accessmethods.item.AccessMethodsItemRequestBuilder(p, a), (b, c, page) -> b.delete(rc -> c.accept(rc)), request);
+        return ctx.send(Ops.O533, new String[] {id}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.accessmethods.item.AccessMethodsItemRequestBuilder(p, a), (b, c) -> b.delete(rc -> c.accept(rc)), null, request);
     }
 
     /**
@@ -149,13 +599,19 @@ public final class AccessMethodsResource {
         return deleteAccessMethod(id, null);
     }
 
-    /**
-     * List Unused NFC Tags
-     *
-     * Returns NFC tags from the card registry that are not assigned to any access method. Optionally include a specific value (e.g. current selection) in the list.
-     */
-    public eu.tillor.sdk.generated.orgs.item.accessmethods.unusednfctags.UnusedNfcTagsGetResponse listUnusedNfcTags(Consumer<eu.tillor.sdk.generated.orgs.item.accessmethods.unusednfctags.UnusedNfcTagsRequestBuilder.GetQueryParameters> options, RequestOptions request) {
-        return ctx.send(Ops.O534, new String[] {}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.accessmethods.unusednfctags.UnusedNfcTagsRequestBuilder(p, a), (b, c, page) -> b.get(rc -> { c.accept(rc); if (options != null) options.accept(rc.queryParameters); }), request);
+    /** Query parameters of {@code accessMethods.listUnusedNfcTags}. Unset fields are not sent. */
+    public static final class ListUnusedNfcTagsQuery implements eu.tillor.sdk.internal.TillorQuery {
+        /**
+         * Accepts: string.
+         */
+        public String includeValue;
+
+        @Override
+        public java.util.LinkedHashMap<String, Object> toQueryMap() {
+            java.util.LinkedHashMap<String, Object> query = new java.util.LinkedHashMap<>();
+            query.put("includeValue", includeValue);
+            return query;
+        }
     }
 
     /**
@@ -163,7 +619,16 @@ public final class AccessMethodsResource {
      *
      * Returns NFC tags from the card registry that are not assigned to any access method. Optionally include a specific value (e.g. current selection) in the list.
      */
-    public eu.tillor.sdk.generated.orgs.item.accessmethods.unusednfctags.UnusedNfcTagsGetResponse listUnusedNfcTags(Consumer<eu.tillor.sdk.generated.orgs.item.accessmethods.unusednfctags.UnusedNfcTagsRequestBuilder.GetQueryParameters> options) {
+    public eu.tillor.sdk.generated.orgs.item.accessmethods.unusednfctags.UnusedNfcTagsGetResponse listUnusedNfcTags(Consumer<ListUnusedNfcTagsQuery> options, RequestOptions request) {
+        return ctx.send(Ops.O534, new String[] {}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.accessmethods.unusednfctags.UnusedNfcTagsRequestBuilder(p, a), (b, c) -> b.get(rc -> c.accept(rc)), ClientContext.query(new ListUnusedNfcTagsQuery(), options), request);
+    }
+
+    /**
+     * List Unused NFC Tags
+     *
+     * Returns NFC tags from the card registry that are not assigned to any access method. Optionally include a specific value (e.g. current selection) in the list.
+     */
+    public eu.tillor.sdk.generated.orgs.item.accessmethods.unusednfctags.UnusedNfcTagsGetResponse listUnusedNfcTags(Consumer<ListUnusedNfcTagsQuery> options) {
         return listUnusedNfcTags(options, null);
     }
 
@@ -182,7 +647,7 @@ public final class AccessMethodsResource {
      * Deletes multiple access methods by id (maximum 100)
      */
     public eu.tillor.sdk.generated.orgs.item.accessmethods.bulkdelete.BulkDeletePostResponse deleteAccessMethods(eu.tillor.sdk.generated.orgs.item.accessmethods.bulkdelete.BulkDeletePostRequestBody body, RequestOptions request) {
-        return ctx.send(Ops.O535, new String[] {}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.accessmethods.bulkdelete.BulkDeleteRequestBuilder(p, a), (b, c, page) -> b.post(body, rc -> c.accept(rc)), request);
+        return ctx.send(Ops.O535, new String[] {}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.accessmethods.bulkdelete.BulkDeleteRequestBuilder(p, a), (b, c) -> b.post(body, rc -> c.accept(rc)), null, request);
     }
 
     /**
@@ -200,7 +665,7 @@ public final class AccessMethodsResource {
      * Returns base64 PNG of the QR code for a QR_CODE access method
      */
     public eu.tillor.sdk.generated.orgs.item.accessmethods.item.qrcodeimage.QrCodeImageGetResponse getQrCodeImage(String id, RequestOptions request) {
-        return ctx.send(Ops.O536, new String[] {id}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.accessmethods.item.qrcodeimage.QrCodeImageRequestBuilder(p, a), (b, c, page) -> b.get(rc -> c.accept(rc)), request);
+        return ctx.send(Ops.O536, new String[] {id}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.accessmethods.item.qrcodeimage.QrCodeImageRequestBuilder(p, a), (b, c) -> b.get(rc -> c.accept(rc)), null, request);
     }
 
     /**
@@ -218,7 +683,7 @@ public final class AccessMethodsResource {
      * Sends the QR code personal URL to the customer by email, SMS, and/or WhatsApp.
      */
     public eu.tillor.sdk.generated.orgs.item.accessmethods.item.sendnotification.SendNotificationPostResponse sendQrNotification(String id, eu.tillor.sdk.generated.orgs.item.accessmethods.item.sendnotification.SendNotificationPostRequestBody body, RequestOptions request) {
-        return ctx.send(Ops.O537, new String[] {id}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.accessmethods.item.sendnotification.SendNotificationRequestBuilder(p, a), (b, c, page) -> b.post(body, rc -> c.accept(rc)), request);
+        return ctx.send(Ops.O537, new String[] {id}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.accessmethods.item.sendnotification.SendNotificationRequestBuilder(p, a), (b, c) -> b.post(body, rc -> c.accept(rc)), null, request);
     }
 
     /**
@@ -236,7 +701,7 @@ public final class AccessMethodsResource {
      * Queues a QR code for printing as a thermal entrance ticket
      */
     public eu.tillor.sdk.generated.orgs.item.accessmethods.item.printqrlabel.PrintQrLabelPostResponse printQrCodeLabel(String id, RequestOptions request) {
-        return ctx.send(Ops.O538, new String[] {id}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.accessmethods.item.printqrlabel.PrintQrLabelRequestBuilder(p, a), (b, c, page) -> b.post(rc -> c.accept(rc)), request);
+        return ctx.send(Ops.O538, new String[] {id}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.accessmethods.item.printqrlabel.PrintQrLabelRequestBuilder(p, a), (b, c) -> b.post(rc -> c.accept(rc)), null, request);
     }
 
     /**
@@ -254,7 +719,7 @@ public final class AccessMethodsResource {
      * For NFC/QR, queues remove+add whitelist operations on matching controllers and pings the connector. For LPR, queues empty-command operations on LPR controllers when present, otherwise one controller-less history op (connector ACK), and pings the connector to refetch access methods.
      */
     public eu.tillor.sdk.generated.orgs.item.accessmethods.item.syncconnector.SyncConnectorPostResponse syncWithConnector(String id, RequestOptions request) {
-        return ctx.send(Ops.O539, new String[] {id}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.accessmethods.item.syncconnector.SyncConnectorRequestBuilder(p, a), (b, c, page) -> b.post(rc -> c.accept(rc)), request);
+        return ctx.send(Ops.O539, new String[] {id}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.accessmethods.item.syncconnector.SyncConnectorRequestBuilder(p, a), (b, c) -> b.post(rc -> c.accept(rc)), null, request);
     }
 
     /**
@@ -272,7 +737,7 @@ public final class AccessMethodsResource {
      * Imports access methods from an Excel export file (e.g. Camping Vlasaard export). Matches customers by the '#' column (customer displayId).
      */
     public eu.tillor.sdk.generated.orgs.item.accessmethods.importfromaccessexport.ImportFromAccessExportPostResponse importFromAccessExport(java.util.Map<String, ?> body, RequestOptions request) {
-        return ctx.send(Ops.O540, new String[] {}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.accessmethods.importfromaccessexport.ImportFromAccessExportRequestBuilder(p, a), (b, c, page) -> b.post(ClientContext.multipart(body), rc -> c.accept(rc)), request);
+        return ctx.send(Ops.O540, new String[] {}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.accessmethods.importfromaccessexport.ImportFromAccessExportRequestBuilder(p, a), (b, c) -> b.post(ClientContext.multipart(body), rc -> c.accept(rc)), null, request);
     }
 
     /**

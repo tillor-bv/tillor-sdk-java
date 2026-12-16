@@ -132,7 +132,7 @@ public class InvoiceItemWithActionsAndProduct implements AdditionalDataHolder, P
      */
     @jakarta.annotation.Nonnull
     public Map<String, Object> getAdditionalData() {
-        return this.additionalData;
+        return eu.tillor.sdk.internal.Json.nativeValues(this.additionalData);
     }
     /**
      * Gets the amountPerUnit property value. The amountPerUnit property
@@ -361,7 +361,7 @@ public class InvoiceItemWithActionsAndProduct implements AdditionalDataHolder, P
         writer.writeDoubleValue("taxPercentage", this.getTaxPercentage());
         writer.writeEnumValue("taxRegime", this.getTaxRegime());
         writer.writeOffsetDateTimeValue("updatedAt", this.getUpdatedAt());
-        writer.writeAdditionalData(this.getAdditionalData());
+        writer.writeAdditionalData(eu.tillor.sdk.internal.Json.nodeValues(this.getAdditionalData()));
     }
     /**
      * Sets the actions property value. The actions property

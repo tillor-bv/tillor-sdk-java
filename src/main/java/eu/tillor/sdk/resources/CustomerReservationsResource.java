@@ -14,13 +14,534 @@ public final class CustomerReservationsResource {
         this.ctx = ctx;
     }
 
-    /**
-     * List Customer Reservations
-     *
-     * Lists reservations for a customer with pagination, filtering, and sorting.
-     */
-    public eu.tillor.sdk.Page<eu.tillor.sdk.generated.models.ReservationWithRelations> page(String customerId, Consumer<eu.tillor.sdk.generated.orgs.item.customers.item.reservations.ReservationsRequestBuilder.GetQueryParameters> options, RequestOptions request) {
-        return ctx.page(Ops.O372, new String[] {customerId}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.customers.item.reservations.ReservationsRequestBuilder(p, a), (b, c, page) -> b.get(rc -> { c.accept(rc); if (options != null) options.accept(rc.queryParameters); if (page != null) rc.queryParameters.page = page; }), r -> r.getItems(), r -> r.getMeta(), request);
+    /** Query parameters of {@code customerReservations.list}. Unset fields are not sent. */
+    public static final class ListQuery implements eu.tillor.sdk.internal.TillorQuery {
+        /**
+         * Accepts: integer.
+         */
+        public Integer page;
+        /**
+         * Accepts: integer.
+         */
+        public Integer limit;
+        /**
+         * Accepts: "id" | "displayId" | "status" | "note" | "checkIn" | "checkOut" | "checkedInAt" | "checkedOutAt" | "canceledAt" | "numberOfToddlers" | "numberOfChildren" | "numberOfAdults" | "numberOfAnimals" | "paidUntil" | "createdAt" | "updatedAt" | "preferredTerrainId" | "customerId" | "reservationGroupId" | "licensePlates" | "customFields" | "allowOnlinePayments" | "sendConfirmationEmails" | "source" | "bookingReference" | "holdExpiresAt" | "bookingSnapshot" | "invoiceId" | "pendingPaymentMailSentAt" | "balanceReminderSentAt" | "arrivalReminderSentAt" | "checkoutFollowUpSentAt".
+         * The values are in {@link SortBy}.
+         */
+        public SortBy sortBy;
+        /**
+         * Accepts: "asc" | "desc".
+         * The values are in {@link SortDir}.
+         */
+        public SortDir sortDir;
+        /**
+         * Accepts: ("customer" | "preferredTerrain" | "occupations" | "guestSegments" | "extras" | "accessMethods" | "invoiceItems" | "promoCodeRedemption" | "reservationGroup" | "comments" | "tasks" | "eventLogs" | "auditLogs" | "invoice")[].
+         * The values are in {@link Include}.
+         */
+        public java.util.List<Include> include;
+        /**
+         * Accepts: string | string[] | null.
+         * Build it with {@link eu.tillor.sdk.Filter}.
+         */
+        public eu.tillor.sdk.Filter preferredTerrainId;
+        /**
+         * Accepts: string | string[] | null.
+         * Build it with {@link eu.tillor.sdk.Filter}.
+         */
+        public eu.tillor.sdk.Filter reservationGroupId;
+        /**
+         * Accepts: string | string[] | null.
+         * Build it with {@link eu.tillor.sdk.Filter}.
+         */
+        public eu.tillor.sdk.Filter invoiceId;
+        /**
+         * Accepts: "REQUESTED" | "PENDING_PAYMENT" | "BOOKED" | "CHECKED_IN" | "CHECKED_OUT" | "CANCELED" | ("REQUESTED" | "PENDING_PAYMENT" | "BOOKED" | "CHECKED_IN" | "CHECKED_OUT" | "CANCELED")[] | {in, notIn}.
+         * Build it with {@link eu.tillor.sdk.Filter}; the values are in {@link Status}.
+         */
+        public eu.tillor.sdk.Filter status;
+        /**
+         * Accepts: "STAFF" | "WEBSITE" | "API" | ("STAFF" | "WEBSITE" | "API")[] | {in, notIn}.
+         * Build it with {@link eu.tillor.sdk.Filter}; the values are in {@link Source}.
+         */
+        public eu.tillor.sdk.Filter source;
+        /**
+         * Accepts: boolean.
+         */
+        public Boolean allowOnlinePayments;
+        /**
+         * Accepts: boolean.
+         */
+        public Boolean sendConfirmationEmails;
+        /**
+         * Accepts: number | {or} | {min, max, eq}.
+         * Build it with {@link eu.tillor.sdk.Filter}.
+         */
+        public eu.tillor.sdk.Filter numberOfToddlers;
+        /**
+         * Accepts: number | {or} | {min, max, eq}.
+         * Build it with {@link eu.tillor.sdk.Filter}.
+         */
+        public eu.tillor.sdk.Filter numberOfChildren;
+        /**
+         * Accepts: number | {or} | {min, max, eq}.
+         * Build it with {@link eu.tillor.sdk.Filter}.
+         */
+        public eu.tillor.sdk.Filter numberOfAdults;
+        /**
+         * Accepts: number | {or} | {min, max, eq}.
+         * Build it with {@link eu.tillor.sdk.Filter}.
+         */
+        public eu.tillor.sdk.Filter numberOfAnimals;
+        /**
+         * Accepts: {from, to} | null.
+         * Build it with {@link eu.tillor.sdk.Filter}.
+         */
+        public eu.tillor.sdk.Filter checkIn;
+        /**
+         * Accepts: {from, to} | null.
+         * Build it with {@link eu.tillor.sdk.Filter}.
+         */
+        public eu.tillor.sdk.Filter checkOut;
+        /**
+         * Accepts: {from, to} | null.
+         * Build it with {@link eu.tillor.sdk.Filter}.
+         */
+        public eu.tillor.sdk.Filter checkedInAt;
+        /**
+         * Accepts: {from, to} | null.
+         * Build it with {@link eu.tillor.sdk.Filter}.
+         */
+        public eu.tillor.sdk.Filter checkedOutAt;
+        /**
+         * Accepts: {from, to} | null.
+         * Build it with {@link eu.tillor.sdk.Filter}.
+         */
+        public eu.tillor.sdk.Filter canceledAt;
+        /**
+         * Accepts: {from, to} | null.
+         * Build it with {@link eu.tillor.sdk.Filter}.
+         */
+        public eu.tillor.sdk.Filter paidUntil;
+        /**
+         * Accepts: {from, to} | null.
+         * Build it with {@link eu.tillor.sdk.Filter}.
+         */
+        public eu.tillor.sdk.Filter createdAt;
+        /**
+         * Accepts: {from, to} | null.
+         * Build it with {@link eu.tillor.sdk.Filter}.
+         */
+        public eu.tillor.sdk.Filter updatedAt;
+        /**
+         * Accepts: {from, to} | null.
+         * Build it with {@link eu.tillor.sdk.Filter}.
+         */
+        public eu.tillor.sdk.Filter holdExpiresAt;
+        /**
+         * Accepts: {from, to} | null.
+         * Build it with {@link eu.tillor.sdk.Filter}.
+         */
+        public eu.tillor.sdk.Filter pendingPaymentMailSentAt;
+        /**
+         * Accepts: {from, to} | null.
+         * Build it with {@link eu.tillor.sdk.Filter}.
+         */
+        public eu.tillor.sdk.Filter balanceReminderSentAt;
+        /**
+         * Accepts: {from, to} | null.
+         * Build it with {@link eu.tillor.sdk.Filter}.
+         */
+        public eu.tillor.sdk.Filter arrivalReminderSentAt;
+        /**
+         * Accepts: {from, to} | null.
+         * Build it with {@link eu.tillor.sdk.Filter}.
+         */
+        public eu.tillor.sdk.Filter checkoutFollowUpSentAt;
+        /**
+         * Accepts: string | string[] | {in, contains, startsWith, endsWith, mode}.
+         * Build it with {@link eu.tillor.sdk.Filter}.
+         */
+        public eu.tillor.sdk.Filter displayId;
+        /**
+         * Accepts: string | string[] | {in, contains, startsWith, endsWith, mode}.
+         * Build it with {@link eu.tillor.sdk.Filter}.
+         */
+        public eu.tillor.sdk.Filter note;
+        /**
+         * Accepts: string | string[] | {in, contains, startsWith, endsWith, mode}.
+         * Build it with {@link eu.tillor.sdk.Filter}.
+         */
+        public eu.tillor.sdk.Filter licensePlates;
+        /**
+         * Accepts: string | string[] | {in, contains, startsWith, endsWith, mode}.
+         * Build it with {@link eu.tillor.sdk.Filter}.
+         */
+        public eu.tillor.sdk.Filter bookingReference;
+        /**
+         * Accepts: {key: value}.
+         */
+        public java.util.Map<String, Object> customFields;
+        /**
+         * Accepts: {key: value}.
+         */
+        public java.util.Map<String, Object> bookingSnapshot;
+        /**
+         * Accepts: boolean.
+         */
+        public Boolean hasOccupations;
+        /**
+         * Accepts: boolean.
+         */
+        public Boolean hasNoOccupations;
+        /**
+         * Accepts: boolean.
+         */
+        public Boolean hasGuestSegments;
+        /**
+         * Accepts: boolean.
+         */
+        public Boolean hasNoGuestSegments;
+        /**
+         * Accepts: boolean.
+         */
+        public Boolean hasExtras;
+        /**
+         * Accepts: boolean.
+         */
+        public Boolean hasNoExtras;
+        /**
+         * Accepts: boolean.
+         */
+        public Boolean hasAccessMethods;
+        /**
+         * Accepts: boolean.
+         */
+        public Boolean hasNoAccessMethods;
+        /**
+         * Accepts: boolean.
+         */
+        public Boolean hasInvoiceItems;
+        /**
+         * Accepts: boolean.
+         */
+        public Boolean hasNoInvoiceItems;
+        /**
+         * Accepts: boolean.
+         */
+        public Boolean hasComments;
+        /**
+         * Accepts: boolean.
+         */
+        public Boolean hasNoComments;
+        /**
+         * Accepts: boolean.
+         */
+        public Boolean hasTasks;
+        /**
+         * Accepts: boolean.
+         */
+        public Boolean hasNoTasks;
+        /**
+         * Accepts: boolean.
+         */
+        public Boolean hasEventLogs;
+        /**
+         * Accepts: boolean.
+         */
+        public Boolean hasNoEventLogs;
+        /**
+         * Accepts: boolean.
+         */
+        public Boolean hasAuditLogs;
+        /**
+         * Accepts: boolean.
+         */
+        public Boolean hasNoAuditLogs;
+        /**
+         * Accepts: string | string[] | {in, contains, startsWith, endsWith, mode}.
+         * Build it with {@link eu.tillor.sdk.Filter}.
+         */
+        public eu.tillor.sdk.Filter occupationId;
+        /**
+         * Accepts: string | string[] | {in, contains, startsWith, endsWith, mode}.
+         * Build it with {@link eu.tillor.sdk.Filter}.
+         */
+        public eu.tillor.sdk.Filter guestSegmentId;
+        /**
+         * Accepts: string | string[] | {in, contains, startsWith, endsWith, mode}.
+         * Build it with {@link eu.tillor.sdk.Filter}.
+         */
+        public eu.tillor.sdk.Filter extraId;
+        /**
+         * Accepts: string | string[] | {in, contains, startsWith, endsWith, mode}.
+         * Build it with {@link eu.tillor.sdk.Filter}.
+         */
+        public eu.tillor.sdk.Filter accessMethodId;
+        /**
+         * Accepts: string | string[] | {in, contains, startsWith, endsWith, mode}.
+         * Build it with {@link eu.tillor.sdk.Filter}.
+         */
+        public eu.tillor.sdk.Filter invoiceItemId;
+        /**
+         * Accepts: string | string[] | {in, contains, startsWith, endsWith, mode}.
+         * Build it with {@link eu.tillor.sdk.Filter}.
+         */
+        public eu.tillor.sdk.Filter commentId;
+        /**
+         * Accepts: string | string[] | {in, contains, startsWith, endsWith, mode}.
+         * Build it with {@link eu.tillor.sdk.Filter}.
+         */
+        public eu.tillor.sdk.Filter taskId;
+        /**
+         * Accepts: string | string[] | {in, contains, startsWith, endsWith, mode}.
+         * Build it with {@link eu.tillor.sdk.Filter}.
+         */
+        public eu.tillor.sdk.Filter eventLogId;
+        /**
+         * Accepts: string | string[] | {in, contains, startsWith, endsWith, mode}.
+         * Build it with {@link eu.tillor.sdk.Filter}.
+         */
+        public eu.tillor.sdk.Filter auditLogId;
+        /**
+         * Accepts: boolean.
+         */
+        public Boolean hasPreferredTerrain;
+        /**
+         * Accepts: boolean.
+         */
+        public Boolean hasNoPreferredTerrain;
+        /**
+         * Accepts: boolean.
+         */
+        public Boolean hasReservationGroup;
+        /**
+         * Accepts: boolean.
+         */
+        public Boolean hasNoReservationGroup;
+        /**
+         * Accepts: boolean.
+         */
+        public Boolean hasInvoice;
+        /**
+         * Accepts: boolean.
+         */
+        public Boolean hasNoInvoice;
+        /**
+         * Accepts: date-time.
+         */
+        public java.time.OffsetDateTime mapViewOn;
+        /**
+         * Accepts: integer.
+         */
+        public Integer mapUpcomingHorizonDays;
+
+        /** Values the API accepts for {@code sortBy}. */
+        public enum SortBy implements com.microsoft.kiota.serialization.ValuedEnum {
+            Id("id"),
+            DisplayId("displayId"),
+            Status("status"),
+            Note("note"),
+            CheckIn("checkIn"),
+            CheckOut("checkOut"),
+            CheckedInAt("checkedInAt"),
+            CheckedOutAt("checkedOutAt"),
+            CanceledAt("canceledAt"),
+            NumberOfToddlers("numberOfToddlers"),
+            NumberOfChildren("numberOfChildren"),
+            NumberOfAdults("numberOfAdults"),
+            NumberOfAnimals("numberOfAnimals"),
+            PaidUntil("paidUntil"),
+            CreatedAt("createdAt"),
+            UpdatedAt("updatedAt"),
+            PreferredTerrainId("preferredTerrainId"),
+            CustomerId("customerId"),
+            ReservationGroupId("reservationGroupId"),
+            LicensePlates("licensePlates"),
+            CustomFields("customFields"),
+            AllowOnlinePayments("allowOnlinePayments"),
+            SendConfirmationEmails("sendConfirmationEmails"),
+            Source("source"),
+            BookingReference("bookingReference"),
+            HoldExpiresAt("holdExpiresAt"),
+            BookingSnapshot("bookingSnapshot"),
+            InvoiceId("invoiceId"),
+            PendingPaymentMailSentAt("pendingPaymentMailSentAt"),
+            BalanceReminderSentAt("balanceReminderSentAt"),
+            ArrivalReminderSentAt("arrivalReminderSentAt"),
+            CheckoutFollowUpSentAt("checkoutFollowUpSentAt");
+
+            private final String value;
+
+            SortBy(String value) {
+                this.value = value;
+            }
+
+            @Override
+            public String getValue() {
+                return value;
+            }
+        }
+
+        /** Values the API accepts for {@code sortDir}. */
+        public enum SortDir implements com.microsoft.kiota.serialization.ValuedEnum {
+            Asc("asc"),
+            Desc("desc");
+
+            private final String value;
+
+            SortDir(String value) {
+                this.value = value;
+            }
+
+            @Override
+            public String getValue() {
+                return value;
+            }
+        }
+
+        /** Values the API accepts for {@code include}. */
+        public enum Include implements com.microsoft.kiota.serialization.ValuedEnum {
+            Customer("customer"),
+            PreferredTerrain("preferredTerrain"),
+            Occupations("occupations"),
+            GuestSegments("guestSegments"),
+            Extras("extras"),
+            AccessMethods("accessMethods"),
+            InvoiceItems("invoiceItems"),
+            PromoCodeRedemption("promoCodeRedemption"),
+            ReservationGroup("reservationGroup"),
+            Comments("comments"),
+            Tasks("tasks"),
+            EventLogs("eventLogs"),
+            AuditLogs("auditLogs"),
+            Invoice("invoice");
+
+            private final String value;
+
+            Include(String value) {
+                this.value = value;
+            }
+
+            @Override
+            public String getValue() {
+                return value;
+            }
+        }
+
+        /** Values the API accepts for {@code status}. */
+        public enum Status implements com.microsoft.kiota.serialization.ValuedEnum {
+            REQUESTED("REQUESTED"),
+            PENDING_PAYMENT("PENDING_PAYMENT"),
+            BOOKED("BOOKED"),
+            CHECKED_IN("CHECKED_IN"),
+            CHECKED_OUT("CHECKED_OUT"),
+            CANCELED("CANCELED");
+
+            private final String value;
+
+            Status(String value) {
+                this.value = value;
+            }
+
+            @Override
+            public String getValue() {
+                return value;
+            }
+        }
+
+        /** Values the API accepts for {@code source}. */
+        public enum Source implements com.microsoft.kiota.serialization.ValuedEnum {
+            STAFF("STAFF"),
+            WEBSITE("WEBSITE"),
+            API("API");
+
+            private final String value;
+
+            Source(String value) {
+                this.value = value;
+            }
+
+            @Override
+            public String getValue() {
+                return value;
+            }
+        }
+
+        @Override
+        public java.util.LinkedHashMap<String, Object> toQueryMap() {
+            java.util.LinkedHashMap<String, Object> query = new java.util.LinkedHashMap<>();
+            query.put("page", page);
+            query.put("limit", limit);
+            query.put("sortBy", sortBy);
+            query.put("sortDir", sortDir);
+            query.put("include", include);
+            query.put("preferredTerrainId", preferredTerrainId);
+            query.put("reservationGroupId", reservationGroupId);
+            query.put("invoiceId", invoiceId);
+            query.put("status", status);
+            query.put("source", source);
+            query.put("allowOnlinePayments", allowOnlinePayments);
+            query.put("sendConfirmationEmails", sendConfirmationEmails);
+            query.put("numberOfToddlers", numberOfToddlers);
+            query.put("numberOfChildren", numberOfChildren);
+            query.put("numberOfAdults", numberOfAdults);
+            query.put("numberOfAnimals", numberOfAnimals);
+            query.put("checkIn", checkIn);
+            query.put("checkOut", checkOut);
+            query.put("checkedInAt", checkedInAt);
+            query.put("checkedOutAt", checkedOutAt);
+            query.put("canceledAt", canceledAt);
+            query.put("paidUntil", paidUntil);
+            query.put("createdAt", createdAt);
+            query.put("updatedAt", updatedAt);
+            query.put("holdExpiresAt", holdExpiresAt);
+            query.put("pendingPaymentMailSentAt", pendingPaymentMailSentAt);
+            query.put("balanceReminderSentAt", balanceReminderSentAt);
+            query.put("arrivalReminderSentAt", arrivalReminderSentAt);
+            query.put("checkoutFollowUpSentAt", checkoutFollowUpSentAt);
+            query.put("displayId", displayId);
+            query.put("note", note);
+            query.put("licensePlates", licensePlates);
+            query.put("bookingReference", bookingReference);
+            query.put("customFields", customFields);
+            query.put("bookingSnapshot", bookingSnapshot);
+            query.put("hasOccupations", hasOccupations);
+            query.put("hasNoOccupations", hasNoOccupations);
+            query.put("hasGuestSegments", hasGuestSegments);
+            query.put("hasNoGuestSegments", hasNoGuestSegments);
+            query.put("hasExtras", hasExtras);
+            query.put("hasNoExtras", hasNoExtras);
+            query.put("hasAccessMethods", hasAccessMethods);
+            query.put("hasNoAccessMethods", hasNoAccessMethods);
+            query.put("hasInvoiceItems", hasInvoiceItems);
+            query.put("hasNoInvoiceItems", hasNoInvoiceItems);
+            query.put("hasComments", hasComments);
+            query.put("hasNoComments", hasNoComments);
+            query.put("hasTasks", hasTasks);
+            query.put("hasNoTasks", hasNoTasks);
+            query.put("hasEventLogs", hasEventLogs);
+            query.put("hasNoEventLogs", hasNoEventLogs);
+            query.put("hasAuditLogs", hasAuditLogs);
+            query.put("hasNoAuditLogs", hasNoAuditLogs);
+            query.put("occupationId", occupationId);
+            query.put("guestSegmentId", guestSegmentId);
+            query.put("extraId", extraId);
+            query.put("accessMethodId", accessMethodId);
+            query.put("invoiceItemId", invoiceItemId);
+            query.put("commentId", commentId);
+            query.put("taskId", taskId);
+            query.put("eventLogId", eventLogId);
+            query.put("auditLogId", auditLogId);
+            query.put("hasPreferredTerrain", hasPreferredTerrain);
+            query.put("hasNoPreferredTerrain", hasNoPreferredTerrain);
+            query.put("hasReservationGroup", hasReservationGroup);
+            query.put("hasNoReservationGroup", hasNoReservationGroup);
+            query.put("hasInvoice", hasInvoice);
+            query.put("hasNoInvoice", hasNoInvoice);
+            query.put("mapViewOn", mapViewOn);
+            query.put("mapUpcomingHorizonDays", mapUpcomingHorizonDays);
+            return query;
+        }
     }
 
     /**
@@ -28,7 +549,16 @@ public final class CustomerReservationsResource {
      *
      * Lists reservations for a customer with pagination, filtering, and sorting.
      */
-    public eu.tillor.sdk.Page<eu.tillor.sdk.generated.models.ReservationWithRelations> page(String customerId, Consumer<eu.tillor.sdk.generated.orgs.item.customers.item.reservations.ReservationsRequestBuilder.GetQueryParameters> options) {
+    public eu.tillor.sdk.Page<eu.tillor.sdk.generated.models.ReservationWithRelations> page(String customerId, Consumer<ListQuery> options, RequestOptions request) {
+        return ctx.page(Ops.O372, new String[] {customerId}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.customers.item.reservations.ReservationsRequestBuilder(p, a), (b, c) -> b.get(rc -> c.accept(rc)), r -> r.getItems(), r -> r.getMeta(), ClientContext.query(new ListQuery(), options), request);
+    }
+
+    /**
+     * List Customer Reservations
+     *
+     * Lists reservations for a customer with pagination, filtering, and sorting.
+     */
+    public eu.tillor.sdk.Page<eu.tillor.sdk.generated.models.ReservationWithRelations> page(String customerId, Consumer<ListQuery> options) {
         return page(customerId, options, null);
     }
 
@@ -46,8 +576,8 @@ public final class CustomerReservationsResource {
      *
      * Lists reservations for a customer with pagination, filtering, and sorting.
      */
-    public eu.tillor.sdk.PageIterable<eu.tillor.sdk.generated.models.ReservationWithRelations> iterate(String customerId, Consumer<eu.tillor.sdk.generated.orgs.item.customers.item.reservations.ReservationsRequestBuilder.GetQueryParameters> options, RequestOptions request) {
-        return ctx.iterate(Ops.O372, new String[] {customerId}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.customers.item.reservations.ReservationsRequestBuilder(p, a), (b, c, page) -> b.get(rc -> { c.accept(rc); if (options != null) options.accept(rc.queryParameters); if (page != null) rc.queryParameters.page = page; }), r -> r.getItems(), r -> r.getMeta(), request);
+    public eu.tillor.sdk.PageIterable<eu.tillor.sdk.generated.models.ReservationWithRelations> iterate(String customerId, Consumer<ListQuery> options, RequestOptions request) {
+        return ctx.iterate(Ops.O372, new String[] {customerId}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.customers.item.reservations.ReservationsRequestBuilder(p, a), (b, c) -> b.get(rc -> c.accept(rc)), r -> r.getItems(), r -> r.getMeta(), ClientContext.query(new ListQuery(), options), request);
     }
 
     /**
@@ -55,7 +585,7 @@ public final class CustomerReservationsResource {
      *
      * Lists reservations for a customer with pagination, filtering, and sorting.
      */
-    public eu.tillor.sdk.PageIterable<eu.tillor.sdk.generated.models.ReservationWithRelations> iterate(String customerId, Consumer<eu.tillor.sdk.generated.orgs.item.customers.item.reservations.ReservationsRequestBuilder.GetQueryParameters> options) {
+    public eu.tillor.sdk.PageIterable<eu.tillor.sdk.generated.models.ReservationWithRelations> iterate(String customerId, Consumer<ListQuery> options) {
         return iterate(customerId, options, null);
     }
 

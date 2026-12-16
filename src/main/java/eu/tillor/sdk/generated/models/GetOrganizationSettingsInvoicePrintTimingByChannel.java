@@ -55,7 +55,7 @@ public class GetOrganizationSettingsInvoicePrintTimingByChannel implements Addit
      */
     @jakarta.annotation.Nonnull
     public Map<String, Object> getAdditionalData() {
-        return this.additionalData;
+        return eu.tillor.sdk.internal.Json.nativeValues(this.additionalData);
     }
     /**
      * Gets the BANK_TRANSFER property value. The BANK_TRANSFER property
@@ -122,7 +122,7 @@ public class GetOrganizationSettingsInvoicePrintTimingByChannel implements Addit
         writer.writeEnumValue("MANUAL", this.getMANUAL());
         writer.writeEnumValue("ONLINE", this.getONLINE());
         writer.writeEnumValue("TERMINAL", this.getTERMINAL());
-        writer.writeAdditionalData(this.getAdditionalData());
+        writer.writeAdditionalData(eu.tillor.sdk.internal.Json.nodeValues(this.getAdditionalData()));
     }
     /**
      * Sets the AdditionalData property value. Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.

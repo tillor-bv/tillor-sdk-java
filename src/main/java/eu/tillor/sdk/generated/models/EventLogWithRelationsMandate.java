@@ -61,7 +61,7 @@ public class EventLogWithRelationsMandate implements AdditionalDataHolder, Parsa
     /**
      * The providerInfo property
      */
-    private UntypedNode providerInfo;
+    private Object providerInfo;
     /**
      * The setupPaymentId property
      */
@@ -96,7 +96,7 @@ public class EventLogWithRelationsMandate implements AdditionalDataHolder, Parsa
      */
     @jakarta.annotation.Nonnull
     public Map<String, Object> getAdditionalData() {
-        return this.additionalData;
+        return eu.tillor.sdk.internal.Json.nativeValues(this.additionalData);
     }
     /**
      * Gets the createdAt property value. The createdAt property
@@ -147,7 +147,7 @@ public class EventLogWithRelationsMandate implements AdditionalDataHolder, Parsa
         deserializerMap.put("maximumAmount", (n) -> { this.setMaximumAmount(n.getDoubleValue()); });
         deserializerMap.put("paymentMethod", (n) -> { this.setPaymentMethod(n.getEnumValue(EventLogWithRelationsMandatePaymentMethod::forValue)); });
         deserializerMap.put("provider", (n) -> { this.setProvider(n.getEnumValue(EventLogWithRelationsMandateProvider::forValue)); });
-        deserializerMap.put("providerInfo", (n) -> { this.setProviderInfo(n.getObjectValue(UntypedNode::createFromDiscriminatorValue)); });
+        deserializerMap.put("providerInfo", (n) -> { this.setProviderInfo(eu.tillor.sdk.internal.Json.toNative(n.getObjectValue(UntypedNode::createFromDiscriminatorValue))); });
         deserializerMap.put("setupPaymentId", (n) -> { this.setSetupPaymentId(n.getStringValue()); });
         deserializerMap.put("status", (n) -> { this.setStatus(n.getEnumValue(EventLogWithRelationsMandateStatus::forValue)); });
         deserializerMap.put("updatedAt", (n) -> { this.setUpdatedAt(n.getOffsetDateTimeValue()); });
@@ -203,10 +203,10 @@ public class EventLogWithRelationsMandate implements AdditionalDataHolder, Parsa
     }
     /**
      * Gets the providerInfo property value. The providerInfo property
-     * @return a {@link UntypedNode}
+     * @return a {@link Object}: a Map, List, String, Number, Boolean or null
      */
     @jakarta.annotation.Nullable
-    public UntypedNode getProviderInfo() {
+    public Object getProviderInfo() {
         return this.providerInfo;
     }
     /**
@@ -249,11 +249,11 @@ public class EventLogWithRelationsMandate implements AdditionalDataHolder, Parsa
         writer.writeDoubleValue("maximumAmount", this.getMaximumAmount());
         writer.writeEnumValue("paymentMethod", this.getPaymentMethod());
         writer.writeEnumValue("provider", this.getProvider());
-        writer.writeObjectValue("providerInfo", this.getProviderInfo());
+        writer.writeObjectValue("providerInfo", eu.tillor.sdk.internal.Json.toNode(this.getProviderInfo()));
         writer.writeStringValue("setupPaymentId", this.getSetupPaymentId());
         writer.writeEnumValue("status", this.getStatus());
         writer.writeOffsetDateTimeValue("updatedAt", this.getUpdatedAt());
-        writer.writeAdditionalData(this.getAdditionalData());
+        writer.writeAdditionalData(eu.tillor.sdk.internal.Json.nodeValues(this.getAdditionalData()));
     }
     /**
      * Sets the AdditionalData property value. Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.
@@ -336,7 +336,7 @@ public class EventLogWithRelationsMandate implements AdditionalDataHolder, Parsa
      * Sets the providerInfo property value. The providerInfo property
      * @param value Value to set for the providerInfo property.
      */
-    public void setProviderInfo(@jakarta.annotation.Nullable final UntypedNode value) {
+    public void setProviderInfo(@jakarta.annotation.Nullable final Object value) {
         this.providerInfo = value;
     }
     /**

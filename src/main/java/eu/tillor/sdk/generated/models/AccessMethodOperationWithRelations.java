@@ -160,7 +160,7 @@ public class AccessMethodOperationWithRelations implements AdditionalDataHolder,
      */
     @jakarta.annotation.Nonnull
     public Map<String, Object> getAdditionalData() {
-        return this.additionalData;
+        return eu.tillor.sdk.internal.Json.nativeValues(this.additionalData);
     }
     /**
      * Gets the claimedAt property value. The claimedAt property
@@ -347,7 +347,7 @@ public class AccessMethodOperationWithRelations implements AdditionalDataHolder,
         writer.writeObjectValue("triggeredBy", this.getTriggeredBy());
         writer.writeStringValue("triggeredById", this.getTriggeredById());
         writer.writeOffsetDateTimeValue("updatedAt", this.getUpdatedAt());
-        writer.writeAdditionalData(this.getAdditionalData());
+        writer.writeAdditionalData(eu.tillor.sdk.internal.Json.nodeValues(this.getAdditionalData()));
     }
     /**
      * Sets the accessController property value. Only in the response when the request has `include=accessController`.

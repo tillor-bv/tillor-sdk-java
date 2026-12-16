@@ -88,7 +88,7 @@ public class ControllerStartsGetResponseItems implements AdditionalDataHolder, P
      */
     @jakarta.annotation.Nonnull
     public Map<String, Object> getAdditionalData() {
-        return this.additionalData;
+        return eu.tillor.sdk.internal.Json.nativeValues(this.additionalData);
     }
     /**
      * Gets the amount property value. The amount property
@@ -235,7 +235,7 @@ public class ControllerStartsGetResponseItems implements AdditionalDataHolder, P
         writer.writeEnumValue("refusedReason", this.getRefusedReason());
         writer.writeEnumValue("source", this.getSource());
         writer.writeEnumValue("status", this.getStatus());
-        writer.writeAdditionalData(this.getAdditionalData());
+        writer.writeAdditionalData(eu.tillor.sdk.internal.Json.nodeValues(this.getAdditionalData()));
     }
     /**
      * Sets the AdditionalData property value. Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.

@@ -27,7 +27,7 @@ public class CustomFieldDefinitionConfigFieldsList implements AdditionalDataHold
     /**
      * The config property
      */
-    private UntypedNode config;
+    private Object config;
     /**
      * The description property
      */
@@ -90,7 +90,7 @@ public class CustomFieldDefinitionConfigFieldsList implements AdditionalDataHold
      */
     @jakarta.annotation.Nonnull
     public Map<String, Object> getAdditionalData() {
-        return this.additionalData;
+        return eu.tillor.sdk.internal.Json.nativeValues(this.additionalData);
     }
     /**
      * Gets the apiOnly property value. The apiOnly property
@@ -110,10 +110,10 @@ public class CustomFieldDefinitionConfigFieldsList implements AdditionalDataHold
     }
     /**
      * Gets the config property value. The config property
-     * @return a {@link UntypedNode}
+     * @return a {@link Object}: a Map, List, String, Number, Boolean or null
      */
     @jakarta.annotation.Nullable
-    public UntypedNode getConfig() {
+    public Object getConfig() {
         return this.config;
     }
     /**
@@ -141,7 +141,7 @@ public class CustomFieldDefinitionConfigFieldsList implements AdditionalDataHold
         final HashMap<String, java.util.function.Consumer<ParseNode>> deserializerMap = new HashMap<String, java.util.function.Consumer<ParseNode>>(13);
         deserializerMap.put("apiOnly", (n) -> { this.setApiOnly(n.getBooleanValue()); });
         deserializerMap.put("apiOnlyReadOnly", (n) -> { this.setApiOnlyReadOnly(n.getBooleanValue()); });
-        deserializerMap.put("config", (n) -> { this.setConfig(n.getObjectValue(UntypedNode::createFromDiscriminatorValue)); });
+        deserializerMap.put("config", (n) -> { this.setConfig(eu.tillor.sdk.internal.Json.toNative(n.getObjectValue(UntypedNode::createFromDiscriminatorValue))); });
         deserializerMap.put("description", (n) -> { this.setDescription(n.getStringValue()); });
         deserializerMap.put("encrypted", (n) -> { this.setEncrypted(n.getBooleanValue()); });
         deserializerMap.put("key", (n) -> { this.setKey(n.getStringValue()); });
@@ -226,7 +226,7 @@ public class CustomFieldDefinitionConfigFieldsList implements AdditionalDataHold
         Objects.requireNonNull(writer);
         writer.writeBooleanValue("apiOnly", this.getApiOnly());
         writer.writeBooleanValue("apiOnlyReadOnly", this.getApiOnlyReadOnly());
-        writer.writeObjectValue("config", this.getConfig());
+        writer.writeObjectValue("config", eu.tillor.sdk.internal.Json.toNode(this.getConfig()));
         writer.writeStringValue("description", this.getDescription());
         writer.writeBooleanValue("encrypted", this.getEncrypted());
         writer.writeStringValue("key", this.getKey());
@@ -237,7 +237,7 @@ public class CustomFieldDefinitionConfigFieldsList implements AdditionalDataHold
         writer.writeCollectionOfObjectValues("rules", this.getRules());
         writer.writeStringValue("type", this.getType());
         writer.writeObjectValue("visibleWhen", this.getVisibleWhen());
-        writer.writeAdditionalData(this.getAdditionalData());
+        writer.writeAdditionalData(eu.tillor.sdk.internal.Json.nodeValues(this.getAdditionalData()));
     }
     /**
      * Sets the AdditionalData property value. Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.
@@ -264,7 +264,7 @@ public class CustomFieldDefinitionConfigFieldsList implements AdditionalDataHold
      * Sets the config property value. The config property
      * @param value Value to set for the config property.
      */
-    public void setConfig(@jakarta.annotation.Nullable final UntypedNode value) {
+    public void setConfig(@jakarta.annotation.Nullable final Object value) {
         this.config = value;
     }
     /**

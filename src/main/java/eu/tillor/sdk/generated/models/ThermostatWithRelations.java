@@ -110,7 +110,7 @@ public class ThermostatWithRelations implements AdditionalDataHolder, Parsable {
     /**
      * The relays property
      */
-    private UntypedNode relays;
+    private Object relays;
     /**
      * The rssi property
      */
@@ -134,7 +134,7 @@ public class ThermostatWithRelations implements AdditionalDataHolder, Parsable {
     /**
      * The supported property
      */
-    private UntypedNode supported;
+    private Object supported;
     /**
      * The systemOn property
      */
@@ -178,7 +178,7 @@ public class ThermostatWithRelations implements AdditionalDataHolder, Parsable {
     /**
      * The wiring property
      */
-    private UntypedNode wiring;
+    private Object wiring;
     /**
      * Instantiates a new {@link ThermostatWithRelations} and sets the default values.
      */
@@ -201,7 +201,7 @@ public class ThermostatWithRelations implements AdditionalDataHolder, Parsable {
      */
     @jakarta.annotation.Nonnull
     public Map<String, Object> getAdditionalData() {
-        return this.additionalData;
+        return eu.tillor.sdk.internal.Json.nativeValues(this.additionalData);
     }
     /**
      * Gets the auditLogs property value. Only in the response when the request has `include=auditLogs`.
@@ -297,13 +297,13 @@ public class ThermostatWithRelations implements AdditionalDataHolder, Parsable {
         deserializerMap.put("name", (n) -> { this.setName(n.getStringValue()); });
         deserializerMap.put("pendingSettings", (n) -> { this.setPendingSettings(n.getCollectionOfObjectValues(ThermostatCommand::createFromDiscriminatorValue)); });
         deserializerMap.put("planEvent", (n) -> { this.setPlanEvent(n.getEnumValue(ThermostatWithRelationsPlanEvent::forValue)); });
-        deserializerMap.put("relays", (n) -> { this.setRelays(n.getObjectValue(UntypedNode::createFromDiscriminatorValue)); });
+        deserializerMap.put("relays", (n) -> { this.setRelays(eu.tillor.sdk.internal.Json.toNative(n.getObjectValue(UntypedNode::createFromDiscriminatorValue))); });
         deserializerMap.put("rssi", (n) -> { this.setRssi(n.getDoubleValue()); });
         deserializerMap.put("serialNumber", (n) -> { this.setSerialNumber(n.getStringValue()); });
         deserializerMap.put("sf", (n) -> { this.setSf(n.getDoubleValue()); });
         deserializerMap.put("signalQuality", (n) -> { this.setSignalQuality(n.getDoubleValue()); });
         deserializerMap.put("snr", (n) -> { this.setSnr(n.getDoubleValue()); });
-        deserializerMap.put("supported", (n) -> { this.setSupported(n.getObjectValue(UntypedNode::createFromDiscriminatorValue)); });
+        deserializerMap.put("supported", (n) -> { this.setSupported(eu.tillor.sdk.internal.Json.toNative(n.getObjectValue(UntypedNode::createFromDiscriminatorValue))); });
         deserializerMap.put("systemOn", (n) -> { this.setSystemOn(n.getBooleanValue()); });
         deserializerMap.put("targetTemperature", (n) -> { this.setTargetTemperature(n.getDoubleValue()); });
         deserializerMap.put("temperature", (n) -> { this.setTemperature(n.getDoubleValue()); });
@@ -314,7 +314,7 @@ public class ThermostatWithRelations implements AdditionalDataHolder, Parsable {
         deserializerMap.put("terrainId", (n) -> { this.setTerrainId(n.getStringValue()); });
         deserializerMap.put("thermostatCommands", (n) -> { this.setThermostatCommands(n.getCollectionOfObjectValues(ThermostatCommand::createFromDiscriminatorValue)); });
         deserializerMap.put("updatedAt", (n) -> { this.setUpdatedAt(n.getOffsetDateTimeValue()); });
-        deserializerMap.put("wiring", (n) -> { this.setWiring(n.getObjectValue(UntypedNode::createFromDiscriminatorValue)); });
+        deserializerMap.put("wiring", (n) -> { this.setWiring(eu.tillor.sdk.internal.Json.toNative(n.getObjectValue(UntypedNode::createFromDiscriminatorValue))); });
         return deserializerMap;
     }
     /**
@@ -439,10 +439,10 @@ public class ThermostatWithRelations implements AdditionalDataHolder, Parsable {
     }
     /**
      * Gets the relays property value. The relays property
-     * @return a {@link UntypedNode}
+     * @return a {@link Object}: a Map, List, String, Number, Boolean or null
      */
     @jakarta.annotation.Nullable
-    public UntypedNode getRelays() {
+    public Object getRelays() {
         return this.relays;
     }
     /**
@@ -487,10 +487,10 @@ public class ThermostatWithRelations implements AdditionalDataHolder, Parsable {
     }
     /**
      * Gets the supported property value. The supported property
-     * @return a {@link UntypedNode}
+     * @return a {@link Object}: a Map, List, String, Number, Boolean or null
      */
     @jakarta.annotation.Nullable
-    public UntypedNode getSupported() {
+    public Object getSupported() {
         return this.supported;
     }
     /**
@@ -575,10 +575,10 @@ public class ThermostatWithRelations implements AdditionalDataHolder, Parsable {
     }
     /**
      * Gets the wiring property value. The wiring property
-     * @return a {@link UntypedNode}
+     * @return a {@link Object}: a Map, List, String, Number, Boolean or null
      */
     @jakarta.annotation.Nullable
-    public UntypedNode getWiring() {
+    public Object getWiring() {
         return this.wiring;
     }
     /**
@@ -610,13 +610,13 @@ public class ThermostatWithRelations implements AdditionalDataHolder, Parsable {
         writer.writeStringValue("name", this.getName());
         writer.writeCollectionOfObjectValues("pendingSettings", this.getPendingSettings());
         writer.writeEnumValue("planEvent", this.getPlanEvent());
-        writer.writeObjectValue("relays", this.getRelays());
+        writer.writeObjectValue("relays", eu.tillor.sdk.internal.Json.toNode(this.getRelays()));
         writer.writeDoubleValue("rssi", this.getRssi());
         writer.writeStringValue("serialNumber", this.getSerialNumber());
         writer.writeDoubleValue("sf", this.getSf());
         writer.writeDoubleValue("signalQuality", this.getSignalQuality());
         writer.writeDoubleValue("snr", this.getSnr());
-        writer.writeObjectValue("supported", this.getSupported());
+        writer.writeObjectValue("supported", eu.tillor.sdk.internal.Json.toNode(this.getSupported()));
         writer.writeBooleanValue("systemOn", this.getSystemOn());
         writer.writeDoubleValue("targetTemperature", this.getTargetTemperature());
         writer.writeDoubleValue("temperature", this.getTemperature());
@@ -627,8 +627,8 @@ public class ThermostatWithRelations implements AdditionalDataHolder, Parsable {
         writer.writeStringValue("terrainId", this.getTerrainId());
         writer.writeCollectionOfObjectValues("thermostatCommands", this.getThermostatCommands());
         writer.writeOffsetDateTimeValue("updatedAt", this.getUpdatedAt());
-        writer.writeObjectValue("wiring", this.getWiring());
-        writer.writeAdditionalData(this.getAdditionalData());
+        writer.writeObjectValue("wiring", eu.tillor.sdk.internal.Json.toNode(this.getWiring()));
+        writer.writeAdditionalData(eu.tillor.sdk.internal.Json.nodeValues(this.getAdditionalData()));
     }
     /**
      * Sets the AdditionalData property value. Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.
@@ -802,7 +802,7 @@ public class ThermostatWithRelations implements AdditionalDataHolder, Parsable {
      * Sets the relays property value. The relays property
      * @param value Value to set for the relays property.
      */
-    public void setRelays(@jakarta.annotation.Nullable final UntypedNode value) {
+    public void setRelays(@jakarta.annotation.Nullable final Object value) {
         this.relays = value;
     }
     /**
@@ -844,7 +844,7 @@ public class ThermostatWithRelations implements AdditionalDataHolder, Parsable {
      * Sets the supported property value. The supported property
      * @param value Value to set for the supported property.
      */
-    public void setSupported(@jakarta.annotation.Nullable final UntypedNode value) {
+    public void setSupported(@jakarta.annotation.Nullable final Object value) {
         this.supported = value;
     }
     /**
@@ -921,7 +921,7 @@ public class ThermostatWithRelations implements AdditionalDataHolder, Parsable {
      * Sets the wiring property value. The wiring property
      * @param value Value to set for the wiring property.
      */
-    public void setWiring(@jakarta.annotation.Nullable final UntypedNode value) {
+    public void setWiring(@jakarta.annotation.Nullable final Object value) {
         this.wiring = value;
     }
 }

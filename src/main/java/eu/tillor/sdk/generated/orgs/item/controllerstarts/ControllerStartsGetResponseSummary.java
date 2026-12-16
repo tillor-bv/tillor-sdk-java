@@ -47,7 +47,7 @@ public class ControllerStartsGetResponseSummary implements AdditionalDataHolder,
      */
     @jakarta.annotation.Nonnull
     public Map<String, Object> getAdditionalData() {
-        return this.additionalData;
+        return eu.tillor.sdk.internal.Json.nativeValues(this.additionalData);
     }
     /**
      * Gets the failed property value. The failed property
@@ -94,7 +94,7 @@ public class ControllerStartsGetResponseSummary implements AdditionalDataHolder,
         writer.writeDoubleValue("failed", this.getFailed());
         writer.writeDoubleValue("revenue", this.getRevenue());
         writer.writeDoubleValue("started", this.getStarted());
-        writer.writeAdditionalData(this.getAdditionalData());
+        writer.writeAdditionalData(eu.tillor.sdk.internal.Json.nodeValues(this.getAdditionalData()));
     }
     /**
      * Sets the AdditionalData property value. Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.

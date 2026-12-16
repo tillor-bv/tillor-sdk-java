@@ -20,7 +20,7 @@ public final class StorageResource {
      * Returns a file using a signed token. No URLs are accepted.
      */
     public java.io.InputStream getPreview(String token, RequestOptions request) {
-        return ctx.send(Ops.O17, new String[] {token}, (a, p) -> new eu.tillor.sdk.generated.storage.preview.item.WithTokenItemRequestBuilder(p, a), (b, c, page) -> b.get(rc -> c.accept(rc)), request);
+        return ctx.send(Ops.O17, new String[] {token}, (a, p) -> new eu.tillor.sdk.generated.storage.preview.item.WithTokenItemRequestBuilder(p, a), (b, c) -> b.get(rc -> c.accept(rc)), null, request);
     }
 
     /**

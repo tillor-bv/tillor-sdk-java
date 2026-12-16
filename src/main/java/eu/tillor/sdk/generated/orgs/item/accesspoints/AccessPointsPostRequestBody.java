@@ -21,7 +21,7 @@ public class AccessPointsPostRequestBody implements AdditionalDataHolder, Parsab
     /**
      * The closeConfig property
      */
-    private UntypedNode closeConfig;
+    private Object closeConfig;
     /**
      * The description property
      */
@@ -37,7 +37,7 @@ public class AccessPointsPostRequestBody implements AdditionalDataHolder, Parsab
     /**
      * The openConfig property
      */
-    private UntypedNode openConfig;
+    private Object openConfig;
     /**
      * The type property
      */
@@ -72,14 +72,14 @@ public class AccessPointsPostRequestBody implements AdditionalDataHolder, Parsab
      */
     @jakarta.annotation.Nonnull
     public Map<String, Object> getAdditionalData() {
-        return this.additionalData;
+        return eu.tillor.sdk.internal.Json.nativeValues(this.additionalData);
     }
     /**
      * Gets the closeConfig property value. The closeConfig property
-     * @return a {@link UntypedNode}
+     * @return a {@link Object}: a Map, List, String, Number, Boolean or null
      */
     @jakarta.annotation.Nullable
-    public UntypedNode getCloseConfig() {
+    public Object getCloseConfig() {
         return this.closeConfig;
     }
     /**
@@ -106,11 +106,11 @@ public class AccessPointsPostRequestBody implements AdditionalDataHolder, Parsab
     public Map<String, java.util.function.Consumer<ParseNode>> getFieldDeserializers() {
         final HashMap<String, java.util.function.Consumer<ParseNode>> deserializerMap = new HashMap<String, java.util.function.Consumer<ParseNode>>(7);
         deserializerMap.put("actuatorType", (n) -> { this.setActuatorType(n.getEnumValue(AccessPointsPostRequestBodyActuatorType::forValue)); });
-        deserializerMap.put("closeConfig", (n) -> { this.setCloseConfig(n.getObjectValue(UntypedNode::createFromDiscriminatorValue)); });
+        deserializerMap.put("closeConfig", (n) -> { this.setCloseConfig(eu.tillor.sdk.internal.Json.toNative(n.getObjectValue(UntypedNode::createFromDiscriminatorValue))); });
         deserializerMap.put("description", (n) -> { this.setDescription(n.getStringValue()); });
         deserializerMap.put("dialPinCodes", (n) -> { this.setDialPinCodes(n.getObjectValue(AccessPointsPostRequestBodyDialPinCodes::createFromDiscriminatorValue)); });
         deserializerMap.put("name", (n) -> { this.setName(n.getStringValue()); });
-        deserializerMap.put("openConfig", (n) -> { this.setOpenConfig(n.getObjectValue(UntypedNode::createFromDiscriminatorValue)); });
+        deserializerMap.put("openConfig", (n) -> { this.setOpenConfig(eu.tillor.sdk.internal.Json.toNative(n.getObjectValue(UntypedNode::createFromDiscriminatorValue))); });
         deserializerMap.put("type", (n) -> { this.setType(n.getEnumValue(AccessPointsPostRequestBodyType::forValue)); });
         return deserializerMap;
     }
@@ -124,10 +124,10 @@ public class AccessPointsPostRequestBody implements AdditionalDataHolder, Parsab
     }
     /**
      * Gets the openConfig property value. The openConfig property
-     * @return a {@link UntypedNode}
+     * @return a {@link Object}: a Map, List, String, Number, Boolean or null
      */
     @jakarta.annotation.Nullable
-    public UntypedNode getOpenConfig() {
+    public Object getOpenConfig() {
         return this.openConfig;
     }
     /**
@@ -145,13 +145,13 @@ public class AccessPointsPostRequestBody implements AdditionalDataHolder, Parsab
     public void serialize(@jakarta.annotation.Nonnull final SerializationWriter writer) {
         Objects.requireNonNull(writer);
         writer.writeEnumValue("actuatorType", this.getActuatorType());
-        writer.writeObjectValue("closeConfig", this.getCloseConfig());
+        writer.writeObjectValue("closeConfig", eu.tillor.sdk.internal.Json.toNode(this.getCloseConfig()));
         writer.writeStringValue("description", this.getDescription());
         writer.writeObjectValue("dialPinCodes", this.getDialPinCodes());
         writer.writeStringValue("name", this.getName());
-        writer.writeObjectValue("openConfig", this.getOpenConfig());
+        writer.writeObjectValue("openConfig", eu.tillor.sdk.internal.Json.toNode(this.getOpenConfig()));
         writer.writeEnumValue("type", this.getType());
-        writer.writeAdditionalData(this.getAdditionalData());
+        writer.writeAdditionalData(eu.tillor.sdk.internal.Json.nodeValues(this.getAdditionalData()));
     }
     /**
      * Sets the actuatorType property value. The actuatorType property
@@ -171,7 +171,7 @@ public class AccessPointsPostRequestBody implements AdditionalDataHolder, Parsab
      * Sets the closeConfig property value. The closeConfig property
      * @param value Value to set for the closeConfig property.
      */
-    public void setCloseConfig(@jakarta.annotation.Nullable final UntypedNode value) {
+    public void setCloseConfig(@jakarta.annotation.Nullable final Object value) {
         this.closeConfig = value;
     }
     /**
@@ -199,7 +199,7 @@ public class AccessPointsPostRequestBody implements AdditionalDataHolder, Parsab
      * Sets the openConfig property value. The openConfig property
      * @param value Value to set for the openConfig property.
      */
-    public void setOpenConfig(@jakarta.annotation.Nullable final UntypedNode value) {
+    public void setOpenConfig(@jakarta.annotation.Nullable final Object value) {
         this.openConfig = value;
     }
     /**

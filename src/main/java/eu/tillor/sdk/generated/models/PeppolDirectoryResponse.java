@@ -75,7 +75,7 @@ public class PeppolDirectoryResponse implements AdditionalDataHolder, Parsable {
      */
     @jakarta.annotation.Nonnull
     public Map<String, Object> getAdditionalData() {
-        return this.additionalData;
+        return eu.tillor.sdk.internal.Json.nativeValues(this.additionalData);
     }
     /**
      * Gets the creation-dt property value. The creationDt property
@@ -192,7 +192,7 @@ public class PeppolDirectoryResponse implements AdditionalDataHolder, Parsable {
         writer.writeDoubleValue("total-result-count", this.getTotalResultCount());
         writer.writeDoubleValue("used-result-count", this.getUsedResultCount());
         writer.writeStringValue("version", this.getVersion());
-        writer.writeAdditionalData(this.getAdditionalData());
+        writer.writeAdditionalData(eu.tillor.sdk.internal.Json.nodeValues(this.getAdditionalData()));
     }
     /**
      * Sets the AdditionalData property value. Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.

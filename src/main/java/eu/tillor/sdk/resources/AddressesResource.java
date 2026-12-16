@@ -14,13 +14,62 @@ public final class AddressesResource {
         this.ctx = ctx;
     }
 
-    /**
-     * List address suggestions
-     *
-     * Completes a partly typed postal address from OpenStreetMap data (Geoapify, or the public Photon instance without a key), nearest to the organization map center first. Returns an empty list when the lookup service is unavailable.
-     */
-    public eu.tillor.sdk.generated.orgs.item.addresses.suggestions.SuggestionsGetResponse listSuggestions(Consumer<eu.tillor.sdk.generated.orgs.item.addresses.suggestions.SuggestionsRequestBuilder.GetQueryParameters> options, RequestOptions request) {
-        return ctx.send(Ops.O413, new String[] {}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.addresses.suggestions.SuggestionsRequestBuilder(p, a), (b, c, page) -> b.get(rc -> { c.accept(rc); if (options != null) options.accept(rc.queryParameters); }), request);
+    /** Query parameters of {@code addresses.listSuggestions}. Unset fields are not sent. */
+    public static final class ListSuggestionsQuery implements eu.tillor.sdk.internal.TillorQuery {
+        /**
+         * Accepts: string.
+         */
+        public String query;
+        /**
+         * Accepts: string.
+         */
+        public String zipCode;
+        /**
+         * Accepts: string.
+         */
+        public String city;
+        /**
+         * Accepts: string.
+         */
+        public String countryCode;
+        /**
+         * Accepts: integer.
+         */
+        public Integer limit;
+        /**
+         * Accepts: "complete" | "verify".
+         * The values are in {@link Mode}.
+         */
+        public Mode mode;
+
+        /** Values the API accepts for {@code mode}. */
+        public enum Mode implements com.microsoft.kiota.serialization.ValuedEnum {
+            Complete("complete"),
+            Verify("verify");
+
+            private final String value;
+
+            Mode(String value) {
+                this.value = value;
+            }
+
+            @Override
+            public String getValue() {
+                return value;
+            }
+        }
+
+        @Override
+        public java.util.LinkedHashMap<String, Object> toQueryMap() {
+            java.util.LinkedHashMap<String, Object> query = new java.util.LinkedHashMap<>();
+            query.put("query", query);
+            query.put("zipCode", zipCode);
+            query.put("city", city);
+            query.put("countryCode", countryCode);
+            query.put("limit", limit);
+            query.put("mode", mode);
+            return query;
+        }
     }
 
     /**
@@ -28,7 +77,16 @@ public final class AddressesResource {
      *
      * Completes a partly typed postal address from OpenStreetMap data (Geoapify, or the public Photon instance without a key), nearest to the organization map center first. Returns an empty list when the lookup service is unavailable.
      */
-    public eu.tillor.sdk.generated.orgs.item.addresses.suggestions.SuggestionsGetResponse listSuggestions(Consumer<eu.tillor.sdk.generated.orgs.item.addresses.suggestions.SuggestionsRequestBuilder.GetQueryParameters> options) {
+    public eu.tillor.sdk.generated.orgs.item.addresses.suggestions.SuggestionsGetResponse listSuggestions(Consumer<ListSuggestionsQuery> options, RequestOptions request) {
+        return ctx.send(Ops.O413, new String[] {}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.addresses.suggestions.SuggestionsRequestBuilder(p, a), (b, c) -> b.get(rc -> c.accept(rc)), ClientContext.query(new ListSuggestionsQuery(), options), request);
+    }
+
+    /**
+     * List address suggestions
+     *
+     * Completes a partly typed postal address from OpenStreetMap data (Geoapify, or the public Photon instance without a key), nearest to the organization map center first. Returns an empty list when the lookup service is unavailable.
+     */
+    public eu.tillor.sdk.generated.orgs.item.addresses.suggestions.SuggestionsGetResponse listSuggestions(Consumer<ListSuggestionsQuery> options) {
         return listSuggestions(options, null);
     }
 

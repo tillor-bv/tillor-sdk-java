@@ -47,7 +47,7 @@ public class ImportFromAccessExportPostResponseErrors implements AdditionalDataH
      */
     @jakarta.annotation.Nonnull
     public Map<String, Object> getAdditionalData() {
-        return this.additionalData;
+        return eu.tillor.sdk.internal.Json.nativeValues(this.additionalData);
     }
     /**
      * Gets the data property value. The data property
@@ -94,7 +94,7 @@ public class ImportFromAccessExportPostResponseErrors implements AdditionalDataH
         writer.writeObjectValue("data", this.getData());
         writer.writeStringValue("error", this.getError());
         writer.writeDoubleValue("row", this.getRow());
-        writer.writeAdditionalData(this.getAdditionalData());
+        writer.writeAdditionalData(eu.tillor.sdk.internal.Json.nodeValues(this.getAdditionalData()));
     }
     /**
      * Sets the AdditionalData property value. Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.

@@ -55,7 +55,7 @@ public class RetryDeliveriesPostResponseMember2 implements AdditionalDataHolder,
      */
     @jakarta.annotation.Nonnull
     public Map<String, Object> getAdditionalData() {
-        return this.additionalData;
+        return eu.tillor.sdk.internal.Json.nativeValues(this.additionalData);
     }
     /**
      * Gets the attemptedCount property value. The attemptedCount property
@@ -122,7 +122,7 @@ public class RetryDeliveriesPostResponseMember2 implements AdditionalDataHolder,
         writer.writeIntegerValue("pendingRetry", this.getPendingRetry());
         writer.writeIntegerValue("permanentlyFailed", this.getPermanentlyFailed());
         writer.writeBooleanValue("started", this.getStarted());
-        writer.writeAdditionalData(this.getAdditionalData());
+        writer.writeAdditionalData(eu.tillor.sdk.internal.Json.nodeValues(this.getAdditionalData()));
     }
     /**
      * Sets the AdditionalData property value. Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.

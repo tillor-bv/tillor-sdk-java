@@ -24,7 +24,7 @@ import okhttp3.OkHttpClient;
  */
 public final class Tillor extends TillorResources {
     public static final String DEFAULT_BASE_URL = "https://api.tillor.eu";
-    public static final String VERSION = "0.1.0";
+    public static final String VERSION = "0.3.0";
 
     private Tillor(ClientContext ctx) {
         super(ctx);
@@ -73,7 +73,7 @@ public final class Tillor extends TillorResources {
         public Builder credentials(CredentialProvider credentials) { this.credentials = credentials; return this; }
         /** Default organization for organization calls: its id or its slug. */
         public Builder organization(String organization) { this.organization = organization; return this; }
-        /** Default https://api.tillor.eu. */
+        /** Default https://api.tillor.eu. A base with a path works too, e.g. https://tillor.eu/api; a trailing slash is ignored. */
         public Builder baseUrl(String baseUrl) { this.baseUrl = baseUrl; return this; }
         /** Timeout per attempt (connect, read and write). Default 30 s. */
         public Builder timeout(Duration timeout) { this.timeout = timeout; return this; }
@@ -90,13 +90,23 @@ public final class Tillor extends TillorResources {
             TillorCredentials creds = new TillorCredentials(apiKey, accessToken, credentials);
             if (creds.isEmpty()) throw new TillorConfigurationException("Set apiKey, accessToken or credentials on Tillor.builder().");
             String ua = "tillor-sdk-java/" + VERSION + " java/" + System.getProperty("java.version") + (appInfo == null ? "" : " " + appInfo);
-            Interceptor[] interceptors = {new ParametersNameDecodingHandler(), new RedirectHandler(), new TillorInterceptor(retry, timeout, ua, hooks, Objects.requireNonNull(baseUrl))};
+            String base = normalizeBaseUrl(baseUrl);
+            Interceptor[] interceptors = {new ParametersNameDecodingHandler(), new RedirectHandler(), new TillorInterceptor(retry, timeout, ua, hooks, base)};
             OkHttpClient.Builder http = httpClient == null ? KiotaClientFactory.create(interceptors) : httpClient.newBuilder();
             if (httpClient != null) for (Interceptor i : interceptors) http.addInterceptor(i);
             http.callTimeout(Duration.ZERO);
             DefaultRequestAdapter adapter = new DefaultRequestAdapter(new AnonymousAuthenticationProvider(), null, null, http.build());
-            adapter.setBaseUrl(Objects.requireNonNull(baseUrl).replaceAll("/$", ""));
+            adapter.setBaseUrl(base);
             return new Tillor(new ClientContext(adapter, organization, creds));
+        }
+
+        private static String normalizeBaseUrl(String baseUrl) {
+            String base = baseUrl == null ? "" : baseUrl.trim().replaceAll("/+$", "");
+            okhttp3.HttpUrl url = okhttp3.HttpUrl.parse(base);
+            if (url == null || url.encodedQuery() != null || url.encodedFragment() != null) {
+                throw new TillorConfigurationException("baseUrl must be an http(s) URL without query, like https://api.tillor.eu or https://tillor.eu/api; got " + baseUrl);
+            }
+            return base;
         }
     }
 }

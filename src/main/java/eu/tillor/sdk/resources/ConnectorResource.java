@@ -14,13 +14,19 @@ public final class ConnectorResource {
         this.ctx = ctx;
     }
 
-    /**
-     * Get Connector MQTT Credentials
-     *
-     * Returns MQTT broker connection info for the Tillor connector. Authenticate with x-api-key. Revalidate before token expiry.
-     */
-    public eu.tillor.sdk.generated.orgs.item.connector.credentials.CredentialsGetResponse getCredentials(Consumer<eu.tillor.sdk.generated.orgs.item.connector.credentials.CredentialsRequestBuilder.GetQueryParameters> options, RequestOptions request) {
-        return ctx.send(Ops.O488, new String[] {}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.connector.credentials.CredentialsRequestBuilder(p, a), (b, c, page) -> b.get(rc -> { c.accept(rc); if (options != null) options.accept(rc.queryParameters); }), request);
+    /** Query parameters of {@code connector.getCredentials}. Unset fields are not sent. */
+    public static final class GetCredentialsQuery implements eu.tillor.sdk.internal.TillorQuery {
+        /**
+         * Accepts: number.
+         */
+        public Double expiresInSeconds;
+
+        @Override
+        public java.util.LinkedHashMap<String, Object> toQueryMap() {
+            java.util.LinkedHashMap<String, Object> query = new java.util.LinkedHashMap<>();
+            query.put("expiresInSeconds", expiresInSeconds);
+            return query;
+        }
     }
 
     /**
@@ -28,7 +34,16 @@ public final class ConnectorResource {
      *
      * Returns MQTT broker connection info for the Tillor connector. Authenticate with x-api-key. Revalidate before token expiry.
      */
-    public eu.tillor.sdk.generated.orgs.item.connector.credentials.CredentialsGetResponse getCredentials(Consumer<eu.tillor.sdk.generated.orgs.item.connector.credentials.CredentialsRequestBuilder.GetQueryParameters> options) {
+    public eu.tillor.sdk.generated.orgs.item.connector.credentials.CredentialsGetResponse getCredentials(Consumer<GetCredentialsQuery> options, RequestOptions request) {
+        return ctx.send(Ops.O488, new String[] {}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.connector.credentials.CredentialsRequestBuilder(p, a), (b, c) -> b.get(rc -> c.accept(rc)), ClientContext.query(new GetCredentialsQuery(), options), request);
+    }
+
+    /**
+     * Get Connector MQTT Credentials
+     *
+     * Returns MQTT broker connection info for the Tillor connector. Authenticate with x-api-key. Revalidate before token expiry.
+     */
+    public eu.tillor.sdk.generated.orgs.item.connector.credentials.CredentialsGetResponse getCredentials(Consumer<GetCredentialsQuery> options) {
         return getCredentials(options, null);
     }
 
@@ -47,7 +62,7 @@ public final class ConnectorResource {
      * Publishes MQTT so the connector uploads queued access-log entries (e.g. LPR), applies connector controller operations, and polls connected access hardware for pending log lines.
      */
     public eu.tillor.sdk.generated.orgs.item.connector.pendingpush.PendingPushPostResponse requestPendingPush(eu.tillor.sdk.generated.orgs.item.connector.pendingpush.PendingPushPostRequestBody body, RequestOptions request) {
-        return ctx.send(Ops.O489, new String[] {}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.connector.pendingpush.PendingPushRequestBuilder(p, a), (b, c, page) -> b.post(body, rc -> c.accept(rc)), request);
+        return ctx.send(Ops.O489, new String[] {}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.connector.pendingpush.PendingPushRequestBuilder(p, a), (b, c) -> b.post(body, rc -> c.accept(rc)), null, request);
     }
 
     /**
@@ -65,7 +80,7 @@ public final class ConnectorResource {
      * Publishes MQTT so the connector clears its local access-control cache (queued logs, synced methods/points, device logs) and then runs a full sync to rebuild. Intended for debug/ops recovery.
      */
     public eu.tillor.sdk.generated.orgs.item.connector.resetcache.ResetCachePostResponse requestResetCache(eu.tillor.sdk.generated.orgs.item.connector.resetcache.ResetCachePostRequestBody body, RequestOptions request) {
-        return ctx.send(Ops.O490, new String[] {}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.connector.resetcache.ResetCacheRequestBuilder(p, a), (b, c, page) -> b.post(body, rc -> c.accept(rc)), request);
+        return ctx.send(Ops.O490, new String[] {}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.connector.resetcache.ResetCacheRequestBuilder(p, a), (b, c) -> b.post(body, rc -> c.accept(rc)), null, request);
     }
 
     /**

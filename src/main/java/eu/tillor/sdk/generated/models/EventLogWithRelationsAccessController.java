@@ -25,7 +25,7 @@ public class EventLogWithRelationsAccessController implements AdditionalDataHold
     /**
      * The commandConfig property
      */
-    private UntypedNode commandConfig;
+    private Object commandConfig;
     /**
      * The controllerType property
      */
@@ -80,14 +80,14 @@ public class EventLogWithRelationsAccessController implements AdditionalDataHold
      */
     @jakarta.annotation.Nonnull
     public Map<String, Object> getAdditionalData() {
-        return this.additionalData;
+        return eu.tillor.sdk.internal.Json.nativeValues(this.additionalData);
     }
     /**
      * Gets the commandConfig property value. The commandConfig property
-     * @return a {@link UntypedNode}
+     * @return a {@link Object}: a Map, List, String, Number, Boolean or null
      */
     @jakarta.annotation.Nullable
-    public UntypedNode getCommandConfig() {
+    public Object getCommandConfig() {
         return this.commandConfig;
     }
     /**
@@ -114,7 +114,7 @@ public class EventLogWithRelationsAccessController implements AdditionalDataHold
     public Map<String, java.util.function.Consumer<ParseNode>> getFieldDeserializers() {
         final HashMap<String, java.util.function.Consumer<ParseNode>> deserializerMap = new HashMap<String, java.util.function.Consumer<ParseNode>>(8);
         deserializerMap.put("accessMethodTypes", (n) -> { this.setAccessMethodTypes(n.getCollectionOfEnumValues(EventLogWithRelationsAccessControllerAccessMethodTypes::forValue)); });
-        deserializerMap.put("commandConfig", (n) -> { this.setCommandConfig(n.getObjectValue(UntypedNode::createFromDiscriminatorValue)); });
+        deserializerMap.put("commandConfig", (n) -> { this.setCommandConfig(eu.tillor.sdk.internal.Json.toNative(n.getObjectValue(UntypedNode::createFromDiscriminatorValue))); });
         deserializerMap.put("controllerType", (n) -> { this.setControllerType(n.getStringValue()); });
         deserializerMap.put("createdAt", (n) -> { this.setCreatedAt(n.getOffsetDateTimeValue()); });
         deserializerMap.put("id", (n) -> { this.setId(n.getStringValue()); });
@@ -162,14 +162,14 @@ public class EventLogWithRelationsAccessController implements AdditionalDataHold
     public void serialize(@jakarta.annotation.Nonnull final SerializationWriter writer) {
         Objects.requireNonNull(writer);
         writer.writeCollectionOfEnumValues("accessMethodTypes", this.getAccessMethodTypes());
-        writer.writeObjectValue("commandConfig", this.getCommandConfig());
+        writer.writeObjectValue("commandConfig", eu.tillor.sdk.internal.Json.toNode(this.getCommandConfig()));
         writer.writeStringValue("controllerType", this.getControllerType());
         writer.writeOffsetDateTimeValue("createdAt", this.getCreatedAt());
         writer.writeStringValue("id", this.getId());
         writer.writeBooleanValue("isActive", this.getIsActive());
         writer.writeStringValue("name", this.getName());
         writer.writeOffsetDateTimeValue("updatedAt", this.getUpdatedAt());
-        writer.writeAdditionalData(this.getAdditionalData());
+        writer.writeAdditionalData(eu.tillor.sdk.internal.Json.nodeValues(this.getAdditionalData()));
     }
     /**
      * Sets the accessMethodTypes property value. The accessMethodTypes property
@@ -189,7 +189,7 @@ public class EventLogWithRelationsAccessController implements AdditionalDataHold
      * Sets the commandConfig property value. The commandConfig property
      * @param value Value to set for the commandConfig property.
      */
-    public void setCommandConfig(@jakarta.annotation.Nullable final UntypedNode value) {
+    public void setCommandConfig(@jakarta.annotation.Nullable final Object value) {
         this.commandConfig = value;
     }
     /**

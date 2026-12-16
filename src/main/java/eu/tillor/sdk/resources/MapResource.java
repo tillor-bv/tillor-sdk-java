@@ -14,13 +14,19 @@ public final class MapResource {
         this.ctx = ctx;
     }
 
-    /**
-     * Get Map Tile
-     *
-     * Returns a map tile for the given coordinates and style
-     */
-    public java.io.InputStream getTile(String x, String y, String z, Consumer<eu.tillor.sdk.generated.mapescaped.tiles.item.item.item.WithZItemRequestBuilder.GetQueryParameters> options, RequestOptions request) {
-        return ctx.send(Ops.O28, new String[] {x, y, z}, (a, p) -> new eu.tillor.sdk.generated.mapescaped.tiles.item.item.item.WithZItemRequestBuilder(p, a), (b, c, page) -> b.get(rc -> { c.accept(rc); if (options != null) options.accept(rc.queryParameters); }), request);
+    /** Query parameters of {@code map.getTile}. Unset fields are not sent. */
+    public static final class GetTileQuery implements eu.tillor.sdk.internal.TillorQuery {
+        /**
+         * Accepts: string.
+         */
+        public String style;
+
+        @Override
+        public java.util.LinkedHashMap<String, Object> toQueryMap() {
+            java.util.LinkedHashMap<String, Object> query = new java.util.LinkedHashMap<>();
+            query.put("style", style);
+            return query;
+        }
     }
 
     /**
@@ -28,7 +34,16 @@ public final class MapResource {
      *
      * Returns a map tile for the given coordinates and style
      */
-    public java.io.InputStream getTile(String x, String y, String z, Consumer<eu.tillor.sdk.generated.mapescaped.tiles.item.item.item.WithZItemRequestBuilder.GetQueryParameters> options) {
+    public java.io.InputStream getTile(String x, String y, String z, Consumer<GetTileQuery> options, RequestOptions request) {
+        return ctx.send(Ops.O28, new String[] {x, y, z}, (a, p) -> new eu.tillor.sdk.generated.mapescaped.tiles.item.item.item.WithZItemRequestBuilder(p, a), (b, c) -> b.get(rc -> c.accept(rc)), ClientContext.query(new GetTileQuery(), options), request);
+    }
+
+    /**
+     * Get Map Tile
+     *
+     * Returns a map tile for the given coordinates and style
+     */
+    public java.io.InputStream getTile(String x, String y, String z, Consumer<GetTileQuery> options) {
         return getTile(x, y, z, options, null);
     }
 
@@ -41,13 +56,24 @@ public final class MapResource {
         return getTile(x, y, z, null, null);
     }
 
-    /**
-     * Get Map Overlay Tile
-     *
-     * Returns an organization-specific overlay tile for the given coordinates and style
-     */
-    public java.io.InputStream getOverlayTile(String x, String y, String z, Consumer<eu.tillor.sdk.generated.mapescaped.overlay.item.item.item.WithZItemRequestBuilder.GetQueryParameters> options, RequestOptions request) {
-        return ctx.send(Ops.O29, new String[] {x, y, z}, (a, p) -> new eu.tillor.sdk.generated.mapescaped.overlay.item.item.item.WithZItemRequestBuilder(p, a), (b, c, page) -> b.get(rc -> { c.accept(rc); if (options != null) options.accept(rc.queryParameters); }), request);
+    /** Query parameters of {@code map.getOverlayTile}. Unset fields are not sent. */
+    public static final class GetOverlayTileQuery implements eu.tillor.sdk.internal.TillorQuery {
+        /**
+         * Accepts: string.
+         */
+        public String style;
+        /**
+         * Accepts: string.
+         */
+        public String orgId;
+
+        @Override
+        public java.util.LinkedHashMap<String, Object> toQueryMap() {
+            java.util.LinkedHashMap<String, Object> query = new java.util.LinkedHashMap<>();
+            query.put("style", style);
+            query.put("orgId", orgId);
+            return query;
+        }
     }
 
     /**
@@ -55,7 +81,16 @@ public final class MapResource {
      *
      * Returns an organization-specific overlay tile for the given coordinates and style
      */
-    public java.io.InputStream getOverlayTile(String x, String y, String z, Consumer<eu.tillor.sdk.generated.mapescaped.overlay.item.item.item.WithZItemRequestBuilder.GetQueryParameters> options) {
+    public java.io.InputStream getOverlayTile(String x, String y, String z, Consumer<GetOverlayTileQuery> options, RequestOptions request) {
+        return ctx.send(Ops.O29, new String[] {x, y, z}, (a, p) -> new eu.tillor.sdk.generated.mapescaped.overlay.item.item.item.WithZItemRequestBuilder(p, a), (b, c) -> b.get(rc -> c.accept(rc)), ClientContext.query(new GetOverlayTileQuery(), options), request);
+    }
+
+    /**
+     * Get Map Overlay Tile
+     *
+     * Returns an organization-specific overlay tile for the given coordinates and style
+     */
+    public java.io.InputStream getOverlayTile(String x, String y, String z, Consumer<GetOverlayTileQuery> options) {
         return getOverlayTile(x, y, z, options, null);
     }
 

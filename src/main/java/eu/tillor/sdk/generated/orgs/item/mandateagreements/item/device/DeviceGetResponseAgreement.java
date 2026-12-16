@@ -72,7 +72,7 @@ public class DeviceGetResponseAgreement implements AdditionalDataHolder, Parsabl
      */
     @jakarta.annotation.Nonnull
     public Map<String, Object> getAdditionalData() {
-        return this.additionalData;
+        return eu.tillor.sdk.internal.Json.nativeValues(this.additionalData);
     }
     /**
      * Gets the debtorName property value. The debtorName property
@@ -179,7 +179,7 @@ public class DeviceGetResponseAgreement implements AdditionalDataHolder, Parsabl
         writer.writeEnumValue("selectedMethod", this.getSelectedMethod());
         writer.writeOffsetDateTimeValue("signedAt", this.getSignedAt());
         writer.writeEnumValue("status", this.getStatus());
-        writer.writeAdditionalData(this.getAdditionalData());
+        writer.writeAdditionalData(eu.tillor.sdk.internal.Json.nodeValues(this.getAdditionalData()));
     }
     /**
      * Sets the AdditionalData property value. Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.

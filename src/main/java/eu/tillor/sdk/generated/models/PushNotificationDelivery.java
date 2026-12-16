@@ -26,7 +26,7 @@ public class PushNotificationDelivery implements AdditionalDataHolder, Parsable 
     /**
      * The data property
      */
-    private UntypedNode data;
+    private Object data;
     /**
      * The errorMessage property
      */
@@ -85,7 +85,7 @@ public class PushNotificationDelivery implements AdditionalDataHolder, Parsable 
      */
     @jakarta.annotation.Nonnull
     public Map<String, Object> getAdditionalData() {
-        return this.additionalData;
+        return eu.tillor.sdk.internal.Json.nativeValues(this.additionalData);
     }
     /**
      * Gets the body property value. The body property
@@ -105,10 +105,10 @@ public class PushNotificationDelivery implements AdditionalDataHolder, Parsable 
     }
     /**
      * Gets the data property value. The data property
-     * @return a {@link UntypedNode}
+     * @return a {@link Object}: a Map, List, String, Number, Boolean or null
      */
     @jakarta.annotation.Nullable
-    public UntypedNode getData() {
+    public Object getData() {
         return this.data;
     }
     /**
@@ -128,7 +128,7 @@ public class PushNotificationDelivery implements AdditionalDataHolder, Parsable 
         final HashMap<String, java.util.function.Consumer<ParseNode>> deserializerMap = new HashMap<String, java.util.function.Consumer<ParseNode>>(12);
         deserializerMap.put("body", (n) -> { this.setBody(n.getStringValue()); });
         deserializerMap.put("createdAt", (n) -> { this.setCreatedAt(n.getOffsetDateTimeValue()); });
-        deserializerMap.put("data", (n) -> { this.setData(n.getObjectValue(UntypedNode::createFromDiscriminatorValue)); });
+        deserializerMap.put("data", (n) -> { this.setData(eu.tillor.sdk.internal.Json.toNative(n.getObjectValue(UntypedNode::createFromDiscriminatorValue))); });
         deserializerMap.put("errorMessage", (n) -> { this.setErrorMessage(n.getStringValue()); });
         deserializerMap.put("id", (n) -> { this.setId(n.getStringValue()); });
         deserializerMap.put("notificationDeliveryId", (n) -> { this.setNotificationDeliveryId(n.getStringValue()); });
@@ -212,7 +212,7 @@ public class PushNotificationDelivery implements AdditionalDataHolder, Parsable 
         Objects.requireNonNull(writer);
         writer.writeStringValue("body", this.getBody());
         writer.writeOffsetDateTimeValue("createdAt", this.getCreatedAt());
-        writer.writeObjectValue("data", this.getData());
+        writer.writeObjectValue("data", eu.tillor.sdk.internal.Json.toNode(this.getData()));
         writer.writeStringValue("errorMessage", this.getErrorMessage());
         writer.writeStringValue("id", this.getId());
         writer.writeStringValue("notificationDeliveryId", this.getNotificationDeliveryId());
@@ -222,7 +222,7 @@ public class PushNotificationDelivery implements AdditionalDataHolder, Parsable 
         writer.writeOffsetDateTimeValue("updatedAt", this.getUpdatedAt());
         writer.writeStringValue("url", this.getUrl());
         writer.writeStringValue("userId", this.getUserId());
-        writer.writeAdditionalData(this.getAdditionalData());
+        writer.writeAdditionalData(eu.tillor.sdk.internal.Json.nodeValues(this.getAdditionalData()));
     }
     /**
      * Sets the AdditionalData property value. Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.
@@ -249,7 +249,7 @@ public class PushNotificationDelivery implements AdditionalDataHolder, Parsable 
      * Sets the data property value. The data property
      * @param value Value to set for the data property.
      */
-    public void setData(@jakarta.annotation.Nullable final UntypedNode value) {
+    public void setData(@jakarta.annotation.Nullable final Object value) {
         this.data = value;
     }
     /**

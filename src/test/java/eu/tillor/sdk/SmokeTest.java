@@ -9,7 +9,9 @@ import static org.junit.jupiter.api.Assertions.assertTrue;
 import com.sun.net.httpserver.HttpExchange;
 import com.sun.net.httpserver.HttpServer;
 import eu.tillor.sdk.generated.orgs.item.customers.CustomersPostRequestBody;
-import eu.tillor.sdk.generated.orgs.item.paymentgroups.GetIncludeQueryParameterType;
+import eu.tillor.sdk.generated.models.PaymentGroupWithRelations;
+import eu.tillor.sdk.resources.InvoicesResource;
+import eu.tillor.sdk.resources.PaymentGroupsResource;
 import eu.tillor.sdk.generated.orgs.item.paymentgroups.PaymentGroupsPostRequestBody;
 import java.io.IOException;
 import java.net.InetSocketAddress;
@@ -17,6 +19,7 @@ import java.net.URLDecoder;
 import java.nio.charset.StandardCharsets;
 import java.time.Duration;
 import java.time.Instant;
+import java.time.OffsetDateTime;
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.LinkedHashMap;
@@ -32,7 +35,7 @@ import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 
 class SmokeTest {
-    record Seen(String method, String path, Map<String, List<String>> query, Map<String, List<String>> headers, String body) {
+    record Seen(String method, String path, String rawQuery, Map<String, List<String>> query, Map<String, List<String>> headers, String body) {
         String header(String name) {
             return headers.entrySet().stream().filter(e -> e.getKey().equalsIgnoreCase(name)).map(e -> e.getValue().get(0)).findFirst().orElse(null);
         }
@@ -79,7 +82,7 @@ class SmokeTest {
                         .add(kv.length > 1 ? URLDecoder.decode(kv[1], StandardCharsets.UTF_8) : "");
             }
         }
-        Seen s = new Seen(ex.getRequestMethod(), ex.getRequestURI().getPath(), query, ex.getRequestHeaders(), new String(ex.getRequestBody().readAllBytes(), StandardCharsets.UTF_8));
+        Seen s = new Seen(ex.getRequestMethod(), ex.getRequestURI().getPath(), raw, query, ex.getRequestHeaders(), new String(ex.getRequestBody().readAllBytes(), StandardCharsets.UTF_8));
         seen.add(s);
         Answer a = handler.apply(s);
         if (a == null) return; // never answer: lets a timeout happen
@@ -109,14 +112,14 @@ class SmokeTest {
     void listsPaymentGroupsWithIncludeAndWithStatsOnASlug() {
         handler = s -> Answer.json(200, "{\"items\":[{\"id\":\"pg_1\",\"status\":\"OPEN\"}],\"meta\":" + meta(1, 1) + "}");
         Page<?> page = client("camping-de-vlasaard").paymentGroups().page(q -> {
-            q.include = new GetIncludeQueryParameterType[] {GetIncludeQueryParameterType.Invoice, GetIncludeQueryParameterType.Payments};
+            q.include = List.of(PaymentGroupsResource.ListQuery.Include.Invoice, PaymentGroupsResource.ListQuery.Include.Payments);
             q.withStats = true;
             q.limit = 2;
         });
         assertEquals(1, page.getItems().size());
         Seen s = seen.get(0);
         assertEquals("/orgs/camping-de-vlasaard/payment-groups", s.path());
-        assertEquals(List.of("invoice", "payments"), s.query().get("include"));
+        assertEquals("limit=2&include=invoice&include=payments&withStats=true", s.rawQuery());
         assertEquals("true", s.q("withStats"));
         assertEquals("key_test", s.header("x-api-key"));
         assertTrue(s.header("User-Agent").startsWith("tillor-sdk-java/"));
@@ -288,5 +291,108 @@ class SmokeTest {
         } finally {
             storage.stop(0);
         }
+    }
+
+    @Test
+    void sendsAMetadataFilterInBracketNotation() {
+        handler = s -> Answer.json(200, "{\"items\":[],\"meta\":" + meta(1, 1) + "}");
+        client("o").paymentGroups().page(q -> {
+            q.metadata = Map.of("externalShiftId", "shift 1/2");
+            q.limit = 5;
+        });
+        assertEquals("/orgs/o/payment-groups", seen.get(0).path());
+        assertEquals("limit=5&metadata[externalShiftId]=shift%201%2F2", seen.get(0).rawQuery());
+    }
+
+    @Test
+    void sendsEnumInFiltersDateRangesAndNull() {
+        handler = s -> Answer.json(200, "{\"items\":[],\"meta\":" + meta(1, 1) + "}");
+        client("o").invoices().page(q -> {
+            q.paymentStatus = Filter.in(InvoicesResource.ListQuery.PaymentStatus.UNPAID, InvoicesResource.ListQuery.PaymentStatus.PARTIALLY_PAID);
+            q.createdAt = Filter.range(OffsetDateTime.parse("2026-01-01T00:00:00+01:00"), OffsetDateTime.parse("2026-02-01T00:00:00Z"));
+        });
+        assertEquals("paymentStatus[in][0]=UNPAID&paymentStatus[in][1]=PARTIALLY_PAID&createdAt[from]=2025-12-31T23%3A00%3A00Z&createdAt[to]=2026-02-01T00%3A00%3A00Z",
+                seen.get(0).rawQuery());
+
+        seen.clear();
+        client("o").paymentGroups().page(q -> {
+            q.invoiceId = Filter.isNull();
+            q.status = Filter.of(PaymentGroupsResource.ListQuery.Status.OPEN);
+            q.metadata = new LinkedHashMap<>(Map.of("closed", false));
+            q.metadata.put("note", null);
+            q.page = 2;
+        });
+        assertEquals("page=2&invoiceId=null&status=OPEN&metadata[closed]=false&metadata[note]=null", seen.get(0).rawQuery());
+    }
+
+    @Test
+    void refusesAQueryValueItCannotSendInsteadOfDroppingIt() {
+        TillorConfigurationException empty = assertThrows(TillorConfigurationException.class, () -> client("o").paymentGroups().page(q -> q.include = List.of()));
+        assertTrue(empty.getMessage().contains("include"), empty.getMessage());
+        assertThrows(TillorConfigurationException.class, () -> client("o").paymentGroups().page(q -> q.metadata = Map.of("a[b]", "x")));
+        assertThrows(TillorConfigurationException.class, () -> client("o").paymentGroups().page(q -> q.metadata = Map.of("n", Double.NaN)));
+        assertThrows(TillorConfigurationException.class, () -> client("o").paymentGroups().page(q -> q.metadata = Map.of("o", new Object())));
+        assertEquals(0, seen.size());
+    }
+
+    @Test
+    void returnsFreeFormJsonAsPlainJavaValues() {
+        handler = s -> Answer.json(200, "{\"id\":\"pg_1\",\"metadata\":{\"externalShiftId\":\"s1\",\"count\":2,\"rate\":1.5,\"tags\":[\"a\",null],\"nested\":{\"ok\":true}},\"extra\":{\"x\":1}}");
+        PaymentGroupWithRelations group = client("o").paymentGroups().get("pg_1");
+        assertInstanceOf(Map.class, group.getMetadata());
+        Map<?, ?> metadata = (Map<?, ?>) group.getMetadata();
+        assertEquals("s1", metadata.get("externalShiftId"));
+        assertEquals(2L, metadata.get("count"));
+        assertEquals(1.5, metadata.get("rate"));
+        assertEquals(Arrays.asList("a", null), metadata.get("tags"));
+        assertEquals(Map.of("ok", true), metadata.get("nested"));
+        assertEquals(Map.of("x", 1L), group.getAdditionalData().get("extra"));
+    }
+
+    @Test
+    void acceptsABaseUrlWithAPath() {
+        handler = s -> Answer.json(200, "{\"items\":[],\"meta\":" + meta(1, 1) + "}");
+        for (String base : List.of(baseUrl + "/api", baseUrl + "/api/")) {
+            seen.clear();
+            Tillor.builder().apiKey("k").organization("o").baseUrl(base).build().paymentGroups().page(q -> q.limit = 1);
+            assertEquals("/api/orgs/o/payment-groups", seen.get(0).path());
+            assertEquals("k", seen.get(0).header("x-api-key"));
+        }
+        assertThrows(TillorConfigurationException.class, () -> Tillor.builder().apiKey("k").baseUrl("not a url").build());
+    }
+
+    @Test
+    void writesPlainJavaValuesInARequestBody() {
+        handler = s -> Answer.json(200, "{\"id\":\"pg_1\"}");
+        PaymentGroupsPostRequestBody body = new PaymentGroupsPostRequestBody();
+        body.setName("Shift 1");
+        var metadata = new eu.tillor.sdk.generated.orgs.item.paymentgroups.PaymentGroupsPostRequestBodyMetadata();
+        metadata.getAdditionalData().put("externalShiftId", "s1");
+        metadata.getAdditionalData().put("lines", List.of(Map.of("n", 1)));
+        body.setMetadata(metadata);
+        client("o").paymentGroups().create(body);
+        assertTrue(seen.get(0).body().contains("\"externalShiftId\":\"s1\""), seen.get(0).body());
+        assertTrue(seen.get(0).body().contains("\"lines\":[{\"n\":1}]"), seen.get(0).body());
+    }
+
+    @Test
+    void readmeFilterExamplesRun() {
+        handler = s -> Answer.json(200, "{\"items\":[],\"meta\":" + meta(1, 1) + "}");
+        Tillor tillor = client("o");
+        String shiftId = "s1";
+        tillor.paymentGroups().page(q -> q.metadata = Map.of("externalShiftId", shiftId));
+        tillor.invoices().page(q -> {
+            q.paymentStatus = Filter.in(InvoicesResource.ListQuery.PaymentStatus.UNPAID, InvoicesResource.ListQuery.PaymentStatus.PARTIALLY_PAID);
+            q.createdAt = Filter.range(OffsetDateTime.parse("2026-01-01T00:00:00Z"), null);
+        });
+        tillor.customers().page(q -> q.lastName = Filter.contains("peet").with("mode", "insensitive"));
+        tillor.paymentGroups().page(q -> q.invoiceId = Filter.isNull());
+        tillor.customers().page(q -> q.status = Filter.of(eu.tillor.sdk.resources.CustomersResource.ListQuery.Status.VIP));
+        assertEquals(List.of(
+                "metadata[externalShiftId]=s1",
+                "paymentStatus[in][0]=UNPAID&paymentStatus[in][1]=PARTIALLY_PAID&createdAt[from]=2026-01-01T00%3A00%3A00Z",
+                "lastName[contains]=peet&lastName[mode]=insensitive",
+                "invoiceId=null",
+                "status=VIP"), seen.stream().map(Seen::rawQuery).collect(Collectors.toList()));
     }
 }

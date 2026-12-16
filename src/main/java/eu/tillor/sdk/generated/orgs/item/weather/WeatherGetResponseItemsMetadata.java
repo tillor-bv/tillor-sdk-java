@@ -47,7 +47,7 @@ public class WeatherGetResponseItemsMetadata implements AdditionalDataHolder, Pa
      */
     @jakarta.annotation.Nonnull
     public Map<String, Object> getAdditionalData() {
-        return this.additionalData;
+        return eu.tillor.sdk.internal.Json.nativeValues(this.additionalData);
     }
     /**
      * Gets the api property value. The api property
@@ -94,7 +94,7 @@ public class WeatherGetResponseItemsMetadata implements AdditionalDataHolder, Pa
         writer.writeEnumValue("api", this.getApi());
         writer.writeStringValue("provider", this.getProvider());
         writer.writeEnumValue("sourceType", this.getSourceType());
-        writer.writeAdditionalData(this.getAdditionalData());
+        writer.writeAdditionalData(eu.tillor.sdk.internal.Json.nodeValues(this.getAdditionalData()));
     }
     /**
      * Sets the AdditionalData property value. Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.

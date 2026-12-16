@@ -33,7 +33,7 @@ public class EventLogWithRelationsTillieInstruction implements AdditionalDataHol
     /**
      * The procedure property
      */
-    private UntypedNode procedure;
+    private Object procedure;
     /**
      * The updatedAt property
      */
@@ -64,7 +64,7 @@ public class EventLogWithRelationsTillieInstruction implements AdditionalDataHol
      */
     @jakarta.annotation.Nonnull
     public Map<String, Object> getAdditionalData() {
-        return this.additionalData;
+        return eu.tillor.sdk.internal.Json.nativeValues(this.additionalData);
     }
     /**
      * Gets the body property value. The body property
@@ -92,7 +92,7 @@ public class EventLogWithRelationsTillieInstruction implements AdditionalDataHol
         deserializerMap.put("body", (n) -> { this.setBody(n.getStringValue()); });
         deserializerMap.put("createdAt", (n) -> { this.setCreatedAt(n.getOffsetDateTimeValue()); });
         deserializerMap.put("id", (n) -> { this.setId(n.getStringValue()); });
-        deserializerMap.put("procedure", (n) -> { this.setProcedure(n.getObjectValue(UntypedNode::createFromDiscriminatorValue)); });
+        deserializerMap.put("procedure", (n) -> { this.setProcedure(eu.tillor.sdk.internal.Json.toNative(n.getObjectValue(UntypedNode::createFromDiscriminatorValue))); });
         deserializerMap.put("updatedAt", (n) -> { this.setUpdatedAt(n.getOffsetDateTimeValue()); });
         deserializerMap.put("updatedById", (n) -> { this.setUpdatedById(n.getStringValue()); });
         return deserializerMap;
@@ -107,10 +107,10 @@ public class EventLogWithRelationsTillieInstruction implements AdditionalDataHol
     }
     /**
      * Gets the procedure property value. The procedure property
-     * @return a {@link UntypedNode}
+     * @return a {@link Object}: a Map, List, String, Number, Boolean or null
      */
     @jakarta.annotation.Nullable
-    public UntypedNode getProcedure() {
+    public Object getProcedure() {
         return this.procedure;
     }
     /**
@@ -138,10 +138,10 @@ public class EventLogWithRelationsTillieInstruction implements AdditionalDataHol
         writer.writeStringValue("body", this.getBody());
         writer.writeOffsetDateTimeValue("createdAt", this.getCreatedAt());
         writer.writeStringValue("id", this.getId());
-        writer.writeObjectValue("procedure", this.getProcedure());
+        writer.writeObjectValue("procedure", eu.tillor.sdk.internal.Json.toNode(this.getProcedure()));
         writer.writeOffsetDateTimeValue("updatedAt", this.getUpdatedAt());
         writer.writeStringValue("updatedById", this.getUpdatedById());
-        writer.writeAdditionalData(this.getAdditionalData());
+        writer.writeAdditionalData(eu.tillor.sdk.internal.Json.nodeValues(this.getAdditionalData()));
     }
     /**
      * Sets the AdditionalData property value. Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.
@@ -175,7 +175,7 @@ public class EventLogWithRelationsTillieInstruction implements AdditionalDataHol
      * Sets the procedure property value. The procedure property
      * @param value Value to set for the procedure property.
      */
-    public void setProcedure(@jakarta.annotation.Nullable final UntypedNode value) {
+    public void setProcedure(@jakarta.annotation.Nullable final Object value) {
         this.procedure = value;
     }
     /**

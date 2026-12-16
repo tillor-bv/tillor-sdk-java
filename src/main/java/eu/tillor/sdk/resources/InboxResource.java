@@ -20,7 +20,7 @@ public final class InboxResource {
      * Returns the public widget key and HTML snippet to embed the Tillor website chat on an external site.
      */
     public eu.tillor.sdk.generated.orgs.item.inbox.website.embed.EmbedGetResponse getWebsiteEmbed(RequestOptions request) {
-        return ctx.send(Ops.O173, new String[] {}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.inbox.website.embed.EmbedRequestBuilder(p, a), (b, c, page) -> b.get(rc -> c.accept(rc)), request);
+        return ctx.send(Ops.O173, new String[] {}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.inbox.website.embed.EmbedRequestBuilder(p, a), (b, c) -> b.get(rc -> c.accept(rc)), null, request);
     }
 
     /**
@@ -32,13 +32,497 @@ public final class InboxResource {
         return getWebsiteEmbed(null);
     }
 
-    /**
-     * List inbox threads
-     *
-     * Lists omnichannel inbox conversation threads for the organization.
-     */
-    public eu.tillor.sdk.Page<eu.tillor.sdk.generated.orgs.item.inbox.InboxGetResponseItems> listThreads(Consumer<eu.tillor.sdk.generated.orgs.item.inbox.InboxRequestBuilder.GetQueryParameters> options, RequestOptions request) {
-        return ctx.page(Ops.O174, new String[] {}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.inbox.InboxRequestBuilder(p, a), (b, c, page) -> b.get(rc -> { c.accept(rc); if (options != null) options.accept(rc.queryParameters); if (page != null) rc.queryParameters.page = page; }), r -> r.getItems(), r -> r.getMeta(), request);
+    /** Query parameters of {@code inbox.listThreads}. Unset fields are not sent. */
+    public static final class ListThreadsQuery implements eu.tillor.sdk.internal.TillorQuery {
+        /**
+         * Accepts: integer.
+         */
+        public Integer page;
+        /**
+         * Accepts: integer.
+         */
+        public Integer limit;
+        /**
+         * Accepts: "id" | "channel" | "status" | "participantExternalId" | "participantPhone" | "participantEmail" | "participantDisplayName" | "participantCustomFields" | "participantAvatarS3Folder" | "participantAvatarS3Key" | "participantUserAgent" | "participantIpAddress" | "participantLocale" | "participantTracingData" | "participantLastSeenAt" | "participantCurrentPageUrl" | "externalThreadId" | "customerId" | "contactId" | "lastMessageAt" | "lastMessageDirection" | "lastMessagePreview" | "hasUnread" | "staffTypingExpiresAt" | "participantTypingExpiresAt" | "participantUnreadFollowupEmailSentAt" | "pinnedAt" | "aiAssistantMode" | "aiAssistantPausedUntil" | "createdAt" | "updatedAt".
+         * The values are in {@link SortBy}.
+         */
+        public SortBy sortBy;
+        /**
+         * Accepts: "asc" | "desc".
+         * The values are in {@link SortDir}.
+         */
+        public SortDir sortDir;
+        /**
+         * Accepts: ("emailReplyTokens" | "customer" | "contact" | "messages" | "events" | "aiHandoffs" | "tags" | "tasks")[].
+         * The values are in {@link Include}.
+         */
+        public java.util.List<Include> include;
+        /**
+         * Accepts: string | string[] | null.
+         * Build it with {@link eu.tillor.sdk.Filter}.
+         */
+        public eu.tillor.sdk.Filter externalThreadId;
+        /**
+         * Accepts: string | string[] | null.
+         * Build it with {@link eu.tillor.sdk.Filter}.
+         */
+        public eu.tillor.sdk.Filter customerId;
+        /**
+         * Accepts: string | string[] | null.
+         * Build it with {@link eu.tillor.sdk.Filter}.
+         */
+        public eu.tillor.sdk.Filter contactId;
+        /**
+         * Accepts: "WHATSAPP" | "MESSENGER" | "INSTAGRAM" | "WEBSITE" | ("WHATSAPP" | "MESSENGER" | "INSTAGRAM" | "WEBSITE")[] | {in, notIn}.
+         * Build it with {@link eu.tillor.sdk.Filter}; the values are in {@link Channel}.
+         */
+        public eu.tillor.sdk.Filter channel;
+        /**
+         * Accepts: "OPEN" | "ARCHIVED" | ("OPEN" | "ARCHIVED")[] | {in, notIn}.
+         * Build it with {@link eu.tillor.sdk.Filter}; the values are in {@link Status}.
+         */
+        public eu.tillor.sdk.Filter status;
+        /**
+         * Accepts: "INBOUND" | "OUTBOUND" | ("INBOUND" | "OUTBOUND")[] | {in, notIn}.
+         * Build it with {@link eu.tillor.sdk.Filter}; the values are in {@link LastMessageDirection}.
+         */
+        public eu.tillor.sdk.Filter lastMessageDirection;
+        /**
+         * Accepts: "AUTO" | "ENABLED" | "DISABLED" | ("AUTO" | "ENABLED" | "DISABLED")[] | {in, notIn}.
+         * Build it with {@link eu.tillor.sdk.Filter}; the values are in {@link AiAssistantMode}.
+         */
+        public eu.tillor.sdk.Filter aiAssistantMode;
+        /**
+         * Accepts: boolean.
+         */
+        public Boolean hasUnread;
+        /**
+         * Accepts: {from, to} | null.
+         * Build it with {@link eu.tillor.sdk.Filter}.
+         */
+        public eu.tillor.sdk.Filter participantLastSeenAt;
+        /**
+         * Accepts: {from, to} | null.
+         * Build it with {@link eu.tillor.sdk.Filter}.
+         */
+        public eu.tillor.sdk.Filter lastMessageAt;
+        /**
+         * Accepts: {from, to} | null.
+         * Build it with {@link eu.tillor.sdk.Filter}.
+         */
+        public eu.tillor.sdk.Filter staffTypingExpiresAt;
+        /**
+         * Accepts: {from, to} | null.
+         * Build it with {@link eu.tillor.sdk.Filter}.
+         */
+        public eu.tillor.sdk.Filter participantTypingExpiresAt;
+        /**
+         * Accepts: {from, to} | null.
+         * Build it with {@link eu.tillor.sdk.Filter}.
+         */
+        public eu.tillor.sdk.Filter participantUnreadFollowupEmailSentAt;
+        /**
+         * Accepts: {from, to} | null.
+         * Build it with {@link eu.tillor.sdk.Filter}.
+         */
+        public eu.tillor.sdk.Filter pinnedAt;
+        /**
+         * Accepts: {from, to} | null.
+         * Build it with {@link eu.tillor.sdk.Filter}.
+         */
+        public eu.tillor.sdk.Filter aiAssistantPausedUntil;
+        /**
+         * Accepts: {from, to} | null.
+         * Build it with {@link eu.tillor.sdk.Filter}.
+         */
+        public eu.tillor.sdk.Filter createdAt;
+        /**
+         * Accepts: {from, to} | null.
+         * Build it with {@link eu.tillor.sdk.Filter}.
+         */
+        public eu.tillor.sdk.Filter updatedAt;
+        /**
+         * Accepts: string | string[] | {in, contains, startsWith, endsWith, mode}.
+         * Build it with {@link eu.tillor.sdk.Filter}.
+         */
+        public eu.tillor.sdk.Filter participantExternalId;
+        /**
+         * Accepts: string | string[] | {in, contains, startsWith, endsWith, mode}.
+         * Build it with {@link eu.tillor.sdk.Filter}.
+         */
+        public eu.tillor.sdk.Filter participantPhone;
+        /**
+         * Accepts: string | string[] | {in, contains, startsWith, endsWith, mode}.
+         * Build it with {@link eu.tillor.sdk.Filter}.
+         */
+        public eu.tillor.sdk.Filter participantEmail;
+        /**
+         * Accepts: string | string[] | {in, contains, startsWith, endsWith, mode}.
+         * Build it with {@link eu.tillor.sdk.Filter}.
+         */
+        public eu.tillor.sdk.Filter participantDisplayName;
+        /**
+         * Accepts: string | string[] | {in, contains, startsWith, endsWith, mode}.
+         * Build it with {@link eu.tillor.sdk.Filter}.
+         */
+        public eu.tillor.sdk.Filter participantAvatarS3Folder;
+        /**
+         * Accepts: string | string[] | {in, contains, startsWith, endsWith, mode}.
+         * Build it with {@link eu.tillor.sdk.Filter}.
+         */
+        public eu.tillor.sdk.Filter participantAvatarS3Key;
+        /**
+         * Accepts: string | string[] | {in, contains, startsWith, endsWith, mode}.
+         * Build it with {@link eu.tillor.sdk.Filter}.
+         */
+        public eu.tillor.sdk.Filter participantUserAgent;
+        /**
+         * Accepts: string | string[] | {in, contains, startsWith, endsWith, mode}.
+         * Build it with {@link eu.tillor.sdk.Filter}.
+         */
+        public eu.tillor.sdk.Filter participantIpAddress;
+        /**
+         * Accepts: string | string[] | {in, contains, startsWith, endsWith, mode}.
+         * Build it with {@link eu.tillor.sdk.Filter}.
+         */
+        public eu.tillor.sdk.Filter participantLocale;
+        /**
+         * Accepts: string | string[] | {in, contains, startsWith, endsWith, mode}.
+         * Build it with {@link eu.tillor.sdk.Filter}.
+         */
+        public eu.tillor.sdk.Filter participantCurrentPageUrl;
+        /**
+         * Accepts: string | string[] | {in, contains, startsWith, endsWith, mode}.
+         * Build it with {@link eu.tillor.sdk.Filter}.
+         */
+        public eu.tillor.sdk.Filter lastMessagePreview;
+        /**
+         * Accepts: {key: value}.
+         */
+        public java.util.Map<String, Object> participantCustomFields;
+        /**
+         * Accepts: {key: value}.
+         */
+        public java.util.Map<String, Object> participantTracingData;
+        /**
+         * Accepts: boolean.
+         */
+        public Boolean hasEmailReplyTokens;
+        /**
+         * Accepts: boolean.
+         */
+        public Boolean hasNoEmailReplyTokens;
+        /**
+         * Accepts: boolean.
+         */
+        public Boolean hasMessages;
+        /**
+         * Accepts: boolean.
+         */
+        public Boolean hasNoMessages;
+        /**
+         * Accepts: boolean.
+         */
+        public Boolean hasEvents;
+        /**
+         * Accepts: boolean.
+         */
+        public Boolean hasNoEvents;
+        /**
+         * Accepts: boolean.
+         */
+        public Boolean hasAiHandoffs;
+        /**
+         * Accepts: boolean.
+         */
+        public Boolean hasNoAiHandoffs;
+        /**
+         * Accepts: boolean.
+         */
+        public Boolean hasTags;
+        /**
+         * Accepts: boolean.
+         */
+        public Boolean hasNoTags;
+        /**
+         * Accepts: boolean.
+         */
+        public Boolean hasTasks;
+        /**
+         * Accepts: boolean.
+         */
+        public Boolean hasNoTasks;
+        /**
+         * Accepts: string | string[] | {in, contains, startsWith, endsWith, mode}.
+         * Build it with {@link eu.tillor.sdk.Filter}.
+         */
+        public eu.tillor.sdk.Filter emailReplyTokenId;
+        /**
+         * Accepts: string | string[] | {in, contains, startsWith, endsWith, mode}.
+         * Build it with {@link eu.tillor.sdk.Filter}.
+         */
+        public eu.tillor.sdk.Filter messageId;
+        /**
+         * Accepts: string | string[] | {in, contains, startsWith, endsWith, mode}.
+         * Build it with {@link eu.tillor.sdk.Filter}.
+         */
+        public eu.tillor.sdk.Filter eventId;
+        /**
+         * Accepts: string | string[] | {in, contains, startsWith, endsWith, mode}.
+         * Build it with {@link eu.tillor.sdk.Filter}.
+         */
+        public eu.tillor.sdk.Filter aiHandoffId;
+        /**
+         * Accepts: string[] | {notIn}.
+         * Build it with {@link eu.tillor.sdk.Filter}.
+         */
+        public eu.tillor.sdk.Filter tagId;
+        /**
+         * Accepts: string | string[] | {in, contains, startsWith, endsWith, mode}.
+         * Build it with {@link eu.tillor.sdk.Filter}.
+         */
+        public eu.tillor.sdk.Filter taskId;
+        /**
+         * Accepts: boolean.
+         */
+        public Boolean hasCustomer;
+        /**
+         * Accepts: boolean.
+         */
+        public Boolean hasNoCustomer;
+        /**
+         * Accepts: boolean.
+         */
+        public Boolean hasContact;
+        /**
+         * Accepts: boolean.
+         */
+        public Boolean hasNoContact;
+        /**
+         * Accepts: string.
+         */
+        public String search;
+
+        /** Values the API accepts for {@code sortBy}. */
+        public enum SortBy implements com.microsoft.kiota.serialization.ValuedEnum {
+            Id("id"),
+            Channel("channel"),
+            Status("status"),
+            ParticipantExternalId("participantExternalId"),
+            ParticipantPhone("participantPhone"),
+            ParticipantEmail("participantEmail"),
+            ParticipantDisplayName("participantDisplayName"),
+            ParticipantCustomFields("participantCustomFields"),
+            ParticipantAvatarS3Folder("participantAvatarS3Folder"),
+            ParticipantAvatarS3Key("participantAvatarS3Key"),
+            ParticipantUserAgent("participantUserAgent"),
+            ParticipantIpAddress("participantIpAddress"),
+            ParticipantLocale("participantLocale"),
+            ParticipantTracingData("participantTracingData"),
+            ParticipantLastSeenAt("participantLastSeenAt"),
+            ParticipantCurrentPageUrl("participantCurrentPageUrl"),
+            ExternalThreadId("externalThreadId"),
+            CustomerId("customerId"),
+            ContactId("contactId"),
+            LastMessageAt("lastMessageAt"),
+            LastMessageDirection("lastMessageDirection"),
+            LastMessagePreview("lastMessagePreview"),
+            HasUnread("hasUnread"),
+            StaffTypingExpiresAt("staffTypingExpiresAt"),
+            ParticipantTypingExpiresAt("participantTypingExpiresAt"),
+            ParticipantUnreadFollowupEmailSentAt("participantUnreadFollowupEmailSentAt"),
+            PinnedAt("pinnedAt"),
+            AiAssistantMode("aiAssistantMode"),
+            AiAssistantPausedUntil("aiAssistantPausedUntil"),
+            CreatedAt("createdAt"),
+            UpdatedAt("updatedAt");
+
+            private final String value;
+
+            SortBy(String value) {
+                this.value = value;
+            }
+
+            @Override
+            public String getValue() {
+                return value;
+            }
+        }
+
+        /** Values the API accepts for {@code sortDir}. */
+        public enum SortDir implements com.microsoft.kiota.serialization.ValuedEnum {
+            Asc("asc"),
+            Desc("desc");
+
+            private final String value;
+
+            SortDir(String value) {
+                this.value = value;
+            }
+
+            @Override
+            public String getValue() {
+                return value;
+            }
+        }
+
+        /** Values the API accepts for {@code include}. */
+        public enum Include implements com.microsoft.kiota.serialization.ValuedEnum {
+            EmailReplyTokens("emailReplyTokens"),
+            Customer("customer"),
+            Contact("contact"),
+            Messages("messages"),
+            Events("events"),
+            AiHandoffs("aiHandoffs"),
+            Tags("tags"),
+            Tasks("tasks");
+
+            private final String value;
+
+            Include(String value) {
+                this.value = value;
+            }
+
+            @Override
+            public String getValue() {
+                return value;
+            }
+        }
+
+        /** Values the API accepts for {@code channel}. */
+        public enum Channel implements com.microsoft.kiota.serialization.ValuedEnum {
+            WHATSAPP("WHATSAPP"),
+            MESSENGER("MESSENGER"),
+            INSTAGRAM("INSTAGRAM"),
+            WEBSITE("WEBSITE");
+
+            private final String value;
+
+            Channel(String value) {
+                this.value = value;
+            }
+
+            @Override
+            public String getValue() {
+                return value;
+            }
+        }
+
+        /** Values the API accepts for {@code status}. */
+        public enum Status implements com.microsoft.kiota.serialization.ValuedEnum {
+            OPEN("OPEN"),
+            ARCHIVED("ARCHIVED");
+
+            private final String value;
+
+            Status(String value) {
+                this.value = value;
+            }
+
+            @Override
+            public String getValue() {
+                return value;
+            }
+        }
+
+        /** Values the API accepts for {@code lastMessageDirection}. */
+        public enum LastMessageDirection implements com.microsoft.kiota.serialization.ValuedEnum {
+            INBOUND("INBOUND"),
+            OUTBOUND("OUTBOUND");
+
+            private final String value;
+
+            LastMessageDirection(String value) {
+                this.value = value;
+            }
+
+            @Override
+            public String getValue() {
+                return value;
+            }
+        }
+
+        /** Values the API accepts for {@code aiAssistantMode}. */
+        public enum AiAssistantMode implements com.microsoft.kiota.serialization.ValuedEnum {
+            AUTO("AUTO"),
+            ENABLED("ENABLED"),
+            DISABLED("DISABLED");
+
+            private final String value;
+
+            AiAssistantMode(String value) {
+                this.value = value;
+            }
+
+            @Override
+            public String getValue() {
+                return value;
+            }
+        }
+
+        @Override
+        public java.util.LinkedHashMap<String, Object> toQueryMap() {
+            java.util.LinkedHashMap<String, Object> query = new java.util.LinkedHashMap<>();
+            query.put("page", page);
+            query.put("limit", limit);
+            query.put("sortBy", sortBy);
+            query.put("sortDir", sortDir);
+            query.put("include", include);
+            query.put("externalThreadId", externalThreadId);
+            query.put("customerId", customerId);
+            query.put("contactId", contactId);
+            query.put("channel", channel);
+            query.put("status", status);
+            query.put("lastMessageDirection", lastMessageDirection);
+            query.put("aiAssistantMode", aiAssistantMode);
+            query.put("hasUnread", hasUnread);
+            query.put("participantLastSeenAt", participantLastSeenAt);
+            query.put("lastMessageAt", lastMessageAt);
+            query.put("staffTypingExpiresAt", staffTypingExpiresAt);
+            query.put("participantTypingExpiresAt", participantTypingExpiresAt);
+            query.put("participantUnreadFollowupEmailSentAt", participantUnreadFollowupEmailSentAt);
+            query.put("pinnedAt", pinnedAt);
+            query.put("aiAssistantPausedUntil", aiAssistantPausedUntil);
+            query.put("createdAt", createdAt);
+            query.put("updatedAt", updatedAt);
+            query.put("participantExternalId", participantExternalId);
+            query.put("participantPhone", participantPhone);
+            query.put("participantEmail", participantEmail);
+            query.put("participantDisplayName", participantDisplayName);
+            query.put("participantAvatarS3Folder", participantAvatarS3Folder);
+            query.put("participantAvatarS3Key", participantAvatarS3Key);
+            query.put("participantUserAgent", participantUserAgent);
+            query.put("participantIpAddress", participantIpAddress);
+            query.put("participantLocale", participantLocale);
+            query.put("participantCurrentPageUrl", participantCurrentPageUrl);
+            query.put("lastMessagePreview", lastMessagePreview);
+            query.put("participantCustomFields", participantCustomFields);
+            query.put("participantTracingData", participantTracingData);
+            query.put("hasEmailReplyTokens", hasEmailReplyTokens);
+            query.put("hasNoEmailReplyTokens", hasNoEmailReplyTokens);
+            query.put("hasMessages", hasMessages);
+            query.put("hasNoMessages", hasNoMessages);
+            query.put("hasEvents", hasEvents);
+            query.put("hasNoEvents", hasNoEvents);
+            query.put("hasAiHandoffs", hasAiHandoffs);
+            query.put("hasNoAiHandoffs", hasNoAiHandoffs);
+            query.put("hasTags", hasTags);
+            query.put("hasNoTags", hasNoTags);
+            query.put("hasTasks", hasTasks);
+            query.put("hasNoTasks", hasNoTasks);
+            query.put("emailReplyTokenId", emailReplyTokenId);
+            query.put("messageId", messageId);
+            query.put("eventId", eventId);
+            query.put("aiHandoffId", aiHandoffId);
+            query.put("tagId", tagId);
+            query.put("taskId", taskId);
+            query.put("hasCustomer", hasCustomer);
+            query.put("hasNoCustomer", hasNoCustomer);
+            query.put("hasContact", hasContact);
+            query.put("hasNoContact", hasNoContact);
+            query.put("search", search);
+            return query;
+        }
     }
 
     /**
@@ -46,7 +530,16 @@ public final class InboxResource {
      *
      * Lists omnichannel inbox conversation threads for the organization.
      */
-    public eu.tillor.sdk.Page<eu.tillor.sdk.generated.orgs.item.inbox.InboxGetResponseItems> listThreads(Consumer<eu.tillor.sdk.generated.orgs.item.inbox.InboxRequestBuilder.GetQueryParameters> options) {
+    public eu.tillor.sdk.Page<eu.tillor.sdk.generated.orgs.item.inbox.InboxGetResponseItems> listThreads(Consumer<ListThreadsQuery> options, RequestOptions request) {
+        return ctx.page(Ops.O174, new String[] {}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.inbox.InboxRequestBuilder(p, a), (b, c) -> b.get(rc -> c.accept(rc)), r -> r.getItems(), r -> r.getMeta(), ClientContext.query(new ListThreadsQuery(), options), request);
+    }
+
+    /**
+     * List inbox threads
+     *
+     * Lists omnichannel inbox conversation threads for the organization.
+     */
+    public eu.tillor.sdk.Page<eu.tillor.sdk.generated.orgs.item.inbox.InboxGetResponseItems> listThreads(Consumer<ListThreadsQuery> options) {
         return listThreads(options, null);
     }
 
@@ -64,8 +557,8 @@ public final class InboxResource {
      *
      * Lists omnichannel inbox conversation threads for the organization.
      */
-    public eu.tillor.sdk.PageIterable<eu.tillor.sdk.generated.orgs.item.inbox.InboxGetResponseItems> iterateThreads(Consumer<eu.tillor.sdk.generated.orgs.item.inbox.InboxRequestBuilder.GetQueryParameters> options, RequestOptions request) {
-        return ctx.iterate(Ops.O174, new String[] {}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.inbox.InboxRequestBuilder(p, a), (b, c, page) -> b.get(rc -> { c.accept(rc); if (options != null) options.accept(rc.queryParameters); if (page != null) rc.queryParameters.page = page; }), r -> r.getItems(), r -> r.getMeta(), request);
+    public eu.tillor.sdk.PageIterable<eu.tillor.sdk.generated.orgs.item.inbox.InboxGetResponseItems> iterateThreads(Consumer<ListThreadsQuery> options, RequestOptions request) {
+        return ctx.iterate(Ops.O174, new String[] {}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.inbox.InboxRequestBuilder(p, a), (b, c) -> b.get(rc -> c.accept(rc)), r -> r.getItems(), r -> r.getMeta(), ClientContext.query(new ListThreadsQuery(), options), request);
     }
 
     /**
@@ -73,7 +566,7 @@ public final class InboxResource {
      *
      * Lists omnichannel inbox conversation threads for the organization.
      */
-    public eu.tillor.sdk.PageIterable<eu.tillor.sdk.generated.orgs.item.inbox.InboxGetResponseItems> iterateThreads(Consumer<eu.tillor.sdk.generated.orgs.item.inbox.InboxRequestBuilder.GetQueryParameters> options) {
+    public eu.tillor.sdk.PageIterable<eu.tillor.sdk.generated.orgs.item.inbox.InboxGetResponseItems> iterateThreads(Consumer<ListThreadsQuery> options) {
         return iterateThreads(options, null);
     }
 
@@ -86,13 +579,175 @@ public final class InboxResource {
         return iterateThreads(null, null);
     }
 
-    /**
-     * List inbox tags
-     *
-     * Lists organization-wide inbox tags used to label conversation threads.
-     */
-    public eu.tillor.sdk.Page<eu.tillor.sdk.generated.orgs.item.inbox.tags.TagsGetResponseItems> listTags(Consumer<eu.tillor.sdk.generated.orgs.item.inbox.tags.TagsRequestBuilder.GetQueryParameters> options, RequestOptions request) {
-        return ctx.page(Ops.O175, new String[] {}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.inbox.tags.TagsRequestBuilder(p, a), (b, c, page) -> b.get(rc -> { c.accept(rc); if (options != null) options.accept(rc.queryParameters); if (page != null) rc.queryParameters.page = page; }), r -> r.getItems(), r -> r.getMeta(), request);
+    /** Query parameters of {@code inbox.listTags}. Unset fields are not sent. */
+    public static final class ListTagsQuery implements eu.tillor.sdk.internal.TillorQuery {
+        /**
+         * Accepts: integer.
+         */
+        public Integer page;
+        /**
+         * Accepts: integer.
+         */
+        public Integer limit;
+        /**
+         * Accepts: "id" | "name" | "color" | "aiCanApply" | "createdAt" | "updatedAt".
+         * The values are in {@link SortBy}.
+         */
+        public SortBy sortBy;
+        /**
+         * Accepts: "asc" | "desc".
+         * The values are in {@link SortDir}.
+         */
+        public SortDir sortDir;
+        /**
+         * Accepts: ("threads" | "eventLogs" | "auditLogs")[].
+         * The values are in {@link Include}.
+         */
+        public java.util.List<Include> include;
+        /**
+         * Accepts: boolean.
+         */
+        public Boolean aiCanApply;
+        /**
+         * Accepts: {from, to} | null.
+         * Build it with {@link eu.tillor.sdk.Filter}.
+         */
+        public eu.tillor.sdk.Filter createdAt;
+        /**
+         * Accepts: {from, to} | null.
+         * Build it with {@link eu.tillor.sdk.Filter}.
+         */
+        public eu.tillor.sdk.Filter updatedAt;
+        /**
+         * Accepts: string | string[] | {in, contains, startsWith, endsWith, mode}.
+         * Build it with {@link eu.tillor.sdk.Filter}.
+         */
+        public eu.tillor.sdk.Filter name;
+        /**
+         * Accepts: string | string[] | {in, contains, startsWith, endsWith, mode}.
+         * Build it with {@link eu.tillor.sdk.Filter}.
+         */
+        public eu.tillor.sdk.Filter color;
+        /**
+         * Accepts: boolean.
+         */
+        public Boolean hasThreads;
+        /**
+         * Accepts: boolean.
+         */
+        public Boolean hasNoThreads;
+        /**
+         * Accepts: boolean.
+         */
+        public Boolean hasEventLogs;
+        /**
+         * Accepts: boolean.
+         */
+        public Boolean hasNoEventLogs;
+        /**
+         * Accepts: boolean.
+         */
+        public Boolean hasAuditLogs;
+        /**
+         * Accepts: boolean.
+         */
+        public Boolean hasNoAuditLogs;
+        /**
+         * Accepts: string | string[] | {in, contains, startsWith, endsWith, mode}.
+         * Build it with {@link eu.tillor.sdk.Filter}.
+         */
+        public eu.tillor.sdk.Filter threadId;
+        /**
+         * Accepts: string | string[] | {in, contains, startsWith, endsWith, mode}.
+         * Build it with {@link eu.tillor.sdk.Filter}.
+         */
+        public eu.tillor.sdk.Filter eventLogId;
+        /**
+         * Accepts: string | string[] | {in, contains, startsWith, endsWith, mode}.
+         * Build it with {@link eu.tillor.sdk.Filter}.
+         */
+        public eu.tillor.sdk.Filter auditLogId;
+
+        /** Values the API accepts for {@code sortBy}. */
+        public enum SortBy implements com.microsoft.kiota.serialization.ValuedEnum {
+            Id("id"),
+            Name("name"),
+            Color("color"),
+            AiCanApply("aiCanApply"),
+            CreatedAt("createdAt"),
+            UpdatedAt("updatedAt");
+
+            private final String value;
+
+            SortBy(String value) {
+                this.value = value;
+            }
+
+            @Override
+            public String getValue() {
+                return value;
+            }
+        }
+
+        /** Values the API accepts for {@code sortDir}. */
+        public enum SortDir implements com.microsoft.kiota.serialization.ValuedEnum {
+            Asc("asc"),
+            Desc("desc");
+
+            private final String value;
+
+            SortDir(String value) {
+                this.value = value;
+            }
+
+            @Override
+            public String getValue() {
+                return value;
+            }
+        }
+
+        /** Values the API accepts for {@code include}. */
+        public enum Include implements com.microsoft.kiota.serialization.ValuedEnum {
+            Threads("threads"),
+            EventLogs("eventLogs"),
+            AuditLogs("auditLogs");
+
+            private final String value;
+
+            Include(String value) {
+                this.value = value;
+            }
+
+            @Override
+            public String getValue() {
+                return value;
+            }
+        }
+
+        @Override
+        public java.util.LinkedHashMap<String, Object> toQueryMap() {
+            java.util.LinkedHashMap<String, Object> query = new java.util.LinkedHashMap<>();
+            query.put("page", page);
+            query.put("limit", limit);
+            query.put("sortBy", sortBy);
+            query.put("sortDir", sortDir);
+            query.put("include", include);
+            query.put("aiCanApply", aiCanApply);
+            query.put("createdAt", createdAt);
+            query.put("updatedAt", updatedAt);
+            query.put("name", name);
+            query.put("color", color);
+            query.put("hasThreads", hasThreads);
+            query.put("hasNoThreads", hasNoThreads);
+            query.put("hasEventLogs", hasEventLogs);
+            query.put("hasNoEventLogs", hasNoEventLogs);
+            query.put("hasAuditLogs", hasAuditLogs);
+            query.put("hasNoAuditLogs", hasNoAuditLogs);
+            query.put("threadId", threadId);
+            query.put("eventLogId", eventLogId);
+            query.put("auditLogId", auditLogId);
+            return query;
+        }
     }
 
     /**
@@ -100,7 +755,16 @@ public final class InboxResource {
      *
      * Lists organization-wide inbox tags used to label conversation threads.
      */
-    public eu.tillor.sdk.Page<eu.tillor.sdk.generated.orgs.item.inbox.tags.TagsGetResponseItems> listTags(Consumer<eu.tillor.sdk.generated.orgs.item.inbox.tags.TagsRequestBuilder.GetQueryParameters> options) {
+    public eu.tillor.sdk.Page<eu.tillor.sdk.generated.orgs.item.inbox.tags.TagsGetResponseItems> listTags(Consumer<ListTagsQuery> options, RequestOptions request) {
+        return ctx.page(Ops.O175, new String[] {}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.inbox.tags.TagsRequestBuilder(p, a), (b, c) -> b.get(rc -> c.accept(rc)), r -> r.getItems(), r -> r.getMeta(), ClientContext.query(new ListTagsQuery(), options), request);
+    }
+
+    /**
+     * List inbox tags
+     *
+     * Lists organization-wide inbox tags used to label conversation threads.
+     */
+    public eu.tillor.sdk.Page<eu.tillor.sdk.generated.orgs.item.inbox.tags.TagsGetResponseItems> listTags(Consumer<ListTagsQuery> options) {
         return listTags(options, null);
     }
 
@@ -118,8 +782,8 @@ public final class InboxResource {
      *
      * Lists organization-wide inbox tags used to label conversation threads.
      */
-    public eu.tillor.sdk.PageIterable<eu.tillor.sdk.generated.orgs.item.inbox.tags.TagsGetResponseItems> iterateTags(Consumer<eu.tillor.sdk.generated.orgs.item.inbox.tags.TagsRequestBuilder.GetQueryParameters> options, RequestOptions request) {
-        return ctx.iterate(Ops.O175, new String[] {}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.inbox.tags.TagsRequestBuilder(p, a), (b, c, page) -> b.get(rc -> { c.accept(rc); if (options != null) options.accept(rc.queryParameters); if (page != null) rc.queryParameters.page = page; }), r -> r.getItems(), r -> r.getMeta(), request);
+    public eu.tillor.sdk.PageIterable<eu.tillor.sdk.generated.orgs.item.inbox.tags.TagsGetResponseItems> iterateTags(Consumer<ListTagsQuery> options, RequestOptions request) {
+        return ctx.iterate(Ops.O175, new String[] {}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.inbox.tags.TagsRequestBuilder(p, a), (b, c) -> b.get(rc -> c.accept(rc)), r -> r.getItems(), r -> r.getMeta(), ClientContext.query(new ListTagsQuery(), options), request);
     }
 
     /**
@@ -127,7 +791,7 @@ public final class InboxResource {
      *
      * Lists organization-wide inbox tags used to label conversation threads.
      */
-    public eu.tillor.sdk.PageIterable<eu.tillor.sdk.generated.orgs.item.inbox.tags.TagsGetResponseItems> iterateTags(Consumer<eu.tillor.sdk.generated.orgs.item.inbox.tags.TagsRequestBuilder.GetQueryParameters> options) {
+    public eu.tillor.sdk.PageIterable<eu.tillor.sdk.generated.orgs.item.inbox.tags.TagsGetResponseItems> iterateTags(Consumer<ListTagsQuery> options) {
         return iterateTags(options, null);
     }
 
@@ -146,7 +810,7 @@ public final class InboxResource {
      * Creates an organization-wide inbox tag. Set `aiCanApply` to allow the inbox AI assistant to add this tag after replies.
      */
     public eu.tillor.sdk.generated.orgs.item.inbox.tags.TagsPostResponse createTag(eu.tillor.sdk.generated.orgs.item.inbox.tags.TagsPostRequestBody body, RequestOptions request) {
-        return ctx.send(Ops.O176, new String[] {}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.inbox.tags.TagsRequestBuilder(p, a), (b, c, page) -> b.post(body, rc -> c.accept(rc)), request);
+        return ctx.send(Ops.O176, new String[] {}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.inbox.tags.TagsRequestBuilder(p, a), (b, c) -> b.post(body, rc -> c.accept(rc)), null, request);
     }
 
     /**
@@ -158,13 +822,38 @@ public final class InboxResource {
         return createTag(body, null);
     }
 
-    /**
-     * Get inbox tag
-     *
-     * Returns a single organization-wide inbox tag by id.
-     */
-    public eu.tillor.sdk.generated.orgs.item.inbox.tags.item.TagsGetResponse getTag(String id, Consumer<eu.tillor.sdk.generated.orgs.item.inbox.tags.item.TagsItemRequestBuilder.GetQueryParameters> options, RequestOptions request) {
-        return ctx.send(Ops.O177, new String[] {id}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.inbox.tags.item.TagsItemRequestBuilder(p, a), (b, c, page) -> b.get(rc -> { c.accept(rc); if (options != null) options.accept(rc.queryParameters); }), request);
+    /** Query parameters of {@code inbox.getTag}. Unset fields are not sent. */
+    public static final class GetTagQuery implements eu.tillor.sdk.internal.TillorQuery {
+        /**
+         * Accepts: ("threads" | "eventLogs" | "auditLogs")[].
+         * The values are in {@link Include}.
+         */
+        public java.util.List<Include> include;
+
+        /** Values the API accepts for {@code include}. */
+        public enum Include implements com.microsoft.kiota.serialization.ValuedEnum {
+            Threads("threads"),
+            EventLogs("eventLogs"),
+            AuditLogs("auditLogs");
+
+            private final String value;
+
+            Include(String value) {
+                this.value = value;
+            }
+
+            @Override
+            public String getValue() {
+                return value;
+            }
+        }
+
+        @Override
+        public java.util.LinkedHashMap<String, Object> toQueryMap() {
+            java.util.LinkedHashMap<String, Object> query = new java.util.LinkedHashMap<>();
+            query.put("include", include);
+            return query;
+        }
     }
 
     /**
@@ -172,7 +861,16 @@ public final class InboxResource {
      *
      * Returns a single organization-wide inbox tag by id.
      */
-    public eu.tillor.sdk.generated.orgs.item.inbox.tags.item.TagsGetResponse getTag(String id, Consumer<eu.tillor.sdk.generated.orgs.item.inbox.tags.item.TagsItemRequestBuilder.GetQueryParameters> options) {
+    public eu.tillor.sdk.generated.orgs.item.inbox.tags.item.TagsGetResponse getTag(String id, Consumer<GetTagQuery> options, RequestOptions request) {
+        return ctx.send(Ops.O177, new String[] {id}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.inbox.tags.item.TagsItemRequestBuilder(p, a), (b, c) -> b.get(rc -> c.accept(rc)), ClientContext.query(new GetTagQuery(), options), request);
+    }
+
+    /**
+     * Get inbox tag
+     *
+     * Returns a single organization-wide inbox tag by id.
+     */
+    public eu.tillor.sdk.generated.orgs.item.inbox.tags.item.TagsGetResponse getTag(String id, Consumer<GetTagQuery> options) {
         return getTag(id, options, null);
     }
 
@@ -191,7 +889,7 @@ public final class InboxResource {
      * Deletes an organization-wide inbox tag and removes it from all conversation threads.
      */
     public java.io.InputStream deleteTag(String id, RequestOptions request) {
-        return ctx.send(Ops.O178, new String[] {id}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.inbox.tags.item.TagsItemRequestBuilder(p, a), (b, c, page) -> b.delete(rc -> c.accept(rc)), request);
+        return ctx.send(Ops.O178, new String[] {id}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.inbox.tags.item.TagsItemRequestBuilder(p, a), (b, c) -> b.delete(rc -> c.accept(rc)), null, request);
     }
 
     /**
@@ -209,7 +907,7 @@ public final class InboxResource {
      * Updates an organization-wide inbox tag name, color, or AI applicability.
      */
     public eu.tillor.sdk.generated.orgs.item.inbox.tags.item.TagsPatchResponse updateTag(String id, eu.tillor.sdk.generated.orgs.item.inbox.tags.item.TagsPatchRequestBody body, RequestOptions request) {
-        return ctx.send(Ops.O179, new String[] {id}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.inbox.tags.item.TagsItemRequestBuilder(p, a), (b, c, page) -> b.patch(body, rc -> c.accept(rc)), request);
+        return ctx.send(Ops.O179, new String[] {id}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.inbox.tags.item.TagsItemRequestBuilder(p, a), (b, c) -> b.patch(body, rc -> c.accept(rc)), null, request);
     }
 
     /**
@@ -221,13 +919,43 @@ public final class InboxResource {
         return updateTag(id, body, null);
     }
 
-    /**
-     * Get inbox thread
-     *
-     * Returns a single inbox thread (metadata without messages).
-     */
-    public eu.tillor.sdk.generated.orgs.item.inbox.threads.item.GetResponse getThread(String id, Consumer<eu.tillor.sdk.generated.orgs.item.inbox.threads.item.ItemRequestBuilder.GetQueryParameters> options, RequestOptions request) {
-        return ctx.send(Ops.O180, new String[] {id}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.inbox.threads.item.ItemRequestBuilder(p, a), (b, c, page) -> b.get(rc -> { c.accept(rc); if (options != null) options.accept(rc.queryParameters); }), request);
+    /** Query parameters of {@code inbox.getThread}. Unset fields are not sent. */
+    public static final class GetThreadQuery implements eu.tillor.sdk.internal.TillorQuery {
+        /**
+         * Accepts: ("emailReplyTokens" | "customer" | "contact" | "messages" | "events" | "aiHandoffs" | "tags" | "tasks")[].
+         * The values are in {@link Include}.
+         */
+        public java.util.List<Include> include;
+
+        /** Values the API accepts for {@code include}. */
+        public enum Include implements com.microsoft.kiota.serialization.ValuedEnum {
+            EmailReplyTokens("emailReplyTokens"),
+            Customer("customer"),
+            Contact("contact"),
+            Messages("messages"),
+            Events("events"),
+            AiHandoffs("aiHandoffs"),
+            Tags("tags"),
+            Tasks("tasks");
+
+            private final String value;
+
+            Include(String value) {
+                this.value = value;
+            }
+
+            @Override
+            public String getValue() {
+                return value;
+            }
+        }
+
+        @Override
+        public java.util.LinkedHashMap<String, Object> toQueryMap() {
+            java.util.LinkedHashMap<String, Object> query = new java.util.LinkedHashMap<>();
+            query.put("include", include);
+            return query;
+        }
     }
 
     /**
@@ -235,7 +963,16 @@ public final class InboxResource {
      *
      * Returns a single inbox thread (metadata without messages).
      */
-    public eu.tillor.sdk.generated.orgs.item.inbox.threads.item.GetResponse getThread(String id, Consumer<eu.tillor.sdk.generated.orgs.item.inbox.threads.item.ItemRequestBuilder.GetQueryParameters> options) {
+    public eu.tillor.sdk.generated.orgs.item.inbox.threads.item.GetResponse getThread(String id, Consumer<GetThreadQuery> options, RequestOptions request) {
+        return ctx.send(Ops.O180, new String[] {id}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.inbox.threads.item.ItemRequestBuilder(p, a), (b, c) -> b.get(rc -> c.accept(rc)), ClientContext.query(new GetThreadQuery(), options), request);
+    }
+
+    /**
+     * Get inbox thread
+     *
+     * Returns a single inbox thread (metadata without messages).
+     */
+    public eu.tillor.sdk.generated.orgs.item.inbox.threads.item.GetResponse getThread(String id, Consumer<GetThreadQuery> options) {
         return getThread(id, options, null);
     }
 
@@ -254,7 +991,7 @@ public final class InboxResource {
      * Partially updates an inbox thread. Use `hasUnread` to mark a conversation read or unread. Use `aiAssistantMode` to force the AI assistant on, off, or back to automatic (30-minute pause after staff replies). Use `tagIds` to replace assigned inbox tags (requires inbox:write).
      */
     public eu.tillor.sdk.generated.models.InboxThreadWithRelations updateThread(String id, eu.tillor.sdk.generated.orgs.item.inbox.threads.item.PatchRequestBody body, RequestOptions request) {
-        return ctx.send(Ops.O181, new String[] {id}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.inbox.threads.item.ItemRequestBuilder(p, a), (b, c, page) -> b.patch(body, rc -> c.accept(rc)), request);
+        return ctx.send(Ops.O181, new String[] {id}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.inbox.threads.item.ItemRequestBuilder(p, a), (b, c) -> b.patch(body, rc -> c.accept(rc)), null, request);
     }
 
     /**
@@ -266,13 +1003,43 @@ public final class InboxResource {
         return updateThread(id, body, null);
     }
 
-    /**
-     * Get inbox thread participant profile
-     *
-     * Returns enriched participant profile details for the inbox context panel, including external profile links when available.
-     */
-    public eu.tillor.sdk.generated.orgs.item.inbox.threads.item.participantprofile.ParticipantProfileGetResponse getThreadParticipantProfile(String id, Consumer<eu.tillor.sdk.generated.orgs.item.inbox.threads.item.participantprofile.ParticipantProfileRequestBuilder.GetQueryParameters> options, RequestOptions request) {
-        return ctx.send(Ops.O182, new String[] {id}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.inbox.threads.item.participantprofile.ParticipantProfileRequestBuilder(p, a), (b, c, page) -> b.get(rc -> { c.accept(rc); if (options != null) options.accept(rc.queryParameters); }), request);
+    /** Query parameters of {@code inbox.getThreadParticipantProfile}. Unset fields are not sent. */
+    public static final class GetThreadParticipantProfileQuery implements eu.tillor.sdk.internal.TillorQuery {
+        /**
+         * Accepts: ("emailReplyTokens" | "customer" | "contact" | "messages" | "events" | "aiHandoffs" | "tags" | "tasks")[].
+         * The values are in {@link Include}.
+         */
+        public java.util.List<Include> include;
+
+        /** Values the API accepts for {@code include}. */
+        public enum Include implements com.microsoft.kiota.serialization.ValuedEnum {
+            EmailReplyTokens("emailReplyTokens"),
+            Customer("customer"),
+            Contact("contact"),
+            Messages("messages"),
+            Events("events"),
+            AiHandoffs("aiHandoffs"),
+            Tags("tags"),
+            Tasks("tasks");
+
+            private final String value;
+
+            Include(String value) {
+                this.value = value;
+            }
+
+            @Override
+            public String getValue() {
+                return value;
+            }
+        }
+
+        @Override
+        public java.util.LinkedHashMap<String, Object> toQueryMap() {
+            java.util.LinkedHashMap<String, Object> query = new java.util.LinkedHashMap<>();
+            query.put("include", include);
+            return query;
+        }
     }
 
     /**
@@ -280,7 +1047,16 @@ public final class InboxResource {
      *
      * Returns enriched participant profile details for the inbox context panel, including external profile links when available.
      */
-    public eu.tillor.sdk.generated.orgs.item.inbox.threads.item.participantprofile.ParticipantProfileGetResponse getThreadParticipantProfile(String id, Consumer<eu.tillor.sdk.generated.orgs.item.inbox.threads.item.participantprofile.ParticipantProfileRequestBuilder.GetQueryParameters> options) {
+    public eu.tillor.sdk.generated.orgs.item.inbox.threads.item.participantprofile.ParticipantProfileGetResponse getThreadParticipantProfile(String id, Consumer<GetThreadParticipantProfileQuery> options, RequestOptions request) {
+        return ctx.send(Ops.O182, new String[] {id}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.inbox.threads.item.participantprofile.ParticipantProfileRequestBuilder(p, a), (b, c) -> b.get(rc -> c.accept(rc)), ClientContext.query(new GetThreadParticipantProfileQuery(), options), request);
+    }
+
+    /**
+     * Get inbox thread participant profile
+     *
+     * Returns enriched participant profile details for the inbox context panel, including external profile links when available.
+     */
+    public eu.tillor.sdk.generated.orgs.item.inbox.threads.item.participantprofile.ParticipantProfileGetResponse getThreadParticipantProfile(String id, Consumer<GetThreadParticipantProfileQuery> options) {
         return getThreadParticipantProfile(id, options, null);
     }
 
@@ -293,13 +1069,293 @@ public final class InboxResource {
         return getThreadParticipantProfile(id, null, null);
     }
 
-    /**
-     * List inbox thread messages
-     *
-     * Returns paginated messages for an inbox thread in chronological order. Omit page to load the latest page first; use previousPage to load older messages.
-     */
-    public eu.tillor.sdk.Page<eu.tillor.sdk.generated.orgs.item.inbox.threads.item.messages.MessagesGetResponseItems> listThreadMessages(String threadId, Consumer<eu.tillor.sdk.generated.orgs.item.inbox.threads.item.messages.MessagesRequestBuilder.GetQueryParameters> options, RequestOptions request) {
-        return ctx.page(Ops.O183, new String[] {threadId}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.inbox.threads.item.messages.MessagesRequestBuilder(p, a), (b, c, page) -> b.get(rc -> { c.accept(rc); if (options != null) options.accept(rc.queryParameters); if (page != null) rc.queryParameters.page = page; }), r -> r.getItems(), r -> r.getMeta(), request);
+    /** Query parameters of {@code inbox.listThreadMessages}. Unset fields are not sent. */
+    public static final class ListThreadMessagesQuery implements eu.tillor.sdk.internal.TillorQuery {
+        /**
+         * Accepts: integer.
+         */
+        public Integer page;
+        /**
+         * Accepts: integer.
+         */
+        public Integer limit;
+        /**
+         * Accepts: "id" | "threadId" | "direction" | "body" | "externalMessageId" | "replyToMessageId" | "reactions" | "sentByUserId" | "outboundSenderType" | "sentAt" | "deliveredAt" | "readAt" | "failedAt" | "deliveryErrorMessage" | "editedAt" | "deletedAt" | "metadata" | "createdAt".
+         * The values are in {@link SortBy}.
+         */
+        public SortBy sortBy;
+        /**
+         * Accepts: "asc" | "desc".
+         * The values are in {@link SortDir}.
+         */
+        public SortDir sortDir;
+        /**
+         * Accepts: ("thread" | "sentByUser" | "replyToMessage" | "replies" | "attachments" | "aiSources")[].
+         * The values are in {@link Include}.
+         */
+        public java.util.List<Include> include;
+        /**
+         * Accepts: string | string[] | null.
+         * Build it with {@link eu.tillor.sdk.Filter}.
+         */
+        public eu.tillor.sdk.Filter externalMessageId;
+        /**
+         * Accepts: string | string[] | null.
+         * Build it with {@link eu.tillor.sdk.Filter}.
+         */
+        public eu.tillor.sdk.Filter replyToMessageId;
+        /**
+         * Accepts: string | string[] | null.
+         * Build it with {@link eu.tillor.sdk.Filter}.
+         */
+        public eu.tillor.sdk.Filter sentByUserId;
+        /**
+         * Accepts: "INBOUND" | "OUTBOUND" | ("INBOUND" | "OUTBOUND")[] | {in, notIn}.
+         * Build it with {@link eu.tillor.sdk.Filter}; the values are in {@link Direction}.
+         */
+        public eu.tillor.sdk.Filter direction;
+        /**
+         * Accepts: "USER" | "AI_ASSISTANT" | ("USER" | "AI_ASSISTANT")[] | {in, notIn}.
+         * Build it with {@link eu.tillor.sdk.Filter}; the values are in {@link OutboundSenderType}.
+         */
+        public eu.tillor.sdk.Filter outboundSenderType;
+        /**
+         * Accepts: {from, to} | null.
+         * Build it with {@link eu.tillor.sdk.Filter}.
+         */
+        public eu.tillor.sdk.Filter sentAt;
+        /**
+         * Accepts: {from, to} | null.
+         * Build it with {@link eu.tillor.sdk.Filter}.
+         */
+        public eu.tillor.sdk.Filter deliveredAt;
+        /**
+         * Accepts: {from, to} | null.
+         * Build it with {@link eu.tillor.sdk.Filter}.
+         */
+        public eu.tillor.sdk.Filter readAt;
+        /**
+         * Accepts: {from, to} | null.
+         * Build it with {@link eu.tillor.sdk.Filter}.
+         */
+        public eu.tillor.sdk.Filter failedAt;
+        /**
+         * Accepts: {from, to} | null.
+         * Build it with {@link eu.tillor.sdk.Filter}.
+         */
+        public eu.tillor.sdk.Filter editedAt;
+        /**
+         * Accepts: {from, to} | null.
+         * Build it with {@link eu.tillor.sdk.Filter}.
+         */
+        public eu.tillor.sdk.Filter deletedAt;
+        /**
+         * Accepts: {from, to} | null.
+         * Build it with {@link eu.tillor.sdk.Filter}.
+         */
+        public eu.tillor.sdk.Filter createdAt;
+        /**
+         * Accepts: string | string[] | {in, contains, startsWith, endsWith, mode}.
+         * Build it with {@link eu.tillor.sdk.Filter}.
+         */
+        public eu.tillor.sdk.Filter bodyValue;
+        /**
+         * Accepts: string | string[] | {in, contains, startsWith, endsWith, mode}.
+         * Build it with {@link eu.tillor.sdk.Filter}.
+         */
+        public eu.tillor.sdk.Filter deliveryErrorMessage;
+        /**
+         * Accepts: {key: value}.
+         */
+        public java.util.Map<String, Object> reactions;
+        /**
+         * Accepts: {key: value}.
+         */
+        public java.util.Map<String, Object> metadata;
+        /**
+         * Accepts: boolean.
+         */
+        public Boolean hasReplies;
+        /**
+         * Accepts: boolean.
+         */
+        public Boolean hasNoReplies;
+        /**
+         * Accepts: boolean.
+         */
+        public Boolean hasAttachments;
+        /**
+         * Accepts: boolean.
+         */
+        public Boolean hasNoAttachments;
+        /**
+         * Accepts: string | string[] | {in, contains, startsWith, endsWith, mode}.
+         * Build it with {@link eu.tillor.sdk.Filter}.
+         */
+        public eu.tillor.sdk.Filter replyId;
+        /**
+         * Accepts: string | string[] | {in, contains, startsWith, endsWith, mode}.
+         * Build it with {@link eu.tillor.sdk.Filter}.
+         */
+        public eu.tillor.sdk.Filter attachmentId;
+        /**
+         * Accepts: boolean.
+         */
+        public Boolean hasReplyToMessage;
+        /**
+         * Accepts: boolean.
+         */
+        public Boolean hasNoReplyToMessage;
+        /**
+         * Accepts: boolean.
+         */
+        public Boolean hasSentByUser;
+        /**
+         * Accepts: boolean.
+         */
+        public Boolean hasNoSentByUser;
+
+        /** Values the API accepts for {@code sortBy}. */
+        public enum SortBy implements com.microsoft.kiota.serialization.ValuedEnum {
+            Id("id"),
+            ThreadId("threadId"),
+            Direction("direction"),
+            Body("body"),
+            ExternalMessageId("externalMessageId"),
+            ReplyToMessageId("replyToMessageId"),
+            Reactions("reactions"),
+            SentByUserId("sentByUserId"),
+            OutboundSenderType("outboundSenderType"),
+            SentAt("sentAt"),
+            DeliveredAt("deliveredAt"),
+            ReadAt("readAt"),
+            FailedAt("failedAt"),
+            DeliveryErrorMessage("deliveryErrorMessage"),
+            EditedAt("editedAt"),
+            DeletedAt("deletedAt"),
+            Metadata("metadata"),
+            CreatedAt("createdAt");
+
+            private final String value;
+
+            SortBy(String value) {
+                this.value = value;
+            }
+
+            @Override
+            public String getValue() {
+                return value;
+            }
+        }
+
+        /** Values the API accepts for {@code sortDir}. */
+        public enum SortDir implements com.microsoft.kiota.serialization.ValuedEnum {
+            Asc("asc"),
+            Desc("desc");
+
+            private final String value;
+
+            SortDir(String value) {
+                this.value = value;
+            }
+
+            @Override
+            public String getValue() {
+                return value;
+            }
+        }
+
+        /** Values the API accepts for {@code include}. */
+        public enum Include implements com.microsoft.kiota.serialization.ValuedEnum {
+            Thread("thread"),
+            SentByUser("sentByUser"),
+            ReplyToMessage("replyToMessage"),
+            Replies("replies"),
+            Attachments("attachments"),
+            AiSources("aiSources");
+
+            private final String value;
+
+            Include(String value) {
+                this.value = value;
+            }
+
+            @Override
+            public String getValue() {
+                return value;
+            }
+        }
+
+        /** Values the API accepts for {@code direction}. */
+        public enum Direction implements com.microsoft.kiota.serialization.ValuedEnum {
+            INBOUND("INBOUND"),
+            OUTBOUND("OUTBOUND");
+
+            private final String value;
+
+            Direction(String value) {
+                this.value = value;
+            }
+
+            @Override
+            public String getValue() {
+                return value;
+            }
+        }
+
+        /** Values the API accepts for {@code outboundSenderType}. */
+        public enum OutboundSenderType implements com.microsoft.kiota.serialization.ValuedEnum {
+            USER("USER"),
+            AI_ASSISTANT("AI_ASSISTANT");
+
+            private final String value;
+
+            OutboundSenderType(String value) {
+                this.value = value;
+            }
+
+            @Override
+            public String getValue() {
+                return value;
+            }
+        }
+
+        @Override
+        public java.util.LinkedHashMap<String, Object> toQueryMap() {
+            java.util.LinkedHashMap<String, Object> query = new java.util.LinkedHashMap<>();
+            query.put("page", page);
+            query.put("limit", limit);
+            query.put("sortBy", sortBy);
+            query.put("sortDir", sortDir);
+            query.put("include", include);
+            query.put("externalMessageId", externalMessageId);
+            query.put("replyToMessageId", replyToMessageId);
+            query.put("sentByUserId", sentByUserId);
+            query.put("direction", direction);
+            query.put("outboundSenderType", outboundSenderType);
+            query.put("sentAt", sentAt);
+            query.put("deliveredAt", deliveredAt);
+            query.put("readAt", readAt);
+            query.put("failedAt", failedAt);
+            query.put("editedAt", editedAt);
+            query.put("deletedAt", deletedAt);
+            query.put("createdAt", createdAt);
+            query.put("body", bodyValue);
+            query.put("deliveryErrorMessage", deliveryErrorMessage);
+            query.put("reactions", reactions);
+            query.put("metadata", metadata);
+            query.put("hasReplies", hasReplies);
+            query.put("hasNoReplies", hasNoReplies);
+            query.put("hasAttachments", hasAttachments);
+            query.put("hasNoAttachments", hasNoAttachments);
+            query.put("replyId", replyId);
+            query.put("attachmentId", attachmentId);
+            query.put("hasReplyToMessage", hasReplyToMessage);
+            query.put("hasNoReplyToMessage", hasNoReplyToMessage);
+            query.put("hasSentByUser", hasSentByUser);
+            query.put("hasNoSentByUser", hasNoSentByUser);
+            return query;
+        }
     }
 
     /**
@@ -307,7 +1363,16 @@ public final class InboxResource {
      *
      * Returns paginated messages for an inbox thread in chronological order. Omit page to load the latest page first; use previousPage to load older messages.
      */
-    public eu.tillor.sdk.Page<eu.tillor.sdk.generated.orgs.item.inbox.threads.item.messages.MessagesGetResponseItems> listThreadMessages(String threadId, Consumer<eu.tillor.sdk.generated.orgs.item.inbox.threads.item.messages.MessagesRequestBuilder.GetQueryParameters> options) {
+    public eu.tillor.sdk.Page<eu.tillor.sdk.generated.orgs.item.inbox.threads.item.messages.MessagesGetResponseItems> listThreadMessages(String threadId, Consumer<ListThreadMessagesQuery> options, RequestOptions request) {
+        return ctx.page(Ops.O183, new String[] {threadId}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.inbox.threads.item.messages.MessagesRequestBuilder(p, a), (b, c) -> b.get(rc -> c.accept(rc)), r -> r.getItems(), r -> r.getMeta(), ClientContext.query(new ListThreadMessagesQuery(), options), request);
+    }
+
+    /**
+     * List inbox thread messages
+     *
+     * Returns paginated messages for an inbox thread in chronological order. Omit page to load the latest page first; use previousPage to load older messages.
+     */
+    public eu.tillor.sdk.Page<eu.tillor.sdk.generated.orgs.item.inbox.threads.item.messages.MessagesGetResponseItems> listThreadMessages(String threadId, Consumer<ListThreadMessagesQuery> options) {
         return listThreadMessages(threadId, options, null);
     }
 
@@ -325,8 +1390,8 @@ public final class InboxResource {
      *
      * Returns paginated messages for an inbox thread in chronological order. Omit page to load the latest page first; use previousPage to load older messages.
      */
-    public eu.tillor.sdk.PageIterable<eu.tillor.sdk.generated.orgs.item.inbox.threads.item.messages.MessagesGetResponseItems> iterateThreadMessages(String threadId, Consumer<eu.tillor.sdk.generated.orgs.item.inbox.threads.item.messages.MessagesRequestBuilder.GetQueryParameters> options, RequestOptions request) {
-        return ctx.iterate(Ops.O183, new String[] {threadId}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.inbox.threads.item.messages.MessagesRequestBuilder(p, a), (b, c, page) -> b.get(rc -> { c.accept(rc); if (options != null) options.accept(rc.queryParameters); if (page != null) rc.queryParameters.page = page; }), r -> r.getItems(), r -> r.getMeta(), request);
+    public eu.tillor.sdk.PageIterable<eu.tillor.sdk.generated.orgs.item.inbox.threads.item.messages.MessagesGetResponseItems> iterateThreadMessages(String threadId, Consumer<ListThreadMessagesQuery> options, RequestOptions request) {
+        return ctx.iterate(Ops.O183, new String[] {threadId}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.inbox.threads.item.messages.MessagesRequestBuilder(p, a), (b, c) -> b.get(rc -> c.accept(rc)), r -> r.getItems(), r -> r.getMeta(), ClientContext.query(new ListThreadMessagesQuery(), options), request);
     }
 
     /**
@@ -334,7 +1399,7 @@ public final class InboxResource {
      *
      * Returns paginated messages for an inbox thread in chronological order. Omit page to load the latest page first; use previousPage to load older messages.
      */
-    public eu.tillor.sdk.PageIterable<eu.tillor.sdk.generated.orgs.item.inbox.threads.item.messages.MessagesGetResponseItems> iterateThreadMessages(String threadId, Consumer<eu.tillor.sdk.generated.orgs.item.inbox.threads.item.messages.MessagesRequestBuilder.GetQueryParameters> options) {
+    public eu.tillor.sdk.PageIterable<eu.tillor.sdk.generated.orgs.item.inbox.threads.item.messages.MessagesGetResponseItems> iterateThreadMessages(String threadId, Consumer<ListThreadMessagesQuery> options) {
         return iterateThreadMessages(threadId, options, null);
     }
 
@@ -347,13 +1412,43 @@ public final class InboxResource {
         return iterateThreadMessages(threadId, null, null);
     }
 
-    /**
-     * Download inbox participant avatar
-     *
-     * Returns the stored participant profile image for an inbox thread when one has been saved.
-     */
-    public java.io.InputStream downloadThreadParticipantAvatar(String id, Consumer<eu.tillor.sdk.generated.orgs.item.inbox.threads.item.participantavatar.ParticipantAvatarRequestBuilder.GetQueryParameters> options, RequestOptions request) {
-        return ctx.send(Ops.O184, new String[] {id}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.inbox.threads.item.participantavatar.ParticipantAvatarRequestBuilder(p, a), (b, c, page) -> b.get(rc -> { c.accept(rc); if (options != null) options.accept(rc.queryParameters); }), request);
+    /** Query parameters of {@code inbox.downloadThreadParticipantAvatar}. Unset fields are not sent. */
+    public static final class DownloadThreadParticipantAvatarQuery implements eu.tillor.sdk.internal.TillorQuery {
+        /**
+         * Accepts: ("emailReplyTokens" | "customer" | "contact" | "messages" | "events" | "aiHandoffs" | "tags" | "tasks")[].
+         * The values are in {@link Include}.
+         */
+        public java.util.List<Include> include;
+
+        /** Values the API accepts for {@code include}. */
+        public enum Include implements com.microsoft.kiota.serialization.ValuedEnum {
+            EmailReplyTokens("emailReplyTokens"),
+            Customer("customer"),
+            Contact("contact"),
+            Messages("messages"),
+            Events("events"),
+            AiHandoffs("aiHandoffs"),
+            Tags("tags"),
+            Tasks("tasks");
+
+            private final String value;
+
+            Include(String value) {
+                this.value = value;
+            }
+
+            @Override
+            public String getValue() {
+                return value;
+            }
+        }
+
+        @Override
+        public java.util.LinkedHashMap<String, Object> toQueryMap() {
+            java.util.LinkedHashMap<String, Object> query = new java.util.LinkedHashMap<>();
+            query.put("include", include);
+            return query;
+        }
     }
 
     /**
@@ -361,7 +1456,16 @@ public final class InboxResource {
      *
      * Returns the stored participant profile image for an inbox thread when one has been saved.
      */
-    public java.io.InputStream downloadThreadParticipantAvatar(String id, Consumer<eu.tillor.sdk.generated.orgs.item.inbox.threads.item.participantavatar.ParticipantAvatarRequestBuilder.GetQueryParameters> options) {
+    public java.io.InputStream downloadThreadParticipantAvatar(String id, Consumer<DownloadThreadParticipantAvatarQuery> options, RequestOptions request) {
+        return ctx.send(Ops.O184, new String[] {id}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.inbox.threads.item.participantavatar.ParticipantAvatarRequestBuilder(p, a), (b, c) -> b.get(rc -> c.accept(rc)), ClientContext.query(new DownloadThreadParticipantAvatarQuery(), options), request);
+    }
+
+    /**
+     * Download inbox participant avatar
+     *
+     * Returns the stored participant profile image for an inbox thread when one has been saved.
+     */
+    public java.io.InputStream downloadThreadParticipantAvatar(String id, Consumer<DownloadThreadParticipantAvatarQuery> options) {
         return downloadThreadParticipantAvatar(id, options, null);
     }
 
@@ -380,7 +1484,7 @@ public final class InboxResource {
      * Returns which messaging channel integrations are installed for this organization.
      */
     public eu.tillor.sdk.generated.orgs.item.inbox.channelavailability.ChannelAvailabilityGetResponse getChannelAvailability(RequestOptions request) {
-        return ctx.send(Ops.O185, new String[] {}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.inbox.channelavailability.ChannelAvailabilityRequestBuilder(p, a), (b, c, page) -> b.get(rc -> c.accept(rc)), request);
+        return ctx.send(Ops.O185, new String[] {}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.inbox.channelavailability.ChannelAvailabilityRequestBuilder(p, a), (b, c) -> b.get(rc -> c.accept(rc)), null, request);
     }
 
     /**
@@ -398,7 +1502,7 @@ public final class InboxResource {
      * Returns the number of open inbox threads with unread inbound messages (not yet opened in the inbox).
      */
     public eu.tillor.sdk.generated.orgs.item.inbox.unreadcount.UnreadCountGetResponse getUnreadCount(RequestOptions request) {
-        return ctx.send(Ops.O186, new String[] {}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.inbox.unreadcount.UnreadCountRequestBuilder(p, a), (b, c, page) -> b.get(rc -> c.accept(rc)), request);
+        return ctx.send(Ops.O186, new String[] {}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.inbox.unreadcount.UnreadCountRequestBuilder(p, a), (b, c) -> b.get(rc -> c.accept(rc)), null, request);
     }
 
     /**
@@ -416,7 +1520,7 @@ public final class InboxResource {
      * Marks every open inbox thread with unread inbound messages as read for the organization.
      */
     public eu.tillor.sdk.generated.orgs.item.inbox.threads.markallread.MarkAllReadPostResponse markAllThreadsRead(eu.tillor.sdk.generated.orgs.item.inbox.threads.markallread.MarkAllReadPostRequestBody body, RequestOptions request) {
-        return ctx.send(Ops.O187, new String[] {}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.inbox.threads.markallread.MarkAllReadRequestBuilder(p, a), (b, c, page) -> b.post(body, rc -> c.accept(rc)), request);
+        return ctx.send(Ops.O187, new String[] {}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.inbox.threads.markallread.MarkAllReadRequestBuilder(p, a), (b, c) -> b.post(body, rc -> c.accept(rc)), null, request);
     }
 
     /**
@@ -434,7 +1538,7 @@ public final class InboxResource {
      * Sends an outbound message in an existing inbox thread.
      */
     public eu.tillor.sdk.generated.models.InboxThreadWithRelations sendMessage(eu.tillor.sdk.generated.orgs.item.inbox.messages.MessagesPostRequestBody body, RequestOptions request) {
-        return ctx.send(Ops.O188, new String[] {}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.inbox.messages.MessagesRequestBuilder(p, a), (b, c, page) -> b.post(body, rc -> c.accept(rc)), request);
+        return ctx.send(Ops.O188, new String[] {}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.inbox.messages.MessagesRequestBuilder(p, a), (b, c) -> b.post(body, rc -> c.accept(rc)), null, request);
     }
 
     /**
@@ -452,7 +1556,7 @@ public final class InboxResource {
      * Updates staff typing state for a thread and sends typing indicators on channels that support them.
      */
     public eu.tillor.sdk.generated.orgs.item.inbox.threads.typing.TypingPostResponse signalTyping(eu.tillor.sdk.generated.orgs.item.inbox.threads.typing.TypingPostRequestBody body, RequestOptions request) {
-        return ctx.send(Ops.O189, new String[] {}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.inbox.threads.typing.TypingRequestBuilder(p, a), (b, c, page) -> b.post(body, rc -> c.accept(rc)), request);
+        return ctx.send(Ops.O189, new String[] {}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.inbox.threads.typing.TypingRequestBuilder(p, a), (b, c) -> b.post(body, rc -> c.accept(rc)), null, request);
     }
 
     /**
@@ -464,13 +1568,43 @@ public final class InboxResource {
         return signalTyping(body, null);
     }
 
-    /**
-     * Get inbox thread typing state
-     *
-     * Returns whether the visitor or staff side (including the AI assistant) is currently typing in the thread.
-     */
-    public eu.tillor.sdk.generated.orgs.item.inbox.threads.item.typing.TypingGetResponse getThreadTyping(String id, Consumer<eu.tillor.sdk.generated.orgs.item.inbox.threads.item.typing.TypingRequestBuilder.GetQueryParameters> options, RequestOptions request) {
-        return ctx.send(Ops.O190, new String[] {id}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.inbox.threads.item.typing.TypingRequestBuilder(p, a), (b, c, page) -> b.get(rc -> { c.accept(rc); if (options != null) options.accept(rc.queryParameters); }), request);
+    /** Query parameters of {@code inbox.getThreadTyping}. Unset fields are not sent. */
+    public static final class GetThreadTypingQuery implements eu.tillor.sdk.internal.TillorQuery {
+        /**
+         * Accepts: ("emailReplyTokens" | "customer" | "contact" | "messages" | "events" | "aiHandoffs" | "tags" | "tasks")[].
+         * The values are in {@link Include}.
+         */
+        public java.util.List<Include> include;
+
+        /** Values the API accepts for {@code include}. */
+        public enum Include implements com.microsoft.kiota.serialization.ValuedEnum {
+            EmailReplyTokens("emailReplyTokens"),
+            Customer("customer"),
+            Contact("contact"),
+            Messages("messages"),
+            Events("events"),
+            AiHandoffs("aiHandoffs"),
+            Tags("tags"),
+            Tasks("tasks");
+
+            private final String value;
+
+            Include(String value) {
+                this.value = value;
+            }
+
+            @Override
+            public String getValue() {
+                return value;
+            }
+        }
+
+        @Override
+        public java.util.LinkedHashMap<String, Object> toQueryMap() {
+            java.util.LinkedHashMap<String, Object> query = new java.util.LinkedHashMap<>();
+            query.put("include", include);
+            return query;
+        }
     }
 
     /**
@@ -478,7 +1612,16 @@ public final class InboxResource {
      *
      * Returns whether the visitor or staff side (including the AI assistant) is currently typing in the thread.
      */
-    public eu.tillor.sdk.generated.orgs.item.inbox.threads.item.typing.TypingGetResponse getThreadTyping(String id, Consumer<eu.tillor.sdk.generated.orgs.item.inbox.threads.item.typing.TypingRequestBuilder.GetQueryParameters> options) {
+    public eu.tillor.sdk.generated.orgs.item.inbox.threads.item.typing.TypingGetResponse getThreadTyping(String id, Consumer<GetThreadTypingQuery> options, RequestOptions request) {
+        return ctx.send(Ops.O190, new String[] {id}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.inbox.threads.item.typing.TypingRequestBuilder(p, a), (b, c) -> b.get(rc -> c.accept(rc)), ClientContext.query(new GetThreadTypingQuery(), options), request);
+    }
+
+    /**
+     * Get inbox thread typing state
+     *
+     * Returns whether the visitor or staff side (including the AI assistant) is currently typing in the thread.
+     */
+    public eu.tillor.sdk.generated.orgs.item.inbox.threads.item.typing.TypingGetResponse getThreadTyping(String id, Consumer<GetThreadTypingQuery> options) {
         return getThreadTyping(id, options, null);
     }
 
@@ -497,7 +1640,7 @@ public final class InboxResource {
      * Schedules a background job to import recent messages from all Messenger conversations on the connected Facebook Page.
      */
     public eu.tillor.sdk.generated.orgs.item.inbox.syncmessengerconversations.SyncMessengerConversationsPostResponse syncMessengerConversations(RequestOptions request) {
-        return ctx.send(Ops.O191, new String[] {}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.inbox.syncmessengerconversations.SyncMessengerConversationsRequestBuilder(p, a), (b, c, page) -> b.post(rc -> c.accept(rc)), request);
+        return ctx.send(Ops.O191, new String[] {}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.inbox.syncmessengerconversations.SyncMessengerConversationsRequestBuilder(p, a), (b, c) -> b.post(rc -> c.accept(rc)), null, request);
     }
 
     /**
@@ -515,7 +1658,7 @@ public final class InboxResource {
      * Schedules a background sync for one thread: Messenger/Instagram re-import Graph history; WhatsApp retries pending image downloads.
      */
     public eu.tillor.sdk.generated.orgs.item.inbox.threads.item.sync.SyncPostResponse syncThread(String id, RequestOptions request) {
-        return ctx.send(Ops.O192, new String[] {id}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.inbox.threads.item.sync.SyncRequestBuilder(p, a), (b, c, page) -> b.post(rc -> c.accept(rc)), request);
+        return ctx.send(Ops.O192, new String[] {id}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.inbox.threads.item.sync.SyncRequestBuilder(p, a), (b, c) -> b.post(rc -> c.accept(rc)), null, request);
     }
 
     /**
@@ -533,7 +1676,7 @@ public final class InboxResource {
      * Generates a plain-text export of an inbox thread, including messages and timeline events.
      */
     public java.io.InputStream exportThread(String id, RequestOptions request) {
-        return ctx.send(Ops.O193, new String[] {id}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.inbox.threads.item.export.ExportRequestBuilder(p, a), (b, c, page) -> b.post(rc -> c.accept(rc)), request);
+        return ctx.send(Ops.O193, new String[] {id}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.inbox.threads.item.export.ExportRequestBuilder(p, a), (b, c) -> b.post(rc -> c.accept(rc)), null, request);
     }
 
     /**
@@ -551,7 +1694,7 @@ public final class InboxResource {
      * Marks an inbox thread as archived.
      */
     public eu.tillor.sdk.generated.models.InboxThreadWithRelations archiveThread(String id, RequestOptions request) {
-        return ctx.send(Ops.O194, new String[] {id}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.inbox.threads.item.archive.ArchiveRequestBuilder(p, a), (b, c, page) -> b.post(rc -> c.accept(rc)), request);
+        return ctx.send(Ops.O194, new String[] {id}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.inbox.threads.item.archive.ArchiveRequestBuilder(p, a), (b, c) -> b.post(rc -> c.accept(rc)), null, request);
     }
 
     /**
@@ -569,7 +1712,7 @@ public final class InboxResource {
      * Restores an archived inbox thread to the open conversations list.
      */
     public eu.tillor.sdk.generated.models.InboxThreadWithRelations unarchiveThread(String id, RequestOptions request) {
-        return ctx.send(Ops.O195, new String[] {id}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.inbox.threads.item.unarchive.UnarchiveRequestBuilder(p, a), (b, c, page) -> b.post(rc -> c.accept(rc)), request);
+        return ctx.send(Ops.O195, new String[] {id}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.inbox.threads.item.unarchive.UnarchiveRequestBuilder(p, a), (b, c) -> b.post(rc -> c.accept(rc)), null, request);
     }
 
     /**
@@ -587,7 +1730,7 @@ public final class InboxResource {
      * Marks multiple open inbox threads as archived (maximum 1000).
      */
     public eu.tillor.sdk.generated.orgs.item.inbox.threads.bulkarchive.BulkArchivePostResponse archiveThreads(eu.tillor.sdk.generated.orgs.item.inbox.threads.bulkarchive.BulkArchivePostRequestBody body, RequestOptions request) {
-        return ctx.send(Ops.O196, new String[] {}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.inbox.threads.bulkarchive.BulkArchiveRequestBuilder(p, a), (b, c, page) -> b.post(body, rc -> c.accept(rc)), request);
+        return ctx.send(Ops.O196, new String[] {}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.inbox.threads.bulkarchive.BulkArchiveRequestBuilder(p, a), (b, c) -> b.post(body, rc -> c.accept(rc)), null, request);
     }
 
     /**
@@ -605,7 +1748,7 @@ public final class InboxResource {
      * Restores multiple archived inbox threads to the open conversations list (maximum 1000).
      */
     public eu.tillor.sdk.generated.orgs.item.inbox.threads.bulkunarchive.BulkUnarchivePostResponse unarchiveThreads(eu.tillor.sdk.generated.orgs.item.inbox.threads.bulkunarchive.BulkUnarchivePostRequestBody body, RequestOptions request) {
-        return ctx.send(Ops.O197, new String[] {}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.inbox.threads.bulkunarchive.BulkUnarchiveRequestBuilder(p, a), (b, c, page) -> b.post(body, rc -> c.accept(rc)), request);
+        return ctx.send(Ops.O197, new String[] {}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.inbox.threads.bulkunarchive.BulkUnarchiveRequestBuilder(p, a), (b, c) -> b.post(body, rc -> c.accept(rc)), null, request);
     }
 
     /**
@@ -623,7 +1766,7 @@ public final class InboxResource {
      * Generates an AI assistant draft reply to the latest visitor message for staff to review before sending.
      */
     public eu.tillor.sdk.generated.orgs.item.inbox.threads.item.generateaidraftreply.GenerateAiDraftReplyPostResponse generateAiDraftReply(String id, RequestOptions request) {
-        return ctx.send(Ops.O198, new String[] {id}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.inbox.threads.item.generateaidraftreply.GenerateAiDraftReplyRequestBuilder(p, a), (b, c, page) -> b.post(rc -> c.accept(rc)), request);
+        return ctx.send(Ops.O198, new String[] {id}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.inbox.threads.item.generateaidraftreply.GenerateAiDraftReplyRequestBuilder(p, a), (b, c) -> b.post(rc -> c.accept(rc)), null, request);
     }
 
     /**
@@ -641,7 +1784,7 @@ public final class InboxResource {
      * Translates a draft reply into the contact's language so staff can review it before sending.
      */
     public eu.tillor.sdk.generated.orgs.item.inbox.threads.item.previewoutboundtranslation.PreviewOutboundTranslationPostResponse previewOutboundTranslation(String threadId, eu.tillor.sdk.generated.orgs.item.inbox.threads.item.previewoutboundtranslation.PreviewOutboundTranslationPostRequestBody body, RequestOptions request) {
-        return ctx.send(Ops.O199, new String[] {threadId}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.inbox.threads.item.previewoutboundtranslation.PreviewOutboundTranslationRequestBuilder(p, a), (b, c, page) -> b.post(body, rc -> c.accept(rc)), request);
+        return ctx.send(Ops.O199, new String[] {threadId}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.inbox.threads.item.previewoutboundtranslation.PreviewOutboundTranslationRequestBuilder(p, a), (b, c) -> b.post(body, rc -> c.accept(rc)), null, request);
     }
 
     /**
@@ -659,7 +1802,7 @@ public final class InboxResource {
      * Translates missing inbound and AI messages in a thread into the organization language.
      */
     public eu.tillor.sdk.generated.orgs.item.inbox.threads.item.ensuretranslations.EnsureTranslationsPostResponse ensureThreadTranslations(String id, RequestOptions request) {
-        return ctx.send(Ops.O200, new String[] {id}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.inbox.threads.item.ensuretranslations.EnsureTranslationsRequestBuilder(p, a), (b, c, page) -> b.post(rc -> c.accept(rc)), request);
+        return ctx.send(Ops.O200, new String[] {id}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.inbox.threads.item.ensuretranslations.EnsureTranslationsRequestBuilder(p, a), (b, c) -> b.post(rc -> c.accept(rc)), null, request);
     }
 
     /**
@@ -677,7 +1820,7 @@ public final class InboxResource {
      * Returns whether language detection can run for this organization.
      */
     public eu.tillor.sdk.generated.orgs.item.inbox.translationsettings.TranslationSettingsGetResponse getTranslationSettings(RequestOptions request) {
-        return ctx.send(Ops.O201, new String[] {}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.inbox.translationsettings.TranslationSettingsRequestBuilder(p, a), (b, c, page) -> b.get(rc -> c.accept(rc)), request);
+        return ctx.send(Ops.O201, new String[] {}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.inbox.translationsettings.TranslationSettingsRequestBuilder(p, a), (b, c) -> b.get(rc -> c.accept(rc)), null, request);
     }
 
     /**
@@ -695,7 +1838,7 @@ public final class InboxResource {
      * Clears the language stored on the thread and detects it again from the guest's recent messages, translating them into the organization language.
      */
     public eu.tillor.sdk.generated.orgs.item.inbox.threads.item.detectlanguage.DetectLanguagePostResponse redetectThreadLanguage(String id, RequestOptions request) {
-        return ctx.send(Ops.O202, new String[] {id}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.inbox.threads.item.detectlanguage.DetectLanguageRequestBuilder(p, a), (b, c, page) -> b.post(rc -> c.accept(rc)), request);
+        return ctx.send(Ops.O202, new String[] {id}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.inbox.threads.item.detectlanguage.DetectLanguageRequestBuilder(p, a), (b, c) -> b.post(rc -> c.accept(rc)), null, request);
     }
 
     /**
@@ -713,7 +1856,7 @@ public final class InboxResource {
      * Sets delivery receipts on inbound website chat messages after staff loaded the conversation.
      */
     public eu.tillor.sdk.generated.orgs.item.inbox.threads.item.markinbounddelivered.MarkInboundDeliveredPostResponse markThreadInboundDelivered(String id, RequestOptions request) {
-        return ctx.send(Ops.O203, new String[] {id}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.inbox.threads.item.markinbounddelivered.MarkInboundDeliveredRequestBuilder(p, a), (b, c, page) -> b.post(rc -> c.accept(rc)), request);
+        return ctx.send(Ops.O203, new String[] {id}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.inbox.threads.item.markinbounddelivered.MarkInboundDeliveredRequestBuilder(p, a), (b, c) -> b.post(rc -> c.accept(rc)), null, request);
     }
 
     /**
@@ -731,7 +1874,7 @@ public final class InboxResource {
      * Pins an inbox thread to the top of the open conversations list.
      */
     public eu.tillor.sdk.generated.models.InboxThreadWithRelations pinThread(String id, RequestOptions request) {
-        return ctx.send(Ops.O204, new String[] {id}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.inbox.threads.item.pin.PinRequestBuilder(p, a), (b, c, page) -> b.post(rc -> c.accept(rc)), request);
+        return ctx.send(Ops.O204, new String[] {id}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.inbox.threads.item.pin.PinRequestBuilder(p, a), (b, c) -> b.post(rc -> c.accept(rc)), null, request);
     }
 
     /**
@@ -749,7 +1892,7 @@ public final class InboxResource {
      * Removes the pin from an inbox thread.
      */
     public eu.tillor.sdk.generated.models.InboxThreadWithRelations unpinThread(String id, RequestOptions request) {
-        return ctx.send(Ops.O205, new String[] {id}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.inbox.threads.item.unpin.UnpinRequestBuilder(p, a), (b, c, page) -> b.post(rc -> c.accept(rc)), request);
+        return ctx.send(Ops.O205, new String[] {id}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.inbox.threads.item.unpin.UnpinRequestBuilder(p, a), (b, c) -> b.post(rc -> c.accept(rc)), null, request);
     }
 
     /**
@@ -767,7 +1910,7 @@ public final class InboxResource {
      * Removes an outbound message on channels that support it. Website inbox messages are soft-deleted in Tillor only. Staff can remove their own messages with inbox:write; other staff or AI messages require inbox:messages:manage-others.
      */
     public eu.tillor.sdk.generated.models.InboxThreadWithRelations deleteMessage(String id, RequestOptions request) {
-        return ctx.send(Ops.O206, new String[] {id}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.inbox.messages.item.delete.DeleteRequestBuilder(p, a), (b, c, page) -> b.post(rc -> c.accept(rc)), request);
+        return ctx.send(Ops.O206, new String[] {id}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.inbox.messages.item.delete.DeleteRequestBuilder(p, a), (b, c) -> b.post(rc -> c.accept(rc)), null, request);
     }
 
     /**
@@ -785,7 +1928,7 @@ public final class InboxResource {
      * Updates the text and attachments of an outbound message on channels that support it. Website inbox messages are updated in Tillor only. Staff can edit their own messages with inbox:write; other staff messages require inbox:messages:manage-others; AI assistant messages require inbox:messages:edit-ai.
      */
     public eu.tillor.sdk.generated.models.InboxThreadWithRelations editMessage(String id, eu.tillor.sdk.generated.orgs.item.inbox.messages.item.MessagesPatchRequestBody body, RequestOptions request) {
-        return ctx.send(Ops.O207, new String[] {id}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.inbox.messages.item.MessagesItemRequestBuilder(p, a), (b, c, page) -> b.patch(body, rc -> c.accept(rc)), request);
+        return ctx.send(Ops.O207, new String[] {id}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.inbox.messages.item.MessagesItemRequestBuilder(p, a), (b, c) -> b.patch(body, rc -> c.accept(rc)), null, request);
     }
 
     /**

@@ -51,7 +51,7 @@ public class GetOrganizationSettingsOccupationRentPeriods implements AdditionalD
      */
     @jakarta.annotation.Nonnull
     public Map<String, Object> getAdditionalData() {
-        return this.additionalData;
+        return eu.tillor.sdk.internal.Json.nativeValues(this.additionalData);
     }
     /**
      * The deserialization information for the current model
@@ -108,7 +108,7 @@ public class GetOrganizationSettingsOccupationRentPeriods implements AdditionalD
         writer.writeDoubleValue("monthCount", this.getMonthCount());
         writer.writeBooleanValue("roundToNextPeriod", this.getRoundToNextPeriod());
         writer.writeDoubleValue("startMonth", this.getStartMonth());
-        writer.writeAdditionalData(this.getAdditionalData());
+        writer.writeAdditionalData(eu.tillor.sdk.internal.Json.nodeValues(this.getAdditionalData()));
     }
     /**
      * Sets the AdditionalData property value. Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.

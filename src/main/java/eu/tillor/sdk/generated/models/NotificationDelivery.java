@@ -50,7 +50,7 @@ public class NotificationDelivery implements AdditionalDataHolder, Parsable {
     /**
      * The metadata property
      */
-    private UntypedNode metadata;
+    private Object metadata;
     /**
      * The notificationName property
      */
@@ -105,7 +105,7 @@ public class NotificationDelivery implements AdditionalDataHolder, Parsable {
      */
     @jakarta.annotation.Nonnull
     public Map<String, Object> getAdditionalData() {
-        return this.additionalData;
+        return eu.tillor.sdk.internal.Json.nativeValues(this.additionalData);
     }
     /**
      * Gets the createdAt property value. The createdAt property
@@ -170,7 +170,7 @@ public class NotificationDelivery implements AdditionalDataHolder, Parsable {
         deserializerMap.put("externalSource", (n) -> { this.setExternalSource(n.getStringValue()); });
         deserializerMap.put("id", (n) -> { this.setId(n.getStringValue()); });
         deserializerMap.put("invoiceId", (n) -> { this.setInvoiceId(n.getStringValue()); });
-        deserializerMap.put("metadata", (n) -> { this.setMetadata(n.getObjectValue(UntypedNode::createFromDiscriminatorValue)); });
+        deserializerMap.put("metadata", (n) -> { this.setMetadata(eu.tillor.sdk.internal.Json.toNative(n.getObjectValue(UntypedNode::createFromDiscriminatorValue))); });
         deserializerMap.put("notificationName", (n) -> { this.setNotificationName(n.getStringValue()); });
         deserializerMap.put("notificationType", (n) -> { this.setNotificationType(n.getEnumValue(NotificationDeliveryNotificationType::forValue)); });
         deserializerMap.put("paymentId", (n) -> { this.setPaymentId(n.getStringValue()); });
@@ -199,10 +199,10 @@ public class NotificationDelivery implements AdditionalDataHolder, Parsable {
     }
     /**
      * Gets the metadata property value. The metadata property
-     * @return a {@link UntypedNode}
+     * @return a {@link Object}: a Map, List, String, Number, Boolean or null
      */
     @jakarta.annotation.Nullable
-    public UntypedNode getMetadata() {
+    public Object getMetadata() {
         return this.metadata;
     }
     /**
@@ -283,7 +283,7 @@ public class NotificationDelivery implements AdditionalDataHolder, Parsable {
         writer.writeStringValue("externalSource", this.getExternalSource());
         writer.writeStringValue("id", this.getId());
         writer.writeStringValue("invoiceId", this.getInvoiceId());
-        writer.writeObjectValue("metadata", this.getMetadata());
+        writer.writeObjectValue("metadata", eu.tillor.sdk.internal.Json.toNode(this.getMetadata()));
         writer.writeStringValue("notificationName", this.getNotificationName());
         writer.writeEnumValue("notificationType", this.getNotificationType());
         writer.writeStringValue("paymentId", this.getPaymentId());
@@ -292,7 +292,7 @@ public class NotificationDelivery implements AdditionalDataHolder, Parsable {
         writer.writeEnumValue("source", this.getSource());
         writer.writeStringValue("triggeredByUserId", this.getTriggeredByUserId());
         writer.writeOffsetDateTimeValue("updatedAt", this.getUpdatedAt());
-        writer.writeAdditionalData(this.getAdditionalData());
+        writer.writeAdditionalData(eu.tillor.sdk.internal.Json.nodeValues(this.getAdditionalData()));
     }
     /**
      * Sets the AdditionalData property value. Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.
@@ -361,7 +361,7 @@ public class NotificationDelivery implements AdditionalDataHolder, Parsable {
      * Sets the metadata property value. The metadata property
      * @param value Value to set for the metadata property.
      */
-    public void setMetadata(@jakarta.annotation.Nullable final UntypedNode value) {
+    public void setMetadata(@jakarta.annotation.Nullable final Object value) {
         this.metadata = value;
     }
     /**

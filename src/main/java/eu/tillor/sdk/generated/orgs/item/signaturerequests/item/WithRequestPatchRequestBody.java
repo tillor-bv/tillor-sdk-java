@@ -62,7 +62,7 @@ public class WithRequestPatchRequestBody implements AdditionalDataHolder, Parsab
      */
     @jakarta.annotation.Nonnull
     public Map<String, Object> getAdditionalData() {
-        return this.additionalData;
+        return eu.tillor.sdk.internal.Json.nativeValues(this.additionalData);
     }
     /**
      * Gets the expiresAt property value. The expiresAt property
@@ -139,7 +139,7 @@ public class WithRequestPatchRequestBody implements AdditionalDataHolder, Parsab
         writer.writeIntegerValue("reminderAfterDays", this.getReminderAfterDays());
         writer.writeCollectionOfObjectValues("signers", this.getSigners());
         writer.writeStringValue("title", this.getTitle());
-        writer.writeAdditionalData(this.getAdditionalData());
+        writer.writeAdditionalData(eu.tillor.sdk.internal.Json.nodeValues(this.getAdditionalData()));
     }
     /**
      * Sets the AdditionalData property value. Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.

@@ -50,6 +50,13 @@ public final class TillorInterceptor implements Interceptor {
     public Response intercept(Chain chain) throws IOException {
         Request original = chain.request();
         RequestContext ctx = original.tag(RequestContext.class);
+        // RedirectHandler sends every hop through here: only the API's own origin gets credentials.
+        okhttp3.HttpUrl target = original.url();
+        boolean trusted = target.scheme().equals(apiBase.scheme()) && target.host().equalsIgnoreCase(apiBase.host()) && target.port() == apiBase.port();
+        // The SDK writes the query itself (Kiota cannot write deepObject); a redirect's own URL is left as it is.
+        if (ctx != null && ctx.query() != null && trusted && target.encodedQuery() == null) {
+            original = original.newBuilder().url(target.newBuilder().encodedQuery(ctx.query()).build()).build();
+        }
         String method = original.method();
         String url = original.url().toString();
         String org = ctx == null ? null : ctx.organizationId();
@@ -58,9 +65,6 @@ public final class TillorInterceptor implements Interceptor {
         int ms = (int) Math.min(Integer.MAX_VALUE, attemptTimeout.toMillis());
         Chain timed = chain.withConnectTimeout(ms, TimeUnit.MILLISECONDS).withReadTimeout(ms, TimeUnit.MILLISECONDS).withWriteTimeout(ms, TimeUnit.MILLISECONDS);
         boolean refreshed = false;
-        // RedirectHandler sends every hop through here: only the API's own origin gets credentials.
-        okhttp3.HttpUrl target = original.url();
-        boolean trusted = target.scheme().equals(apiBase.scheme()) && target.host().equalsIgnoreCase(apiBase.host()) && target.port() == apiBase.port();
 
         for (int attempt = 0; ; attempt++) {
             Request.Builder builder = original.newBuilder().header("User-Agent", userAgent);

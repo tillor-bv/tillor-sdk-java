@@ -58,7 +58,7 @@ public class ActivityGetResponseAppleMember1 implements AdditionalDataHolder, Pa
      */
     @jakarta.annotation.Nonnull
     public Map<String, Object> getAdditionalData() {
-        return this.additionalData;
+        return eu.tillor.sdk.internal.Json.nativeValues(this.additionalData);
     }
     /**
      * The deserialization information for the current model
@@ -97,7 +97,7 @@ public class ActivityGetResponseAppleMember1 implements AdditionalDataHolder, Pa
         writer.writeIntegerValue("activeDevices", this.getActiveDevices());
         writer.writeObjectValue("lastRegisteredAt", this.getLastRegisteredAt());
         writer.writeObjectValue("lastUnregisteredAt", this.getLastUnregisteredAt());
-        writer.writeAdditionalData(this.getAdditionalData());
+        writer.writeAdditionalData(eu.tillor.sdk.internal.Json.nodeValues(this.getAdditionalData()));
     }
     /**
      * Sets the activeDevices property value. The activeDevices property

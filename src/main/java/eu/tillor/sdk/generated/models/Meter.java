@@ -22,7 +22,7 @@ public class Meter implements AdditionalDataHolder, Parsable {
     /**
      * The customFields property
      */
-    private UntypedNode customFields;
+    private Object customFields;
     /**
      * The id property
      */
@@ -34,7 +34,7 @@ public class Meter implements AdditionalDataHolder, Parsable {
     /**
      * The manualMetadata property
      */
-    private UntypedNode manualMetadata;
+    private Object manualMetadata;
     /**
      * The meterCabinetId property
      */
@@ -85,7 +85,7 @@ public class Meter implements AdditionalDataHolder, Parsable {
      */
     @jakarta.annotation.Nonnull
     public Map<String, Object> getAdditionalData() {
-        return this.additionalData;
+        return eu.tillor.sdk.internal.Json.nativeValues(this.additionalData);
     }
     /**
      * Gets the createdAt property value. The createdAt property
@@ -97,10 +97,10 @@ public class Meter implements AdditionalDataHolder, Parsable {
     }
     /**
      * Gets the customFields property value. The customFields property
-     * @return a {@link UntypedNode}
+     * @return a {@link Object}: a Map, List, String, Number, Boolean or null
      */
     @jakarta.annotation.Nullable
-    public UntypedNode getCustomFields() {
+    public Object getCustomFields() {
         return this.customFields;
     }
     /**
@@ -111,10 +111,10 @@ public class Meter implements AdditionalDataHolder, Parsable {
     public Map<String, java.util.function.Consumer<ParseNode>> getFieldDeserializers() {
         final HashMap<String, java.util.function.Consumer<ParseNode>> deserializerMap = new HashMap<String, java.util.function.Consumer<ParseNode>>(12);
         deserializerMap.put("createdAt", (n) -> { this.setCreatedAt(n.getOffsetDateTimeValue()); });
-        deserializerMap.put("customFields", (n) -> { this.setCustomFields(n.getObjectValue(UntypedNode::createFromDiscriminatorValue)); });
+        deserializerMap.put("customFields", (n) -> { this.setCustomFields(eu.tillor.sdk.internal.Json.toNative(n.getObjectValue(UntypedNode::createFromDiscriminatorValue))); });
         deserializerMap.put("id", (n) -> { this.setId(n.getStringValue()); });
         deserializerMap.put("lastReadingId", (n) -> { this.setLastReadingId(n.getStringValue()); });
-        deserializerMap.put("manualMetadata", (n) -> { this.setManualMetadata(n.getObjectValue(UntypedNode::createFromDiscriminatorValue)); });
+        deserializerMap.put("manualMetadata", (n) -> { this.setManualMetadata(eu.tillor.sdk.internal.Json.toNative(n.getObjectValue(UntypedNode::createFromDiscriminatorValue))); });
         deserializerMap.put("meterCabinetId", (n) -> { this.setMeterCabinetId(n.getStringValue()); });
         deserializerMap.put("name", (n) -> { this.setName(n.getStringValue()); });
         deserializerMap.put("provider", (n) -> { this.setProvider(n.getEnumValue(Meter_provider::forValue)); });
@@ -142,10 +142,10 @@ public class Meter implements AdditionalDataHolder, Parsable {
     }
     /**
      * Gets the manualMetadata property value. The manualMetadata property
-     * @return a {@link UntypedNode}
+     * @return a {@link Object}: a Map, List, String, Number, Boolean or null
      */
     @jakarta.annotation.Nullable
-    public UntypedNode getManualMetadata() {
+    public Object getManualMetadata() {
         return this.manualMetadata;
     }
     /**
@@ -211,10 +211,10 @@ public class Meter implements AdditionalDataHolder, Parsable {
     public void serialize(@jakarta.annotation.Nonnull final SerializationWriter writer) {
         Objects.requireNonNull(writer);
         writer.writeOffsetDateTimeValue("createdAt", this.getCreatedAt());
-        writer.writeObjectValue("customFields", this.getCustomFields());
+        writer.writeObjectValue("customFields", eu.tillor.sdk.internal.Json.toNode(this.getCustomFields()));
         writer.writeStringValue("id", this.getId());
         writer.writeStringValue("lastReadingId", this.getLastReadingId());
-        writer.writeObjectValue("manualMetadata", this.getManualMetadata());
+        writer.writeObjectValue("manualMetadata", eu.tillor.sdk.internal.Json.toNode(this.getManualMetadata()));
         writer.writeStringValue("meterCabinetId", this.getMeterCabinetId());
         writer.writeStringValue("name", this.getName());
         writer.writeEnumValue("provider", this.getProvider());
@@ -222,7 +222,7 @@ public class Meter implements AdditionalDataHolder, Parsable {
         writer.writeStringValue("terrainId", this.getTerrainId());
         writer.writeEnumValue("type", this.getType());
         writer.writeOffsetDateTimeValue("updatedAt", this.getUpdatedAt());
-        writer.writeAdditionalData(this.getAdditionalData());
+        writer.writeAdditionalData(eu.tillor.sdk.internal.Json.nodeValues(this.getAdditionalData()));
     }
     /**
      * Sets the AdditionalData property value. Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.
@@ -242,7 +242,7 @@ public class Meter implements AdditionalDataHolder, Parsable {
      * Sets the customFields property value. The customFields property
      * @param value Value to set for the customFields property.
      */
-    public void setCustomFields(@jakarta.annotation.Nullable final UntypedNode value) {
+    public void setCustomFields(@jakarta.annotation.Nullable final Object value) {
         this.customFields = value;
     }
     /**
@@ -263,7 +263,7 @@ public class Meter implements AdditionalDataHolder, Parsable {
      * Sets the manualMetadata property value. The manualMetadata property
      * @param value Value to set for the manualMetadata property.
      */
-    public void setManualMetadata(@jakarta.annotation.Nullable final UntypedNode value) {
+    public void setManualMetadata(@jakarta.annotation.Nullable final Object value) {
         this.manualMetadata = value;
     }
     /**

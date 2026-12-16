@@ -55,7 +55,7 @@ public class TrendsGetResponseStats implements AdditionalDataHolder, Parsable {
      */
     @jakarta.annotation.Nonnull
     public Map<String, Object> getAdditionalData() {
-        return this.additionalData;
+        return eu.tillor.sdk.internal.Json.nativeValues(this.additionalData);
     }
     /**
      * Gets the currentInside property value. The currentInside property
@@ -122,7 +122,7 @@ public class TrendsGetResponseStats implements AdditionalDataHolder, Parsable {
         writer.writeDoubleValue("peakOccupancy", this.getPeakOccupancy());
         writer.writeDoubleValue("totalEntries", this.getTotalEntries());
         writer.writeDoubleValue("totalExits", this.getTotalExits());
-        writer.writeAdditionalData(this.getAdditionalData());
+        writer.writeAdditionalData(eu.tillor.sdk.internal.Json.nodeValues(this.getAdditionalData()));
     }
     /**
      * Sets the AdditionalData property value. Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.

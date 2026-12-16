@@ -67,7 +67,7 @@ public class InvoicesGetResponseItemsPaymentInfo implements AdditionalDataHolder
      */
     @jakarta.annotation.Nonnull
     public Map<String, Object> getAdditionalData() {
-        return this.additionalData;
+        return eu.tillor.sdk.internal.Json.nativeValues(this.additionalData);
     }
     /**
      * Gets the amountOutstanding property value. The amountOutstanding property
@@ -126,7 +126,7 @@ public class InvoicesGetResponseItemsPaymentInfo implements AdditionalDataHolder
         writer.writeDoubleValue("amountPaid", this.getAmountPaid());
         writer.writeCollectionOfObjectValues("payments", this.getPayments());
         writer.writeEnumValue("paymentStatus", this.getPaymentStatus());
-        writer.writeAdditionalData(this.getAdditionalData());
+        writer.writeAdditionalData(eu.tillor.sdk.internal.Json.nodeValues(this.getAdditionalData()));
     }
     /**
      * Sets the acceptsPayments property value. The acceptsPayments property

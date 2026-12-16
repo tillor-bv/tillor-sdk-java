@@ -49,7 +49,7 @@ public class ControllerTariffPlansPatchRequestBody implements AdditionalDataHold
      */
     @jakarta.annotation.Nonnull
     public Map<String, Object> getAdditionalData() {
-        return this.additionalData;
+        return eu.tillor.sdk.internal.Json.nativeValues(this.additionalData);
     }
     /**
      * The deserialization information for the current model
@@ -96,7 +96,7 @@ public class ControllerTariffPlansPatchRequestBody implements AdditionalDataHold
         writer.writeStringValue("name", this.getName());
         writer.writeObjectValue("pricePerSecond", this.getPricePerSecond());
         writer.writeDoubleValue("startPrice", this.getStartPrice());
-        writer.writeAdditionalData(this.getAdditionalData());
+        writer.writeAdditionalData(eu.tillor.sdk.internal.Json.nodeValues(this.getAdditionalData()));
     }
     /**
      * Sets the AdditionalData property value. Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.

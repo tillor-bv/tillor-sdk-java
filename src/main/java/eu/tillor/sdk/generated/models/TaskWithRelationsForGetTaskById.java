@@ -116,7 +116,7 @@ public class TaskWithRelationsForGetTaskById implements AdditionalDataHolder, Pa
     /**
      * The customFields property
      */
-    private UntypedNode customFields;
+    private Object customFields;
     /**
      * The deadlineNotifiedAt property
      */
@@ -307,7 +307,7 @@ public class TaskWithRelationsForGetTaskById implements AdditionalDataHolder, Pa
      */
     @jakarta.annotation.Nonnull
     public Map<String, Object> getAdditionalData() {
-        return this.additionalData;
+        return eu.tillor.sdk.internal.Json.nativeValues(this.additionalData);
     }
     /**
      * Gets the assigneeGroups property value. Only in the response when the request has `include=assigneeGroups`.
@@ -463,10 +463,10 @@ public class TaskWithRelationsForGetTaskById implements AdditionalDataHolder, Pa
     }
     /**
      * Gets the customFields property value. The customFields property
-     * @return a {@link UntypedNode}
+     * @return a {@link Object}: a Map, List, String, Number, Boolean or null
      */
     @jakarta.annotation.Nullable
-    public UntypedNode getCustomFields() {
+    public Object getCustomFields() {
         return this.customFields;
     }
     /**
@@ -531,7 +531,7 @@ public class TaskWithRelationsForGetTaskById implements AdditionalDataHolder, Pa
         deserializerMap.put("createdAt", (n) -> { this.setCreatedAt(n.getOffsetDateTimeValue()); });
         deserializerMap.put("createdBy", (n) -> { this.setCreatedBy(n.getObjectValue(TaskWithRelationsForGetTaskByIdCreatedBy::createFromDiscriminatorValue)); });
         deserializerMap.put("createdById", (n) -> { this.setCreatedById(n.getStringValue()); });
-        deserializerMap.put("customFields", (n) -> { this.setCustomFields(n.getObjectValue(UntypedNode::createFromDiscriminatorValue)); });
+        deserializerMap.put("customFields", (n) -> { this.setCustomFields(eu.tillor.sdk.internal.Json.toNative(n.getObjectValue(UntypedNode::createFromDiscriminatorValue))); });
         deserializerMap.put("customers", (n) -> { this.setCustomers(n.getCollectionOfObjectValues(Customer::createFromDiscriminatorValue)); });
         deserializerMap.put("deadlineNotifiedAt", (n) -> { this.setDeadlineNotifiedAt(n.getOffsetDateTimeValue()); });
         deserializerMap.put("description", (n) -> { this.setDescription(n.getStringValue()); });
@@ -821,7 +821,7 @@ public class TaskWithRelationsForGetTaskById implements AdditionalDataHolder, Pa
         writer.writeObjectValue("createdBy", this.getCreatedBy());
         writer.writeStringValue("createdById", this.getCreatedById());
         writer.writeCollectionOfObjectValues("customers", this.getCustomers());
-        writer.writeObjectValue("customFields", this.getCustomFields());
+        writer.writeObjectValue("customFields", eu.tillor.sdk.internal.Json.toNode(this.getCustomFields()));
         writer.writeOffsetDateTimeValue("deadlineNotifiedAt", this.getDeadlineNotifiedAt());
         writer.writeStringValue("description", this.getDescription());
         writer.writeOffsetDateTimeValue("dueDate", this.getDueDate());
@@ -854,7 +854,7 @@ public class TaskWithRelationsForGetTaskById implements AdditionalDataHolder, Pa
         writer.writeOffsetDateTimeValue("updatedAt", this.getUpdatedAt());
         writer.writeCollectionOfObjectValues("viewMemberships", this.getViewMemberships());
         writer.writeCollectionOfObjectValues("voipCalls", this.getVoipCalls());
-        writer.writeAdditionalData(this.getAdditionalData());
+        writer.writeAdditionalData(eu.tillor.sdk.internal.Json.nodeValues(this.getAdditionalData()));
     }
     /**
      * Sets the actionChosenAt property value. The actionChosenAt property
@@ -1035,7 +1035,7 @@ public class TaskWithRelationsForGetTaskById implements AdditionalDataHolder, Pa
      * Sets the customFields property value. The customFields property
      * @param value Value to set for the customFields property.
      */
-    public void setCustomFields(@jakarta.annotation.Nullable final UntypedNode value) {
+    public void setCustomFields(@jakarta.annotation.Nullable final Object value) {
         this.customFields = value;
     }
     /**

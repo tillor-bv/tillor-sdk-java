@@ -61,7 +61,7 @@ public class TaskViewWithRelationsOwner implements AdditionalDataHolder, Parsabl
     /**
      * The notificationSettings property
      */
-    private UntypedNode notificationSettings;
+    private Object notificationSettings;
     /**
      * The phone property
      */
@@ -73,7 +73,7 @@ public class TaskViewWithRelationsOwner implements AdditionalDataHolder, Parsabl
     /**
      * The settings property
      */
-    private UntypedNode settings;
+    private Object settings;
     /**
      * The updatedAt property
      */
@@ -100,7 +100,7 @@ public class TaskViewWithRelationsOwner implements AdditionalDataHolder, Parsabl
      */
     @jakarta.annotation.Nonnull
     public Map<String, Object> getAdditionalData() {
-        return this.additionalData;
+        return eu.tillor.sdk.internal.Json.nativeValues(this.additionalData);
     }
     /**
      * Gets the banExpires property value. The banExpires property
@@ -167,10 +167,10 @@ public class TaskViewWithRelationsOwner implements AdditionalDataHolder, Parsabl
         deserializerMap.put("image", (n) -> { this.setImage(n.getStringValue()); });
         deserializerMap.put("locale", (n) -> { this.setLocale(n.getStringValue()); });
         deserializerMap.put("name", (n) -> { this.setName(n.getStringValue()); });
-        deserializerMap.put("notificationSettings", (n) -> { this.setNotificationSettings(n.getObjectValue(UntypedNode::createFromDiscriminatorValue)); });
+        deserializerMap.put("notificationSettings", (n) -> { this.setNotificationSettings(eu.tillor.sdk.internal.Json.toNative(n.getObjectValue(UntypedNode::createFromDiscriminatorValue))); });
         deserializerMap.put("phone", (n) -> { this.setPhone(n.getStringValue()); });
         deserializerMap.put("role", (n) -> { this.setRole(n.getStringValue()); });
-        deserializerMap.put("settings", (n) -> { this.setSettings(n.getObjectValue(UntypedNode::createFromDiscriminatorValue)); });
+        deserializerMap.put("settings", (n) -> { this.setSettings(eu.tillor.sdk.internal.Json.toNative(n.getObjectValue(UntypedNode::createFromDiscriminatorValue))); });
         deserializerMap.put("updatedAt", (n) -> { this.setUpdatedAt(n.getOffsetDateTimeValue()); });
         return deserializerMap;
     }
@@ -208,10 +208,10 @@ public class TaskViewWithRelationsOwner implements AdditionalDataHolder, Parsabl
     }
     /**
      * Gets the notificationSettings property value. The notificationSettings property
-     * @return a {@link UntypedNode}
+     * @return a {@link Object}: a Map, List, String, Number, Boolean or null
      */
     @jakarta.annotation.Nullable
-    public UntypedNode getNotificationSettings() {
+    public Object getNotificationSettings() {
         return this.notificationSettings;
     }
     /**
@@ -232,10 +232,10 @@ public class TaskViewWithRelationsOwner implements AdditionalDataHolder, Parsabl
     }
     /**
      * Gets the settings property value. The settings property
-     * @return a {@link UntypedNode}
+     * @return a {@link Object}: a Map, List, String, Number, Boolean or null
      */
     @jakarta.annotation.Nullable
-    public UntypedNode getSettings() {
+    public Object getSettings() {
         return this.settings;
     }
     /**
@@ -262,12 +262,12 @@ public class TaskViewWithRelationsOwner implements AdditionalDataHolder, Parsabl
         writer.writeStringValue("image", this.getImage());
         writer.writeStringValue("locale", this.getLocale());
         writer.writeStringValue("name", this.getName());
-        writer.writeObjectValue("notificationSettings", this.getNotificationSettings());
+        writer.writeObjectValue("notificationSettings", eu.tillor.sdk.internal.Json.toNode(this.getNotificationSettings()));
         writer.writeStringValue("phone", this.getPhone());
         writer.writeStringValue("role", this.getRole());
-        writer.writeObjectValue("settings", this.getSettings());
+        writer.writeObjectValue("settings", eu.tillor.sdk.internal.Json.toNode(this.getSettings()));
         writer.writeOffsetDateTimeValue("updatedAt", this.getUpdatedAt());
-        writer.writeAdditionalData(this.getAdditionalData());
+        writer.writeAdditionalData(eu.tillor.sdk.internal.Json.nodeValues(this.getAdditionalData()));
     }
     /**
      * Sets the AdditionalData property value. Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.
@@ -350,7 +350,7 @@ public class TaskViewWithRelationsOwner implements AdditionalDataHolder, Parsabl
      * Sets the notificationSettings property value. The notificationSettings property
      * @param value Value to set for the notificationSettings property.
      */
-    public void setNotificationSettings(@jakarta.annotation.Nullable final UntypedNode value) {
+    public void setNotificationSettings(@jakarta.annotation.Nullable final Object value) {
         this.notificationSettings = value;
     }
     /**
@@ -371,7 +371,7 @@ public class TaskViewWithRelationsOwner implements AdditionalDataHolder, Parsabl
      * Sets the settings property value. The settings property
      * @param value Value to set for the settings property.
      */
-    public void setSettings(@jakarta.annotation.Nullable final UntypedNode value) {
+    public void setSettings(@jakarta.annotation.Nullable final Object value) {
         this.settings = value;
     }
     /**

@@ -18,7 +18,7 @@ public class EmailNotificationDeliveryWithNotificationDelivery implements Additi
     /**
      * The attachments property
      */
-    private UntypedNode attachments;
+    private Object attachments;
     /**
      * The body property
      */
@@ -109,14 +109,14 @@ public class EmailNotificationDeliveryWithNotificationDelivery implements Additi
      */
     @jakarta.annotation.Nonnull
     public Map<String, Object> getAdditionalData() {
-        return this.additionalData;
+        return eu.tillor.sdk.internal.Json.nativeValues(this.additionalData);
     }
     /**
      * Gets the attachments property value. The attachments property
-     * @return a {@link UntypedNode}
+     * @return a {@link Object}: a Map, List, String, Number, Boolean or null
      */
     @jakarta.annotation.Nullable
-    public UntypedNode getAttachments() {
+    public Object getAttachments() {
         return this.attachments;
     }
     /**
@@ -166,7 +166,7 @@ public class EmailNotificationDeliveryWithNotificationDelivery implements Additi
     @jakarta.annotation.Nonnull
     public Map<String, java.util.function.Consumer<ParseNode>> getFieldDeserializers() {
         final HashMap<String, java.util.function.Consumer<ParseNode>> deserializerMap = new HashMap<String, java.util.function.Consumer<ParseNode>>(18);
-        deserializerMap.put("attachments", (n) -> { this.setAttachments(n.getObjectValue(UntypedNode::createFromDiscriminatorValue)); });
+        deserializerMap.put("attachments", (n) -> { this.setAttachments(eu.tillor.sdk.internal.Json.toNative(n.getObjectValue(UntypedNode::createFromDiscriminatorValue))); });
         deserializerMap.put("body", (n) -> { this.setBody(n.getStringValue()); });
         deserializerMap.put("clickedAt", (n) -> { this.setClickedAt(n.getOffsetDateTimeValue()); });
         deserializerMap.put("createdAt", (n) -> { this.setCreatedAt(n.getOffsetDateTimeValue()); });
@@ -288,7 +288,7 @@ public class EmailNotificationDeliveryWithNotificationDelivery implements Additi
      */
     public void serialize(@jakarta.annotation.Nonnull final SerializationWriter writer) {
         Objects.requireNonNull(writer);
-        writer.writeObjectValue("attachments", this.getAttachments());
+        writer.writeObjectValue("attachments", eu.tillor.sdk.internal.Json.toNode(this.getAttachments()));
         writer.writeStringValue("body", this.getBody());
         writer.writeOffsetDateTimeValue("clickedAt", this.getClickedAt());
         writer.writeOffsetDateTimeValue("createdAt", this.getCreatedAt());
@@ -306,7 +306,7 @@ public class EmailNotificationDeliveryWithNotificationDelivery implements Additi
         writer.writeStringValue("subject", this.getSubject());
         writer.writeStringValue("to", this.getTo());
         writer.writeOffsetDateTimeValue("updatedAt", this.getUpdatedAt());
-        writer.writeAdditionalData(this.getAdditionalData());
+        writer.writeAdditionalData(eu.tillor.sdk.internal.Json.nodeValues(this.getAdditionalData()));
     }
     /**
      * Sets the AdditionalData property value. Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.
@@ -319,7 +319,7 @@ public class EmailNotificationDeliveryWithNotificationDelivery implements Additi
      * Sets the attachments property value. The attachments property
      * @param value Value to set for the attachments property.
      */
-    public void setAttachments(@jakarta.annotation.Nullable final UntypedNode value) {
+    public void setAttachments(@jakarta.annotation.Nullable final Object value) {
         this.attachments = value;
     }
     /**

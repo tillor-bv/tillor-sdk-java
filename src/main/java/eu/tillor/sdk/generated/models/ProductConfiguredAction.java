@@ -22,7 +22,7 @@ public class ProductConfiguredAction implements AdditionalDataHolder, Parsable {
     /**
      * The config property
      */
-    private UntypedNode config;
+    private Object config;
     /**
      * The createdAt property
      */
@@ -73,14 +73,14 @@ public class ProductConfiguredAction implements AdditionalDataHolder, Parsable {
      */
     @jakarta.annotation.Nonnull
     public Map<String, Object> getAdditionalData() {
-        return this.additionalData;
+        return eu.tillor.sdk.internal.Json.nativeValues(this.additionalData);
     }
     /**
      * Gets the config property value. The config property
-     * @return a {@link UntypedNode}
+     * @return a {@link Object}: a Map, List, String, Number, Boolean or null
      */
     @jakarta.annotation.Nullable
-    public UntypedNode getConfig() {
+    public Object getConfig() {
         return this.config;
     }
     /**
@@ -99,7 +99,7 @@ public class ProductConfiguredAction implements AdditionalDataHolder, Parsable {
     public Map<String, java.util.function.Consumer<ParseNode>> getFieldDeserializers() {
         final HashMap<String, java.util.function.Consumer<ParseNode>> deserializerMap = new HashMap<String, java.util.function.Consumer<ParseNode>>(7);
         deserializerMap.put("actionType", (n) -> { this.setActionType(n.getEnumValue(ProductConfiguredActionActionType::forValue)); });
-        deserializerMap.put("config", (n) -> { this.setConfig(n.getObjectValue(UntypedNode::createFromDiscriminatorValue)); });
+        deserializerMap.put("config", (n) -> { this.setConfig(eu.tillor.sdk.internal.Json.toNative(n.getObjectValue(UntypedNode::createFromDiscriminatorValue))); });
         deserializerMap.put("createdAt", (n) -> { this.setCreatedAt(n.getOffsetDateTimeValue()); });
         deserializerMap.put("id", (n) -> { this.setId(n.getStringValue()); });
         deserializerMap.put("productId", (n) -> { this.setProductId(n.getStringValue()); });
@@ -146,13 +146,13 @@ public class ProductConfiguredAction implements AdditionalDataHolder, Parsable {
     public void serialize(@jakarta.annotation.Nonnull final SerializationWriter writer) {
         Objects.requireNonNull(writer);
         writer.writeEnumValue("actionType", this.getActionType());
-        writer.writeObjectValue("config", this.getConfig());
+        writer.writeObjectValue("config", eu.tillor.sdk.internal.Json.toNode(this.getConfig()));
         writer.writeOffsetDateTimeValue("createdAt", this.getCreatedAt());
         writer.writeStringValue("id", this.getId());
         writer.writeStringValue("productId", this.getProductId());
         writer.writeDoubleValue("sortOrder", this.getSortOrder());
         writer.writeOffsetDateTimeValue("updatedAt", this.getUpdatedAt());
-        writer.writeAdditionalData(this.getAdditionalData());
+        writer.writeAdditionalData(eu.tillor.sdk.internal.Json.nodeValues(this.getAdditionalData()));
     }
     /**
      * Sets the actionType property value. The actionType property
@@ -172,7 +172,7 @@ public class ProductConfiguredAction implements AdditionalDataHolder, Parsable {
      * Sets the config property value. The config property
      * @param value Value to set for the config property.
      */
-    public void setConfig(@jakarta.annotation.Nullable final UntypedNode value) {
+    public void setConfig(@jakarta.annotation.Nullable final Object value) {
         this.config = value;
     }
     /**

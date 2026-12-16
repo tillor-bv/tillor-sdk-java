@@ -14,13 +14,26 @@ public final class PostResource {
         this.ctx = ctx;
     }
 
-    /**
-     * Registered post quote
-     *
-     * Returns Pingen postage quotes for a destination country: standard post cost and, when available, the extra cost for registered mail with receipt confirmation.
-     */
-    public eu.tillor.sdk.generated.orgs.item.post.registeredquote.RegisteredQuoteGetResponse getRegisteredQuote(Consumer<eu.tillor.sdk.generated.orgs.item.post.registeredquote.RegisteredQuoteRequestBuilder.GetQueryParameters> options, RequestOptions request) {
-        return ctx.send(Ops.O671, new String[] {}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.post.registeredquote.RegisteredQuoteRequestBuilder(p, a), (b, c, page) -> b.get(rc -> { c.accept(rc); if (options != null) options.accept(rc.queryParameters); }), request);
+    /** Query parameters of {@code post.getRegisteredQuote}. Unset fields are not sent. */
+    public static final class GetRegisteredQuoteQuery implements eu.tillor.sdk.internal.TillorQuery {
+        /**
+         * Accepts: string | null.
+         * Build it with {@link eu.tillor.sdk.Filter}.
+         */
+        public eu.tillor.sdk.Filter country;
+        /**
+         * Accepts: string | null.
+         * Build it with {@link eu.tillor.sdk.Filter}.
+         */
+        public eu.tillor.sdk.Filter zipCode;
+
+        @Override
+        public java.util.LinkedHashMap<String, Object> toQueryMap() {
+            java.util.LinkedHashMap<String, Object> query = new java.util.LinkedHashMap<>();
+            query.put("country", country);
+            query.put("zipCode", zipCode);
+            return query;
+        }
     }
 
     /**
@@ -28,7 +41,16 @@ public final class PostResource {
      *
      * Returns Pingen postage quotes for a destination country: standard post cost and, when available, the extra cost for registered mail with receipt confirmation.
      */
-    public eu.tillor.sdk.generated.orgs.item.post.registeredquote.RegisteredQuoteGetResponse getRegisteredQuote(Consumer<eu.tillor.sdk.generated.orgs.item.post.registeredquote.RegisteredQuoteRequestBuilder.GetQueryParameters> options) {
+    public eu.tillor.sdk.generated.orgs.item.post.registeredquote.RegisteredQuoteGetResponse getRegisteredQuote(Consumer<GetRegisteredQuoteQuery> options, RequestOptions request) {
+        return ctx.send(Ops.O671, new String[] {}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.post.registeredquote.RegisteredQuoteRequestBuilder(p, a), (b, c) -> b.get(rc -> c.accept(rc)), ClientContext.query(new GetRegisteredQuoteQuery(), options), request);
+    }
+
+    /**
+     * Registered post quote
+     *
+     * Returns Pingen postage quotes for a destination country: standard post cost and, when available, the extra cost for registered mail with receipt confirmation.
+     */
+    public eu.tillor.sdk.generated.orgs.item.post.registeredquote.RegisteredQuoteGetResponse getRegisteredQuote(Consumer<GetRegisteredQuoteQuery> options) {
         return getRegisteredQuote(options, null);
     }
 

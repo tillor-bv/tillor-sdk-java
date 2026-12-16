@@ -71,7 +71,7 @@ public class ControllerPaymentPointsGetResponse implements AdditionalDataHolder,
      */
     @jakarta.annotation.Nonnull
     public Map<String, Object> getAdditionalData() {
-        return this.additionalData;
+        return eu.tillor.sdk.internal.Json.nativeValues(this.additionalData);
     }
     /**
      * Gets the auditLogs property value. Only in the response when the request has `include=auditLogs`.
@@ -168,7 +168,7 @@ public class ControllerPaymentPointsGetResponse implements AdditionalDataHolder,
         writer.writeStringValue("name", this.getName());
         writer.writeStringValue("shortCode", this.getShortCode());
         writer.writeOffsetDateTimeValue("updatedAt", this.getUpdatedAt());
-        writer.writeAdditionalData(this.getAdditionalData());
+        writer.writeAdditionalData(eu.tillor.sdk.internal.Json.nodeValues(this.getAdditionalData()));
     }
     /**
      * Sets the AdditionalData property value. Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.

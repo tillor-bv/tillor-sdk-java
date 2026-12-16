@@ -48,7 +48,7 @@ public class PatchRequestBody implements AdditionalDataHolder, Parsable {
     /**
      * The commentId property
      */
-    private UntypedNode commentId;
+    private Object commentId;
     /**
      * The customerIds property
      */
@@ -159,7 +159,7 @@ public class PatchRequestBody implements AdditionalDataHolder, Parsable {
      */
     @jakarta.annotation.Nonnull
     public Map<String, Object> getAdditionalData() {
-        return this.additionalData;
+        return eu.tillor.sdk.internal.Json.nativeValues(this.additionalData);
     }
     /**
      * Gets the assigneeGroupIds property value. The assigneeGroupIds property
@@ -211,10 +211,10 @@ public class PatchRequestBody implements AdditionalDataHolder, Parsable {
     }
     /**
      * Gets the commentId property value. The commentId property
-     * @return a {@link UntypedNode}
+     * @return a {@link Object}: a Map, List, String, Number, Boolean or null
      */
     @jakarta.annotation.Nullable
-    public UntypedNode getCommentId() {
+    public Object getCommentId() {
         return this.commentId;
     }
     /**
@@ -263,7 +263,7 @@ public class PatchRequestBody implements AdditionalDataHolder, Parsable {
         deserializerMap.put("bankAccountTransactionIds", (n) -> { this.setBankAccountTransactionIds(n.getCollectionOfPrimitiveValues(String.class)); });
         deserializerMap.put("blockedByIds", (n) -> { this.setBlockedByIds(n.getCollectionOfPrimitiveValues(String.class)); });
         deserializerMap.put("blockingIds", (n) -> { this.setBlockingIds(n.getCollectionOfPrimitiveValues(String.class)); });
-        deserializerMap.put("commentId", (n) -> { this.setCommentId(n.getObjectValue(UntypedNode::createFromDiscriminatorValue)); });
+        deserializerMap.put("commentId", (n) -> { this.setCommentId(eu.tillor.sdk.internal.Json.toNative(n.getObjectValue(UntypedNode::createFromDiscriminatorValue))); });
         deserializerMap.put("customFields", (n) -> { this.setCustomFields(n.getObjectValue(PatchRequestBodyCustomFields::createFromDiscriminatorValue)); });
         deserializerMap.put("customerIds", (n) -> { this.setCustomerIds(n.getCollectionOfPrimitiveValues(String.class)); });
         deserializerMap.put("description", (n) -> { this.setDescription(n.getObjectValue(PatchRequestBodyDescription::createFromDiscriminatorValue)); });
@@ -427,7 +427,7 @@ public class PatchRequestBody implements AdditionalDataHolder, Parsable {
         writer.writeCollectionOfPrimitiveValues("bankAccountTransactionIds", this.getBankAccountTransactionIds());
         writer.writeCollectionOfPrimitiveValues("blockedByIds", this.getBlockedByIds());
         writer.writeCollectionOfPrimitiveValues("blockingIds", this.getBlockingIds());
-        writer.writeObjectValue("commentId", this.getCommentId());
+        writer.writeObjectValue("commentId", eu.tillor.sdk.internal.Json.toNode(this.getCommentId()));
         writer.writeCollectionOfPrimitiveValues("customerIds", this.getCustomerIds());
         writer.writeObjectValue("customFields", this.getCustomFields());
         writer.writeObjectValue("description", this.getDescription());
@@ -448,7 +448,7 @@ public class PatchRequestBody implements AdditionalDataHolder, Parsable {
         writer.writeCollectionOfPrimitiveValues("terrainIds", this.getTerrainIds());
         writer.writeCollectionOfPrimitiveValues("viewIds", this.getViewIds());
         writer.writeCollectionOfPrimitiveValues("voipCallIds", this.getVoipCallIds());
-        writer.writeAdditionalData(this.getAdditionalData());
+        writer.writeAdditionalData(eu.tillor.sdk.internal.Json.nodeValues(this.getAdditionalData()));
     }
     /**
      * Sets the actions property value. The actions property
@@ -510,7 +510,7 @@ public class PatchRequestBody implements AdditionalDataHolder, Parsable {
      * Sets the commentId property value. The commentId property
      * @param value Value to set for the commentId property.
      */
-    public void setCommentId(@jakarta.annotation.Nullable final UntypedNode value) {
+    public void setCommentId(@jakarta.annotation.Nullable final Object value) {
         this.commentId = value;
     }
     /**

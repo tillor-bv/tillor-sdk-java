@@ -58,7 +58,7 @@ public class AccessMethodWithRelations implements AdditionalDataHolder, Parsable
     /**
      * The customFields property
      */
-    private UntypedNode customFields;
+    private Object customFields;
     /**
      * The doNotAutoExtend property
      */
@@ -90,7 +90,7 @@ public class AccessMethodWithRelations implements AdditionalDataHolder, Parsable
     /**
      * The metadata property
      */
-    private UntypedNode metadata;
+    private Object metadata;
     /**
      * The model property
      */
@@ -173,7 +173,7 @@ public class AccessMethodWithRelations implements AdditionalDataHolder, Parsable
      */
     @jakarta.annotation.Nonnull
     public Map<String, Object> getAdditionalData() {
-        return this.additionalData;
+        return eu.tillor.sdk.internal.Json.nativeValues(this.additionalData);
     }
     /**
      * Gets the auditLogs property value. Only in the response when the request has `include=auditLogs`.
@@ -249,10 +249,10 @@ public class AccessMethodWithRelations implements AdditionalDataHolder, Parsable
     }
     /**
      * Gets the customFields property value. The customFields property
-     * @return a {@link UntypedNode}
+     * @return a {@link Object}: a Map, List, String, Number, Boolean or null
      */
     @jakarta.annotation.Nullable
-    public UntypedNode getCustomFields() {
+    public Object getCustomFields() {
         return this.customFields;
     }
     /**
@@ -286,7 +286,7 @@ public class AccessMethodWithRelations implements AdditionalDataHolder, Parsable
         deserializerMap.put("color", (n) -> { this.setColor(n.getStringValue()); });
         deserializerMap.put("comments", (n) -> { this.setComments(n.getStringValue()); });
         deserializerMap.put("createdAt", (n) -> { this.setCreatedAt(n.getOffsetDateTimeValue()); });
-        deserializerMap.put("customFields", (n) -> { this.setCustomFields(n.getObjectValue(UntypedNode::createFromDiscriminatorValue)); });
+        deserializerMap.put("customFields", (n) -> { this.setCustomFields(eu.tillor.sdk.internal.Json.toNative(n.getObjectValue(UntypedNode::createFromDiscriminatorValue))); });
         deserializerMap.put("customer", (n) -> { this.setCustomer(n.getObjectValue(AccessMethodWithRelationsCustomer::createFromDiscriminatorValue)); });
         deserializerMap.put("customerId", (n) -> { this.setCustomerId(n.getStringValue()); });
         deserializerMap.put("doNotAutoExtend", (n) -> { this.setDoNotAutoExtend(n.getBooleanValue()); });
@@ -296,7 +296,7 @@ public class AccessMethodWithRelations implements AdditionalDataHolder, Parsable
         deserializerMap.put("lastAccessLogEntry", (n) -> { this.setLastAccessLogEntry(n.getObjectValue(AccessMethodWithRelationsLastAccessLogEntry::createFromDiscriminatorValue)); });
         deserializerMap.put("lastAccessLogEntryId", (n) -> { this.setLastAccessLogEntryId(n.getStringValue()); });
         deserializerMap.put("lastSyncedAt", (n) -> { this.setLastSyncedAt(n.getOffsetDateTimeValue()); });
-        deserializerMap.put("metadata", (n) -> { this.setMetadata(n.getObjectValue(UntypedNode::createFromDiscriminatorValue)); });
+        deserializerMap.put("metadata", (n) -> { this.setMetadata(eu.tillor.sdk.internal.Json.toNative(n.getObjectValue(UntypedNode::createFromDiscriminatorValue))); });
         deserializerMap.put("model", (n) -> { this.setModel(n.getStringValue()); });
         deserializerMap.put("operations", (n) -> { this.setOperations(n.getCollectionOfObjectValues(AccessMethodOperation::createFromDiscriminatorValue)); });
         deserializerMap.put("periodFrom", (n) -> { this.setPeriodFrom(n.getOffsetDateTimeValue()); });
@@ -354,10 +354,10 @@ public class AccessMethodWithRelations implements AdditionalDataHolder, Parsable
     }
     /**
      * Gets the metadata property value. The metadata property
-     * @return a {@link UntypedNode}
+     * @return a {@link Object}: a Map, List, String, Number, Boolean or null
      */
     @jakarta.annotation.Nullable
-    public UntypedNode getMetadata() {
+    public Object getMetadata() {
         return this.metadata;
     }
     /**
@@ -480,7 +480,7 @@ public class AccessMethodWithRelations implements AdditionalDataHolder, Parsable
         writer.writeOffsetDateTimeValue("createdAt", this.getCreatedAt());
         writer.writeObjectValue("customer", this.getCustomer());
         writer.writeStringValue("customerId", this.getCustomerId());
-        writer.writeObjectValue("customFields", this.getCustomFields());
+        writer.writeObjectValue("customFields", eu.tillor.sdk.internal.Json.toNode(this.getCustomFields()));
         writer.writeBooleanValue("doNotAutoExtend", this.getDoNotAutoExtend());
         writer.writeCollectionOfObjectValues("eventLogs", this.getEventLogs());
         writer.writeStringValue("id", this.getId());
@@ -488,7 +488,7 @@ public class AccessMethodWithRelations implements AdditionalDataHolder, Parsable
         writer.writeObjectValue("lastAccessLogEntry", this.getLastAccessLogEntry());
         writer.writeStringValue("lastAccessLogEntryId", this.getLastAccessLogEntryId());
         writer.writeOffsetDateTimeValue("lastSyncedAt", this.getLastSyncedAt());
-        writer.writeObjectValue("metadata", this.getMetadata());
+        writer.writeObjectValue("metadata", eu.tillor.sdk.internal.Json.toNode(this.getMetadata()));
         writer.writeStringValue("model", this.getModel());
         writer.writeCollectionOfObjectValues("operations", this.getOperations());
         writer.writeOffsetDateTimeValue("periodFrom", this.getPeriodFrom());
@@ -502,7 +502,7 @@ public class AccessMethodWithRelations implements AdditionalDataHolder, Parsable
         writer.writeStringValue("value", this.getValue());
         writer.writeCollectionOfObjectValues("vehiclePresences", this.getVehiclePresences());
         writer.writeCollectionOfObjectValues("walletPasses", this.getWalletPasses());
-        writer.writeAdditionalData(this.getAdditionalData());
+        writer.writeAdditionalData(eu.tillor.sdk.internal.Json.nodeValues(this.getAdditionalData()));
     }
     /**
      * Sets the accessLogEntries property value. Only in the response when the request has `include=accessLogEntries`.
@@ -585,7 +585,7 @@ public class AccessMethodWithRelations implements AdditionalDataHolder, Parsable
      * Sets the customFields property value. The customFields property
      * @param value Value to set for the customFields property.
      */
-    public void setCustomFields(@jakarta.annotation.Nullable final UntypedNode value) {
+    public void setCustomFields(@jakarta.annotation.Nullable final Object value) {
         this.customFields = value;
     }
     /**
@@ -641,7 +641,7 @@ public class AccessMethodWithRelations implements AdditionalDataHolder, Parsable
      * Sets the metadata property value. The metadata property
      * @param value Value to set for the metadata property.
      */
-    public void setMetadata(@jakarta.annotation.Nullable final UntypedNode value) {
+    public void setMetadata(@jakarta.annotation.Nullable final Object value) {
         this.metadata = value;
     }
     /**

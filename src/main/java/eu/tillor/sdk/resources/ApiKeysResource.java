@@ -20,7 +20,7 @@ public final class ApiKeysResource {
      * Lists all API keys for the authenticated user
      */
     public java.util.List<eu.tillor.sdk.generated.models.ApiKey> list(RequestOptions request) {
-        return ctx.send(Ops.O18, new String[] {}, (a, p) -> new eu.tillor.sdk.generated.apikeys.ApiKeysRequestBuilder(p, a), (b, c, page) -> b.get(rc -> c.accept(rc)), request);
+        return ctx.send(Ops.O18, new String[] {}, (a, p) -> new eu.tillor.sdk.generated.apikeys.ApiKeysRequestBuilder(p, a), (b, c) -> b.get(rc -> c.accept(rc)), null, request);
     }
 
     /**
@@ -38,7 +38,7 @@ public final class ApiKeysResource {
      * Creates a new API key for the authenticated user
      */
     public eu.tillor.sdk.generated.models.Create create(eu.tillor.sdk.generated.apikeys.ApiKeysPostRequestBody body, RequestOptions request) {
-        return ctx.send(Ops.O19, new String[] {}, (a, p) -> new eu.tillor.sdk.generated.apikeys.ApiKeysRequestBuilder(p, a), (b, c, page) -> b.post(body, rc -> c.accept(rc)), request);
+        return ctx.send(Ops.O19, new String[] {}, (a, p) -> new eu.tillor.sdk.generated.apikeys.ApiKeysRequestBuilder(p, a), (b, c) -> b.post(body, rc -> c.accept(rc)), null, request);
     }
 
     /**
@@ -56,7 +56,7 @@ public final class ApiKeysResource {
      * Updates an API key's name, description and the permissions and organizations it is limited to
      */
     public eu.tillor.sdk.generated.models.ApiKey update(String id, eu.tillor.sdk.generated.apikeys.item.ApiKeysPutRequestBody body, RequestOptions request) {
-        return ctx.send(Ops.O20, new String[] {id}, (a, p) -> new eu.tillor.sdk.generated.apikeys.item.ApiKeysItemRequestBuilder(p, a), (b, c, page) -> b.put(body, rc -> c.accept(rc)), request);
+        return ctx.send(Ops.O20, new String[] {id}, (a, p) -> new eu.tillor.sdk.generated.apikeys.item.ApiKeysItemRequestBuilder(p, a), (b, c) -> b.put(body, rc -> c.accept(rc)), null, request);
     }
 
     /**
@@ -74,7 +74,7 @@ public final class ApiKeysResource {
      * Deletes an API key
      */
     public eu.tillor.sdk.generated.apikeys.item.ApiKeysDeleteResponse delete(String id, RequestOptions request) {
-        return ctx.send(Ops.O21, new String[] {id}, (a, p) -> new eu.tillor.sdk.generated.apikeys.item.ApiKeysItemRequestBuilder(p, a), (b, c, page) -> b.delete(rc -> c.accept(rc)), request);
+        return ctx.send(Ops.O21, new String[] {id}, (a, p) -> new eu.tillor.sdk.generated.apikeys.item.ApiKeysItemRequestBuilder(p, a), (b, c) -> b.delete(rc -> c.accept(rc)), null, request);
     }
 
     /**
@@ -92,7 +92,7 @@ public final class ApiKeysResource {
      * Regenerates an API key (invalidates the old, returns full new key once)
      */
     public eu.tillor.sdk.generated.models.Create renew(String id, RequestOptions request) {
-        return ctx.send(Ops.O22, new String[] {id}, (a, p) -> new eu.tillor.sdk.generated.apikeys.item.renew.RenewRequestBuilder(p, a), (b, c, page) -> b.post(rc -> c.accept(rc)), request);
+        return ctx.send(Ops.O22, new String[] {id}, (a, p) -> new eu.tillor.sdk.generated.apikeys.item.renew.RenewRequestBuilder(p, a), (b, c) -> b.post(rc -> c.accept(rc)), null, request);
     }
 
     /**

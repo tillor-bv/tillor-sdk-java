@@ -14,7 +14,7 @@ public class InvoiceItemAction implements AdditionalDataHolder, Parsable {
     /**
      * The actionDetails property
      */
-    private UntypedNode actionDetails;
+    private Object actionDetails;
     /**
      * The actionProcessed property
      */
@@ -65,10 +65,10 @@ public class InvoiceItemAction implements AdditionalDataHolder, Parsable {
     }
     /**
      * Gets the actionDetails property value. The actionDetails property
-     * @return a {@link UntypedNode}
+     * @return a {@link Object}: a Map, List, String, Number, Boolean or null
      */
     @jakarta.annotation.Nullable
-    public UntypedNode getActionDetails() {
+    public Object getActionDetails() {
         return this.actionDetails;
     }
     /**
@@ -93,7 +93,7 @@ public class InvoiceItemAction implements AdditionalDataHolder, Parsable {
      */
     @jakarta.annotation.Nonnull
     public Map<String, Object> getAdditionalData() {
-        return this.additionalData;
+        return eu.tillor.sdk.internal.Json.nativeValues(this.additionalData);
     }
     /**
      * Gets the createdAt property value. The createdAt property
@@ -110,7 +110,7 @@ public class InvoiceItemAction implements AdditionalDataHolder, Parsable {
     @jakarta.annotation.Nonnull
     public Map<String, java.util.function.Consumer<ParseNode>> getFieldDeserializers() {
         final HashMap<String, java.util.function.Consumer<ParseNode>> deserializerMap = new HashMap<String, java.util.function.Consumer<ParseNode>>(8);
-        deserializerMap.put("actionDetails", (n) -> { this.setActionDetails(n.getObjectValue(UntypedNode::createFromDiscriminatorValue)); });
+        deserializerMap.put("actionDetails", (n) -> { this.setActionDetails(eu.tillor.sdk.internal.Json.toNative(n.getObjectValue(UntypedNode::createFromDiscriminatorValue))); });
         deserializerMap.put("actionProcessed", (n) -> { this.setActionProcessed(n.getBooleanValue()); });
         deserializerMap.put("actionType", (n) -> { this.setActionType(n.getEnumValue(InvoiceItemActionActionType::forValue)); });
         deserializerMap.put("createdAt", (n) -> { this.setCreatedAt(n.getOffsetDateTimeValue()); });
@@ -158,7 +158,7 @@ public class InvoiceItemAction implements AdditionalDataHolder, Parsable {
      */
     public void serialize(@jakarta.annotation.Nonnull final SerializationWriter writer) {
         Objects.requireNonNull(writer);
-        writer.writeObjectValue("actionDetails", this.getActionDetails());
+        writer.writeObjectValue("actionDetails", eu.tillor.sdk.internal.Json.toNode(this.getActionDetails()));
         writer.writeBooleanValue("actionProcessed", this.getActionProcessed());
         writer.writeEnumValue("actionType", this.getActionType());
         writer.writeOffsetDateTimeValue("createdAt", this.getCreatedAt());
@@ -166,13 +166,13 @@ public class InvoiceItemAction implements AdditionalDataHolder, Parsable {
         writer.writeStringValue("invoiceItemId", this.getInvoiceItemId());
         writer.writeDoubleValue("sortOrder", this.getSortOrder());
         writer.writeOffsetDateTimeValue("updatedAt", this.getUpdatedAt());
-        writer.writeAdditionalData(this.getAdditionalData());
+        writer.writeAdditionalData(eu.tillor.sdk.internal.Json.nodeValues(this.getAdditionalData()));
     }
     /**
      * Sets the actionDetails property value. The actionDetails property
      * @param value Value to set for the actionDetails property.
      */
-    public void setActionDetails(@jakarta.annotation.Nullable final UntypedNode value) {
+    public void setActionDetails(@jakarta.annotation.Nullable final Object value) {
         this.actionDetails = value;
     }
     /**

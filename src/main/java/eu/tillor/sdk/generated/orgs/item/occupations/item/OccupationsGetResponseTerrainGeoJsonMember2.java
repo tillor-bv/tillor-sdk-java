@@ -18,7 +18,7 @@ public class OccupationsGetResponseTerrainGeoJsonMember2 implements AdditionalDa
     /**
      * The geometry property
      */
-    private UntypedNode geometry;
+    private Object geometry;
     /**
      * The id property
      */
@@ -26,7 +26,7 @@ public class OccupationsGetResponseTerrainGeoJsonMember2 implements AdditionalDa
     /**
      * The properties property
      */
-    private UntypedNode properties;
+    private Object properties;
     /**
      * The type property
      */
@@ -53,7 +53,7 @@ public class OccupationsGetResponseTerrainGeoJsonMember2 implements AdditionalDa
      */
     @jakarta.annotation.Nonnull
     public Map<String, Object> getAdditionalData() {
-        return this.additionalData;
+        return eu.tillor.sdk.internal.Json.nativeValues(this.additionalData);
     }
     /**
      * The deserialization information for the current model
@@ -62,18 +62,18 @@ public class OccupationsGetResponseTerrainGeoJsonMember2 implements AdditionalDa
     @jakarta.annotation.Nonnull
     public Map<String, java.util.function.Consumer<ParseNode>> getFieldDeserializers() {
         final HashMap<String, java.util.function.Consumer<ParseNode>> deserializerMap = new HashMap<String, java.util.function.Consumer<ParseNode>>(4);
-        deserializerMap.put("geometry", (n) -> { this.setGeometry(n.getObjectValue(UntypedNode::createFromDiscriminatorValue)); });
+        deserializerMap.put("geometry", (n) -> { this.setGeometry(eu.tillor.sdk.internal.Json.toNative(n.getObjectValue(UntypedNode::createFromDiscriminatorValue))); });
         deserializerMap.put("id", (n) -> { this.setId(n.getObjectValue(OccupationsGetResponseTerrainGeoJsonMember2Id::createFromDiscriminatorValue)); });
-        deserializerMap.put("properties", (n) -> { this.setProperties(n.getObjectValue(UntypedNode::createFromDiscriminatorValue)); });
+        deserializerMap.put("properties", (n) -> { this.setProperties(eu.tillor.sdk.internal.Json.toNative(n.getObjectValue(UntypedNode::createFromDiscriminatorValue))); });
         deserializerMap.put("type", (n) -> { this.setType(n.getStringValue()); });
         return deserializerMap;
     }
     /**
      * Gets the geometry property value. The geometry property
-     * @return a {@link UntypedNode}
+     * @return a {@link Object}: a Map, List, String, Number, Boolean or null
      */
     @jakarta.annotation.Nullable
-    public UntypedNode getGeometry() {
+    public Object getGeometry() {
         return this.geometry;
     }
     /**
@@ -86,10 +86,10 @@ public class OccupationsGetResponseTerrainGeoJsonMember2 implements AdditionalDa
     }
     /**
      * Gets the properties property value. The properties property
-     * @return a {@link UntypedNode}
+     * @return a {@link Object}: a Map, List, String, Number, Boolean or null
      */
     @jakarta.annotation.Nullable
-    public UntypedNode getProperties() {
+    public Object getProperties() {
         return this.properties;
     }
     /**
@@ -106,11 +106,11 @@ public class OccupationsGetResponseTerrainGeoJsonMember2 implements AdditionalDa
      */
     public void serialize(@jakarta.annotation.Nonnull final SerializationWriter writer) {
         Objects.requireNonNull(writer);
-        writer.writeObjectValue("geometry", this.getGeometry());
+        writer.writeObjectValue("geometry", eu.tillor.sdk.internal.Json.toNode(this.getGeometry()));
         writer.writeObjectValue("id", this.getId());
-        writer.writeObjectValue("properties", this.getProperties());
+        writer.writeObjectValue("properties", eu.tillor.sdk.internal.Json.toNode(this.getProperties()));
         writer.writeStringValue("type", this.getType());
-        writer.writeAdditionalData(this.getAdditionalData());
+        writer.writeAdditionalData(eu.tillor.sdk.internal.Json.nodeValues(this.getAdditionalData()));
     }
     /**
      * Sets the AdditionalData property value. Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.
@@ -123,7 +123,7 @@ public class OccupationsGetResponseTerrainGeoJsonMember2 implements AdditionalDa
      * Sets the geometry property value. The geometry property
      * @param value Value to set for the geometry property.
      */
-    public void setGeometry(@jakarta.annotation.Nullable final UntypedNode value) {
+    public void setGeometry(@jakarta.annotation.Nullable final Object value) {
         this.geometry = value;
     }
     /**
@@ -137,7 +137,7 @@ public class OccupationsGetResponseTerrainGeoJsonMember2 implements AdditionalDa
      * Sets the properties property value. The properties property
      * @param value Value to set for the properties property.
      */
-    public void setProperties(@jakarta.annotation.Nullable final UntypedNode value) {
+    public void setProperties(@jakarta.annotation.Nullable final Object value) {
         this.properties = value;
     }
     /**

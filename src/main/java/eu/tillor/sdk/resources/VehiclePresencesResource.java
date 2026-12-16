@@ -14,13 +14,223 @@ public final class VehiclePresencesResource {
         this.ctx = ctx;
     }
 
-    /**
-     * List Vehicle Presences
-     *
-     * Lists per-plate vehicle presence derived from LPR reads at barriers (inside, ghost, or left), with filtering, sorting, and pagination
-     */
-    public eu.tillor.sdk.Page<eu.tillor.sdk.generated.orgs.item.vehiclepresences.VehiclePresencesGetResponseItems> page(Consumer<eu.tillor.sdk.generated.orgs.item.vehiclepresences.VehiclePresencesRequestBuilder.GetQueryParameters> options, RequestOptions request) {
-        return ctx.page(Ops.O560, new String[] {}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.vehiclepresences.VehiclePresencesRequestBuilder(p, a), (b, c, page) -> b.get(rc -> { c.accept(rc); if (options != null) options.accept(rc.queryParameters); if (page != null) rc.queryParameters.page = page; }), r -> r.getItems(), r -> r.getMeta(), request);
+    /** Query parameters of {@code vehiclePresences.list}. Unset fields are not sent. */
+    public static final class ListQuery implements eu.tillor.sdk.internal.TillorQuery {
+        /**
+         * Accepts: integer.
+         */
+        public Integer page;
+        /**
+         * Accepts: integer.
+         */
+        public Integer limit;
+        /**
+         * Accepts: "id" | "plate" | "status" | "enteredAt" | "lastSeenAt" | "leftAt" | "ghostedAt" | "lastAccessPointId" | "accessMethodId" | "customerId" | "createdAt" | "updatedAt".
+         * The values are in {@link SortBy}.
+         */
+        public SortBy sortBy;
+        /**
+         * Accepts: "asc" | "desc".
+         * The values are in {@link SortDir}.
+         */
+        public SortDir sortDir;
+        /**
+         * Accepts: ("lastAccessPoint" | "accessMethod" | "customer")[].
+         * The values are in {@link Include}.
+         */
+        public java.util.List<Include> include;
+        /**
+         * Accepts: string | string[] | null.
+         * Build it with {@link eu.tillor.sdk.Filter}.
+         */
+        public eu.tillor.sdk.Filter lastAccessPointId;
+        /**
+         * Accepts: string | string[] | null.
+         * Build it with {@link eu.tillor.sdk.Filter}.
+         */
+        public eu.tillor.sdk.Filter accessMethodId;
+        /**
+         * Accepts: string | string[] | null.
+         * Build it with {@link eu.tillor.sdk.Filter}.
+         */
+        public eu.tillor.sdk.Filter customerId;
+        /**
+         * Accepts: "INSIDE" | "GHOST" | "LEFT" | ("INSIDE" | "GHOST" | "LEFT")[] | {in, notIn}.
+         * Build it with {@link eu.tillor.sdk.Filter}; the values are in {@link Status}.
+         */
+        public eu.tillor.sdk.Filter status;
+        /**
+         * Accepts: {from, to} | null.
+         * Build it with {@link eu.tillor.sdk.Filter}.
+         */
+        public eu.tillor.sdk.Filter enteredAt;
+        /**
+         * Accepts: {from, to} | null.
+         * Build it with {@link eu.tillor.sdk.Filter}.
+         */
+        public eu.tillor.sdk.Filter lastSeenAt;
+        /**
+         * Accepts: {from, to} | null.
+         * Build it with {@link eu.tillor.sdk.Filter}.
+         */
+        public eu.tillor.sdk.Filter leftAt;
+        /**
+         * Accepts: {from, to} | null.
+         * Build it with {@link eu.tillor.sdk.Filter}.
+         */
+        public eu.tillor.sdk.Filter ghostedAt;
+        /**
+         * Accepts: {from, to} | null.
+         * Build it with {@link eu.tillor.sdk.Filter}.
+         */
+        public eu.tillor.sdk.Filter createdAt;
+        /**
+         * Accepts: {from, to} | null.
+         * Build it with {@link eu.tillor.sdk.Filter}.
+         */
+        public eu.tillor.sdk.Filter updatedAt;
+        /**
+         * Accepts: string | string[] | {in, contains, startsWith, endsWith, mode}.
+         * Build it with {@link eu.tillor.sdk.Filter}.
+         */
+        public eu.tillor.sdk.Filter plate;
+        /**
+         * Accepts: boolean.
+         */
+        public Boolean hasLastAccessPoint;
+        /**
+         * Accepts: boolean.
+         */
+        public Boolean hasNoLastAccessPoint;
+        /**
+         * Accepts: boolean.
+         */
+        public Boolean hasAccessMethod;
+        /**
+         * Accepts: boolean.
+         */
+        public Boolean hasNoAccessMethod;
+        /**
+         * Accepts: boolean.
+         */
+        public Boolean hasCustomer;
+        /**
+         * Accepts: boolean.
+         */
+        public Boolean hasNoCustomer;
+        /**
+         * Accepts: string.
+         */
+        public String search;
+
+        /** Values the API accepts for {@code sortBy}. */
+        public enum SortBy implements com.microsoft.kiota.serialization.ValuedEnum {
+            Id("id"),
+            Plate("plate"),
+            Status("status"),
+            EnteredAt("enteredAt"),
+            LastSeenAt("lastSeenAt"),
+            LeftAt("leftAt"),
+            GhostedAt("ghostedAt"),
+            LastAccessPointId("lastAccessPointId"),
+            AccessMethodId("accessMethodId"),
+            CustomerId("customerId"),
+            CreatedAt("createdAt"),
+            UpdatedAt("updatedAt");
+
+            private final String value;
+
+            SortBy(String value) {
+                this.value = value;
+            }
+
+            @Override
+            public String getValue() {
+                return value;
+            }
+        }
+
+        /** Values the API accepts for {@code sortDir}. */
+        public enum SortDir implements com.microsoft.kiota.serialization.ValuedEnum {
+            Asc("asc"),
+            Desc("desc");
+
+            private final String value;
+
+            SortDir(String value) {
+                this.value = value;
+            }
+
+            @Override
+            public String getValue() {
+                return value;
+            }
+        }
+
+        /** Values the API accepts for {@code include}. */
+        public enum Include implements com.microsoft.kiota.serialization.ValuedEnum {
+            LastAccessPoint("lastAccessPoint"),
+            AccessMethod("accessMethod"),
+            Customer("customer");
+
+            private final String value;
+
+            Include(String value) {
+                this.value = value;
+            }
+
+            @Override
+            public String getValue() {
+                return value;
+            }
+        }
+
+        /** Values the API accepts for {@code status}. */
+        public enum Status implements com.microsoft.kiota.serialization.ValuedEnum {
+            INSIDE("INSIDE"),
+            GHOST("GHOST"),
+            LEFT("LEFT");
+
+            private final String value;
+
+            Status(String value) {
+                this.value = value;
+            }
+
+            @Override
+            public String getValue() {
+                return value;
+            }
+        }
+
+        @Override
+        public java.util.LinkedHashMap<String, Object> toQueryMap() {
+            java.util.LinkedHashMap<String, Object> query = new java.util.LinkedHashMap<>();
+            query.put("page", page);
+            query.put("limit", limit);
+            query.put("sortBy", sortBy);
+            query.put("sortDir", sortDir);
+            query.put("include", include);
+            query.put("lastAccessPointId", lastAccessPointId);
+            query.put("accessMethodId", accessMethodId);
+            query.put("customerId", customerId);
+            query.put("status", status);
+            query.put("enteredAt", enteredAt);
+            query.put("lastSeenAt", lastSeenAt);
+            query.put("leftAt", leftAt);
+            query.put("ghostedAt", ghostedAt);
+            query.put("createdAt", createdAt);
+            query.put("updatedAt", updatedAt);
+            query.put("plate", plate);
+            query.put("hasLastAccessPoint", hasLastAccessPoint);
+            query.put("hasNoLastAccessPoint", hasNoLastAccessPoint);
+            query.put("hasAccessMethod", hasAccessMethod);
+            query.put("hasNoAccessMethod", hasNoAccessMethod);
+            query.put("hasCustomer", hasCustomer);
+            query.put("hasNoCustomer", hasNoCustomer);
+            query.put("search", search);
+            return query;
+        }
     }
 
     /**
@@ -28,7 +238,16 @@ public final class VehiclePresencesResource {
      *
      * Lists per-plate vehicle presence derived from LPR reads at barriers (inside, ghost, or left), with filtering, sorting, and pagination
      */
-    public eu.tillor.sdk.Page<eu.tillor.sdk.generated.orgs.item.vehiclepresences.VehiclePresencesGetResponseItems> page(Consumer<eu.tillor.sdk.generated.orgs.item.vehiclepresences.VehiclePresencesRequestBuilder.GetQueryParameters> options) {
+    public eu.tillor.sdk.Page<eu.tillor.sdk.generated.orgs.item.vehiclepresences.VehiclePresencesGetResponseItems> page(Consumer<ListQuery> options, RequestOptions request) {
+        return ctx.page(Ops.O560, new String[] {}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.vehiclepresences.VehiclePresencesRequestBuilder(p, a), (b, c) -> b.get(rc -> c.accept(rc)), r -> r.getItems(), r -> r.getMeta(), ClientContext.query(new ListQuery(), options), request);
+    }
+
+    /**
+     * List Vehicle Presences
+     *
+     * Lists per-plate vehicle presence derived from LPR reads at barriers (inside, ghost, or left), with filtering, sorting, and pagination
+     */
+    public eu.tillor.sdk.Page<eu.tillor.sdk.generated.orgs.item.vehiclepresences.VehiclePresencesGetResponseItems> page(Consumer<ListQuery> options) {
         return page(options, null);
     }
 
@@ -46,8 +265,8 @@ public final class VehiclePresencesResource {
      *
      * Lists per-plate vehicle presence derived from LPR reads at barriers (inside, ghost, or left), with filtering, sorting, and pagination
      */
-    public eu.tillor.sdk.PageIterable<eu.tillor.sdk.generated.orgs.item.vehiclepresences.VehiclePresencesGetResponseItems> iterate(Consumer<eu.tillor.sdk.generated.orgs.item.vehiclepresences.VehiclePresencesRequestBuilder.GetQueryParameters> options, RequestOptions request) {
-        return ctx.iterate(Ops.O560, new String[] {}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.vehiclepresences.VehiclePresencesRequestBuilder(p, a), (b, c, page) -> b.get(rc -> { c.accept(rc); if (options != null) options.accept(rc.queryParameters); if (page != null) rc.queryParameters.page = page; }), r -> r.getItems(), r -> r.getMeta(), request);
+    public eu.tillor.sdk.PageIterable<eu.tillor.sdk.generated.orgs.item.vehiclepresences.VehiclePresencesGetResponseItems> iterate(Consumer<ListQuery> options, RequestOptions request) {
+        return ctx.iterate(Ops.O560, new String[] {}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.vehiclepresences.VehiclePresencesRequestBuilder(p, a), (b, c) -> b.get(rc -> c.accept(rc)), r -> r.getItems(), r -> r.getMeta(), ClientContext.query(new ListQuery(), options), request);
     }
 
     /**
@@ -55,7 +274,7 @@ public final class VehiclePresencesResource {
      *
      * Lists per-plate vehicle presence derived from LPR reads at barriers (inside, ghost, or left), with filtering, sorting, and pagination
      */
-    public eu.tillor.sdk.PageIterable<eu.tillor.sdk.generated.orgs.item.vehiclepresences.VehiclePresencesGetResponseItems> iterate(Consumer<eu.tillor.sdk.generated.orgs.item.vehiclepresences.VehiclePresencesRequestBuilder.GetQueryParameters> options) {
+    public eu.tillor.sdk.PageIterable<eu.tillor.sdk.generated.orgs.item.vehiclepresences.VehiclePresencesGetResponseItems> iterate(Consumer<ListQuery> options) {
         return iterate(options, null);
     }
 
@@ -68,13 +287,24 @@ public final class VehiclePresencesResource {
         return iterate(null, null);
     }
 
-    /**
-     * Get Vehicle Presence Trends
-     *
-     * Returns park occupancy trends derived from LPR reads at barriers: an entries/exits/occupancy series bucketed per hour or day in the organization timezone, an hour-of-day profile for spotting popular hours, and range totals
-     */
-    public eu.tillor.sdk.generated.orgs.item.vehiclepresences.trends.TrendsGetResponse getTrends(Consumer<eu.tillor.sdk.generated.orgs.item.vehiclepresences.trends.TrendsRequestBuilder.GetQueryParameters> options, RequestOptions request) {
-        return ctx.send(Ops.O561, new String[] {}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.vehiclepresences.trends.TrendsRequestBuilder(p, a), (b, c, page) -> b.get(rc -> { c.accept(rc); if (options != null) options.accept(rc.queryParameters); }), request);
+    /** Query parameters of {@code vehiclePresences.getTrends}. Unset fields are not sent. */
+    public static final class GetTrendsQuery implements eu.tillor.sdk.internal.TillorQuery {
+        /**
+         * Accepts: date-time.
+         */
+        public java.time.OffsetDateTime start;
+        /**
+         * Accepts: date-time.
+         */
+        public java.time.OffsetDateTime end;
+
+        @Override
+        public java.util.LinkedHashMap<String, Object> toQueryMap() {
+            java.util.LinkedHashMap<String, Object> query = new java.util.LinkedHashMap<>();
+            query.put("start", start);
+            query.put("end", end);
+            return query;
+        }
     }
 
     /**
@@ -82,7 +312,16 @@ public final class VehiclePresencesResource {
      *
      * Returns park occupancy trends derived from LPR reads at barriers: an entries/exits/occupancy series bucketed per hour or day in the organization timezone, an hour-of-day profile for spotting popular hours, and range totals
      */
-    public eu.tillor.sdk.generated.orgs.item.vehiclepresences.trends.TrendsGetResponse getTrends(Consumer<eu.tillor.sdk.generated.orgs.item.vehiclepresences.trends.TrendsRequestBuilder.GetQueryParameters> options) {
+    public eu.tillor.sdk.generated.orgs.item.vehiclepresences.trends.TrendsGetResponse getTrends(Consumer<GetTrendsQuery> options, RequestOptions request) {
+        return ctx.send(Ops.O561, new String[] {}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.vehiclepresences.trends.TrendsRequestBuilder(p, a), (b, c) -> b.get(rc -> c.accept(rc)), ClientContext.query(new GetTrendsQuery(), options), request);
+    }
+
+    /**
+     * Get Vehicle Presence Trends
+     *
+     * Returns park occupancy trends derived from LPR reads at barriers: an entries/exits/occupancy series bucketed per hour or day in the organization timezone, an hour-of-day profile for spotting popular hours, and range totals
+     */
+    public eu.tillor.sdk.generated.orgs.item.vehiclepresences.trends.TrendsGetResponse getTrends(Consumer<GetTrendsQuery> options) {
         return getTrends(options, null);
     }
 

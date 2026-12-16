@@ -14,13 +14,134 @@ public final class ControllerStartsResource {
         this.ctx = ctx;
     }
 
-    /**
-     * List Controller Starts
-     *
-     * Lists the starts of machines and showers that charge per start, from QR payments and NFC tag taps, newest first. Without a status filter, checkouts nobody paid (UNPAID) are left out. `summary` counts started and failed starts and their revenue over the same period, controllers and sources. Starts of a deleted controller have `controller: null` and are left out when filtering on `controllerId` or `paymentPointId`.
-     */
-    public eu.tillor.sdk.Page<eu.tillor.sdk.generated.orgs.item.controllerstarts.ControllerStartsGetResponseItems> page(Consumer<eu.tillor.sdk.generated.orgs.item.controllerstarts.ControllerStartsRequestBuilder.GetQueryParameters> options, RequestOptions request) {
-        return ctx.page(Ops.O338, new String[] {}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.controllerstarts.ControllerStartsRequestBuilder(p, a), (b, c, page) -> b.get(rc -> { c.accept(rc); if (options != null) options.accept(rc.queryParameters); if (page != null) rc.queryParameters.page = page; }), r -> r.getItems(), r -> r.getMeta(), request);
+    /** Query parameters of {@code controllerStarts.list}. Unset fields are not sent. */
+    public static final class ListQuery implements eu.tillor.sdk.internal.TillorQuery {
+        /**
+         * Accepts: integer.
+         */
+        public Integer page;
+        /**
+         * Accepts: integer.
+         */
+        public Integer limit;
+        /**
+         * Accepts: "occurredAt".
+         * The values are in {@link SortBy}.
+         */
+        public SortBy sortBy;
+        /**
+         * Accepts: "asc" | "desc".
+         * The values are in {@link SortDir}.
+         */
+        public SortDir sortDir;
+        /**
+         * Accepts: {from, to} | null.
+         * Build it with {@link eu.tillor.sdk.Filter}.
+         */
+        public eu.tillor.sdk.Filter occurredAt;
+        /**
+         * Accepts: string | string[].
+         */
+        public java.util.List<String> controllerId;
+        /**
+         * Accepts: string | string[].
+         */
+        public java.util.List<String> paymentPointId;
+        /**
+         * Accepts: "STARTED" | "WAITING" | "FAILED" | "REFUSED" | "UNPAID" | ("STARTED" | "WAITING" | "FAILED" | "REFUSED" | "UNPAID")[] | {in, notIn}.
+         * Build it with {@link eu.tillor.sdk.Filter}; the values are in {@link Status}.
+         */
+        public eu.tillor.sdk.Filter status;
+        /**
+         * Accepts: "QR" | "NFC" | ("QR" | "NFC")[] | {in, notIn}.
+         * Build it with {@link eu.tillor.sdk.Filter}; the values are in {@link Source}.
+         */
+        public eu.tillor.sdk.Filter source;
+
+        /** Values the API accepts for {@code sortBy}. */
+        public enum SortBy implements com.microsoft.kiota.serialization.ValuedEnum {
+            OccurredAt("occurredAt");
+
+            private final String value;
+
+            SortBy(String value) {
+                this.value = value;
+            }
+
+            @Override
+            public String getValue() {
+                return value;
+            }
+        }
+
+        /** Values the API accepts for {@code sortDir}. */
+        public enum SortDir implements com.microsoft.kiota.serialization.ValuedEnum {
+            Asc("asc"),
+            Desc("desc");
+
+            private final String value;
+
+            SortDir(String value) {
+                this.value = value;
+            }
+
+            @Override
+            public String getValue() {
+                return value;
+            }
+        }
+
+        /** Values the API accepts for {@code status}. */
+        public enum Status implements com.microsoft.kiota.serialization.ValuedEnum {
+            STARTED("STARTED"),
+            WAITING("WAITING"),
+            FAILED("FAILED"),
+            REFUSED("REFUSED"),
+            UNPAID("UNPAID");
+
+            private final String value;
+
+            Status(String value) {
+                this.value = value;
+            }
+
+            @Override
+            public String getValue() {
+                return value;
+            }
+        }
+
+        /** Values the API accepts for {@code source}. */
+        public enum Source implements com.microsoft.kiota.serialization.ValuedEnum {
+            QR("QR"),
+            NFC("NFC");
+
+            private final String value;
+
+            Source(String value) {
+                this.value = value;
+            }
+
+            @Override
+            public String getValue() {
+                return value;
+            }
+        }
+
+        @Override
+        public java.util.LinkedHashMap<String, Object> toQueryMap() {
+            java.util.LinkedHashMap<String, Object> query = new java.util.LinkedHashMap<>();
+            query.put("page", page);
+            query.put("limit", limit);
+            query.put("sortBy", sortBy);
+            query.put("sortDir", sortDir);
+            query.put("occurredAt", occurredAt);
+            query.put("controllerId", controllerId);
+            query.put("paymentPointId", paymentPointId);
+            query.put("status", status);
+            query.put("source", source);
+            return query;
+        }
     }
 
     /**
@@ -28,7 +149,16 @@ public final class ControllerStartsResource {
      *
      * Lists the starts of machines and showers that charge per start, from QR payments and NFC tag taps, newest first. Without a status filter, checkouts nobody paid (UNPAID) are left out. `summary` counts started and failed starts and their revenue over the same period, controllers and sources. Starts of a deleted controller have `controller: null` and are left out when filtering on `controllerId` or `paymentPointId`.
      */
-    public eu.tillor.sdk.Page<eu.tillor.sdk.generated.orgs.item.controllerstarts.ControllerStartsGetResponseItems> page(Consumer<eu.tillor.sdk.generated.orgs.item.controllerstarts.ControllerStartsRequestBuilder.GetQueryParameters> options) {
+    public eu.tillor.sdk.Page<eu.tillor.sdk.generated.orgs.item.controllerstarts.ControllerStartsGetResponseItems> page(Consumer<ListQuery> options, RequestOptions request) {
+        return ctx.page(Ops.O338, new String[] {}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.controllerstarts.ControllerStartsRequestBuilder(p, a), (b, c) -> b.get(rc -> c.accept(rc)), r -> r.getItems(), r -> r.getMeta(), ClientContext.query(new ListQuery(), options), request);
+    }
+
+    /**
+     * List Controller Starts
+     *
+     * Lists the starts of machines and showers that charge per start, from QR payments and NFC tag taps, newest first. Without a status filter, checkouts nobody paid (UNPAID) are left out. `summary` counts started and failed starts and their revenue over the same period, controllers and sources. Starts of a deleted controller have `controller: null` and are left out when filtering on `controllerId` or `paymentPointId`.
+     */
+    public eu.tillor.sdk.Page<eu.tillor.sdk.generated.orgs.item.controllerstarts.ControllerStartsGetResponseItems> page(Consumer<ListQuery> options) {
         return page(options, null);
     }
 
@@ -46,8 +176,8 @@ public final class ControllerStartsResource {
      *
      * Lists the starts of machines and showers that charge per start, from QR payments and NFC tag taps, newest first. Without a status filter, checkouts nobody paid (UNPAID) are left out. `summary` counts started and failed starts and their revenue over the same period, controllers and sources. Starts of a deleted controller have `controller: null` and are left out when filtering on `controllerId` or `paymentPointId`.
      */
-    public eu.tillor.sdk.PageIterable<eu.tillor.sdk.generated.orgs.item.controllerstarts.ControllerStartsGetResponseItems> iterate(Consumer<eu.tillor.sdk.generated.orgs.item.controllerstarts.ControllerStartsRequestBuilder.GetQueryParameters> options, RequestOptions request) {
-        return ctx.iterate(Ops.O338, new String[] {}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.controllerstarts.ControllerStartsRequestBuilder(p, a), (b, c, page) -> b.get(rc -> { c.accept(rc); if (options != null) options.accept(rc.queryParameters); if (page != null) rc.queryParameters.page = page; }), r -> r.getItems(), r -> r.getMeta(), request);
+    public eu.tillor.sdk.PageIterable<eu.tillor.sdk.generated.orgs.item.controllerstarts.ControllerStartsGetResponseItems> iterate(Consumer<ListQuery> options, RequestOptions request) {
+        return ctx.iterate(Ops.O338, new String[] {}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.controllerstarts.ControllerStartsRequestBuilder(p, a), (b, c) -> b.get(rc -> c.accept(rc)), r -> r.getItems(), r -> r.getMeta(), ClientContext.query(new ListQuery(), options), request);
     }
 
     /**
@@ -55,7 +185,7 @@ public final class ControllerStartsResource {
      *
      * Lists the starts of machines and showers that charge per start, from QR payments and NFC tag taps, newest first. Without a status filter, checkouts nobody paid (UNPAID) are left out. `summary` counts started and failed starts and their revenue over the same period, controllers and sources. Starts of a deleted controller have `controller: null` and are left out when filtering on `controllerId` or `paymentPointId`.
      */
-    public eu.tillor.sdk.PageIterable<eu.tillor.sdk.generated.orgs.item.controllerstarts.ControllerStartsGetResponseItems> iterate(Consumer<eu.tillor.sdk.generated.orgs.item.controllerstarts.ControllerStartsRequestBuilder.GetQueryParameters> options) {
+    public eu.tillor.sdk.PageIterable<eu.tillor.sdk.generated.orgs.item.controllerstarts.ControllerStartsGetResponseItems> iterate(Consumer<ListQuery> options) {
         return iterate(options, null);
     }
 

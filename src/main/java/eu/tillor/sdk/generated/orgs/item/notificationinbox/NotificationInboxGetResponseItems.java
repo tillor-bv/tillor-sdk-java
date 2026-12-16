@@ -72,7 +72,7 @@ public class NotificationInboxGetResponseItems implements AdditionalDataHolder, 
      */
     @jakarta.annotation.Nonnull
     public Map<String, Object> getAdditionalData() {
-        return this.additionalData;
+        return eu.tillor.sdk.internal.Json.nativeValues(this.additionalData);
     }
     /**
      * Gets the body property value. The body property
@@ -179,7 +179,7 @@ public class NotificationInboxGetResponseItems implements AdditionalDataHolder, 
         writer.writeStringValue("title", this.getTitle());
         writer.writeBooleanValue("urgent", this.getUrgent());
         writer.writeStringValue("url", this.getUrl());
-        writer.writeAdditionalData(this.getAdditionalData());
+        writer.writeAdditionalData(eu.tillor.sdk.internal.Json.nodeValues(this.getAdditionalData()));
     }
     /**
      * Sets the AdditionalData property value. Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.

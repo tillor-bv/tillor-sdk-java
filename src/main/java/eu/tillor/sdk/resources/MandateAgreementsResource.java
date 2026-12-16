@@ -14,13 +14,424 @@ public final class MandateAgreementsResource {
         this.ctx = ctx;
     }
 
-    /**
-     * List Mandate Agreements
-     *
-     * Lists mandate agreements with pagination, filtering (e.g. `customerId`, `status`) and sorting.
-     */
-    public eu.tillor.sdk.Page<eu.tillor.sdk.generated.models.MandateAgreementWithCustomerAndMandateAndSignedDocument> page(Consumer<eu.tillor.sdk.generated.orgs.item.mandateagreements.MandateAgreementsRequestBuilder.GetQueryParameters> options, RequestOptions request) {
-        return ctx.page(Ops.O463, new String[] {}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.mandateagreements.MandateAgreementsRequestBuilder(p, a), (b, c, page) -> b.get(rc -> { c.accept(rc); if (options != null) options.accept(rc.queryParameters); if (page != null) rc.queryParameters.page = page; }), r -> r.getItems(), r -> r.getMeta(), request);
+    /** Query parameters of {@code mandateAgreements.list}. Unset fields are not sent. */
+    public static final class ListQuery implements eu.tillor.sdk.internal.TillorQuery {
+        /**
+         * Accepts: integer.
+         */
+        public Integer page;
+        /**
+         * Accepts: integer.
+         */
+        public Integer limit;
+        /**
+         * Accepts: "id" | "reference" | "status" | "locale" | "templateVersion" | "customerId" | "debtorName" | "debtorEmail" | "creditorSnapshot" | "viewTokenHash" | "expiresAt" | "signedAt" | "signerIp" | "signerUserAgent" | "verificationCodeHash" | "codeSentAt" | "verificationTarget" | "signatureMethod" | "documentSha256" | "signedDocumentId" | "mandateId" | "selectedMethod" | "setupPaymentId" | "useForUtilityBills" | "failureReason" | "halfwayReminderSentAt" | "twoDayReminderSentAt" | "expiryDayReminderSentAt" | "createdById" | "signedOnDeviceById" | "createdAt" | "updatedAt".
+         * The values are in {@link SortBy}.
+         */
+        public SortBy sortBy;
+        /**
+         * Accepts: "asc" | "desc".
+         * The values are in {@link SortDir}.
+         */
+        public SortDir sortDir;
+        /**
+         * Accepts: ("customer" | "signedDocument" | "mandate")[].
+         * The values are in {@link Include}.
+         */
+        public java.util.List<Include> include;
+        /**
+         * Accepts: string | string[] | null.
+         * Build it with {@link eu.tillor.sdk.Filter}.
+         */
+        public eu.tillor.sdk.Filter signedDocumentId;
+        /**
+         * Accepts: string | string[] | null.
+         * Build it with {@link eu.tillor.sdk.Filter}.
+         */
+        public eu.tillor.sdk.Filter mandateId;
+        /**
+         * Accepts: string | string[] | null.
+         * Build it with {@link eu.tillor.sdk.Filter}.
+         */
+        public eu.tillor.sdk.Filter setupPaymentId;
+        /**
+         * Accepts: string | string[] | null.
+         * Build it with {@link eu.tillor.sdk.Filter}.
+         */
+        public eu.tillor.sdk.Filter createdById;
+        /**
+         * Accepts: string | string[] | null.
+         * Build it with {@link eu.tillor.sdk.Filter}.
+         */
+        public eu.tillor.sdk.Filter signedOnDeviceById;
+        /**
+         * Accepts: "SENT" | "SIGNED" | "ACTIVE" | "FAILED" | "EXPIRED" | "CANCELED" | "REVOKED" | ("SENT" | "SIGNED" | "ACTIVE" | "FAILED" | "EXPIRED" | "CANCELED" | "REVOKED")[] | {in, notIn}.
+         * Build it with {@link eu.tillor.sdk.Filter}; the values are in {@link Status}.
+         */
+        public eu.tillor.sdk.Filter status;
+        /**
+         * Accepts: "UNKNOWN" | "ACH" | "APPLE_PAY" | "BACS" | "BANCONTACT" | "BANK_TRANSFER" | "PONTO_BANK_TRANSFER" | "ENABLE_BANKING_BANK_TRANSFER" | "INTERNAL_TRANSFER" | "CASH" | "CREDITCARD" | "EPS" | "GIFT_CARD" | "GIROPAY" | "GOOGLE_PAY" | "IDEAL" | "KLARNA" | "MASTERCARD" | "MEASTRO" | "PAYPAL" | "POINT_OF_SALE" | "SEPA" | "SOFORT" | "SWIFT" | "VISA" | "VPAY" | "VOUCHER" | "PAY_BY_BANK" | "AMERICAN_EXPRESS" | "CARTA_SI" | "CARTE_BLEUE" | "DANKORT" | "DINERS_CLUB" | "DISCOVER" | "JCB" | "LASER" | "UNIONPAY" | "ALMA" | "BANCOMATPAY" | "BILLIE" | "BILLINK" | "BLIK" | "RIVERTY" | "SATISPAY" | "SWISH" | "TRUSTLY" | "TWINT" | "MBWAY" | "MULTIBANCO" | "PAYCONIQ" | "BIZUM" | "KLARNA_SLICE_IT" | "MOBILEPAY" | "VIPPS" | "WERO" | "PAYSAFECARD" | "PRZELEWY24" | "CARTES_BANCAIRES" | "OTHERS" | ("UNKNOWN" | "ACH" | "APPLE_PAY" | "BACS" | "BANCONTACT" | "BANK_TRANSFER" | "PONTO_BANK_TRANSFER" | "ENABLE_BANKING_BANK_TRANSFER" | "INTERNAL_TRANSFER" | "CASH" | "CREDITCARD" | "EPS" | "GIFT_CARD" | "GIROPAY" | "GOOGLE_PAY" | "IDEAL" | "KLARNA" | "MASTERCARD" | "MEASTRO" | "PAYPAL" | "POINT_OF_SALE" | "SEPA" | "SOFORT" | "SWIFT" | "VISA" | "VPAY" | "VOUCHER" | "PAY_BY_BANK" | "AMERICAN_EXPRESS" | "CARTA_SI" | "CARTE_BLEUE" | "DANKORT" | "DINERS_CLUB" | "DISCOVER" | "JCB" | "LASER" | "UNIONPAY" | "ALMA" | "BANCOMATPAY" | "BILLIE" | "BILLINK" | "BLIK" | "RIVERTY" | "SATISPAY" | "SWISH" | "TRUSTLY" | "TWINT" | "MBWAY" | "MULTIBANCO" | "PAYCONIQ" | "BIZUM" | "KLARNA_SLICE_IT" | "MOBILEPAY" | "VIPPS" | "WERO" | "PAYSAFECARD" | "PRZELEWY24" | "CARTES_BANCAIRES" | "OTHERS")[] | {in, notIn}.
+         * Build it with {@link eu.tillor.sdk.Filter}; the values are in {@link SelectedMethod}.
+         */
+        public eu.tillor.sdk.Filter selectedMethod;
+        /**
+         * Accepts: boolean.
+         */
+        public Boolean useForUtilityBills;
+        /**
+         * Accepts: {from, to} | null.
+         * Build it with {@link eu.tillor.sdk.Filter}.
+         */
+        public eu.tillor.sdk.Filter expiresAt;
+        /**
+         * Accepts: {from, to} | null.
+         * Build it with {@link eu.tillor.sdk.Filter}.
+         */
+        public eu.tillor.sdk.Filter signedAt;
+        /**
+         * Accepts: {from, to} | null.
+         * Build it with {@link eu.tillor.sdk.Filter}.
+         */
+        public eu.tillor.sdk.Filter codeSentAt;
+        /**
+         * Accepts: {from, to} | null.
+         * Build it with {@link eu.tillor.sdk.Filter}.
+         */
+        public eu.tillor.sdk.Filter halfwayReminderSentAt;
+        /**
+         * Accepts: {from, to} | null.
+         * Build it with {@link eu.tillor.sdk.Filter}.
+         */
+        public eu.tillor.sdk.Filter twoDayReminderSentAt;
+        /**
+         * Accepts: {from, to} | null.
+         * Build it with {@link eu.tillor.sdk.Filter}.
+         */
+        public eu.tillor.sdk.Filter expiryDayReminderSentAt;
+        /**
+         * Accepts: {from, to} | null.
+         * Build it with {@link eu.tillor.sdk.Filter}.
+         */
+        public eu.tillor.sdk.Filter createdAt;
+        /**
+         * Accepts: {from, to} | null.
+         * Build it with {@link eu.tillor.sdk.Filter}.
+         */
+        public eu.tillor.sdk.Filter updatedAt;
+        /**
+         * Accepts: string | string[] | {in, contains, startsWith, endsWith, mode}.
+         * Build it with {@link eu.tillor.sdk.Filter}.
+         */
+        public eu.tillor.sdk.Filter reference;
+        /**
+         * Accepts: string | string[] | {in, contains, startsWith, endsWith, mode}.
+         * Build it with {@link eu.tillor.sdk.Filter}.
+         */
+        public eu.tillor.sdk.Filter locale;
+        /**
+         * Accepts: string | string[] | {in, contains, startsWith, endsWith, mode}.
+         * Build it with {@link eu.tillor.sdk.Filter}.
+         */
+        public eu.tillor.sdk.Filter templateVersion;
+        /**
+         * Accepts: string | string[] | {in, contains, startsWith, endsWith, mode}.
+         * Build it with {@link eu.tillor.sdk.Filter}.
+         */
+        public eu.tillor.sdk.Filter customerId;
+        /**
+         * Accepts: string | string[] | {in, contains, startsWith, endsWith, mode}.
+         * Build it with {@link eu.tillor.sdk.Filter}.
+         */
+        public eu.tillor.sdk.Filter debtorName;
+        /**
+         * Accepts: string | string[] | {in, contains, startsWith, endsWith, mode}.
+         * Build it with {@link eu.tillor.sdk.Filter}.
+         */
+        public eu.tillor.sdk.Filter debtorEmail;
+        /**
+         * Accepts: string | string[] | {in, contains, startsWith, endsWith, mode}.
+         * Build it with {@link eu.tillor.sdk.Filter}.
+         */
+        public eu.tillor.sdk.Filter viewTokenHash;
+        /**
+         * Accepts: string | string[] | {in, contains, startsWith, endsWith, mode}.
+         * Build it with {@link eu.tillor.sdk.Filter}.
+         */
+        public eu.tillor.sdk.Filter signerIp;
+        /**
+         * Accepts: string | string[] | {in, contains, startsWith, endsWith, mode}.
+         * Build it with {@link eu.tillor.sdk.Filter}.
+         */
+        public eu.tillor.sdk.Filter signerUserAgent;
+        /**
+         * Accepts: string | string[] | {in, contains, startsWith, endsWith, mode}.
+         * Build it with {@link eu.tillor.sdk.Filter}.
+         */
+        public eu.tillor.sdk.Filter verificationCodeHash;
+        /**
+         * Accepts: string | string[] | {in, contains, startsWith, endsWith, mode}.
+         * Build it with {@link eu.tillor.sdk.Filter}.
+         */
+        public eu.tillor.sdk.Filter verificationTarget;
+        /**
+         * Accepts: string | string[] | {in, contains, startsWith, endsWith, mode}.
+         * Build it with {@link eu.tillor.sdk.Filter}.
+         */
+        public eu.tillor.sdk.Filter signatureMethod;
+        /**
+         * Accepts: string | string[] | {in, contains, startsWith, endsWith, mode}.
+         * Build it with {@link eu.tillor.sdk.Filter}.
+         */
+        public eu.tillor.sdk.Filter documentSha256;
+        /**
+         * Accepts: string | string[] | {in, contains, startsWith, endsWith, mode}.
+         * Build it with {@link eu.tillor.sdk.Filter}.
+         */
+        public eu.tillor.sdk.Filter failureReason;
+        /**
+         * Accepts: {key: value}.
+         */
+        public java.util.Map<String, Object> creditorSnapshot;
+        /**
+         * Accepts: boolean.
+         */
+        public Boolean hasSignedDocument;
+        /**
+         * Accepts: boolean.
+         */
+        public Boolean hasNoSignedDocument;
+        /**
+         * Accepts: boolean.
+         */
+        public Boolean hasMandate;
+        /**
+         * Accepts: boolean.
+         */
+        public Boolean hasNoMandate;
+
+        /** Values the API accepts for {@code sortBy}. */
+        public enum SortBy implements com.microsoft.kiota.serialization.ValuedEnum {
+            Id("id"),
+            Reference("reference"),
+            Status("status"),
+            Locale("locale"),
+            TemplateVersion("templateVersion"),
+            CustomerId("customerId"),
+            DebtorName("debtorName"),
+            DebtorEmail("debtorEmail"),
+            CreditorSnapshot("creditorSnapshot"),
+            ViewTokenHash("viewTokenHash"),
+            ExpiresAt("expiresAt"),
+            SignedAt("signedAt"),
+            SignerIp("signerIp"),
+            SignerUserAgent("signerUserAgent"),
+            VerificationCodeHash("verificationCodeHash"),
+            CodeSentAt("codeSentAt"),
+            VerificationTarget("verificationTarget"),
+            SignatureMethod("signatureMethod"),
+            DocumentSha256("documentSha256"),
+            SignedDocumentId("signedDocumentId"),
+            MandateId("mandateId"),
+            SelectedMethod("selectedMethod"),
+            SetupPaymentId("setupPaymentId"),
+            UseForUtilityBills("useForUtilityBills"),
+            FailureReason("failureReason"),
+            HalfwayReminderSentAt("halfwayReminderSentAt"),
+            TwoDayReminderSentAt("twoDayReminderSentAt"),
+            ExpiryDayReminderSentAt("expiryDayReminderSentAt"),
+            CreatedById("createdById"),
+            SignedOnDeviceById("signedOnDeviceById"),
+            CreatedAt("createdAt"),
+            UpdatedAt("updatedAt");
+
+            private final String value;
+
+            SortBy(String value) {
+                this.value = value;
+            }
+
+            @Override
+            public String getValue() {
+                return value;
+            }
+        }
+
+        /** Values the API accepts for {@code sortDir}. */
+        public enum SortDir implements com.microsoft.kiota.serialization.ValuedEnum {
+            Asc("asc"),
+            Desc("desc");
+
+            private final String value;
+
+            SortDir(String value) {
+                this.value = value;
+            }
+
+            @Override
+            public String getValue() {
+                return value;
+            }
+        }
+
+        /** Values the API accepts for {@code include}. */
+        public enum Include implements com.microsoft.kiota.serialization.ValuedEnum {
+            Customer("customer"),
+            SignedDocument("signedDocument"),
+            Mandate("mandate");
+
+            private final String value;
+
+            Include(String value) {
+                this.value = value;
+            }
+
+            @Override
+            public String getValue() {
+                return value;
+            }
+        }
+
+        /** Values the API accepts for {@code status}. */
+        public enum Status implements com.microsoft.kiota.serialization.ValuedEnum {
+            SENT("SENT"),
+            SIGNED("SIGNED"),
+            ACTIVE("ACTIVE"),
+            FAILED("FAILED"),
+            EXPIRED("EXPIRED"),
+            CANCELED("CANCELED"),
+            REVOKED("REVOKED");
+
+            private final String value;
+
+            Status(String value) {
+                this.value = value;
+            }
+
+            @Override
+            public String getValue() {
+                return value;
+            }
+        }
+
+        /** Values the API accepts for {@code selectedMethod}. */
+        public enum SelectedMethod implements com.microsoft.kiota.serialization.ValuedEnum {
+            UNKNOWN("UNKNOWN"),
+            ACH("ACH"),
+            APPLE_PAY("APPLE_PAY"),
+            BACS("BACS"),
+            BANCONTACT("BANCONTACT"),
+            BANK_TRANSFER("BANK_TRANSFER"),
+            PONTO_BANK_TRANSFER("PONTO_BANK_TRANSFER"),
+            ENABLE_BANKING_BANK_TRANSFER("ENABLE_BANKING_BANK_TRANSFER"),
+            INTERNAL_TRANSFER("INTERNAL_TRANSFER"),
+            CASH("CASH"),
+            CREDITCARD("CREDITCARD"),
+            EPS("EPS"),
+            GIFT_CARD("GIFT_CARD"),
+            GIROPAY("GIROPAY"),
+            GOOGLE_PAY("GOOGLE_PAY"),
+            IDEAL("IDEAL"),
+            KLARNA("KLARNA"),
+            MASTERCARD("MASTERCARD"),
+            MEASTRO("MEASTRO"),
+            PAYPAL("PAYPAL"),
+            POINT_OF_SALE("POINT_OF_SALE"),
+            SEPA("SEPA"),
+            SOFORT("SOFORT"),
+            SWIFT("SWIFT"),
+            VISA("VISA"),
+            VPAY("VPAY"),
+            VOUCHER("VOUCHER"),
+            PAY_BY_BANK("PAY_BY_BANK"),
+            AMERICAN_EXPRESS("AMERICAN_EXPRESS"),
+            CARTA_SI("CARTA_SI"),
+            CARTE_BLEUE("CARTE_BLEUE"),
+            DANKORT("DANKORT"),
+            DINERS_CLUB("DINERS_CLUB"),
+            DISCOVER("DISCOVER"),
+            JCB("JCB"),
+            LASER("LASER"),
+            UNIONPAY("UNIONPAY"),
+            ALMA("ALMA"),
+            BANCOMATPAY("BANCOMATPAY"),
+            BILLIE("BILLIE"),
+            BILLINK("BILLINK"),
+            BLIK("BLIK"),
+            RIVERTY("RIVERTY"),
+            SATISPAY("SATISPAY"),
+            SWISH("SWISH"),
+            TRUSTLY("TRUSTLY"),
+            TWINT("TWINT"),
+            MBWAY("MBWAY"),
+            MULTIBANCO("MULTIBANCO"),
+            PAYCONIQ("PAYCONIQ"),
+            BIZUM("BIZUM"),
+            KLARNA_SLICE_IT("KLARNA_SLICE_IT"),
+            MOBILEPAY("MOBILEPAY"),
+            VIPPS("VIPPS"),
+            WERO("WERO"),
+            PAYSAFECARD("PAYSAFECARD"),
+            PRZELEWY24("PRZELEWY24"),
+            CARTES_BANCAIRES("CARTES_BANCAIRES"),
+            OTHERS("OTHERS");
+
+            private final String value;
+
+            SelectedMethod(String value) {
+                this.value = value;
+            }
+
+            @Override
+            public String getValue() {
+                return value;
+            }
+        }
+
+        @Override
+        public java.util.LinkedHashMap<String, Object> toQueryMap() {
+            java.util.LinkedHashMap<String, Object> query = new java.util.LinkedHashMap<>();
+            query.put("page", page);
+            query.put("limit", limit);
+            query.put("sortBy", sortBy);
+            query.put("sortDir", sortDir);
+            query.put("include", include);
+            query.put("signedDocumentId", signedDocumentId);
+            query.put("mandateId", mandateId);
+            query.put("setupPaymentId", setupPaymentId);
+            query.put("createdById", createdById);
+            query.put("signedOnDeviceById", signedOnDeviceById);
+            query.put("status", status);
+            query.put("selectedMethod", selectedMethod);
+            query.put("useForUtilityBills", useForUtilityBills);
+            query.put("expiresAt", expiresAt);
+            query.put("signedAt", signedAt);
+            query.put("codeSentAt", codeSentAt);
+            query.put("halfwayReminderSentAt", halfwayReminderSentAt);
+            query.put("twoDayReminderSentAt", twoDayReminderSentAt);
+            query.put("expiryDayReminderSentAt", expiryDayReminderSentAt);
+            query.put("createdAt", createdAt);
+            query.put("updatedAt", updatedAt);
+            query.put("reference", reference);
+            query.put("locale", locale);
+            query.put("templateVersion", templateVersion);
+            query.put("customerId", customerId);
+            query.put("debtorName", debtorName);
+            query.put("debtorEmail", debtorEmail);
+            query.put("viewTokenHash", viewTokenHash);
+            query.put("signerIp", signerIp);
+            query.put("signerUserAgent", signerUserAgent);
+            query.put("verificationCodeHash", verificationCodeHash);
+            query.put("verificationTarget", verificationTarget);
+            query.put("signatureMethod", signatureMethod);
+            query.put("documentSha256", documentSha256);
+            query.put("failureReason", failureReason);
+            query.put("creditorSnapshot", creditorSnapshot);
+            query.put("hasSignedDocument", hasSignedDocument);
+            query.put("hasNoSignedDocument", hasNoSignedDocument);
+            query.put("hasMandate", hasMandate);
+            query.put("hasNoMandate", hasNoMandate);
+            return query;
+        }
     }
 
     /**
@@ -28,7 +439,16 @@ public final class MandateAgreementsResource {
      *
      * Lists mandate agreements with pagination, filtering (e.g. `customerId`, `status`) and sorting.
      */
-    public eu.tillor.sdk.Page<eu.tillor.sdk.generated.models.MandateAgreementWithCustomerAndMandateAndSignedDocument> page(Consumer<eu.tillor.sdk.generated.orgs.item.mandateagreements.MandateAgreementsRequestBuilder.GetQueryParameters> options) {
+    public eu.tillor.sdk.Page<eu.tillor.sdk.generated.models.MandateAgreementWithCustomerAndMandateAndSignedDocument> page(Consumer<ListQuery> options, RequestOptions request) {
+        return ctx.page(Ops.O463, new String[] {}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.mandateagreements.MandateAgreementsRequestBuilder(p, a), (b, c) -> b.get(rc -> c.accept(rc)), r -> r.getItems(), r -> r.getMeta(), ClientContext.query(new ListQuery(), options), request);
+    }
+
+    /**
+     * List Mandate Agreements
+     *
+     * Lists mandate agreements with pagination, filtering (e.g. `customerId`, `status`) and sorting.
+     */
+    public eu.tillor.sdk.Page<eu.tillor.sdk.generated.models.MandateAgreementWithCustomerAndMandateAndSignedDocument> page(Consumer<ListQuery> options) {
         return page(options, null);
     }
 
@@ -46,8 +466,8 @@ public final class MandateAgreementsResource {
      *
      * Lists mandate agreements with pagination, filtering (e.g. `customerId`, `status`) and sorting.
      */
-    public eu.tillor.sdk.PageIterable<eu.tillor.sdk.generated.models.MandateAgreementWithCustomerAndMandateAndSignedDocument> iterate(Consumer<eu.tillor.sdk.generated.orgs.item.mandateagreements.MandateAgreementsRequestBuilder.GetQueryParameters> options, RequestOptions request) {
-        return ctx.iterate(Ops.O463, new String[] {}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.mandateagreements.MandateAgreementsRequestBuilder(p, a), (b, c, page) -> b.get(rc -> { c.accept(rc); if (options != null) options.accept(rc.queryParameters); if (page != null) rc.queryParameters.page = page; }), r -> r.getItems(), r -> r.getMeta(), request);
+    public eu.tillor.sdk.PageIterable<eu.tillor.sdk.generated.models.MandateAgreementWithCustomerAndMandateAndSignedDocument> iterate(Consumer<ListQuery> options, RequestOptions request) {
+        return ctx.iterate(Ops.O463, new String[] {}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.mandateagreements.MandateAgreementsRequestBuilder(p, a), (b, c) -> b.get(rc -> c.accept(rc)), r -> r.getItems(), r -> r.getMeta(), ClientContext.query(new ListQuery(), options), request);
     }
 
     /**
@@ -55,7 +475,7 @@ public final class MandateAgreementsResource {
      *
      * Lists mandate agreements with pagination, filtering (e.g. `customerId`, `status`) and sorting.
      */
-    public eu.tillor.sdk.PageIterable<eu.tillor.sdk.generated.models.MandateAgreementWithCustomerAndMandateAndSignedDocument> iterate(Consumer<eu.tillor.sdk.generated.orgs.item.mandateagreements.MandateAgreementsRequestBuilder.GetQueryParameters> options) {
+    public eu.tillor.sdk.PageIterable<eu.tillor.sdk.generated.models.MandateAgreementWithCustomerAndMandateAndSignedDocument> iterate(Consumer<ListQuery> options) {
         return iterate(options, null);
     }
 
@@ -74,7 +494,7 @@ public final class MandateAgreementsResource {
      * Generates a SEPA mandate for the customer (IBAN optional) and sends it to sign: by email link, or on the reception iPad. The provider mandate is created once it is signed. Signed agreements are legal evidence, so there is no update or delete; use cancel or revoke.
      */
     public eu.tillor.sdk.generated.models.MandateAgreement create(eu.tillor.sdk.generated.orgs.item.mandateagreements.MandateAgreementsPostRequestBody body, RequestOptions request) {
-        return ctx.send(Ops.O464, new String[] {}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.mandateagreements.MandateAgreementsRequestBuilder(p, a), (b, c, page) -> b.post(body, rc -> c.accept(rc)), request);
+        return ctx.send(Ops.O464, new String[] {}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.mandateagreements.MandateAgreementsRequestBuilder(p, a), (b, c) -> b.post(body, rc -> c.accept(rc)), null, request);
     }
 
     /**
@@ -86,13 +506,38 @@ public final class MandateAgreementsResource {
         return create(body, null);
     }
 
-    /**
-     * Get Mandate Agreement
-     *
-     * Returns one mandate agreement, optionally with its customer, mandate or document.
-     */
-    public eu.tillor.sdk.generated.models.MandateAgreementWithCustomerAndMandateAndSignedDocument get(String id, Consumer<eu.tillor.sdk.generated.orgs.item.mandateagreements.item.AgreementItemRequestBuilder.GetQueryParameters> options, RequestOptions request) {
-        return ctx.send(Ops.O465, new String[] {id}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.mandateagreements.item.AgreementItemRequestBuilder(p, a), (b, c, page) -> b.get(rc -> { c.accept(rc); if (options != null) options.accept(rc.queryParameters); }), request);
+    /** Query parameters of {@code mandateAgreements.get}. Unset fields are not sent. */
+    public static final class GetQuery implements eu.tillor.sdk.internal.TillorQuery {
+        /**
+         * Accepts: ("customer" | "signedDocument" | "mandate")[].
+         * The values are in {@link Include}.
+         */
+        public java.util.List<Include> include;
+
+        /** Values the API accepts for {@code include}. */
+        public enum Include implements com.microsoft.kiota.serialization.ValuedEnum {
+            Customer("customer"),
+            SignedDocument("signedDocument"),
+            Mandate("mandate");
+
+            private final String value;
+
+            Include(String value) {
+                this.value = value;
+            }
+
+            @Override
+            public String getValue() {
+                return value;
+            }
+        }
+
+        @Override
+        public java.util.LinkedHashMap<String, Object> toQueryMap() {
+            java.util.LinkedHashMap<String, Object> query = new java.util.LinkedHashMap<>();
+            query.put("include", include);
+            return query;
+        }
     }
 
     /**
@@ -100,7 +545,16 @@ public final class MandateAgreementsResource {
      *
      * Returns one mandate agreement, optionally with its customer, mandate or document.
      */
-    public eu.tillor.sdk.generated.models.MandateAgreementWithCustomerAndMandateAndSignedDocument get(String id, Consumer<eu.tillor.sdk.generated.orgs.item.mandateagreements.item.AgreementItemRequestBuilder.GetQueryParameters> options) {
+    public eu.tillor.sdk.generated.models.MandateAgreementWithCustomerAndMandateAndSignedDocument get(String id, Consumer<GetQuery> options, RequestOptions request) {
+        return ctx.send(Ops.O465, new String[] {id}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.mandateagreements.item.AgreementItemRequestBuilder(p, a), (b, c) -> b.get(rc -> c.accept(rc)), ClientContext.query(new GetQuery(), options), request);
+    }
+
+    /**
+     * Get Mandate Agreement
+     *
+     * Returns one mandate agreement, optionally with its customer, mandate or document.
+     */
+    public eu.tillor.sdk.generated.models.MandateAgreementWithCustomerAndMandateAndSignedDocument get(String id, Consumer<GetQuery> options) {
         return get(id, options, null);
     }
 
@@ -119,7 +573,7 @@ public final class MandateAgreementsResource {
      * Issues a fresh signing link for an agreement that is still unsigned or expired.
      */
     public eu.tillor.sdk.generated.models.MandateAgreement resend(String agreementId, RequestOptions request) {
-        return ctx.send(Ops.O466, new String[] {agreementId}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.mandateagreements.item.resend.ResendRequestBuilder(p, a), (b, c, page) -> b.post(rc -> c.accept(rc)), request);
+        return ctx.send(Ops.O466, new String[] {agreementId}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.mandateagreements.item.resend.ResendRequestBuilder(p, a), (b, c) -> b.post(rc -> c.accept(rc)), null, request);
     }
 
     /**
@@ -137,7 +591,7 @@ public final class MandateAgreementsResource {
      * Emails another signing reminder for an agreement that is still waiting, without extending the expiry date.
      */
     public eu.tillor.sdk.generated.models.MandateAgreement sendReminder(String agreementId, RequestOptions request) {
-        return ctx.send(Ops.O467, new String[] {agreementId}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.mandateagreements.item.remind.RemindRequestBuilder(p, a), (b, c, page) -> b.post(rc -> c.accept(rc)), request);
+        return ctx.send(Ops.O467, new String[] {agreementId}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.mandateagreements.item.remind.RemindRequestBuilder(p, a), (b, c) -> b.post(rc -> c.accept(rc)), null, request);
     }
 
     /**
@@ -155,7 +609,7 @@ public final class MandateAgreementsResource {
      * Withdraws a mandate request the customer has not signed.
      */
     public eu.tillor.sdk.generated.models.MandateAgreement cancel(String agreementId, RequestOptions request) {
-        return ctx.send(Ops.O468, new String[] {agreementId}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.mandateagreements.item.cancel.CancelRequestBuilder(p, a), (b, c, page) -> b.post(rc -> c.accept(rc)), request);
+        return ctx.send(Ops.O468, new String[] {agreementId}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.mandateagreements.item.cancel.CancelRequestBuilder(p, a), (b, c) -> b.post(rc -> c.accept(rc)), null, request);
     }
 
     /**
@@ -173,7 +627,7 @@ public final class MandateAgreementsResource {
      * Revokes the active mandate behind a signed agreement at the provider. The agreement keeps its signed document (archived) and the customer is notified.
      */
     public eu.tillor.sdk.generated.models.MandateAgreement revoke(String agreementId, RequestOptions request) {
-        return ctx.send(Ops.O469, new String[] {agreementId}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.mandateagreements.item.revoke.RevokeRequestBuilder(p, a), (b, c, page) -> b.post(rc -> c.accept(rc)), request);
+        return ctx.send(Ops.O469, new String[] {agreementId}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.mandateagreements.item.revoke.RevokeRequestBuilder(p, a), (b, c) -> b.post(rc -> c.accept(rc)), null, request);
     }
 
     /**
@@ -191,7 +645,7 @@ public final class MandateAgreementsResource {
      * Returns a link to the signed mandate PDF, or null while it is unsigned.
      */
     public eu.tillor.sdk.generated.orgs.item.mandateagreements.item.signeddocumenturl.SignedDocumentUrlGetResponse getSignedDocumentUrl(String agreementId, RequestOptions request) {
-        return ctx.send(Ops.O470, new String[] {agreementId}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.mandateagreements.item.signeddocumenturl.SignedDocumentUrlRequestBuilder(p, a), (b, c, page) -> b.get(rc -> c.accept(rc)), request);
+        return ctx.send(Ops.O470, new String[] {agreementId}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.mandateagreements.item.signeddocumenturl.SignedDocumentUrlRequestBuilder(p, a), (b, c) -> b.get(rc -> c.accept(rc)), null, request);
     }
 
     /**
@@ -209,7 +663,7 @@ public final class MandateAgreementsResource {
      * Whether a reception iPad (Tillor app) of this organization is online, so mandates can be signed there.
      */
     public eu.tillor.sdk.generated.orgs.item.mandateagreements.signingdevice.SigningDeviceGetResponse signingDeviceAvailable(RequestOptions request) {
-        return ctx.send(Ops.O471, new String[] {}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.mandateagreements.signingdevice.SigningDeviceRequestBuilder(p, a), (b, c, page) -> b.get(rc -> c.accept(rc)), request);
+        return ctx.send(Ops.O471, new String[] {}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.mandateagreements.signingdevice.SigningDeviceRequestBuilder(p, a), (b, c) -> b.get(rc -> c.accept(rc)), null, request);
     }
 
     /**
@@ -227,7 +681,7 @@ public final class MandateAgreementsResource {
      * Shows an unsigned mandate on the reception iPad so the customer signs it there.
      */
     public java.io.InputStream sendToDevice(String agreementId, RequestOptions request) {
-        return ctx.send(Ops.O472, new String[] {agreementId}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.mandateagreements.item.sendtodevice.SendToDeviceRequestBuilder(p, a), (b, c, page) -> b.post(rc -> c.accept(rc)), request);
+        return ctx.send(Ops.O472, new String[] {agreementId}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.mandateagreements.item.sendtodevice.SendToDeviceRequestBuilder(p, a), (b, c) -> b.post(rc -> c.accept(rc)), null, request);
     }
 
     /**
@@ -245,7 +699,7 @@ public final class MandateAgreementsResource {
      * What the reception iPad shows while a customer signs: mandate details, creditor, masked IBAN, first-payment methods and the SMS code state.
      */
     public eu.tillor.sdk.generated.orgs.item.mandateagreements.item.device.DeviceGetResponse getForDevice(String agreementId, RequestOptions request) {
-        return ctx.send(Ops.O473, new String[] {agreementId}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.mandateagreements.item.device.DeviceRequestBuilder(p, a), (b, c, page) -> b.get(rc -> c.accept(rc)), request);
+        return ctx.send(Ops.O473, new String[] {agreementId}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.mandateagreements.item.device.DeviceRequestBuilder(p, a), (b, c) -> b.get(rc -> c.accept(rc)), null, request);
     }
 
     /**
@@ -263,7 +717,7 @@ public final class MandateAgreementsResource {
      * Texts the customer the code that confirms an IBAN mandate signed on the iPad.
      */
     public eu.tillor.sdk.generated.orgs.item.mandateagreements.item.device.verificationcode.VerificationCodePostResponse sendDeviceVerificationCode(String agreementId, RequestOptions request) {
-        return ctx.send(Ops.O474, new String[] {agreementId}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.mandateagreements.item.device.verificationcode.VerificationCodeRequestBuilder(p, a), (b, c, page) -> b.post(rc -> c.accept(rc)), request);
+        return ctx.send(Ops.O474, new String[] {agreementId}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.mandateagreements.item.device.verificationcode.VerificationCodeRequestBuilder(p, a), (b, c) -> b.post(rc -> c.accept(rc)), null, request);
     }
 
     /**
@@ -281,7 +735,7 @@ public final class MandateAgreementsResource {
      * Signs an IBAN mandate on the reception iPad with the SMS code and the drawn signature; the signed PDF records the device user.
      */
     public eu.tillor.sdk.generated.orgs.item.mandateagreements.item.device.sign.SignPostResponse signOnDevice(String agreementId, eu.tillor.sdk.generated.orgs.item.mandateagreements.item.device.sign.SignPostRequestBody body, RequestOptions request) {
-        return ctx.send(Ops.O475, new String[] {agreementId}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.mandateagreements.item.device.sign.SignRequestBuilder(p, a), (b, c, page) -> b.post(body, rc -> c.accept(rc)), request);
+        return ctx.send(Ops.O475, new String[] {agreementId}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.mandateagreements.item.device.sign.SignRequestBuilder(p, a), (b, c) -> b.post(body, rc -> c.accept(rc)), null, request);
     }
 
     /**
@@ -299,7 +753,7 @@ public final class MandateAgreementsResource {
      * Signs the mandate on the reception iPad (unless already signed) and starts the first payment; the response always carries a QR the customer scans to pay on their phone.
      */
     public eu.tillor.sdk.generated.orgs.item.mandateagreements.item.device.checkout.CheckoutPostResponse startDeviceCheckout(String agreementId, eu.tillor.sdk.generated.orgs.item.mandateagreements.item.device.checkout.CheckoutPostRequestBody body, RequestOptions request) {
-        return ctx.send(Ops.O476, new String[] {agreementId}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.mandateagreements.item.device.checkout.CheckoutRequestBuilder(p, a), (b, c, page) -> b.post(body, rc -> c.accept(rc)), request);
+        return ctx.send(Ops.O476, new String[] {agreementId}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.mandateagreements.item.device.checkout.CheckoutRequestBuilder(p, a), (b, c) -> b.post(body, rc -> c.accept(rc)), null, request);
     }
 
     /**
@@ -317,7 +771,7 @@ public final class MandateAgreementsResource {
      * Where a first payment started from the reception iPad stands.
      */
     public eu.tillor.sdk.generated.orgs.item.mandateagreements.item.device.checkout.item.WithPaymentGetResponse getDeviceCheckoutState(String agreementId, String paymentId, RequestOptions request) {
-        return ctx.send(Ops.O477, new String[] {agreementId, paymentId}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.mandateagreements.item.device.checkout.item.WithPaymentItemRequestBuilder(p, a), (b, c, page) -> b.get(rc -> c.accept(rc)), request);
+        return ctx.send(Ops.O477, new String[] {agreementId, paymentId}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.mandateagreements.item.device.checkout.item.WithPaymentItemRequestBuilder(p, a), (b, c) -> b.get(rc -> c.accept(rc)), null, request);
     }
 
     /**

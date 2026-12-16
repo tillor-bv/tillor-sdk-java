@@ -34,11 +34,11 @@ public class SearchGetResponsePaymentReportHits implements AdditionalDataHolder,
     /**
      * The metadata property
      */
-    private UntypedNode metadata;
+    private Object metadata;
     /**
      * The mollieSettlement property
      */
-    private UntypedNode mollieSettlement;
+    private Object mollieSettlement;
     /**
      * The mollieSettlementId property
      */
@@ -97,7 +97,7 @@ public class SearchGetResponsePaymentReportHits implements AdditionalDataHolder,
      */
     @jakarta.annotation.Nonnull
     public Map<String, Object> getAdditionalData() {
-        return this.additionalData;
+        return eu.tillor.sdk.internal.Json.nativeValues(this.additionalData);
     }
     /**
      * Gets the createdAt property value. The createdAt property
@@ -134,8 +134,8 @@ public class SearchGetResponsePaymentReportHits implements AdditionalDataHolder,
         deserializerMap.put("description", (n) -> { this.setDescription(n.getStringValue()); });
         deserializerMap.put("displayId", (n) -> { this.setDisplayId(n.getStringValue()); });
         deserializerMap.put("id", (n) -> { this.setId(n.getStringValue()); });
-        deserializerMap.put("metadata", (n) -> { this.setMetadata(n.getObjectValue(UntypedNode::createFromDiscriminatorValue)); });
-        deserializerMap.put("mollieSettlement", (n) -> { this.setMollieSettlement(n.getObjectValue(UntypedNode::createFromDiscriminatorValue)); });
+        deserializerMap.put("metadata", (n) -> { this.setMetadata(eu.tillor.sdk.internal.Json.toNative(n.getObjectValue(UntypedNode::createFromDiscriminatorValue))); });
+        deserializerMap.put("mollieSettlement", (n) -> { this.setMollieSettlement(eu.tillor.sdk.internal.Json.toNative(n.getObjectValue(UntypedNode::createFromDiscriminatorValue))); });
         deserializerMap.put("mollieSettlementId", (n) -> { this.setMollieSettlementId(n.getStringValue()); });
         deserializerMap.put("paymentCount", (n) -> { this.setPaymentCount(n.getDoubleValue()); });
         deserializerMap.put("reportDate", (n) -> { this.setReportDate(n.getOffsetDateTimeValue()); });
@@ -157,18 +157,18 @@ public class SearchGetResponsePaymentReportHits implements AdditionalDataHolder,
     }
     /**
      * Gets the metadata property value. The metadata property
-     * @return a {@link UntypedNode}
+     * @return a {@link Object}: a Map, List, String, Number, Boolean or null
      */
     @jakarta.annotation.Nullable
-    public UntypedNode getMetadata() {
+    public Object getMetadata() {
         return this.metadata;
     }
     /**
      * Gets the mollieSettlement property value. The mollieSettlement property
-     * @return a {@link UntypedNode}
+     * @return a {@link Object}: a Map, List, String, Number, Boolean or null
      */
     @jakarta.annotation.Nullable
-    public UntypedNode getMollieSettlement() {
+    public Object getMollieSettlement() {
         return this.mollieSettlement;
     }
     /**
@@ -253,8 +253,8 @@ public class SearchGetResponsePaymentReportHits implements AdditionalDataHolder,
         writer.writeStringValue("description", this.getDescription());
         writer.writeStringValue("displayId", this.getDisplayId());
         writer.writeStringValue("id", this.getId());
-        writer.writeObjectValue("metadata", this.getMetadata());
-        writer.writeObjectValue("mollieSettlement", this.getMollieSettlement());
+        writer.writeObjectValue("metadata", eu.tillor.sdk.internal.Json.toNode(this.getMetadata()));
+        writer.writeObjectValue("mollieSettlement", eu.tillor.sdk.internal.Json.toNode(this.getMollieSettlement()));
         writer.writeStringValue("mollieSettlementId", this.getMollieSettlementId());
         writer.writeDoubleValue("paymentCount", this.getPaymentCount());
         writer.writeOffsetDateTimeValue("reportDate", this.getReportDate());
@@ -264,7 +264,7 @@ public class SearchGetResponsePaymentReportHits implements AdditionalDataHolder,
         writer.writeDoubleValue("totalAmount", this.getTotalAmount());
         writer.writeOffsetDateTimeValue("updatedAt", this.getUpdatedAt());
         writer.writeStringValue("url", this.getUrl());
-        writer.writeAdditionalData(this.getAdditionalData());
+        writer.writeAdditionalData(eu.tillor.sdk.internal.Json.nodeValues(this.getAdditionalData()));
     }
     /**
      * Sets the AdditionalData property value. Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.
@@ -305,14 +305,14 @@ public class SearchGetResponsePaymentReportHits implements AdditionalDataHolder,
      * Sets the metadata property value. The metadata property
      * @param value Value to set for the metadata property.
      */
-    public void setMetadata(@jakarta.annotation.Nullable final UntypedNode value) {
+    public void setMetadata(@jakarta.annotation.Nullable final Object value) {
         this.metadata = value;
     }
     /**
      * Sets the mollieSettlement property value. The mollieSettlement property
      * @param value Value to set for the mollieSettlement property.
      */
-    public void setMollieSettlement(@jakarta.annotation.Nullable final UntypedNode value) {
+    public void setMollieSettlement(@jakarta.annotation.Nullable final Object value) {
         this.mollieSettlement = value;
     }
     /**

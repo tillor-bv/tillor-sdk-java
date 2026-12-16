@@ -14,13 +14,181 @@ public final class ControllerTariffPlansResource {
         this.ctx = ctx;
     }
 
-    /**
-     * List Controller Tariff Plans
-     *
-     * Lists the tariff plans that set what a start on a controller costs.
-     */
-    public eu.tillor.sdk.Page<eu.tillor.sdk.generated.orgs.item.controllertariffplans.ControllerTariffPlansGetResponseItems> page(Consumer<eu.tillor.sdk.generated.orgs.item.controllertariffplans.ControllerTariffPlansRequestBuilder.GetQueryParameters> options, RequestOptions request) {
-        return ctx.page(Ops.O328, new String[] {}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.controllertariffplans.ControllerTariffPlansRequestBuilder(p, a), (b, c, page) -> b.get(rc -> { c.accept(rc); if (options != null) options.accept(rc.queryParameters); if (page != null) rc.queryParameters.page = page; }), r -> r.getItems(), r -> r.getMeta(), request);
+    /** Query parameters of {@code controllerTariffPlans.list}. Unset fields are not sent. */
+    public static final class ListQuery implements eu.tillor.sdk.internal.TillorQuery {
+        /**
+         * Accepts: integer.
+         */
+        public Integer page;
+        /**
+         * Accepts: integer.
+         */
+        public Integer limit;
+        /**
+         * Accepts: "id" | "name" | "startPrice" | "pricePerSecond" | "createdAt" | "updatedAt".
+         * The values are in {@link SortBy}.
+         */
+        public SortBy sortBy;
+        /**
+         * Accepts: "asc" | "desc".
+         * The values are in {@link SortDir}.
+         */
+        public SortDir sortDir;
+        /**
+         * Accepts: ("controllers" | "eventLogs" | "auditLogs")[].
+         * The values are in {@link Include}.
+         */
+        public java.util.List<Include> include;
+        /**
+         * Accepts: number | {or} | {min, max, eq}.
+         * Build it with {@link eu.tillor.sdk.Filter}.
+         */
+        public eu.tillor.sdk.Filter startPrice;
+        /**
+         * Accepts: number | {or} | {min, max, eq}.
+         * Build it with {@link eu.tillor.sdk.Filter}.
+         */
+        public eu.tillor.sdk.Filter pricePerSecond;
+        /**
+         * Accepts: {from, to} | null.
+         * Build it with {@link eu.tillor.sdk.Filter}.
+         */
+        public eu.tillor.sdk.Filter createdAt;
+        /**
+         * Accepts: {from, to} | null.
+         * Build it with {@link eu.tillor.sdk.Filter}.
+         */
+        public eu.tillor.sdk.Filter updatedAt;
+        /**
+         * Accepts: string | string[] | {in, contains, startsWith, endsWith, mode}.
+         * Build it with {@link eu.tillor.sdk.Filter}.
+         */
+        public eu.tillor.sdk.Filter name;
+        /**
+         * Accepts: boolean.
+         */
+        public Boolean hasControllers;
+        /**
+         * Accepts: boolean.
+         */
+        public Boolean hasNoControllers;
+        /**
+         * Accepts: boolean.
+         */
+        public Boolean hasEventLogs;
+        /**
+         * Accepts: boolean.
+         */
+        public Boolean hasNoEventLogs;
+        /**
+         * Accepts: boolean.
+         */
+        public Boolean hasAuditLogs;
+        /**
+         * Accepts: boolean.
+         */
+        public Boolean hasNoAuditLogs;
+        /**
+         * Accepts: string | string[] | {in, contains, startsWith, endsWith, mode}.
+         * Build it with {@link eu.tillor.sdk.Filter}.
+         */
+        public eu.tillor.sdk.Filter controllerId;
+        /**
+         * Accepts: string | string[] | {in, contains, startsWith, endsWith, mode}.
+         * Build it with {@link eu.tillor.sdk.Filter}.
+         */
+        public eu.tillor.sdk.Filter eventLogId;
+        /**
+         * Accepts: string | string[] | {in, contains, startsWith, endsWith, mode}.
+         * Build it with {@link eu.tillor.sdk.Filter}.
+         */
+        public eu.tillor.sdk.Filter auditLogId;
+        /**
+         * Accepts: string.
+         */
+        public String search;
+
+        /** Values the API accepts for {@code sortBy}. */
+        public enum SortBy implements com.microsoft.kiota.serialization.ValuedEnum {
+            Id("id"),
+            Name("name"),
+            StartPrice("startPrice"),
+            PricePerSecond("pricePerSecond"),
+            CreatedAt("createdAt"),
+            UpdatedAt("updatedAt");
+
+            private final String value;
+
+            SortBy(String value) {
+                this.value = value;
+            }
+
+            @Override
+            public String getValue() {
+                return value;
+            }
+        }
+
+        /** Values the API accepts for {@code sortDir}. */
+        public enum SortDir implements com.microsoft.kiota.serialization.ValuedEnum {
+            Asc("asc"),
+            Desc("desc");
+
+            private final String value;
+
+            SortDir(String value) {
+                this.value = value;
+            }
+
+            @Override
+            public String getValue() {
+                return value;
+            }
+        }
+
+        /** Values the API accepts for {@code include}. */
+        public enum Include implements com.microsoft.kiota.serialization.ValuedEnum {
+            Controllers("controllers"),
+            EventLogs("eventLogs"),
+            AuditLogs("auditLogs");
+
+            private final String value;
+
+            Include(String value) {
+                this.value = value;
+            }
+
+            @Override
+            public String getValue() {
+                return value;
+            }
+        }
+
+        @Override
+        public java.util.LinkedHashMap<String, Object> toQueryMap() {
+            java.util.LinkedHashMap<String, Object> query = new java.util.LinkedHashMap<>();
+            query.put("page", page);
+            query.put("limit", limit);
+            query.put("sortBy", sortBy);
+            query.put("sortDir", sortDir);
+            query.put("include", include);
+            query.put("startPrice", startPrice);
+            query.put("pricePerSecond", pricePerSecond);
+            query.put("createdAt", createdAt);
+            query.put("updatedAt", updatedAt);
+            query.put("name", name);
+            query.put("hasControllers", hasControllers);
+            query.put("hasNoControllers", hasNoControllers);
+            query.put("hasEventLogs", hasEventLogs);
+            query.put("hasNoEventLogs", hasNoEventLogs);
+            query.put("hasAuditLogs", hasAuditLogs);
+            query.put("hasNoAuditLogs", hasNoAuditLogs);
+            query.put("controllerId", controllerId);
+            query.put("eventLogId", eventLogId);
+            query.put("auditLogId", auditLogId);
+            query.put("search", search);
+            return query;
+        }
     }
 
     /**
@@ -28,7 +196,16 @@ public final class ControllerTariffPlansResource {
      *
      * Lists the tariff plans that set what a start on a controller costs.
      */
-    public eu.tillor.sdk.Page<eu.tillor.sdk.generated.orgs.item.controllertariffplans.ControllerTariffPlansGetResponseItems> page(Consumer<eu.tillor.sdk.generated.orgs.item.controllertariffplans.ControllerTariffPlansRequestBuilder.GetQueryParameters> options) {
+    public eu.tillor.sdk.Page<eu.tillor.sdk.generated.orgs.item.controllertariffplans.ControllerTariffPlansGetResponseItems> page(Consumer<ListQuery> options, RequestOptions request) {
+        return ctx.page(Ops.O328, new String[] {}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.controllertariffplans.ControllerTariffPlansRequestBuilder(p, a), (b, c) -> b.get(rc -> c.accept(rc)), r -> r.getItems(), r -> r.getMeta(), ClientContext.query(new ListQuery(), options), request);
+    }
+
+    /**
+     * List Controller Tariff Plans
+     *
+     * Lists the tariff plans that set what a start on a controller costs.
+     */
+    public eu.tillor.sdk.Page<eu.tillor.sdk.generated.orgs.item.controllertariffplans.ControllerTariffPlansGetResponseItems> page(Consumer<ListQuery> options) {
         return page(options, null);
     }
 
@@ -46,8 +223,8 @@ public final class ControllerTariffPlansResource {
      *
      * Lists the tariff plans that set what a start on a controller costs.
      */
-    public eu.tillor.sdk.PageIterable<eu.tillor.sdk.generated.orgs.item.controllertariffplans.ControllerTariffPlansGetResponseItems> iterate(Consumer<eu.tillor.sdk.generated.orgs.item.controllertariffplans.ControllerTariffPlansRequestBuilder.GetQueryParameters> options, RequestOptions request) {
-        return ctx.iterate(Ops.O328, new String[] {}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.controllertariffplans.ControllerTariffPlansRequestBuilder(p, a), (b, c, page) -> b.get(rc -> { c.accept(rc); if (options != null) options.accept(rc.queryParameters); if (page != null) rc.queryParameters.page = page; }), r -> r.getItems(), r -> r.getMeta(), request);
+    public eu.tillor.sdk.PageIterable<eu.tillor.sdk.generated.orgs.item.controllertariffplans.ControllerTariffPlansGetResponseItems> iterate(Consumer<ListQuery> options, RequestOptions request) {
+        return ctx.iterate(Ops.O328, new String[] {}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.controllertariffplans.ControllerTariffPlansRequestBuilder(p, a), (b, c) -> b.get(rc -> c.accept(rc)), r -> r.getItems(), r -> r.getMeta(), ClientContext.query(new ListQuery(), options), request);
     }
 
     /**
@@ -55,7 +232,7 @@ public final class ControllerTariffPlansResource {
      *
      * Lists the tariff plans that set what a start on a controller costs.
      */
-    public eu.tillor.sdk.PageIterable<eu.tillor.sdk.generated.orgs.item.controllertariffplans.ControllerTariffPlansGetResponseItems> iterate(Consumer<eu.tillor.sdk.generated.orgs.item.controllertariffplans.ControllerTariffPlansRequestBuilder.GetQueryParameters> options) {
+    public eu.tillor.sdk.PageIterable<eu.tillor.sdk.generated.orgs.item.controllertariffplans.ControllerTariffPlansGetResponseItems> iterate(Consumer<ListQuery> options) {
         return iterate(options, null);
     }
 
@@ -74,7 +251,7 @@ public final class ControllerTariffPlansResource {
      * Creates a tariff plan with the price of one start.
      */
     public eu.tillor.sdk.generated.orgs.item.controllertariffplans.ControllerTariffPlansPostResponse create(eu.tillor.sdk.generated.orgs.item.controllertariffplans.ControllerTariffPlansPostRequestBody body, RequestOptions request) {
-        return ctx.send(Ops.O329, new String[] {}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.controllertariffplans.ControllerTariffPlansRequestBuilder(p, a), (b, c, page) -> b.post(body, rc -> c.accept(rc)), request);
+        return ctx.send(Ops.O329, new String[] {}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.controllertariffplans.ControllerTariffPlansRequestBuilder(p, a), (b, c) -> b.post(body, rc -> c.accept(rc)), null, request);
     }
 
     /**
@@ -86,13 +263,38 @@ public final class ControllerTariffPlansResource {
         return create(body, null);
     }
 
-    /**
-     * Get Controller Tariff Plan
-     *
-     * Gets a controller tariff plan by its ID.
-     */
-    public eu.tillor.sdk.generated.orgs.item.controllertariffplans.item.ControllerTariffPlansGetResponse get(String id, Consumer<eu.tillor.sdk.generated.orgs.item.controllertariffplans.item.ControllerTariffPlansItemRequestBuilder.GetQueryParameters> options, RequestOptions request) {
-        return ctx.send(Ops.O330, new String[] {id}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.controllertariffplans.item.ControllerTariffPlansItemRequestBuilder(p, a), (b, c, page) -> b.get(rc -> { c.accept(rc); if (options != null) options.accept(rc.queryParameters); }), request);
+    /** Query parameters of {@code controllerTariffPlans.get}. Unset fields are not sent. */
+    public static final class GetQuery implements eu.tillor.sdk.internal.TillorQuery {
+        /**
+         * Accepts: ("controllers" | "eventLogs" | "auditLogs")[].
+         * The values are in {@link Include}.
+         */
+        public java.util.List<Include> include;
+
+        /** Values the API accepts for {@code include}. */
+        public enum Include implements com.microsoft.kiota.serialization.ValuedEnum {
+            Controllers("controllers"),
+            EventLogs("eventLogs"),
+            AuditLogs("auditLogs");
+
+            private final String value;
+
+            Include(String value) {
+                this.value = value;
+            }
+
+            @Override
+            public String getValue() {
+                return value;
+            }
+        }
+
+        @Override
+        public java.util.LinkedHashMap<String, Object> toQueryMap() {
+            java.util.LinkedHashMap<String, Object> query = new java.util.LinkedHashMap<>();
+            query.put("include", include);
+            return query;
+        }
     }
 
     /**
@@ -100,7 +302,16 @@ public final class ControllerTariffPlansResource {
      *
      * Gets a controller tariff plan by its ID.
      */
-    public eu.tillor.sdk.generated.orgs.item.controllertariffplans.item.ControllerTariffPlansGetResponse get(String id, Consumer<eu.tillor.sdk.generated.orgs.item.controllertariffplans.item.ControllerTariffPlansItemRequestBuilder.GetQueryParameters> options) {
+    public eu.tillor.sdk.generated.orgs.item.controllertariffplans.item.ControllerTariffPlansGetResponse get(String id, Consumer<GetQuery> options, RequestOptions request) {
+        return ctx.send(Ops.O330, new String[] {id}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.controllertariffplans.item.ControllerTariffPlansItemRequestBuilder(p, a), (b, c) -> b.get(rc -> c.accept(rc)), ClientContext.query(new GetQuery(), options), request);
+    }
+
+    /**
+     * Get Controller Tariff Plan
+     *
+     * Gets a controller tariff plan by its ID.
+     */
+    public eu.tillor.sdk.generated.orgs.item.controllertariffplans.item.ControllerTariffPlansGetResponse get(String id, Consumer<GetQuery> options) {
         return get(id, options, null);
     }
 
@@ -119,7 +330,7 @@ public final class ControllerTariffPlansResource {
      * Deletes a tariff plan. Controllers on it lose their price and can no longer be paid for until they get another plan.
      */
     public eu.tillor.sdk.generated.orgs.item.controllertariffplans.item.ControllerTariffPlansDeleteResponse delete(String id, RequestOptions request) {
-        return ctx.send(Ops.O331, new String[] {id}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.controllertariffplans.item.ControllerTariffPlansItemRequestBuilder(p, a), (b, c, page) -> b.delete(rc -> c.accept(rc)), request);
+        return ctx.send(Ops.O331, new String[] {id}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.controllertariffplans.item.ControllerTariffPlansItemRequestBuilder(p, a), (b, c) -> b.delete(rc -> c.accept(rc)), null, request);
     }
 
     /**
@@ -137,7 +348,7 @@ public final class ControllerTariffPlansResource {
      * Updates a tariff plan. Controllers on the plan are asked to fetch the new price.
      */
     public eu.tillor.sdk.generated.orgs.item.controllertariffplans.item.ControllerTariffPlansPatchResponse update(String id, eu.tillor.sdk.generated.orgs.item.controllertariffplans.item.ControllerTariffPlansPatchRequestBody body, RequestOptions request) {
-        return ctx.send(Ops.O332, new String[] {id}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.controllertariffplans.item.ControllerTariffPlansItemRequestBuilder(p, a), (b, c, page) -> b.patch(body, rc -> c.accept(rc)), request);
+        return ctx.send(Ops.O332, new String[] {id}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.controllertariffplans.item.ControllerTariffPlansItemRequestBuilder(p, a), (b, c) -> b.patch(body, rc -> c.accept(rc)), null, request);
     }
 
     /**

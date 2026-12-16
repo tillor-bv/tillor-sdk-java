@@ -90,7 +90,7 @@ public class MandatesGetResponseItems implements AdditionalDataHolder, Parsable 
     /**
      * The providerInfo property
      */
-    private UntypedNode providerInfo;
+    private Object providerInfo;
     /**
      * Only in the response when the request has `include=setupPayment`.
      */
@@ -129,7 +129,7 @@ public class MandatesGetResponseItems implements AdditionalDataHolder, Parsable 
      */
     @jakarta.annotation.Nonnull
     public Map<String, Object> getAdditionalData() {
-        return this.additionalData;
+        return eu.tillor.sdk.internal.Json.nativeValues(this.additionalData);
     }
     /**
      * Gets the agreement property value. Only in the response when the request has `include=agreement`.
@@ -227,7 +227,7 @@ public class MandatesGetResponseItems implements AdditionalDataHolder, Parsable 
         deserializerMap.put("paymentMethod", (n) -> { this.setPaymentMethod(n.getEnumValue(MandatesGetResponseItemsPaymentMethod::forValue)); });
         deserializerMap.put("payments", (n) -> { this.setPayments(n.getCollectionOfObjectValues(Payment::createFromDiscriminatorValue)); });
         deserializerMap.put("provider", (n) -> { this.setProvider(n.getEnumValue(MandatesGetResponseItemsProvider::forValue)); });
-        deserializerMap.put("providerInfo", (n) -> { this.setProviderInfo(n.getObjectValue(UntypedNode::createFromDiscriminatorValue)); });
+        deserializerMap.put("providerInfo", (n) -> { this.setProviderInfo(eu.tillor.sdk.internal.Json.toNative(n.getObjectValue(UntypedNode::createFromDiscriminatorValue))); });
         deserializerMap.put("setupPayment", (n) -> { this.setSetupPayment(n.getObjectValue(MandatesGetResponseItemsSetupPayment::createFromDiscriminatorValue)); });
         deserializerMap.put("setupPaymentId", (n) -> { this.setSetupPaymentId(n.getStringValue()); });
         deserializerMap.put("status", (n) -> { this.setStatus(n.getEnumValue(MandatesGetResponseItemsStatus::forValue)); });
@@ -300,10 +300,10 @@ public class MandatesGetResponseItems implements AdditionalDataHolder, Parsable 
     }
     /**
      * Gets the providerInfo property value. The providerInfo property
-     * @return a {@link UntypedNode}
+     * @return a {@link Object}: a Map, List, String, Number, Boolean or null
      */
     @jakarta.annotation.Nullable
-    public UntypedNode getProviderInfo() {
+    public Object getProviderInfo() {
         return this.providerInfo;
     }
     /**
@@ -361,12 +361,12 @@ public class MandatesGetResponseItems implements AdditionalDataHolder, Parsable 
         writer.writeEnumValue("paymentMethod", this.getPaymentMethod());
         writer.writeCollectionOfObjectValues("payments", this.getPayments());
         writer.writeEnumValue("provider", this.getProvider());
-        writer.writeObjectValue("providerInfo", this.getProviderInfo());
+        writer.writeObjectValue("providerInfo", eu.tillor.sdk.internal.Json.toNode(this.getProviderInfo()));
         writer.writeObjectValue("setupPayment", this.getSetupPayment());
         writer.writeStringValue("setupPaymentId", this.getSetupPaymentId());
         writer.writeEnumValue("status", this.getStatus());
         writer.writeOffsetDateTimeValue("updatedAt", this.getUpdatedAt());
-        writer.writeAdditionalData(this.getAdditionalData());
+        writer.writeAdditionalData(eu.tillor.sdk.internal.Json.nodeValues(this.getAdditionalData()));
     }
     /**
      * Sets the AdditionalData property value. Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.
@@ -498,7 +498,7 @@ public class MandatesGetResponseItems implements AdditionalDataHolder, Parsable 
      * Sets the providerInfo property value. The providerInfo property
      * @param value Value to set for the providerInfo property.
      */
-    public void setProviderInfo(@jakarta.annotation.Nullable final UntypedNode value) {
+    public void setProviderInfo(@jakarta.annotation.Nullable final Object value) {
         this.providerInfo = value;
     }
     /**

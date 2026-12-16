@@ -45,7 +45,7 @@ public class VehiclePresencesGetResponseItemsAccessMethod implements AdditionalD
     /**
      * The customFields property
      */
-    private UntypedNode customFields;
+    private Object customFields;
     /**
      * The doNotAutoExtend property
      */
@@ -69,7 +69,7 @@ public class VehiclePresencesGetResponseItemsAccessMethod implements AdditionalD
     /**
      * The metadata property
      */
-    private UntypedNode metadata;
+    private Object metadata;
     /**
      * The model property
      */
@@ -124,7 +124,7 @@ public class VehiclePresencesGetResponseItemsAccessMethod implements AdditionalD
      */
     @jakarta.annotation.Nonnull
     public Map<String, Object> getAdditionalData() {
-        return this.additionalData;
+        return eu.tillor.sdk.internal.Json.nativeValues(this.additionalData);
     }
     /**
      * Gets the autoConvertToLpr property value. The autoConvertToLpr property
@@ -176,10 +176,10 @@ public class VehiclePresencesGetResponseItemsAccessMethod implements AdditionalD
     }
     /**
      * Gets the customFields property value. The customFields property
-     * @return a {@link UntypedNode}
+     * @return a {@link Object}: a Map, List, String, Number, Boolean or null
      */
     @jakarta.annotation.Nullable
-    public UntypedNode getCustomFields() {
+    public Object getCustomFields() {
         return this.customFields;
     }
     /**
@@ -202,14 +202,14 @@ public class VehiclePresencesGetResponseItemsAccessMethod implements AdditionalD
         deserializerMap.put("color", (n) -> { this.setColor(n.getStringValue()); });
         deserializerMap.put("comments", (n) -> { this.setComments(n.getStringValue()); });
         deserializerMap.put("createdAt", (n) -> { this.setCreatedAt(n.getOffsetDateTimeValue()); });
-        deserializerMap.put("customFields", (n) -> { this.setCustomFields(n.getObjectValue(UntypedNode::createFromDiscriminatorValue)); });
+        deserializerMap.put("customFields", (n) -> { this.setCustomFields(eu.tillor.sdk.internal.Json.toNative(n.getObjectValue(UntypedNode::createFromDiscriminatorValue))); });
         deserializerMap.put("customerId", (n) -> { this.setCustomerId(n.getStringValue()); });
         deserializerMap.put("doNotAutoExtend", (n) -> { this.setDoNotAutoExtend(n.getBooleanValue()); });
         deserializerMap.put("id", (n) -> { this.setId(n.getStringValue()); });
         deserializerMap.put("lastAccessLogAt", (n) -> { this.setLastAccessLogAt(n.getOffsetDateTimeValue()); });
         deserializerMap.put("lastAccessLogEntryId", (n) -> { this.setLastAccessLogEntryId(n.getStringValue()); });
         deserializerMap.put("lastSyncedAt", (n) -> { this.setLastSyncedAt(n.getOffsetDateTimeValue()); });
-        deserializerMap.put("metadata", (n) -> { this.setMetadata(n.getObjectValue(UntypedNode::createFromDiscriminatorValue)); });
+        deserializerMap.put("metadata", (n) -> { this.setMetadata(eu.tillor.sdk.internal.Json.toNative(n.getObjectValue(UntypedNode::createFromDiscriminatorValue))); });
         deserializerMap.put("model", (n) -> { this.setModel(n.getStringValue()); });
         deserializerMap.put("periodFrom", (n) -> { this.setPeriodFrom(n.getOffsetDateTimeValue()); });
         deserializerMap.put("periodTo", (n) -> { this.setPeriodTo(n.getOffsetDateTimeValue()); });
@@ -254,10 +254,10 @@ public class VehiclePresencesGetResponseItemsAccessMethod implements AdditionalD
     }
     /**
      * Gets the metadata property value. The metadata property
-     * @return a {@link UntypedNode}
+     * @return a {@link Object}: a Map, List, String, Number, Boolean or null
      */
     @jakarta.annotation.Nullable
-    public UntypedNode getMetadata() {
+    public Object getMetadata() {
         return this.metadata;
     }
     /**
@@ -336,13 +336,13 @@ public class VehiclePresencesGetResponseItemsAccessMethod implements AdditionalD
         writer.writeStringValue("comments", this.getComments());
         writer.writeOffsetDateTimeValue("createdAt", this.getCreatedAt());
         writer.writeStringValue("customerId", this.getCustomerId());
-        writer.writeObjectValue("customFields", this.getCustomFields());
+        writer.writeObjectValue("customFields", eu.tillor.sdk.internal.Json.toNode(this.getCustomFields()));
         writer.writeBooleanValue("doNotAutoExtend", this.getDoNotAutoExtend());
         writer.writeStringValue("id", this.getId());
         writer.writeOffsetDateTimeValue("lastAccessLogAt", this.getLastAccessLogAt());
         writer.writeStringValue("lastAccessLogEntryId", this.getLastAccessLogEntryId());
         writer.writeOffsetDateTimeValue("lastSyncedAt", this.getLastSyncedAt());
-        writer.writeObjectValue("metadata", this.getMetadata());
+        writer.writeObjectValue("metadata", eu.tillor.sdk.internal.Json.toNode(this.getMetadata()));
         writer.writeStringValue("model", this.getModel());
         writer.writeOffsetDateTimeValue("periodFrom", this.getPeriodFrom());
         writer.writeOffsetDateTimeValue("periodTo", this.getPeriodTo());
@@ -351,7 +351,7 @@ public class VehiclePresencesGetResponseItemsAccessMethod implements AdditionalD
         writer.writeEnumValue("type", this.getType());
         writer.writeOffsetDateTimeValue("updatedAt", this.getUpdatedAt());
         writer.writeStringValue("value", this.getValue());
-        writer.writeAdditionalData(this.getAdditionalData());
+        writer.writeAdditionalData(eu.tillor.sdk.internal.Json.nodeValues(this.getAdditionalData()));
     }
     /**
      * Sets the AdditionalData property value. Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.
@@ -406,7 +406,7 @@ public class VehiclePresencesGetResponseItemsAccessMethod implements AdditionalD
      * Sets the customFields property value. The customFields property
      * @param value Value to set for the customFields property.
      */
-    public void setCustomFields(@jakarta.annotation.Nullable final UntypedNode value) {
+    public void setCustomFields(@jakarta.annotation.Nullable final Object value) {
         this.customFields = value;
     }
     /**
@@ -448,7 +448,7 @@ public class VehiclePresencesGetResponseItemsAccessMethod implements AdditionalD
      * Sets the metadata property value. The metadata property
      * @param value Value to set for the metadata property.
      */
-    public void setMetadata(@jakarta.annotation.Nullable final UntypedNode value) {
+    public void setMetadata(@jakarta.annotation.Nullable final Object value) {
         this.metadata = value;
     }
     /**

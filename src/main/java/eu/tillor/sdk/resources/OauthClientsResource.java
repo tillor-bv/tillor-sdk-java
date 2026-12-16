@@ -20,7 +20,7 @@ public final class OauthClientsResource {
      * Lists all OAuth clients for the authenticated user
      */
     public java.util.List<eu.tillor.sdk.generated.models.OAuthClient> list(RequestOptions request) {
-        return ctx.send(Ops.O23, new String[] {}, (a, p) -> new eu.tillor.sdk.generated.oauthclients.OauthClientsRequestBuilder(p, a), (b, c, page) -> b.get(rc -> c.accept(rc)), request);
+        return ctx.send(Ops.O23, new String[] {}, (a, p) -> new eu.tillor.sdk.generated.oauthclients.OauthClientsRequestBuilder(p, a), (b, c) -> b.get(rc -> c.accept(rc)), null, request);
     }
 
     /**
@@ -38,7 +38,7 @@ public final class OauthClientsResource {
      * Creates a new OAuth client for the authenticated user
      */
     public eu.tillor.sdk.generated.oauthclients.OauthClientsPostResponse create(eu.tillor.sdk.generated.oauthclients.OauthClientsPostRequestBody body, RequestOptions request) {
-        return ctx.send(Ops.O24, new String[] {}, (a, p) -> new eu.tillor.sdk.generated.oauthclients.OauthClientsRequestBuilder(p, a), (b, c, page) -> b.post(body, rc -> c.accept(rc)), request);
+        return ctx.send(Ops.O24, new String[] {}, (a, p) -> new eu.tillor.sdk.generated.oauthclients.OauthClientsRequestBuilder(p, a), (b, c) -> b.post(body, rc -> c.accept(rc)), null, request);
     }
 
     /**
@@ -56,7 +56,7 @@ public final class OauthClientsResource {
      * Updates an OAuth client
      */
     public eu.tillor.sdk.generated.models.OAuthClient update(String clientId, eu.tillor.sdk.generated.oauthclients.item.WithClientPutRequestBody body, RequestOptions request) {
-        return ctx.send(Ops.O25, new String[] {clientId}, (a, p) -> new eu.tillor.sdk.generated.oauthclients.item.WithClientItemRequestBuilder(p, a), (b, c, page) -> b.put(body, rc -> c.accept(rc)), request);
+        return ctx.send(Ops.O25, new String[] {clientId}, (a, p) -> new eu.tillor.sdk.generated.oauthclients.item.WithClientItemRequestBuilder(p, a), (b, c) -> b.put(body, rc -> c.accept(rc)), null, request);
     }
 
     /**
@@ -74,7 +74,7 @@ public final class OauthClientsResource {
      * Deletes an OAuth client
      */
     public eu.tillor.sdk.generated.oauthclients.item.WithClientDeleteResponse delete(String clientId, RequestOptions request) {
-        return ctx.send(Ops.O26, new String[] {clientId}, (a, p) -> new eu.tillor.sdk.generated.oauthclients.item.WithClientItemRequestBuilder(p, a), (b, c, page) -> b.delete(rc -> c.accept(rc)), request);
+        return ctx.send(Ops.O26, new String[] {clientId}, (a, p) -> new eu.tillor.sdk.generated.oauthclients.item.WithClientItemRequestBuilder(p, a), (b, c) -> b.delete(rc -> c.accept(rc)), null, request);
     }
 
     /**
@@ -92,7 +92,7 @@ public final class OauthClientsResource {
      * Rotates the client secret (confidential clients only)
      */
     public eu.tillor.sdk.generated.oauthclients.item.rotatesecret.RotateSecretPostResponse rotateSecret(String clientId, RequestOptions request) {
-        return ctx.send(Ops.O27, new String[] {clientId}, (a, p) -> new eu.tillor.sdk.generated.oauthclients.item.rotatesecret.RotateSecretRequestBuilder(p, a), (b, c, page) -> b.post(rc -> c.accept(rc)), request);
+        return ctx.send(Ops.O27, new String[] {clientId}, (a, p) -> new eu.tillor.sdk.generated.oauthclients.item.rotatesecret.RotateSecretRequestBuilder(p, a), (b, c) -> b.post(rc -> c.accept(rc)), null, request);
     }
 
     /**

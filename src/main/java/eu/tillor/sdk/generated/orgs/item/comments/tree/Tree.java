@@ -95,7 +95,7 @@ public class Tree implements AdditionalDataHolder, Parsable {
     /**
      * The replies property
      */
-    private UntypedNode replies;
+    private Object replies;
     /**
      * Only in the response when the request has `include=reservation`.
      */
@@ -170,7 +170,7 @@ public class Tree implements AdditionalDataHolder, Parsable {
      */
     @jakarta.annotation.Nonnull
     public Map<String, Object> getAdditionalData() {
-        return this.additionalData;
+        return eu.tillor.sdk.internal.Json.nativeValues(this.additionalData);
     }
     /**
      * Gets the attachments property value. Only in the response when the request has `include=attachments`.
@@ -254,7 +254,7 @@ public class Tree implements AdditionalDataHolder, Parsable {
         deserializerMap.put("paymentReport", (n) -> { this.setPaymentReport(n.getObjectValue(TreePaymentReport::createFromDiscriminatorValue)); });
         deserializerMap.put("paymentReportId", (n) -> { this.setPaymentReportId(n.getStringValue()); });
         deserializerMap.put("pinned", (n) -> { this.setPinned(n.getBooleanValue()); });
-        deserializerMap.put("replies", (n) -> { this.setReplies(n.getObjectValue(UntypedNode::createFromDiscriminatorValue)); });
+        deserializerMap.put("replies", (n) -> { this.setReplies(eu.tillor.sdk.internal.Json.toNative(n.getObjectValue(UntypedNode::createFromDiscriminatorValue))); });
         deserializerMap.put("reservation", (n) -> { this.setReservation(n.getObjectValue(TreeReservation::createFromDiscriminatorValue)); });
         deserializerMap.put("reservationId", (n) -> { this.setReservationId(n.getStringValue()); });
         deserializerMap.put("resolvedAt", (n) -> { this.setResolvedAt(n.getOffsetDateTimeValue()); });
@@ -368,10 +368,10 @@ public class Tree implements AdditionalDataHolder, Parsable {
     }
     /**
      * Gets the replies property value. The replies property
-     * @return a {@link UntypedNode}
+     * @return a {@link Object}: a Map, List, String, Number, Boolean or null
      */
     @jakarta.annotation.Nullable
-    public UntypedNode getReplies() {
+    public Object getReplies() {
         return this.replies;
     }
     /**
@@ -503,7 +503,7 @@ public class Tree implements AdditionalDataHolder, Parsable {
         writer.writeObjectValue("paymentReport", this.getPaymentReport());
         writer.writeStringValue("paymentReportId", this.getPaymentReportId());
         writer.writeBooleanValue("pinned", this.getPinned());
-        writer.writeObjectValue("replies", this.getReplies());
+        writer.writeObjectValue("replies", eu.tillor.sdk.internal.Json.toNode(this.getReplies()));
         writer.writeObjectValue("reservation", this.getReservation());
         writer.writeStringValue("reservationId", this.getReservationId());
         writer.writeOffsetDateTimeValue("resolvedAt", this.getResolvedAt());
@@ -517,7 +517,7 @@ public class Tree implements AdditionalDataHolder, Parsable {
         writer.writeObjectValue("terrain", this.getTerrain());
         writer.writeStringValue("terrainId", this.getTerrainId());
         writer.writeOffsetDateTimeValue("updatedAt", this.getUpdatedAt());
-        writer.writeAdditionalData(this.getAdditionalData());
+        writer.writeAdditionalData(eu.tillor.sdk.internal.Json.nodeValues(this.getAdditionalData()));
     }
     /**
      * Sets the AdditionalData property value. Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.
@@ -663,7 +663,7 @@ public class Tree implements AdditionalDataHolder, Parsable {
      * Sets the replies property value. The replies property
      * @param value Value to set for the replies property.
      */
-    public void setReplies(@jakarta.annotation.Nullable final UntypedNode value) {
+    public void setReplies(@jakarta.annotation.Nullable final Object value) {
         this.replies = value;
     }
     /**

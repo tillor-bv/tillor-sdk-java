@@ -96,7 +96,7 @@ public class GetResponse implements AdditionalDataHolder, Parsable {
     /**
      * The participantCustomFields property
      */
-    private UntypedNode participantCustomFields;
+    private Object participantCustomFields;
     /**
      * The participantDisplayName property
      */
@@ -128,7 +128,7 @@ public class GetResponse implements AdditionalDataHolder, Parsable {
     /**
      * The participantTracingData property
      */
-    private UntypedNode participantTracingData;
+    private Object participantTracingData;
     /**
      * The participantTypingExpiresAt property
      */
@@ -199,7 +199,7 @@ public class GetResponse implements AdditionalDataHolder, Parsable {
      */
     @jakarta.annotation.Nonnull
     public Map<String, Object> getAdditionalData() {
-        return this.additionalData;
+        return eu.tillor.sdk.internal.Json.nativeValues(this.additionalData);
     }
     /**
      * Gets the aiAssistantMode property value. The aiAssistantMode property
@@ -307,7 +307,7 @@ public class GetResponse implements AdditionalDataHolder, Parsable {
         deserializerMap.put("participantAvatarS3Folder", (n) -> { this.setParticipantAvatarS3Folder(n.getStringValue()); });
         deserializerMap.put("participantAvatarS3Key", (n) -> { this.setParticipantAvatarS3Key(n.getStringValue()); });
         deserializerMap.put("participantCurrentPageUrl", (n) -> { this.setParticipantCurrentPageUrl(n.getStringValue()); });
-        deserializerMap.put("participantCustomFields", (n) -> { this.setParticipantCustomFields(n.getObjectValue(UntypedNode::createFromDiscriminatorValue)); });
+        deserializerMap.put("participantCustomFields", (n) -> { this.setParticipantCustomFields(eu.tillor.sdk.internal.Json.toNative(n.getObjectValue(UntypedNode::createFromDiscriminatorValue))); });
         deserializerMap.put("participantDisplayName", (n) -> { this.setParticipantDisplayName(n.getStringValue()); });
         deserializerMap.put("participantEmail", (n) -> { this.setParticipantEmail(n.getStringValue()); });
         deserializerMap.put("participantExternalId", (n) -> { this.setParticipantExternalId(n.getStringValue()); });
@@ -315,7 +315,7 @@ public class GetResponse implements AdditionalDataHolder, Parsable {
         deserializerMap.put("participantLastSeenAt", (n) -> { this.setParticipantLastSeenAt(n.getOffsetDateTimeValue()); });
         deserializerMap.put("participantLocale", (n) -> { this.setParticipantLocale(n.getStringValue()); });
         deserializerMap.put("participantPhone", (n) -> { this.setParticipantPhone(n.getStringValue()); });
-        deserializerMap.put("participantTracingData", (n) -> { this.setParticipantTracingData(n.getObjectValue(UntypedNode::createFromDiscriminatorValue)); });
+        deserializerMap.put("participantTracingData", (n) -> { this.setParticipantTracingData(eu.tillor.sdk.internal.Json.toNative(n.getObjectValue(UntypedNode::createFromDiscriminatorValue))); });
         deserializerMap.put("participantTypingExpiresAt", (n) -> { this.setParticipantTypingExpiresAt(n.getOffsetDateTimeValue()); });
         deserializerMap.put("participantUnreadFollowupEmailSentAt", (n) -> { this.setParticipantUnreadFollowupEmailSentAt(n.getOffsetDateTimeValue()); });
         deserializerMap.put("participantUserAgent", (n) -> { this.setParticipantUserAgent(n.getStringValue()); });
@@ -404,10 +404,10 @@ public class GetResponse implements AdditionalDataHolder, Parsable {
     }
     /**
      * Gets the participantCustomFields property value. The participantCustomFields property
-     * @return a {@link UntypedNode}
+     * @return a {@link Object}: a Map, List, String, Number, Boolean or null
      */
     @jakarta.annotation.Nullable
-    public UntypedNode getParticipantCustomFields() {
+    public Object getParticipantCustomFields() {
         return this.participantCustomFields;
     }
     /**
@@ -468,10 +468,10 @@ public class GetResponse implements AdditionalDataHolder, Parsable {
     }
     /**
      * Gets the participantTracingData property value. The participantTracingData property
-     * @return a {@link UntypedNode}
+     * @return a {@link Object}: a Map, List, String, Number, Boolean or null
      */
     @jakarta.annotation.Nullable
-    public UntypedNode getParticipantTracingData() {
+    public Object getParticipantTracingData() {
         return this.participantTracingData;
     }
     /**
@@ -595,7 +595,7 @@ public class GetResponse implements AdditionalDataHolder, Parsable {
         writer.writeStringValue("participantAvatarS3Folder", this.getParticipantAvatarS3Folder());
         writer.writeStringValue("participantAvatarS3Key", this.getParticipantAvatarS3Key());
         writer.writeStringValue("participantCurrentPageUrl", this.getParticipantCurrentPageUrl());
-        writer.writeObjectValue("participantCustomFields", this.getParticipantCustomFields());
+        writer.writeObjectValue("participantCustomFields", eu.tillor.sdk.internal.Json.toNode(this.getParticipantCustomFields()));
         writer.writeStringValue("participantDisplayName", this.getParticipantDisplayName());
         writer.writeStringValue("participantEmail", this.getParticipantEmail());
         writer.writeStringValue("participantExternalId", this.getParticipantExternalId());
@@ -603,7 +603,7 @@ public class GetResponse implements AdditionalDataHolder, Parsable {
         writer.writeOffsetDateTimeValue("participantLastSeenAt", this.getParticipantLastSeenAt());
         writer.writeStringValue("participantLocale", this.getParticipantLocale());
         writer.writeStringValue("participantPhone", this.getParticipantPhone());
-        writer.writeObjectValue("participantTracingData", this.getParticipantTracingData());
+        writer.writeObjectValue("participantTracingData", eu.tillor.sdk.internal.Json.toNode(this.getParticipantTracingData()));
         writer.writeOffsetDateTimeValue("participantTypingExpiresAt", this.getParticipantTypingExpiresAt());
         writer.writeOffsetDateTimeValue("participantUnreadFollowupEmailSentAt", this.getParticipantUnreadFollowupEmailSentAt());
         writer.writeStringValue("participantUserAgent", this.getParticipantUserAgent());
@@ -616,7 +616,7 @@ public class GetResponse implements AdditionalDataHolder, Parsable {
         writer.writeBooleanValue("whatsAppCanSendPaidMessages", this.getWhatsAppCanSendPaidMessages());
         writer.writeBooleanValue("whatsAppOutOfWindowTemplateConfigured", this.getWhatsAppOutOfWindowTemplateConfigured());
         writer.writeEnumValue("whatsAppOutOfWindowTemplateStatus", this.getWhatsAppOutOfWindowTemplateStatus());
-        writer.writeAdditionalData(this.getAdditionalData());
+        writer.writeAdditionalData(eu.tillor.sdk.internal.Json.nodeValues(this.getAdditionalData()));
     }
     /**
      * Sets the AdditionalData property value. Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.
@@ -762,7 +762,7 @@ public class GetResponse implements AdditionalDataHolder, Parsable {
      * Sets the participantCustomFields property value. The participantCustomFields property
      * @param value Value to set for the participantCustomFields property.
      */
-    public void setParticipantCustomFields(@jakarta.annotation.Nullable final UntypedNode value) {
+    public void setParticipantCustomFields(@jakarta.annotation.Nullable final Object value) {
         this.participantCustomFields = value;
     }
     /**
@@ -818,7 +818,7 @@ public class GetResponse implements AdditionalDataHolder, Parsable {
      * Sets the participantTracingData property value. The participantTracingData property
      * @param value Value to set for the participantTracingData property.
      */
-    public void setParticipantTracingData(@jakarta.annotation.Nullable final UntypedNode value) {
+    public void setParticipantTracingData(@jakarta.annotation.Nullable final Object value) {
         this.participantTracingData = value;
     }
     /**

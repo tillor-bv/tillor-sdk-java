@@ -17,7 +17,7 @@ public class MeterCabinetWithRelationsTerrainGeoJsonMember1GeometriesMember2 imp
     /**
      * The coordinates property
      */
-    private UntypedNode coordinates;
+    private Object coordinates;
     /**
      * The type property
      */
@@ -44,14 +44,14 @@ public class MeterCabinetWithRelationsTerrainGeoJsonMember1GeometriesMember2 imp
      */
     @jakarta.annotation.Nonnull
     public Map<String, Object> getAdditionalData() {
-        return this.additionalData;
+        return eu.tillor.sdk.internal.Json.nativeValues(this.additionalData);
     }
     /**
      * Gets the coordinates property value. The coordinates property
-     * @return a {@link UntypedNode}
+     * @return a {@link Object}: a Map, List, String, Number, Boolean or null
      */
     @jakarta.annotation.Nullable
-    public UntypedNode getCoordinates() {
+    public Object getCoordinates() {
         return this.coordinates;
     }
     /**
@@ -61,7 +61,7 @@ public class MeterCabinetWithRelationsTerrainGeoJsonMember1GeometriesMember2 imp
     @jakarta.annotation.Nonnull
     public Map<String, java.util.function.Consumer<ParseNode>> getFieldDeserializers() {
         final HashMap<String, java.util.function.Consumer<ParseNode>> deserializerMap = new HashMap<String, java.util.function.Consumer<ParseNode>>(2);
-        deserializerMap.put("coordinates", (n) -> { this.setCoordinates(n.getObjectValue(UntypedNode::createFromDiscriminatorValue)); });
+        deserializerMap.put("coordinates", (n) -> { this.setCoordinates(eu.tillor.sdk.internal.Json.toNative(n.getObjectValue(UntypedNode::createFromDiscriminatorValue))); });
         deserializerMap.put("type", (n) -> { this.setType(n.getStringValue()); });
         return deserializerMap;
     }
@@ -79,9 +79,9 @@ public class MeterCabinetWithRelationsTerrainGeoJsonMember1GeometriesMember2 imp
      */
     public void serialize(@jakarta.annotation.Nonnull final SerializationWriter writer) {
         Objects.requireNonNull(writer);
-        writer.writeObjectValue("coordinates", this.getCoordinates());
+        writer.writeObjectValue("coordinates", eu.tillor.sdk.internal.Json.toNode(this.getCoordinates()));
         writer.writeStringValue("type", this.getType());
-        writer.writeAdditionalData(this.getAdditionalData());
+        writer.writeAdditionalData(eu.tillor.sdk.internal.Json.nodeValues(this.getAdditionalData()));
     }
     /**
      * Sets the AdditionalData property value. Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.
@@ -94,7 +94,7 @@ public class MeterCabinetWithRelationsTerrainGeoJsonMember1GeometriesMember2 imp
      * Sets the coordinates property value. The coordinates property
      * @param value Value to set for the coordinates property.
      */
-    public void setCoordinates(@jakarta.annotation.Nullable final UntypedNode value) {
+    public void setCoordinates(@jakarta.annotation.Nullable final Object value) {
         this.coordinates = value;
     }
     /**

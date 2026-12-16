@@ -26,7 +26,7 @@ public class DefinitionsPostRequestBodyDefinitionMember10Config implements Addit
     /**
      * The fields property
      */
-    private UntypedNode fields;
+    private Object fields;
     /**
      * The overflow property
      */
@@ -61,7 +61,7 @@ public class DefinitionsPostRequestBodyDefinitionMember10Config implements Addit
      */
     @jakarta.annotation.Nonnull
     public Map<String, Object> getAdditionalData() {
-        return this.additionalData;
+        return eu.tillor.sdk.internal.Json.nativeValues(this.additionalData);
     }
     /**
      * Gets the columns property value. The columns property
@@ -88,7 +88,7 @@ public class DefinitionsPostRequestBodyDefinitionMember10Config implements Addit
         final HashMap<String, java.util.function.Consumer<ParseNode>> deserializerMap = new HashMap<String, java.util.function.Consumer<ParseNode>>(6);
         deserializerMap.put("columns", (n) -> { this.setColumns(n.getObjectValue(DefinitionsPostRequestBodyDefinitionMember10ConfigColumns::createFromDiscriminatorValue)); });
         deserializerMap.put("display", (n) -> { this.setDisplay(n.getEnumValue(DefinitionsPostRequestBodyDefinitionMember10ConfigDisplay::forValue)); });
-        deserializerMap.put("fields", (n) -> { this.setFields(n.getObjectValue(UntypedNode::createFromDiscriminatorValue)); });
+        deserializerMap.put("fields", (n) -> { this.setFields(eu.tillor.sdk.internal.Json.toNative(n.getObjectValue(UntypedNode::createFromDiscriminatorValue))); });
         deserializerMap.put("overflow", (n) -> { this.setOverflow(n.getEnumValue(DefinitionsPostRequestBodyDefinitionMember10ConfigOverflow::forValue)); });
         deserializerMap.put("separator", (n) -> { this.setSeparator(n.getBooleanValue()); });
         deserializerMap.put("showTitle", (n) -> { this.setShowTitle(n.getBooleanValue()); });
@@ -96,10 +96,10 @@ public class DefinitionsPostRequestBodyDefinitionMember10Config implements Addit
     }
     /**
      * Gets the fields property value. The fields property
-     * @return a {@link UntypedNode}
+     * @return a {@link Object}: a Map, List, String, Number, Boolean or null
      */
     @jakarta.annotation.Nullable
-    public UntypedNode getFields() {
+    public Object getFields() {
         return this.fields;
     }
     /**
@@ -134,11 +134,11 @@ public class DefinitionsPostRequestBodyDefinitionMember10Config implements Addit
         Objects.requireNonNull(writer);
         writer.writeObjectValue("columns", this.getColumns());
         writer.writeEnumValue("display", this.getDisplay());
-        writer.writeObjectValue("fields", this.getFields());
+        writer.writeObjectValue("fields", eu.tillor.sdk.internal.Json.toNode(this.getFields()));
         writer.writeEnumValue("overflow", this.getOverflow());
         writer.writeBooleanValue("separator", this.getSeparator());
         writer.writeBooleanValue("showTitle", this.getShowTitle());
-        writer.writeAdditionalData(this.getAdditionalData());
+        writer.writeAdditionalData(eu.tillor.sdk.internal.Json.nodeValues(this.getAdditionalData()));
     }
     /**
      * Sets the AdditionalData property value. Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.
@@ -165,7 +165,7 @@ public class DefinitionsPostRequestBodyDefinitionMember10Config implements Addit
      * Sets the fields property value. The fields property
      * @param value Value to set for the fields property.
      */
-    public void setFields(@jakarta.annotation.Nullable final UntypedNode value) {
+    public void setFields(@jakarta.annotation.Nullable final Object value) {
         this.fields = value;
     }
     /**

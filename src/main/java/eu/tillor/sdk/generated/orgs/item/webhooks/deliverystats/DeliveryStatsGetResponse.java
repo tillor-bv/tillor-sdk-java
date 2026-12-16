@@ -47,7 +47,7 @@ public class DeliveryStatsGetResponse implements AdditionalDataHolder, Parsable 
      */
     @jakarta.annotation.Nonnull
     public Map<String, Object> getAdditionalData() {
-        return this.additionalData;
+        return eu.tillor.sdk.internal.Json.nativeValues(this.additionalData);
     }
     /**
      * Gets the byWebhook property value. The byWebhook property
@@ -94,7 +94,7 @@ public class DeliveryStatsGetResponse implements AdditionalDataHolder, Parsable 
         writer.writeCollectionOfObjectValues("byWebhook", this.getByWebhook());
         writer.writeIntegerValue("pendingRetry", this.getPendingRetry());
         writer.writeIntegerValue("permanentlyFailed", this.getPermanentlyFailed());
-        writer.writeAdditionalData(this.getAdditionalData());
+        writer.writeAdditionalData(eu.tillor.sdk.internal.Json.nodeValues(this.getAdditionalData()));
     }
     /**
      * Sets the AdditionalData property value. Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.

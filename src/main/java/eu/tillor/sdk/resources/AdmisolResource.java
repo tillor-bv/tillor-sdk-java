@@ -20,7 +20,7 @@ public final class AdmisolResource {
      * Retrieves a list of open customer documents (invoices) from Admisol.
      */
     public eu.tillor.sdk.generated.orgs.item.admisol.custopendocs.CustOpenDocsGetResponse custOpenDocs(RequestOptions request) {
-        return ctx.send(Ops.O649, new String[] {}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.admisol.custopendocs.CustOpenDocsRequestBuilder(p, a), (b, c, page) -> b.get(rc -> c.accept(rc)), request);
+        return ctx.send(Ops.O649, new String[] {}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.admisol.custopendocs.CustOpenDocsRequestBuilder(p, a), (b, c) -> b.get(rc -> c.accept(rc)), null, request);
     }
 
     /**

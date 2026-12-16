@@ -76,7 +76,7 @@ public class BankAccounts implements AdditionalDataHolder, Parsable {
      */
     @jakarta.annotation.Nonnull
     public Map<String, Object> getAdditionalData() {
-        return this.additionalData;
+        return eu.tillor.sdk.internal.Json.nativeValues(this.additionalData);
     }
     /**
      * Gets the balance property value. The balance property
@@ -193,7 +193,7 @@ public class BankAccounts implements AdditionalDataHolder, Parsable {
         writer.writeOffsetDateTimeValue("latestValueDate", this.getLatestValueDate());
         writer.writeStringValue("name", this.getName());
         writer.writeDoubleValue("transactionCount", this.getTransactionCount());
-        writer.writeAdditionalData(this.getAdditionalData());
+        writer.writeAdditionalData(eu.tillor.sdk.internal.Json.nodeValues(this.getAdditionalData()));
     }
     /**
      * Sets the AdditionalData property value. Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.

@@ -17,6 +17,7 @@ import eu.tillor.sdk.TillorCredentials;
 import java.io.ByteArrayInputStream;
 import java.io.InputStream;
 import java.util.HashMap;
+import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
 import java.util.concurrent.ConcurrentHashMap;
@@ -29,10 +30,16 @@ public final class ClientContext {
     /** Describes one operation for the runtime; the generated resources pass it. */
     public record Operation(String key, String method, boolean orgScoped, boolean idempotent, String[] placeholders, String organizationPlaceholder) {}
 
-    /** Runs a Kiota builder method with the SDK's request configuration and, for lists, a page number. */
+    /** Runs a Kiota builder method with the SDK's request configuration (headers and the request context). */
     @FunctionalInterface
     public interface Call<B, R> {
-        R run(B builder, Consumer<BaseRequestConfiguration> configure, Integer page);
+        R run(B builder, Consumer<BaseRequestConfiguration> configure);
+    }
+
+    /** A new query object filled in by the caller's lambda. */
+    public static <Q extends TillorQuery> Q query(Q query, Consumer<Q> options) {
+        if (options != null) options.accept(query);
+        return query;
     }
 
     private final RequestAdapter adapter;
@@ -87,11 +94,11 @@ public final class ClientContext {
         return map;
     }
 
-    public <B, R> R send(Operation op, String[] pathValues, BiFunction<RequestAdapter, HashMap<String, Object>, B> build, Call<B, R> call, RequestOptions request) {
-        return send(op, pathValues, build, call, request, null);
+    public <B, R> R send(Operation op, String[] pathValues, BiFunction<RequestAdapter, HashMap<String, Object>, B> build, Call<B, R> call, TillorQuery query, RequestOptions request) {
+        return send(op, pathValues, build, call, query, request, null);
     }
 
-    private <B, R> R send(Operation op, String[] pathValues, BiFunction<RequestAdapter, HashMap<String, Object>, B> build, Call<B, R> call, RequestOptions request, Integer page) {
+    private <B, R> R send(Operation op, String[] pathValues, BiFunction<RequestAdapter, HashMap<String, Object>, B> build, Call<B, R> call, TillorQuery query, RequestOptions request, Integer page) {
         RequestOptions r = request == null ? RequestOptions.NONE : request;
         String org = null;
         if (op.orgScoped()) {
@@ -111,13 +118,16 @@ public final class ClientContext {
         Map<String, String> headers = new HashMap<>(r.headers() == null ? Map.of() : r.headers());
         if (r.idempotencyKey() != null) headers.put("Idempotency-Key", r.idempotencyKey());
         boolean retryable = op.idempotent() || headers.keySet().stream().anyMatch(h -> h.equalsIgnoreCase("Idempotency-Key"));
-        RequestContext ctx = new RequestContext(op.method(), org, retryable, credentials, r.timeout(), r.maxRetries());
+        LinkedHashMap<String, Object> params = query == null ? new LinkedHashMap<>() : query.toQueryMap();
+        if (page != null) params.put("page", page);
+        String queryString = QueryString.encode(op.key(), params);
+        RequestContext ctx = new RequestContext(op.method(), org, retryable, credentials, r.timeout(), r.maxRetries(), queryString);
         Consumer<BaseRequestConfiguration> configure = c -> {
             headers.forEach((k, v) -> c.headers.add(k, v));
             c.options.add(ctx);
         };
         try {
-            return call.run(build.apply(adapter, pathParameters), configure, page);
+            return call.run(build.apply(adapter, pathParameters), configure);
         } catch (RuntimeException e) {
             for (Throwable t = e; t != null; t = t.getCause()) {
                 if (t instanceof TillorInterceptor.TillorConnectionIOException io) throw io.error();
@@ -127,19 +137,19 @@ public final class ClientContext {
     }
 
     public <B, R, T> Page<T> page(Operation op, String[] pathValues, BiFunction<RequestAdapter, HashMap<String, Object>, B> build, Call<B, R> call,
-                                  Function<R, List<T>> items, Function<R, Object> meta, RequestOptions request) {
-        return load(op, pathValues, build, call, items, meta, request, null);
+                                  Function<R, List<T>> items, Function<R, Object> meta, TillorQuery query, RequestOptions request) {
+        return load(op, pathValues, build, call, items, meta, query, request, null);
     }
 
     private <B, R, T> Page<T> load(Operation op, String[] pathValues, BiFunction<RequestAdapter, HashMap<String, Object>, B> build, Call<B, R> call,
-                                   Function<R, List<T>> items, Function<R, Object> meta, RequestOptions request, Integer page) {
-        R response = send(op, pathValues, build, call, request, page);
+                                   Function<R, List<T>> items, Function<R, Object> meta, TillorQuery query, RequestOptions request, Integer page) {
+        R response = send(op, pathValues, build, call, query, request, page);
         return new Page<>(response == null ? List.of() : items.apply(response), PaginationInfo.from(response == null ? null : meta.apply(response)),
-                p -> load(op, pathValues, build, call, items, meta, request, p));
+                p -> load(op, pathValues, build, call, items, meta, query, request, p));
     }
 
     public <B, R, T> PageIterable<T> iterate(Operation op, String[] pathValues, BiFunction<RequestAdapter, HashMap<String, Object>, B> build, Call<B, R> call,
-                                             Function<R, List<T>> items, Function<R, Object> meta, RequestOptions request) {
-        return new PageIterable<>(() -> page(op, pathValues, build, call, items, meta, request));
+                                             Function<R, List<T>> items, Function<R, Object> meta, TillorQuery query, RequestOptions request) {
+        return new PageIterable<>(() -> page(op, pathValues, build, call, items, meta, query, request));
     }
 }

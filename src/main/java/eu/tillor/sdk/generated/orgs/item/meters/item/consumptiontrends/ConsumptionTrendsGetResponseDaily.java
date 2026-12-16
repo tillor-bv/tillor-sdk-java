@@ -43,7 +43,7 @@ public class ConsumptionTrendsGetResponseDaily implements AdditionalDataHolder, 
      */
     @jakarta.annotation.Nonnull
     public Map<String, Object> getAdditionalData() {
-        return this.additionalData;
+        return eu.tillor.sdk.internal.Json.nativeValues(this.additionalData);
     }
     /**
      * Gets the consumption property value. The consumption property
@@ -80,7 +80,7 @@ public class ConsumptionTrendsGetResponseDaily implements AdditionalDataHolder, 
         Objects.requireNonNull(writer);
         writer.writeDoubleValue("consumption", this.getConsumption());
         writer.writeStringValue("date", this.getDate());
-        writer.writeAdditionalData(this.getAdditionalData());
+        writer.writeAdditionalData(eu.tillor.sdk.internal.Json.nodeValues(this.getAdditionalData()));
     }
     /**
      * Sets the AdditionalData property value. Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.

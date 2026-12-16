@@ -14,13 +14,270 @@ public final class IdentityDocumentScansResource {
         this.ctx = ctx;
     }
 
-    /**
-     * List Identity Document Scans
-     *
-     * Lists identity document scans with pagination, filtering, and sorting.
-     */
-    public eu.tillor.sdk.Page<eu.tillor.sdk.generated.models.IdentityDocumentScanWithRelations> page(Consumer<eu.tillor.sdk.generated.orgs.item.identitydocumentscans.IdentityDocumentScansRequestBuilder.GetQueryParameters> options, RequestOptions request) {
-        return ctx.page(Ops.O491, new String[] {}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.identitydocumentscans.IdentityDocumentScansRequestBuilder(p, a), (b, c, page) -> b.get(rc -> { c.accept(rc); if (options != null) options.accept(rc.queryParameters); if (page != null) rc.queryParameters.page = page; }), r -> r.getItems(), r -> r.getMeta(), request);
+    /** Query parameters of {@code identityDocumentScans.list}. Unset fields are not sent. */
+    public static final class ListQuery implements eu.tillor.sdk.internal.TillorQuery {
+        /**
+         * Accepts: integer.
+         */
+        public Integer page;
+        /**
+         * Accepts: integer.
+         */
+        public Integer limit;
+        /**
+         * Accepts: "id" | "provider" | "documentKind" | "fileCount" | "customerId" | "contactId" | "matchingCustomerId" | "matchingByPersonalNumber" | "createdAt".
+         * The values are in {@link SortBy}.
+         */
+        public SortBy sortBy;
+        /**
+         * Accepts: "asc" | "desc".
+         * The values are in {@link SortDir}.
+         */
+        public SortDir sortDir;
+        /**
+         * Accepts: ("customer" | "contact" | "matchingCustomer" | "printQueueJobs" | "eventLogs" | "auditLogs")[].
+         * The values are in {@link Include}.
+         */
+        public java.util.List<Include> include;
+        /**
+         * Accepts: string | string[] | null.
+         * Build it with {@link eu.tillor.sdk.Filter}.
+         */
+        public eu.tillor.sdk.Filter customerId;
+        /**
+         * Accepts: string | string[] | null.
+         * Build it with {@link eu.tillor.sdk.Filter}.
+         */
+        public eu.tillor.sdk.Filter contactId;
+        /**
+         * Accepts: string | string[] | null.
+         * Build it with {@link eu.tillor.sdk.Filter}.
+         */
+        public eu.tillor.sdk.Filter matchingCustomerId;
+        /**
+         * Accepts: "OSMOND" | "OSMOND"[] | {in, notIn}.
+         * Build it with {@link eu.tillor.sdk.Filter}; the values are in {@link Provider}.
+         */
+        public eu.tillor.sdk.Filter provider;
+        /**
+         * Accepts: "ID_CARD" | "PASSPORT" | "DRIVER_LICENSE" | "VISA" | "RESIDENCE_PERMIT" | "TRAVEL_DOCUMENT" | "BOARDING_PASS" | "VEHICLE_REGISTRATION" | "PAYMENT_CARD" | "UNKNOWN" | ("ID_CARD" | "PASSPORT" | "DRIVER_LICENSE" | "VISA" | "RESIDENCE_PERMIT" | "TRAVEL_DOCUMENT" | "BOARDING_PASS" | "VEHICLE_REGISTRATION" | "PAYMENT_CARD" | "UNKNOWN")[] | {in, notIn}.
+         * Build it with {@link eu.tillor.sdk.Filter}; the values are in {@link DocumentKind}.
+         */
+        public eu.tillor.sdk.Filter documentKind;
+        /**
+         * Accepts: boolean.
+         */
+        public Boolean matchingByPersonalNumber;
+        /**
+         * Accepts: number | {or} | {min, max, eq}.
+         * Build it with {@link eu.tillor.sdk.Filter}.
+         */
+        public eu.tillor.sdk.Filter fileCount;
+        /**
+         * Accepts: {from, to} | null.
+         * Build it with {@link eu.tillor.sdk.Filter}.
+         */
+        public eu.tillor.sdk.Filter createdAt;
+        /**
+         * Accepts: boolean.
+         */
+        public Boolean hasPrintQueueJobs;
+        /**
+         * Accepts: boolean.
+         */
+        public Boolean hasNoPrintQueueJobs;
+        /**
+         * Accepts: boolean.
+         */
+        public Boolean hasEventLogs;
+        /**
+         * Accepts: boolean.
+         */
+        public Boolean hasNoEventLogs;
+        /**
+         * Accepts: boolean.
+         */
+        public Boolean hasAuditLogs;
+        /**
+         * Accepts: boolean.
+         */
+        public Boolean hasNoAuditLogs;
+        /**
+         * Accepts: string | string[] | {in, contains, startsWith, endsWith, mode}.
+         * Build it with {@link eu.tillor.sdk.Filter}.
+         */
+        public eu.tillor.sdk.Filter printQueueJobId;
+        /**
+         * Accepts: string | string[] | {in, contains, startsWith, endsWith, mode}.
+         * Build it with {@link eu.tillor.sdk.Filter}.
+         */
+        public eu.tillor.sdk.Filter eventLogId;
+        /**
+         * Accepts: string | string[] | {in, contains, startsWith, endsWith, mode}.
+         * Build it with {@link eu.tillor.sdk.Filter}.
+         */
+        public eu.tillor.sdk.Filter auditLogId;
+        /**
+         * Accepts: boolean.
+         */
+        public Boolean hasCustomer;
+        /**
+         * Accepts: boolean.
+         */
+        public Boolean hasNoCustomer;
+        /**
+         * Accepts: boolean.
+         */
+        public Boolean hasContact;
+        /**
+         * Accepts: boolean.
+         */
+        public Boolean hasNoContact;
+        /**
+         * Accepts: boolean.
+         */
+        public Boolean hasMatchingCustomer;
+        /**
+         * Accepts: boolean.
+         */
+        public Boolean hasNoMatchingCustomer;
+
+        /** Values the API accepts for {@code sortBy}. */
+        public enum SortBy implements com.microsoft.kiota.serialization.ValuedEnum {
+            Id("id"),
+            Provider("provider"),
+            DocumentKind("documentKind"),
+            FileCount("fileCount"),
+            CustomerId("customerId"),
+            ContactId("contactId"),
+            MatchingCustomerId("matchingCustomerId"),
+            MatchingByPersonalNumber("matchingByPersonalNumber"),
+            CreatedAt("createdAt");
+
+            private final String value;
+
+            SortBy(String value) {
+                this.value = value;
+            }
+
+            @Override
+            public String getValue() {
+                return value;
+            }
+        }
+
+        /** Values the API accepts for {@code sortDir}. */
+        public enum SortDir implements com.microsoft.kiota.serialization.ValuedEnum {
+            Asc("asc"),
+            Desc("desc");
+
+            private final String value;
+
+            SortDir(String value) {
+                this.value = value;
+            }
+
+            @Override
+            public String getValue() {
+                return value;
+            }
+        }
+
+        /** Values the API accepts for {@code include}. */
+        public enum Include implements com.microsoft.kiota.serialization.ValuedEnum {
+            Customer("customer"),
+            Contact("contact"),
+            MatchingCustomer("matchingCustomer"),
+            PrintQueueJobs("printQueueJobs"),
+            EventLogs("eventLogs"),
+            AuditLogs("auditLogs");
+
+            private final String value;
+
+            Include(String value) {
+                this.value = value;
+            }
+
+            @Override
+            public String getValue() {
+                return value;
+            }
+        }
+
+        /** Values the API accepts for {@code provider}. */
+        public enum Provider implements com.microsoft.kiota.serialization.ValuedEnum {
+            OSMOND("OSMOND");
+
+            private final String value;
+
+            Provider(String value) {
+                this.value = value;
+            }
+
+            @Override
+            public String getValue() {
+                return value;
+            }
+        }
+
+        /** Values the API accepts for {@code documentKind}. */
+        public enum DocumentKind implements com.microsoft.kiota.serialization.ValuedEnum {
+            ID_CARD("ID_CARD"),
+            PASSPORT("PASSPORT"),
+            DRIVER_LICENSE("DRIVER_LICENSE"),
+            VISA("VISA"),
+            RESIDENCE_PERMIT("RESIDENCE_PERMIT"),
+            TRAVEL_DOCUMENT("TRAVEL_DOCUMENT"),
+            BOARDING_PASS("BOARDING_PASS"),
+            VEHICLE_REGISTRATION("VEHICLE_REGISTRATION"),
+            PAYMENT_CARD("PAYMENT_CARD"),
+            UNKNOWN("UNKNOWN");
+
+            private final String value;
+
+            DocumentKind(String value) {
+                this.value = value;
+            }
+
+            @Override
+            public String getValue() {
+                return value;
+            }
+        }
+
+        @Override
+        public java.util.LinkedHashMap<String, Object> toQueryMap() {
+            java.util.LinkedHashMap<String, Object> query = new java.util.LinkedHashMap<>();
+            query.put("page", page);
+            query.put("limit", limit);
+            query.put("sortBy", sortBy);
+            query.put("sortDir", sortDir);
+            query.put("include", include);
+            query.put("customerId", customerId);
+            query.put("contactId", contactId);
+            query.put("matchingCustomerId", matchingCustomerId);
+            query.put("provider", provider);
+            query.put("documentKind", documentKind);
+            query.put("matchingByPersonalNumber", matchingByPersonalNumber);
+            query.put("fileCount", fileCount);
+            query.put("createdAt", createdAt);
+            query.put("hasPrintQueueJobs", hasPrintQueueJobs);
+            query.put("hasNoPrintQueueJobs", hasNoPrintQueueJobs);
+            query.put("hasEventLogs", hasEventLogs);
+            query.put("hasNoEventLogs", hasNoEventLogs);
+            query.put("hasAuditLogs", hasAuditLogs);
+            query.put("hasNoAuditLogs", hasNoAuditLogs);
+            query.put("printQueueJobId", printQueueJobId);
+            query.put("eventLogId", eventLogId);
+            query.put("auditLogId", auditLogId);
+            query.put("hasCustomer", hasCustomer);
+            query.put("hasNoCustomer", hasNoCustomer);
+            query.put("hasContact", hasContact);
+            query.put("hasNoContact", hasNoContact);
+            query.put("hasMatchingCustomer", hasMatchingCustomer);
+            query.put("hasNoMatchingCustomer", hasNoMatchingCustomer);
+            return query;
+        }
     }
 
     /**
@@ -28,7 +285,16 @@ public final class IdentityDocumentScansResource {
      *
      * Lists identity document scans with pagination, filtering, and sorting.
      */
-    public eu.tillor.sdk.Page<eu.tillor.sdk.generated.models.IdentityDocumentScanWithRelations> page(Consumer<eu.tillor.sdk.generated.orgs.item.identitydocumentscans.IdentityDocumentScansRequestBuilder.GetQueryParameters> options) {
+    public eu.tillor.sdk.Page<eu.tillor.sdk.generated.models.IdentityDocumentScanWithRelations> page(Consumer<ListQuery> options, RequestOptions request) {
+        return ctx.page(Ops.O491, new String[] {}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.identitydocumentscans.IdentityDocumentScansRequestBuilder(p, a), (b, c) -> b.get(rc -> c.accept(rc)), r -> r.getItems(), r -> r.getMeta(), ClientContext.query(new ListQuery(), options), request);
+    }
+
+    /**
+     * List Identity Document Scans
+     *
+     * Lists identity document scans with pagination, filtering, and sorting.
+     */
+    public eu.tillor.sdk.Page<eu.tillor.sdk.generated.models.IdentityDocumentScanWithRelations> page(Consumer<ListQuery> options) {
         return page(options, null);
     }
 
@@ -46,8 +312,8 @@ public final class IdentityDocumentScansResource {
      *
      * Lists identity document scans with pagination, filtering, and sorting.
      */
-    public eu.tillor.sdk.PageIterable<eu.tillor.sdk.generated.models.IdentityDocumentScanWithRelations> iterate(Consumer<eu.tillor.sdk.generated.orgs.item.identitydocumentscans.IdentityDocumentScansRequestBuilder.GetQueryParameters> options, RequestOptions request) {
-        return ctx.iterate(Ops.O491, new String[] {}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.identitydocumentscans.IdentityDocumentScansRequestBuilder(p, a), (b, c, page) -> b.get(rc -> { c.accept(rc); if (options != null) options.accept(rc.queryParameters); if (page != null) rc.queryParameters.page = page; }), r -> r.getItems(), r -> r.getMeta(), request);
+    public eu.tillor.sdk.PageIterable<eu.tillor.sdk.generated.models.IdentityDocumentScanWithRelations> iterate(Consumer<ListQuery> options, RequestOptions request) {
+        return ctx.iterate(Ops.O491, new String[] {}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.identitydocumentscans.IdentityDocumentScansRequestBuilder(p, a), (b, c) -> b.get(rc -> c.accept(rc)), r -> r.getItems(), r -> r.getMeta(), ClientContext.query(new ListQuery(), options), request);
     }
 
     /**
@@ -55,7 +321,7 @@ public final class IdentityDocumentScansResource {
      *
      * Lists identity document scans with pagination, filtering, and sorting.
      */
-    public eu.tillor.sdk.PageIterable<eu.tillor.sdk.generated.models.IdentityDocumentScanWithRelations> iterate(Consumer<eu.tillor.sdk.generated.orgs.item.identitydocumentscans.IdentityDocumentScansRequestBuilder.GetQueryParameters> options) {
+    public eu.tillor.sdk.PageIterable<eu.tillor.sdk.generated.models.IdentityDocumentScanWithRelations> iterate(Consumer<ListQuery> options) {
         return iterate(options, null);
     }
 
@@ -68,13 +334,41 @@ public final class IdentityDocumentScansResource {
         return iterate(null, null);
     }
 
-    /**
-     * Get Identity Document Scan
-     *
-     * Gets an identity document scan by its ID.
-     */
-    public eu.tillor.sdk.generated.models.IdentityDocumentScanWithRelations get(String id, Consumer<eu.tillor.sdk.generated.orgs.item.identitydocumentscans.item.IdentityDocumentScansItemRequestBuilder.GetQueryParameters> options, RequestOptions request) {
-        return ctx.send(Ops.O492, new String[] {id}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.identitydocumentscans.item.IdentityDocumentScansItemRequestBuilder(p, a), (b, c, page) -> b.get(rc -> { c.accept(rc); if (options != null) options.accept(rc.queryParameters); }), request);
+    /** Query parameters of {@code identityDocumentScans.get}. Unset fields are not sent. */
+    public static final class GetQuery implements eu.tillor.sdk.internal.TillorQuery {
+        /**
+         * Accepts: ("customer" | "contact" | "matchingCustomer" | "printQueueJobs" | "eventLogs" | "auditLogs")[].
+         * The values are in {@link Include}.
+         */
+        public java.util.List<Include> include;
+
+        /** Values the API accepts for {@code include}. */
+        public enum Include implements com.microsoft.kiota.serialization.ValuedEnum {
+            Customer("customer"),
+            Contact("contact"),
+            MatchingCustomer("matchingCustomer"),
+            PrintQueueJobs("printQueueJobs"),
+            EventLogs("eventLogs"),
+            AuditLogs("auditLogs");
+
+            private final String value;
+
+            Include(String value) {
+                this.value = value;
+            }
+
+            @Override
+            public String getValue() {
+                return value;
+            }
+        }
+
+        @Override
+        public java.util.LinkedHashMap<String, Object> toQueryMap() {
+            java.util.LinkedHashMap<String, Object> query = new java.util.LinkedHashMap<>();
+            query.put("include", include);
+            return query;
+        }
     }
 
     /**
@@ -82,7 +376,16 @@ public final class IdentityDocumentScansResource {
      *
      * Gets an identity document scan by its ID.
      */
-    public eu.tillor.sdk.generated.models.IdentityDocumentScanWithRelations get(String id, Consumer<eu.tillor.sdk.generated.orgs.item.identitydocumentscans.item.IdentityDocumentScansItemRequestBuilder.GetQueryParameters> options) {
+    public eu.tillor.sdk.generated.models.IdentityDocumentScanWithRelations get(String id, Consumer<GetQuery> options, RequestOptions request) {
+        return ctx.send(Ops.O492, new String[] {id}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.identitydocumentscans.item.IdentityDocumentScansItemRequestBuilder(p, a), (b, c) -> b.get(rc -> c.accept(rc)), ClientContext.query(new GetQuery(), options), request);
+    }
+
+    /**
+     * Get Identity Document Scan
+     *
+     * Gets an identity document scan by its ID.
+     */
+    public eu.tillor.sdk.generated.models.IdentityDocumentScanWithRelations get(String id, Consumer<GetQuery> options) {
         return get(id, options, null);
     }
 
@@ -101,7 +404,7 @@ public final class IdentityDocumentScansResource {
      * Permanently deletes an identity document scan and its encrypted files from storage.
      */
     public java.io.InputStream delete(String id, RequestOptions request) {
-        return ctx.send(Ops.O493, new String[] {id}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.identitydocumentscans.item.IdentityDocumentScansItemRequestBuilder(p, a), (b, c, page) -> b.delete(rc -> c.accept(rc)), request);
+        return ctx.send(Ops.O493, new String[] {id}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.identitydocumentscans.item.IdentityDocumentScansItemRequestBuilder(p, a), (b, c) -> b.delete(rc -> c.accept(rc)), null, request);
     }
 
     /**
@@ -113,13 +416,41 @@ public final class IdentityDocumentScansResource {
         return delete(id, null);
     }
 
-    /**
-     * Download Identity Document Scan Files
-     *
-     * Downloads all decrypted files for an identity document scan as a ZIP archive.
-     */
-    public java.io.InputStream downloadFiles(String id, Consumer<eu.tillor.sdk.generated.orgs.item.identitydocumentscans.item.download.DownloadRequestBuilder.GetQueryParameters> options, RequestOptions request) {
-        return ctx.send(Ops.O494, new String[] {id}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.identitydocumentscans.item.download.DownloadRequestBuilder(p, a), (b, c, page) -> b.get(rc -> { c.accept(rc); if (options != null) options.accept(rc.queryParameters); }), request);
+    /** Query parameters of {@code identityDocumentScans.downloadFiles}. Unset fields are not sent. */
+    public static final class DownloadFilesQuery implements eu.tillor.sdk.internal.TillorQuery {
+        /**
+         * Accepts: ("customer" | "contact" | "matchingCustomer" | "printQueueJobs" | "eventLogs" | "auditLogs")[].
+         * The values are in {@link Include}.
+         */
+        public java.util.List<Include> include;
+
+        /** Values the API accepts for {@code include}. */
+        public enum Include implements com.microsoft.kiota.serialization.ValuedEnum {
+            Customer("customer"),
+            Contact("contact"),
+            MatchingCustomer("matchingCustomer"),
+            PrintQueueJobs("printQueueJobs"),
+            EventLogs("eventLogs"),
+            AuditLogs("auditLogs");
+
+            private final String value;
+
+            Include(String value) {
+                this.value = value;
+            }
+
+            @Override
+            public String getValue() {
+                return value;
+            }
+        }
+
+        @Override
+        public java.util.LinkedHashMap<String, Object> toQueryMap() {
+            java.util.LinkedHashMap<String, Object> query = new java.util.LinkedHashMap<>();
+            query.put("include", include);
+            return query;
+        }
     }
 
     /**
@@ -127,7 +458,16 @@ public final class IdentityDocumentScansResource {
      *
      * Downloads all decrypted files for an identity document scan as a ZIP archive.
      */
-    public java.io.InputStream downloadFiles(String id, Consumer<eu.tillor.sdk.generated.orgs.item.identitydocumentscans.item.download.DownloadRequestBuilder.GetQueryParameters> options) {
+    public java.io.InputStream downloadFiles(String id, Consumer<DownloadFilesQuery> options, RequestOptions request) {
+        return ctx.send(Ops.O494, new String[] {id}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.identitydocumentscans.item.download.DownloadRequestBuilder(p, a), (b, c) -> b.get(rc -> c.accept(rc)), ClientContext.query(new DownloadFilesQuery(), options), request);
+    }
+
+    /**
+     * Download Identity Document Scan Files
+     *
+     * Downloads all decrypted files for an identity document scan as a ZIP archive.
+     */
+    public java.io.InputStream downloadFiles(String id, Consumer<DownloadFilesQuery> options) {
         return downloadFiles(id, options, null);
     }
 
@@ -140,13 +480,41 @@ public final class IdentityDocumentScansResource {
         return downloadFiles(id, null, null);
     }
 
-    /**
-     * Download Identity Document Scan PDF
-     *
-     * Generates a PDF with organization header, extracted metadata, and embedded document images (front, back, portrait when available).
-     */
-    public java.io.InputStream downloadPdf(String id, Consumer<eu.tillor.sdk.generated.orgs.item.identitydocumentscans.item.pdf.PdfRequestBuilder.GetQueryParameters> options, RequestOptions request) {
-        return ctx.send(Ops.O495, new String[] {id}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.identitydocumentscans.item.pdf.PdfRequestBuilder(p, a), (b, c, page) -> b.get(rc -> { c.accept(rc); if (options != null) options.accept(rc.queryParameters); }), request);
+    /** Query parameters of {@code identityDocumentScans.downloadPdf}. Unset fields are not sent. */
+    public static final class DownloadPdfQuery implements eu.tillor.sdk.internal.TillorQuery {
+        /**
+         * Accepts: ("customer" | "contact" | "matchingCustomer" | "printQueueJobs" | "eventLogs" | "auditLogs")[].
+         * The values are in {@link Include}.
+         */
+        public java.util.List<Include> include;
+
+        /** Values the API accepts for {@code include}. */
+        public enum Include implements com.microsoft.kiota.serialization.ValuedEnum {
+            Customer("customer"),
+            Contact("contact"),
+            MatchingCustomer("matchingCustomer"),
+            PrintQueueJobs("printQueueJobs"),
+            EventLogs("eventLogs"),
+            AuditLogs("auditLogs");
+
+            private final String value;
+
+            Include(String value) {
+                this.value = value;
+            }
+
+            @Override
+            public String getValue() {
+                return value;
+            }
+        }
+
+        @Override
+        public java.util.LinkedHashMap<String, Object> toQueryMap() {
+            java.util.LinkedHashMap<String, Object> query = new java.util.LinkedHashMap<>();
+            query.put("include", include);
+            return query;
+        }
     }
 
     /**
@@ -154,7 +522,16 @@ public final class IdentityDocumentScansResource {
      *
      * Generates a PDF with organization header, extracted metadata, and embedded document images (front, back, portrait when available).
      */
-    public java.io.InputStream downloadPdf(String id, Consumer<eu.tillor.sdk.generated.orgs.item.identitydocumentscans.item.pdf.PdfRequestBuilder.GetQueryParameters> options) {
+    public java.io.InputStream downloadPdf(String id, Consumer<DownloadPdfQuery> options, RequestOptions request) {
+        return ctx.send(Ops.O495, new String[] {id}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.identitydocumentscans.item.pdf.PdfRequestBuilder(p, a), (b, c) -> b.get(rc -> c.accept(rc)), ClientContext.query(new DownloadPdfQuery(), options), request);
+    }
+
+    /**
+     * Download Identity Document Scan PDF
+     *
+     * Generates a PDF with organization header, extracted metadata, and embedded document images (front, back, portrait when available).
+     */
+    public java.io.InputStream downloadPdf(String id, Consumer<DownloadPdfQuery> options) {
         return downloadPdf(id, options, null);
     }
 
@@ -173,7 +550,7 @@ public final class IdentityDocumentScansResource {
      * Queues the identity document scan PDF for the organization's A4 printer.
      */
     public eu.tillor.sdk.generated.orgs.item.identitydocumentscans.item.printpdf.PrintPdfPostResponse sendPdfToPrinter(String id, RequestOptions request) {
-        return ctx.send(Ops.O496, new String[] {id}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.identitydocumentscans.item.printpdf.PrintPdfRequestBuilder(p, a), (b, c, page) -> b.post(rc -> c.accept(rc)), request);
+        return ctx.send(Ops.O496, new String[] {id}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.identitydocumentscans.item.printpdf.PrintPdfRequestBuilder(p, a), (b, c) -> b.post(rc -> c.accept(rc)), null, request);
     }
 
     /**
@@ -191,7 +568,7 @@ public final class IdentityDocumentScansResource {
      * Re-syncs the scan's suggested customer (`matchingCustomerId`) and returns contact link hints (exact national register and/or exact name). Customer suggestions are persisted on the scan row.
      */
     public eu.tillor.sdk.generated.orgs.item.identitydocumentscans.item.namematchsuggestions.NameMatchSuggestionsGetResponse getNameMatchSuggestions(String id, RequestOptions request) {
-        return ctx.send(Ops.O497, new String[] {id}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.identitydocumentscans.item.namematchsuggestions.NameMatchSuggestionsRequestBuilder(p, a), (b, c, page) -> b.get(rc -> c.accept(rc)), request);
+        return ctx.send(Ops.O497, new String[] {id}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.identitydocumentscans.item.namematchsuggestions.NameMatchSuggestionsRequestBuilder(p, a), (b, c) -> b.get(rc -> c.accept(rc)), null, request);
     }
 
     /**
@@ -209,7 +586,7 @@ public final class IdentityDocumentScansResource {
      * Links an identity document scan to an existing customer (primary guest). Clears any contact link.
      */
     public eu.tillor.sdk.generated.orgs.item.identitydocumentscans.item.assigncustomer.AssignCustomerPostResponse assignToCustomer(String id, eu.tillor.sdk.generated.orgs.item.identitydocumentscans.item.assigncustomer.AssignCustomerPostRequestBody body, RequestOptions request) {
-        return ctx.send(Ops.O498, new String[] {id}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.identitydocumentscans.item.assigncustomer.AssignCustomerRequestBuilder(p, a), (b, c, page) -> b.post(body, rc -> c.accept(rc)), request);
+        return ctx.send(Ops.O498, new String[] {id}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.identitydocumentscans.item.assigncustomer.AssignCustomerRequestBuilder(p, a), (b, c) -> b.post(body, rc -> c.accept(rc)), null, request);
     }
 
     /**
@@ -227,7 +604,7 @@ public final class IdentityDocumentScansResource {
      * Links an identity document scan to an existing contact and sets the scan's customer to that contact's customer.
      */
     public eu.tillor.sdk.generated.orgs.item.identitydocumentscans.item.assigncontact.AssignContactPostResponse assignToContact(String id, eu.tillor.sdk.generated.orgs.item.identitydocumentscans.item.assigncontact.AssignContactPostRequestBody body, RequestOptions request) {
-        return ctx.send(Ops.O499, new String[] {id}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.identitydocumentscans.item.assigncontact.AssignContactRequestBuilder(p, a), (b, c, page) -> b.post(body, rc -> c.accept(rc)), request);
+        return ctx.send(Ops.O499, new String[] {id}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.identitydocumentscans.item.assigncontact.AssignContactRequestBuilder(p, a), (b, c) -> b.post(body, rc -> c.accept(rc)), null, request);
     }
 
     /**
@@ -245,7 +622,7 @@ public final class IdentityDocumentScansResource {
      * Creates a customer from MRZ-derived scan fields, applies extra fields where possible, and links the scan. Returns 400 if the scan is already linked or has no given name.
      */
     public eu.tillor.sdk.generated.models.Customer createCustomerFrom(String id, RequestOptions request) {
-        return ctx.send(Ops.O500, new String[] {id}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.identitydocumentscans.item.createcustomer.CreateCustomerRequestBuilder(p, a), (b, c, page) -> b.post(rc -> c.accept(rc)), request);
+        return ctx.send(Ops.O500, new String[] {id}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.identitydocumentscans.item.createcustomer.CreateCustomerRequestBuilder(p, a), (b, c) -> b.post(rc -> c.accept(rc)), null, request);
     }
 
     /**
@@ -263,7 +640,7 @@ public final class IdentityDocumentScansResource {
      * Creates a contact for the given customer using MRZ-derived scan fields (where present), assigns the scan to that customer if needed, and links the scan to the new contact in one step. The scan must not already be linked to another customer or to a contact. Returns 400 if data is insufficient.
      */
     public eu.tillor.sdk.generated.models.Contact createContactFrom(String id, eu.tillor.sdk.generated.orgs.item.identitydocumentscans.item.createcontact.CreateContactPostRequestBody body, RequestOptions request) {
-        return ctx.send(Ops.O501, new String[] {id}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.identitydocumentscans.item.createcontact.CreateContactRequestBuilder(p, a), (b, c, page) -> b.post(body, rc -> c.accept(rc)), request);
+        return ctx.send(Ops.O501, new String[] {id}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.identitydocumentscans.item.createcontact.CreateContactRequestBuilder(p, a), (b, c) -> b.post(body, rc -> c.accept(rc)), null, request);
     }
 
     /**
@@ -281,7 +658,7 @@ public final class IdentityDocumentScansResource {
      * Removes the customer and contact link from an identity document scan. The scan itself is not deleted.
      */
     public eu.tillor.sdk.generated.orgs.item.identitydocumentscans.item.unlink.UnlinkPostResponse unlink(String id, RequestOptions request) {
-        return ctx.send(Ops.O502, new String[] {id}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.identitydocumentscans.item.unlink.UnlinkRequestBuilder(p, a), (b, c, page) -> b.post(rc -> c.accept(rc)), request);
+        return ctx.send(Ops.O502, new String[] {id}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.identitydocumentscans.item.unlink.UnlinkRequestBuilder(p, a), (b, c) -> b.post(rc -> c.accept(rc)), null, request);
     }
 
     /**

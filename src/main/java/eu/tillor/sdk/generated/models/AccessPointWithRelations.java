@@ -34,7 +34,7 @@ public class AccessPointWithRelations implements AdditionalDataHolder, Parsable 
     /**
      * The closeConfig property
      */
-    private UntypedNode closeConfig;
+    private Object closeConfig;
     /**
      * The createdAt property
      */
@@ -46,7 +46,7 @@ public class AccessPointWithRelations implements AdditionalDataHolder, Parsable 
     /**
      * The dialPinCodes property
      */
-    private UntypedNode dialPinCodes;
+    private Object dialPinCodes;
     /**
      * Only in the response when the request has `include=eventLogs`.
      */
@@ -70,7 +70,7 @@ public class AccessPointWithRelations implements AdditionalDataHolder, Parsable 
     /**
      * The openConfig property
      */
-    private UntypedNode openConfig;
+    private Object openConfig;
     /**
      * The physicalState property
      */
@@ -141,7 +141,7 @@ public class AccessPointWithRelations implements AdditionalDataHolder, Parsable 
      */
     @jakarta.annotation.Nonnull
     public Map<String, Object> getAdditionalData() {
-        return this.additionalData;
+        return eu.tillor.sdk.internal.Json.nativeValues(this.additionalData);
     }
     /**
      * Gets the auditLogs property value. Only in the response when the request has `include=auditLogs`.
@@ -153,10 +153,10 @@ public class AccessPointWithRelations implements AdditionalDataHolder, Parsable 
     }
     /**
      * Gets the closeConfig property value. The closeConfig property
-     * @return a {@link UntypedNode}
+     * @return a {@link Object}: a Map, List, String, Number, Boolean or null
      */
     @jakarta.annotation.Nullable
-    public UntypedNode getCloseConfig() {
+    public Object getCloseConfig() {
         return this.closeConfig;
     }
     /**
@@ -177,10 +177,10 @@ public class AccessPointWithRelations implements AdditionalDataHolder, Parsable 
     }
     /**
      * Gets the dialPinCodes property value. The dialPinCodes property
-     * @return a {@link UntypedNode}
+     * @return a {@link Object}: a Map, List, String, Number, Boolean or null
      */
     @jakarta.annotation.Nullable
-    public UntypedNode getDialPinCodes() {
+    public Object getDialPinCodes() {
         return this.dialPinCodes;
     }
     /**
@@ -202,16 +202,16 @@ public class AccessPointWithRelations implements AdditionalDataHolder, Parsable 
         deserializerMap.put("accessLogEntries", (n) -> { this.setAccessLogEntries(n.getCollectionOfObjectValues(AccessLogEntry::createFromDiscriminatorValue)); });
         deserializerMap.put("actuatorType", (n) -> { this.setActuatorType(n.getEnumValue(AccessPointWithRelationsActuatorType::forValue)); });
         deserializerMap.put("auditLogs", (n) -> { this.setAuditLogs(n.getCollectionOfObjectValues(AuditLog::createFromDiscriminatorValue)); });
-        deserializerMap.put("closeConfig", (n) -> { this.setCloseConfig(n.getObjectValue(UntypedNode::createFromDiscriminatorValue)); });
+        deserializerMap.put("closeConfig", (n) -> { this.setCloseConfig(eu.tillor.sdk.internal.Json.toNative(n.getObjectValue(UntypedNode::createFromDiscriminatorValue))); });
         deserializerMap.put("createdAt", (n) -> { this.setCreatedAt(n.getOffsetDateTimeValue()); });
         deserializerMap.put("description", (n) -> { this.setDescription(n.getStringValue()); });
-        deserializerMap.put("dialPinCodes", (n) -> { this.setDialPinCodes(n.getObjectValue(UntypedNode::createFromDiscriminatorValue)); });
+        deserializerMap.put("dialPinCodes", (n) -> { this.setDialPinCodes(eu.tillor.sdk.internal.Json.toNative(n.getObjectValue(UntypedNode::createFromDiscriminatorValue))); });
         deserializerMap.put("eventLogs", (n) -> { this.setEventLogs(n.getCollectionOfObjectValues(EventLog::createFromDiscriminatorValue)); });
         deserializerMap.put("id", (n) -> { this.setId(n.getStringValue()); });
         deserializerMap.put("isActive", (n) -> { this.setIsActive(n.getBooleanValue()); });
         deserializerMap.put("lastLprHeartbeatAt", (n) -> { this.setLastLprHeartbeatAt(n.getOffsetDateTimeValue()); });
         deserializerMap.put("name", (n) -> { this.setName(n.getStringValue()); });
-        deserializerMap.put("openConfig", (n) -> { this.setOpenConfig(n.getObjectValue(UntypedNode::createFromDiscriminatorValue)); });
+        deserializerMap.put("openConfig", (n) -> { this.setOpenConfig(eu.tillor.sdk.internal.Json.toNative(n.getObjectValue(UntypedNode::createFromDiscriminatorValue))); });
         deserializerMap.put("physicalState", (n) -> { this.setPhysicalState(n.getEnumValue(AccessPointWithRelationsPhysicalState::forValue)); });
         deserializerMap.put("physicalStateChangedAt", (n) -> { this.setPhysicalStateChangedAt(n.getOffsetDateTimeValue()); });
         deserializerMap.put("stateEvents", (n) -> { this.setStateEvents(n.getCollectionOfObjectValues(AccessPointWithRelationsStateEvents::createFromDiscriminatorValue)); });
@@ -254,10 +254,10 @@ public class AccessPointWithRelations implements AdditionalDataHolder, Parsable 
     }
     /**
      * Gets the openConfig property value. The openConfig property
-     * @return a {@link UntypedNode}
+     * @return a {@link Object}: a Map, List, String, Number, Boolean or null
      */
     @jakarta.annotation.Nullable
-    public UntypedNode getOpenConfig() {
+    public Object getOpenConfig() {
         return this.openConfig;
     }
     /**
@@ -318,23 +318,23 @@ public class AccessPointWithRelations implements AdditionalDataHolder, Parsable 
         writer.writeCollectionOfObjectValues("accessLogEntries", this.getAccessLogEntries());
         writer.writeEnumValue("actuatorType", this.getActuatorType());
         writer.writeCollectionOfObjectValues("auditLogs", this.getAuditLogs());
-        writer.writeObjectValue("closeConfig", this.getCloseConfig());
+        writer.writeObjectValue("closeConfig", eu.tillor.sdk.internal.Json.toNode(this.getCloseConfig()));
         writer.writeOffsetDateTimeValue("createdAt", this.getCreatedAt());
         writer.writeStringValue("description", this.getDescription());
-        writer.writeObjectValue("dialPinCodes", this.getDialPinCodes());
+        writer.writeObjectValue("dialPinCodes", eu.tillor.sdk.internal.Json.toNode(this.getDialPinCodes()));
         writer.writeCollectionOfObjectValues("eventLogs", this.getEventLogs());
         writer.writeStringValue("id", this.getId());
         writer.writeBooleanValue("isActive", this.getIsActive());
         writer.writeOffsetDateTimeValue("lastLprHeartbeatAt", this.getLastLprHeartbeatAt());
         writer.writeStringValue("name", this.getName());
-        writer.writeObjectValue("openConfig", this.getOpenConfig());
+        writer.writeObjectValue("openConfig", eu.tillor.sdk.internal.Json.toNode(this.getOpenConfig()));
         writer.writeEnumValue("physicalState", this.getPhysicalState());
         writer.writeOffsetDateTimeValue("physicalStateChangedAt", this.getPhysicalStateChangedAt());
         writer.writeCollectionOfObjectValues("stateEvents", this.getStateEvents());
         writer.writeEnumValue("type", this.getType());
         writer.writeOffsetDateTimeValue("updatedAt", this.getUpdatedAt());
         writer.writeCollectionOfObjectValues("vehiclePresences", this.getVehiclePresences());
-        writer.writeAdditionalData(this.getAdditionalData());
+        writer.writeAdditionalData(eu.tillor.sdk.internal.Json.nodeValues(this.getAdditionalData()));
     }
     /**
      * Sets the accessControllerLinks property value. Only in the response when the request has `include=accessControllerLinks`.
@@ -375,7 +375,7 @@ public class AccessPointWithRelations implements AdditionalDataHolder, Parsable 
      * Sets the closeConfig property value. The closeConfig property
      * @param value Value to set for the closeConfig property.
      */
-    public void setCloseConfig(@jakarta.annotation.Nullable final UntypedNode value) {
+    public void setCloseConfig(@jakarta.annotation.Nullable final Object value) {
         this.closeConfig = value;
     }
     /**
@@ -396,7 +396,7 @@ public class AccessPointWithRelations implements AdditionalDataHolder, Parsable 
      * Sets the dialPinCodes property value. The dialPinCodes property
      * @param value Value to set for the dialPinCodes property.
      */
-    public void setDialPinCodes(@jakarta.annotation.Nullable final UntypedNode value) {
+    public void setDialPinCodes(@jakarta.annotation.Nullable final Object value) {
         this.dialPinCodes = value;
     }
     /**
@@ -438,7 +438,7 @@ public class AccessPointWithRelations implements AdditionalDataHolder, Parsable 
      * Sets the openConfig property value. The openConfig property
      * @param value Value to set for the openConfig property.
      */
-    public void setOpenConfig(@jakarta.annotation.Nullable final UntypedNode value) {
+    public void setOpenConfig(@jakarta.annotation.Nullable final Object value) {
         this.openConfig = value;
     }
     /**

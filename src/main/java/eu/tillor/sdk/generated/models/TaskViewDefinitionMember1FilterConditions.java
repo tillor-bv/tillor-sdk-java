@@ -64,7 +64,7 @@ public class TaskViewDefinitionMember1FilterConditions implements AdditionalData
      */
     @jakarta.annotation.Nonnull
     public Map<String, Object> getAdditionalData() {
-        return this.additionalData;
+        return eu.tillor.sdk.internal.Json.nativeValues(this.additionalData);
     }
     /**
      * Gets the field property value. The field property
@@ -151,7 +151,7 @@ public class TaskViewDefinitionMember1FilterConditions implements AdditionalData
         writer.writeOffsetDateTimeValue("to", this.getTo());
         writer.writeStringValue("value", this.getValue());
         writer.writeCollectionOfPrimitiveValues("values", this.getValues());
-        writer.writeAdditionalData(this.getAdditionalData());
+        writer.writeAdditionalData(eu.tillor.sdk.internal.Json.nodeValues(this.getAdditionalData()));
     }
     /**
      * Sets the AdditionalData property value. Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.

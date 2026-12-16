@@ -33,7 +33,7 @@ public class DefinitionsPatchRequestBodyDefinitionMember7RequiredWhenMember1Grou
     /**
      * The values property
      */
-    private UntypedNode values;
+    private Object values;
     /**
      * Instantiates a new {@link DefinitionsPatchRequestBodyDefinitionMember7RequiredWhenMember1GroupGroupsRules} and sets the default values.
      */
@@ -56,7 +56,7 @@ public class DefinitionsPatchRequestBodyDefinitionMember7RequiredWhenMember1Grou
      */
     @jakarta.annotation.Nonnull
     public Map<String, Object> getAdditionalData() {
-        return this.additionalData;
+        return eu.tillor.sdk.internal.Json.nativeValues(this.additionalData);
     }
     /**
      * Gets the field property value. The field property
@@ -77,7 +77,7 @@ public class DefinitionsPatchRequestBodyDefinitionMember7RequiredWhenMember1Grou
         deserializerMap.put("id", (n) -> { this.setId(n.getStringValue()); });
         deserializerMap.put("operator", (n) -> { this.setOperator(n.getEnumValue(DefinitionsPatchRequestBodyDefinitionMember7RequiredWhenMember1GroupGroupsRulesOperator::forValue)); });
         deserializerMap.put("value", (n) -> { this.setValue(n.getStringValue()); });
-        deserializerMap.put("values", (n) -> { this.setValues(n.getObjectValue(UntypedNode::createFromDiscriminatorValue)); });
+        deserializerMap.put("values", (n) -> { this.setValues(eu.tillor.sdk.internal.Json.toNative(n.getObjectValue(UntypedNode::createFromDiscriminatorValue))); });
         return deserializerMap;
     }
     /**
@@ -106,10 +106,10 @@ public class DefinitionsPatchRequestBodyDefinitionMember7RequiredWhenMember1Grou
     }
     /**
      * Gets the values property value. The values property
-     * @return a {@link UntypedNode}
+     * @return a {@link Object}: a Map, List, String, Number, Boolean or null
      */
     @jakarta.annotation.Nullable
-    public UntypedNode getValues() {
+    public Object getValues() {
         return this.values;
     }
     /**
@@ -122,8 +122,8 @@ public class DefinitionsPatchRequestBodyDefinitionMember7RequiredWhenMember1Grou
         writer.writeStringValue("id", this.getId());
         writer.writeEnumValue("operator", this.getOperator());
         writer.writeStringValue("value", this.getValue());
-        writer.writeObjectValue("values", this.getValues());
-        writer.writeAdditionalData(this.getAdditionalData());
+        writer.writeObjectValue("values", eu.tillor.sdk.internal.Json.toNode(this.getValues()));
+        writer.writeAdditionalData(eu.tillor.sdk.internal.Json.nodeValues(this.getAdditionalData()));
     }
     /**
      * Sets the AdditionalData property value. Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.
@@ -164,7 +164,7 @@ public class DefinitionsPatchRequestBodyDefinitionMember7RequiredWhenMember1Grou
      * Sets the values property value. The values property
      * @param value Value to set for the values property.
      */
-    public void setValues(@jakarta.annotation.Nullable final UntypedNode value) {
+    public void setValues(@jakarta.annotation.Nullable final Object value) {
         this.values = value;
     }
 }

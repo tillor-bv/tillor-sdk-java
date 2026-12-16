@@ -14,13 +14,144 @@ public final class AccessPointStateEventsResource {
         this.ctx = ctx;
     }
 
-    /**
-     * List AccessPoint State Events
-     *
-     * Lists physical open/closed history for access points (e.g. Shelly i4 contact sensors), with filtering, sorting, and pagination
-     */
-    public eu.tillor.sdk.Page<eu.tillor.sdk.generated.orgs.item.accesspointstateevents.AccessPointStateEventsGetResponseItems> page(Consumer<eu.tillor.sdk.generated.orgs.item.accesspointstateevents.AccessPointStateEventsRequestBuilder.GetQueryParameters> options, RequestOptions request) {
-        return ctx.page(Ops.O541, new String[] {}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.accesspointstateevents.AccessPointStateEventsRequestBuilder(p, a), (b, c, page) -> b.get(rc -> { c.accept(rc); if (options != null) options.accept(rc.queryParameters); if (page != null) rc.queryParameters.page = page; }), r -> r.getItems(), r -> r.getMeta(), request);
+    /** Query parameters of {@code accessPointStateEvents.list}. Unset fields are not sent. */
+    public static final class ListQuery implements eu.tillor.sdk.internal.TillorQuery {
+        /**
+         * Accepts: integer.
+         */
+        public Integer page;
+        /**
+         * Accepts: integer.
+         */
+        public Integer limit;
+        /**
+         * Accepts: "id" | "accessPointId" | "state" | "source" | "metadata" | "createdAt".
+         * The values are in {@link SortBy}.
+         */
+        public SortBy sortBy;
+        /**
+         * Accepts: "asc" | "desc".
+         * The values are in {@link SortDir}.
+         */
+        public SortDir sortDir;
+        /**
+         * Accepts: "accessPoint"[].
+         * The values are in {@link Include}.
+         */
+        public java.util.List<Include> include;
+        /**
+         * Accepts: "OPEN" | "CLOSED" | "MOVING" | "UNKNOWN" | ("OPEN" | "CLOSED" | "MOVING" | "UNKNOWN")[] | {in, notIn}.
+         * Build it with {@link eu.tillor.sdk.Filter}; the values are in {@link State}.
+         */
+        public eu.tillor.sdk.Filter state;
+        /**
+         * Accepts: {from, to} | null.
+         * Build it with {@link eu.tillor.sdk.Filter}.
+         */
+        public eu.tillor.sdk.Filter createdAt;
+        /**
+         * Accepts: string | string[] | {in, contains, startsWith, endsWith, mode}.
+         * Build it with {@link eu.tillor.sdk.Filter}.
+         */
+        public eu.tillor.sdk.Filter accessPointId;
+        /**
+         * Accepts: string | string[] | {in, contains, startsWith, endsWith, mode}.
+         * Build it with {@link eu.tillor.sdk.Filter}.
+         */
+        public eu.tillor.sdk.Filter source;
+        /**
+         * Accepts: {key: value}.
+         */
+        public java.util.Map<String, Object> metadata;
+
+        /** Values the API accepts for {@code sortBy}. */
+        public enum SortBy implements com.microsoft.kiota.serialization.ValuedEnum {
+            Id("id"),
+            AccessPointId("accessPointId"),
+            State("state"),
+            Source("source"),
+            Metadata("metadata"),
+            CreatedAt("createdAt");
+
+            private final String value;
+
+            SortBy(String value) {
+                this.value = value;
+            }
+
+            @Override
+            public String getValue() {
+                return value;
+            }
+        }
+
+        /** Values the API accepts for {@code sortDir}. */
+        public enum SortDir implements com.microsoft.kiota.serialization.ValuedEnum {
+            Asc("asc"),
+            Desc("desc");
+
+            private final String value;
+
+            SortDir(String value) {
+                this.value = value;
+            }
+
+            @Override
+            public String getValue() {
+                return value;
+            }
+        }
+
+        /** Values the API accepts for {@code include}. */
+        public enum Include implements com.microsoft.kiota.serialization.ValuedEnum {
+            AccessPoint("accessPoint");
+
+            private final String value;
+
+            Include(String value) {
+                this.value = value;
+            }
+
+            @Override
+            public String getValue() {
+                return value;
+            }
+        }
+
+        /** Values the API accepts for {@code state}. */
+        public enum State implements com.microsoft.kiota.serialization.ValuedEnum {
+            OPEN("OPEN"),
+            CLOSED("CLOSED"),
+            MOVING("MOVING"),
+            UNKNOWN("UNKNOWN");
+
+            private final String value;
+
+            State(String value) {
+                this.value = value;
+            }
+
+            @Override
+            public String getValue() {
+                return value;
+            }
+        }
+
+        @Override
+        public java.util.LinkedHashMap<String, Object> toQueryMap() {
+            java.util.LinkedHashMap<String, Object> query = new java.util.LinkedHashMap<>();
+            query.put("page", page);
+            query.put("limit", limit);
+            query.put("sortBy", sortBy);
+            query.put("sortDir", sortDir);
+            query.put("include", include);
+            query.put("state", state);
+            query.put("createdAt", createdAt);
+            query.put("accessPointId", accessPointId);
+            query.put("source", source);
+            query.put("metadata", metadata);
+            return query;
+        }
     }
 
     /**
@@ -28,7 +159,16 @@ public final class AccessPointStateEventsResource {
      *
      * Lists physical open/closed history for access points (e.g. Shelly i4 contact sensors), with filtering, sorting, and pagination
      */
-    public eu.tillor.sdk.Page<eu.tillor.sdk.generated.orgs.item.accesspointstateevents.AccessPointStateEventsGetResponseItems> page(Consumer<eu.tillor.sdk.generated.orgs.item.accesspointstateevents.AccessPointStateEventsRequestBuilder.GetQueryParameters> options) {
+    public eu.tillor.sdk.Page<eu.tillor.sdk.generated.orgs.item.accesspointstateevents.AccessPointStateEventsGetResponseItems> page(Consumer<ListQuery> options, RequestOptions request) {
+        return ctx.page(Ops.O541, new String[] {}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.accesspointstateevents.AccessPointStateEventsRequestBuilder(p, a), (b, c) -> b.get(rc -> c.accept(rc)), r -> r.getItems(), r -> r.getMeta(), ClientContext.query(new ListQuery(), options), request);
+    }
+
+    /**
+     * List AccessPoint State Events
+     *
+     * Lists physical open/closed history for access points (e.g. Shelly i4 contact sensors), with filtering, sorting, and pagination
+     */
+    public eu.tillor.sdk.Page<eu.tillor.sdk.generated.orgs.item.accesspointstateevents.AccessPointStateEventsGetResponseItems> page(Consumer<ListQuery> options) {
         return page(options, null);
     }
 
@@ -46,8 +186,8 @@ public final class AccessPointStateEventsResource {
      *
      * Lists physical open/closed history for access points (e.g. Shelly i4 contact sensors), with filtering, sorting, and pagination
      */
-    public eu.tillor.sdk.PageIterable<eu.tillor.sdk.generated.orgs.item.accesspointstateevents.AccessPointStateEventsGetResponseItems> iterate(Consumer<eu.tillor.sdk.generated.orgs.item.accesspointstateevents.AccessPointStateEventsRequestBuilder.GetQueryParameters> options, RequestOptions request) {
-        return ctx.iterate(Ops.O541, new String[] {}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.accesspointstateevents.AccessPointStateEventsRequestBuilder(p, a), (b, c, page) -> b.get(rc -> { c.accept(rc); if (options != null) options.accept(rc.queryParameters); if (page != null) rc.queryParameters.page = page; }), r -> r.getItems(), r -> r.getMeta(), request);
+    public eu.tillor.sdk.PageIterable<eu.tillor.sdk.generated.orgs.item.accesspointstateevents.AccessPointStateEventsGetResponseItems> iterate(Consumer<ListQuery> options, RequestOptions request) {
+        return ctx.iterate(Ops.O541, new String[] {}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.accesspointstateevents.AccessPointStateEventsRequestBuilder(p, a), (b, c) -> b.get(rc -> c.accept(rc)), r -> r.getItems(), r -> r.getMeta(), ClientContext.query(new ListQuery(), options), request);
     }
 
     /**
@@ -55,7 +195,7 @@ public final class AccessPointStateEventsResource {
      *
      * Lists physical open/closed history for access points (e.g. Shelly i4 contact sensors), with filtering, sorting, and pagination
      */
-    public eu.tillor.sdk.PageIterable<eu.tillor.sdk.generated.orgs.item.accesspointstateevents.AccessPointStateEventsGetResponseItems> iterate(Consumer<eu.tillor.sdk.generated.orgs.item.accesspointstateevents.AccessPointStateEventsRequestBuilder.GetQueryParameters> options) {
+    public eu.tillor.sdk.PageIterable<eu.tillor.sdk.generated.orgs.item.accesspointstateevents.AccessPointStateEventsGetResponseItems> iterate(Consumer<ListQuery> options) {
         return iterate(options, null);
     }
 

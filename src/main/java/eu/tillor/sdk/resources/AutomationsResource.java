@@ -14,13 +14,230 @@ public final class AutomationsResource {
         this.ctx = ctx;
     }
 
-    /**
-     * List Automations
-     *
-     * Lists the organization's automations. Needs automations:read (viewing) or automations:write (changing).
-     */
-    public eu.tillor.sdk.Page<eu.tillor.sdk.generated.models.Automation> page(Consumer<eu.tillor.sdk.generated.orgs.item.automations.AutomationsRequestBuilder.GetQueryParameters> options, RequestOptions request) {
-        return ctx.page(Ops.O612, new String[] {}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.automations.AutomationsRequestBuilder(p, a), (b, c, page) -> b.get(rc -> { c.accept(rc); if (options != null) options.accept(rc.queryParameters); if (page != null) rc.queryParameters.page = page; }), r -> r.getItems(), r -> r.getMeta(), request);
+    /** Query parameters of {@code automations.list}. Unset fields are not sent. */
+    public static final class ListQuery implements eu.tillor.sdk.internal.TillorQuery {
+        /**
+         * Accepts: integer.
+         */
+        public Integer page;
+        /**
+         * Accepts: integer.
+         */
+        public Integer limit;
+        /**
+         * Accepts: "id" | "name" | "description" | "enabled" | "triggerEventKey" | "triggerEventKeys" | "createdById" | "createdAt" | "updatedAt".
+         * The values are in {@link SortBy}.
+         */
+        public SortBy sortBy;
+        /**
+         * Accepts: "asc" | "desc".
+         * The values are in {@link SortDir}.
+         */
+        public SortDir sortDir;
+        /**
+         * Accepts: ("runs" | "taskActions" | "webhookDeliveries" | "eventLogs" | "auditLogs")[].
+         * The values are in {@link Include}.
+         */
+        public java.util.List<Include> include;
+        /**
+         * Accepts: string | string[] | null.
+         * Build it with {@link eu.tillor.sdk.Filter}.
+         */
+        public eu.tillor.sdk.Filter createdById;
+        /**
+         * Accepts: boolean.
+         */
+        public Boolean enabled;
+        /**
+         * Accepts: {from, to} | null.
+         * Build it with {@link eu.tillor.sdk.Filter}.
+         */
+        public eu.tillor.sdk.Filter createdAt;
+        /**
+         * Accepts: {from, to} | null.
+         * Build it with {@link eu.tillor.sdk.Filter}.
+         */
+        public eu.tillor.sdk.Filter updatedAt;
+        /**
+         * Accepts: string | string[] | {in, contains, startsWith, endsWith, mode}.
+         * Build it with {@link eu.tillor.sdk.Filter}.
+         */
+        public eu.tillor.sdk.Filter name;
+        /**
+         * Accepts: string | string[] | {in, contains, startsWith, endsWith, mode}.
+         * Build it with {@link eu.tillor.sdk.Filter}.
+         */
+        public eu.tillor.sdk.Filter description;
+        /**
+         * Accepts: string | string[] | {in, contains, startsWith, endsWith, mode}.
+         * Build it with {@link eu.tillor.sdk.Filter}.
+         */
+        public eu.tillor.sdk.Filter triggerEventKey;
+        /**
+         * Accepts: string | string[] | {in, contains, startsWith, endsWith, mode}.
+         * Build it with {@link eu.tillor.sdk.Filter}.
+         */
+        public eu.tillor.sdk.Filter triggerEventKeys;
+        /**
+         * Accepts: boolean.
+         */
+        public Boolean hasRuns;
+        /**
+         * Accepts: boolean.
+         */
+        public Boolean hasNoRuns;
+        /**
+         * Accepts: boolean.
+         */
+        public Boolean hasTaskActions;
+        /**
+         * Accepts: boolean.
+         */
+        public Boolean hasNoTaskActions;
+        /**
+         * Accepts: boolean.
+         */
+        public Boolean hasWebhookDeliveries;
+        /**
+         * Accepts: boolean.
+         */
+        public Boolean hasNoWebhookDeliveries;
+        /**
+         * Accepts: boolean.
+         */
+        public Boolean hasEventLogs;
+        /**
+         * Accepts: boolean.
+         */
+        public Boolean hasNoEventLogs;
+        /**
+         * Accepts: boolean.
+         */
+        public Boolean hasAuditLogs;
+        /**
+         * Accepts: boolean.
+         */
+        public Boolean hasNoAuditLogs;
+        /**
+         * Accepts: string | string[] | {in, contains, startsWith, endsWith, mode}.
+         * Build it with {@link eu.tillor.sdk.Filter}.
+         */
+        public eu.tillor.sdk.Filter runId;
+        /**
+         * Accepts: string | string[] | {in, contains, startsWith, endsWith, mode}.
+         * Build it with {@link eu.tillor.sdk.Filter}.
+         */
+        public eu.tillor.sdk.Filter taskActionId;
+        /**
+         * Accepts: string | string[] | {in, contains, startsWith, endsWith, mode}.
+         * Build it with {@link eu.tillor.sdk.Filter}.
+         */
+        public eu.tillor.sdk.Filter webhookDeliveryId;
+        /**
+         * Accepts: string | string[] | {in, contains, startsWith, endsWith, mode}.
+         * Build it with {@link eu.tillor.sdk.Filter}.
+         */
+        public eu.tillor.sdk.Filter eventLogId;
+        /**
+         * Accepts: string | string[] | {in, contains, startsWith, endsWith, mode}.
+         * Build it with {@link eu.tillor.sdk.Filter}.
+         */
+        public eu.tillor.sdk.Filter auditLogId;
+
+        /** Values the API accepts for {@code sortBy}. */
+        public enum SortBy implements com.microsoft.kiota.serialization.ValuedEnum {
+            Id("id"),
+            Name("name"),
+            Description("description"),
+            Enabled("enabled"),
+            TriggerEventKey("triggerEventKey"),
+            TriggerEventKeys("triggerEventKeys"),
+            CreatedById("createdById"),
+            CreatedAt("createdAt"),
+            UpdatedAt("updatedAt");
+
+            private final String value;
+
+            SortBy(String value) {
+                this.value = value;
+            }
+
+            @Override
+            public String getValue() {
+                return value;
+            }
+        }
+
+        /** Values the API accepts for {@code sortDir}. */
+        public enum SortDir implements com.microsoft.kiota.serialization.ValuedEnum {
+            Asc("asc"),
+            Desc("desc");
+
+            private final String value;
+
+            SortDir(String value) {
+                this.value = value;
+            }
+
+            @Override
+            public String getValue() {
+                return value;
+            }
+        }
+
+        /** Values the API accepts for {@code include}. */
+        public enum Include implements com.microsoft.kiota.serialization.ValuedEnum {
+            Runs("runs"),
+            TaskActions("taskActions"),
+            WebhookDeliveries("webhookDeliveries"),
+            EventLogs("eventLogs"),
+            AuditLogs("auditLogs");
+
+            private final String value;
+
+            Include(String value) {
+                this.value = value;
+            }
+
+            @Override
+            public String getValue() {
+                return value;
+            }
+        }
+
+        @Override
+        public java.util.LinkedHashMap<String, Object> toQueryMap() {
+            java.util.LinkedHashMap<String, Object> query = new java.util.LinkedHashMap<>();
+            query.put("page", page);
+            query.put("limit", limit);
+            query.put("sortBy", sortBy);
+            query.put("sortDir", sortDir);
+            query.put("include", include);
+            query.put("createdById", createdById);
+            query.put("enabled", enabled);
+            query.put("createdAt", createdAt);
+            query.put("updatedAt", updatedAt);
+            query.put("name", name);
+            query.put("description", description);
+            query.put("triggerEventKey", triggerEventKey);
+            query.put("triggerEventKeys", triggerEventKeys);
+            query.put("hasRuns", hasRuns);
+            query.put("hasNoRuns", hasNoRuns);
+            query.put("hasTaskActions", hasTaskActions);
+            query.put("hasNoTaskActions", hasNoTaskActions);
+            query.put("hasWebhookDeliveries", hasWebhookDeliveries);
+            query.put("hasNoWebhookDeliveries", hasNoWebhookDeliveries);
+            query.put("hasEventLogs", hasEventLogs);
+            query.put("hasNoEventLogs", hasNoEventLogs);
+            query.put("hasAuditLogs", hasAuditLogs);
+            query.put("hasNoAuditLogs", hasNoAuditLogs);
+            query.put("runId", runId);
+            query.put("taskActionId", taskActionId);
+            query.put("webhookDeliveryId", webhookDeliveryId);
+            query.put("eventLogId", eventLogId);
+            query.put("auditLogId", auditLogId);
+            return query;
+        }
     }
 
     /**
@@ -28,7 +245,16 @@ public final class AutomationsResource {
      *
      * Lists the organization's automations. Needs automations:read (viewing) or automations:write (changing).
      */
-    public eu.tillor.sdk.Page<eu.tillor.sdk.generated.models.Automation> page(Consumer<eu.tillor.sdk.generated.orgs.item.automations.AutomationsRequestBuilder.GetQueryParameters> options) {
+    public eu.tillor.sdk.Page<eu.tillor.sdk.generated.models.Automation> page(Consumer<ListQuery> options, RequestOptions request) {
+        return ctx.page(Ops.O612, new String[] {}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.automations.AutomationsRequestBuilder(p, a), (b, c) -> b.get(rc -> c.accept(rc)), r -> r.getItems(), r -> r.getMeta(), ClientContext.query(new ListQuery(), options), request);
+    }
+
+    /**
+     * List Automations
+     *
+     * Lists the organization's automations. Needs automations:read (viewing) or automations:write (changing).
+     */
+    public eu.tillor.sdk.Page<eu.tillor.sdk.generated.models.Automation> page(Consumer<ListQuery> options) {
         return page(options, null);
     }
 
@@ -46,8 +272,8 @@ public final class AutomationsResource {
      *
      * Lists the organization's automations. Needs automations:read (viewing) or automations:write (changing).
      */
-    public eu.tillor.sdk.PageIterable<eu.tillor.sdk.generated.models.Automation> iterate(Consumer<eu.tillor.sdk.generated.orgs.item.automations.AutomationsRequestBuilder.GetQueryParameters> options, RequestOptions request) {
-        return ctx.iterate(Ops.O612, new String[] {}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.automations.AutomationsRequestBuilder(p, a), (b, c, page) -> b.get(rc -> { c.accept(rc); if (options != null) options.accept(rc.queryParameters); if (page != null) rc.queryParameters.page = page; }), r -> r.getItems(), r -> r.getMeta(), request);
+    public eu.tillor.sdk.PageIterable<eu.tillor.sdk.generated.models.Automation> iterate(Consumer<ListQuery> options, RequestOptions request) {
+        return ctx.iterate(Ops.O612, new String[] {}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.automations.AutomationsRequestBuilder(p, a), (b, c) -> b.get(rc -> c.accept(rc)), r -> r.getItems(), r -> r.getMeta(), ClientContext.query(new ListQuery(), options), request);
     }
 
     /**
@@ -55,7 +281,7 @@ public final class AutomationsResource {
      *
      * Lists the organization's automations. Needs automations:read (viewing) or automations:write (changing).
      */
-    public eu.tillor.sdk.PageIterable<eu.tillor.sdk.generated.models.Automation> iterate(Consumer<eu.tillor.sdk.generated.orgs.item.automations.AutomationsRequestBuilder.GetQueryParameters> options) {
+    public eu.tillor.sdk.PageIterable<eu.tillor.sdk.generated.models.Automation> iterate(Consumer<ListQuery> options) {
         return iterate(options, null);
     }
 
@@ -74,7 +300,7 @@ public final class AutomationsResource {
      * Creates an automation. It starts disabled. Needs automations:read (viewing) or automations:write (changing).
      */
     public eu.tillor.sdk.generated.models.Automation create(eu.tillor.sdk.generated.orgs.item.automations.AutomationsPostRequestBody body, RequestOptions request) {
-        return ctx.send(Ops.O613, new String[] {}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.automations.AutomationsRequestBuilder(p, a), (b, c, page) -> b.post(body, rc -> c.accept(rc)), request);
+        return ctx.send(Ops.O613, new String[] {}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.automations.AutomationsRequestBuilder(p, a), (b, c) -> b.post(body, rc -> c.accept(rc)), null, request);
     }
 
     /**
@@ -86,13 +312,40 @@ public final class AutomationsResource {
         return create(body, null);
     }
 
-    /**
-     * Get Automation
-     *
-     * Gets an automation with its flow definition. Needs automations:read (viewing) or automations:write (changing).
-     */
-    public eu.tillor.sdk.generated.models.Automation get(String id, Consumer<eu.tillor.sdk.generated.orgs.item.automations.item.AutomationItemRequestBuilder.GetQueryParameters> options, RequestOptions request) {
-        return ctx.send(Ops.O614, new String[] {id}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.automations.item.AutomationItemRequestBuilder(p, a), (b, c, page) -> b.get(rc -> { c.accept(rc); if (options != null) options.accept(rc.queryParameters); }), request);
+    /** Query parameters of {@code automations.get}. Unset fields are not sent. */
+    public static final class GetQuery implements eu.tillor.sdk.internal.TillorQuery {
+        /**
+         * Accepts: ("runs" | "taskActions" | "webhookDeliveries" | "eventLogs" | "auditLogs")[].
+         * The values are in {@link Include}.
+         */
+        public java.util.List<Include> include;
+
+        /** Values the API accepts for {@code include}. */
+        public enum Include implements com.microsoft.kiota.serialization.ValuedEnum {
+            Runs("runs"),
+            TaskActions("taskActions"),
+            WebhookDeliveries("webhookDeliveries"),
+            EventLogs("eventLogs"),
+            AuditLogs("auditLogs");
+
+            private final String value;
+
+            Include(String value) {
+                this.value = value;
+            }
+
+            @Override
+            public String getValue() {
+                return value;
+            }
+        }
+
+        @Override
+        public java.util.LinkedHashMap<String, Object> toQueryMap() {
+            java.util.LinkedHashMap<String, Object> query = new java.util.LinkedHashMap<>();
+            query.put("include", include);
+            return query;
+        }
     }
 
     /**
@@ -100,7 +353,16 @@ public final class AutomationsResource {
      *
      * Gets an automation with its flow definition. Needs automations:read (viewing) or automations:write (changing).
      */
-    public eu.tillor.sdk.generated.models.Automation get(String id, Consumer<eu.tillor.sdk.generated.orgs.item.automations.item.AutomationItemRequestBuilder.GetQueryParameters> options) {
+    public eu.tillor.sdk.generated.models.Automation get(String id, Consumer<GetQuery> options, RequestOptions request) {
+        return ctx.send(Ops.O614, new String[] {id}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.automations.item.AutomationItemRequestBuilder(p, a), (b, c) -> b.get(rc -> c.accept(rc)), ClientContext.query(new GetQuery(), options), request);
+    }
+
+    /**
+     * Get Automation
+     *
+     * Gets an automation with its flow definition. Needs automations:read (viewing) or automations:write (changing).
+     */
+    public eu.tillor.sdk.generated.models.Automation get(String id, Consumer<GetQuery> options) {
         return get(id, options, null);
     }
 
@@ -119,7 +381,7 @@ public final class AutomationsResource {
      * Deletes an automation and its run history. Needs automations:read (viewing) or automations:write (changing).
      */
     public java.io.InputStream delete(String id, RequestOptions request) {
-        return ctx.send(Ops.O615, new String[] {id}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.automations.item.AutomationItemRequestBuilder(p, a), (b, c, page) -> b.delete(rc -> c.accept(rc)), request);
+        return ctx.send(Ops.O615, new String[] {id}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.automations.item.AutomationItemRequestBuilder(p, a), (b, c) -> b.delete(rc -> c.accept(rc)), null, request);
     }
 
     /**
@@ -137,7 +399,7 @@ public final class AutomationsResource {
      * Updates an automation's name, flow, or enabled state. An automation with open issues cannot be enabled. Needs automations:read (viewing) or automations:write (changing).
      */
     public eu.tillor.sdk.generated.models.Automation update(String id, eu.tillor.sdk.generated.orgs.item.automations.item.AutomationPatchRequestBody body, RequestOptions request) {
-        return ctx.send(Ops.O616, new String[] {id}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.automations.item.AutomationItemRequestBuilder(p, a), (b, c, page) -> b.patch(body, rc -> c.accept(rc)), request);
+        return ctx.send(Ops.O616, new String[] {id}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.automations.item.AutomationItemRequestBuilder(p, a), (b, c) -> b.patch(body, rc -> c.accept(rc)), null, request);
     }
 
     /**
@@ -155,7 +417,7 @@ public final class AutomationsResource {
      * Lists Tillor API operations an automation can call, from the OpenAPI spec. Needs automations:read (viewing) or automations:write (changing).
      */
     public java.util.List<eu.tillor.sdk.generated.orgs.item.automations.apioperations.ApiOperations> listApiOperations(RequestOptions request) {
-        return ctx.send(Ops.O617, new String[] {}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.automations.apioperations.ApiOperationsRequestBuilder(p, a), (b, c, page) -> b.get(rc -> c.accept(rc)), request);
+        return ctx.send(Ops.O617, new String[] {}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.automations.apioperations.ApiOperationsRequestBuilder(p, a), (b, c) -> b.get(rc -> c.accept(rc)), null, request);
     }
 
     /**
@@ -167,13 +429,40 @@ public final class AutomationsResource {
         return listApiOperations(null);
     }
 
-    /**
-     * Get Automation Webhook Address
-     *
-     * Gets the secret address that starts an automation whose trigger is an incoming webhook. Null for other triggers. Needs automations:read (viewing) or automations:write (changing).
-     */
-    public eu.tillor.sdk.generated.orgs.item.automations.item.webhookurl.WebhookUrlGetResponse getWebhookUrl(String id, Consumer<eu.tillor.sdk.generated.orgs.item.automations.item.webhookurl.WebhookUrlRequestBuilder.GetQueryParameters> options, RequestOptions request) {
-        return ctx.send(Ops.O618, new String[] {id}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.automations.item.webhookurl.WebhookUrlRequestBuilder(p, a), (b, c, page) -> b.get(rc -> { c.accept(rc); if (options != null) options.accept(rc.queryParameters); }), request);
+    /** Query parameters of {@code automations.getWebhookUrl}. Unset fields are not sent. */
+    public static final class GetWebhookUrlQuery implements eu.tillor.sdk.internal.TillorQuery {
+        /**
+         * Accepts: ("runs" | "taskActions" | "webhookDeliveries" | "eventLogs" | "auditLogs")[].
+         * The values are in {@link Include}.
+         */
+        public java.util.List<Include> include;
+
+        /** Values the API accepts for {@code include}. */
+        public enum Include implements com.microsoft.kiota.serialization.ValuedEnum {
+            Runs("runs"),
+            TaskActions("taskActions"),
+            WebhookDeliveries("webhookDeliveries"),
+            EventLogs("eventLogs"),
+            AuditLogs("auditLogs");
+
+            private final String value;
+
+            Include(String value) {
+                this.value = value;
+            }
+
+            @Override
+            public String getValue() {
+                return value;
+            }
+        }
+
+        @Override
+        public java.util.LinkedHashMap<String, Object> toQueryMap() {
+            java.util.LinkedHashMap<String, Object> query = new java.util.LinkedHashMap<>();
+            query.put("include", include);
+            return query;
+        }
     }
 
     /**
@@ -181,7 +470,16 @@ public final class AutomationsResource {
      *
      * Gets the secret address that starts an automation whose trigger is an incoming webhook. Null for other triggers. Needs automations:read (viewing) or automations:write (changing).
      */
-    public eu.tillor.sdk.generated.orgs.item.automations.item.webhookurl.WebhookUrlGetResponse getWebhookUrl(String id, Consumer<eu.tillor.sdk.generated.orgs.item.automations.item.webhookurl.WebhookUrlRequestBuilder.GetQueryParameters> options) {
+    public eu.tillor.sdk.generated.orgs.item.automations.item.webhookurl.WebhookUrlGetResponse getWebhookUrl(String id, Consumer<GetWebhookUrlQuery> options, RequestOptions request) {
+        return ctx.send(Ops.O618, new String[] {id}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.automations.item.webhookurl.WebhookUrlRequestBuilder(p, a), (b, c) -> b.get(rc -> c.accept(rc)), ClientContext.query(new GetWebhookUrlQuery(), options), request);
+    }
+
+    /**
+     * Get Automation Webhook Address
+     *
+     * Gets the secret address that starts an automation whose trigger is an incoming webhook. Null for other triggers. Needs automations:read (viewing) or automations:write (changing).
+     */
+    public eu.tillor.sdk.generated.orgs.item.automations.item.webhookurl.WebhookUrlGetResponse getWebhookUrl(String id, Consumer<GetWebhookUrlQuery> options) {
         return getWebhookUrl(id, options, null);
     }
 
@@ -200,7 +498,7 @@ public final class AutomationsResource {
      * Asks the Tillor team for a trigger, condition or action that automations do not offer yet. Needs automations:read (viewing) or automations:write (changing).
      */
     public java.io.InputStream requestStep(eu.tillor.sdk.generated.orgs.item.automations.steprequests.StepRequestsPostRequestBody body, RequestOptions request) {
-        return ctx.send(Ops.O619, new String[] {}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.automations.steprequests.StepRequestsRequestBuilder(p, a), (b, c, page) -> b.post(body, rc -> c.accept(rc)), request);
+        return ctx.send(Ops.O619, new String[] {}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.automations.steprequests.StepRequestsRequestBuilder(p, a), (b, c) -> b.post(body, rc -> c.accept(rc)), null, request);
     }
 
     /**
@@ -212,13 +510,29 @@ public final class AutomationsResource {
         return requestStep(body, null);
     }
 
-    /**
-     * Search Automation Test Records
-     *
-     * Finds records of one kind the trigger hands to a flow, to test the flow with. Needs automations:write.
-     */
-    public java.util.List<eu.tillor.sdk.generated.orgs.item.automations.testrecords.TestRecords> searchTestRecords(Consumer<eu.tillor.sdk.generated.orgs.item.automations.testrecords.TestRecordsRequestBuilder.GetQueryParameters> options, RequestOptions request) {
-        return ctx.send(Ops.O620, new String[] {}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.automations.testrecords.TestRecordsRequestBuilder(p, a), (b, c, page) -> b.get(rc -> { c.accept(rc); if (options != null) options.accept(rc.queryParameters); }), request);
+    /** Query parameters of {@code automations.searchTestRecords}. Unset fields are not sent. */
+    public static final class SearchTestRecordsQuery implements eu.tillor.sdk.internal.TillorQuery {
+        /**
+         * Accepts: string.
+         */
+        public String eventKey;
+        /**
+         * Accepts: string.
+         */
+        public String root;
+        /**
+         * Accepts: string.
+         */
+        public String query;
+
+        @Override
+        public java.util.LinkedHashMap<String, Object> toQueryMap() {
+            java.util.LinkedHashMap<String, Object> query = new java.util.LinkedHashMap<>();
+            query.put("eventKey", eventKey);
+            query.put("root", root);
+            query.put("query", query);
+            return query;
+        }
     }
 
     /**
@@ -226,7 +540,16 @@ public final class AutomationsResource {
      *
      * Finds records of one kind the trigger hands to a flow, to test the flow with. Needs automations:write.
      */
-    public java.util.List<eu.tillor.sdk.generated.orgs.item.automations.testrecords.TestRecords> searchTestRecords(Consumer<eu.tillor.sdk.generated.orgs.item.automations.testrecords.TestRecordsRequestBuilder.GetQueryParameters> options) {
+    public java.util.List<eu.tillor.sdk.generated.orgs.item.automations.testrecords.TestRecords> searchTestRecords(Consumer<SearchTestRecordsQuery> options, RequestOptions request) {
+        return ctx.send(Ops.O620, new String[] {}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.automations.testrecords.TestRecordsRequestBuilder(p, a), (b, c) -> b.get(rc -> c.accept(rc)), ClientContext.query(new SearchTestRecordsQuery(), options), request);
+    }
+
+    /**
+     * Search Automation Test Records
+     *
+     * Finds records of one kind the trigger hands to a flow, to test the flow with. Needs automations:write.
+     */
+    public java.util.List<eu.tillor.sdk.generated.orgs.item.automations.testrecords.TestRecords> searchTestRecords(Consumer<SearchTestRecordsQuery> options) {
         return searchTestRecords(options, null);
     }
 
@@ -245,7 +568,7 @@ public final class AutomationsResource {
      * Sends a request step's GET to its outside address once, so the editor can offer the fields of the answer. Nothing is stored; other methods and Tillor API requests are refused. Needs automations:write.
      */
     public eu.tillor.sdk.generated.orgs.item.automations.requestsample.RequestSamplePostResponse fetchRequestSample(eu.tillor.sdk.generated.orgs.item.automations.requestsample.RequestSamplePostRequestBody body, RequestOptions request) {
-        return ctx.send(Ops.O621, new String[] {}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.automations.requestsample.RequestSampleRequestBuilder(p, a), (b, c, page) -> b.post(body, rc -> c.accept(rc)), request);
+        return ctx.send(Ops.O621, new String[] {}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.automations.requestsample.RequestSampleRequestBuilder(p, a), (b, c) -> b.post(body, rc -> c.accept(rc)), null, request);
     }
 
     /**
@@ -263,7 +586,7 @@ public final class AutomationsResource {
      * Builds the data a run would start with for the chosen records, so a test run can use real data. Reads only; nothing is sent, created or changed. Needs automations:write.
      */
     public eu.tillor.sdk.generated.orgs.item.automations.testcontext.TestContextPostResponse loadTestContext(eu.tillor.sdk.generated.orgs.item.automations.testcontext.TestContextPostRequestBody body, RequestOptions request) {
-        return ctx.send(Ops.O622, new String[] {}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.automations.testcontext.TestContextRequestBuilder(p, a), (b, c, page) -> b.post(body, rc -> c.accept(rc)), request);
+        return ctx.send(Ops.O622, new String[] {}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.automations.testcontext.TestContextRequestBuilder(p, a), (b, c) -> b.post(body, rc -> c.accept(rc)), null, request);
     }
 
     /**

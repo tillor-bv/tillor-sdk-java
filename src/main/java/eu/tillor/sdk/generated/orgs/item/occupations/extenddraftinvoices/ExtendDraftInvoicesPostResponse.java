@@ -29,7 +29,7 @@ public class ExtendDraftInvoicesPostResponse implements AdditionalDataHolder, Pa
     /**
      * The invoice property
      */
-    private UntypedNode invoice;
+    private Object invoice;
     /**
      * Instantiates a new {@link ExtendDraftInvoicesPostResponse} and sets the default values.
      */
@@ -52,7 +52,7 @@ public class ExtendDraftInvoicesPostResponse implements AdditionalDataHolder, Pa
      */
     @jakarta.annotation.Nonnull
     public Map<String, Object> getAdditionalData() {
-        return this.additionalData;
+        return eu.tillor.sdk.internal.Json.nativeValues(this.additionalData);
     }
     /**
      * Gets the consumptionLinesAdded property value. The consumptionLinesAdded property
@@ -80,7 +80,7 @@ public class ExtendDraftInvoicesPostResponse implements AdditionalDataHolder, Pa
         deserializerMap.put("consumptionLinesAdded", (n) -> { this.setConsumptionLinesAdded(n.getBooleanValue()); });
         deserializerMap.put("extendInvoiceId", (n) -> { this.setExtendInvoiceId(n.getStringValue()); });
         deserializerMap.put("includeConsumptionRequested", (n) -> { this.setIncludeConsumptionRequested(n.getBooleanValue()); });
-        deserializerMap.put("invoice", (n) -> { this.setInvoice(n.getObjectValue(UntypedNode::createFromDiscriminatorValue)); });
+        deserializerMap.put("invoice", (n) -> { this.setInvoice(eu.tillor.sdk.internal.Json.toNative(n.getObjectValue(UntypedNode::createFromDiscriminatorValue))); });
         return deserializerMap;
     }
     /**
@@ -93,10 +93,10 @@ public class ExtendDraftInvoicesPostResponse implements AdditionalDataHolder, Pa
     }
     /**
      * Gets the invoice property value. The invoice property
-     * @return a {@link UntypedNode}
+     * @return a {@link Object}: a Map, List, String, Number, Boolean or null
      */
     @jakarta.annotation.Nullable
-    public UntypedNode getInvoice() {
+    public Object getInvoice() {
         return this.invoice;
     }
     /**
@@ -108,8 +108,8 @@ public class ExtendDraftInvoicesPostResponse implements AdditionalDataHolder, Pa
         writer.writeBooleanValue("consumptionLinesAdded", this.getConsumptionLinesAdded());
         writer.writeStringValue("extendInvoiceId", this.getExtendInvoiceId());
         writer.writeBooleanValue("includeConsumptionRequested", this.getIncludeConsumptionRequested());
-        writer.writeObjectValue("invoice", this.getInvoice());
-        writer.writeAdditionalData(this.getAdditionalData());
+        writer.writeObjectValue("invoice", eu.tillor.sdk.internal.Json.toNode(this.getInvoice()));
+        writer.writeAdditionalData(eu.tillor.sdk.internal.Json.nodeValues(this.getAdditionalData()));
     }
     /**
      * Sets the AdditionalData property value. Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.
@@ -143,7 +143,7 @@ public class ExtendDraftInvoicesPostResponse implements AdditionalDataHolder, Pa
      * Sets the invoice property value. The invoice property
      * @param value Value to set for the invoice property.
      */
-    public void setInvoice(@jakarta.annotation.Nullable final UntypedNode value) {
+    public void setInvoice(@jakarta.annotation.Nullable final Object value) {
         this.invoice = value;
     }
 }

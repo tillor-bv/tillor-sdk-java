@@ -46,7 +46,7 @@ public class AutomatedRemindersPostRequestBody implements AdditionalDataHolder, 
      */
     @jakarta.annotation.Nonnull
     public Map<String, Object> getAdditionalData() {
-        return this.additionalData;
+        return eu.tillor.sdk.internal.Json.nativeValues(this.additionalData);
     }
     /**
      * Gets the excludeFromAutomatedReminders property value. The excludeFromAutomatedReminders property
@@ -83,7 +83,7 @@ public class AutomatedRemindersPostRequestBody implements AdditionalDataHolder, 
         Objects.requireNonNull(writer);
         writer.writeBooleanValue("excludeFromAutomatedReminders", this.getExcludeFromAutomatedReminders());
         writer.writeObjectValue("excludeFromAutomatedRemindersUntil", this.getExcludeFromAutomatedRemindersUntil());
-        writer.writeAdditionalData(this.getAdditionalData());
+        writer.writeAdditionalData(eu.tillor.sdk.internal.Json.nodeValues(this.getAdditionalData()));
     }
     /**
      * Sets the AdditionalData property value. Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.

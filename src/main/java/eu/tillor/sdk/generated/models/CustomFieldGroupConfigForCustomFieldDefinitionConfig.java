@@ -61,7 +61,7 @@ public class CustomFieldGroupConfigForCustomFieldDefinitionConfig implements Add
      */
     @jakarta.annotation.Nonnull
     public Map<String, Object> getAdditionalData() {
-        return this.additionalData;
+        return eu.tillor.sdk.internal.Json.nativeValues(this.additionalData);
     }
     /**
      * Gets the columns property value. The columns property
@@ -138,7 +138,7 @@ public class CustomFieldGroupConfigForCustomFieldDefinitionConfig implements Add
         writer.writeEnumValue("overflow", this.getOverflow());
         writer.writeBooleanValue("separator", this.getSeparator());
         writer.writeBooleanValue("showTitle", this.getShowTitle());
-        writer.writeAdditionalData(this.getAdditionalData());
+        writer.writeAdditionalData(eu.tillor.sdk.internal.Json.nodeValues(this.getAdditionalData()));
     }
     /**
      * Sets the AdditionalData property value. Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.

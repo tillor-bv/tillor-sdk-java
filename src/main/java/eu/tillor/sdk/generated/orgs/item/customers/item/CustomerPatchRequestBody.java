@@ -56,7 +56,7 @@ public class CustomerPatchRequestBody implements AdditionalDataHolder, Parsable 
     /**
      * The email property
      */
-    private UntypedNode email;
+    private Object email;
     /**
      * The firstName property
      */
@@ -123,7 +123,7 @@ public class CustomerPatchRequestBody implements AdditionalDataHolder, Parsable 
      */
     @jakarta.annotation.Nonnull
     public Map<String, Object> getAdditionalData() {
-        return this.additionalData;
+        return eu.tillor.sdk.internal.Json.nativeValues(this.additionalData);
     }
     /**
      * Gets the address property value. The address property
@@ -199,10 +199,10 @@ public class CustomerPatchRequestBody implements AdditionalDataHolder, Parsable 
     }
     /**
      * Gets the email property value. The email property
-     * @return a {@link UntypedNode}
+     * @return a {@link Object}: a Map, List, String, Number, Boolean or null
      */
     @jakarta.annotation.Nullable
-    public UntypedNode getEmail() {
+    public Object getEmail() {
         return this.email;
     }
     /**
@@ -221,7 +221,7 @@ public class CustomerPatchRequestBody implements AdditionalDataHolder, Parsable 
         deserializerMap.put("country", (n) -> { this.setCountry(n.getObjectValue(CustomerPatchRequestBodyCountry::createFromDiscriminatorValue)); });
         deserializerMap.put("customFields", (n) -> { this.setCustomFields(n.getObjectValue(CustomerPatchRequestBodyCustomFields::createFromDiscriminatorValue)); });
         deserializerMap.put("customerType", (n) -> { this.setCustomerType(n.getEnumValue(CustomerPatchRequestBodyCustomerType::forValue)); });
-        deserializerMap.put("email", (n) -> { this.setEmail(n.getObjectValue(UntypedNode::createFromDiscriminatorValue)); });
+        deserializerMap.put("email", (n) -> { this.setEmail(eu.tillor.sdk.internal.Json.toNative(n.getObjectValue(UntypedNode::createFromDiscriminatorValue))); });
         deserializerMap.put("firstName", (n) -> { this.setFirstName(n.getStringValue()); });
         deserializerMap.put("lastName", (n) -> { this.setLastName(n.getObjectValue(CustomerPatchRequestBodyLastName::createFromDiscriminatorValue)); });
         deserializerMap.put("locale", (n) -> { this.setLocale(n.getObjectValue(CustomerPatchRequestBodyLocale::createFromDiscriminatorValue)); });
@@ -338,7 +338,7 @@ public class CustomerPatchRequestBody implements AdditionalDataHolder, Parsable 
         writer.writeObjectValue("country", this.getCountry());
         writer.writeEnumValue("customerType", this.getCustomerType());
         writer.writeObjectValue("customFields", this.getCustomFields());
-        writer.writeObjectValue("email", this.getEmail());
+        writer.writeObjectValue("email", eu.tillor.sdk.internal.Json.toNode(this.getEmail()));
         writer.writeStringValue("firstName", this.getFirstName());
         writer.writeObjectValue("lastName", this.getLastName());
         writer.writeObjectValue("locale", this.getLocale());
@@ -350,7 +350,7 @@ public class CustomerPatchRequestBody implements AdditionalDataHolder, Parsable 
         writer.writeEnumValue("status", this.getStatus());
         writer.writeObjectValue("vatNumber", this.getVatNumber());
         writer.writeObjectValue("zipCode", this.getZipCode());
-        writer.writeAdditionalData(this.getAdditionalData());
+        writer.writeAdditionalData(eu.tillor.sdk.internal.Json.nodeValues(this.getAdditionalData()));
     }
     /**
      * Sets the AdditionalData property value. Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.
@@ -426,7 +426,7 @@ public class CustomerPatchRequestBody implements AdditionalDataHolder, Parsable 
      * Sets the email property value. The email property
      * @param value Value to set for the email property.
      */
-    public void setEmail(@jakarta.annotation.Nullable final UntypedNode value) {
+    public void setEmail(@jakarta.annotation.Nullable final Object value) {
         this.email = value;
     }
     /**

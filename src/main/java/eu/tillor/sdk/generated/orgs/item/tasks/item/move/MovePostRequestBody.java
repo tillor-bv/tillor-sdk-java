@@ -74,7 +74,7 @@ public class MovePostRequestBody implements AdditionalDataHolder, Parsable {
      */
     @jakarta.annotation.Nonnull
     public Map<String, Object> getAdditionalData() {
-        return this.additionalData;
+        return eu.tillor.sdk.internal.Json.nativeValues(this.additionalData);
     }
     /**
      * Gets the assigneeId property value. The assigneeId property
@@ -181,7 +181,7 @@ public class MovePostRequestBody implements AdditionalDataHolder, Parsable {
         writer.writeCollectionOfPrimitiveValues("orderedIds", this.getOrderedIds());
         writer.writeIntegerValue("sortOrder", this.getSortOrder());
         writer.writeStringValue("viewId", this.getViewId());
-        writer.writeAdditionalData(this.getAdditionalData());
+        writer.writeAdditionalData(eu.tillor.sdk.internal.Json.nodeValues(this.getAdditionalData()));
     }
     /**
      * Sets the AdditionalData property value. Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.

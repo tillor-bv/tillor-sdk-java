@@ -53,7 +53,7 @@ public class DocumentPutRequestBody implements AdditionalDataHolder, Parsable {
      */
     @jakarta.annotation.Nonnull
     public Map<String, Object> getAdditionalData() {
-        return this.additionalData;
+        return eu.tillor.sdk.internal.Json.nativeValues(this.additionalData);
     }
     /**
      * Gets the customerId property value. The customerId property
@@ -110,7 +110,7 @@ public class DocumentPutRequestBody implements AdditionalDataHolder, Parsable {
         writer.writeObjectValue("customFields", this.getCustomFields());
         writer.writeObjectValue("name", this.getName());
         writer.writeObjectValue("userMetadata", this.getUserMetadata());
-        writer.writeAdditionalData(this.getAdditionalData());
+        writer.writeAdditionalData(eu.tillor.sdk.internal.Json.nodeValues(this.getAdditionalData()));
     }
     /**
      * Sets the AdditionalData property value. Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.

@@ -81,7 +81,7 @@ public class CatalogGetResponseExtras implements AdditionalDataHolder, Parsable 
      */
     @jakarta.annotation.Nonnull
     public Map<String, Object> getAdditionalData() {
-        return this.additionalData;
+        return eu.tillor.sdk.internal.Json.nativeValues(this.additionalData);
     }
     /**
      * Gets the choiceGroup property value. The choiceGroup property
@@ -208,7 +208,7 @@ public class CatalogGetResponseExtras implements AdditionalDataHolder, Parsable 
         writer.writeDoubleValue("taxPercentage", this.getTaxPercentage());
         writer.writeCollectionOfPrimitiveValues("terrainTypeIds", this.getTerrainTypeIds());
         writer.writeEnumValue("unit", this.getUnit());
-        writer.writeAdditionalData(this.getAdditionalData());
+        writer.writeAdditionalData(eu.tillor.sdk.internal.Json.nodeValues(this.getAdditionalData()));
     }
     /**
      * Sets the AdditionalData property value. Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.

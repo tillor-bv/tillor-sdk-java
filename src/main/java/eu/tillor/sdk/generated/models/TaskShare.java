@@ -22,7 +22,7 @@ public class TaskShare implements AdditionalDataHolder, Parsable {
     /**
      * The filter property
      */
-    private UntypedNode filter;
+    private Object filter;
     /**
      * The id property
      */
@@ -73,7 +73,7 @@ public class TaskShare implements AdditionalDataHolder, Parsable {
      */
     @jakarta.annotation.Nonnull
     public Map<String, Object> getAdditionalData() {
-        return this.additionalData;
+        return eu.tillor.sdk.internal.Json.nativeValues(this.additionalData);
     }
     /**
      * Gets the createdAt property value. The createdAt property
@@ -91,7 +91,7 @@ public class TaskShare implements AdditionalDataHolder, Parsable {
     public Map<String, java.util.function.Consumer<ParseNode>> getFieldDeserializers() {
         final HashMap<String, java.util.function.Consumer<ParseNode>> deserializerMap = new HashMap<String, java.util.function.Consumer<ParseNode>>(9);
         deserializerMap.put("createdAt", (n) -> { this.setCreatedAt(n.getOffsetDateTimeValue()); });
-        deserializerMap.put("filter", (n) -> { this.setFilter(n.getObjectValue(UntypedNode::createFromDiscriminatorValue)); });
+        deserializerMap.put("filter", (n) -> { this.setFilter(eu.tillor.sdk.internal.Json.toNative(n.getObjectValue(UntypedNode::createFromDiscriminatorValue))); });
         deserializerMap.put("id", (n) -> { this.setId(n.getStringValue()); });
         deserializerMap.put("kind", (n) -> { this.setKind(n.getEnumValue(TaskShareKind::forValue)); });
         deserializerMap.put("revokedAt", (n) -> { this.setRevokedAt(n.getOffsetDateTimeValue()); });
@@ -103,10 +103,10 @@ public class TaskShare implements AdditionalDataHolder, Parsable {
     }
     /**
      * Gets the filter property value. The filter property
-     * @return a {@link UntypedNode}
+     * @return a {@link Object}: a Map, List, String, Number, Boolean or null
      */
     @jakarta.annotation.Nullable
-    public UntypedNode getFilter() {
+    public Object getFilter() {
         return this.filter;
     }
     /**
@@ -172,7 +172,7 @@ public class TaskShare implements AdditionalDataHolder, Parsable {
     public void serialize(@jakarta.annotation.Nonnull final SerializationWriter writer) {
         Objects.requireNonNull(writer);
         writer.writeOffsetDateTimeValue("createdAt", this.getCreatedAt());
-        writer.writeObjectValue("filter", this.getFilter());
+        writer.writeObjectValue("filter", eu.tillor.sdk.internal.Json.toNode(this.getFilter()));
         writer.writeStringValue("id", this.getId());
         writer.writeEnumValue("kind", this.getKind());
         writer.writeOffsetDateTimeValue("revokedAt", this.getRevokedAt());
@@ -180,7 +180,7 @@ public class TaskShare implements AdditionalDataHolder, Parsable {
         writer.writeOffsetDateTimeValue("updatedAt", this.getUpdatedAt());
         writer.writeStringValue("userId", this.getUserId());
         writer.writeStringValue("viewId", this.getViewId());
-        writer.writeAdditionalData(this.getAdditionalData());
+        writer.writeAdditionalData(eu.tillor.sdk.internal.Json.nodeValues(this.getAdditionalData()));
     }
     /**
      * Sets the AdditionalData property value. Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.
@@ -200,7 +200,7 @@ public class TaskShare implements AdditionalDataHolder, Parsable {
      * Sets the filter property value. The filter property
      * @param value Value to set for the filter property.
      */
-    public void setFilter(@jakarta.annotation.Nullable final UntypedNode value) {
+    public void setFilter(@jakarta.annotation.Nullable final Object value) {
         this.filter = value;
     }
     /**

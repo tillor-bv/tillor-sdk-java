@@ -20,7 +20,7 @@ public final class ControllerShortLinksResource {
      * Gets the permanent short link (/c/&lt;code&gt;) and its QR code (PNG, base64) of a controller or a payment point. The code never changes, also not when the controller's hardware is replaced.
      */
     public eu.tillor.sdk.generated.orgs.item.controllershortlinks.item.item.WithTargetGetResponse get(String targetType, String targetId, RequestOptions request) {
-        return ctx.send(Ops.O339, new String[] {targetType, targetId}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.controllershortlinks.item.item.WithTargetItemRequestBuilder(p, a), (b, c, page) -> b.get(rc -> c.accept(rc)), request);
+        return ctx.send(Ops.O339, new String[] {targetType, targetId}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.controllershortlinks.item.item.WithTargetItemRequestBuilder(p, a), (b, c) -> b.get(rc -> c.accept(rc)), null, request);
     }
 
     /**

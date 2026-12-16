@@ -14,13 +14,43 @@ public final class RealtimeResource {
         this.ctx = ctx;
     }
 
-    /**
-     * Subscribe to Realtime Events
-     *
-     * Subscribe to organization realtime events via Server-Sent Events (SSE). Optionally filter by event types. Events are only delivered when the authenticated member has permission for that event type.
-     */
-    public java.io.InputStream subscribe(Consumer<eu.tillor.sdk.generated.orgs.item.realtime.subscribe.SubscribeRequestBuilder.GetQueryParameters> options, RequestOptions request) {
-        return ctx.send(Ops.O163, new String[] {}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.realtime.subscribe.SubscribeRequestBuilder(p, a), (b, c, page) -> b.get(rc -> { c.accept(rc); if (options != null) options.accept(rc.queryParameters); }), request);
+    /** Query parameters of {@code realtime.subscribe}. Unset fields are not sent. */
+    public static final class SubscribeQuery implements eu.tillor.sdk.internal.TillorQuery {
+        /**
+         * Accepts: string[] | string.
+         */
+        public java.util.List<String> events;
+        /**
+         * Accepts: "events" | "controller-logs" | "controller-io".
+         * The values are in {@link Channel}.
+         */
+        public Channel channel;
+
+        /** Values the API accepts for {@code channel}. */
+        public enum Channel implements com.microsoft.kiota.serialization.ValuedEnum {
+            Events("events"),
+            ControllerLogs("controller-logs"),
+            ControllerIo("controller-io");
+
+            private final String value;
+
+            Channel(String value) {
+                this.value = value;
+            }
+
+            @Override
+            public String getValue() {
+                return value;
+            }
+        }
+
+        @Override
+        public java.util.LinkedHashMap<String, Object> toQueryMap() {
+            java.util.LinkedHashMap<String, Object> query = new java.util.LinkedHashMap<>();
+            query.put("events", events);
+            query.put("channel", channel);
+            return query;
+        }
     }
 
     /**
@@ -28,7 +58,16 @@ public final class RealtimeResource {
      *
      * Subscribe to organization realtime events via Server-Sent Events (SSE). Optionally filter by event types. Events are only delivered when the authenticated member has permission for that event type.
      */
-    public java.io.InputStream subscribe(Consumer<eu.tillor.sdk.generated.orgs.item.realtime.subscribe.SubscribeRequestBuilder.GetQueryParameters> options) {
+    public java.io.InputStream subscribe(Consumer<SubscribeQuery> options, RequestOptions request) {
+        return ctx.send(Ops.O163, new String[] {}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.realtime.subscribe.SubscribeRequestBuilder(p, a), (b, c) -> b.get(rc -> c.accept(rc)), ClientContext.query(new SubscribeQuery(), options), request);
+    }
+
+    /**
+     * Subscribe to Realtime Events
+     *
+     * Subscribe to organization realtime events via Server-Sent Events (SSE). Optionally filter by event types. Events are only delivered when the authenticated member has permission for that event type.
+     */
+    public java.io.InputStream subscribe(Consumer<SubscribeQuery> options) {
         return subscribe(options, null);
     }
 

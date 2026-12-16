@@ -14,13 +14,333 @@ public final class TerrainsResource {
         this.ctx = ctx;
     }
 
-    /**
-     * List terrains
-     *
-     * Lists terrains with pagination, filtering, sorting, and includes. Supports virtual fields: customer and occupation. Supports direct relations: meters, occupations, reservations, comments.
-     */
-    public eu.tillor.sdk.Page<eu.tillor.sdk.generated.orgs.item.terrains.TerrainsGetResponseItems> page(Consumer<eu.tillor.sdk.generated.orgs.item.terrains.TerrainsRequestBuilder.GetQueryParameters> options, RequestOptions request) {
-        return ctx.page(Ops.O40, new String[] {}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.terrains.TerrainsRequestBuilder(p, a), (b, c, page) -> b.get(rc -> { c.accept(rc); if (options != null) options.accept(rc.queryParameters); if (page != null) rc.queryParameters.page = page; }), r -> r.getItems(), r -> r.getMeta(), request);
+    /** Query parameters of {@code terrains.list}. Unset fields are not sent. */
+    public static final class ListQuery implements eu.tillor.sdk.internal.TillorQuery {
+        /**
+         * Accepts: integer.
+         */
+        public Integer page;
+        /**
+         * Accepts: integer.
+         */
+        public Integer limit;
+        /**
+         * Accepts: "id" | "name" | "description" | "bookable" | "createdAt" | "updatedAt" | "geoJson" | "surfaceArea" | "metadata" | "customFields" | "calculatedTariff" | "terrainTypeId".
+         * The values are in {@link SortBy}.
+         */
+        public SortBy sortBy;
+        /**
+         * Accepts: "asc" | "desc".
+         * The values are in {@link SortDir}.
+         */
+        public SortDir sortDir;
+        /**
+         * Accepts: ("terrainType" | "reservations" | "meters" | "meterCabinets" | "thermostats" | "occupations" | "comments" | "tasks" | "eventLogs" | "auditLogs" | "occupation" | "customer")[].
+         * The values are in {@link Include}.
+         */
+        public java.util.List<Include> include;
+        /**
+         * Accepts: string | string[] | null.
+         * Build it with {@link eu.tillor.sdk.Filter}.
+         */
+        public eu.tillor.sdk.Filter terrainTypeId;
+        /**
+         * Accepts: boolean.
+         */
+        public Boolean bookable;
+        /**
+         * Accepts: number | {or} | {min, max, eq}.
+         * Build it with {@link eu.tillor.sdk.Filter}.
+         */
+        public eu.tillor.sdk.Filter surfaceArea;
+        /**
+         * Accepts: {from, to} | null.
+         * Build it with {@link eu.tillor.sdk.Filter}.
+         */
+        public eu.tillor.sdk.Filter createdAt;
+        /**
+         * Accepts: {from, to} | null.
+         * Build it with {@link eu.tillor.sdk.Filter}.
+         */
+        public eu.tillor.sdk.Filter updatedAt;
+        /**
+         * Accepts: string | string[] | {in, contains, startsWith, endsWith, mode}.
+         * Build it with {@link eu.tillor.sdk.Filter}.
+         */
+        public eu.tillor.sdk.Filter name;
+        /**
+         * Accepts: string | string[] | {in, contains, startsWith, endsWith, mode}.
+         * Build it with {@link eu.tillor.sdk.Filter}.
+         */
+        public eu.tillor.sdk.Filter description;
+        /**
+         * Accepts: {key: value}.
+         */
+        public java.util.Map<String, Object> geoJson;
+        /**
+         * Accepts: {key: value}.
+         */
+        public java.util.Map<String, Object> metadata;
+        /**
+         * Accepts: {key: value}.
+         */
+        public java.util.Map<String, Object> customFields;
+        /**
+         * Accepts: {key: value}.
+         */
+        public java.util.Map<String, Object> calculatedTariff;
+        /**
+         * Accepts: boolean.
+         */
+        public Boolean hasReservations;
+        /**
+         * Accepts: boolean.
+         */
+        public Boolean hasNoReservations;
+        /**
+         * Accepts: boolean.
+         */
+        public Boolean hasMeters;
+        /**
+         * Accepts: boolean.
+         */
+        public Boolean hasNoMeters;
+        /**
+         * Accepts: boolean.
+         */
+        public Boolean hasMeterCabinets;
+        /**
+         * Accepts: boolean.
+         */
+        public Boolean hasNoMeterCabinets;
+        /**
+         * Accepts: boolean.
+         */
+        public Boolean hasThermostats;
+        /**
+         * Accepts: boolean.
+         */
+        public Boolean hasNoThermostats;
+        /**
+         * Accepts: boolean.
+         */
+        public Boolean hasOccupations;
+        /**
+         * Accepts: boolean.
+         */
+        public Boolean hasNoOccupations;
+        /**
+         * Accepts: boolean.
+         */
+        public Boolean hasComments;
+        /**
+         * Accepts: boolean.
+         */
+        public Boolean hasNoComments;
+        /**
+         * Accepts: boolean.
+         */
+        public Boolean hasTasks;
+        /**
+         * Accepts: boolean.
+         */
+        public Boolean hasNoTasks;
+        /**
+         * Accepts: boolean.
+         */
+        public Boolean hasEventLogs;
+        /**
+         * Accepts: boolean.
+         */
+        public Boolean hasNoEventLogs;
+        /**
+         * Accepts: boolean.
+         */
+        public Boolean hasAuditLogs;
+        /**
+         * Accepts: boolean.
+         */
+        public Boolean hasNoAuditLogs;
+        /**
+         * Accepts: string | string[] | {in, contains, startsWith, endsWith, mode}.
+         * Build it with {@link eu.tillor.sdk.Filter}.
+         */
+        public eu.tillor.sdk.Filter reservationId;
+        /**
+         * Accepts: string | string[] | {in, contains, startsWith, endsWith, mode}.
+         * Build it with {@link eu.tillor.sdk.Filter}.
+         */
+        public eu.tillor.sdk.Filter meterId;
+        /**
+         * Accepts: string | string[] | {in, contains, startsWith, endsWith, mode}.
+         * Build it with {@link eu.tillor.sdk.Filter}.
+         */
+        public eu.tillor.sdk.Filter meterCabinetId;
+        /**
+         * Accepts: string | string[] | {in, contains, startsWith, endsWith, mode}.
+         * Build it with {@link eu.tillor.sdk.Filter}.
+         */
+        public eu.tillor.sdk.Filter thermostatId;
+        /**
+         * Accepts: string | string[] | {in, contains, startsWith, endsWith, mode}.
+         * Build it with {@link eu.tillor.sdk.Filter}.
+         */
+        public eu.tillor.sdk.Filter occupationId;
+        /**
+         * Accepts: string | string[] | {in, contains, startsWith, endsWith, mode}.
+         * Build it with {@link eu.tillor.sdk.Filter}.
+         */
+        public eu.tillor.sdk.Filter commentId;
+        /**
+         * Accepts: string | string[] | {in, contains, startsWith, endsWith, mode}.
+         * Build it with {@link eu.tillor.sdk.Filter}.
+         */
+        public eu.tillor.sdk.Filter taskId;
+        /**
+         * Accepts: string | string[] | {in, contains, startsWith, endsWith, mode}.
+         * Build it with {@link eu.tillor.sdk.Filter}.
+         */
+        public eu.tillor.sdk.Filter eventLogId;
+        /**
+         * Accepts: string | string[] | {in, contains, startsWith, endsWith, mode}.
+         * Build it with {@link eu.tillor.sdk.Filter}.
+         */
+        public eu.tillor.sdk.Filter auditLogId;
+        /**
+         * Accepts: boolean.
+         */
+        public Boolean hasTerrainType;
+        /**
+         * Accepts: boolean.
+         */
+        public Boolean hasNoTerrainType;
+        /**
+         * Accepts: string.
+         */
+        public String search;
+
+        /** Values the API accepts for {@code sortBy}. */
+        public enum SortBy implements com.microsoft.kiota.serialization.ValuedEnum {
+            Id("id"),
+            Name("name"),
+            Description("description"),
+            Bookable("bookable"),
+            CreatedAt("createdAt"),
+            UpdatedAt("updatedAt"),
+            GeoJson("geoJson"),
+            SurfaceArea("surfaceArea"),
+            Metadata("metadata"),
+            CustomFields("customFields"),
+            CalculatedTariff("calculatedTariff"),
+            TerrainTypeId("terrainTypeId");
+
+            private final String value;
+
+            SortBy(String value) {
+                this.value = value;
+            }
+
+            @Override
+            public String getValue() {
+                return value;
+            }
+        }
+
+        /** Values the API accepts for {@code sortDir}. */
+        public enum SortDir implements com.microsoft.kiota.serialization.ValuedEnum {
+            Asc("asc"),
+            Desc("desc");
+
+            private final String value;
+
+            SortDir(String value) {
+                this.value = value;
+            }
+
+            @Override
+            public String getValue() {
+                return value;
+            }
+        }
+
+        /** Values the API accepts for {@code include}. */
+        public enum Include implements com.microsoft.kiota.serialization.ValuedEnum {
+            TerrainType("terrainType"),
+            Reservations("reservations"),
+            Meters("meters"),
+            MeterCabinets("meterCabinets"),
+            Thermostats("thermostats"),
+            Occupations("occupations"),
+            Comments("comments"),
+            Tasks("tasks"),
+            EventLogs("eventLogs"),
+            AuditLogs("auditLogs"),
+            Occupation("occupation"),
+            Customer("customer");
+
+            private final String value;
+
+            Include(String value) {
+                this.value = value;
+            }
+
+            @Override
+            public String getValue() {
+                return value;
+            }
+        }
+
+        @Override
+        public java.util.LinkedHashMap<String, Object> toQueryMap() {
+            java.util.LinkedHashMap<String, Object> query = new java.util.LinkedHashMap<>();
+            query.put("page", page);
+            query.put("limit", limit);
+            query.put("sortBy", sortBy);
+            query.put("sortDir", sortDir);
+            query.put("include", include);
+            query.put("terrainTypeId", terrainTypeId);
+            query.put("bookable", bookable);
+            query.put("surfaceArea", surfaceArea);
+            query.put("createdAt", createdAt);
+            query.put("updatedAt", updatedAt);
+            query.put("name", name);
+            query.put("description", description);
+            query.put("geoJson", geoJson);
+            query.put("metadata", metadata);
+            query.put("customFields", customFields);
+            query.put("calculatedTariff", calculatedTariff);
+            query.put("hasReservations", hasReservations);
+            query.put("hasNoReservations", hasNoReservations);
+            query.put("hasMeters", hasMeters);
+            query.put("hasNoMeters", hasNoMeters);
+            query.put("hasMeterCabinets", hasMeterCabinets);
+            query.put("hasNoMeterCabinets", hasNoMeterCabinets);
+            query.put("hasThermostats", hasThermostats);
+            query.put("hasNoThermostats", hasNoThermostats);
+            query.put("hasOccupations", hasOccupations);
+            query.put("hasNoOccupations", hasNoOccupations);
+            query.put("hasComments", hasComments);
+            query.put("hasNoComments", hasNoComments);
+            query.put("hasTasks", hasTasks);
+            query.put("hasNoTasks", hasNoTasks);
+            query.put("hasEventLogs", hasEventLogs);
+            query.put("hasNoEventLogs", hasNoEventLogs);
+            query.put("hasAuditLogs", hasAuditLogs);
+            query.put("hasNoAuditLogs", hasNoAuditLogs);
+            query.put("reservationId", reservationId);
+            query.put("meterId", meterId);
+            query.put("meterCabinetId", meterCabinetId);
+            query.put("thermostatId", thermostatId);
+            query.put("occupationId", occupationId);
+            query.put("commentId", commentId);
+            query.put("taskId", taskId);
+            query.put("eventLogId", eventLogId);
+            query.put("auditLogId", auditLogId);
+            query.put("hasTerrainType", hasTerrainType);
+            query.put("hasNoTerrainType", hasNoTerrainType);
+            query.put("search", search);
+            return query;
+        }
     }
 
     /**
@@ -28,7 +348,16 @@ public final class TerrainsResource {
      *
      * Lists terrains with pagination, filtering, sorting, and includes. Supports virtual fields: customer and occupation. Supports direct relations: meters, occupations, reservations, comments.
      */
-    public eu.tillor.sdk.Page<eu.tillor.sdk.generated.orgs.item.terrains.TerrainsGetResponseItems> page(Consumer<eu.tillor.sdk.generated.orgs.item.terrains.TerrainsRequestBuilder.GetQueryParameters> options) {
+    public eu.tillor.sdk.Page<eu.tillor.sdk.generated.orgs.item.terrains.TerrainsGetResponseItems> page(Consumer<ListQuery> options, RequestOptions request) {
+        return ctx.page(Ops.O40, new String[] {}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.terrains.TerrainsRequestBuilder(p, a), (b, c) -> b.get(rc -> c.accept(rc)), r -> r.getItems(), r -> r.getMeta(), ClientContext.query(new ListQuery(), options), request);
+    }
+
+    /**
+     * List terrains
+     *
+     * Lists terrains with pagination, filtering, sorting, and includes. Supports virtual fields: customer and occupation. Supports direct relations: meters, occupations, reservations, comments.
+     */
+    public eu.tillor.sdk.Page<eu.tillor.sdk.generated.orgs.item.terrains.TerrainsGetResponseItems> page(Consumer<ListQuery> options) {
         return page(options, null);
     }
 
@@ -46,8 +375,8 @@ public final class TerrainsResource {
      *
      * Lists terrains with pagination, filtering, sorting, and includes. Supports virtual fields: customer and occupation. Supports direct relations: meters, occupations, reservations, comments.
      */
-    public eu.tillor.sdk.PageIterable<eu.tillor.sdk.generated.orgs.item.terrains.TerrainsGetResponseItems> iterate(Consumer<eu.tillor.sdk.generated.orgs.item.terrains.TerrainsRequestBuilder.GetQueryParameters> options, RequestOptions request) {
-        return ctx.iterate(Ops.O40, new String[] {}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.terrains.TerrainsRequestBuilder(p, a), (b, c, page) -> b.get(rc -> { c.accept(rc); if (options != null) options.accept(rc.queryParameters); if (page != null) rc.queryParameters.page = page; }), r -> r.getItems(), r -> r.getMeta(), request);
+    public eu.tillor.sdk.PageIterable<eu.tillor.sdk.generated.orgs.item.terrains.TerrainsGetResponseItems> iterate(Consumer<ListQuery> options, RequestOptions request) {
+        return ctx.iterate(Ops.O40, new String[] {}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.terrains.TerrainsRequestBuilder(p, a), (b, c) -> b.get(rc -> c.accept(rc)), r -> r.getItems(), r -> r.getMeta(), ClientContext.query(new ListQuery(), options), request);
     }
 
     /**
@@ -55,7 +384,7 @@ public final class TerrainsResource {
      *
      * Lists terrains with pagination, filtering, sorting, and includes. Supports virtual fields: customer and occupation. Supports direct relations: meters, occupations, reservations, comments.
      */
-    public eu.tillor.sdk.PageIterable<eu.tillor.sdk.generated.orgs.item.terrains.TerrainsGetResponseItems> iterate(Consumer<eu.tillor.sdk.generated.orgs.item.terrains.TerrainsRequestBuilder.GetQueryParameters> options) {
+    public eu.tillor.sdk.PageIterable<eu.tillor.sdk.generated.orgs.item.terrains.TerrainsGetResponseItems> iterate(Consumer<ListQuery> options) {
         return iterate(options, null);
     }
 
@@ -74,7 +403,7 @@ public final class TerrainsResource {
      * Creates a new terrain with the provided data.
      */
     public eu.tillor.sdk.generated.models.Terrain create(eu.tillor.sdk.generated.orgs.item.terrains.TerrainsPostRequestBody body, RequestOptions request) {
-        return ctx.send(Ops.O41, new String[] {}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.terrains.TerrainsRequestBuilder(p, a), (b, c, page) -> b.post(body, rc -> c.accept(rc)), request);
+        return ctx.send(Ops.O41, new String[] {}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.terrains.TerrainsRequestBuilder(p, a), (b, c) -> b.post(body, rc -> c.accept(rc)), null, request);
     }
 
     /**
@@ -86,13 +415,45 @@ public final class TerrainsResource {
         return create(body, null);
     }
 
-    /**
-     * List available terrains
-     *
-     * Lists terrains without occupation and without an active reservation that overlaps the stay. The stay is checkIn to checkOut (open-ended without checkOut); without checkIn it is tonight, today to tomorrow. Set includeOccupied=true to also return occupied terrains, includeReserved=true to ignore reservations, and bookable=true to limit to bookable terrains only.
-     */
-    public java.util.List<eu.tillor.sdk.generated.models.Terrain> listAvailable(Consumer<eu.tillor.sdk.generated.orgs.item.terrains.available.AvailableRequestBuilder.GetQueryParameters> options, RequestOptions request) {
-        return ctx.send(Ops.O42, new String[] {}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.terrains.available.AvailableRequestBuilder(p, a), (b, c, page) -> b.get(rc -> { c.accept(rc); if (options != null) options.accept(rc.queryParameters); }), request);
+    /** Query parameters of {@code terrains.listAvailable}. Unset fields are not sent. */
+    public static final class ListAvailableQuery implements eu.tillor.sdk.internal.TillorQuery {
+        /**
+         * Accepts: date-time.
+         */
+        public java.time.OffsetDateTime checkIn;
+        /**
+         * Accepts: date-time | null.
+         * Build it with {@link eu.tillor.sdk.Filter}.
+         */
+        public eu.tillor.sdk.Filter checkOut;
+        /**
+         * Accepts: string.
+         */
+        public String excludeReservationId;
+        /**
+         * Accepts: boolean.
+         */
+        public Boolean includeOccupied;
+        /**
+         * Accepts: boolean.
+         */
+        public Boolean includeReserved;
+        /**
+         * Accepts: boolean.
+         */
+        public Boolean bookable;
+
+        @Override
+        public java.util.LinkedHashMap<String, Object> toQueryMap() {
+            java.util.LinkedHashMap<String, Object> query = new java.util.LinkedHashMap<>();
+            query.put("checkIn", checkIn);
+            query.put("checkOut", checkOut);
+            query.put("excludeReservationId", excludeReservationId);
+            query.put("includeOccupied", includeOccupied);
+            query.put("includeReserved", includeReserved);
+            query.put("bookable", bookable);
+            return query;
+        }
     }
 
     /**
@@ -100,7 +461,16 @@ public final class TerrainsResource {
      *
      * Lists terrains without occupation and without an active reservation that overlaps the stay. The stay is checkIn to checkOut (open-ended without checkOut); without checkIn it is tonight, today to tomorrow. Set includeOccupied=true to also return occupied terrains, includeReserved=true to ignore reservations, and bookable=true to limit to bookable terrains only.
      */
-    public java.util.List<eu.tillor.sdk.generated.models.Terrain> listAvailable(Consumer<eu.tillor.sdk.generated.orgs.item.terrains.available.AvailableRequestBuilder.GetQueryParameters> options) {
+    public java.util.List<eu.tillor.sdk.generated.models.Terrain> listAvailable(Consumer<ListAvailableQuery> options, RequestOptions request) {
+        return ctx.send(Ops.O42, new String[] {}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.terrains.available.AvailableRequestBuilder(p, a), (b, c) -> b.get(rc -> c.accept(rc)), ClientContext.query(new ListAvailableQuery(), options), request);
+    }
+
+    /**
+     * List available terrains
+     *
+     * Lists terrains without occupation and without an active reservation that overlaps the stay. The stay is checkIn to checkOut (open-ended without checkOut); without checkIn it is tonight, today to tomorrow. Set includeOccupied=true to also return occupied terrains, includeReserved=true to ignore reservations, and bookable=true to limit to bookable terrains only.
+     */
+    public java.util.List<eu.tillor.sdk.generated.models.Terrain> listAvailable(Consumer<ListAvailableQuery> options) {
         return listAvailable(options, null);
     }
 
@@ -113,13 +483,47 @@ public final class TerrainsResource {
         return listAvailable(null, null);
     }
 
-    /**
-     * Get terrain by ID
-     *
-     * Retrieves a specific terrain by its ID. Supports virtual fields: customer, occupation (same as list endpoint).
-     */
-    public eu.tillor.sdk.generated.orgs.item.terrains.item.TerrainsGetResponse get(String id, Consumer<eu.tillor.sdk.generated.orgs.item.terrains.item.TerrainsItemRequestBuilder.GetQueryParameters> options, RequestOptions request) {
-        return ctx.send(Ops.O43, new String[] {id}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.terrains.item.TerrainsItemRequestBuilder(p, a), (b, c, page) -> b.get(rc -> { c.accept(rc); if (options != null) options.accept(rc.queryParameters); }), request);
+    /** Query parameters of {@code terrains.get}. Unset fields are not sent. */
+    public static final class GetQuery implements eu.tillor.sdk.internal.TillorQuery {
+        /**
+         * Accepts: ("terrainType" | "reservations" | "meters" | "meterCabinets" | "thermostats" | "occupations" | "comments" | "tasks" | "eventLogs" | "auditLogs" | "occupation" | "customer")[].
+         * The values are in {@link Include}.
+         */
+        public java.util.List<Include> include;
+
+        /** Values the API accepts for {@code include}. */
+        public enum Include implements com.microsoft.kiota.serialization.ValuedEnum {
+            TerrainType("terrainType"),
+            Reservations("reservations"),
+            Meters("meters"),
+            MeterCabinets("meterCabinets"),
+            Thermostats("thermostats"),
+            Occupations("occupations"),
+            Comments("comments"),
+            Tasks("tasks"),
+            EventLogs("eventLogs"),
+            AuditLogs("auditLogs"),
+            Occupation("occupation"),
+            Customer("customer");
+
+            private final String value;
+
+            Include(String value) {
+                this.value = value;
+            }
+
+            @Override
+            public String getValue() {
+                return value;
+            }
+        }
+
+        @Override
+        public java.util.LinkedHashMap<String, Object> toQueryMap() {
+            java.util.LinkedHashMap<String, Object> query = new java.util.LinkedHashMap<>();
+            query.put("include", include);
+            return query;
+        }
     }
 
     /**
@@ -127,7 +531,16 @@ public final class TerrainsResource {
      *
      * Retrieves a specific terrain by its ID. Supports virtual fields: customer, occupation (same as list endpoint).
      */
-    public eu.tillor.sdk.generated.orgs.item.terrains.item.TerrainsGetResponse get(String id, Consumer<eu.tillor.sdk.generated.orgs.item.terrains.item.TerrainsItemRequestBuilder.GetQueryParameters> options) {
+    public eu.tillor.sdk.generated.orgs.item.terrains.item.TerrainsGetResponse get(String id, Consumer<GetQuery> options, RequestOptions request) {
+        return ctx.send(Ops.O43, new String[] {id}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.terrains.item.TerrainsItemRequestBuilder(p, a), (b, c) -> b.get(rc -> c.accept(rc)), ClientContext.query(new GetQuery(), options), request);
+    }
+
+    /**
+     * Get terrain by ID
+     *
+     * Retrieves a specific terrain by its ID. Supports virtual fields: customer, occupation (same as list endpoint).
+     */
+    public eu.tillor.sdk.generated.orgs.item.terrains.item.TerrainsGetResponse get(String id, Consumer<GetQuery> options) {
         return get(id, options, null);
     }
 
@@ -146,7 +559,7 @@ public final class TerrainsResource {
      * Replaces an existing terrain with complete data.
      */
     public eu.tillor.sdk.generated.models.Terrain replace(String id, eu.tillor.sdk.generated.orgs.item.terrains.item.TerrainsPutRequestBody body, RequestOptions request) {
-        return ctx.send(Ops.O44, new String[] {id}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.terrains.item.TerrainsItemRequestBuilder(p, a), (b, c, page) -> b.put(body, rc -> c.accept(rc)), request);
+        return ctx.send(Ops.O44, new String[] {id}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.terrains.item.TerrainsItemRequestBuilder(p, a), (b, c) -> b.put(body, rc -> c.accept(rc)), null, request);
     }
 
     /**
@@ -164,7 +577,7 @@ public final class TerrainsResource {
      * Deletes a terrain by ID. Occupations must be removed first. Reservations keep their stay history and lose the preferred-terrain link.
      */
     public eu.tillor.sdk.generated.models.Terrain delete(String id, RequestOptions request) {
-        return ctx.send(Ops.O45, new String[] {id}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.terrains.item.TerrainsItemRequestBuilder(p, a), (b, c, page) -> b.delete(rc -> c.accept(rc)), request);
+        return ctx.send(Ops.O45, new String[] {id}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.terrains.item.TerrainsItemRequestBuilder(p, a), (b, c) -> b.delete(rc -> c.accept(rc)), null, request);
     }
 
     /**
@@ -182,7 +595,7 @@ public final class TerrainsResource {
      * Updates an existing terrain with partial data.
      */
     public eu.tillor.sdk.generated.models.Terrain update(String id, eu.tillor.sdk.generated.orgs.item.terrains.item.TerrainsPatchRequestBody body, RequestOptions request) {
-        return ctx.send(Ops.O46, new String[] {id}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.terrains.item.TerrainsItemRequestBuilder(p, a), (b, c, page) -> b.patch(body, rc -> c.accept(rc)), request);
+        return ctx.send(Ops.O46, new String[] {id}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.terrains.item.TerrainsItemRequestBuilder(p, a), (b, c) -> b.patch(body, rc -> c.accept(rc)), null, request);
     }
 
     /**
@@ -200,7 +613,7 @@ public final class TerrainsResource {
      * Generates an XLSX export of all terrains with their details.
      */
     public java.io.InputStream generateXlsxExport(RequestOptions request) {
-        return ctx.send(Ops.O47, new String[] {}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.terrains.export.ExportRequestBuilder(p, a), (b, c, page) -> b.post(rc -> c.accept(rc)), request);
+        return ctx.send(Ops.O47, new String[] {}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.terrains.export.ExportRequestBuilder(p, a), (b, c) -> b.post(rc -> c.accept(rc)), null, request);
     }
 
     /**
@@ -218,7 +631,7 @@ public final class TerrainsResource {
      * Builds an A4 PDF from a posted map image, then a table of the terrains shown on that map.
      */
     public java.io.InputStream exportMapPdf(java.util.Map<String, ?> body, RequestOptions request) {
-        return ctx.send(Ops.O48, new String[] {}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.terrains.mappdf.MapPdfRequestBuilder(p, a), (b, c, page) -> b.post(ClientContext.multipart(body), rc -> c.accept(rc)), request);
+        return ctx.send(Ops.O48, new String[] {}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.terrains.mappdf.MapPdfRequestBuilder(p, a), (b, c) -> b.post(ClientContext.multipart(body), rc -> c.accept(rc)), null, request);
     }
 
     /**
@@ -236,7 +649,7 @@ public final class TerrainsResource {
      * Imports terrain data from an XLSX file and upserts changes. Creates new terrains or updates existing ones based on ID (primary) or name (fallback). Only requires ID or name column, all other fields are optional.
      */
     public eu.tillor.sdk.generated.models.ImportXlsx importXlsx(java.util.Map<String, ?> body, RequestOptions request) {
-        return ctx.send(Ops.O49, new String[] {}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.terrains.importescaped.ImportRequestBuilder(p, a), (b, c, page) -> b.post(ClientContext.multipart(body), rc -> c.accept(rc)), request);
+        return ctx.send(Ops.O49, new String[] {}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.terrains.importescaped.ImportRequestBuilder(p, a), (b, c) -> b.post(ClientContext.multipart(body), rc -> c.accept(rc)), null, request);
     }
 
     /**

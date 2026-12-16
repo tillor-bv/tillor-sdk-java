@@ -59,7 +59,7 @@ public class AccessPointWithRelationsAccessControllerLinks implements Additional
      */
     @jakarta.annotation.Nonnull
     public Map<String, Object> getAdditionalData() {
-        return this.additionalData;
+        return eu.tillor.sdk.internal.Json.nativeValues(this.additionalData);
     }
     /**
      * Gets the controllerId property value. The controllerId property
@@ -108,7 +108,7 @@ public class AccessPointWithRelationsAccessControllerLinks implements Additional
         writer.writeStringValue("controllerId", this.getControllerId());
         writer.writeEnumValue("direction", this.getDirection());
         writer.writeStringValue("id", this.getId());
-        writer.writeAdditionalData(this.getAdditionalData());
+        writer.writeAdditionalData(eu.tillor.sdk.internal.Json.nodeValues(this.getAdditionalData()));
     }
     /**
      * Sets the accessPointId property value. The accessPointId property

@@ -93,7 +93,7 @@ public class PreviewBundleLinesPostRequestBodyInvoiceItemsForBillOnceContext imp
      */
     @jakarta.annotation.Nonnull
     public Map<String, Object> getAdditionalData() {
-        return this.additionalData;
+        return eu.tillor.sdk.internal.Json.nativeValues(this.additionalData);
     }
     /**
      * Gets the amountPerUnitWithTax property value. The amountPerUnitWithTax property
@@ -222,7 +222,7 @@ public class PreviewBundleLinesPostRequestBodyInvoiceItemsForBillOnceContext imp
         writer.writeEnumValue("style", this.getStyle());
         writer.writeDoubleValue("taxPercentage", this.getTaxPercentage());
         writer.writeEnumValue("taxRegime", this.getTaxRegime());
-        writer.writeAdditionalData(this.getAdditionalData());
+        writer.writeAdditionalData(eu.tillor.sdk.internal.Json.nodeValues(this.getAdditionalData()));
     }
     /**
      * Sets the actions property value. The actions property

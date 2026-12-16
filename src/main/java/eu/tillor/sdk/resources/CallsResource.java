@@ -14,13 +14,334 @@ public final class CallsResource {
         this.ctx = ctx;
     }
 
-    /**
-     * List Calls
-     *
-     * Lists VOIP calls with filtering, sorting, and pagination
-     */
-    public eu.tillor.sdk.Page<eu.tillor.sdk.generated.models.VoipCallWithRelations> listVoip(Consumer<eu.tillor.sdk.generated.orgs.item.calls.CallsRequestBuilder.GetQueryParameters> options, RequestOptions request) {
-        return ctx.page(Ops.O164, new String[] {}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.calls.CallsRequestBuilder(p, a), (b, c, page) -> b.get(rc -> { c.accept(rc); if (options != null) options.accept(rc.queryParameters); if (page != null) rc.queryParameters.page = page; }), r -> r.getItems(), r -> r.getMeta(), request);
+    /** Query parameters of {@code calls.listVoip}. Unset fields are not sent. */
+    public static final class ListVoipQuery implements eu.tillor.sdk.internal.TillorQuery {
+        /**
+         * Accepts: integer.
+         */
+        public Integer page;
+        /**
+         * Accepts: integer.
+         */
+        public Integer limit;
+        /**
+         * Accepts: "id" | "externalId" | "to" | "from" | "state" | "direction" | "customerId" | "contactId" | "createdAt" | "updatedAt" | "duration" | "recordingStatus" | "maybeCallerName" | "currentTranscriptionId".
+         * The values are in {@link SortBy}.
+         */
+        public SortBy sortBy;
+        /**
+         * Accepts: "asc" | "desc".
+         * The values are in {@link SortDir}.
+         */
+        public SortDir sortDir;
+        /**
+         * Accepts: ("customer" | "contact" | "logs" | "tasks" | "currentTranscription" | "transcriptions")[].
+         * The values are in {@link Include}.
+         */
+        public java.util.List<Include> include;
+        /**
+         * Accepts: string | string[] | null.
+         * Build it with {@link eu.tillor.sdk.Filter}.
+         */
+        public eu.tillor.sdk.Filter customerId;
+        /**
+         * Accepts: string | string[] | null.
+         * Build it with {@link eu.tillor.sdk.Filter}.
+         */
+        public eu.tillor.sdk.Filter contactId;
+        /**
+         * Accepts: string | string[] | null.
+         * Build it with {@link eu.tillor.sdk.Filter}.
+         */
+        public eu.tillor.sdk.Filter currentTranscriptionId;
+        /**
+         * Accepts: "CREATED" | "RINGING" | "ANSWERED" | "WARM_TRANSFER" | "COLD_TRANSFER" | "IN_PROGRESS" | "HUNG_UP" | "FAILED" | "ENDED" | ("CREATED" | "RINGING" | "ANSWERED" | "WARM_TRANSFER" | "COLD_TRANSFER" | "IN_PROGRESS" | "HUNG_UP" | "FAILED" | "ENDED")[] | {in, notIn}.
+         * Build it with {@link eu.tillor.sdk.Filter}; the values are in {@link State}.
+         */
+        public eu.tillor.sdk.Filter state;
+        /**
+         * Accepts: "INBOUND" | "OUTBOUND" | ("INBOUND" | "OUTBOUND")[] | {in, notIn}.
+         * Build it with {@link eu.tillor.sdk.Filter}; the values are in {@link Direction}.
+         */
+        public eu.tillor.sdk.Filter direction;
+        /**
+         * Accepts: "PENDING" | "FOUND" | "NOT_FOUND" | ("PENDING" | "FOUND" | "NOT_FOUND")[] | {in, notIn}.
+         * Build it with {@link eu.tillor.sdk.Filter}; the values are in {@link RecordingStatus}.
+         */
+        public eu.tillor.sdk.Filter recordingStatus;
+        /**
+         * Accepts: number | {or} | {min, max, eq}.
+         * Build it with {@link eu.tillor.sdk.Filter}.
+         */
+        public eu.tillor.sdk.Filter duration;
+        /**
+         * Accepts: {from, to} | null.
+         * Build it with {@link eu.tillor.sdk.Filter}.
+         */
+        public eu.tillor.sdk.Filter createdAt;
+        /**
+         * Accepts: {from, to} | null.
+         * Build it with {@link eu.tillor.sdk.Filter}.
+         */
+        public eu.tillor.sdk.Filter updatedAt;
+        /**
+         * Accepts: string | string[] | {in, contains, startsWith, endsWith, mode}.
+         * Build it with {@link eu.tillor.sdk.Filter}.
+         */
+        public eu.tillor.sdk.Filter externalId;
+        /**
+         * Accepts: string | string[] | {in, contains, startsWith, endsWith, mode}.
+         * Build it with {@link eu.tillor.sdk.Filter}.
+         */
+        public eu.tillor.sdk.Filter to;
+        /**
+         * Accepts: string | string[] | {in, contains, startsWith, endsWith, mode}.
+         * Build it with {@link eu.tillor.sdk.Filter}.
+         */
+        public eu.tillor.sdk.Filter from;
+        /**
+         * Accepts: string | string[] | {in, contains, startsWith, endsWith, mode}.
+         * Build it with {@link eu.tillor.sdk.Filter}.
+         */
+        public eu.tillor.sdk.Filter maybeCallerName;
+        /**
+         * Accepts: boolean.
+         */
+        public Boolean hasLogs;
+        /**
+         * Accepts: boolean.
+         */
+        public Boolean hasNoLogs;
+        /**
+         * Accepts: boolean.
+         */
+        public Boolean hasTasks;
+        /**
+         * Accepts: boolean.
+         */
+        public Boolean hasNoTasks;
+        /**
+         * Accepts: boolean.
+         */
+        public Boolean hasTranscriptions;
+        /**
+         * Accepts: boolean.
+         */
+        public Boolean hasNoTranscriptions;
+        /**
+         * Accepts: string | string[] | {in, contains, startsWith, endsWith, mode}.
+         * Build it with {@link eu.tillor.sdk.Filter}.
+         */
+        public eu.tillor.sdk.Filter logId;
+        /**
+         * Accepts: string | string[] | {in, contains, startsWith, endsWith, mode}.
+         * Build it with {@link eu.tillor.sdk.Filter}.
+         */
+        public eu.tillor.sdk.Filter taskId;
+        /**
+         * Accepts: string | string[] | {in, contains, startsWith, endsWith, mode}.
+         * Build it with {@link eu.tillor.sdk.Filter}.
+         */
+        public eu.tillor.sdk.Filter transcriptionId;
+        /**
+         * Accepts: boolean.
+         */
+        public Boolean hasCustomer;
+        /**
+         * Accepts: boolean.
+         */
+        public Boolean hasNoCustomer;
+        /**
+         * Accepts: boolean.
+         */
+        public Boolean hasContact;
+        /**
+         * Accepts: boolean.
+         */
+        public Boolean hasNoContact;
+        /**
+         * Accepts: boolean.
+         */
+        public Boolean hasCurrentTranscription;
+        /**
+         * Accepts: boolean.
+         */
+        public Boolean hasNoCurrentTranscription;
+        /**
+         * Accepts: string.
+         */
+        public String search;
+        /**
+         * Accepts: string.
+         */
+        public String phoneNumber;
+
+        /** Values the API accepts for {@code sortBy}. */
+        public enum SortBy implements com.microsoft.kiota.serialization.ValuedEnum {
+            Id("id"),
+            ExternalId("externalId"),
+            To("to"),
+            From("from"),
+            State("state"),
+            Direction("direction"),
+            CustomerId("customerId"),
+            ContactId("contactId"),
+            CreatedAt("createdAt"),
+            UpdatedAt("updatedAt"),
+            Duration("duration"),
+            RecordingStatus("recordingStatus"),
+            MaybeCallerName("maybeCallerName"),
+            CurrentTranscriptionId("currentTranscriptionId");
+
+            private final String value;
+
+            SortBy(String value) {
+                this.value = value;
+            }
+
+            @Override
+            public String getValue() {
+                return value;
+            }
+        }
+
+        /** Values the API accepts for {@code sortDir}. */
+        public enum SortDir implements com.microsoft.kiota.serialization.ValuedEnum {
+            Asc("asc"),
+            Desc("desc");
+
+            private final String value;
+
+            SortDir(String value) {
+                this.value = value;
+            }
+
+            @Override
+            public String getValue() {
+                return value;
+            }
+        }
+
+        /** Values the API accepts for {@code include}. */
+        public enum Include implements com.microsoft.kiota.serialization.ValuedEnum {
+            Customer("customer"),
+            Contact("contact"),
+            Logs("logs"),
+            Tasks("tasks"),
+            CurrentTranscription("currentTranscription"),
+            Transcriptions("transcriptions");
+
+            private final String value;
+
+            Include(String value) {
+                this.value = value;
+            }
+
+            @Override
+            public String getValue() {
+                return value;
+            }
+        }
+
+        /** Values the API accepts for {@code state}. */
+        public enum State implements com.microsoft.kiota.serialization.ValuedEnum {
+            CREATED("CREATED"),
+            RINGING("RINGING"),
+            ANSWERED("ANSWERED"),
+            WARM_TRANSFER("WARM_TRANSFER"),
+            COLD_TRANSFER("COLD_TRANSFER"),
+            IN_PROGRESS("IN_PROGRESS"),
+            HUNG_UP("HUNG_UP"),
+            FAILED("FAILED"),
+            ENDED("ENDED");
+
+            private final String value;
+
+            State(String value) {
+                this.value = value;
+            }
+
+            @Override
+            public String getValue() {
+                return value;
+            }
+        }
+
+        /** Values the API accepts for {@code direction}. */
+        public enum Direction implements com.microsoft.kiota.serialization.ValuedEnum {
+            INBOUND("INBOUND"),
+            OUTBOUND("OUTBOUND");
+
+            private final String value;
+
+            Direction(String value) {
+                this.value = value;
+            }
+
+            @Override
+            public String getValue() {
+                return value;
+            }
+        }
+
+        /** Values the API accepts for {@code recordingStatus}. */
+        public enum RecordingStatus implements com.microsoft.kiota.serialization.ValuedEnum {
+            PENDING("PENDING"),
+            FOUND("FOUND"),
+            NOT_FOUND("NOT_FOUND");
+
+            private final String value;
+
+            RecordingStatus(String value) {
+                this.value = value;
+            }
+
+            @Override
+            public String getValue() {
+                return value;
+            }
+        }
+
+        @Override
+        public java.util.LinkedHashMap<String, Object> toQueryMap() {
+            java.util.LinkedHashMap<String, Object> query = new java.util.LinkedHashMap<>();
+            query.put("page", page);
+            query.put("limit", limit);
+            query.put("sortBy", sortBy);
+            query.put("sortDir", sortDir);
+            query.put("include", include);
+            query.put("customerId", customerId);
+            query.put("contactId", contactId);
+            query.put("currentTranscriptionId", currentTranscriptionId);
+            query.put("state", state);
+            query.put("direction", direction);
+            query.put("recordingStatus", recordingStatus);
+            query.put("duration", duration);
+            query.put("createdAt", createdAt);
+            query.put("updatedAt", updatedAt);
+            query.put("externalId", externalId);
+            query.put("to", to);
+            query.put("from", from);
+            query.put("maybeCallerName", maybeCallerName);
+            query.put("hasLogs", hasLogs);
+            query.put("hasNoLogs", hasNoLogs);
+            query.put("hasTasks", hasTasks);
+            query.put("hasNoTasks", hasNoTasks);
+            query.put("hasTranscriptions", hasTranscriptions);
+            query.put("hasNoTranscriptions", hasNoTranscriptions);
+            query.put("logId", logId);
+            query.put("taskId", taskId);
+            query.put("transcriptionId", transcriptionId);
+            query.put("hasCustomer", hasCustomer);
+            query.put("hasNoCustomer", hasNoCustomer);
+            query.put("hasContact", hasContact);
+            query.put("hasNoContact", hasNoContact);
+            query.put("hasCurrentTranscription", hasCurrentTranscription);
+            query.put("hasNoCurrentTranscription", hasNoCurrentTranscription);
+            query.put("search", search);
+            query.put("phoneNumber", phoneNumber);
+            return query;
+        }
     }
 
     /**
@@ -28,7 +349,16 @@ public final class CallsResource {
      *
      * Lists VOIP calls with filtering, sorting, and pagination
      */
-    public eu.tillor.sdk.Page<eu.tillor.sdk.generated.models.VoipCallWithRelations> listVoip(Consumer<eu.tillor.sdk.generated.orgs.item.calls.CallsRequestBuilder.GetQueryParameters> options) {
+    public eu.tillor.sdk.Page<eu.tillor.sdk.generated.models.VoipCallWithRelations> listVoip(Consumer<ListVoipQuery> options, RequestOptions request) {
+        return ctx.page(Ops.O164, new String[] {}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.calls.CallsRequestBuilder(p, a), (b, c) -> b.get(rc -> c.accept(rc)), r -> r.getItems(), r -> r.getMeta(), ClientContext.query(new ListVoipQuery(), options), request);
+    }
+
+    /**
+     * List Calls
+     *
+     * Lists VOIP calls with filtering, sorting, and pagination
+     */
+    public eu.tillor.sdk.Page<eu.tillor.sdk.generated.models.VoipCallWithRelations> listVoip(Consumer<ListVoipQuery> options) {
         return listVoip(options, null);
     }
 
@@ -46,8 +376,8 @@ public final class CallsResource {
      *
      * Lists VOIP calls with filtering, sorting, and pagination
      */
-    public eu.tillor.sdk.PageIterable<eu.tillor.sdk.generated.models.VoipCallWithRelations> iterateVoip(Consumer<eu.tillor.sdk.generated.orgs.item.calls.CallsRequestBuilder.GetQueryParameters> options, RequestOptions request) {
-        return ctx.iterate(Ops.O164, new String[] {}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.calls.CallsRequestBuilder(p, a), (b, c, page) -> b.get(rc -> { c.accept(rc); if (options != null) options.accept(rc.queryParameters); if (page != null) rc.queryParameters.page = page; }), r -> r.getItems(), r -> r.getMeta(), request);
+    public eu.tillor.sdk.PageIterable<eu.tillor.sdk.generated.models.VoipCallWithRelations> iterateVoip(Consumer<ListVoipQuery> options, RequestOptions request) {
+        return ctx.iterate(Ops.O164, new String[] {}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.calls.CallsRequestBuilder(p, a), (b, c) -> b.get(rc -> c.accept(rc)), r -> r.getItems(), r -> r.getMeta(), ClientContext.query(new ListVoipQuery(), options), request);
     }
 
     /**
@@ -55,7 +385,7 @@ public final class CallsResource {
      *
      * Lists VOIP calls with filtering, sorting, and pagination
      */
-    public eu.tillor.sdk.PageIterable<eu.tillor.sdk.generated.models.VoipCallWithRelations> iterateVoip(Consumer<eu.tillor.sdk.generated.orgs.item.calls.CallsRequestBuilder.GetQueryParameters> options) {
+    public eu.tillor.sdk.PageIterable<eu.tillor.sdk.generated.models.VoipCallWithRelations> iterateVoip(Consumer<ListVoipQuery> options) {
         return iterateVoip(options, null);
     }
 
@@ -74,7 +404,7 @@ public final class CallsResource {
      * Initiates a new VOIP call between two phone numbers.
      */
     public java.io.InputStream initiate(eu.tillor.sdk.generated.orgs.item.calls.CallsPostRequestBody body, RequestOptions request) {
-        return ctx.send(Ops.O165, new String[] {}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.calls.CallsRequestBuilder(p, a), (b, c, page) -> b.post(body, rc -> c.accept(rc)), request);
+        return ctx.send(Ops.O165, new String[] {}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.calls.CallsRequestBuilder(p, a), (b, c) -> b.post(body, rc -> c.accept(rc)), null, request);
     }
 
     /**
@@ -86,13 +416,41 @@ public final class CallsResource {
         return initiate(body, null);
     }
 
-    /**
-     * Get VOIP Call
-     *
-     * Gets a VOIP call by ID with optional includes
-     */
-    public eu.tillor.sdk.generated.models.VoipCallWithRelations getVoip(String id, Consumer<eu.tillor.sdk.generated.orgs.item.calls.item.CallItemRequestBuilder.GetQueryParameters> options, RequestOptions request) {
-        return ctx.send(Ops.O166, new String[] {id}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.calls.item.CallItemRequestBuilder(p, a), (b, c, page) -> b.get(rc -> { c.accept(rc); if (options != null) options.accept(rc.queryParameters); }), request);
+    /** Query parameters of {@code calls.getVoip}. Unset fields are not sent. */
+    public static final class GetVoipQuery implements eu.tillor.sdk.internal.TillorQuery {
+        /**
+         * Accepts: ("customer" | "contact" | "logs" | "tasks" | "currentTranscription" | "transcriptions")[].
+         * The values are in {@link Include}.
+         */
+        public java.util.List<Include> include;
+
+        /** Values the API accepts for {@code include}. */
+        public enum Include implements com.microsoft.kiota.serialization.ValuedEnum {
+            Customer("customer"),
+            Contact("contact"),
+            Logs("logs"),
+            Tasks("tasks"),
+            CurrentTranscription("currentTranscription"),
+            Transcriptions("transcriptions");
+
+            private final String value;
+
+            Include(String value) {
+                this.value = value;
+            }
+
+            @Override
+            public String getValue() {
+                return value;
+            }
+        }
+
+        @Override
+        public java.util.LinkedHashMap<String, Object> toQueryMap() {
+            java.util.LinkedHashMap<String, Object> query = new java.util.LinkedHashMap<>();
+            query.put("include", include);
+            return query;
+        }
     }
 
     /**
@@ -100,7 +458,16 @@ public final class CallsResource {
      *
      * Gets a VOIP call by ID with optional includes
      */
-    public eu.tillor.sdk.generated.models.VoipCallWithRelations getVoip(String id, Consumer<eu.tillor.sdk.generated.orgs.item.calls.item.CallItemRequestBuilder.GetQueryParameters> options) {
+    public eu.tillor.sdk.generated.models.VoipCallWithRelations getVoip(String id, Consumer<GetVoipQuery> options, RequestOptions request) {
+        return ctx.send(Ops.O166, new String[] {id}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.calls.item.CallItemRequestBuilder(p, a), (b, c) -> b.get(rc -> c.accept(rc)), ClientContext.query(new GetVoipQuery(), options), request);
+    }
+
+    /**
+     * Get VOIP Call
+     *
+     * Gets a VOIP call by ID with optional includes
+     */
+    public eu.tillor.sdk.generated.models.VoipCallWithRelations getVoip(String id, Consumer<GetVoipQuery> options) {
         return getVoip(id, options, null);
     }
 
@@ -119,7 +486,7 @@ public final class CallsResource {
      * Force a new transcription using the currently configured provider and model
      */
     public eu.tillor.sdk.generated.orgs.item.calls.item.retranscribe.RetranscribePostResponse retranscribe(String callId, RequestOptions request) {
-        return ctx.send(Ops.O167, new String[] {callId}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.calls.item.retranscribe.RetranscribeRequestBuilder(p, a), (b, c, page) -> b.post(rc -> c.accept(rc)), request);
+        return ctx.send(Ops.O167, new String[] {callId}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.calls.item.retranscribe.RetranscribeRequestBuilder(p, a), (b, c) -> b.post(rc -> c.accept(rc)), null, request);
     }
 
     /**
@@ -137,7 +504,7 @@ public final class CallsResource {
      * Force a new summary using the currently configured provider and model
      */
     public eu.tillor.sdk.generated.orgs.item.calls.item.resummarize.ResummarizePostResponse resummarize(String callId, RequestOptions request) {
-        return ctx.send(Ops.O168, new String[] {callId}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.calls.item.resummarize.ResummarizeRequestBuilder(p, a), (b, c, page) -> b.post(rc -> c.accept(rc)), request);
+        return ctx.send(Ops.O168, new String[] {callId}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.calls.item.resummarize.ResummarizeRequestBuilder(p, a), (b, c) -> b.post(rc -> c.accept(rc)), null, request);
     }
 
     /**
@@ -155,7 +522,7 @@ public final class CallsResource {
      * Downloads the recording for a specific call
      */
     public java.io.InputStream downloadRecording(String callId, RequestOptions request) {
-        return ctx.send(Ops.O169, new String[] {callId}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.calls.item.recording.RecordingRequestBuilder(p, a), (b, c, page) -> b.get(rc -> c.accept(rc)), request);
+        return ctx.send(Ops.O169, new String[] {callId}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.calls.item.recording.RecordingRequestBuilder(p, a), (b, c) -> b.get(rc -> c.accept(rc)), null, request);
     }
 
     /**
@@ -173,7 +540,7 @@ public final class CallsResource {
      * Sends organization details to the caller via SMS with a shortURL
      */
     public eu.tillor.sdk.generated.orgs.item.calls.item.sendorganizationdetails.SendOrganizationDetailsPostResponse sendOrganizationDetails(String callId, eu.tillor.sdk.generated.orgs.item.calls.item.sendorganizationdetails.SendOrganizationDetailsPostRequestBody body, RequestOptions request) {
-        return ctx.send(Ops.O170, new String[] {callId}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.calls.item.sendorganizationdetails.SendOrganizationDetailsRequestBuilder(p, a), (b, c, page) -> b.post(body, rc -> c.accept(rc)), request);
+        return ctx.send(Ops.O170, new String[] {callId}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.calls.item.sendorganizationdetails.SendOrganizationDetailsRequestBuilder(p, a), (b, c) -> b.post(body, rc -> c.accept(rc)), null, request);
     }
 
     /**

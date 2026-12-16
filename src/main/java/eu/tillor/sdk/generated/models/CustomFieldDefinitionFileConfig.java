@@ -67,7 +67,7 @@ public class CustomFieldDefinitionFileConfig implements AdditionalDataHolder, Pa
      */
     @jakarta.annotation.Nonnull
     public Map<String, Object> getAdditionalData() {
-        return this.additionalData;
+        return eu.tillor.sdk.internal.Json.nativeValues(this.additionalData);
     }
     /**
      * Gets the errorMessage property value. The errorMessage property
@@ -136,7 +136,7 @@ public class CustomFieldDefinitionFileConfig implements AdditionalDataHolder, Pa
         writer.writeDoubleValue("maxSizeMb", this.getMaxSizeMb());
         writer.writeDoubleValue("minFiles", this.getMinFiles());
         writer.writeBooleanValue("multiple", this.getMultiple());
-        writer.writeAdditionalData(this.getAdditionalData());
+        writer.writeAdditionalData(eu.tillor.sdk.internal.Json.nodeValues(this.getAdditionalData()));
     }
     /**
      * Sets the accept property value. The accept property

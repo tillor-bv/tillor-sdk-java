@@ -45,7 +45,7 @@ public class CommunicationSettingsGetResponse implements AdditionalDataHolder, P
      */
     @jakarta.annotation.Nonnull
     public Map<String, Object> getAdditionalData() {
-        return this.additionalData;
+        return eu.tillor.sdk.internal.Json.nativeValues(this.additionalData);
     }
     /**
      * Gets the autoVoicemailCalls property value. When enabled, inbound calls from this customer&apos;s phone number are rejected by the Voys call plan (NAK) so they end up in voicemail.
@@ -82,7 +82,7 @@ public class CommunicationSettingsGetResponse implements AdditionalDataHolder, P
         Objects.requireNonNull(writer);
         writer.writeBooleanValue("autoVoicemailCalls", this.getAutoVoicemailCalls());
         writer.writeObjectValue("staticCallDestination", this.getStaticCallDestination());
-        writer.writeAdditionalData(this.getAdditionalData());
+        writer.writeAdditionalData(eu.tillor.sdk.internal.Json.nodeValues(this.getAdditionalData()));
     }
     /**
      * Sets the AdditionalData property value. Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.

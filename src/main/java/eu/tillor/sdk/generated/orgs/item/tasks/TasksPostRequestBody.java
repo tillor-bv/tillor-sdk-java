@@ -174,7 +174,7 @@ public class TasksPostRequestBody implements AdditionalDataHolder, Parsable {
      */
     @jakarta.annotation.Nonnull
     public Map<String, Object> getAdditionalData() {
-        return this.additionalData;
+        return eu.tillor.sdk.internal.Json.nativeValues(this.additionalData);
     }
     /**
      * Gets the assigneeGroupIds property value. The assigneeGroupIds property
@@ -503,7 +503,7 @@ public class TasksPostRequestBody implements AdditionalDataHolder, Parsable {
         writer.writeCollectionOfPrimitiveValues("terrainIds", this.getTerrainIds());
         writer.writeCollectionOfPrimitiveValues("viewIds", this.getViewIds());
         writer.writeCollectionOfPrimitiveValues("voipCallIds", this.getVoipCallIds());
-        writer.writeAdditionalData(this.getAdditionalData());
+        writer.writeAdditionalData(eu.tillor.sdk.internal.Json.nodeValues(this.getAdditionalData()));
     }
     /**
      * Sets the actions property value. The actions property

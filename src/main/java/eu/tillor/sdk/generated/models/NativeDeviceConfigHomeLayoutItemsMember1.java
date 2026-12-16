@@ -67,7 +67,7 @@ public class NativeDeviceConfigHomeLayoutItemsMember1 implements AdditionalDataH
      */
     @jakarta.annotation.Nonnull
     public Map<String, Object> getAdditionalData() {
-        return this.additionalData;
+        return eu.tillor.sdk.internal.Json.nativeValues(this.additionalData);
     }
     /**
      * The deserialization information for the current model
@@ -136,7 +136,7 @@ public class NativeDeviceConfigHomeLayoutItemsMember1 implements AdditionalDataH
         writer.writeStringValue("size", this.getSize());
         writer.writeStringValue("type", this.getType());
         writer.writeEnumValue("visibility", this.getVisibility());
-        writer.writeAdditionalData(this.getAdditionalData());
+        writer.writeAdditionalData(eu.tillor.sdk.internal.Json.nodeValues(this.getAdditionalData()));
     }
     /**
      * Sets the accessPointIds property value. The accessPointIds property

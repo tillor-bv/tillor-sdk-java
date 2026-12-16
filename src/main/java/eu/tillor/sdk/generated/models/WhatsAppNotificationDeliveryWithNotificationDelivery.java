@@ -88,7 +88,7 @@ public class WhatsAppNotificationDeliveryWithNotificationDelivery implements Add
      */
     @jakarta.annotation.Nonnull
     public Map<String, Object> getAdditionalData() {
-        return this.additionalData;
+        return eu.tillor.sdk.internal.Json.nativeValues(this.additionalData);
     }
     /**
      * Gets the content property value. The content property
@@ -235,7 +235,7 @@ public class WhatsAppNotificationDeliveryWithNotificationDelivery implements Add
         writer.writeEnumValue("status", this.getStatus());
         writer.writeStringValue("to", this.getTo());
         writer.writeOffsetDateTimeValue("updatedAt", this.getUpdatedAt());
-        writer.writeAdditionalData(this.getAdditionalData());
+        writer.writeAdditionalData(eu.tillor.sdk.internal.Json.nodeValues(this.getAdditionalData()));
     }
     /**
      * Sets the AdditionalData property value. Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.

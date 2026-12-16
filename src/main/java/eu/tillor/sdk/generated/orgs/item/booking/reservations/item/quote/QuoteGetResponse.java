@@ -81,7 +81,7 @@ public class QuoteGetResponse implements AdditionalDataHolder, Parsable {
      */
     @jakarta.annotation.Nonnull
     public Map<String, Object> getAdditionalData() {
-        return this.additionalData;
+        return eu.tillor.sdk.internal.Json.nativeValues(this.additionalData);
     }
     /**
      * Gets the billing property value. The billing property
@@ -180,7 +180,7 @@ public class QuoteGetResponse implements AdditionalDataHolder, Parsable {
         writer.writeObjectValue("quote", this.getQuote());
         writer.writeStringValue("reservationId", this.getReservationId());
         writer.writeObjectValue("terrainTypeId", this.getTerrainTypeId());
-        writer.writeAdditionalData(this.getAdditionalData());
+        writer.writeAdditionalData(eu.tillor.sdk.internal.Json.nodeValues(this.getAdditionalData()));
     }
     /**
      * Sets the accommodationName property value. The accommodationName property

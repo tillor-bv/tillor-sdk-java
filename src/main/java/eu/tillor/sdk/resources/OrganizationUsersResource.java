@@ -20,7 +20,7 @@ public final class OrganizationUsersResource {
      * Assigns a user to an organization. Requires `organization:memberships:write` in that organization.
      */
     public eu.tillor.sdk.generated.organizations.item.users.item.WithUserPostResponse assignTo(String organizationId, String userId, RequestOptions request) {
-        return ctx.send(Ops.O8, new String[] {organizationId, userId}, (a, p) -> new eu.tillor.sdk.generated.organizations.item.users.item.WithUserItemRequestBuilder(p, a), (b, c, page) -> b.post(rc -> c.accept(rc)), request);
+        return ctx.send(Ops.O8, new String[] {organizationId, userId}, (a, p) -> new eu.tillor.sdk.generated.organizations.item.users.item.WithUserItemRequestBuilder(p, a), (b, c) -> b.post(rc -> c.accept(rc)), null, request);
     }
 
     /**

@@ -14,13 +14,237 @@ public final class AutomationRunsResource {
         this.ctx = ctx;
     }
 
-    /**
-     * List Automation Runs
-     *
-     * Lists automation runs with what each step did; filter by automationId. Needs automations:read (viewing) or automations:write (changing).
-     */
-    public eu.tillor.sdk.Page<eu.tillor.sdk.generated.orgs.item.automationruns.AutomationRunsGetResponseItems> page(Consumer<eu.tillor.sdk.generated.orgs.item.automationruns.AutomationRunsRequestBuilder.GetQueryParameters> options, RequestOptions request) {
-        return ctx.page(Ops.O624, new String[] {}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.automationruns.AutomationRunsRequestBuilder(p, a), (b, c, page) -> b.get(rc -> { c.accept(rc); if (options != null) options.accept(rc.queryParameters); if (page != null) rc.queryParameters.page = page; }), r -> r.getItems(), r -> r.getMeta(), request);
+    /** Query parameters of {@code automationRuns.list}. Unset fields are not sent. */
+    public static final class ListQuery implements eu.tillor.sdk.internal.TillorQuery {
+        /**
+         * Accepts: integer.
+         */
+        public Integer page;
+        /**
+         * Accepts: integer.
+         */
+        public Integer limit;
+        /**
+         * Accepts: "id" | "automationId" | "status" | "eventKey" | "subjectId" | "nextNodeId" | "error" | "resumeAt" | "parentRunId" | "loopIndex" | "waitEventKeys" | "waitSubjectId" | "traceId" | "triggerRunId" | "wakeUpRunId" | "idempotencyKey" | "startedAt" | "finishedAt" | "updatedAt".
+         * The values are in {@link SortBy}.
+         */
+        public SortBy sortBy;
+        /**
+         * Accepts: "asc" | "desc".
+         * The values are in {@link SortDir}.
+         */
+        public SortDir sortDir;
+        /**
+         * Accepts: "automation"[].
+         * The values are in {@link Include}.
+         */
+        public java.util.List<Include> include;
+        /**
+         * Accepts: string | string[] | null.
+         * Build it with {@link eu.tillor.sdk.Filter}.
+         */
+        public eu.tillor.sdk.Filter subjectId;
+        /**
+         * Accepts: string | string[] | null.
+         * Build it with {@link eu.tillor.sdk.Filter}.
+         */
+        public eu.tillor.sdk.Filter nextNodeId;
+        /**
+         * Accepts: string | string[] | null.
+         * Build it with {@link eu.tillor.sdk.Filter}.
+         */
+        public eu.tillor.sdk.Filter parentRunId;
+        /**
+         * Accepts: string | string[] | null.
+         * Build it with {@link eu.tillor.sdk.Filter}.
+         */
+        public eu.tillor.sdk.Filter waitSubjectId;
+        /**
+         * Accepts: string | string[] | null.
+         * Build it with {@link eu.tillor.sdk.Filter}.
+         */
+        public eu.tillor.sdk.Filter traceId;
+        /**
+         * Accepts: string | string[] | null.
+         * Build it with {@link eu.tillor.sdk.Filter}.
+         */
+        public eu.tillor.sdk.Filter triggerRunId;
+        /**
+         * Accepts: string | string[] | null.
+         * Build it with {@link eu.tillor.sdk.Filter}.
+         */
+        public eu.tillor.sdk.Filter wakeUpRunId;
+        /**
+         * Accepts: "RUNNING" | "WAITING" | "COMPLETED" | "FAILED" | "CANCELED" | ("RUNNING" | "WAITING" | "COMPLETED" | "FAILED" | "CANCELED")[] | {in, notIn}.
+         * Build it with {@link eu.tillor.sdk.Filter}; the values are in {@link Status}.
+         */
+        public eu.tillor.sdk.Filter status;
+        /**
+         * Accepts: number | {or} | {min, max, eq}.
+         * Build it with {@link eu.tillor.sdk.Filter}.
+         */
+        public eu.tillor.sdk.Filter loopIndex;
+        /**
+         * Accepts: {from, to} | null.
+         * Build it with {@link eu.tillor.sdk.Filter}.
+         */
+        public eu.tillor.sdk.Filter resumeAt;
+        /**
+         * Accepts: {from, to} | null.
+         * Build it with {@link eu.tillor.sdk.Filter}.
+         */
+        public eu.tillor.sdk.Filter startedAt;
+        /**
+         * Accepts: {from, to} | null.
+         * Build it with {@link eu.tillor.sdk.Filter}.
+         */
+        public eu.tillor.sdk.Filter finishedAt;
+        /**
+         * Accepts: {from, to} | null.
+         * Build it with {@link eu.tillor.sdk.Filter}.
+         */
+        public eu.tillor.sdk.Filter updatedAt;
+        /**
+         * Accepts: string | string[] | {in, contains, startsWith, endsWith, mode}.
+         * Build it with {@link eu.tillor.sdk.Filter}.
+         */
+        public eu.tillor.sdk.Filter automationId;
+        /**
+         * Accepts: string | string[] | {in, contains, startsWith, endsWith, mode}.
+         * Build it with {@link eu.tillor.sdk.Filter}.
+         */
+        public eu.tillor.sdk.Filter eventKey;
+        /**
+         * Accepts: string | string[] | {in, contains, startsWith, endsWith, mode}.
+         * Build it with {@link eu.tillor.sdk.Filter}.
+         */
+        public eu.tillor.sdk.Filter error;
+        /**
+         * Accepts: string | string[] | {in, contains, startsWith, endsWith, mode}.
+         * Build it with {@link eu.tillor.sdk.Filter}.
+         */
+        public eu.tillor.sdk.Filter waitEventKeys;
+        /**
+         * Accepts: string | string[] | {in, contains, startsWith, endsWith, mode}.
+         * Build it with {@link eu.tillor.sdk.Filter}.
+         */
+        public eu.tillor.sdk.Filter idempotencyKey;
+
+        /** Values the API accepts for {@code sortBy}. */
+        public enum SortBy implements com.microsoft.kiota.serialization.ValuedEnum {
+            Id("id"),
+            AutomationId("automationId"),
+            Status("status"),
+            EventKey("eventKey"),
+            SubjectId("subjectId"),
+            NextNodeId("nextNodeId"),
+            Error("error"),
+            ResumeAt("resumeAt"),
+            ParentRunId("parentRunId"),
+            LoopIndex("loopIndex"),
+            WaitEventKeys("waitEventKeys"),
+            WaitSubjectId("waitSubjectId"),
+            TraceId("traceId"),
+            TriggerRunId("triggerRunId"),
+            WakeUpRunId("wakeUpRunId"),
+            IdempotencyKey("idempotencyKey"),
+            StartedAt("startedAt"),
+            FinishedAt("finishedAt"),
+            UpdatedAt("updatedAt");
+
+            private final String value;
+
+            SortBy(String value) {
+                this.value = value;
+            }
+
+            @Override
+            public String getValue() {
+                return value;
+            }
+        }
+
+        /** Values the API accepts for {@code sortDir}. */
+        public enum SortDir implements com.microsoft.kiota.serialization.ValuedEnum {
+            Asc("asc"),
+            Desc("desc");
+
+            private final String value;
+
+            SortDir(String value) {
+                this.value = value;
+            }
+
+            @Override
+            public String getValue() {
+                return value;
+            }
+        }
+
+        /** Values the API accepts for {@code include}. */
+        public enum Include implements com.microsoft.kiota.serialization.ValuedEnum {
+            Automation("automation");
+
+            private final String value;
+
+            Include(String value) {
+                this.value = value;
+            }
+
+            @Override
+            public String getValue() {
+                return value;
+            }
+        }
+
+        /** Values the API accepts for {@code status}. */
+        public enum Status implements com.microsoft.kiota.serialization.ValuedEnum {
+            RUNNING("RUNNING"),
+            WAITING("WAITING"),
+            COMPLETED("COMPLETED"),
+            FAILED("FAILED"),
+            CANCELED("CANCELED");
+
+            private final String value;
+
+            Status(String value) {
+                this.value = value;
+            }
+
+            @Override
+            public String getValue() {
+                return value;
+            }
+        }
+
+        @Override
+        public java.util.LinkedHashMap<String, Object> toQueryMap() {
+            java.util.LinkedHashMap<String, Object> query = new java.util.LinkedHashMap<>();
+            query.put("page", page);
+            query.put("limit", limit);
+            query.put("sortBy", sortBy);
+            query.put("sortDir", sortDir);
+            query.put("include", include);
+            query.put("subjectId", subjectId);
+            query.put("nextNodeId", nextNodeId);
+            query.put("parentRunId", parentRunId);
+            query.put("waitSubjectId", waitSubjectId);
+            query.put("traceId", traceId);
+            query.put("triggerRunId", triggerRunId);
+            query.put("wakeUpRunId", wakeUpRunId);
+            query.put("status", status);
+            query.put("loopIndex", loopIndex);
+            query.put("resumeAt", resumeAt);
+            query.put("startedAt", startedAt);
+            query.put("finishedAt", finishedAt);
+            query.put("updatedAt", updatedAt);
+            query.put("automationId", automationId);
+            query.put("eventKey", eventKey);
+            query.put("error", error);
+            query.put("waitEventKeys", waitEventKeys);
+            query.put("idempotencyKey", idempotencyKey);
+            return query;
+        }
     }
 
     /**
@@ -28,7 +252,16 @@ public final class AutomationRunsResource {
      *
      * Lists automation runs with what each step did; filter by automationId. Needs automations:read (viewing) or automations:write (changing).
      */
-    public eu.tillor.sdk.Page<eu.tillor.sdk.generated.orgs.item.automationruns.AutomationRunsGetResponseItems> page(Consumer<eu.tillor.sdk.generated.orgs.item.automationruns.AutomationRunsRequestBuilder.GetQueryParameters> options) {
+    public eu.tillor.sdk.Page<eu.tillor.sdk.generated.orgs.item.automationruns.AutomationRunsGetResponseItems> page(Consumer<ListQuery> options, RequestOptions request) {
+        return ctx.page(Ops.O624, new String[] {}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.automationruns.AutomationRunsRequestBuilder(p, a), (b, c) -> b.get(rc -> c.accept(rc)), r -> r.getItems(), r -> r.getMeta(), ClientContext.query(new ListQuery(), options), request);
+    }
+
+    /**
+     * List Automation Runs
+     *
+     * Lists automation runs with what each step did; filter by automationId. Needs automations:read (viewing) or automations:write (changing).
+     */
+    public eu.tillor.sdk.Page<eu.tillor.sdk.generated.orgs.item.automationruns.AutomationRunsGetResponseItems> page(Consumer<ListQuery> options) {
         return page(options, null);
     }
 
@@ -46,8 +279,8 @@ public final class AutomationRunsResource {
      *
      * Lists automation runs with what each step did; filter by automationId. Needs automations:read (viewing) or automations:write (changing).
      */
-    public eu.tillor.sdk.PageIterable<eu.tillor.sdk.generated.orgs.item.automationruns.AutomationRunsGetResponseItems> iterate(Consumer<eu.tillor.sdk.generated.orgs.item.automationruns.AutomationRunsRequestBuilder.GetQueryParameters> options, RequestOptions request) {
-        return ctx.iterate(Ops.O624, new String[] {}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.automationruns.AutomationRunsRequestBuilder(p, a), (b, c, page) -> b.get(rc -> { c.accept(rc); if (options != null) options.accept(rc.queryParameters); if (page != null) rc.queryParameters.page = page; }), r -> r.getItems(), r -> r.getMeta(), request);
+    public eu.tillor.sdk.PageIterable<eu.tillor.sdk.generated.orgs.item.automationruns.AutomationRunsGetResponseItems> iterate(Consumer<ListQuery> options, RequestOptions request) {
+        return ctx.iterate(Ops.O624, new String[] {}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.automationruns.AutomationRunsRequestBuilder(p, a), (b, c) -> b.get(rc -> c.accept(rc)), r -> r.getItems(), r -> r.getMeta(), ClientContext.query(new ListQuery(), options), request);
     }
 
     /**
@@ -55,7 +288,7 @@ public final class AutomationRunsResource {
      *
      * Lists automation runs with what each step did; filter by automationId. Needs automations:read (viewing) or automations:write (changing).
      */
-    public eu.tillor.sdk.PageIterable<eu.tillor.sdk.generated.orgs.item.automationruns.AutomationRunsGetResponseItems> iterate(Consumer<eu.tillor.sdk.generated.orgs.item.automationruns.AutomationRunsRequestBuilder.GetQueryParameters> options) {
+    public eu.tillor.sdk.PageIterable<eu.tillor.sdk.generated.orgs.item.automationruns.AutomationRunsGetResponseItems> iterate(Consumer<ListQuery> options) {
         return iterate(options, null);
     }
 

@@ -278,7 +278,7 @@ public class EventLogWithRelations implements AdditionalDataHolder, Parsable {
     /**
      * The metadata property
      */
-    private UntypedNode metadata;
+    private Object metadata;
     /**
      * Only in the response when the request has `include=meter`.
      */
@@ -494,7 +494,7 @@ public class EventLogWithRelations implements AdditionalDataHolder, Parsable {
     /**
      * The translationData property
      */
-    private UntypedNode translationData;
+    private Object translationData;
     /**
      * The translationKey property
      */
@@ -661,7 +661,7 @@ public class EventLogWithRelations implements AdditionalDataHolder, Parsable {
      */
     @jakarta.annotation.Nonnull
     public Map<String, Object> getAdditionalData() {
-        return this.additionalData;
+        return eu.tillor.sdk.internal.Json.nativeValues(this.additionalData);
     }
     /**
      * Gets the apiKeyId property value. The apiKeyId property
@@ -1063,7 +1063,7 @@ public class EventLogWithRelations implements AdditionalDataHolder, Parsable {
         deserializerMap.put("ipAddress", (n) -> { this.setIpAddress(n.getStringValue()); });
         deserializerMap.put("mandate", (n) -> { this.setMandate(n.getObjectValue(EventLogWithRelationsMandate::createFromDiscriminatorValue)); });
         deserializerMap.put("mandateId", (n) -> { this.setMandateId(n.getStringValue()); });
-        deserializerMap.put("metadata", (n) -> { this.setMetadata(n.getObjectValue(UntypedNode::createFromDiscriminatorValue)); });
+        deserializerMap.put("metadata", (n) -> { this.setMetadata(eu.tillor.sdk.internal.Json.toNative(n.getObjectValue(UntypedNode::createFromDiscriminatorValue))); });
         deserializerMap.put("meter", (n) -> { this.setMeter(n.getObjectValue(EventLogWithRelationsMeter::createFromDiscriminatorValue)); });
         deserializerMap.put("meterCabinet", (n) -> { this.setMeterCabinet(n.getObjectValue(EventLogWithRelationsMeterCabinet::createFromDiscriminatorValue)); });
         deserializerMap.put("meterCabinetId", (n) -> { this.setMeterCabinetId(n.getStringValue()); });
@@ -1117,7 +1117,7 @@ public class EventLogWithRelations implements AdditionalDataHolder, Parsable {
         deserializerMap.put("tillieKnowledgeSourceId", (n) -> { this.setTillieKnowledgeSourceId(n.getStringValue()); });
         deserializerMap.put("tillieMcpServer", (n) -> { this.setTillieMcpServer(n.getObjectValue(EventLogWithRelationsTillieMcpServer::createFromDiscriminatorValue)); });
         deserializerMap.put("tillieMcpServerId", (n) -> { this.setTillieMcpServerId(n.getStringValue()); });
-        deserializerMap.put("translationData", (n) -> { this.setTranslationData(n.getObjectValue(UntypedNode::createFromDiscriminatorValue)); });
+        deserializerMap.put("translationData", (n) -> { this.setTranslationData(eu.tillor.sdk.internal.Json.toNative(n.getObjectValue(UntypedNode::createFromDiscriminatorValue))); });
         deserializerMap.put("translationKey", (n) -> { this.setTranslationKey(n.getStringValue()); });
         deserializerMap.put("triggeredBy", (n) -> { this.setTriggeredBy(n.getObjectValue(EventLogWithRelationsTriggeredBy::createFromDiscriminatorValue)); });
         deserializerMap.put("triggeredById", (n) -> { this.setTriggeredById(n.getStringValue()); });
@@ -1220,10 +1220,10 @@ public class EventLogWithRelations implements AdditionalDataHolder, Parsable {
     }
     /**
      * Gets the metadata property value. The metadata property
-     * @return a {@link UntypedNode}
+     * @return a {@link Object}: a Map, List, String, Number, Boolean or null
      */
     @jakarta.annotation.Nullable
-    public UntypedNode getMetadata() {
+    public Object getMetadata() {
         return this.metadata;
     }
     /**
@@ -1652,10 +1652,10 @@ public class EventLogWithRelations implements AdditionalDataHolder, Parsable {
     }
     /**
      * Gets the translationData property value. The translationData property
-     * @return a {@link UntypedNode}
+     * @return a {@link Object}: a Map, List, String, Number, Boolean or null
      */
     @jakarta.annotation.Nullable
-    public UntypedNode getTranslationData() {
+    public Object getTranslationData() {
         return this.translationData;
     }
     /**
@@ -1809,7 +1809,7 @@ public class EventLogWithRelations implements AdditionalDataHolder, Parsable {
         writer.writeStringValue("ipAddress", this.getIpAddress());
         writer.writeObjectValue("mandate", this.getMandate());
         writer.writeStringValue("mandateId", this.getMandateId());
-        writer.writeObjectValue("metadata", this.getMetadata());
+        writer.writeObjectValue("metadata", eu.tillor.sdk.internal.Json.toNode(this.getMetadata()));
         writer.writeObjectValue("meter", this.getMeter());
         writer.writeObjectValue("meterCabinet", this.getMeterCabinet());
         writer.writeStringValue("meterCabinetId", this.getMeterCabinetId());
@@ -1863,7 +1863,7 @@ public class EventLogWithRelations implements AdditionalDataHolder, Parsable {
         writer.writeStringValue("tillieKnowledgeSourceId", this.getTillieKnowledgeSourceId());
         writer.writeObjectValue("tillieMcpServer", this.getTillieMcpServer());
         writer.writeStringValue("tillieMcpServerId", this.getTillieMcpServerId());
-        writer.writeObjectValue("translationData", this.getTranslationData());
+        writer.writeObjectValue("translationData", eu.tillor.sdk.internal.Json.toNode(this.getTranslationData()));
         writer.writeStringValue("translationKey", this.getTranslationKey());
         writer.writeObjectValue("triggeredBy", this.getTriggeredBy());
         writer.writeStringValue("triggeredById", this.getTriggeredById());
@@ -1874,7 +1874,7 @@ public class EventLogWithRelations implements AdditionalDataHolder, Parsable {
         writer.writeStringValue("userId", this.getUserId());
         writer.writeObjectValue("webhook", this.getWebhook());
         writer.writeStringValue("webhookId", this.getWebhookId());
-        writer.writeAdditionalData(this.getAdditionalData());
+        writer.writeAdditionalData(eu.tillor.sdk.internal.Json.nodeValues(this.getAdditionalData()));
     }
     /**
      * Sets the accessController property value. Only in the response when the request has `include=accessController`.
@@ -2342,7 +2342,7 @@ public class EventLogWithRelations implements AdditionalDataHolder, Parsable {
      * Sets the metadata property value. The metadata property
      * @param value Value to set for the metadata property.
      */
-    public void setMetadata(@jakarta.annotation.Nullable final UntypedNode value) {
+    public void setMetadata(@jakarta.annotation.Nullable final Object value) {
         this.metadata = value;
     }
     /**
@@ -2720,7 +2720,7 @@ public class EventLogWithRelations implements AdditionalDataHolder, Parsable {
      * Sets the translationData property value. The translationData property
      * @param value Value to set for the translationData property.
      */
-    public void setTranslationData(@jakarta.annotation.Nullable final UntypedNode value) {
+    public void setTranslationData(@jakarta.annotation.Nullable final Object value) {
         this.translationData = value;
     }
     /**

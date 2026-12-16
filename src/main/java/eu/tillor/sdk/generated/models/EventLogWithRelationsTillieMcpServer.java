@@ -45,7 +45,7 @@ public class EventLogWithRelationsTillieMcpServer implements AdditionalDataHolde
     /**
      * The knownTools property
      */
-    private UntypedNode knownTools;
+    private Object knownTools;
     /**
      * The lastTestedAt property
      */
@@ -61,7 +61,7 @@ public class EventLogWithRelationsTillieMcpServer implements AdditionalDataHolde
     /**
      * The toolOverrides property
      */
-    private UntypedNode toolOverrides;
+    private Object toolOverrides;
     /**
      * The updatedAt property
      */
@@ -92,7 +92,7 @@ public class EventLogWithRelationsTillieMcpServer implements AdditionalDataHolde
      */
     @jakarta.annotation.Nonnull
     public Map<String, Object> getAdditionalData() {
-        return this.additionalData;
+        return eu.tillor.sdk.internal.Json.nativeValues(this.additionalData);
     }
     /**
      * Gets the createdAt property value. The createdAt property
@@ -131,11 +131,11 @@ public class EventLogWithRelationsTillieMcpServer implements AdditionalDataHolde
         deserializerMap.put("headerName", (n) -> { this.setHeaderName(n.getStringValue()); });
         deserializerMap.put("headerValue", (n) -> { this.setHeaderValue(n.getStringValue()); });
         deserializerMap.put("id", (n) -> { this.setId(n.getStringValue()); });
-        deserializerMap.put("knownTools", (n) -> { this.setKnownTools(n.getObjectValue(UntypedNode::createFromDiscriminatorValue)); });
+        deserializerMap.put("knownTools", (n) -> { this.setKnownTools(eu.tillor.sdk.internal.Json.toNative(n.getObjectValue(UntypedNode::createFromDiscriminatorValue))); });
         deserializerMap.put("lastTestError", (n) -> { this.setLastTestError(n.getStringValue()); });
         deserializerMap.put("lastTestedAt", (n) -> { this.setLastTestedAt(n.getOffsetDateTimeValue()); });
         deserializerMap.put("name", (n) -> { this.setName(n.getStringValue()); });
-        deserializerMap.put("toolOverrides", (n) -> { this.setToolOverrides(n.getObjectValue(UntypedNode::createFromDiscriminatorValue)); });
+        deserializerMap.put("toolOverrides", (n) -> { this.setToolOverrides(eu.tillor.sdk.internal.Json.toNative(n.getObjectValue(UntypedNode::createFromDiscriminatorValue))); });
         deserializerMap.put("updatedAt", (n) -> { this.setUpdatedAt(n.getOffsetDateTimeValue()); });
         deserializerMap.put("url", (n) -> { this.setUrl(n.getStringValue()); });
         return deserializerMap;
@@ -166,10 +166,10 @@ public class EventLogWithRelationsTillieMcpServer implements AdditionalDataHolde
     }
     /**
      * Gets the knownTools property value. The knownTools property
-     * @return a {@link UntypedNode}
+     * @return a {@link Object}: a Map, List, String, Number, Boolean or null
      */
     @jakarta.annotation.Nullable
-    public UntypedNode getKnownTools() {
+    public Object getKnownTools() {
         return this.knownTools;
     }
     /**
@@ -198,10 +198,10 @@ public class EventLogWithRelationsTillieMcpServer implements AdditionalDataHolde
     }
     /**
      * Gets the toolOverrides property value. The toolOverrides property
-     * @return a {@link UntypedNode}
+     * @return a {@link Object}: a Map, List, String, Number, Boolean or null
      */
     @jakarta.annotation.Nullable
-    public UntypedNode getToolOverrides() {
+    public Object getToolOverrides() {
         return this.toolOverrides;
     }
     /**
@@ -232,14 +232,14 @@ public class EventLogWithRelationsTillieMcpServer implements AdditionalDataHolde
         writer.writeStringValue("headerName", this.getHeaderName());
         writer.writeStringValue("headerValue", this.getHeaderValue());
         writer.writeStringValue("id", this.getId());
-        writer.writeObjectValue("knownTools", this.getKnownTools());
+        writer.writeObjectValue("knownTools", eu.tillor.sdk.internal.Json.toNode(this.getKnownTools()));
         writer.writeOffsetDateTimeValue("lastTestedAt", this.getLastTestedAt());
         writer.writeStringValue("lastTestError", this.getLastTestError());
         writer.writeStringValue("name", this.getName());
-        writer.writeObjectValue("toolOverrides", this.getToolOverrides());
+        writer.writeObjectValue("toolOverrides", eu.tillor.sdk.internal.Json.toNode(this.getToolOverrides()));
         writer.writeOffsetDateTimeValue("updatedAt", this.getUpdatedAt());
         writer.writeStringValue("url", this.getUrl());
-        writer.writeAdditionalData(this.getAdditionalData());
+        writer.writeAdditionalData(eu.tillor.sdk.internal.Json.nodeValues(this.getAdditionalData()));
     }
     /**
      * Sets the AdditionalData property value. Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.
@@ -294,7 +294,7 @@ public class EventLogWithRelationsTillieMcpServer implements AdditionalDataHolde
      * Sets the knownTools property value. The knownTools property
      * @param value Value to set for the knownTools property.
      */
-    public void setKnownTools(@jakarta.annotation.Nullable final UntypedNode value) {
+    public void setKnownTools(@jakarta.annotation.Nullable final Object value) {
         this.knownTools = value;
     }
     /**
@@ -322,7 +322,7 @@ public class EventLogWithRelationsTillieMcpServer implements AdditionalDataHolde
      * Sets the toolOverrides property value. The toolOverrides property
      * @param value Value to set for the toolOverrides property.
      */
-    public void setToolOverrides(@jakarta.annotation.Nullable final UntypedNode value) {
+    public void setToolOverrides(@jakarta.annotation.Nullable final Object value) {
         this.toolOverrides = value;
     }
     /**

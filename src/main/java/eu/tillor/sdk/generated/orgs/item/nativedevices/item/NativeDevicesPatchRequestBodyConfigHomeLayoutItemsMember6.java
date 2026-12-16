@@ -55,7 +55,7 @@ public class NativeDevicesPatchRequestBodyConfigHomeLayoutItemsMember6 implement
      */
     @jakarta.annotation.Nonnull
     public Map<String, Object> getAdditionalData() {
-        return this.additionalData;
+        return eu.tillor.sdk.internal.Json.nativeValues(this.additionalData);
     }
     /**
      * The deserialization information for the current model
@@ -122,7 +122,7 @@ public class NativeDevicesPatchRequestBodyConfigHomeLayoutItemsMember6 implement
         writer.writeEnumValue("size", this.getSize());
         writer.writeStringValue("type", this.getType());
         writer.writeEnumValue("visibility", this.getVisibility());
-        writer.writeAdditionalData(this.getAdditionalData());
+        writer.writeAdditionalData(eu.tillor.sdk.internal.Json.nodeValues(this.getAdditionalData()));
     }
     /**
      * Sets the AdditionalData property value. Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.

@@ -14,13 +14,265 @@ public final class PaymentReportsResource {
         this.ctx = ctx;
     }
 
-    /**
-     * List Payment Reports
-     *
-     * Lists all payment reports with filtering, sorting, and pagination.
-     */
-    public eu.tillor.sdk.Page<eu.tillor.sdk.generated.models.PaymentReportWithRelations> page(Consumer<eu.tillor.sdk.generated.orgs.item.paymentreports.PaymentReportsRequestBuilder.GetQueryParameters> options, RequestOptions request) {
-        return ctx.page(Ops.O587, new String[] {}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.paymentreports.PaymentReportsRequestBuilder(p, a), (b, c, page) -> b.get(rc -> { c.accept(rc); if (options != null) options.accept(rc.queryParameters); if (page != null) rc.queryParameters.page = page; }), r -> r.getItems(), r -> r.getMeta(), request);
+    /** Query parameters of {@code paymentReports.list}. Unset fields are not sent. */
+    public static final class ListQuery implements eu.tillor.sdk.internal.TillorQuery {
+        /**
+         * Accepts: integer.
+         */
+        public Integer page;
+        /**
+         * Accepts: integer.
+         */
+        public Integer limit;
+        /**
+         * Accepts: "id" | "displayId" | "reportDate" | "status" | "totalAmount" | "paymentCount" | "mollieSettlementId" | "mollieSettlement" | "metadata" | "createdAt" | "updatedAt".
+         * The values are in {@link SortBy}.
+         */
+        public SortBy sortBy;
+        /**
+         * Accepts: "asc" | "desc".
+         * The values are in {@link SortDir}.
+         */
+        public SortDir sortDir;
+        /**
+         * Accepts: ("payments" | "bankAccountTransactions" | "eventLogs" | "comments" | "printQueueJobs")[].
+         * The values are in {@link Include}.
+         */
+        public java.util.List<Include> include;
+        /**
+         * Accepts: string | string[] | null.
+         * Build it with {@link eu.tillor.sdk.Filter}.
+         */
+        public eu.tillor.sdk.Filter mollieSettlementId;
+        /**
+         * Accepts: "CONCEPT" | "FINAL" | ("CONCEPT" | "FINAL")[] | {in, notIn}.
+         * Build it with {@link eu.tillor.sdk.Filter}; the values are in {@link Status}.
+         */
+        public eu.tillor.sdk.Filter status;
+        /**
+         * Accepts: number | {or} | {min, max, eq}.
+         * Build it with {@link eu.tillor.sdk.Filter}.
+         */
+        public eu.tillor.sdk.Filter totalAmount;
+        /**
+         * Accepts: number | {or} | {min, max, eq}.
+         * Build it with {@link eu.tillor.sdk.Filter}.
+         */
+        public eu.tillor.sdk.Filter paymentCount;
+        /**
+         * Accepts: {from, to} | null.
+         * Build it with {@link eu.tillor.sdk.Filter}.
+         */
+        public eu.tillor.sdk.Filter reportDate;
+        /**
+         * Accepts: {from, to} | null.
+         * Build it with {@link eu.tillor.sdk.Filter}.
+         */
+        public eu.tillor.sdk.Filter createdAt;
+        /**
+         * Accepts: {from, to} | null.
+         * Build it with {@link eu.tillor.sdk.Filter}.
+         */
+        public eu.tillor.sdk.Filter updatedAt;
+        /**
+         * Accepts: string | string[] | {in, contains, startsWith, endsWith, mode}.
+         * Build it with {@link eu.tillor.sdk.Filter}.
+         */
+        public eu.tillor.sdk.Filter displayId;
+        /**
+         * Accepts: {key: value}.
+         */
+        public java.util.Map<String, Object> mollieSettlement;
+        /**
+         * Accepts: {key: value}.
+         */
+        public java.util.Map<String, Object> metadata;
+        /**
+         * Accepts: boolean.
+         */
+        public Boolean hasPayments;
+        /**
+         * Accepts: boolean.
+         */
+        public Boolean hasNoPayments;
+        /**
+         * Accepts: boolean.
+         */
+        public Boolean hasBankAccountTransactions;
+        /**
+         * Accepts: boolean.
+         */
+        public Boolean hasNoBankAccountTransactions;
+        /**
+         * Accepts: boolean.
+         */
+        public Boolean hasEventLogs;
+        /**
+         * Accepts: boolean.
+         */
+        public Boolean hasNoEventLogs;
+        /**
+         * Accepts: boolean.
+         */
+        public Boolean hasComments;
+        /**
+         * Accepts: boolean.
+         */
+        public Boolean hasNoComments;
+        /**
+         * Accepts: boolean.
+         */
+        public Boolean hasPrintQueueJobs;
+        /**
+         * Accepts: boolean.
+         */
+        public Boolean hasNoPrintQueueJobs;
+        /**
+         * Accepts: string | string[] | {in, contains, startsWith, endsWith, mode}.
+         * Build it with {@link eu.tillor.sdk.Filter}.
+         */
+        public eu.tillor.sdk.Filter paymentId;
+        /**
+         * Accepts: string | string[] | {in, contains, startsWith, endsWith, mode}.
+         * Build it with {@link eu.tillor.sdk.Filter}.
+         */
+        public eu.tillor.sdk.Filter bankAccountTransactionId;
+        /**
+         * Accepts: string | string[] | {in, contains, startsWith, endsWith, mode}.
+         * Build it with {@link eu.tillor.sdk.Filter}.
+         */
+        public eu.tillor.sdk.Filter eventLogId;
+        /**
+         * Accepts: string | string[] | {in, contains, startsWith, endsWith, mode}.
+         * Build it with {@link eu.tillor.sdk.Filter}.
+         */
+        public eu.tillor.sdk.Filter commentId;
+        /**
+         * Accepts: string | string[] | {in, contains, startsWith, endsWith, mode}.
+         * Build it with {@link eu.tillor.sdk.Filter}.
+         */
+        public eu.tillor.sdk.Filter printQueueJobId;
+        /**
+         * Accepts: string.
+         */
+        public String search;
+
+        /** Values the API accepts for {@code sortBy}. */
+        public enum SortBy implements com.microsoft.kiota.serialization.ValuedEnum {
+            Id("id"),
+            DisplayId("displayId"),
+            ReportDate("reportDate"),
+            Status("status"),
+            TotalAmount("totalAmount"),
+            PaymentCount("paymentCount"),
+            MollieSettlementId("mollieSettlementId"),
+            MollieSettlement("mollieSettlement"),
+            Metadata("metadata"),
+            CreatedAt("createdAt"),
+            UpdatedAt("updatedAt");
+
+            private final String value;
+
+            SortBy(String value) {
+                this.value = value;
+            }
+
+            @Override
+            public String getValue() {
+                return value;
+            }
+        }
+
+        /** Values the API accepts for {@code sortDir}. */
+        public enum SortDir implements com.microsoft.kiota.serialization.ValuedEnum {
+            Asc("asc"),
+            Desc("desc");
+
+            private final String value;
+
+            SortDir(String value) {
+                this.value = value;
+            }
+
+            @Override
+            public String getValue() {
+                return value;
+            }
+        }
+
+        /** Values the API accepts for {@code include}. */
+        public enum Include implements com.microsoft.kiota.serialization.ValuedEnum {
+            Payments("payments"),
+            BankAccountTransactions("bankAccountTransactions"),
+            EventLogs("eventLogs"),
+            Comments("comments"),
+            PrintQueueJobs("printQueueJobs");
+
+            private final String value;
+
+            Include(String value) {
+                this.value = value;
+            }
+
+            @Override
+            public String getValue() {
+                return value;
+            }
+        }
+
+        /** Values the API accepts for {@code status}. */
+        public enum Status implements com.microsoft.kiota.serialization.ValuedEnum {
+            CONCEPT("CONCEPT"),
+            FINAL("FINAL");
+
+            private final String value;
+
+            Status(String value) {
+                this.value = value;
+            }
+
+            @Override
+            public String getValue() {
+                return value;
+            }
+        }
+
+        @Override
+        public java.util.LinkedHashMap<String, Object> toQueryMap() {
+            java.util.LinkedHashMap<String, Object> query = new java.util.LinkedHashMap<>();
+            query.put("page", page);
+            query.put("limit", limit);
+            query.put("sortBy", sortBy);
+            query.put("sortDir", sortDir);
+            query.put("include", include);
+            query.put("mollieSettlementId", mollieSettlementId);
+            query.put("status", status);
+            query.put("totalAmount", totalAmount);
+            query.put("paymentCount", paymentCount);
+            query.put("reportDate", reportDate);
+            query.put("createdAt", createdAt);
+            query.put("updatedAt", updatedAt);
+            query.put("displayId", displayId);
+            query.put("mollieSettlement", mollieSettlement);
+            query.put("metadata", metadata);
+            query.put("hasPayments", hasPayments);
+            query.put("hasNoPayments", hasNoPayments);
+            query.put("hasBankAccountTransactions", hasBankAccountTransactions);
+            query.put("hasNoBankAccountTransactions", hasNoBankAccountTransactions);
+            query.put("hasEventLogs", hasEventLogs);
+            query.put("hasNoEventLogs", hasNoEventLogs);
+            query.put("hasComments", hasComments);
+            query.put("hasNoComments", hasNoComments);
+            query.put("hasPrintQueueJobs", hasPrintQueueJobs);
+            query.put("hasNoPrintQueueJobs", hasNoPrintQueueJobs);
+            query.put("paymentId", paymentId);
+            query.put("bankAccountTransactionId", bankAccountTransactionId);
+            query.put("eventLogId", eventLogId);
+            query.put("commentId", commentId);
+            query.put("printQueueJobId", printQueueJobId);
+            query.put("search", search);
+            return query;
+        }
     }
 
     /**
@@ -28,7 +280,16 @@ public final class PaymentReportsResource {
      *
      * Lists all payment reports with filtering, sorting, and pagination.
      */
-    public eu.tillor.sdk.Page<eu.tillor.sdk.generated.models.PaymentReportWithRelations> page(Consumer<eu.tillor.sdk.generated.orgs.item.paymentreports.PaymentReportsRequestBuilder.GetQueryParameters> options) {
+    public eu.tillor.sdk.Page<eu.tillor.sdk.generated.models.PaymentReportWithRelations> page(Consumer<ListQuery> options, RequestOptions request) {
+        return ctx.page(Ops.O587, new String[] {}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.paymentreports.PaymentReportsRequestBuilder(p, a), (b, c) -> b.get(rc -> c.accept(rc)), r -> r.getItems(), r -> r.getMeta(), ClientContext.query(new ListQuery(), options), request);
+    }
+
+    /**
+     * List Payment Reports
+     *
+     * Lists all payment reports with filtering, sorting, and pagination.
+     */
+    public eu.tillor.sdk.Page<eu.tillor.sdk.generated.models.PaymentReportWithRelations> page(Consumer<ListQuery> options) {
         return page(options, null);
     }
 
@@ -46,8 +307,8 @@ public final class PaymentReportsResource {
      *
      * Lists all payment reports with filtering, sorting, and pagination.
      */
-    public eu.tillor.sdk.PageIterable<eu.tillor.sdk.generated.models.PaymentReportWithRelations> iterate(Consumer<eu.tillor.sdk.generated.orgs.item.paymentreports.PaymentReportsRequestBuilder.GetQueryParameters> options, RequestOptions request) {
-        return ctx.iterate(Ops.O587, new String[] {}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.paymentreports.PaymentReportsRequestBuilder(p, a), (b, c, page) -> b.get(rc -> { c.accept(rc); if (options != null) options.accept(rc.queryParameters); if (page != null) rc.queryParameters.page = page; }), r -> r.getItems(), r -> r.getMeta(), request);
+    public eu.tillor.sdk.PageIterable<eu.tillor.sdk.generated.models.PaymentReportWithRelations> iterate(Consumer<ListQuery> options, RequestOptions request) {
+        return ctx.iterate(Ops.O587, new String[] {}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.paymentreports.PaymentReportsRequestBuilder(p, a), (b, c) -> b.get(rc -> c.accept(rc)), r -> r.getItems(), r -> r.getMeta(), ClientContext.query(new ListQuery(), options), request);
     }
 
     /**
@@ -55,7 +316,7 @@ public final class PaymentReportsResource {
      *
      * Lists all payment reports with filtering, sorting, and pagination.
      */
-    public eu.tillor.sdk.PageIterable<eu.tillor.sdk.generated.models.PaymentReportWithRelations> iterate(Consumer<eu.tillor.sdk.generated.orgs.item.paymentreports.PaymentReportsRequestBuilder.GetQueryParameters> options) {
+    public eu.tillor.sdk.PageIterable<eu.tillor.sdk.generated.models.PaymentReportWithRelations> iterate(Consumer<ListQuery> options) {
         return iterate(options, null);
     }
 
@@ -68,13 +329,40 @@ public final class PaymentReportsResource {
         return iterate(null, null);
     }
 
-    /**
-     * Get Payment Report
-     *
-     * Retrieves a payment report by its ID with associated payments.
-     */
-    public eu.tillor.sdk.generated.models.PaymentReportWithRelations get(String id, Consumer<eu.tillor.sdk.generated.orgs.item.paymentreports.item.PaymentReportsItemRequestBuilder.GetQueryParameters> options, RequestOptions request) {
-        return ctx.send(Ops.O588, new String[] {id}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.paymentreports.item.PaymentReportsItemRequestBuilder(p, a), (b, c, page) -> b.get(rc -> { c.accept(rc); if (options != null) options.accept(rc.queryParameters); }), request);
+    /** Query parameters of {@code paymentReports.get}. Unset fields are not sent. */
+    public static final class GetQuery implements eu.tillor.sdk.internal.TillorQuery {
+        /**
+         * Accepts: ("payments" | "bankAccountTransactions" | "eventLogs" | "comments" | "printQueueJobs")[].
+         * The values are in {@link Include}.
+         */
+        public java.util.List<Include> include;
+
+        /** Values the API accepts for {@code include}. */
+        public enum Include implements com.microsoft.kiota.serialization.ValuedEnum {
+            Payments("payments"),
+            BankAccountTransactions("bankAccountTransactions"),
+            EventLogs("eventLogs"),
+            Comments("comments"),
+            PrintQueueJobs("printQueueJobs");
+
+            private final String value;
+
+            Include(String value) {
+                this.value = value;
+            }
+
+            @Override
+            public String getValue() {
+                return value;
+            }
+        }
+
+        @Override
+        public java.util.LinkedHashMap<String, Object> toQueryMap() {
+            java.util.LinkedHashMap<String, Object> query = new java.util.LinkedHashMap<>();
+            query.put("include", include);
+            return query;
+        }
     }
 
     /**
@@ -82,7 +370,16 @@ public final class PaymentReportsResource {
      *
      * Retrieves a payment report by its ID with associated payments.
      */
-    public eu.tillor.sdk.generated.models.PaymentReportWithRelations get(String id, Consumer<eu.tillor.sdk.generated.orgs.item.paymentreports.item.PaymentReportsItemRequestBuilder.GetQueryParameters> options) {
+    public eu.tillor.sdk.generated.models.PaymentReportWithRelations get(String id, Consumer<GetQuery> options, RequestOptions request) {
+        return ctx.send(Ops.O588, new String[] {id}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.paymentreports.item.PaymentReportsItemRequestBuilder(p, a), (b, c) -> b.get(rc -> c.accept(rc)), ClientContext.query(new GetQuery(), options), request);
+    }
+
+    /**
+     * Get Payment Report
+     *
+     * Retrieves a payment report by its ID with associated payments.
+     */
+    public eu.tillor.sdk.generated.models.PaymentReportWithRelations get(String id, Consumer<GetQuery> options) {
         return get(id, options, null);
     }
 
@@ -101,7 +398,7 @@ public final class PaymentReportsResource {
      * Gets navigation information for a payment report.
      */
     public eu.tillor.sdk.generated.orgs.item.paymentreports.item.navigation.NavigationGetResponse getNavigation(String id, RequestOptions request) {
-        return ctx.send(Ops.O589, new String[] {id}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.paymentreports.item.navigation.NavigationRequestBuilder(p, a), (b, c, page) -> b.get(rc -> c.accept(rc)), request);
+        return ctx.send(Ops.O589, new String[] {id}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.paymentreports.item.navigation.NavigationRequestBuilder(p, a), (b, c) -> b.get(rc -> c.accept(rc)), null, request);
     }
 
     /**
@@ -119,7 +416,7 @@ public final class PaymentReportsResource {
      * Generates a PDF for the payment report and returns a URL for inline viewing.
      */
     public String getPdf(String id, RequestOptions request) {
-        return ctx.send(Ops.O590, new String[] {id}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.paymentreports.item.pdf.PdfRequestBuilder(p, a), (b, c, page) -> b.post(rc -> c.accept(rc)), request);
+        return ctx.send(Ops.O590, new String[] {id}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.paymentreports.item.pdf.PdfRequestBuilder(p, a), (b, c) -> b.post(rc -> c.accept(rc)), null, request);
     }
 
     /**
@@ -137,7 +434,7 @@ public final class PaymentReportsResource {
      * Sends the payment report PDF to a printer.
      */
     public eu.tillor.sdk.generated.orgs.item.paymentreports.item.print.PrintPostResponse sendToPrinter(String id, RequestOptions request) {
-        return ctx.send(Ops.O591, new String[] {id}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.paymentreports.item.print.PrintRequestBuilder(p, a), (b, c, page) -> b.post(rc -> c.accept(rc)), request);
+        return ctx.send(Ops.O591, new String[] {id}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.paymentreports.item.print.PrintRequestBuilder(p, a), (b, c) -> b.post(rc -> c.accept(rc)), null, request);
     }
 
     /**
@@ -155,7 +452,7 @@ public final class PaymentReportsResource {
      * Starts a background run that exports the payment report to the organization's installed accounting integration. Returns the run with a read-only token to follow it over Trigger.dev realtime.
      */
     public eu.tillor.sdk.generated.orgs.item.paymentreports.item.exporttoaccounting.ExportToAccountingPostResponse export(String id, RequestOptions request) {
-        return ctx.send(Ops.O592, new String[] {id}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.paymentreports.item.exporttoaccounting.ExportToAccountingRequestBuilder(p, a), (b, c, page) -> b.post(rc -> c.accept(rc)), request);
+        return ctx.send(Ops.O592, new String[] {id}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.paymentreports.item.exporttoaccounting.ExportToAccountingRequestBuilder(p, a), (b, c) -> b.post(rc -> c.accept(rc)), null, request);
     }
 
     /**
@@ -167,13 +464,29 @@ public final class PaymentReportsResource {
         return export(id, null);
     }
 
-    /**
-     * Download Payment Reports Export
-     *
-     * Returns one merged export file for payment reports in the selected range. Use year + month (1-12) for the Brussels calendar month of each report's settlement date, or year + period (0-12) for the Admisol book period (period 0 = 1 January book date; 1-12 = remaining calendar months). Format depends on the active accounting integration.
-     */
-    public java.io.InputStream downloadMonthlyExport(Consumer<eu.tillor.sdk.generated.orgs.item.paymentreports.export.monthly.MonthlyRequestBuilder.GetQueryParameters> options, RequestOptions request) {
-        return ctx.send(Ops.O593, new String[] {}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.paymentreports.export.monthly.MonthlyRequestBuilder(p, a), (b, c, page) -> b.get(rc -> { c.accept(rc); if (options != null) options.accept(rc.queryParameters); }), request);
+    /** Query parameters of {@code paymentReports.downloadMonthlyExport}. Unset fields are not sent. */
+    public static final class DownloadMonthlyExportQuery implements eu.tillor.sdk.internal.TillorQuery {
+        /**
+         * Accepts: integer.
+         */
+        public Integer year;
+        /**
+         * Accepts: integer.
+         */
+        public Integer month;
+        /**
+         * Accepts: integer.
+         */
+        public Integer period;
+
+        @Override
+        public java.util.LinkedHashMap<String, Object> toQueryMap() {
+            java.util.LinkedHashMap<String, Object> query = new java.util.LinkedHashMap<>();
+            query.put("year", year);
+            query.put("month", month);
+            query.put("period", period);
+            return query;
+        }
     }
 
     /**
@@ -181,7 +494,16 @@ public final class PaymentReportsResource {
      *
      * Returns one merged export file for payment reports in the selected range. Use year + month (1-12) for the Brussels calendar month of each report's settlement date, or year + period (0-12) for the Admisol book period (period 0 = 1 January book date; 1-12 = remaining calendar months). Format depends on the active accounting integration.
      */
-    public java.io.InputStream downloadMonthlyExport(Consumer<eu.tillor.sdk.generated.orgs.item.paymentreports.export.monthly.MonthlyRequestBuilder.GetQueryParameters> options) {
+    public java.io.InputStream downloadMonthlyExport(Consumer<DownloadMonthlyExportQuery> options, RequestOptions request) {
+        return ctx.send(Ops.O593, new String[] {}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.paymentreports.export.monthly.MonthlyRequestBuilder(p, a), (b, c) -> b.get(rc -> c.accept(rc)), ClientContext.query(new DownloadMonthlyExportQuery(), options), request);
+    }
+
+    /**
+     * Download Payment Reports Export
+     *
+     * Returns one merged export file for payment reports in the selected range. Use year + month (1-12) for the Brussels calendar month of each report's settlement date, or year + period (0-12) for the Admisol book period (period 0 = 1 January book date; 1-12 = remaining calendar months). Format depends on the active accounting integration.
+     */
+    public java.io.InputStream downloadMonthlyExport(Consumer<DownloadMonthlyExportQuery> options) {
         return downloadMonthlyExport(options, null);
     }
 
@@ -200,7 +522,7 @@ public final class PaymentReportsResource {
      * Recalculates total amount and payment count from linked payments, syncs Mollie settlement refund links when the report has a settlement, and emits update events for accounting export when configured.
      */
     public eu.tillor.sdk.generated.orgs.item.paymentreports.item.recalculate.RecalculatePostResponse recalculate(String id, RequestOptions request) {
-        return ctx.send(Ops.O594, new String[] {id}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.paymentreports.item.recalculate.RecalculateRequestBuilder(p, a), (b, c, page) -> b.post(rc -> c.accept(rc)), request);
+        return ctx.send(Ops.O594, new String[] {id}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.paymentreports.item.recalculate.RecalculateRequestBuilder(p, a), (b, c) -> b.post(rc -> c.accept(rc)), null, request);
     }
 
     /**

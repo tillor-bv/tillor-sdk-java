@@ -14,13 +14,53 @@ public final class CommentsResource {
         this.ctx = ctx;
     }
 
-    /**
-     * Get Comment
-     *
-     * Retrieves a comment by its ID.
-     */
-    public eu.tillor.sdk.generated.models.CommentWithRelations get(String id, Consumer<eu.tillor.sdk.generated.orgs.item.comments.item.CommentsItemRequestBuilder.GetQueryParameters> options, RequestOptions request) {
-        return ctx.send(Ops.O577, new String[] {id}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.comments.item.CommentsItemRequestBuilder(p, a), (b, c, page) -> b.get(rc -> { c.accept(rc); if (options != null) options.accept(rc.queryParameters); }), request);
+    /** Query parameters of {@code comments.get}. Unset fields are not sent. */
+    public static final class GetQuery implements eu.tillor.sdk.internal.TillorQuery {
+        /**
+         * Accepts: ("resolvedBy" | "customer" | "invoice" | "reservation" | "payment" | "terrain" | "meter" | "paymentReport" | "task" | "createdBy" | "parent" | "replies" | "mentionedUsers" | "attachments" | "tasks" | "emailReplyTokens" | "eventLogs" | "auditLogs")[].
+         * The values are in {@link Include}.
+         */
+        public java.util.List<Include> include;
+
+        /** Values the API accepts for {@code include}. */
+        public enum Include implements com.microsoft.kiota.serialization.ValuedEnum {
+            ResolvedBy("resolvedBy"),
+            Customer("customer"),
+            Invoice("invoice"),
+            Reservation("reservation"),
+            Payment("payment"),
+            Terrain("terrain"),
+            Meter("meter"),
+            PaymentReport("paymentReport"),
+            Task("task"),
+            CreatedBy("createdBy"),
+            Parent("parent"),
+            Replies("replies"),
+            MentionedUsers("mentionedUsers"),
+            Attachments("attachments"),
+            Tasks("tasks"),
+            EmailReplyTokens("emailReplyTokens"),
+            EventLogs("eventLogs"),
+            AuditLogs("auditLogs");
+
+            private final String value;
+
+            Include(String value) {
+                this.value = value;
+            }
+
+            @Override
+            public String getValue() {
+                return value;
+            }
+        }
+
+        @Override
+        public java.util.LinkedHashMap<String, Object> toQueryMap() {
+            java.util.LinkedHashMap<String, Object> query = new java.util.LinkedHashMap<>();
+            query.put("include", include);
+            return query;
+        }
     }
 
     /**
@@ -28,7 +68,16 @@ public final class CommentsResource {
      *
      * Retrieves a comment by its ID.
      */
-    public eu.tillor.sdk.generated.models.CommentWithRelations get(String id, Consumer<eu.tillor.sdk.generated.orgs.item.comments.item.CommentsItemRequestBuilder.GetQueryParameters> options) {
+    public eu.tillor.sdk.generated.models.CommentWithRelations get(String id, Consumer<GetQuery> options, RequestOptions request) {
+        return ctx.send(Ops.O577, new String[] {id}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.comments.item.CommentsItemRequestBuilder(p, a), (b, c) -> b.get(rc -> c.accept(rc)), ClientContext.query(new GetQuery(), options), request);
+    }
+
+    /**
+     * Get Comment
+     *
+     * Retrieves a comment by its ID.
+     */
+    public eu.tillor.sdk.generated.models.CommentWithRelations get(String id, Consumer<GetQuery> options) {
         return get(id, options, null);
     }
 
@@ -47,7 +96,7 @@ public final class CommentsResource {
      * Deletes a comment. Users can only delete their own comments unless they are a super admin.
      */
     public eu.tillor.sdk.generated.models.Comment delete(String id, RequestOptions request) {
-        return ctx.send(Ops.O578, new String[] {id}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.comments.item.CommentsItemRequestBuilder(p, a), (b, c, page) -> b.delete(rc -> c.accept(rc)), request);
+        return ctx.send(Ops.O578, new String[] {id}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.comments.item.CommentsItemRequestBuilder(p, a), (b, c) -> b.delete(rc -> c.accept(rc)), null, request);
     }
 
     /**
@@ -65,7 +114,7 @@ public final class CommentsResource {
      * Updates an existing comment with partial data. Users can only update their own comments unless they are a super admin.
      */
     public eu.tillor.sdk.generated.models.CommentWithRelationsForCreateComment update(String id, eu.tillor.sdk.generated.orgs.item.comments.item.CommentsPatchRequestBody body, RequestOptions request) {
-        return ctx.send(Ops.O579, new String[] {id}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.comments.item.CommentsItemRequestBuilder(p, a), (b, c, page) -> b.patch(body, rc -> c.accept(rc)), request);
+        return ctx.send(Ops.O579, new String[] {id}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.comments.item.CommentsItemRequestBuilder(p, a), (b, c) -> b.patch(body, rc -> c.accept(rc)), null, request);
     }
 
     /**
@@ -77,13 +126,480 @@ public final class CommentsResource {
         return update(id, body, null);
     }
 
-    /**
-     * List Comments
-     *
-     * Lists comments with filtering, sorting, and pagination.
-     */
-    public eu.tillor.sdk.Page<eu.tillor.sdk.generated.models.CommentWithRelations> page(Consumer<eu.tillor.sdk.generated.orgs.item.comments.CommentsRequestBuilder.GetQueryParameters> options, RequestOptions request) {
-        return ctx.page(Ops.O580, new String[] {}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.comments.CommentsRequestBuilder(p, a), (b, c, page) -> b.get(rc -> { c.accept(rc); if (options != null) options.accept(rc.queryParameters); if (page != null) rc.queryParameters.page = page; }), r -> r.getItems(), r -> r.getMeta(), request);
+    /** Query parameters of {@code comments.list}. Unset fields are not sent. */
+    public static final class ListQuery implements eu.tillor.sdk.internal.TillorQuery {
+        /**
+         * Accepts: integer.
+         */
+        public Integer page;
+        /**
+         * Accepts: integer.
+         */
+        public Integer limit;
+        /**
+         * Accepts: "id" | "content" | "sanitizedContent" | "style" | "pinned" | "inboundEmailId" | "createdAt" | "updatedAt" | "resolvedAt" | "resolvedById" | "customerId" | "invoiceId" | "reservationId" | "paymentId" | "terrainId" | "meterId" | "paymentReportId" | "taskId" | "createdById" | "parentId".
+         * The values are in {@link SortBy}.
+         */
+        public SortBy sortBy;
+        /**
+         * Accepts: "asc" | "desc".
+         * The values are in {@link SortDir}.
+         */
+        public SortDir sortDir;
+        /**
+         * Accepts: ("resolvedBy" | "customer" | "invoice" | "reservation" | "payment" | "terrain" | "meter" | "paymentReport" | "task" | "createdBy" | "parent" | "replies" | "mentionedUsers" | "attachments" | "tasks" | "emailReplyTokens" | "eventLogs" | "auditLogs")[].
+         * The values are in {@link Include}.
+         */
+        public java.util.List<Include> include;
+        /**
+         * Accepts: string | string[] | null.
+         * Build it with {@link eu.tillor.sdk.Filter}.
+         */
+        public eu.tillor.sdk.Filter inboundEmailId;
+        /**
+         * Accepts: string | string[] | null.
+         * Build it with {@link eu.tillor.sdk.Filter}.
+         */
+        public eu.tillor.sdk.Filter resolvedById;
+        /**
+         * Accepts: string | string[] | null.
+         * Build it with {@link eu.tillor.sdk.Filter}.
+         */
+        public eu.tillor.sdk.Filter customerId;
+        /**
+         * Accepts: string | string[] | null.
+         * Build it with {@link eu.tillor.sdk.Filter}.
+         */
+        public eu.tillor.sdk.Filter invoiceId;
+        /**
+         * Accepts: string | string[] | null.
+         * Build it with {@link eu.tillor.sdk.Filter}.
+         */
+        public eu.tillor.sdk.Filter reservationId;
+        /**
+         * Accepts: string | string[] | null.
+         * Build it with {@link eu.tillor.sdk.Filter}.
+         */
+        public eu.tillor.sdk.Filter paymentId;
+        /**
+         * Accepts: string | string[] | null.
+         * Build it with {@link eu.tillor.sdk.Filter}.
+         */
+        public eu.tillor.sdk.Filter terrainId;
+        /**
+         * Accepts: string | string[] | null.
+         * Build it with {@link eu.tillor.sdk.Filter}.
+         */
+        public eu.tillor.sdk.Filter meterId;
+        /**
+         * Accepts: string | string[] | null.
+         * Build it with {@link eu.tillor.sdk.Filter}.
+         */
+        public eu.tillor.sdk.Filter paymentReportId;
+        /**
+         * Accepts: string | string[] | null.
+         * Build it with {@link eu.tillor.sdk.Filter}.
+         */
+        public eu.tillor.sdk.Filter taskId;
+        /**
+         * Accepts: string | string[] | null.
+         * Build it with {@link eu.tillor.sdk.Filter}.
+         */
+        public eu.tillor.sdk.Filter createdById;
+        /**
+         * Accepts: string | string[] | null.
+         * Build it with {@link eu.tillor.sdk.Filter}.
+         */
+        public eu.tillor.sdk.Filter parentId;
+        /**
+         * Accepts: "NORMAL" | "INFO" | "WARNING" | "ALERT" | ("NORMAL" | "INFO" | "WARNING" | "ALERT")[] | {in, notIn}.
+         * Build it with {@link eu.tillor.sdk.Filter}; the values are in {@link Style}.
+         */
+        public eu.tillor.sdk.Filter style;
+        /**
+         * Accepts: boolean.
+         */
+        public Boolean pinned;
+        /**
+         * Accepts: {from, to} | null.
+         * Build it with {@link eu.tillor.sdk.Filter}.
+         */
+        public eu.tillor.sdk.Filter createdAt;
+        /**
+         * Accepts: {from, to} | null.
+         * Build it with {@link eu.tillor.sdk.Filter}.
+         */
+        public eu.tillor.sdk.Filter updatedAt;
+        /**
+         * Accepts: {from, to} | null.
+         * Build it with {@link eu.tillor.sdk.Filter}.
+         */
+        public eu.tillor.sdk.Filter resolvedAt;
+        /**
+         * Accepts: string | string[] | {in, contains, startsWith, endsWith, mode}.
+         * Build it with {@link eu.tillor.sdk.Filter}.
+         */
+        public eu.tillor.sdk.Filter content;
+        /**
+         * Accepts: string | string[] | {in, contains, startsWith, endsWith, mode}.
+         * Build it with {@link eu.tillor.sdk.Filter}.
+         */
+        public eu.tillor.sdk.Filter sanitizedContent;
+        /**
+         * Accepts: boolean.
+         */
+        public Boolean hasReplies;
+        /**
+         * Accepts: boolean.
+         */
+        public Boolean hasNoReplies;
+        /**
+         * Accepts: boolean.
+         */
+        public Boolean hasMentionedUsers;
+        /**
+         * Accepts: boolean.
+         */
+        public Boolean hasNoMentionedUsers;
+        /**
+         * Accepts: boolean.
+         */
+        public Boolean hasAttachments;
+        /**
+         * Accepts: boolean.
+         */
+        public Boolean hasNoAttachments;
+        /**
+         * Accepts: boolean.
+         */
+        public Boolean hasTasks;
+        /**
+         * Accepts: boolean.
+         */
+        public Boolean hasNoTasks;
+        /**
+         * Accepts: boolean.
+         */
+        public Boolean hasEmailReplyTokens;
+        /**
+         * Accepts: boolean.
+         */
+        public Boolean hasNoEmailReplyTokens;
+        /**
+         * Accepts: boolean.
+         */
+        public Boolean hasEventLogs;
+        /**
+         * Accepts: boolean.
+         */
+        public Boolean hasNoEventLogs;
+        /**
+         * Accepts: boolean.
+         */
+        public Boolean hasAuditLogs;
+        /**
+         * Accepts: boolean.
+         */
+        public Boolean hasNoAuditLogs;
+        /**
+         * Accepts: string | string[] | {in, contains, startsWith, endsWith, mode}.
+         * Build it with {@link eu.tillor.sdk.Filter}.
+         */
+        public eu.tillor.sdk.Filter replyId;
+        /**
+         * Accepts: string | string[] | {in, contains, startsWith, endsWith, mode}.
+         * Build it with {@link eu.tillor.sdk.Filter}.
+         */
+        public eu.tillor.sdk.Filter mentionedUserId;
+        /**
+         * Accepts: string | string[] | {in, contains, startsWith, endsWith, mode}.
+         * Build it with {@link eu.tillor.sdk.Filter}.
+         */
+        public eu.tillor.sdk.Filter attachmentId;
+        /**
+         * Accepts: string | string[] | {in, contains, startsWith, endsWith, mode}.
+         * Build it with {@link eu.tillor.sdk.Filter}.
+         */
+        public eu.tillor.sdk.Filter emailReplyTokenId;
+        /**
+         * Accepts: string | string[] | {in, contains, startsWith, endsWith, mode}.
+         * Build it with {@link eu.tillor.sdk.Filter}.
+         */
+        public eu.tillor.sdk.Filter eventLogId;
+        /**
+         * Accepts: string | string[] | {in, contains, startsWith, endsWith, mode}.
+         * Build it with {@link eu.tillor.sdk.Filter}.
+         */
+        public eu.tillor.sdk.Filter auditLogId;
+        /**
+         * Accepts: boolean.
+         */
+        public Boolean hasResolvedBy;
+        /**
+         * Accepts: boolean.
+         */
+        public Boolean hasNoResolvedBy;
+        /**
+         * Accepts: boolean.
+         */
+        public Boolean hasCustomer;
+        /**
+         * Accepts: boolean.
+         */
+        public Boolean hasNoCustomer;
+        /**
+         * Accepts: boolean.
+         */
+        public Boolean hasInvoice;
+        /**
+         * Accepts: boolean.
+         */
+        public Boolean hasNoInvoice;
+        /**
+         * Accepts: boolean.
+         */
+        public Boolean hasReservation;
+        /**
+         * Accepts: boolean.
+         */
+        public Boolean hasNoReservation;
+        /**
+         * Accepts: boolean.
+         */
+        public Boolean hasPayment;
+        /**
+         * Accepts: boolean.
+         */
+        public Boolean hasNoPayment;
+        /**
+         * Accepts: boolean.
+         */
+        public Boolean hasTerrain;
+        /**
+         * Accepts: boolean.
+         */
+        public Boolean hasNoTerrain;
+        /**
+         * Accepts: boolean.
+         */
+        public Boolean hasMeter;
+        /**
+         * Accepts: boolean.
+         */
+        public Boolean hasNoMeter;
+        /**
+         * Accepts: boolean.
+         */
+        public Boolean hasPaymentReport;
+        /**
+         * Accepts: boolean.
+         */
+        public Boolean hasNoPaymentReport;
+        /**
+         * Accepts: boolean.
+         */
+        public Boolean hasTask;
+        /**
+         * Accepts: boolean.
+         */
+        public Boolean hasNoTask;
+        /**
+         * Accepts: boolean.
+         */
+        public Boolean hasCreatedBy;
+        /**
+         * Accepts: boolean.
+         */
+        public Boolean hasNoCreatedBy;
+        /**
+         * Accepts: boolean.
+         */
+        public Boolean hasParent;
+        /**
+         * Accepts: boolean.
+         */
+        public Boolean hasNoParent;
+        /**
+         * Accepts: string.
+         */
+        public String search;
+
+        /** Values the API accepts for {@code sortBy}. */
+        public enum SortBy implements com.microsoft.kiota.serialization.ValuedEnum {
+            Id("id"),
+            Content("content"),
+            SanitizedContent("sanitizedContent"),
+            Style("style"),
+            Pinned("pinned"),
+            InboundEmailId("inboundEmailId"),
+            CreatedAt("createdAt"),
+            UpdatedAt("updatedAt"),
+            ResolvedAt("resolvedAt"),
+            ResolvedById("resolvedById"),
+            CustomerId("customerId"),
+            InvoiceId("invoiceId"),
+            ReservationId("reservationId"),
+            PaymentId("paymentId"),
+            TerrainId("terrainId"),
+            MeterId("meterId"),
+            PaymentReportId("paymentReportId"),
+            TaskId("taskId"),
+            CreatedById("createdById"),
+            ParentId("parentId");
+
+            private final String value;
+
+            SortBy(String value) {
+                this.value = value;
+            }
+
+            @Override
+            public String getValue() {
+                return value;
+            }
+        }
+
+        /** Values the API accepts for {@code sortDir}. */
+        public enum SortDir implements com.microsoft.kiota.serialization.ValuedEnum {
+            Asc("asc"),
+            Desc("desc");
+
+            private final String value;
+
+            SortDir(String value) {
+                this.value = value;
+            }
+
+            @Override
+            public String getValue() {
+                return value;
+            }
+        }
+
+        /** Values the API accepts for {@code include}. */
+        public enum Include implements com.microsoft.kiota.serialization.ValuedEnum {
+            ResolvedBy("resolvedBy"),
+            Customer("customer"),
+            Invoice("invoice"),
+            Reservation("reservation"),
+            Payment("payment"),
+            Terrain("terrain"),
+            Meter("meter"),
+            PaymentReport("paymentReport"),
+            Task("task"),
+            CreatedBy("createdBy"),
+            Parent("parent"),
+            Replies("replies"),
+            MentionedUsers("mentionedUsers"),
+            Attachments("attachments"),
+            Tasks("tasks"),
+            EmailReplyTokens("emailReplyTokens"),
+            EventLogs("eventLogs"),
+            AuditLogs("auditLogs");
+
+            private final String value;
+
+            Include(String value) {
+                this.value = value;
+            }
+
+            @Override
+            public String getValue() {
+                return value;
+            }
+        }
+
+        /** Values the API accepts for {@code style}. */
+        public enum Style implements com.microsoft.kiota.serialization.ValuedEnum {
+            NORMAL("NORMAL"),
+            INFO("INFO"),
+            WARNING("WARNING"),
+            ALERT("ALERT");
+
+            private final String value;
+
+            Style(String value) {
+                this.value = value;
+            }
+
+            @Override
+            public String getValue() {
+                return value;
+            }
+        }
+
+        @Override
+        public java.util.LinkedHashMap<String, Object> toQueryMap() {
+            java.util.LinkedHashMap<String, Object> query = new java.util.LinkedHashMap<>();
+            query.put("page", page);
+            query.put("limit", limit);
+            query.put("sortBy", sortBy);
+            query.put("sortDir", sortDir);
+            query.put("include", include);
+            query.put("inboundEmailId", inboundEmailId);
+            query.put("resolvedById", resolvedById);
+            query.put("customerId", customerId);
+            query.put("invoiceId", invoiceId);
+            query.put("reservationId", reservationId);
+            query.put("paymentId", paymentId);
+            query.put("terrainId", terrainId);
+            query.put("meterId", meterId);
+            query.put("paymentReportId", paymentReportId);
+            query.put("taskId", taskId);
+            query.put("createdById", createdById);
+            query.put("parentId", parentId);
+            query.put("style", style);
+            query.put("pinned", pinned);
+            query.put("createdAt", createdAt);
+            query.put("updatedAt", updatedAt);
+            query.put("resolvedAt", resolvedAt);
+            query.put("content", content);
+            query.put("sanitizedContent", sanitizedContent);
+            query.put("hasReplies", hasReplies);
+            query.put("hasNoReplies", hasNoReplies);
+            query.put("hasMentionedUsers", hasMentionedUsers);
+            query.put("hasNoMentionedUsers", hasNoMentionedUsers);
+            query.put("hasAttachments", hasAttachments);
+            query.put("hasNoAttachments", hasNoAttachments);
+            query.put("hasTasks", hasTasks);
+            query.put("hasNoTasks", hasNoTasks);
+            query.put("hasEmailReplyTokens", hasEmailReplyTokens);
+            query.put("hasNoEmailReplyTokens", hasNoEmailReplyTokens);
+            query.put("hasEventLogs", hasEventLogs);
+            query.put("hasNoEventLogs", hasNoEventLogs);
+            query.put("hasAuditLogs", hasAuditLogs);
+            query.put("hasNoAuditLogs", hasNoAuditLogs);
+            query.put("replyId", replyId);
+            query.put("mentionedUserId", mentionedUserId);
+            query.put("attachmentId", attachmentId);
+            query.put("emailReplyTokenId", emailReplyTokenId);
+            query.put("eventLogId", eventLogId);
+            query.put("auditLogId", auditLogId);
+            query.put("hasResolvedBy", hasResolvedBy);
+            query.put("hasNoResolvedBy", hasNoResolvedBy);
+            query.put("hasCustomer", hasCustomer);
+            query.put("hasNoCustomer", hasNoCustomer);
+            query.put("hasInvoice", hasInvoice);
+            query.put("hasNoInvoice", hasNoInvoice);
+            query.put("hasReservation", hasReservation);
+            query.put("hasNoReservation", hasNoReservation);
+            query.put("hasPayment", hasPayment);
+            query.put("hasNoPayment", hasNoPayment);
+            query.put("hasTerrain", hasTerrain);
+            query.put("hasNoTerrain", hasNoTerrain);
+            query.put("hasMeter", hasMeter);
+            query.put("hasNoMeter", hasNoMeter);
+            query.put("hasPaymentReport", hasPaymentReport);
+            query.put("hasNoPaymentReport", hasNoPaymentReport);
+            query.put("hasTask", hasTask);
+            query.put("hasNoTask", hasNoTask);
+            query.put("hasCreatedBy", hasCreatedBy);
+            query.put("hasNoCreatedBy", hasNoCreatedBy);
+            query.put("hasParent", hasParent);
+            query.put("hasNoParent", hasNoParent);
+            query.put("search", search);
+            return query;
+        }
     }
 
     /**
@@ -91,7 +607,16 @@ public final class CommentsResource {
      *
      * Lists comments with filtering, sorting, and pagination.
      */
-    public eu.tillor.sdk.Page<eu.tillor.sdk.generated.models.CommentWithRelations> page(Consumer<eu.tillor.sdk.generated.orgs.item.comments.CommentsRequestBuilder.GetQueryParameters> options) {
+    public eu.tillor.sdk.Page<eu.tillor.sdk.generated.models.CommentWithRelations> page(Consumer<ListQuery> options, RequestOptions request) {
+        return ctx.page(Ops.O580, new String[] {}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.comments.CommentsRequestBuilder(p, a), (b, c) -> b.get(rc -> c.accept(rc)), r -> r.getItems(), r -> r.getMeta(), ClientContext.query(new ListQuery(), options), request);
+    }
+
+    /**
+     * List Comments
+     *
+     * Lists comments with filtering, sorting, and pagination.
+     */
+    public eu.tillor.sdk.Page<eu.tillor.sdk.generated.models.CommentWithRelations> page(Consumer<ListQuery> options) {
         return page(options, null);
     }
 
@@ -109,8 +634,8 @@ public final class CommentsResource {
      *
      * Lists comments with filtering, sorting, and pagination.
      */
-    public eu.tillor.sdk.PageIterable<eu.tillor.sdk.generated.models.CommentWithRelations> iterate(Consumer<eu.tillor.sdk.generated.orgs.item.comments.CommentsRequestBuilder.GetQueryParameters> options, RequestOptions request) {
-        return ctx.iterate(Ops.O580, new String[] {}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.comments.CommentsRequestBuilder(p, a), (b, c, page) -> b.get(rc -> { c.accept(rc); if (options != null) options.accept(rc.queryParameters); if (page != null) rc.queryParameters.page = page; }), r -> r.getItems(), r -> r.getMeta(), request);
+    public eu.tillor.sdk.PageIterable<eu.tillor.sdk.generated.models.CommentWithRelations> iterate(Consumer<ListQuery> options, RequestOptions request) {
+        return ctx.iterate(Ops.O580, new String[] {}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.comments.CommentsRequestBuilder(p, a), (b, c) -> b.get(rc -> c.accept(rc)), r -> r.getItems(), r -> r.getMeta(), ClientContext.query(new ListQuery(), options), request);
     }
 
     /**
@@ -118,7 +643,7 @@ public final class CommentsResource {
      *
      * Lists comments with filtering, sorting, and pagination.
      */
-    public eu.tillor.sdk.PageIterable<eu.tillor.sdk.generated.models.CommentWithRelations> iterate(Consumer<eu.tillor.sdk.generated.orgs.item.comments.CommentsRequestBuilder.GetQueryParameters> options) {
+    public eu.tillor.sdk.PageIterable<eu.tillor.sdk.generated.models.CommentWithRelations> iterate(Consumer<ListQuery> options) {
         return iterate(options, null);
     }
 
@@ -137,7 +662,7 @@ public final class CommentsResource {
      * Creates a new comment with the provided data.
      */
     public eu.tillor.sdk.generated.models.CommentWithRelationsForCreateComment create(eu.tillor.sdk.generated.orgs.item.comments.CommentsPostRequestBody body, RequestOptions request) {
-        return ctx.send(Ops.O581, new String[] {}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.comments.CommentsRequestBuilder(p, a), (b, c, page) -> b.post(body, rc -> c.accept(rc)), request);
+        return ctx.send(Ops.O581, new String[] {}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.comments.CommentsRequestBuilder(p, a), (b, c) -> b.post(body, rc -> c.accept(rc)), null, request);
     }
 
     /**
@@ -149,13 +674,480 @@ public final class CommentsResource {
         return create(body, null);
     }
 
-    /**
-     * List Comments as Tree
-     *
-     * Lists comments as a tree structure with nested replies. Filter by customerId, invoiceId, terrainId, etc.
-     */
-    public java.util.List<eu.tillor.sdk.generated.orgs.item.comments.tree.Tree> listAsTree(Consumer<eu.tillor.sdk.generated.orgs.item.comments.tree.TreeRequestBuilder.GetQueryParameters> options, RequestOptions request) {
-        return ctx.send(Ops.O582, new String[] {}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.comments.tree.TreeRequestBuilder(p, a), (b, c, page) -> b.get(rc -> { c.accept(rc); if (options != null) options.accept(rc.queryParameters); }), request);
+    /** Query parameters of {@code comments.listAsTree}. Unset fields are not sent. */
+    public static final class ListAsTreeQuery implements eu.tillor.sdk.internal.TillorQuery {
+        /**
+         * Accepts: integer.
+         */
+        public Integer page;
+        /**
+         * Accepts: integer.
+         */
+        public Integer limit;
+        /**
+         * Accepts: "id" | "content" | "sanitizedContent" | "style" | "pinned" | "inboundEmailId" | "createdAt" | "updatedAt" | "resolvedAt" | "resolvedById" | "customerId" | "invoiceId" | "reservationId" | "paymentId" | "terrainId" | "meterId" | "paymentReportId" | "taskId" | "createdById" | "parentId".
+         * The values are in {@link SortBy}.
+         */
+        public SortBy sortBy;
+        /**
+         * Accepts: "asc" | "desc".
+         * The values are in {@link SortDir}.
+         */
+        public SortDir sortDir;
+        /**
+         * Accepts: ("resolvedBy" | "customer" | "invoice" | "reservation" | "payment" | "terrain" | "meter" | "paymentReport" | "task" | "createdBy" | "parent" | "replies" | "mentionedUsers" | "attachments" | "tasks" | "emailReplyTokens" | "eventLogs" | "auditLogs")[].
+         * The values are in {@link Include}.
+         */
+        public java.util.List<Include> include;
+        /**
+         * Accepts: string | string[] | null.
+         * Build it with {@link eu.tillor.sdk.Filter}.
+         */
+        public eu.tillor.sdk.Filter inboundEmailId;
+        /**
+         * Accepts: string | string[] | null.
+         * Build it with {@link eu.tillor.sdk.Filter}.
+         */
+        public eu.tillor.sdk.Filter resolvedById;
+        /**
+         * Accepts: string | string[] | null.
+         * Build it with {@link eu.tillor.sdk.Filter}.
+         */
+        public eu.tillor.sdk.Filter customerId;
+        /**
+         * Accepts: string | string[] | null.
+         * Build it with {@link eu.tillor.sdk.Filter}.
+         */
+        public eu.tillor.sdk.Filter invoiceId;
+        /**
+         * Accepts: string | string[] | null.
+         * Build it with {@link eu.tillor.sdk.Filter}.
+         */
+        public eu.tillor.sdk.Filter reservationId;
+        /**
+         * Accepts: string | string[] | null.
+         * Build it with {@link eu.tillor.sdk.Filter}.
+         */
+        public eu.tillor.sdk.Filter paymentId;
+        /**
+         * Accepts: string | string[] | null.
+         * Build it with {@link eu.tillor.sdk.Filter}.
+         */
+        public eu.tillor.sdk.Filter terrainId;
+        /**
+         * Accepts: string | string[] | null.
+         * Build it with {@link eu.tillor.sdk.Filter}.
+         */
+        public eu.tillor.sdk.Filter meterId;
+        /**
+         * Accepts: string | string[] | null.
+         * Build it with {@link eu.tillor.sdk.Filter}.
+         */
+        public eu.tillor.sdk.Filter paymentReportId;
+        /**
+         * Accepts: string | string[] | null.
+         * Build it with {@link eu.tillor.sdk.Filter}.
+         */
+        public eu.tillor.sdk.Filter taskId;
+        /**
+         * Accepts: string | string[] | null.
+         * Build it with {@link eu.tillor.sdk.Filter}.
+         */
+        public eu.tillor.sdk.Filter createdById;
+        /**
+         * Accepts: string | string[] | null.
+         * Build it with {@link eu.tillor.sdk.Filter}.
+         */
+        public eu.tillor.sdk.Filter parentId;
+        /**
+         * Accepts: "NORMAL" | "INFO" | "WARNING" | "ALERT" | ("NORMAL" | "INFO" | "WARNING" | "ALERT")[] | {in, notIn}.
+         * Build it with {@link eu.tillor.sdk.Filter}; the values are in {@link Style}.
+         */
+        public eu.tillor.sdk.Filter style;
+        /**
+         * Accepts: boolean.
+         */
+        public Boolean pinned;
+        /**
+         * Accepts: {from, to} | null.
+         * Build it with {@link eu.tillor.sdk.Filter}.
+         */
+        public eu.tillor.sdk.Filter createdAt;
+        /**
+         * Accepts: {from, to} | null.
+         * Build it with {@link eu.tillor.sdk.Filter}.
+         */
+        public eu.tillor.sdk.Filter updatedAt;
+        /**
+         * Accepts: {from, to} | null.
+         * Build it with {@link eu.tillor.sdk.Filter}.
+         */
+        public eu.tillor.sdk.Filter resolvedAt;
+        /**
+         * Accepts: string | string[] | {in, contains, startsWith, endsWith, mode}.
+         * Build it with {@link eu.tillor.sdk.Filter}.
+         */
+        public eu.tillor.sdk.Filter content;
+        /**
+         * Accepts: string | string[] | {in, contains, startsWith, endsWith, mode}.
+         * Build it with {@link eu.tillor.sdk.Filter}.
+         */
+        public eu.tillor.sdk.Filter sanitizedContent;
+        /**
+         * Accepts: boolean.
+         */
+        public Boolean hasReplies;
+        /**
+         * Accepts: boolean.
+         */
+        public Boolean hasNoReplies;
+        /**
+         * Accepts: boolean.
+         */
+        public Boolean hasMentionedUsers;
+        /**
+         * Accepts: boolean.
+         */
+        public Boolean hasNoMentionedUsers;
+        /**
+         * Accepts: boolean.
+         */
+        public Boolean hasAttachments;
+        /**
+         * Accepts: boolean.
+         */
+        public Boolean hasNoAttachments;
+        /**
+         * Accepts: boolean.
+         */
+        public Boolean hasTasks;
+        /**
+         * Accepts: boolean.
+         */
+        public Boolean hasNoTasks;
+        /**
+         * Accepts: boolean.
+         */
+        public Boolean hasEmailReplyTokens;
+        /**
+         * Accepts: boolean.
+         */
+        public Boolean hasNoEmailReplyTokens;
+        /**
+         * Accepts: boolean.
+         */
+        public Boolean hasEventLogs;
+        /**
+         * Accepts: boolean.
+         */
+        public Boolean hasNoEventLogs;
+        /**
+         * Accepts: boolean.
+         */
+        public Boolean hasAuditLogs;
+        /**
+         * Accepts: boolean.
+         */
+        public Boolean hasNoAuditLogs;
+        /**
+         * Accepts: string | string[] | {in, contains, startsWith, endsWith, mode}.
+         * Build it with {@link eu.tillor.sdk.Filter}.
+         */
+        public eu.tillor.sdk.Filter replyId;
+        /**
+         * Accepts: string | string[] | {in, contains, startsWith, endsWith, mode}.
+         * Build it with {@link eu.tillor.sdk.Filter}.
+         */
+        public eu.tillor.sdk.Filter mentionedUserId;
+        /**
+         * Accepts: string | string[] | {in, contains, startsWith, endsWith, mode}.
+         * Build it with {@link eu.tillor.sdk.Filter}.
+         */
+        public eu.tillor.sdk.Filter attachmentId;
+        /**
+         * Accepts: string | string[] | {in, contains, startsWith, endsWith, mode}.
+         * Build it with {@link eu.tillor.sdk.Filter}.
+         */
+        public eu.tillor.sdk.Filter emailReplyTokenId;
+        /**
+         * Accepts: string | string[] | {in, contains, startsWith, endsWith, mode}.
+         * Build it with {@link eu.tillor.sdk.Filter}.
+         */
+        public eu.tillor.sdk.Filter eventLogId;
+        /**
+         * Accepts: string | string[] | {in, contains, startsWith, endsWith, mode}.
+         * Build it with {@link eu.tillor.sdk.Filter}.
+         */
+        public eu.tillor.sdk.Filter auditLogId;
+        /**
+         * Accepts: boolean.
+         */
+        public Boolean hasResolvedBy;
+        /**
+         * Accepts: boolean.
+         */
+        public Boolean hasNoResolvedBy;
+        /**
+         * Accepts: boolean.
+         */
+        public Boolean hasCustomer;
+        /**
+         * Accepts: boolean.
+         */
+        public Boolean hasNoCustomer;
+        /**
+         * Accepts: boolean.
+         */
+        public Boolean hasInvoice;
+        /**
+         * Accepts: boolean.
+         */
+        public Boolean hasNoInvoice;
+        /**
+         * Accepts: boolean.
+         */
+        public Boolean hasReservation;
+        /**
+         * Accepts: boolean.
+         */
+        public Boolean hasNoReservation;
+        /**
+         * Accepts: boolean.
+         */
+        public Boolean hasPayment;
+        /**
+         * Accepts: boolean.
+         */
+        public Boolean hasNoPayment;
+        /**
+         * Accepts: boolean.
+         */
+        public Boolean hasTerrain;
+        /**
+         * Accepts: boolean.
+         */
+        public Boolean hasNoTerrain;
+        /**
+         * Accepts: boolean.
+         */
+        public Boolean hasMeter;
+        /**
+         * Accepts: boolean.
+         */
+        public Boolean hasNoMeter;
+        /**
+         * Accepts: boolean.
+         */
+        public Boolean hasPaymentReport;
+        /**
+         * Accepts: boolean.
+         */
+        public Boolean hasNoPaymentReport;
+        /**
+         * Accepts: boolean.
+         */
+        public Boolean hasTask;
+        /**
+         * Accepts: boolean.
+         */
+        public Boolean hasNoTask;
+        /**
+         * Accepts: boolean.
+         */
+        public Boolean hasCreatedBy;
+        /**
+         * Accepts: boolean.
+         */
+        public Boolean hasNoCreatedBy;
+        /**
+         * Accepts: boolean.
+         */
+        public Boolean hasParent;
+        /**
+         * Accepts: boolean.
+         */
+        public Boolean hasNoParent;
+        /**
+         * Accepts: string.
+         */
+        public String search;
+
+        /** Values the API accepts for {@code sortBy}. */
+        public enum SortBy implements com.microsoft.kiota.serialization.ValuedEnum {
+            Id("id"),
+            Content("content"),
+            SanitizedContent("sanitizedContent"),
+            Style("style"),
+            Pinned("pinned"),
+            InboundEmailId("inboundEmailId"),
+            CreatedAt("createdAt"),
+            UpdatedAt("updatedAt"),
+            ResolvedAt("resolvedAt"),
+            ResolvedById("resolvedById"),
+            CustomerId("customerId"),
+            InvoiceId("invoiceId"),
+            ReservationId("reservationId"),
+            PaymentId("paymentId"),
+            TerrainId("terrainId"),
+            MeterId("meterId"),
+            PaymentReportId("paymentReportId"),
+            TaskId("taskId"),
+            CreatedById("createdById"),
+            ParentId("parentId");
+
+            private final String value;
+
+            SortBy(String value) {
+                this.value = value;
+            }
+
+            @Override
+            public String getValue() {
+                return value;
+            }
+        }
+
+        /** Values the API accepts for {@code sortDir}. */
+        public enum SortDir implements com.microsoft.kiota.serialization.ValuedEnum {
+            Asc("asc"),
+            Desc("desc");
+
+            private final String value;
+
+            SortDir(String value) {
+                this.value = value;
+            }
+
+            @Override
+            public String getValue() {
+                return value;
+            }
+        }
+
+        /** Values the API accepts for {@code include}. */
+        public enum Include implements com.microsoft.kiota.serialization.ValuedEnum {
+            ResolvedBy("resolvedBy"),
+            Customer("customer"),
+            Invoice("invoice"),
+            Reservation("reservation"),
+            Payment("payment"),
+            Terrain("terrain"),
+            Meter("meter"),
+            PaymentReport("paymentReport"),
+            Task("task"),
+            CreatedBy("createdBy"),
+            Parent("parent"),
+            Replies("replies"),
+            MentionedUsers("mentionedUsers"),
+            Attachments("attachments"),
+            Tasks("tasks"),
+            EmailReplyTokens("emailReplyTokens"),
+            EventLogs("eventLogs"),
+            AuditLogs("auditLogs");
+
+            private final String value;
+
+            Include(String value) {
+                this.value = value;
+            }
+
+            @Override
+            public String getValue() {
+                return value;
+            }
+        }
+
+        /** Values the API accepts for {@code style}. */
+        public enum Style implements com.microsoft.kiota.serialization.ValuedEnum {
+            NORMAL("NORMAL"),
+            INFO("INFO"),
+            WARNING("WARNING"),
+            ALERT("ALERT");
+
+            private final String value;
+
+            Style(String value) {
+                this.value = value;
+            }
+
+            @Override
+            public String getValue() {
+                return value;
+            }
+        }
+
+        @Override
+        public java.util.LinkedHashMap<String, Object> toQueryMap() {
+            java.util.LinkedHashMap<String, Object> query = new java.util.LinkedHashMap<>();
+            query.put("page", page);
+            query.put("limit", limit);
+            query.put("sortBy", sortBy);
+            query.put("sortDir", sortDir);
+            query.put("include", include);
+            query.put("inboundEmailId", inboundEmailId);
+            query.put("resolvedById", resolvedById);
+            query.put("customerId", customerId);
+            query.put("invoiceId", invoiceId);
+            query.put("reservationId", reservationId);
+            query.put("paymentId", paymentId);
+            query.put("terrainId", terrainId);
+            query.put("meterId", meterId);
+            query.put("paymentReportId", paymentReportId);
+            query.put("taskId", taskId);
+            query.put("createdById", createdById);
+            query.put("parentId", parentId);
+            query.put("style", style);
+            query.put("pinned", pinned);
+            query.put("createdAt", createdAt);
+            query.put("updatedAt", updatedAt);
+            query.put("resolvedAt", resolvedAt);
+            query.put("content", content);
+            query.put("sanitizedContent", sanitizedContent);
+            query.put("hasReplies", hasReplies);
+            query.put("hasNoReplies", hasNoReplies);
+            query.put("hasMentionedUsers", hasMentionedUsers);
+            query.put("hasNoMentionedUsers", hasNoMentionedUsers);
+            query.put("hasAttachments", hasAttachments);
+            query.put("hasNoAttachments", hasNoAttachments);
+            query.put("hasTasks", hasTasks);
+            query.put("hasNoTasks", hasNoTasks);
+            query.put("hasEmailReplyTokens", hasEmailReplyTokens);
+            query.put("hasNoEmailReplyTokens", hasNoEmailReplyTokens);
+            query.put("hasEventLogs", hasEventLogs);
+            query.put("hasNoEventLogs", hasNoEventLogs);
+            query.put("hasAuditLogs", hasAuditLogs);
+            query.put("hasNoAuditLogs", hasNoAuditLogs);
+            query.put("replyId", replyId);
+            query.put("mentionedUserId", mentionedUserId);
+            query.put("attachmentId", attachmentId);
+            query.put("emailReplyTokenId", emailReplyTokenId);
+            query.put("eventLogId", eventLogId);
+            query.put("auditLogId", auditLogId);
+            query.put("hasResolvedBy", hasResolvedBy);
+            query.put("hasNoResolvedBy", hasNoResolvedBy);
+            query.put("hasCustomer", hasCustomer);
+            query.put("hasNoCustomer", hasNoCustomer);
+            query.put("hasInvoice", hasInvoice);
+            query.put("hasNoInvoice", hasNoInvoice);
+            query.put("hasReservation", hasReservation);
+            query.put("hasNoReservation", hasNoReservation);
+            query.put("hasPayment", hasPayment);
+            query.put("hasNoPayment", hasNoPayment);
+            query.put("hasTerrain", hasTerrain);
+            query.put("hasNoTerrain", hasNoTerrain);
+            query.put("hasMeter", hasMeter);
+            query.put("hasNoMeter", hasNoMeter);
+            query.put("hasPaymentReport", hasPaymentReport);
+            query.put("hasNoPaymentReport", hasNoPaymentReport);
+            query.put("hasTask", hasTask);
+            query.put("hasNoTask", hasNoTask);
+            query.put("hasCreatedBy", hasCreatedBy);
+            query.put("hasNoCreatedBy", hasNoCreatedBy);
+            query.put("hasParent", hasParent);
+            query.put("hasNoParent", hasNoParent);
+            query.put("search", search);
+            return query;
+        }
     }
 
     /**
@@ -163,7 +1155,16 @@ public final class CommentsResource {
      *
      * Lists comments as a tree structure with nested replies. Filter by customerId, invoiceId, terrainId, etc.
      */
-    public java.util.List<eu.tillor.sdk.generated.orgs.item.comments.tree.Tree> listAsTree(Consumer<eu.tillor.sdk.generated.orgs.item.comments.tree.TreeRequestBuilder.GetQueryParameters> options) {
+    public java.util.List<eu.tillor.sdk.generated.orgs.item.comments.tree.Tree> listAsTree(Consumer<ListAsTreeQuery> options, RequestOptions request) {
+        return ctx.send(Ops.O582, new String[] {}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.comments.tree.TreeRequestBuilder(p, a), (b, c) -> b.get(rc -> c.accept(rc)), ClientContext.query(new ListAsTreeQuery(), options), request);
+    }
+
+    /**
+     * List Comments as Tree
+     *
+     * Lists comments as a tree structure with nested replies. Filter by customerId, invoiceId, terrainId, etc.
+     */
+    public java.util.List<eu.tillor.sdk.generated.orgs.item.comments.tree.Tree> listAsTree(Consumer<ListAsTreeQuery> options) {
         return listAsTree(options, null);
     }
 
@@ -176,13 +1177,67 @@ public final class CommentsResource {
         return listAsTree(null, null);
     }
 
-    /**
-     * Export comments PDF
-     *
-     * Generates a PDF with organization header, author avatars, and threaded comments for the given entity. Optionally restrict to a single root comment thread via rootCommentId.
-     */
-    public java.io.InputStream exportPdf(Consumer<eu.tillor.sdk.generated.orgs.item.comments.pdf.PdfRequestBuilder.GetQueryParameters> options, RequestOptions request) {
-        return ctx.send(Ops.O583, new String[] {}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.comments.pdf.PdfRequestBuilder(p, a), (b, c, page) -> b.get(rc -> { c.accept(rc); if (options != null) options.accept(rc.queryParameters); }), request);
+    /** Query parameters of {@code comments.exportPdf}. Unset fields are not sent. */
+    public static final class ExportPdfQuery implements eu.tillor.sdk.internal.TillorQuery {
+        /**
+         * Accepts: string | string[] | null.
+         * Build it with {@link eu.tillor.sdk.Filter}.
+         */
+        public eu.tillor.sdk.Filter customerId;
+        /**
+         * Accepts: string | string[] | null.
+         * Build it with {@link eu.tillor.sdk.Filter}.
+         */
+        public eu.tillor.sdk.Filter invoiceId;
+        /**
+         * Accepts: string | string[] | null.
+         * Build it with {@link eu.tillor.sdk.Filter}.
+         */
+        public eu.tillor.sdk.Filter reservationId;
+        /**
+         * Accepts: string | string[] | null.
+         * Build it with {@link eu.tillor.sdk.Filter}.
+         */
+        public eu.tillor.sdk.Filter paymentId;
+        /**
+         * Accepts: string | string[] | null.
+         * Build it with {@link eu.tillor.sdk.Filter}.
+         */
+        public eu.tillor.sdk.Filter terrainId;
+        /**
+         * Accepts: string | string[] | null.
+         * Build it with {@link eu.tillor.sdk.Filter}.
+         */
+        public eu.tillor.sdk.Filter meterId;
+        /**
+         * Accepts: string | string[] | null.
+         * Build it with {@link eu.tillor.sdk.Filter}.
+         */
+        public eu.tillor.sdk.Filter paymentReportId;
+        /**
+         * Accepts: string | string[] | null.
+         * Build it with {@link eu.tillor.sdk.Filter}.
+         */
+        public eu.tillor.sdk.Filter taskId;
+        /**
+         * Accepts: string.
+         */
+        public String rootCommentId;
+
+        @Override
+        public java.util.LinkedHashMap<String, Object> toQueryMap() {
+            java.util.LinkedHashMap<String, Object> query = new java.util.LinkedHashMap<>();
+            query.put("customerId", customerId);
+            query.put("invoiceId", invoiceId);
+            query.put("reservationId", reservationId);
+            query.put("paymentId", paymentId);
+            query.put("terrainId", terrainId);
+            query.put("meterId", meterId);
+            query.put("paymentReportId", paymentReportId);
+            query.put("taskId", taskId);
+            query.put("rootCommentId", rootCommentId);
+            return query;
+        }
     }
 
     /**
@@ -190,7 +1245,16 @@ public final class CommentsResource {
      *
      * Generates a PDF with organization header, author avatars, and threaded comments for the given entity. Optionally restrict to a single root comment thread via rootCommentId.
      */
-    public java.io.InputStream exportPdf(Consumer<eu.tillor.sdk.generated.orgs.item.comments.pdf.PdfRequestBuilder.GetQueryParameters> options) {
+    public java.io.InputStream exportPdf(Consumer<ExportPdfQuery> options, RequestOptions request) {
+        return ctx.send(Ops.O583, new String[] {}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.comments.pdf.PdfRequestBuilder(p, a), (b, c) -> b.get(rc -> c.accept(rc)), ClientContext.query(new ExportPdfQuery(), options), request);
+    }
+
+    /**
+     * Export comments PDF
+     *
+     * Generates a PDF with organization header, author avatars, and threaded comments for the given entity. Optionally restrict to a single root comment thread via rootCommentId.
+     */
+    public java.io.InputStream exportPdf(Consumer<ExportPdfQuery> options) {
         return exportPdf(options, null);
     }
 
@@ -203,13 +1267,67 @@ public final class CommentsResource {
         return exportPdf(null, null);
     }
 
-    /**
-     * Preview comments PDF
-     *
-     * Builds the same PDF as export, stores it temporarily, and returns a signed `/api/storage/preview/...` URL (like comment attachments).
-     */
-    public String previewPdf(Consumer<eu.tillor.sdk.generated.orgs.item.comments.pdf.preview.PreviewRequestBuilder.GetQueryParameters> options, RequestOptions request) {
-        return ctx.send(Ops.O584, new String[] {}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.comments.pdf.preview.PreviewRequestBuilder(p, a), (b, c, page) -> b.get(rc -> { c.accept(rc); if (options != null) options.accept(rc.queryParameters); }), request);
+    /** Query parameters of {@code comments.previewPdf}. Unset fields are not sent. */
+    public static final class PreviewPdfQuery implements eu.tillor.sdk.internal.TillorQuery {
+        /**
+         * Accepts: string | string[] | null.
+         * Build it with {@link eu.tillor.sdk.Filter}.
+         */
+        public eu.tillor.sdk.Filter customerId;
+        /**
+         * Accepts: string | string[] | null.
+         * Build it with {@link eu.tillor.sdk.Filter}.
+         */
+        public eu.tillor.sdk.Filter invoiceId;
+        /**
+         * Accepts: string | string[] | null.
+         * Build it with {@link eu.tillor.sdk.Filter}.
+         */
+        public eu.tillor.sdk.Filter reservationId;
+        /**
+         * Accepts: string | string[] | null.
+         * Build it with {@link eu.tillor.sdk.Filter}.
+         */
+        public eu.tillor.sdk.Filter paymentId;
+        /**
+         * Accepts: string | string[] | null.
+         * Build it with {@link eu.tillor.sdk.Filter}.
+         */
+        public eu.tillor.sdk.Filter terrainId;
+        /**
+         * Accepts: string | string[] | null.
+         * Build it with {@link eu.tillor.sdk.Filter}.
+         */
+        public eu.tillor.sdk.Filter meterId;
+        /**
+         * Accepts: string | string[] | null.
+         * Build it with {@link eu.tillor.sdk.Filter}.
+         */
+        public eu.tillor.sdk.Filter paymentReportId;
+        /**
+         * Accepts: string | string[] | null.
+         * Build it with {@link eu.tillor.sdk.Filter}.
+         */
+        public eu.tillor.sdk.Filter taskId;
+        /**
+         * Accepts: string.
+         */
+        public String rootCommentId;
+
+        @Override
+        public java.util.LinkedHashMap<String, Object> toQueryMap() {
+            java.util.LinkedHashMap<String, Object> query = new java.util.LinkedHashMap<>();
+            query.put("customerId", customerId);
+            query.put("invoiceId", invoiceId);
+            query.put("reservationId", reservationId);
+            query.put("paymentId", paymentId);
+            query.put("terrainId", terrainId);
+            query.put("meterId", meterId);
+            query.put("paymentReportId", paymentReportId);
+            query.put("taskId", taskId);
+            query.put("rootCommentId", rootCommentId);
+            return query;
+        }
     }
 
     /**
@@ -217,7 +1335,16 @@ public final class CommentsResource {
      *
      * Builds the same PDF as export, stores it temporarily, and returns a signed `/api/storage/preview/...` URL (like comment attachments).
      */
-    public String previewPdf(Consumer<eu.tillor.sdk.generated.orgs.item.comments.pdf.preview.PreviewRequestBuilder.GetQueryParameters> options) {
+    public String previewPdf(Consumer<PreviewPdfQuery> options, RequestOptions request) {
+        return ctx.send(Ops.O584, new String[] {}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.comments.pdf.preview.PreviewRequestBuilder(p, a), (b, c) -> b.get(rc -> c.accept(rc)), ClientContext.query(new PreviewPdfQuery(), options), request);
+    }
+
+    /**
+     * Preview comments PDF
+     *
+     * Builds the same PDF as export, stores it temporarily, and returns a signed `/api/storage/preview/...` URL (like comment attachments).
+     */
+    public String previewPdf(Consumer<PreviewPdfQuery> options) {
         return previewPdf(options, null);
     }
 
@@ -236,7 +1363,7 @@ public final class CommentsResource {
      * Pins or unpins a comment. Any authenticated user can pin/unpin comments.
      */
     public eu.tillor.sdk.generated.models.CommentWithRelationsForCreateComment pin(String id, eu.tillor.sdk.generated.orgs.item.comments.item.pin.PinPatchRequestBody body, RequestOptions request) {
-        return ctx.send(Ops.O585, new String[] {id}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.comments.item.pin.PinRequestBuilder(p, a), (b, c, page) -> b.patch(body, rc -> c.accept(rc)), request);
+        return ctx.send(Ops.O585, new String[] {id}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.comments.item.pin.PinRequestBuilder(p, a), (b, c) -> b.patch(body, rc -> c.accept(rc)), null, request);
     }
 
     /**
@@ -254,7 +1381,7 @@ public final class CommentsResource {
      * Resolves or unresolves a comment. Any authenticated user can resolve/unresolve comments.
      */
     public eu.tillor.sdk.generated.models.CommentWithRelationsForCreateComment resolve(String id, eu.tillor.sdk.generated.orgs.item.comments.item.resolve.ResolvePatchRequestBody body, RequestOptions request) {
-        return ctx.send(Ops.O586, new String[] {id}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.comments.item.resolve.ResolveRequestBuilder(p, a), (b, c, page) -> b.patch(body, rc -> c.accept(rc)), request);
+        return ctx.send(Ops.O586, new String[] {id}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.comments.item.resolve.ResolveRequestBuilder(p, a), (b, c) -> b.patch(body, rc -> c.accept(rc)), null, request);
     }
 
     /**

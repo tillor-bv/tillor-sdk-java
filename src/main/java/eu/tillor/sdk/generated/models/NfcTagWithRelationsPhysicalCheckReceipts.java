@@ -76,7 +76,7 @@ public class NfcTagWithRelationsPhysicalCheckReceipts implements AdditionalDataH
      */
     @jakarta.annotation.Nonnull
     public Map<String, Object> getAdditionalData() {
-        return this.additionalData;
+        return eu.tillor.sdk.internal.Json.nativeValues(this.additionalData);
     }
     /**
      * Gets the checkId property value. The checkId property
@@ -137,7 +137,7 @@ public class NfcTagWithRelationsPhysicalCheckReceipts implements AdditionalDataH
         writer.writeOffsetDateTimeValue("createdAt", this.getCreatedAt());
         writer.writeStringValue("id", this.getId());
         writer.writeStringValue("nfcTagId", this.getNfcTagId());
-        writer.writeAdditionalData(this.getAdditionalData());
+        writer.writeAdditionalData(eu.tillor.sdk.internal.Json.nodeValues(this.getAdditionalData()));
     }
     /**
      * Sets the actorId property value. The actorId property

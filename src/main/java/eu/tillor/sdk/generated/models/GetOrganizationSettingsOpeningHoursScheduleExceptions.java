@@ -47,7 +47,7 @@ public class GetOrganizationSettingsOpeningHoursScheduleExceptions implements Ad
      */
     @jakarta.annotation.Nonnull
     public Map<String, Object> getAdditionalData() {
-        return this.additionalData;
+        return eu.tillor.sdk.internal.Json.nativeValues(this.additionalData);
     }
     /**
      * Gets the blocks property value. The blocks property
@@ -94,7 +94,7 @@ public class GetOrganizationSettingsOpeningHoursScheduleExceptions implements Ad
         writer.writeCollectionOfObjectValues("blocks", this.getBlocks());
         writer.writeStringValue("from", this.getFrom());
         writer.writeStringValue("until", this.getUntil());
-        writer.writeAdditionalData(this.getAdditionalData());
+        writer.writeAdditionalData(eu.tillor.sdk.internal.Json.nodeValues(this.getAdditionalData()));
     }
     /**
      * Sets the AdditionalData property value. Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.

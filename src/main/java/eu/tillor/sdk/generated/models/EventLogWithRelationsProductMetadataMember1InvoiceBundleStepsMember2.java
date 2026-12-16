@@ -68,7 +68,7 @@ public class EventLogWithRelationsProductMetadataMember1InvoiceBundleStepsMember
      */
     @jakarta.annotation.Nonnull
     public Map<String, Object> getAdditionalData() {
-        return this.additionalData;
+        return eu.tillor.sdk.internal.Json.nativeValues(this.additionalData);
     }
     /**
      * Gets the billOncePerInvoice property value. The billOncePerInvoice property
@@ -165,7 +165,7 @@ public class EventLogWithRelationsProductMetadataMember1InvoiceBundleStepsMember
         writer.writeDoubleValue("quantity", this.getQuantity());
         writer.writeStringValue("quantityScale", this.getQuantityScale());
         writer.writeEnumValue("style", this.getStyle());
-        writer.writeAdditionalData(this.getAdditionalData());
+        writer.writeAdditionalData(eu.tillor.sdk.internal.Json.nodeValues(this.getAdditionalData()));
     }
     /**
      * Sets the AdditionalData property value. Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.

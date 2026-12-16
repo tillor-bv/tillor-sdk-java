@@ -129,7 +129,7 @@ public class ProfileGetResponse implements AdditionalDataHolder, Parsable {
      */
     @jakarta.annotation.Nonnull
     public Map<String, Object> getAdditionalData() {
-        return this.additionalData;
+        return eu.tillor.sdk.internal.Json.nativeValues(this.additionalData);
     }
     /**
      * Gets the address property value. The address property
@@ -348,7 +348,7 @@ public class ProfileGetResponse implements AdditionalDataHolder, Parsable {
         writer.writeObjectValue("vatNumber", this.getVatNumber());
         writer.writeObjectValue("website", this.getWebsite());
         writer.writeObjectValue("zipCode", this.getZipCode());
-        writer.writeAdditionalData(this.getAdditionalData());
+        writer.writeAdditionalData(eu.tillor.sdk.internal.Json.nodeValues(this.getAdditionalData()));
     }
     /**
      * Sets the accountantEmails property value. The accountantEmails property

@@ -20,7 +20,7 @@ public final class IdentityDocumentReaderResource {
      * Returns the organization's ID-card reader certificate authority (fingerprint and validity), the last secure handshake a reader made with the connector, and whether the unencrypted reader port is still open.
      */
     public eu.tillor.sdk.generated.orgs.item.identitydocumentreader.connection.ConnectionGetResponse getConnection(RequestOptions request) {
-        return ctx.send(Ops.O504, new String[] {}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.identitydocumentreader.connection.ConnectionRequestBuilder(p, a), (b, c, page) -> b.get(rc -> c.accept(rc)), request);
+        return ctx.send(Ops.O504, new String[] {}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.identitydocumentreader.connection.ConnectionRequestBuilder(p, a), (b, c) -> b.get(rc -> c.accept(rc)), null, request);
     }
 
     /**
@@ -38,7 +38,7 @@ public final class IdentityDocumentReaderResource {
      * Issues a client certificate and private key for one ID-card reader, signed by the organization's reader certificate authority (created on first use). Returns a zip with the authority certificate, the client certificate and its private key, as PEM files. The private key is not stored.
      */
     public java.io.InputStream issueCertificate(eu.tillor.sdk.generated.orgs.item.identitydocumentreader.certificates.CertificatesPostRequestBody body, RequestOptions request) {
-        return ctx.send(Ops.O505, new String[] {}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.identitydocumentreader.certificates.CertificatesRequestBuilder(p, a), (b, c, page) -> b.post(body, rc -> c.accept(rc)), request);
+        return ctx.send(Ops.O505, new String[] {}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.identitydocumentreader.certificates.CertificatesRequestBuilder(p, a), (b, c) -> b.post(body, rc -> c.accept(rc)), null, request);
     }
 
     /**
@@ -56,7 +56,7 @@ public final class IdentityDocumentReaderResource {
      * Issues an HTTPS server certificate for the web interface of one ID-card reader, for the given host names and IP addresses (the first is the common name), signed by the organization's reader certificate authority. Returns a zip with `&lt;host&gt;.ssl.pem` (certificate followed by its unencrypted private key, the format the reader's Web server page takes) and the authority certificate to trust in the browser. The private key is not stored.
      */
     public java.io.InputStream issueWebCertificate(eu.tillor.sdk.generated.orgs.item.identitydocumentreader.webcertificates.WebCertificatesPostRequestBody body, RequestOptions request) {
-        return ctx.send(Ops.O506, new String[] {}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.identitydocumentreader.webcertificates.WebCertificatesRequestBuilder(p, a), (b, c, page) -> b.post(body, rc -> c.accept(rc)), request);
+        return ctx.send(Ops.O506, new String[] {}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.identitydocumentreader.webcertificates.WebCertificatesRequestBuilder(p, a), (b, c) -> b.post(body, rc -> c.accept(rc)), null, request);
     }
 
     /**
@@ -74,7 +74,7 @@ public final class IdentityDocumentReaderResource {
      * Creates a new reader certificate authority. Every certificate the old one issued stops working: the connector fetches a new server certificate on its next heartbeat, and every reader needs a new client certificate.
      */
     public eu.tillor.sdk.generated.orgs.item.identitydocumentreader.authority.replace.ReplacePostResponse replaceAuthority(RequestOptions request) {
-        return ctx.send(Ops.O507, new String[] {}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.identitydocumentreader.authority.replace.ReplaceRequestBuilder(p, a), (b, c, page) -> b.post(rc -> c.accept(rc)), request);
+        return ctx.send(Ops.O507, new String[] {}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.identitydocumentreader.authority.replace.ReplaceRequestBuilder(p, a), (b, c) -> b.post(rc -> c.accept(rc)), null, request);
     }
 
     /**

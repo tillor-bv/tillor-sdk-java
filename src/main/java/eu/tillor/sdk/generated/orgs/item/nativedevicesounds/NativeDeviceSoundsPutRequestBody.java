@@ -63,7 +63,7 @@ public class NativeDeviceSoundsPutRequestBody implements AdditionalDataHolder, P
      */
     @jakarta.annotation.Nonnull
     public Map<String, Object> getAdditionalData() {
-        return this.additionalData;
+        return eu.tillor.sdk.internal.Json.nativeValues(this.additionalData);
     }
     /**
      * Gets the batteryLow property value. The batteryLow property
@@ -150,7 +150,7 @@ public class NativeDeviceSoundsPutRequestBody implements AdditionalDataHolder, P
         writer.writeStringValue("nfcSuccess", this.getNfcSuccess());
         writer.writeStringValue("pdfReceived", this.getPdfReceived());
         writer.writeStringValue("updateComplete", this.getUpdateComplete());
-        writer.writeAdditionalData(this.getAdditionalData());
+        writer.writeAdditionalData(eu.tillor.sdk.internal.Json.nodeValues(this.getAdditionalData()));
     }
     /**
      * Sets the AdditionalData property value. Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.

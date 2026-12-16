@@ -20,7 +20,7 @@ public final class IdentityDocumentScanRasterResource {
      * Downloads a decrypted raster image: document front, document back, or face portrait.
      */
     public java.io.InputStream download(String id, String kind, RequestOptions request) {
-        return ctx.send(Ops.O503, new String[] {id, kind}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.identitydocumentscans.item.raster.item.WithKindItemRequestBuilder(p, a), (b, c, page) -> b.get(rc -> c.accept(rc)), request);
+        return ctx.send(Ops.O503, new String[] {id, kind}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.identitydocumentscans.item.raster.item.WithKindItemRequestBuilder(p, a), (b, c) -> b.get(rc -> c.accept(rc)), null, request);
     }
 
     /**

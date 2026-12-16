@@ -19,8 +19,8 @@ public final class AutomationHooksResource {
      *
      * Starts an enabled automation with an incoming-webhook trigger. The JSON body and query string become the variables body and query. The address itself is the secret; a wrong or revoked address returns 404. When the trigger ignores repeats, a repeat returns accepted with duplicate true and does not start another run. A call that is missing the configured idempotency key returns 400.
      */
-    public eu.tillor.sdk.generated.orgs.item.automationhooks.item.item.WithTokenPostResponse receiveAutomationWebhook(String id, String token, com.microsoft.kiota.serialization.UntypedNode body, RequestOptions request) {
-        return ctx.send(Ops.O623, new String[] {id, token}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.automationhooks.item.item.WithTokenItemRequestBuilder(p, a), (b, c, page) -> b.post(body, rc -> c.accept(rc)), request);
+    public eu.tillor.sdk.generated.orgs.item.automationhooks.item.item.WithTokenPostResponse receiveAutomationWebhook(String id, String token, Object body, RequestOptions request) {
+        return ctx.send(Ops.O623, new String[] {id, token}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.automationhooks.item.item.WithTokenItemRequestBuilder(p, a), (b, c) -> b.post(eu.tillor.sdk.internal.Json.toNode(body), rc -> c.accept(rc)), null, request);
     }
 
     /**
@@ -28,7 +28,7 @@ public final class AutomationHooksResource {
      *
      * Starts an enabled automation with an incoming-webhook trigger. The JSON body and query string become the variables body and query. The address itself is the secret; a wrong or revoked address returns 404. When the trigger ignores repeats, a repeat returns accepted with duplicate true and does not start another run. A call that is missing the configured idempotency key returns 400.
      */
-    public eu.tillor.sdk.generated.orgs.item.automationhooks.item.item.WithTokenPostResponse receiveAutomationWebhook(String id, String token, com.microsoft.kiota.serialization.UntypedNode body) {
+    public eu.tillor.sdk.generated.orgs.item.automationhooks.item.item.WithTokenPostResponse receiveAutomationWebhook(String id, String token, Object body) {
         return receiveAutomationWebhook(id, token, body, null);
     }
 }

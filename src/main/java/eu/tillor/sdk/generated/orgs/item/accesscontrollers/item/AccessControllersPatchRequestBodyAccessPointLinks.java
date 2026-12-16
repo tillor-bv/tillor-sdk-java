@@ -51,7 +51,7 @@ public class AccessControllersPatchRequestBodyAccessPointLinks implements Additi
      */
     @jakarta.annotation.Nonnull
     public Map<String, Object> getAdditionalData() {
-        return this.additionalData;
+        return eu.tillor.sdk.internal.Json.nativeValues(this.additionalData);
     }
     /**
      * Gets the direction property value. The direction property
@@ -80,7 +80,7 @@ public class AccessControllersPatchRequestBodyAccessPointLinks implements Additi
         Objects.requireNonNull(writer);
         writer.writeStringValue("accessPointId", this.getAccessPointId());
         writer.writeEnumValue("direction", this.getDirection());
-        writer.writeAdditionalData(this.getAdditionalData());
+        writer.writeAdditionalData(eu.tillor.sdk.internal.Json.nodeValues(this.getAdditionalData()));
     }
     /**
      * Sets the accessPointId property value. The accessPointId property

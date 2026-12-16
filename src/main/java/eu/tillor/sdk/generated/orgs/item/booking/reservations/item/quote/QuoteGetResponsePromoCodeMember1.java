@@ -47,7 +47,7 @@ public class QuoteGetResponsePromoCodeMember1 implements AdditionalDataHolder, P
      */
     @jakarta.annotation.Nonnull
     public Map<String, Object> getAdditionalData() {
-        return this.additionalData;
+        return eu.tillor.sdk.internal.Json.nativeValues(this.additionalData);
     }
     /**
      * Gets the code property value. The code property
@@ -94,7 +94,7 @@ public class QuoteGetResponsePromoCodeMember1 implements AdditionalDataHolder, P
         writer.writeStringValue("code", this.getCode());
         writer.writeDoubleValue("discount", this.getDiscount());
         writer.writeStringValue("id", this.getId());
-        writer.writeAdditionalData(this.getAdditionalData());
+        writer.writeAdditionalData(eu.tillor.sdk.internal.Json.nodeValues(this.getAdditionalData()));
     }
     /**
      * Sets the AdditionalData property value. Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.

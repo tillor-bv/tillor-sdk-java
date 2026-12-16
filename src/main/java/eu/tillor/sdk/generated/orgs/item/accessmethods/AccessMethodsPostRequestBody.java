@@ -106,7 +106,7 @@ public class AccessMethodsPostRequestBody implements AdditionalDataHolder, Parsa
      */
     @jakarta.annotation.Nonnull
     public Map<String, Object> getAdditionalData() {
-        return this.additionalData;
+        return eu.tillor.sdk.internal.Json.nativeValues(this.additionalData);
     }
     /**
      * Gets the autoConvertToLpr property value. The autoConvertToLpr property
@@ -283,7 +283,7 @@ public class AccessMethodsPostRequestBody implements AdditionalDataHolder, Parsa
         writer.writeEnumValue("status", this.getStatus());
         writer.writeEnumValue("type", this.getType());
         writer.writeStringValue("value", this.getValue());
-        writer.writeAdditionalData(this.getAdditionalData());
+        writer.writeAdditionalData(eu.tillor.sdk.internal.Json.nodeValues(this.getAdditionalData()));
     }
     /**
      * Sets the AdditionalData property value. Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.

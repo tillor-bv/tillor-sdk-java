@@ -43,7 +43,7 @@ public class CustomFieldDefinitionConfigFieldsBooleanConfig implements Additiona
      */
     @jakarta.annotation.Nonnull
     public Map<String, Object> getAdditionalData() {
-        return this.additionalData;
+        return eu.tillor.sdk.internal.Json.nativeValues(this.additionalData);
     }
     /**
      * Gets the errorMessage property value. The errorMessage property
@@ -80,7 +80,7 @@ public class CustomFieldDefinitionConfigFieldsBooleanConfig implements Additiona
         Objects.requireNonNull(writer);
         writer.writeStringValue("errorMessage", this.getErrorMessage());
         writer.writeBooleanValue("mustBeChecked", this.getMustBeChecked());
-        writer.writeAdditionalData(this.getAdditionalData());
+        writer.writeAdditionalData(eu.tillor.sdk.internal.Json.nodeValues(this.getAdditionalData()));
     }
     /**
      * Sets the AdditionalData property value. Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.

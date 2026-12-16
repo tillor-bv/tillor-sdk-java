@@ -14,13 +14,344 @@ public final class SignatureRequestsResource {
         this.ctx = ctx;
     }
 
-    /**
-     * List Signature Requests
-     *
-     * Lists signature requests with pagination, filtering (e.g. `customerId`, `status`), search on the title or customer name and sorting.
-     */
-    public eu.tillor.sdk.Page<eu.tillor.sdk.generated.models.SignatureRequestWithRelations> page(Consumer<eu.tillor.sdk.generated.orgs.item.signaturerequests.SignatureRequestsRequestBuilder.GetQueryParameters> options, RequestOptions request) {
-        return ctx.page(Ops.O426, new String[] {}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.signaturerequests.SignatureRequestsRequestBuilder(p, a), (b, c, page) -> b.get(rc -> { c.accept(rc); if (options != null) options.accept(rc.queryParameters); if (page != null) rc.queryParameters.page = page; }), r -> r.getItems(), r -> r.getMeta(), request);
+    /** Query parameters of {@code signatureRequests.list}. Unset fields are not sent. */
+    public static final class ListQuery implements eu.tillor.sdk.internal.TillorQuery {
+        /**
+         * Accepts: integer.
+         */
+        public Integer page;
+        /**
+         * Accepts: integer.
+         */
+        public Integer limit;
+        /**
+         * Accepts: "id" | "title" | "message" | "status" | "customerId" | "sourceDocumentId" | "sourceKey" | "sourceSha256" | "pageCount" | "signedDocumentId" | "signedSha256" | "stampedSha256" | "sealFingerprint" | "timestampedAt" | "timestampAuthority" | "expiresAt" | "reminderAfterDays" | "sentAt" | "completedAt" | "createdById" | "createdAt" | "updatedAt".
+         * The values are in {@link SortBy}.
+         */
+        public SortBy sortBy;
+        /**
+         * Accepts: "asc" | "desc".
+         * The values are in {@link SortDir}.
+         */
+        public SortDir sortDir;
+        /**
+         * Accepts: ("customer" | "sourceDocument" | "signedDocument" | "signers" | "fields" | "eventLogs" | "auditLogs")[].
+         * The values are in {@link Include}.
+         */
+        public java.util.List<Include> include;
+        /**
+         * Accepts: string | string[] | null.
+         * Build it with {@link eu.tillor.sdk.Filter}.
+         */
+        public eu.tillor.sdk.Filter signedDocumentId;
+        /**
+         * Accepts: string | string[] | null.
+         * Build it with {@link eu.tillor.sdk.Filter}.
+         */
+        public eu.tillor.sdk.Filter createdById;
+        /**
+         * Accepts: "DRAFT" | "IN_PROGRESS" | "COMPLETED" | "DECLINED" | "CANCELED" | "EXPIRED" | ("DRAFT" | "IN_PROGRESS" | "COMPLETED" | "DECLINED" | "CANCELED" | "EXPIRED")[] | {in, notIn}.
+         * Build it with {@link eu.tillor.sdk.Filter}; the values are in {@link Status}.
+         */
+        public eu.tillor.sdk.Filter status;
+        /**
+         * Accepts: number | {or} | {min, max, eq}.
+         * Build it with {@link eu.tillor.sdk.Filter}.
+         */
+        public eu.tillor.sdk.Filter pageCount;
+        /**
+         * Accepts: number | {or} | {min, max, eq}.
+         * Build it with {@link eu.tillor.sdk.Filter}.
+         */
+        public eu.tillor.sdk.Filter reminderAfterDays;
+        /**
+         * Accepts: {from, to} | null.
+         * Build it with {@link eu.tillor.sdk.Filter}.
+         */
+        public eu.tillor.sdk.Filter timestampedAt;
+        /**
+         * Accepts: {from, to} | null.
+         * Build it with {@link eu.tillor.sdk.Filter}.
+         */
+        public eu.tillor.sdk.Filter expiresAt;
+        /**
+         * Accepts: {from, to} | null.
+         * Build it with {@link eu.tillor.sdk.Filter}.
+         */
+        public eu.tillor.sdk.Filter sentAt;
+        /**
+         * Accepts: {from, to} | null.
+         * Build it with {@link eu.tillor.sdk.Filter}.
+         */
+        public eu.tillor.sdk.Filter completedAt;
+        /**
+         * Accepts: {from, to} | null.
+         * Build it with {@link eu.tillor.sdk.Filter}.
+         */
+        public eu.tillor.sdk.Filter createdAt;
+        /**
+         * Accepts: {from, to} | null.
+         * Build it with {@link eu.tillor.sdk.Filter}.
+         */
+        public eu.tillor.sdk.Filter updatedAt;
+        /**
+         * Accepts: string | string[] | {in, contains, startsWith, endsWith, mode}.
+         * Build it with {@link eu.tillor.sdk.Filter}.
+         */
+        public eu.tillor.sdk.Filter title;
+        /**
+         * Accepts: string | string[] | {in, contains, startsWith, endsWith, mode}.
+         * Build it with {@link eu.tillor.sdk.Filter}.
+         */
+        public eu.tillor.sdk.Filter message;
+        /**
+         * Accepts: string | string[] | {in, contains, startsWith, endsWith, mode}.
+         * Build it with {@link eu.tillor.sdk.Filter}.
+         */
+        public eu.tillor.sdk.Filter customerId;
+        /**
+         * Accepts: string | string[] | {in, contains, startsWith, endsWith, mode}.
+         * Build it with {@link eu.tillor.sdk.Filter}.
+         */
+        public eu.tillor.sdk.Filter sourceDocumentId;
+        /**
+         * Accepts: string | string[] | {in, contains, startsWith, endsWith, mode}.
+         * Build it with {@link eu.tillor.sdk.Filter}.
+         */
+        public eu.tillor.sdk.Filter sourceKey;
+        /**
+         * Accepts: string | string[] | {in, contains, startsWith, endsWith, mode}.
+         * Build it with {@link eu.tillor.sdk.Filter}.
+         */
+        public eu.tillor.sdk.Filter sourceSha256;
+        /**
+         * Accepts: string | string[] | {in, contains, startsWith, endsWith, mode}.
+         * Build it with {@link eu.tillor.sdk.Filter}.
+         */
+        public eu.tillor.sdk.Filter signedSha256;
+        /**
+         * Accepts: string | string[] | {in, contains, startsWith, endsWith, mode}.
+         * Build it with {@link eu.tillor.sdk.Filter}.
+         */
+        public eu.tillor.sdk.Filter stampedSha256;
+        /**
+         * Accepts: string | string[] | {in, contains, startsWith, endsWith, mode}.
+         * Build it with {@link eu.tillor.sdk.Filter}.
+         */
+        public eu.tillor.sdk.Filter sealFingerprint;
+        /**
+         * Accepts: string | string[] | {in, contains, startsWith, endsWith, mode}.
+         * Build it with {@link eu.tillor.sdk.Filter}.
+         */
+        public eu.tillor.sdk.Filter timestampAuthority;
+        /**
+         * Accepts: boolean.
+         */
+        public Boolean hasSigners;
+        /**
+         * Accepts: boolean.
+         */
+        public Boolean hasNoSigners;
+        /**
+         * Accepts: boolean.
+         */
+        public Boolean hasFields;
+        /**
+         * Accepts: boolean.
+         */
+        public Boolean hasNoFields;
+        /**
+         * Accepts: boolean.
+         */
+        public Boolean hasEventLogs;
+        /**
+         * Accepts: boolean.
+         */
+        public Boolean hasNoEventLogs;
+        /**
+         * Accepts: boolean.
+         */
+        public Boolean hasAuditLogs;
+        /**
+         * Accepts: boolean.
+         */
+        public Boolean hasNoAuditLogs;
+        /**
+         * Accepts: string | string[] | {in, contains, startsWith, endsWith, mode}.
+         * Build it with {@link eu.tillor.sdk.Filter}.
+         */
+        public eu.tillor.sdk.Filter signerId;
+        /**
+         * Accepts: string | string[] | {in, contains, startsWith, endsWith, mode}.
+         * Build it with {@link eu.tillor.sdk.Filter}.
+         */
+        public eu.tillor.sdk.Filter fieldId;
+        /**
+         * Accepts: string | string[] | {in, contains, startsWith, endsWith, mode}.
+         * Build it with {@link eu.tillor.sdk.Filter}.
+         */
+        public eu.tillor.sdk.Filter eventLogId;
+        /**
+         * Accepts: string | string[] | {in, contains, startsWith, endsWith, mode}.
+         * Build it with {@link eu.tillor.sdk.Filter}.
+         */
+        public eu.tillor.sdk.Filter auditLogId;
+        /**
+         * Accepts: boolean.
+         */
+        public Boolean hasSignedDocument;
+        /**
+         * Accepts: boolean.
+         */
+        public Boolean hasNoSignedDocument;
+        /**
+         * Accepts: string.
+         */
+        public String search;
+
+        /** Values the API accepts for {@code sortBy}. */
+        public enum SortBy implements com.microsoft.kiota.serialization.ValuedEnum {
+            Id("id"),
+            Title("title"),
+            Message("message"),
+            Status("status"),
+            CustomerId("customerId"),
+            SourceDocumentId("sourceDocumentId"),
+            SourceKey("sourceKey"),
+            SourceSha256("sourceSha256"),
+            PageCount("pageCount"),
+            SignedDocumentId("signedDocumentId"),
+            SignedSha256("signedSha256"),
+            StampedSha256("stampedSha256"),
+            SealFingerprint("sealFingerprint"),
+            TimestampedAt("timestampedAt"),
+            TimestampAuthority("timestampAuthority"),
+            ExpiresAt("expiresAt"),
+            ReminderAfterDays("reminderAfterDays"),
+            SentAt("sentAt"),
+            CompletedAt("completedAt"),
+            CreatedById("createdById"),
+            CreatedAt("createdAt"),
+            UpdatedAt("updatedAt");
+
+            private final String value;
+
+            SortBy(String value) {
+                this.value = value;
+            }
+
+            @Override
+            public String getValue() {
+                return value;
+            }
+        }
+
+        /** Values the API accepts for {@code sortDir}. */
+        public enum SortDir implements com.microsoft.kiota.serialization.ValuedEnum {
+            Asc("asc"),
+            Desc("desc");
+
+            private final String value;
+
+            SortDir(String value) {
+                this.value = value;
+            }
+
+            @Override
+            public String getValue() {
+                return value;
+            }
+        }
+
+        /** Values the API accepts for {@code include}. */
+        public enum Include implements com.microsoft.kiota.serialization.ValuedEnum {
+            Customer("customer"),
+            SourceDocument("sourceDocument"),
+            SignedDocument("signedDocument"),
+            Signers("signers"),
+            Fields("fields"),
+            EventLogs("eventLogs"),
+            AuditLogs("auditLogs");
+
+            private final String value;
+
+            Include(String value) {
+                this.value = value;
+            }
+
+            @Override
+            public String getValue() {
+                return value;
+            }
+        }
+
+        /** Values the API accepts for {@code status}. */
+        public enum Status implements com.microsoft.kiota.serialization.ValuedEnum {
+            DRAFT("DRAFT"),
+            IN_PROGRESS("IN_PROGRESS"),
+            COMPLETED("COMPLETED"),
+            DECLINED("DECLINED"),
+            CANCELED("CANCELED"),
+            EXPIRED("EXPIRED");
+
+            private final String value;
+
+            Status(String value) {
+                this.value = value;
+            }
+
+            @Override
+            public String getValue() {
+                return value;
+            }
+        }
+
+        @Override
+        public java.util.LinkedHashMap<String, Object> toQueryMap() {
+            java.util.LinkedHashMap<String, Object> query = new java.util.LinkedHashMap<>();
+            query.put("page", page);
+            query.put("limit", limit);
+            query.put("sortBy", sortBy);
+            query.put("sortDir", sortDir);
+            query.put("include", include);
+            query.put("signedDocumentId", signedDocumentId);
+            query.put("createdById", createdById);
+            query.put("status", status);
+            query.put("pageCount", pageCount);
+            query.put("reminderAfterDays", reminderAfterDays);
+            query.put("timestampedAt", timestampedAt);
+            query.put("expiresAt", expiresAt);
+            query.put("sentAt", sentAt);
+            query.put("completedAt", completedAt);
+            query.put("createdAt", createdAt);
+            query.put("updatedAt", updatedAt);
+            query.put("title", title);
+            query.put("message", message);
+            query.put("customerId", customerId);
+            query.put("sourceDocumentId", sourceDocumentId);
+            query.put("sourceKey", sourceKey);
+            query.put("sourceSha256", sourceSha256);
+            query.put("signedSha256", signedSha256);
+            query.put("stampedSha256", stampedSha256);
+            query.put("sealFingerprint", sealFingerprint);
+            query.put("timestampAuthority", timestampAuthority);
+            query.put("hasSigners", hasSigners);
+            query.put("hasNoSigners", hasNoSigners);
+            query.put("hasFields", hasFields);
+            query.put("hasNoFields", hasNoFields);
+            query.put("hasEventLogs", hasEventLogs);
+            query.put("hasNoEventLogs", hasNoEventLogs);
+            query.put("hasAuditLogs", hasAuditLogs);
+            query.put("hasNoAuditLogs", hasNoAuditLogs);
+            query.put("signerId", signerId);
+            query.put("fieldId", fieldId);
+            query.put("eventLogId", eventLogId);
+            query.put("auditLogId", auditLogId);
+            query.put("hasSignedDocument", hasSignedDocument);
+            query.put("hasNoSignedDocument", hasNoSignedDocument);
+            query.put("search", search);
+            return query;
+        }
     }
 
     /**
@@ -28,7 +359,16 @@ public final class SignatureRequestsResource {
      *
      * Lists signature requests with pagination, filtering (e.g. `customerId`, `status`), search on the title or customer name and sorting.
      */
-    public eu.tillor.sdk.Page<eu.tillor.sdk.generated.models.SignatureRequestWithRelations> page(Consumer<eu.tillor.sdk.generated.orgs.item.signaturerequests.SignatureRequestsRequestBuilder.GetQueryParameters> options) {
+    public eu.tillor.sdk.Page<eu.tillor.sdk.generated.models.SignatureRequestWithRelations> page(Consumer<ListQuery> options, RequestOptions request) {
+        return ctx.page(Ops.O426, new String[] {}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.signaturerequests.SignatureRequestsRequestBuilder(p, a), (b, c) -> b.get(rc -> c.accept(rc)), r -> r.getItems(), r -> r.getMeta(), ClientContext.query(new ListQuery(), options), request);
+    }
+
+    /**
+     * List Signature Requests
+     *
+     * Lists signature requests with pagination, filtering (e.g. `customerId`, `status`), search on the title or customer name and sorting.
+     */
+    public eu.tillor.sdk.Page<eu.tillor.sdk.generated.models.SignatureRequestWithRelations> page(Consumer<ListQuery> options) {
         return page(options, null);
     }
 
@@ -46,8 +386,8 @@ public final class SignatureRequestsResource {
      *
      * Lists signature requests with pagination, filtering (e.g. `customerId`, `status`), search on the title or customer name and sorting.
      */
-    public eu.tillor.sdk.PageIterable<eu.tillor.sdk.generated.models.SignatureRequestWithRelations> iterate(Consumer<eu.tillor.sdk.generated.orgs.item.signaturerequests.SignatureRequestsRequestBuilder.GetQueryParameters> options, RequestOptions request) {
-        return ctx.iterate(Ops.O426, new String[] {}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.signaturerequests.SignatureRequestsRequestBuilder(p, a), (b, c, page) -> b.get(rc -> { c.accept(rc); if (options != null) options.accept(rc.queryParameters); if (page != null) rc.queryParameters.page = page; }), r -> r.getItems(), r -> r.getMeta(), request);
+    public eu.tillor.sdk.PageIterable<eu.tillor.sdk.generated.models.SignatureRequestWithRelations> iterate(Consumer<ListQuery> options, RequestOptions request) {
+        return ctx.iterate(Ops.O426, new String[] {}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.signaturerequests.SignatureRequestsRequestBuilder(p, a), (b, c) -> b.get(rc -> c.accept(rc)), r -> r.getItems(), r -> r.getMeta(), ClientContext.query(new ListQuery(), options), request);
     }
 
     /**
@@ -55,7 +395,7 @@ public final class SignatureRequestsResource {
      *
      * Lists signature requests with pagination, filtering (e.g. `customerId`, `status`), search on the title or customer name and sorting.
      */
-    public eu.tillor.sdk.PageIterable<eu.tillor.sdk.generated.models.SignatureRequestWithRelations> iterate(Consumer<eu.tillor.sdk.generated.orgs.item.signaturerequests.SignatureRequestsRequestBuilder.GetQueryParameters> options) {
+    public eu.tillor.sdk.PageIterable<eu.tillor.sdk.generated.models.SignatureRequestWithRelations> iterate(Consumer<ListQuery> options) {
         return iterate(options, null);
     }
 
@@ -74,7 +414,7 @@ public final class SignatureRequestsResource {
      * Starts a draft signature request for a customer from an uploaded PDF (stored on the customer) or from one of the customer's PDF documents.
      */
     public eu.tillor.sdk.generated.models.SignatureRequest create(java.util.Map<String, ?> body, RequestOptions request) {
-        return ctx.send(Ops.O427, new String[] {}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.signaturerequests.SignatureRequestsRequestBuilder(p, a), (b, c, page) -> b.post(ClientContext.multipart(body), rc -> c.accept(rc)), request);
+        return ctx.send(Ops.O427, new String[] {}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.signaturerequests.SignatureRequestsRequestBuilder(p, a), (b, c) -> b.post(ClientContext.multipart(body), rc -> c.accept(rc)), null, request);
     }
 
     /**
@@ -86,13 +426,42 @@ public final class SignatureRequestsResource {
         return create(body, null);
     }
 
-    /**
-     * Get Signature Request
-     *
-     * Returns one signature request, optionally with its customer, documents, signers or fields.
-     */
-    public eu.tillor.sdk.generated.models.SignatureRequestWithRelations get(String requestId, Consumer<eu.tillor.sdk.generated.orgs.item.signaturerequests.item.WithRequestItemRequestBuilder.GetQueryParameters> options, RequestOptions request) {
-        return ctx.send(Ops.O428, new String[] {requestId}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.signaturerequests.item.WithRequestItemRequestBuilder(p, a), (b, c, page) -> b.get(rc -> { c.accept(rc); if (options != null) options.accept(rc.queryParameters); }), request);
+    /** Query parameters of {@code signatureRequests.get}. Unset fields are not sent. */
+    public static final class GetQuery implements eu.tillor.sdk.internal.TillorQuery {
+        /**
+         * Accepts: ("customer" | "sourceDocument" | "signedDocument" | "signers" | "fields" | "eventLogs" | "auditLogs")[].
+         * The values are in {@link Include}.
+         */
+        public java.util.List<Include> include;
+
+        /** Values the API accepts for {@code include}. */
+        public enum Include implements com.microsoft.kiota.serialization.ValuedEnum {
+            Customer("customer"),
+            SourceDocument("sourceDocument"),
+            SignedDocument("signedDocument"),
+            Signers("signers"),
+            Fields("fields"),
+            EventLogs("eventLogs"),
+            AuditLogs("auditLogs");
+
+            private final String value;
+
+            Include(String value) {
+                this.value = value;
+            }
+
+            @Override
+            public String getValue() {
+                return value;
+            }
+        }
+
+        @Override
+        public java.util.LinkedHashMap<String, Object> toQueryMap() {
+            java.util.LinkedHashMap<String, Object> query = new java.util.LinkedHashMap<>();
+            query.put("include", include);
+            return query;
+        }
     }
 
     /**
@@ -100,7 +469,16 @@ public final class SignatureRequestsResource {
      *
      * Returns one signature request, optionally with its customer, documents, signers or fields.
      */
-    public eu.tillor.sdk.generated.models.SignatureRequestWithRelations get(String requestId, Consumer<eu.tillor.sdk.generated.orgs.item.signaturerequests.item.WithRequestItemRequestBuilder.GetQueryParameters> options) {
+    public eu.tillor.sdk.generated.models.SignatureRequestWithRelations get(String requestId, Consumer<GetQuery> options, RequestOptions request) {
+        return ctx.send(Ops.O428, new String[] {requestId}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.signaturerequests.item.WithRequestItemRequestBuilder(p, a), (b, c) -> b.get(rc -> c.accept(rc)), ClientContext.query(new GetQuery(), options), request);
+    }
+
+    /**
+     * Get Signature Request
+     *
+     * Returns one signature request, optionally with its customer, documents, signers or fields.
+     */
+    public eu.tillor.sdk.generated.models.SignatureRequestWithRelations get(String requestId, Consumer<GetQuery> options) {
         return get(requestId, options, null);
     }
 
@@ -119,7 +497,7 @@ public final class SignatureRequestsResource {
      * Deletes a draft that was never sent. The uploaded PDF stays on the customer. Sent requests are evidence: cancel them instead.
      */
     public java.io.InputStream deleteDraft(String requestId, RequestOptions request) {
-        return ctx.send(Ops.O429, new String[] {requestId}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.signaturerequests.item.WithRequestItemRequestBuilder(p, a), (b, c, page) -> b.delete(rc -> c.accept(rc)), request);
+        return ctx.send(Ops.O429, new String[] {requestId}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.signaturerequests.item.WithRequestItemRequestBuilder(p, a), (b, c) -> b.delete(rc -> c.accept(rc)), null, request);
     }
 
     /**
@@ -137,7 +515,7 @@ public final class SignatureRequestsResource {
      * Replaces the title, message, expiry, signers (in signing order) and signature fields of a draft. Sent requests cannot be edited.
      */
     public eu.tillor.sdk.generated.models.SignatureRequestWithCustomerAndFieldsAndSigners updateDraft(String requestId, eu.tillor.sdk.generated.orgs.item.signaturerequests.item.WithRequestPatchRequestBody body, RequestOptions request) {
-        return ctx.send(Ops.O430, new String[] {requestId}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.signaturerequests.item.WithRequestItemRequestBuilder(p, a), (b, c, page) -> b.patch(body, rc -> c.accept(rc)), request);
+        return ctx.send(Ops.O430, new String[] {requestId}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.signaturerequests.item.WithRequestItemRequestBuilder(p, a), (b, c) -> b.patch(body, rc -> c.accept(rc)), null, request);
     }
 
     /**
@@ -155,7 +533,7 @@ public final class SignatureRequestsResource {
      * Sends a draft: the first signer gets their signing link, the next ones follow in order as each signs.
      */
     public eu.tillor.sdk.generated.models.SignatureRequest send(String requestId, RequestOptions request) {
-        return ctx.send(Ops.O431, new String[] {requestId}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.signaturerequests.item.send.SendRequestBuilder(p, a), (b, c, page) -> b.post(rc -> c.accept(rc)), request);
+        return ctx.send(Ops.O431, new String[] {requestId}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.signaturerequests.item.send.SendRequestBuilder(p, a), (b, c) -> b.post(rc -> c.accept(rc)), null, request);
     }
 
     /**
@@ -173,7 +551,7 @@ public final class SignatureRequestsResource {
      * Takes a sent request back to the editor while nobody signed, or when the only signature is the current user's own. Every signer starts over and links already sent stop working.
      */
     public eu.tillor.sdk.generated.models.SignatureRequest revertToDraft(String requestId, RequestOptions request) {
-        return ctx.send(Ops.O432, new String[] {requestId}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.signaturerequests.item.reverttodraft.RevertToDraftRequestBuilder(p, a), (b, c, page) -> b.post(rc -> c.accept(rc)), request);
+        return ctx.send(Ops.O432, new String[] {requestId}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.signaturerequests.item.reverttodraft.RevertToDraftRequestBuilder(p, a), (b, c) -> b.post(rc -> c.accept(rc)), null, request);
     }
 
     /**
@@ -191,7 +569,7 @@ public final class SignatureRequestsResource {
      * Withdraws a request that has not completed; its signing links stop working.
      */
     public eu.tillor.sdk.generated.models.SignatureRequest cancel(String requestId, RequestOptions request) {
-        return ctx.send(Ops.O433, new String[] {requestId}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.signaturerequests.item.cancel.CancelRequestBuilder(p, a), (b, c, page) -> b.post(rc -> c.accept(rc)), request);
+        return ctx.send(Ops.O433, new String[] {requestId}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.signaturerequests.item.cancel.CancelRequestBuilder(p, a), (b, c) -> b.post(rc -> c.accept(rc)), null, request);
     }
 
     /**
@@ -209,7 +587,7 @@ public final class SignatureRequestsResource {
      * Sends the signer whose turn it is a new signing link; the previous link stops working.
      */
     public java.io.InputStream remindSigner(String signerId, RequestOptions request) {
-        return ctx.send(Ops.O434, new String[] {signerId}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.signaturerequests.signers.item.remind.RemindRequestBuilder(p, a), (b, c, page) -> b.post(rc -> c.accept(rc)), request);
+        return ctx.send(Ops.O434, new String[] {signerId}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.signaturerequests.signers.item.remind.RemindRequestBuilder(p, a), (b, c) -> b.post(rc -> c.accept(rc)), null, request);
     }
 
     /**
@@ -227,7 +605,7 @@ public final class SignatureRequestsResource {
      * Opens the signing page of the signer whose turn it is on the on-site tablets of the organization. With `skipVerification` the staff member vouches for the signer's identity and no code is asked.
      */
     public java.io.InputStream sendSignerToTablet(String signerId, eu.tillor.sdk.generated.orgs.item.signaturerequests.signers.item.sendtotablet.SendToTabletPostRequestBody body, RequestOptions request) {
-        return ctx.send(Ops.O435, new String[] {signerId}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.signaturerequests.signers.item.sendtotablet.SendToTabletRequestBuilder(p, a), (b, c, page) -> b.post(body, rc -> c.accept(rc)), request);
+        return ctx.send(Ops.O435, new String[] {signerId}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.signaturerequests.signers.item.sendtotablet.SendToTabletRequestBuilder(p, a), (b, c) -> b.post(body, rc -> c.accept(rc)), null, request);
     }
 
     /**
@@ -245,7 +623,7 @@ public final class SignatureRequestsResource {
      * What the on-site tablet opens for a signer: their signing page, marked as on-site for the device user, plus the name to show. The signer still confirms with a verification code.
      */
     public eu.tillor.sdk.generated.orgs.item.signaturerequests.signers.item.tabletsession.TabletSessionPostResponse startTabletSigningSession(String signerId, RequestOptions request) {
-        return ctx.send(Ops.O436, new String[] {signerId}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.signaturerequests.signers.item.tabletsession.TabletSessionRequestBuilder(p, a), (b, c, page) -> b.post(rc -> c.accept(rc)), request);
+        return ctx.send(Ops.O436, new String[] {signerId}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.signaturerequests.signers.item.tabletsession.TabletSessionRequestBuilder(p, a), (b, c) -> b.post(rc -> c.accept(rc)), null, request);
     }
 
     /**

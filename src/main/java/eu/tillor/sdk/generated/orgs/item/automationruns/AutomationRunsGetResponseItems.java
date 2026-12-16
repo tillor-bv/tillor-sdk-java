@@ -22,11 +22,11 @@ public class AutomationRunsGetResponseItems implements AdditionalDataHolder, Par
     /**
      * The context property
      */
-    private UntypedNode context;
+    private Object context;
     /**
      * The definition property
      */
-    private UntypedNode definition;
+    private Object definition;
     /**
      * The error property
      */
@@ -82,7 +82,7 @@ public class AutomationRunsGetResponseItems implements AdditionalDataHolder, Par
     /**
      * The steps property
      */
-    private UntypedNode steps;
+    private Object steps;
     /**
      * The subjectId property
      */
@@ -137,7 +137,7 @@ public class AutomationRunsGetResponseItems implements AdditionalDataHolder, Par
      */
     @jakarta.annotation.Nonnull
     public Map<String, Object> getAdditionalData() {
-        return this.additionalData;
+        return eu.tillor.sdk.internal.Json.nativeValues(this.additionalData);
     }
     /**
      * Gets the automationId property value. The automationId property
@@ -149,18 +149,18 @@ public class AutomationRunsGetResponseItems implements AdditionalDataHolder, Par
     }
     /**
      * Gets the context property value. The context property
-     * @return a {@link UntypedNode}
+     * @return a {@link Object}: a Map, List, String, Number, Boolean or null
      */
     @jakarta.annotation.Nullable
-    public UntypedNode getContext() {
+    public Object getContext() {
         return this.context;
     }
     /**
      * Gets the definition property value. The definition property
-     * @return a {@link UntypedNode}
+     * @return a {@link Object}: a Map, List, String, Number, Boolean or null
      */
     @jakarta.annotation.Nullable
-    public UntypedNode getDefinition() {
+    public Object getDefinition() {
         return this.definition;
     }
     /**
@@ -187,8 +187,8 @@ public class AutomationRunsGetResponseItems implements AdditionalDataHolder, Par
     public Map<String, java.util.function.Consumer<ParseNode>> getFieldDeserializers() {
         final HashMap<String, java.util.function.Consumer<ParseNode>> deserializerMap = new HashMap<String, java.util.function.Consumer<ParseNode>>(25);
         deserializerMap.put("automationId", (n) -> { this.setAutomationId(n.getStringValue()); });
-        deserializerMap.put("context", (n) -> { this.setContext(n.getObjectValue(UntypedNode::createFromDiscriminatorValue)); });
-        deserializerMap.put("definition", (n) -> { this.setDefinition(n.getObjectValue(UntypedNode::createFromDiscriminatorValue)); });
+        deserializerMap.put("context", (n) -> { this.setContext(eu.tillor.sdk.internal.Json.toNative(n.getObjectValue(UntypedNode::createFromDiscriminatorValue))); });
+        deserializerMap.put("definition", (n) -> { this.setDefinition(eu.tillor.sdk.internal.Json.toNative(n.getObjectValue(UntypedNode::createFromDiscriminatorValue))); });
         deserializerMap.put("error", (n) -> { this.setError(n.getStringValue()); });
         deserializerMap.put("eventKey", (n) -> { this.setEventKey(n.getStringValue()); });
         deserializerMap.put("finishedAt", (n) -> { this.setFinishedAt(n.getOffsetDateTimeValue()); });
@@ -202,7 +202,7 @@ public class AutomationRunsGetResponseItems implements AdditionalDataHolder, Par
         deserializerMap.put("resumeAt", (n) -> { this.setResumeAt(n.getOffsetDateTimeValue()); });
         deserializerMap.put("startedAt", (n) -> { this.setStartedAt(n.getOffsetDateTimeValue()); });
         deserializerMap.put("status", (n) -> { this.setStatus(n.getEnumValue(AutomationRunsGetResponseItemsStatus::forValue)); });
-        deserializerMap.put("steps", (n) -> { this.setSteps(n.getObjectValue(UntypedNode::createFromDiscriminatorValue)); });
+        deserializerMap.put("steps", (n) -> { this.setSteps(eu.tillor.sdk.internal.Json.toNative(n.getObjectValue(UntypedNode::createFromDiscriminatorValue))); });
         deserializerMap.put("subjectId", (n) -> { this.setSubjectId(n.getStringValue()); });
         deserializerMap.put("traceId", (n) -> { this.setTraceId(n.getStringValue()); });
         deserializerMap.put("triggerRunUrl", (n) -> { this.setTriggerRunUrl(n.getStringValue()); });
@@ -303,10 +303,10 @@ public class AutomationRunsGetResponseItems implements AdditionalDataHolder, Par
     }
     /**
      * Gets the steps property value. The steps property
-     * @return a {@link UntypedNode}
+     * @return a {@link Object}: a Map, List, String, Number, Boolean or null
      */
     @jakarta.annotation.Nullable
-    public UntypedNode getSteps() {
+    public Object getSteps() {
         return this.steps;
     }
     /**
@@ -380,8 +380,8 @@ public class AutomationRunsGetResponseItems implements AdditionalDataHolder, Par
     public void serialize(@jakarta.annotation.Nonnull final SerializationWriter writer) {
         Objects.requireNonNull(writer);
         writer.writeStringValue("automationId", this.getAutomationId());
-        writer.writeObjectValue("context", this.getContext());
-        writer.writeObjectValue("definition", this.getDefinition());
+        writer.writeObjectValue("context", eu.tillor.sdk.internal.Json.toNode(this.getContext()));
+        writer.writeObjectValue("definition", eu.tillor.sdk.internal.Json.toNode(this.getDefinition()));
         writer.writeStringValue("error", this.getError());
         writer.writeStringValue("eventKey", this.getEventKey());
         writer.writeOffsetDateTimeValue("finishedAt", this.getFinishedAt());
@@ -395,7 +395,7 @@ public class AutomationRunsGetResponseItems implements AdditionalDataHolder, Par
         writer.writeOffsetDateTimeValue("resumeAt", this.getResumeAt());
         writer.writeOffsetDateTimeValue("startedAt", this.getStartedAt());
         writer.writeEnumValue("status", this.getStatus());
-        writer.writeObjectValue("steps", this.getSteps());
+        writer.writeObjectValue("steps", eu.tillor.sdk.internal.Json.toNode(this.getSteps()));
         writer.writeStringValue("subjectId", this.getSubjectId());
         writer.writeStringValue("traceId", this.getTraceId());
         writer.writeStringValue("triggerRunsBaseUrl", this.getTriggerRunsBaseUrl());
@@ -404,7 +404,7 @@ public class AutomationRunsGetResponseItems implements AdditionalDataHolder, Par
         writer.writeCollectionOfPrimitiveValues("waitEventKeys", this.getWaitEventKeys());
         writer.writeStringValue("waitSubjectId", this.getWaitSubjectId());
         writer.writeStringValue("wakeUpRunId", this.getWakeUpRunId());
-        writer.writeAdditionalData(this.getAdditionalData());
+        writer.writeAdditionalData(eu.tillor.sdk.internal.Json.nodeValues(this.getAdditionalData()));
     }
     /**
      * Sets the AdditionalData property value. Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.
@@ -424,14 +424,14 @@ public class AutomationRunsGetResponseItems implements AdditionalDataHolder, Par
      * Sets the context property value. The context property
      * @param value Value to set for the context property.
      */
-    public void setContext(@jakarta.annotation.Nullable final UntypedNode value) {
+    public void setContext(@jakarta.annotation.Nullable final Object value) {
         this.context = value;
     }
     /**
      * Sets the definition property value. The definition property
      * @param value Value to set for the definition property.
      */
-    public void setDefinition(@jakarta.annotation.Nullable final UntypedNode value) {
+    public void setDefinition(@jakarta.annotation.Nullable final Object value) {
         this.definition = value;
     }
     /**
@@ -529,7 +529,7 @@ public class AutomationRunsGetResponseItems implements AdditionalDataHolder, Par
      * Sets the steps property value. The steps property
      * @param value Value to set for the steps property.
      */
-    public void setSteps(@jakarta.annotation.Nullable final UntypedNode value) {
+    public void setSteps(@jakarta.annotation.Nullable final Object value) {
         this.steps = value;
     }
     /**

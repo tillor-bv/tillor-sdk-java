@@ -20,7 +20,7 @@ public final class LandingResource {
      * Submits a contact form from the landing page with captcha verification
      */
     public eu.tillor.sdk.generated.landing.contact.ContactPostResponse submitContactForm(eu.tillor.sdk.generated.landing.contact.ContactPostRequestBody body, RequestOptions request) {
-        return ctx.send(Ops.O30, new String[] {}, (a, p) -> new eu.tillor.sdk.generated.landing.contact.ContactRequestBuilder(p, a), (b, c, page) -> b.post(body, rc -> c.accept(rc)), request);
+        return ctx.send(Ops.O30, new String[] {}, (a, p) -> new eu.tillor.sdk.generated.landing.contact.ContactRequestBuilder(p, a), (b, c) -> b.post(body, rc -> c.accept(rc)), null, request);
     }
 
     /**

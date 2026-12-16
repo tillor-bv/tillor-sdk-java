@@ -21,7 +21,7 @@ public class EventLogWithRelationsTillieKnowledgeSource implements AdditionalDat
     /**
      * The crawlState property
      */
-    private UntypedNode crawlState;
+    private Object crawlState;
     /**
      * The createdAt property
      */
@@ -156,14 +156,14 @@ public class EventLogWithRelationsTillieKnowledgeSource implements AdditionalDat
      */
     @jakarta.annotation.Nonnull
     public Map<String, Object> getAdditionalData() {
-        return this.additionalData;
+        return eu.tillor.sdk.internal.Json.nativeValues(this.additionalData);
     }
     /**
      * Gets the crawlState property value. The crawlState property
-     * @return a {@link UntypedNode}
+     * @return a {@link Object}: a Map, List, String, Number, Boolean or null
      */
     @jakarta.annotation.Nullable
-    public UntypedNode getCrawlState() {
+    public Object getCrawlState() {
         return this.crawlState;
     }
     /**
@@ -205,7 +205,7 @@ public class EventLogWithRelationsTillieKnowledgeSource implements AdditionalDat
     @jakarta.annotation.Nonnull
     public Map<String, java.util.function.Consumer<ParseNode>> getFieldDeserializers() {
         final HashMap<String, java.util.function.Consumer<ParseNode>> deserializerMap = new HashMap<String, java.util.function.Consumer<ParseNode>>(29);
-        deserializerMap.put("crawlState", (n) -> { this.setCrawlState(n.getObjectValue(UntypedNode::createFromDiscriminatorValue)); });
+        deserializerMap.put("crawlState", (n) -> { this.setCrawlState(eu.tillor.sdk.internal.Json.toNative(n.getObjectValue(UntypedNode::createFromDiscriminatorValue))); });
         deserializerMap.put("createdAt", (n) -> { this.setCreatedAt(n.getOffsetDateTimeValue()); });
         deserializerMap.put("createdById", (n) -> { this.setCreatedById(n.getStringValue()); });
         deserializerMap.put("enabled", (n) -> { this.setEnabled(n.getBooleanValue()); });
@@ -434,7 +434,7 @@ public class EventLogWithRelationsTillieKnowledgeSource implements AdditionalDat
      */
     public void serialize(@jakarta.annotation.Nonnull final SerializationWriter writer) {
         Objects.requireNonNull(writer);
-        writer.writeObjectValue("crawlState", this.getCrawlState());
+        writer.writeObjectValue("crawlState", eu.tillor.sdk.internal.Json.toNode(this.getCrawlState()));
         writer.writeOffsetDateTimeValue("createdAt", this.getCreatedAt());
         writer.writeStringValue("createdById", this.getCreatedById());
         writer.writeBooleanValue("enabled", this.getEnabled());
@@ -463,7 +463,7 @@ public class EventLogWithRelationsTillieKnowledgeSource implements AdditionalDat
         writer.writeEnumValue("type", this.getType());
         writer.writeOffsetDateTimeValue("updatedAt", this.getUpdatedAt());
         writer.writeStringValue("url", this.getUrl());
-        writer.writeAdditionalData(this.getAdditionalData());
+        writer.writeAdditionalData(eu.tillor.sdk.internal.Json.nodeValues(this.getAdditionalData()));
     }
     /**
      * Sets the AdditionalData property value. Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.
@@ -476,7 +476,7 @@ public class EventLogWithRelationsTillieKnowledgeSource implements AdditionalDat
      * Sets the crawlState property value. The crawlState property
      * @param value Value to set for the crawlState property.
      */
-    public void setCrawlState(@jakarta.annotation.Nullable final UntypedNode value) {
+    public void setCrawlState(@jakarta.annotation.Nullable final Object value) {
         this.crawlState = value;
     }
     /**

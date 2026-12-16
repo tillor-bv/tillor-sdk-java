@@ -14,7 +14,7 @@ public class IngestExternalPostResponsePayment implements AdditionalDataHolder, 
     /**
      * The accountingSoftwareMetadata property
      */
-    private UntypedNode accountingSoftwareMetadata;
+    private Object accountingSoftwareMetadata;
     /**
      * The accountingSoftwareProvider property
      */
@@ -42,7 +42,7 @@ public class IngestExternalPostResponsePayment implements AdditionalDataHolder, 
     /**
      * The channelInfo property
      */
-    private UntypedNode channelInfo;
+    private Object channelInfo;
     /**
      * The createdAt property
      */
@@ -145,10 +145,10 @@ public class IngestExternalPostResponsePayment implements AdditionalDataHolder, 
     }
     /**
      * Gets the accountingSoftwareMetadata property value. The accountingSoftwareMetadata property
-     * @return a {@link UntypedNode}
+     * @return a {@link Object}: a Map, List, String, Number, Boolean or null
      */
     @jakarta.annotation.Nullable
-    public UntypedNode getAccountingSoftwareMetadata() {
+    public Object getAccountingSoftwareMetadata() {
         return this.accountingSoftwareMetadata;
     }
     /**
@@ -165,7 +165,7 @@ public class IngestExternalPostResponsePayment implements AdditionalDataHolder, 
      */
     @jakarta.annotation.Nonnull
     public Map<String, Object> getAdditionalData() {
-        return this.additionalData;
+        return eu.tillor.sdk.internal.Json.nativeValues(this.additionalData);
     }
     /**
      * Gets the amount property value. The amount property
@@ -201,10 +201,10 @@ public class IngestExternalPostResponsePayment implements AdditionalDataHolder, 
     }
     /**
      * Gets the channelInfo property value. The channelInfo property
-     * @return a {@link UntypedNode}
+     * @return a {@link Object}: a Map, List, String, Number, Boolean or null
      */
     @jakarta.annotation.Nullable
-    public UntypedNode getChannelInfo() {
+    public Object getChannelInfo() {
         return this.channelInfo;
     }
     /**
@@ -294,13 +294,13 @@ public class IngestExternalPostResponsePayment implements AdditionalDataHolder, 
     @jakarta.annotation.Nonnull
     public Map<String, java.util.function.Consumer<ParseNode>> getFieldDeserializers() {
         final HashMap<String, java.util.function.Consumer<ParseNode>> deserializerMap = new HashMap<String, java.util.function.Consumer<ParseNode>>(28);
-        deserializerMap.put("accountingSoftwareMetadata", (n) -> { this.setAccountingSoftwareMetadata(n.getObjectValue(UntypedNode::createFromDiscriminatorValue)); });
+        deserializerMap.put("accountingSoftwareMetadata", (n) -> { this.setAccountingSoftwareMetadata(eu.tillor.sdk.internal.Json.toNative(n.getObjectValue(UntypedNode::createFromDiscriminatorValue))); });
         deserializerMap.put("accountingSoftwareProvider", (n) -> { this.setAccountingSoftwareProvider(n.getEnumValue(IngestExternalPostResponsePaymentAccountingSoftwareProvider::forValue)); });
         deserializerMap.put("amount", (n) -> { this.setAmount(n.getDoubleValue()); });
         deserializerMap.put("amountRefunded", (n) -> { this.setAmountRefunded(n.getDoubleValue()); });
         deserializerMap.put("amountRemaining", (n) -> { this.setAmountRemaining(n.getDoubleValue()); });
         deserializerMap.put("channel", (n) -> { this.setChannel(n.getEnumValue(IngestExternalPostResponsePaymentChannel::forValue)); });
-        deserializerMap.put("channelInfo", (n) -> { this.setChannelInfo(n.getObjectValue(UntypedNode::createFromDiscriminatorValue)); });
+        deserializerMap.put("channelInfo", (n) -> { this.setChannelInfo(eu.tillor.sdk.internal.Json.toNative(n.getObjectValue(UntypedNode::createFromDiscriminatorValue))); });
         deserializerMap.put("createdAt", (n) -> { this.setCreatedAt(n.getOffsetDateTimeValue()); });
         deserializerMap.put("createdById", (n) -> { this.setCreatedById(n.getStringValue()); });
         deserializerMap.put("currency", (n) -> { this.setCurrency(n.getStringValue()); });
@@ -418,13 +418,13 @@ public class IngestExternalPostResponsePayment implements AdditionalDataHolder, 
      */
     public void serialize(@jakarta.annotation.Nonnull final SerializationWriter writer) {
         Objects.requireNonNull(writer);
-        writer.writeObjectValue("accountingSoftwareMetadata", this.getAccountingSoftwareMetadata());
+        writer.writeObjectValue("accountingSoftwareMetadata", eu.tillor.sdk.internal.Json.toNode(this.getAccountingSoftwareMetadata()));
         writer.writeEnumValue("accountingSoftwareProvider", this.getAccountingSoftwareProvider());
         writer.writeDoubleValue("amount", this.getAmount());
         writer.writeDoubleValue("amountRefunded", this.getAmountRefunded());
         writer.writeDoubleValue("amountRemaining", this.getAmountRemaining());
         writer.writeEnumValue("channel", this.getChannel());
-        writer.writeObjectValue("channelInfo", this.getChannelInfo());
+        writer.writeObjectValue("channelInfo", eu.tillor.sdk.internal.Json.toNode(this.getChannelInfo()));
         writer.writeOffsetDateTimeValue("createdAt", this.getCreatedAt());
         writer.writeStringValue("createdById", this.getCreatedById());
         writer.writeStringValue("currency", this.getCurrency());
@@ -446,13 +446,13 @@ public class IngestExternalPostResponsePayment implements AdditionalDataHolder, 
         writer.writeStringValue("reference", this.getReference());
         writer.writeEnumValue("status", this.getStatus());
         writer.writeOffsetDateTimeValue("updatedAt", this.getUpdatedAt());
-        writer.writeAdditionalData(this.getAdditionalData());
+        writer.writeAdditionalData(eu.tillor.sdk.internal.Json.nodeValues(this.getAdditionalData()));
     }
     /**
      * Sets the accountingSoftwareMetadata property value. The accountingSoftwareMetadata property
      * @param value Value to set for the accountingSoftwareMetadata property.
      */
-    public void setAccountingSoftwareMetadata(@jakarta.annotation.Nullable final UntypedNode value) {
+    public void setAccountingSoftwareMetadata(@jakarta.annotation.Nullable final Object value) {
         this.accountingSoftwareMetadata = value;
     }
     /**
@@ -501,7 +501,7 @@ public class IngestExternalPostResponsePayment implements AdditionalDataHolder, 
      * Sets the channelInfo property value. The channelInfo property
      * @param value Value to set for the channelInfo property.
      */
-    public void setChannelInfo(@jakarta.annotation.Nullable final UntypedNode value) {
+    public void setChannelInfo(@jakarta.annotation.Nullable final Object value) {
         this.channelInfo = value;
     }
     /**

@@ -53,7 +53,7 @@ public class CustomFieldListConfigForCustomFieldDefinitionConfig implements Addi
      */
     @jakarta.annotation.Nonnull
     public Map<String, Object> getAdditionalData() {
-        return this.additionalData;
+        return eu.tillor.sdk.internal.Json.nativeValues(this.additionalData);
     }
     /**
      * Gets the errorMessage property value. The errorMessage property
@@ -110,7 +110,7 @@ public class CustomFieldListConfigForCustomFieldDefinitionConfig implements Addi
         writer.writeCollectionOfObjectValues("fields", this.getFields());
         writer.writeDoubleValue("maxItems", this.getMaxItems());
         writer.writeDoubleValue("minItems", this.getMinItems());
-        writer.writeAdditionalData(this.getAdditionalData());
+        writer.writeAdditionalData(eu.tillor.sdk.internal.Json.nodeValues(this.getAdditionalData()));
     }
     /**
      * Sets the AdditionalData property value. Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.

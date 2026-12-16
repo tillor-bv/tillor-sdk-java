@@ -57,11 +57,11 @@ public class AccessLogEntryWithRelationsMatchedLprEntry implements AdditionalDat
     /**
      * The metadata property
      */
-    private UntypedNode metadata;
+    private Object metadata;
     /**
      * The secondReading property
      */
-    private UntypedNode secondReading;
+    private Object secondReading;
     /**
      * The secondReadingAt property
      */
@@ -140,7 +140,7 @@ public class AccessLogEntryWithRelationsMatchedLprEntry implements AdditionalDat
      */
     @jakarta.annotation.Nonnull
     public Map<String, Object> getAdditionalData() {
-        return this.additionalData;
+        return eu.tillor.sdk.internal.Json.nativeValues(this.additionalData);
     }
     /**
      * Gets the createdAt property value. The createdAt property
@@ -182,8 +182,8 @@ public class AccessLogEntryWithRelationsMatchedLprEntry implements AdditionalDat
         deserializerMap.put("externalUuid", (n) -> { this.setExternalUuid(n.getStringValue()); });
         deserializerMap.put("id", (n) -> { this.setId(n.getStringValue()); });
         deserializerMap.put("matchedLprEntryId", (n) -> { this.setMatchedLprEntryId(n.getStringValue()); });
-        deserializerMap.put("metadata", (n) -> { this.setMetadata(n.getObjectValue(UntypedNode::createFromDiscriminatorValue)); });
-        deserializerMap.put("secondReading", (n) -> { this.setSecondReading(n.getObjectValue(UntypedNode::createFromDiscriminatorValue)); });
+        deserializerMap.put("metadata", (n) -> { this.setMetadata(eu.tillor.sdk.internal.Json.toNative(n.getObjectValue(UntypedNode::createFromDiscriminatorValue))); });
+        deserializerMap.put("secondReading", (n) -> { this.setSecondReading(eu.tillor.sdk.internal.Json.toNative(n.getObjectValue(UntypedNode::createFromDiscriminatorValue))); });
         deserializerMap.put("secondReadingAt", (n) -> { this.setSecondReadingAt(n.getOffsetDateTimeValue()); });
         deserializerMap.put("secondReadingOutcome", (n) -> { this.setSecondReadingOutcome(n.getEnumValue(AccessLogEntryWithRelationsMatchedLprEntrySecondReadingOutcome::forValue)); });
         deserializerMap.put("secondReadingPlate", (n) -> { this.setSecondReadingPlate(n.getStringValue()); });
@@ -210,18 +210,18 @@ public class AccessLogEntryWithRelationsMatchedLprEntry implements AdditionalDat
     }
     /**
      * Gets the metadata property value. The metadata property
-     * @return a {@link UntypedNode}
+     * @return a {@link Object}: a Map, List, String, Number, Boolean or null
      */
     @jakarta.annotation.Nullable
-    public UntypedNode getMetadata() {
+    public Object getMetadata() {
         return this.metadata;
     }
     /**
      * Gets the secondReading property value. The secondReading property
-     * @return a {@link UntypedNode}
+     * @return a {@link Object}: a Map, List, String, Number, Boolean or null
      */
     @jakarta.annotation.Nullable
-    public UntypedNode getSecondReading() {
+    public Object getSecondReading() {
         return this.secondReading;
     }
     /**
@@ -287,15 +287,15 @@ public class AccessLogEntryWithRelationsMatchedLprEntry implements AdditionalDat
         writer.writeStringValue("externalUuid", this.getExternalUuid());
         writer.writeStringValue("id", this.getId());
         writer.writeStringValue("matchedLprEntryId", this.getMatchedLprEntryId());
-        writer.writeObjectValue("metadata", this.getMetadata());
-        writer.writeObjectValue("secondReading", this.getSecondReading());
+        writer.writeObjectValue("metadata", eu.tillor.sdk.internal.Json.toNode(this.getMetadata()));
+        writer.writeObjectValue("secondReading", eu.tillor.sdk.internal.Json.toNode(this.getSecondReading()));
         writer.writeOffsetDateTimeValue("secondReadingAt", this.getSecondReadingAt());
         writer.writeEnumValue("secondReadingOutcome", this.getSecondReadingOutcome());
         writer.writeStringValue("secondReadingPlate", this.getSecondReadingPlate());
         writer.writeEnumValue("status", this.getStatus());
         writer.writeOffsetDateTimeValue("updatedAt", this.getUpdatedAt());
         writer.writeStringValue("value", this.getValue());
-        writer.writeAdditionalData(this.getAdditionalData());
+        writer.writeAdditionalData(eu.tillor.sdk.internal.Json.nodeValues(this.getAdditionalData()));
     }
     /**
      * Sets the accessMethodId property value. The accessMethodId property
@@ -371,14 +371,14 @@ public class AccessLogEntryWithRelationsMatchedLprEntry implements AdditionalDat
      * Sets the metadata property value. The metadata property
      * @param value Value to set for the metadata property.
      */
-    public void setMetadata(@jakarta.annotation.Nullable final UntypedNode value) {
+    public void setMetadata(@jakarta.annotation.Nullable final Object value) {
         this.metadata = value;
     }
     /**
      * Sets the secondReading property value. The secondReading property
      * @param value Value to set for the secondReading property.
      */
-    public void setSecondReading(@jakarta.annotation.Nullable final UntypedNode value) {
+    public void setSecondReading(@jakarta.annotation.Nullable final Object value) {
         this.secondReading = value;
     }
     /**

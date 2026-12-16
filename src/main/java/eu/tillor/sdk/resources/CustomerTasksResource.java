@@ -14,13 +14,788 @@ public final class CustomerTasksResource {
         this.ctx = ctx;
     }
 
-    /**
-     * List Customer Tasks
-     *
-     * Lists tasks for a customer with pagination, filtering, and sorting.
-     */
-    public eu.tillor.sdk.Page<eu.tillor.sdk.generated.models.TaskWithRelationsForGetTaskById> page(String customerId, Consumer<eu.tillor.sdk.generated.orgs.item.customers.item.tasks.TasksRequestBuilder.GetQueryParameters> options, RequestOptions request) {
-        return ctx.page(Ops.O94, new String[] {customerId}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.customers.item.tasks.TasksRequestBuilder(p, a), (b, c, page) -> b.get(rc -> { c.accept(rc); if (options != null) options.accept(rc.queryParameters); if (page != null) rc.queryParameters.page = page; }), r -> r.getItems(), r -> r.getMeta(), request);
+    /** Query parameters of {@code customerTasks.list}. Unset fields are not sent. */
+    public static final class ListQuery implements eu.tillor.sdk.internal.TillorQuery {
+        /**
+         * Accepts: integer.
+         */
+        public Integer page;
+        /**
+         * Accepts: integer.
+         */
+        public Integer limit;
+        /**
+         * Accepts: "id" | "name" | "description" | "status" | "priority" | "sortOrder" | "createdAt" | "updatedAt" | "completedAt" | "dueDate" | "remindAt" | "reminderSentAt" | "remindByEmail" | "remindByPush" | "remindRrule" | "deadlineNotifiedAt" | "commentId" | "parentId" | "metadata" | "customFields" | "chosenActionId" | "actionChosenAt" | "actionChosenById" | "actionNote" | "completionLocked" | "createdById".
+         * The values are in {@link SortBy}.
+         */
+        public SortBy sortBy;
+        /**
+         * Accepts: "asc" | "desc".
+         * The values are in {@link SortDir}.
+         */
+        public SortDir sortDir;
+        /**
+         * Accepts: ("actions" | "chosenAction" | "actionChosenBy" | "createdBy" | "customers" | "comment" | "inboxThreads" | "terrains" | "invoices" | "reservations" | "meters" | "voipCalls" | "bankAccountTransactions" | "products" | "parent" | "subtasks" | "blockedBy" | "blocking" | "assignees" | "assigneeGroups" | "assigneeOrders" | "viewMemberships" | "labels" | "comments" | "threadComments" | "attachments" | "timeEntries" | "timeTrackers" | "eventLogs" | "auditLogs" | "printQueueJobs")[].
+         * The values are in {@link Include}.
+         */
+        public java.util.List<Include> include;
+        /**
+         * Accepts: string | string[] | null.
+         * Build it with {@link eu.tillor.sdk.Filter}.
+         */
+        public eu.tillor.sdk.Filter commentId;
+        /**
+         * Accepts: string | string[] | null.
+         * Build it with {@link eu.tillor.sdk.Filter}.
+         */
+        public eu.tillor.sdk.Filter parentId;
+        /**
+         * Accepts: string | string[] | null.
+         * Build it with {@link eu.tillor.sdk.Filter}.
+         */
+        public eu.tillor.sdk.Filter chosenActionId;
+        /**
+         * Accepts: string | string[] | null.
+         * Build it with {@link eu.tillor.sdk.Filter}.
+         */
+        public eu.tillor.sdk.Filter actionChosenById;
+        /**
+         * Accepts: string | string[] | null.
+         * Build it with {@link eu.tillor.sdk.Filter}.
+         */
+        public eu.tillor.sdk.Filter createdById;
+        /**
+         * Accepts: "PENDING" | "IN_PROGRESS" | "WAITING" | "COMPLETED" | ("PENDING" | "IN_PROGRESS" | "WAITING" | "COMPLETED")[] | {in, notIn}.
+         * Build it with {@link eu.tillor.sdk.Filter}; the values are in {@link Status}.
+         */
+        public eu.tillor.sdk.Filter status;
+        /**
+         * Accepts: "LOW" | "MEDIUM" | "HIGH" | "URGENT" | ("LOW" | "MEDIUM" | "HIGH" | "URGENT")[] | {in, notIn}.
+         * Build it with {@link eu.tillor.sdk.Filter}; the values are in {@link Priority}.
+         */
+        public eu.tillor.sdk.Filter priority;
+        /**
+         * Accepts: boolean.
+         */
+        public Boolean remindByEmail;
+        /**
+         * Accepts: boolean.
+         */
+        public Boolean remindByPush;
+        /**
+         * Accepts: boolean.
+         */
+        public Boolean completionLocked;
+        /**
+         * Accepts: number | {or} | {min, max, eq}.
+         * Build it with {@link eu.tillor.sdk.Filter}.
+         */
+        public eu.tillor.sdk.Filter sortOrder;
+        /**
+         * Accepts: {from, to} | null.
+         * Build it with {@link eu.tillor.sdk.Filter}.
+         */
+        public eu.tillor.sdk.Filter createdAt;
+        /**
+         * Accepts: {from, to} | null.
+         * Build it with {@link eu.tillor.sdk.Filter}.
+         */
+        public eu.tillor.sdk.Filter updatedAt;
+        /**
+         * Accepts: {from, to} | null.
+         * Build it with {@link eu.tillor.sdk.Filter}.
+         */
+        public eu.tillor.sdk.Filter completedAt;
+        /**
+         * Accepts: {from, to} | null.
+         * Build it with {@link eu.tillor.sdk.Filter}.
+         */
+        public eu.tillor.sdk.Filter dueDate;
+        /**
+         * Accepts: {from, to} | null.
+         * Build it with {@link eu.tillor.sdk.Filter}.
+         */
+        public eu.tillor.sdk.Filter remindAt;
+        /**
+         * Accepts: {from, to} | null.
+         * Build it with {@link eu.tillor.sdk.Filter}.
+         */
+        public eu.tillor.sdk.Filter reminderSentAt;
+        /**
+         * Accepts: {from, to} | null.
+         * Build it with {@link eu.tillor.sdk.Filter}.
+         */
+        public eu.tillor.sdk.Filter deadlineNotifiedAt;
+        /**
+         * Accepts: {from, to} | null.
+         * Build it with {@link eu.tillor.sdk.Filter}.
+         */
+        public eu.tillor.sdk.Filter actionChosenAt;
+        /**
+         * Accepts: string | string[] | {in, contains, startsWith, endsWith, mode}.
+         * Build it with {@link eu.tillor.sdk.Filter}.
+         */
+        public eu.tillor.sdk.Filter name;
+        /**
+         * Accepts: string | string[] | {in, contains, startsWith, endsWith, mode}.
+         * Build it with {@link eu.tillor.sdk.Filter}.
+         */
+        public eu.tillor.sdk.Filter description;
+        /**
+         * Accepts: string | string[] | {in, contains, startsWith, endsWith, mode}.
+         * Build it with {@link eu.tillor.sdk.Filter}.
+         */
+        public eu.tillor.sdk.Filter remindRrule;
+        /**
+         * Accepts: string | string[] | {in, contains, startsWith, endsWith, mode}.
+         * Build it with {@link eu.tillor.sdk.Filter}.
+         */
+        public eu.tillor.sdk.Filter actionNote;
+        /**
+         * Accepts: {key: value}.
+         */
+        public java.util.Map<String, Object> metadata;
+        /**
+         * Accepts: {key: value}.
+         */
+        public java.util.Map<String, Object> customFields;
+        /**
+         * Accepts: boolean.
+         */
+        public Boolean hasActions;
+        /**
+         * Accepts: boolean.
+         */
+        public Boolean hasNoActions;
+        /**
+         * Accepts: boolean.
+         */
+        public Boolean hasCustomers;
+        /**
+         * Accepts: boolean.
+         */
+        public Boolean hasNoCustomers;
+        /**
+         * Accepts: boolean.
+         */
+        public Boolean hasInboxThreads;
+        /**
+         * Accepts: boolean.
+         */
+        public Boolean hasNoInboxThreads;
+        /**
+         * Accepts: boolean.
+         */
+        public Boolean hasTerrains;
+        /**
+         * Accepts: boolean.
+         */
+        public Boolean hasNoTerrains;
+        /**
+         * Accepts: boolean.
+         */
+        public Boolean hasInvoices;
+        /**
+         * Accepts: boolean.
+         */
+        public Boolean hasNoInvoices;
+        /**
+         * Accepts: boolean.
+         */
+        public Boolean hasReservations;
+        /**
+         * Accepts: boolean.
+         */
+        public Boolean hasNoReservations;
+        /**
+         * Accepts: boolean.
+         */
+        public Boolean hasMeters;
+        /**
+         * Accepts: boolean.
+         */
+        public Boolean hasNoMeters;
+        /**
+         * Accepts: boolean.
+         */
+        public Boolean hasVoipCalls;
+        /**
+         * Accepts: boolean.
+         */
+        public Boolean hasNoVoipCalls;
+        /**
+         * Accepts: boolean.
+         */
+        public Boolean hasBankAccountTransactions;
+        /**
+         * Accepts: boolean.
+         */
+        public Boolean hasNoBankAccountTransactions;
+        /**
+         * Accepts: boolean.
+         */
+        public Boolean hasProducts;
+        /**
+         * Accepts: boolean.
+         */
+        public Boolean hasNoProducts;
+        /**
+         * Accepts: boolean.
+         */
+        public Boolean hasSubtasks;
+        /**
+         * Accepts: boolean.
+         */
+        public Boolean hasNoSubtasks;
+        /**
+         * Accepts: boolean.
+         */
+        public Boolean hasBlockedBy;
+        /**
+         * Accepts: boolean.
+         */
+        public Boolean hasNoBlockedBy;
+        /**
+         * Accepts: boolean.
+         */
+        public Boolean hasBlocking;
+        /**
+         * Accepts: boolean.
+         */
+        public Boolean hasNoBlocking;
+        /**
+         * Accepts: boolean.
+         */
+        public Boolean hasAssignees;
+        /**
+         * Accepts: boolean.
+         */
+        public Boolean hasNoAssignees;
+        /**
+         * Accepts: boolean.
+         */
+        public Boolean hasAssigneeGroups;
+        /**
+         * Accepts: boolean.
+         */
+        public Boolean hasNoAssigneeGroups;
+        /**
+         * Accepts: boolean.
+         */
+        public Boolean hasAssigneeOrders;
+        /**
+         * Accepts: boolean.
+         */
+        public Boolean hasNoAssigneeOrders;
+        /**
+         * Accepts: boolean.
+         */
+        public Boolean hasViewMemberships;
+        /**
+         * Accepts: boolean.
+         */
+        public Boolean hasNoViewMemberships;
+        /**
+         * Accepts: boolean.
+         */
+        public Boolean hasLabels;
+        /**
+         * Accepts: boolean.
+         */
+        public Boolean hasNoLabels;
+        /**
+         * Accepts: boolean.
+         */
+        public Boolean hasComments;
+        /**
+         * Accepts: boolean.
+         */
+        public Boolean hasNoComments;
+        /**
+         * Accepts: boolean.
+         */
+        public Boolean hasThreadComments;
+        /**
+         * Accepts: boolean.
+         */
+        public Boolean hasNoThreadComments;
+        /**
+         * Accepts: boolean.
+         */
+        public Boolean hasAttachments;
+        /**
+         * Accepts: boolean.
+         */
+        public Boolean hasNoAttachments;
+        /**
+         * Accepts: boolean.
+         */
+        public Boolean hasTimeEntries;
+        /**
+         * Accepts: boolean.
+         */
+        public Boolean hasNoTimeEntries;
+        /**
+         * Accepts: boolean.
+         */
+        public Boolean hasTimeTrackers;
+        /**
+         * Accepts: boolean.
+         */
+        public Boolean hasNoTimeTrackers;
+        /**
+         * Accepts: boolean.
+         */
+        public Boolean hasEventLogs;
+        /**
+         * Accepts: boolean.
+         */
+        public Boolean hasNoEventLogs;
+        /**
+         * Accepts: boolean.
+         */
+        public Boolean hasAuditLogs;
+        /**
+         * Accepts: boolean.
+         */
+        public Boolean hasNoAuditLogs;
+        /**
+         * Accepts: boolean.
+         */
+        public Boolean hasPrintQueueJobs;
+        /**
+         * Accepts: boolean.
+         */
+        public Boolean hasNoPrintQueueJobs;
+        /**
+         * Accepts: string | string[] | {in, contains, startsWith, endsWith, mode}.
+         * Build it with {@link eu.tillor.sdk.Filter}.
+         */
+        public eu.tillor.sdk.Filter actionId;
+        /**
+         * Accepts: string | string[] | {in, contains, startsWith, endsWith, mode}.
+         * Build it with {@link eu.tillor.sdk.Filter}.
+         */
+        public eu.tillor.sdk.Filter inboxThreadId;
+        /**
+         * Accepts: string | string[] | {in, contains, startsWith, endsWith, mode}.
+         * Build it with {@link eu.tillor.sdk.Filter}.
+         */
+        public eu.tillor.sdk.Filter terrainId;
+        /**
+         * Accepts: string | string[] | {in, contains, startsWith, endsWith, mode}.
+         * Build it with {@link eu.tillor.sdk.Filter}.
+         */
+        public eu.tillor.sdk.Filter invoiceId;
+        /**
+         * Accepts: string | string[] | {in, contains, startsWith, endsWith, mode}.
+         * Build it with {@link eu.tillor.sdk.Filter}.
+         */
+        public eu.tillor.sdk.Filter reservationId;
+        /**
+         * Accepts: string | string[] | {in, contains, startsWith, endsWith, mode}.
+         * Build it with {@link eu.tillor.sdk.Filter}.
+         */
+        public eu.tillor.sdk.Filter meterId;
+        /**
+         * Accepts: string | string[] | {in, contains, startsWith, endsWith, mode}.
+         * Build it with {@link eu.tillor.sdk.Filter}.
+         */
+        public eu.tillor.sdk.Filter voipCallId;
+        /**
+         * Accepts: string | string[] | {in, contains, startsWith, endsWith, mode}.
+         * Build it with {@link eu.tillor.sdk.Filter}.
+         */
+        public eu.tillor.sdk.Filter bankAccountTransactionId;
+        /**
+         * Accepts: string | string[] | {in, contains, startsWith, endsWith, mode}.
+         * Build it with {@link eu.tillor.sdk.Filter}.
+         */
+        public eu.tillor.sdk.Filter productId;
+        /**
+         * Accepts: string | string[] | {in, contains, startsWith, endsWith, mode}.
+         * Build it with {@link eu.tillor.sdk.Filter}.
+         */
+        public eu.tillor.sdk.Filter subtaskId;
+        /**
+         * Accepts: string | string[] | {in, contains, startsWith, endsWith, mode}.
+         * Build it with {@link eu.tillor.sdk.Filter}.
+         */
+        public eu.tillor.sdk.Filter blockedById;
+        /**
+         * Accepts: string | string[] | {in, contains, startsWith, endsWith, mode}.
+         * Build it with {@link eu.tillor.sdk.Filter}.
+         */
+        public eu.tillor.sdk.Filter blockingId;
+        /**
+         * Accepts: string | string[] | {in, contains, startsWith, endsWith, mode}.
+         * Build it with {@link eu.tillor.sdk.Filter}.
+         */
+        public eu.tillor.sdk.Filter assigneeId;
+        /**
+         * Accepts: string | string[] | {in, contains, startsWith, endsWith, mode}.
+         * Build it with {@link eu.tillor.sdk.Filter}.
+         */
+        public eu.tillor.sdk.Filter assigneeGroupId;
+        /**
+         * Accepts: string | string[] | {in, contains, startsWith, endsWith, mode}.
+         * Build it with {@link eu.tillor.sdk.Filter}.
+         */
+        public eu.tillor.sdk.Filter assigneeOrderId;
+        /**
+         * Accepts: string | string[] | {in, contains, startsWith, endsWith, mode}.
+         * Build it with {@link eu.tillor.sdk.Filter}.
+         */
+        public eu.tillor.sdk.Filter viewMembershipId;
+        /**
+         * Accepts: string | string[] | {in, contains, startsWith, endsWith, mode}.
+         * Build it with {@link eu.tillor.sdk.Filter}.
+         */
+        public eu.tillor.sdk.Filter labelId;
+        /**
+         * Accepts: string | string[] | {in, contains, startsWith, endsWith, mode}.
+         * Build it with {@link eu.tillor.sdk.Filter}.
+         */
+        public eu.tillor.sdk.Filter threadCommentId;
+        /**
+         * Accepts: string | string[] | {in, contains, startsWith, endsWith, mode}.
+         * Build it with {@link eu.tillor.sdk.Filter}.
+         */
+        public eu.tillor.sdk.Filter attachmentId;
+        /**
+         * Accepts: string | string[] | {in, contains, startsWith, endsWith, mode}.
+         * Build it with {@link eu.tillor.sdk.Filter}.
+         */
+        public eu.tillor.sdk.Filter timeEntryId;
+        /**
+         * Accepts: string | string[] | {in, contains, startsWith, endsWith, mode}.
+         * Build it with {@link eu.tillor.sdk.Filter}.
+         */
+        public eu.tillor.sdk.Filter timeTrackerId;
+        /**
+         * Accepts: string | string[] | {in, contains, startsWith, endsWith, mode}.
+         * Build it with {@link eu.tillor.sdk.Filter}.
+         */
+        public eu.tillor.sdk.Filter eventLogId;
+        /**
+         * Accepts: string | string[] | {in, contains, startsWith, endsWith, mode}.
+         * Build it with {@link eu.tillor.sdk.Filter}.
+         */
+        public eu.tillor.sdk.Filter auditLogId;
+        /**
+         * Accepts: string | string[] | {in, contains, startsWith, endsWith, mode}.
+         * Build it with {@link eu.tillor.sdk.Filter}.
+         */
+        public eu.tillor.sdk.Filter printQueueJobId;
+        /**
+         * Accepts: boolean.
+         */
+        public Boolean hasComment;
+        /**
+         * Accepts: boolean.
+         */
+        public Boolean hasNoComment;
+        /**
+         * Accepts: boolean.
+         */
+        public Boolean hasParent;
+        /**
+         * Accepts: boolean.
+         */
+        public Boolean hasNoParent;
+        /**
+         * Accepts: boolean.
+         */
+        public Boolean hasChosenAction;
+        /**
+         * Accepts: boolean.
+         */
+        public Boolean hasNoChosenAction;
+        /**
+         * Accepts: boolean.
+         */
+        public Boolean hasActionChosenBy;
+        /**
+         * Accepts: boolean.
+         */
+        public Boolean hasNoActionChosenBy;
+        /**
+         * Accepts: boolean.
+         */
+        public Boolean hasCreatedBy;
+        /**
+         * Accepts: boolean.
+         */
+        public Boolean hasNoCreatedBy;
+        /**
+         * Accepts: string.
+         */
+        public String search;
+
+        /** Values the API accepts for {@code sortBy}. */
+        public enum SortBy implements com.microsoft.kiota.serialization.ValuedEnum {
+            Id("id"),
+            Name("name"),
+            Description("description"),
+            Status("status"),
+            Priority("priority"),
+            SortOrder("sortOrder"),
+            CreatedAt("createdAt"),
+            UpdatedAt("updatedAt"),
+            CompletedAt("completedAt"),
+            DueDate("dueDate"),
+            RemindAt("remindAt"),
+            ReminderSentAt("reminderSentAt"),
+            RemindByEmail("remindByEmail"),
+            RemindByPush("remindByPush"),
+            RemindRrule("remindRrule"),
+            DeadlineNotifiedAt("deadlineNotifiedAt"),
+            CommentId("commentId"),
+            ParentId("parentId"),
+            Metadata("metadata"),
+            CustomFields("customFields"),
+            ChosenActionId("chosenActionId"),
+            ActionChosenAt("actionChosenAt"),
+            ActionChosenById("actionChosenById"),
+            ActionNote("actionNote"),
+            CompletionLocked("completionLocked"),
+            CreatedById("createdById");
+
+            private final String value;
+
+            SortBy(String value) {
+                this.value = value;
+            }
+
+            @Override
+            public String getValue() {
+                return value;
+            }
+        }
+
+        /** Values the API accepts for {@code sortDir}. */
+        public enum SortDir implements com.microsoft.kiota.serialization.ValuedEnum {
+            Asc("asc"),
+            Desc("desc");
+
+            private final String value;
+
+            SortDir(String value) {
+                this.value = value;
+            }
+
+            @Override
+            public String getValue() {
+                return value;
+            }
+        }
+
+        /** Values the API accepts for {@code include}. */
+        public enum Include implements com.microsoft.kiota.serialization.ValuedEnum {
+            Actions("actions"),
+            ChosenAction("chosenAction"),
+            ActionChosenBy("actionChosenBy"),
+            CreatedBy("createdBy"),
+            Customers("customers"),
+            Comment("comment"),
+            InboxThreads("inboxThreads"),
+            Terrains("terrains"),
+            Invoices("invoices"),
+            Reservations("reservations"),
+            Meters("meters"),
+            VoipCalls("voipCalls"),
+            BankAccountTransactions("bankAccountTransactions"),
+            Products("products"),
+            Parent("parent"),
+            Subtasks("subtasks"),
+            BlockedBy("blockedBy"),
+            Blocking("blocking"),
+            Assignees("assignees"),
+            AssigneeGroups("assigneeGroups"),
+            AssigneeOrders("assigneeOrders"),
+            ViewMemberships("viewMemberships"),
+            Labels("labels"),
+            Comments("comments"),
+            ThreadComments("threadComments"),
+            Attachments("attachments"),
+            TimeEntries("timeEntries"),
+            TimeTrackers("timeTrackers"),
+            EventLogs("eventLogs"),
+            AuditLogs("auditLogs"),
+            PrintQueueJobs("printQueueJobs");
+
+            private final String value;
+
+            Include(String value) {
+                this.value = value;
+            }
+
+            @Override
+            public String getValue() {
+                return value;
+            }
+        }
+
+        /** Values the API accepts for {@code status}. */
+        public enum Status implements com.microsoft.kiota.serialization.ValuedEnum {
+            PENDING("PENDING"),
+            IN_PROGRESS("IN_PROGRESS"),
+            WAITING("WAITING"),
+            COMPLETED("COMPLETED");
+
+            private final String value;
+
+            Status(String value) {
+                this.value = value;
+            }
+
+            @Override
+            public String getValue() {
+                return value;
+            }
+        }
+
+        /** Values the API accepts for {@code priority}. */
+        public enum Priority implements com.microsoft.kiota.serialization.ValuedEnum {
+            LOW("LOW"),
+            MEDIUM("MEDIUM"),
+            HIGH("HIGH"),
+            URGENT("URGENT");
+
+            private final String value;
+
+            Priority(String value) {
+                this.value = value;
+            }
+
+            @Override
+            public String getValue() {
+                return value;
+            }
+        }
+
+        @Override
+        public java.util.LinkedHashMap<String, Object> toQueryMap() {
+            java.util.LinkedHashMap<String, Object> query = new java.util.LinkedHashMap<>();
+            query.put("page", page);
+            query.put("limit", limit);
+            query.put("sortBy", sortBy);
+            query.put("sortDir", sortDir);
+            query.put("include", include);
+            query.put("commentId", commentId);
+            query.put("parentId", parentId);
+            query.put("chosenActionId", chosenActionId);
+            query.put("actionChosenById", actionChosenById);
+            query.put("createdById", createdById);
+            query.put("status", status);
+            query.put("priority", priority);
+            query.put("remindByEmail", remindByEmail);
+            query.put("remindByPush", remindByPush);
+            query.put("completionLocked", completionLocked);
+            query.put("sortOrder", sortOrder);
+            query.put("createdAt", createdAt);
+            query.put("updatedAt", updatedAt);
+            query.put("completedAt", completedAt);
+            query.put("dueDate", dueDate);
+            query.put("remindAt", remindAt);
+            query.put("reminderSentAt", reminderSentAt);
+            query.put("deadlineNotifiedAt", deadlineNotifiedAt);
+            query.put("actionChosenAt", actionChosenAt);
+            query.put("name", name);
+            query.put("description", description);
+            query.put("remindRrule", remindRrule);
+            query.put("actionNote", actionNote);
+            query.put("metadata", metadata);
+            query.put("customFields", customFields);
+            query.put("hasActions", hasActions);
+            query.put("hasNoActions", hasNoActions);
+            query.put("hasCustomers", hasCustomers);
+            query.put("hasNoCustomers", hasNoCustomers);
+            query.put("hasInboxThreads", hasInboxThreads);
+            query.put("hasNoInboxThreads", hasNoInboxThreads);
+            query.put("hasTerrains", hasTerrains);
+            query.put("hasNoTerrains", hasNoTerrains);
+            query.put("hasInvoices", hasInvoices);
+            query.put("hasNoInvoices", hasNoInvoices);
+            query.put("hasReservations", hasReservations);
+            query.put("hasNoReservations", hasNoReservations);
+            query.put("hasMeters", hasMeters);
+            query.put("hasNoMeters", hasNoMeters);
+            query.put("hasVoipCalls", hasVoipCalls);
+            query.put("hasNoVoipCalls", hasNoVoipCalls);
+            query.put("hasBankAccountTransactions", hasBankAccountTransactions);
+            query.put("hasNoBankAccountTransactions", hasNoBankAccountTransactions);
+            query.put("hasProducts", hasProducts);
+            query.put("hasNoProducts", hasNoProducts);
+            query.put("hasSubtasks", hasSubtasks);
+            query.put("hasNoSubtasks", hasNoSubtasks);
+            query.put("hasBlockedBy", hasBlockedBy);
+            query.put("hasNoBlockedBy", hasNoBlockedBy);
+            query.put("hasBlocking", hasBlocking);
+            query.put("hasNoBlocking", hasNoBlocking);
+            query.put("hasAssignees", hasAssignees);
+            query.put("hasNoAssignees", hasNoAssignees);
+            query.put("hasAssigneeGroups", hasAssigneeGroups);
+            query.put("hasNoAssigneeGroups", hasNoAssigneeGroups);
+            query.put("hasAssigneeOrders", hasAssigneeOrders);
+            query.put("hasNoAssigneeOrders", hasNoAssigneeOrders);
+            query.put("hasViewMemberships", hasViewMemberships);
+            query.put("hasNoViewMemberships", hasNoViewMemberships);
+            query.put("hasLabels", hasLabels);
+            query.put("hasNoLabels", hasNoLabels);
+            query.put("hasComments", hasComments);
+            query.put("hasNoComments", hasNoComments);
+            query.put("hasThreadComments", hasThreadComments);
+            query.put("hasNoThreadComments", hasNoThreadComments);
+            query.put("hasAttachments", hasAttachments);
+            query.put("hasNoAttachments", hasNoAttachments);
+            query.put("hasTimeEntries", hasTimeEntries);
+            query.put("hasNoTimeEntries", hasNoTimeEntries);
+            query.put("hasTimeTrackers", hasTimeTrackers);
+            query.put("hasNoTimeTrackers", hasNoTimeTrackers);
+            query.put("hasEventLogs", hasEventLogs);
+            query.put("hasNoEventLogs", hasNoEventLogs);
+            query.put("hasAuditLogs", hasAuditLogs);
+            query.put("hasNoAuditLogs", hasNoAuditLogs);
+            query.put("hasPrintQueueJobs", hasPrintQueueJobs);
+            query.put("hasNoPrintQueueJobs", hasNoPrintQueueJobs);
+            query.put("actionId", actionId);
+            query.put("inboxThreadId", inboxThreadId);
+            query.put("terrainId", terrainId);
+            query.put("invoiceId", invoiceId);
+            query.put("reservationId", reservationId);
+            query.put("meterId", meterId);
+            query.put("voipCallId", voipCallId);
+            query.put("bankAccountTransactionId", bankAccountTransactionId);
+            query.put("productId", productId);
+            query.put("subtaskId", subtaskId);
+            query.put("blockedById", blockedById);
+            query.put("blockingId", blockingId);
+            query.put("assigneeId", assigneeId);
+            query.put("assigneeGroupId", assigneeGroupId);
+            query.put("assigneeOrderId", assigneeOrderId);
+            query.put("viewMembershipId", viewMembershipId);
+            query.put("labelId", labelId);
+            query.put("threadCommentId", threadCommentId);
+            query.put("attachmentId", attachmentId);
+            query.put("timeEntryId", timeEntryId);
+            query.put("timeTrackerId", timeTrackerId);
+            query.put("eventLogId", eventLogId);
+            query.put("auditLogId", auditLogId);
+            query.put("printQueueJobId", printQueueJobId);
+            query.put("hasComment", hasComment);
+            query.put("hasNoComment", hasNoComment);
+            query.put("hasParent", hasParent);
+            query.put("hasNoParent", hasNoParent);
+            query.put("hasChosenAction", hasChosenAction);
+            query.put("hasNoChosenAction", hasNoChosenAction);
+            query.put("hasActionChosenBy", hasActionChosenBy);
+            query.put("hasNoActionChosenBy", hasNoActionChosenBy);
+            query.put("hasCreatedBy", hasCreatedBy);
+            query.put("hasNoCreatedBy", hasNoCreatedBy);
+            query.put("search", search);
+            return query;
+        }
     }
 
     /**
@@ -28,7 +803,16 @@ public final class CustomerTasksResource {
      *
      * Lists tasks for a customer with pagination, filtering, and sorting.
      */
-    public eu.tillor.sdk.Page<eu.tillor.sdk.generated.models.TaskWithRelationsForGetTaskById> page(String customerId, Consumer<eu.tillor.sdk.generated.orgs.item.customers.item.tasks.TasksRequestBuilder.GetQueryParameters> options) {
+    public eu.tillor.sdk.Page<eu.tillor.sdk.generated.models.TaskWithRelationsForGetTaskById> page(String customerId, Consumer<ListQuery> options, RequestOptions request) {
+        return ctx.page(Ops.O94, new String[] {customerId}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.customers.item.tasks.TasksRequestBuilder(p, a), (b, c) -> b.get(rc -> c.accept(rc)), r -> r.getItems(), r -> r.getMeta(), ClientContext.query(new ListQuery(), options), request);
+    }
+
+    /**
+     * List Customer Tasks
+     *
+     * Lists tasks for a customer with pagination, filtering, and sorting.
+     */
+    public eu.tillor.sdk.Page<eu.tillor.sdk.generated.models.TaskWithRelationsForGetTaskById> page(String customerId, Consumer<ListQuery> options) {
         return page(customerId, options, null);
     }
 
@@ -46,8 +830,8 @@ public final class CustomerTasksResource {
      *
      * Lists tasks for a customer with pagination, filtering, and sorting.
      */
-    public eu.tillor.sdk.PageIterable<eu.tillor.sdk.generated.models.TaskWithRelationsForGetTaskById> iterate(String customerId, Consumer<eu.tillor.sdk.generated.orgs.item.customers.item.tasks.TasksRequestBuilder.GetQueryParameters> options, RequestOptions request) {
-        return ctx.iterate(Ops.O94, new String[] {customerId}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.customers.item.tasks.TasksRequestBuilder(p, a), (b, c, page) -> b.get(rc -> { c.accept(rc); if (options != null) options.accept(rc.queryParameters); if (page != null) rc.queryParameters.page = page; }), r -> r.getItems(), r -> r.getMeta(), request);
+    public eu.tillor.sdk.PageIterable<eu.tillor.sdk.generated.models.TaskWithRelationsForGetTaskById> iterate(String customerId, Consumer<ListQuery> options, RequestOptions request) {
+        return ctx.iterate(Ops.O94, new String[] {customerId}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.customers.item.tasks.TasksRequestBuilder(p, a), (b, c) -> b.get(rc -> c.accept(rc)), r -> r.getItems(), r -> r.getMeta(), ClientContext.query(new ListQuery(), options), request);
     }
 
     /**
@@ -55,7 +839,7 @@ public final class CustomerTasksResource {
      *
      * Lists tasks for a customer with pagination, filtering, and sorting.
      */
-    public eu.tillor.sdk.PageIterable<eu.tillor.sdk.generated.models.TaskWithRelationsForGetTaskById> iterate(String customerId, Consumer<eu.tillor.sdk.generated.orgs.item.customers.item.tasks.TasksRequestBuilder.GetQueryParameters> options) {
+    public eu.tillor.sdk.PageIterable<eu.tillor.sdk.generated.models.TaskWithRelationsForGetTaskById> iterate(String customerId, Consumer<ListQuery> options) {
         return iterate(customerId, options, null);
     }
 

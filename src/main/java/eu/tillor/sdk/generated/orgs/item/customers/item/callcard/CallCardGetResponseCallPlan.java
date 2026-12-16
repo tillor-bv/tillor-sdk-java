@@ -43,7 +43,7 @@ public class CallCardGetResponseCallPlan implements AdditionalDataHolder, Parsab
      */
     @jakarta.annotation.Nonnull
     public Map<String, Object> getAdditionalData() {
-        return this.additionalData;
+        return eu.tillor.sdk.internal.Json.nativeValues(this.additionalData);
     }
     /**
      * Gets the autoVoicemailConfigured property value. The autoVoicemailConfigured property
@@ -80,7 +80,7 @@ public class CallCardGetResponseCallPlan implements AdditionalDataHolder, Parsab
         Objects.requireNonNull(writer);
         writer.writeBooleanValue("autoVoicemailConfigured", this.getAutoVoicemailConfigured());
         writer.writeBooleanValue("staticCallRoutingConfigured", this.getStaticCallRoutingConfigured());
-        writer.writeAdditionalData(this.getAdditionalData());
+        writer.writeAdditionalData(eu.tillor.sdk.internal.Json.nodeValues(this.getAdditionalData()));
     }
     /**
      * Sets the AdditionalData property value. Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.

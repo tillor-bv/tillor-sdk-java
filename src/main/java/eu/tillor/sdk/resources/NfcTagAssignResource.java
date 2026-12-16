@@ -20,7 +20,7 @@ public final class NfcTagAssignResource {
      * Assigns an NFC tag to a customer.
      */
     public eu.tillor.sdk.generated.orgs.item.nfctags.item.assign.item.WithCustomerPostResponse assignToCustomer(String id, String customerId, RequestOptions request) {
-        return ctx.send(Ops.O148, new String[] {id, customerId}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.nfctags.item.assign.item.WithCustomerItemRequestBuilder(p, a), (b, c, page) -> b.post(rc -> c.accept(rc)), request);
+        return ctx.send(Ops.O148, new String[] {id, customerId}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.nfctags.item.assign.item.WithCustomerItemRequestBuilder(p, a), (b, c) -> b.post(rc -> c.accept(rc)), null, request);
     }
 
     /**

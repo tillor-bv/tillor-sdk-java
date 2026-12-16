@@ -20,7 +20,7 @@ public final class PrinterResource {
      * Prints a PDF from a URL to the organization's printer.
      */
     public eu.tillor.sdk.generated.orgs.item.printer.printpdf.PrintPdfPostResponse printPdf(eu.tillor.sdk.generated.orgs.item.printer.printpdf.PrintPdfPostRequestBody body, RequestOptions request) {
-        return ctx.send(Ops.O627, new String[] {}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.printer.printpdf.PrintPdfRequestBuilder(p, a), (b, c, page) -> b.post(body, rc -> c.accept(rc)), request);
+        return ctx.send(Ops.O627, new String[] {}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.printer.printpdf.PrintPdfRequestBuilder(p, a), (b, c) -> b.post(body, rc -> c.accept(rc)), null, request);
     }
 
     /**

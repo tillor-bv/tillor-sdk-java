@@ -75,7 +75,7 @@ public class GetAllTasksViewDefinition implements AdditionalDataHolder, Parsable
      */
     @jakarta.annotation.Nonnull
     public Map<String, Object> getAdditionalData() {
-        return this.additionalData;
+        return eu.tillor.sdk.internal.Json.nativeValues(this.additionalData);
     }
     /**
      * Gets the columns property value. The columns property
@@ -192,7 +192,7 @@ public class GetAllTasksViewDefinition implements AdditionalDataHolder, Parsable
         writer.writeEnumValue("sortBy", this.getSortBy());
         writer.writeEnumValue("sortDir", this.getSortDir());
         writer.writeDoubleValue("version", this.getVersion());
-        writer.writeAdditionalData(this.getAdditionalData());
+        writer.writeAdditionalData(eu.tillor.sdk.internal.Json.nodeValues(this.getAdditionalData()));
     }
     /**
      * Sets the AdditionalData property value. Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.

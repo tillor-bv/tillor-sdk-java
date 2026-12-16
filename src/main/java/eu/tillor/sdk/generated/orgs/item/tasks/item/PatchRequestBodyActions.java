@@ -87,7 +87,7 @@ public class PatchRequestBodyActions implements AdditionalDataHolder, Parsable {
      */
     @jakarta.annotation.Nonnull
     public Map<String, Object> getAdditionalData() {
-        return this.additionalData;
+        return eu.tillor.sdk.internal.Json.nativeValues(this.additionalData);
     }
     /**
      * Gets the automationId property value. The automationId property
@@ -224,7 +224,7 @@ public class PatchRequestBodyActions implements AdditionalDataHolder, Parsable {
         writer.writeBooleanValue("requiresConfirmation", this.getRequiresConfirmation());
         writer.writeBooleanValue("requiresNote", this.getRequiresNote());
         writer.writeEnumValue("tone", this.getTone());
-        writer.writeAdditionalData(this.getAdditionalData());
+        writer.writeAdditionalData(eu.tillor.sdk.internal.Json.nodeValues(this.getAdditionalData()));
     }
     /**
      * Sets the AdditionalData property value. Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.

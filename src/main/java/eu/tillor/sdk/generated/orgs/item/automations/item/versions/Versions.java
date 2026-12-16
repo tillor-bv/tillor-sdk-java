@@ -92,7 +92,7 @@ public class Versions implements AdditionalDataHolder, Parsable {
      */
     @jakarta.annotation.Nonnull
     public Map<String, Object> getAdditionalData() {
-        return this.additionalData;
+        return eu.tillor.sdk.internal.Json.nativeValues(this.additionalData);
     }
     /**
      * Gets the author property value. The author property
@@ -193,7 +193,7 @@ public class Versions implements AdditionalDataHolder, Parsable {
         writer.writeBooleanValue("rearranged", this.getRearranged());
         writer.writeDoubleValue("removed", this.getRemoved());
         writer.writeDoubleValue("stepCount", this.getStepCount());
-        writer.writeAdditionalData(this.getAdditionalData());
+        writer.writeAdditionalData(eu.tillor.sdk.internal.Json.nodeValues(this.getAdditionalData()));
     }
     /**
      * Sets the actorKind property value. The actorKind property

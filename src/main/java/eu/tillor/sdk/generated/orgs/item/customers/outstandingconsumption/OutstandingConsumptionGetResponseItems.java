@@ -61,7 +61,7 @@ public class OutstandingConsumptionGetResponseItems implements AdditionalDataHol
      */
     @jakarta.annotation.Nonnull
     public Map<String, Object> getAdditionalData() {
-        return this.additionalData;
+        return eu.tillor.sdk.internal.Json.nativeValues(this.additionalData);
     }
     /**
      * Gets the autoBillDayOfMonth property value. The autoBillDayOfMonth property
@@ -138,7 +138,7 @@ public class OutstandingConsumptionGetResponseItems implements AdditionalDataHol
         writer.writeOffsetDateTimeValue("lastUtilityInvoiceDate", this.getLastUtilityInvoiceDate());
         writer.writeObjectValue("summary", this.getSummary());
         writer.writeStringValue("utilityBillMandateId", this.getUtilityBillMandateId());
-        writer.writeAdditionalData(this.getAdditionalData());
+        writer.writeAdditionalData(eu.tillor.sdk.internal.Json.nodeValues(this.getAdditionalData()));
     }
     /**
      * Sets the AdditionalData property value. Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.

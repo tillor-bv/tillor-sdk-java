@@ -47,7 +47,7 @@ public class PatchRequestBody implements AdditionalDataHolder, Parsable {
      */
     @jakarta.annotation.Nonnull
     public Map<String, Object> getAdditionalData() {
-        return this.additionalData;
+        return eu.tillor.sdk.internal.Json.nativeValues(this.additionalData);
     }
     /**
      * Gets the aiAssistantMode property value. The aiAssistantMode property
@@ -94,7 +94,7 @@ public class PatchRequestBody implements AdditionalDataHolder, Parsable {
         writer.writeEnumValue("aiAssistantMode", this.getAiAssistantMode());
         writer.writeBooleanValue("hasUnread", this.getHasUnread());
         writer.writeCollectionOfPrimitiveValues("tagIds", this.getTagIds());
-        writer.writeAdditionalData(this.getAdditionalData());
+        writer.writeAdditionalData(eu.tillor.sdk.internal.Json.nodeValues(this.getAdditionalData()));
     }
     /**
      * Sets the AdditionalData property value. Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.

@@ -20,7 +20,7 @@ public final class CustomerMetersResource {
      * Gets the open consumption batch for a customer-meter pair.
      */
     public eu.tillor.sdk.generated.orgs.item.customers.item.meters.item.batch.BatchGetResponse getOpenBatch(String customerId, String meterId, RequestOptions request) {
-        return ctx.send(Ops.O311, new String[] {customerId, meterId}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.customers.item.meters.item.batch.BatchRequestBuilder(p, a), (b, c, page) -> b.get(rc -> c.accept(rc)), request);
+        return ctx.send(Ops.O311, new String[] {customerId, meterId}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.customers.item.meters.item.batch.BatchRequestBuilder(p, a), (b, c) -> b.get(rc -> c.accept(rc)), null, request);
     }
 
     /**

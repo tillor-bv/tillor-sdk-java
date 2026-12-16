@@ -44,7 +44,7 @@ public class TaskViewsPostRequestBodyDefinitionFilter implements AdditionalDataH
      */
     @jakarta.annotation.Nonnull
     public Map<String, Object> getAdditionalData() {
-        return this.additionalData;
+        return eu.tillor.sdk.internal.Json.nativeValues(this.additionalData);
     }
     /**
      * Gets the conditions property value. The conditions property
@@ -81,7 +81,7 @@ public class TaskViewsPostRequestBodyDefinitionFilter implements AdditionalDataH
         Objects.requireNonNull(writer);
         writer.writeCollectionOfObjectValues("conditions", this.getConditions());
         writer.writeEnumValue("match", this.getMatch());
-        writer.writeAdditionalData(this.getAdditionalData());
+        writer.writeAdditionalData(eu.tillor.sdk.internal.Json.nodeValues(this.getAdditionalData()));
     }
     /**
      * Sets the AdditionalData property value. Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.

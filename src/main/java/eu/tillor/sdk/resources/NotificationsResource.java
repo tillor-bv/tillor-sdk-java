@@ -14,13 +14,518 @@ public final class NotificationsResource {
         this.ctx = ctx;
     }
 
-    /**
-     * List Notification Deliveries
-     *
-     * Lists notification deliveries with pagination, filtering, sorting, and includes. Use overviewAttemptFilter for card-specific status scopes, deliveryChannel to filter by channel (EMAIL, SMS, POST, WHATSAPP, PUSH), and include for relations.
-     */
-    public eu.tillor.sdk.Page<eu.tillor.sdk.generated.models.NotificationDeliveryWithRelations> listDeliveries(Consumer<eu.tillor.sdk.generated.orgs.item.notifications.NotificationsRequestBuilder.GetQueryParameters> options, RequestOptions request) {
-        return ctx.page(Ops.O650, new String[] {}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.notifications.NotificationsRequestBuilder(p, a), (b, c, page) -> b.get(rc -> { c.accept(rc); if (options != null) options.accept(rc.queryParameters); if (page != null) rc.queryParameters.page = page; }), r -> r.getItems(), r -> r.getMeta(), request);
+    /** Query parameters of {@code notifications.listDeliveries}. Unset fields are not sent. */
+    public static final class ListDeliveriesQuery implements eu.tillor.sdk.internal.TillorQuery {
+        /**
+         * Accepts: integer.
+         */
+        public Integer page;
+        /**
+         * Accepts: integer.
+         */
+        public Integer limit;
+        /**
+         * Accepts: "id" | "notificationType" | "notificationName" | "metadata" | "source" | "externalSource" | "externalReference" | "createdByApiKeyId" | "createdByApiKeyName" | "customerId" | "invoiceId" | "paymentId" | "triggeredByUserId" | "recipientUserId" | "recipientReadAt" | "createdAt" | "updatedAt".
+         * The values are in {@link SortBy}.
+         */
+        public SortBy sortBy;
+        /**
+         * Accepts: "asc" | "desc".
+         * The values are in {@link SortDir}.
+         */
+        public SortDir sortDir;
+        /**
+         * Accepts: ("customer" | "invoice" | "payment" | "triggeredByUser" | "emailDeliveries" | "smsDeliveries" | "postDeliveries" | "whatsappDeliveries" | "pushDeliveries" | "voiceDeliveries")[].
+         * The values are in {@link Include}.
+         */
+        public java.util.List<Include> include;
+        /**
+         * Accepts: string | string[] | null.
+         * Build it with {@link eu.tillor.sdk.Filter}.
+         */
+        public eu.tillor.sdk.Filter createdByApiKeyId;
+        /**
+         * Accepts: string | string[] | null.
+         * Build it with {@link eu.tillor.sdk.Filter}.
+         */
+        public eu.tillor.sdk.Filter customerId;
+        /**
+         * Accepts: string | string[] | null.
+         * Build it with {@link eu.tillor.sdk.Filter}.
+         */
+        public eu.tillor.sdk.Filter invoiceId;
+        /**
+         * Accepts: string | string[] | null.
+         * Build it with {@link eu.tillor.sdk.Filter}.
+         */
+        public eu.tillor.sdk.Filter paymentId;
+        /**
+         * Accepts: string | string[] | null.
+         * Build it with {@link eu.tillor.sdk.Filter}.
+         */
+        public eu.tillor.sdk.Filter triggeredByUserId;
+        /**
+         * Accepts: string | string[] | null.
+         * Build it with {@link eu.tillor.sdk.Filter}.
+         */
+        public eu.tillor.sdk.Filter recipientUserId;
+        /**
+         * Accepts: "NEW_INVOICE_NOTIFICATION" | "INVOICE_PAID_NOTIFICATION" | "INVOICE_REMINDER_NOTIFICATION" | "MANUAL_BANK_TRANSFER_REMINDER_NOTIFICATION" | "INVOICE_ARCHIVE_NOTIFICATION" | "REVERTED_INVOICES_REBOOKED_NOTIFICATION" | "USER_WELCOME_NOTIFICATION" | "INSTATUS_INCIDENT_NOTIFICATION" | "GRAFANA_ALERT_NOTIFICATION" | "METER_REMOVAL_NOTIFICATION" | "METERS_NEEDING_ATTENTION_NOTIFICATION" | "INTEGRATION_ALARM_CREATED_NOTIFICATION" | "INTEGRATION_ALARM_RESOLVED_NOTIFICATION" | "NFC_TAG_LOW_BALANCE_NOTIFICATION" | "NFC_OFFLINE_SYNC_ANOMALY_NOTIFICATION" | "COMMENT_REPLY_NOTIFICATION" | "COMMENT_MENTION_NOTIFICATION" | "COMMENT_RESOLVED_NOTIFICATION" | "COMMENT_INBOUND_EMAIL_MISMATCH_NOTIFICATION" | "DOCUMENT_DELETED_NOTIFICATION" | "MANDATE_AGREEMENT_SIGN_REQUEST_NOTIFICATION" | "MANDATE_AGREEMENT_VERIFICATION_CODE_NOTIFICATION" | "MANDATE_AGREEMENT_SIGNED_NOTIFICATION" | "MANDATE_AGREEMENT_REVOKED_NOTIFICATION" | "SIGNATURE_REQUEST_SIGN_REQUEST_NOTIFICATION" | "SIGNATURE_REQUEST_VERIFICATION_CODE_NOTIFICATION" | "CUSTOMER_PORTAL_LOGIN_CODE_NOTIFICATION" | "SIGNATURE_REQUEST_COMPLETED_NOTIFICATION" | "SIGNATURE_REQUEST_DECLINED_NOTIFICATION" | "ACCOUNTING_INVOICE_SEND_FAILURE_NOTIFICATION" | "ACCOUNTING_INVOICE_SEND_RECOVERED_NOTIFICATION" | "ACCOUNTING_PAYMENT_REPORT_SEND_FAILURE_NOTIFICATION" | "PEPPOL_INVOICE_SEND_FAILURE_NOTIFICATION" | "INBOX_MESSAGE_RECEIVED_NOTIFICATION" | "INBOX_URGENT_HANDOFF_NOTIFICATION" | "WEBSITE_INBOX_UNREAD_REPLY_NOTIFICATION" | "ORGANIZATION_DETAILS_NOTIFICATION" | "CONTACT_FORM_NOTIFICATION" | "CONNECTOR_HEARTBEAT_STALE_NOTIFICATION" | "CONNECTOR_HEARTBEAT_RECONNECTED_NOTIFICATION" | "CONNECTOR_LAN_INGRESS_DOWN_NOTIFICATION" | "NATIVE_DEVICE_OFFLINE_NOTIFICATION" | "NATIVE_DEVICE_BATTERY_LOW_NOTIFICATION" | "NATIVE_DEVICE_NATIVE_UPDATE_NEEDED_NOTIFICATION" | "SECURITY_ALERT_NOTIFICATION" | "SUPER_ADMIN_ACTION_CODE_NOTIFICATION" | "EMAIL_VERIFICATION_NOTIFICATION" | "CONTROLLER_HEARTBEAT_STALE_NOTIFICATION" | "CONTROLLER_CHIP_HOT_NOTIFICATION" | "LORA_GATEWAY_OUTAGE_NOTIFICATION" | "PRODUCT_PRICE_APPLIED_NOTIFICATION" | "MACHINE_START_AUTO_REFUND_NOTIFICATION" | "PONTO_AUTO_RECONCILE_MISMATCH_NOTIFICATION" | "UTILITY_INVOICE_WATER_OUTLIER_NOTIFICATION" | "RESERVATION_REQUESTED_NOTIFICATION" | "RESERVATION_CONFIRMED_NOTIFICATION" | "RESERVATION_DECLINED_NOTIFICATION" | "RESERVATION_CANCELED_NOTIFICATION" | "RESERVATION_CANCELLATION_DECLINED_NOTIFICATION" | "RESERVATION_RECEIVED_NOTIFICATION" | "RESERVATION_ARRIVAL_REMINDER_NOTIFICATION" | "RESERVATION_CHECKOUT_FOLLOW_UP_NOTIFICATION" | "RESERVATION_BALANCE_REMINDER_NOTIFICATION" | "RESERVATION_ACCESS_PIN_NOTIFICATION" | "ACCESS_POINT_OPEN_TOO_LONG_NOTIFICATION" | "LPR_CAMERA_HEARTBEAT_STALE_NOTIFICATION" | "LPR_EXIT_GRACE_SUMMARY_NOTIFICATION" | "QR_ACCESS_METHOD_NOTIFICATION" | "WEBHOOK_DELIVERY_DEGRADED_NOTIFICATION" | "WEBHOOK_DELIVERY_PERMANENTLY_FAILED_NOTIFICATION" | "TASK_REMINDER_NOTIFICATION" | "TASK_DEADLINE_NOTIFICATION" | "TASK_ASSIGNED_NOTIFICATION" | "TASK_RESOLVED_NOTIFICATION" | "TASK_UNASSIGNED_NOTIFICATION" | "TASK_VIEW_DIGEST_NOTIFICATION" | "HOLIDAY_OPENING_HOURS_REMINDER_NOTIFICATION" | "ORGANIZATION_INVITE_NOTIFICATION" | "EXTERNAL_NOTIFICATION" | "AUTOMATION_CUSTOMER_MESSAGE" | "AUTOMATION_STAFF_NOTIFICATION" | "AUTOMATION_RUN_FAILED_NOTIFICATION" | ("NEW_INVOICE_NOTIFICATION" | "INVOICE_PAID_NOTIFICATION" | "INVOICE_REMINDER_NOTIFICATION" | "MANUAL_BANK_TRANSFER_REMINDER_NOTIFICATION" | "INVOICE_ARCHIVE_NOTIFICATION" | "REVERTED_INVOICES_REBOOKED_NOTIFICATION" | "USER_WELCOME_NOTIFICATION" | "INSTATUS_INCIDENT_NOTIFICATION" | "GRAFANA_ALERT_NOTIFICATION" | "METER_REMOVAL_NOTIFICATION" | "METERS_NEEDING_ATTENTION_NOTIFICATION" | "INTEGRATION_ALARM_CREATED_NOTIFICATION" | "INTEGRATION_ALARM_RESOLVED_NOTIFICATION" | "NFC_TAG_LOW_BALANCE_NOTIFICATION" | "NFC_OFFLINE_SYNC_ANOMALY_NOTIFICATION" | "COMMENT_REPLY_NOTIFICATION" | "COMMENT_MENTION_NOTIFICATION" | "COMMENT_RESOLVED_NOTIFICATION" | "COMMENT_INBOUND_EMAIL_MISMATCH_NOTIFICATION" | "DOCUMENT_DELETED_NOTIFICATION" | "MANDATE_AGREEMENT_SIGN_REQUEST_NOTIFICATION" | "MANDATE_AGREEMENT_VERIFICATION_CODE_NOTIFICATION" | "MANDATE_AGREEMENT_SIGNED_NOTIFICATION" | "MANDATE_AGREEMENT_REVOKED_NOTIFICATION" | "SIGNATURE_REQUEST_SIGN_REQUEST_NOTIFICATION" | "SIGNATURE_REQUEST_VERIFICATION_CODE_NOTIFICATION" | "CUSTOMER_PORTAL_LOGIN_CODE_NOTIFICATION" | "SIGNATURE_REQUEST_COMPLETED_NOTIFICATION" | "SIGNATURE_REQUEST_DECLINED_NOTIFICATION" | "ACCOUNTING_INVOICE_SEND_FAILURE_NOTIFICATION" | "ACCOUNTING_INVOICE_SEND_RECOVERED_NOTIFICATION" | "ACCOUNTING_PAYMENT_REPORT_SEND_FAILURE_NOTIFICATION" | "PEPPOL_INVOICE_SEND_FAILURE_NOTIFICATION" | "INBOX_MESSAGE_RECEIVED_NOTIFICATION" | "INBOX_URGENT_HANDOFF_NOTIFICATION" | "WEBSITE_INBOX_UNREAD_REPLY_NOTIFICATION" | "ORGANIZATION_DETAILS_NOTIFICATION" | "CONTACT_FORM_NOTIFICATION" | "CONNECTOR_HEARTBEAT_STALE_NOTIFICATION" | "CONNECTOR_HEARTBEAT_RECONNECTED_NOTIFICATION" | "CONNECTOR_LAN_INGRESS_DOWN_NOTIFICATION" | "NATIVE_DEVICE_OFFLINE_NOTIFICATION" | "NATIVE_DEVICE_BATTERY_LOW_NOTIFICATION" | "NATIVE_DEVICE_NATIVE_UPDATE_NEEDED_NOTIFICATION" | "SECURITY_ALERT_NOTIFICATION" | "SUPER_ADMIN_ACTION_CODE_NOTIFICATION" | "EMAIL_VERIFICATION_NOTIFICATION" | "CONTROLLER_HEARTBEAT_STALE_NOTIFICATION" | "CONTROLLER_CHIP_HOT_NOTIFICATION" | "LORA_GATEWAY_OUTAGE_NOTIFICATION" | "PRODUCT_PRICE_APPLIED_NOTIFICATION" | "MACHINE_START_AUTO_REFUND_NOTIFICATION" | "PONTO_AUTO_RECONCILE_MISMATCH_NOTIFICATION" | "UTILITY_INVOICE_WATER_OUTLIER_NOTIFICATION" | "RESERVATION_REQUESTED_NOTIFICATION" | "RESERVATION_CONFIRMED_NOTIFICATION" | "RESERVATION_DECLINED_NOTIFICATION" | "RESERVATION_CANCELED_NOTIFICATION" | "RESERVATION_CANCELLATION_DECLINED_NOTIFICATION" | "RESERVATION_RECEIVED_NOTIFICATION" | "RESERVATION_ARRIVAL_REMINDER_NOTIFICATION" | "RESERVATION_CHECKOUT_FOLLOW_UP_NOTIFICATION" | "RESERVATION_BALANCE_REMINDER_NOTIFICATION" | "RESERVATION_ACCESS_PIN_NOTIFICATION" | "ACCESS_POINT_OPEN_TOO_LONG_NOTIFICATION" | "LPR_CAMERA_HEARTBEAT_STALE_NOTIFICATION" | "LPR_EXIT_GRACE_SUMMARY_NOTIFICATION" | "QR_ACCESS_METHOD_NOTIFICATION" | "WEBHOOK_DELIVERY_DEGRADED_NOTIFICATION" | "WEBHOOK_DELIVERY_PERMANENTLY_FAILED_NOTIFICATION" | "TASK_REMINDER_NOTIFICATION" | "TASK_DEADLINE_NOTIFICATION" | "TASK_ASSIGNED_NOTIFICATION" | "TASK_RESOLVED_NOTIFICATION" | "TASK_UNASSIGNED_NOTIFICATION" | "TASK_VIEW_DIGEST_NOTIFICATION" | "HOLIDAY_OPENING_HOURS_REMINDER_NOTIFICATION" | "ORGANIZATION_INVITE_NOTIFICATION" | "EXTERNAL_NOTIFICATION" | "AUTOMATION_CUSTOMER_MESSAGE" | "AUTOMATION_STAFF_NOTIFICATION" | "AUTOMATION_RUN_FAILED_NOTIFICATION")[] | {in, notIn}.
+         * Build it with {@link eu.tillor.sdk.Filter}; the values are in {@link NotificationType}.
+         */
+        public eu.tillor.sdk.Filter notificationType;
+        /**
+         * Accepts: "INTERNAL" | "EXTERNAL" | ("INTERNAL" | "EXTERNAL")[] | {in, notIn}.
+         * Build it with {@link eu.tillor.sdk.Filter}; the values are in {@link Source}.
+         */
+        public eu.tillor.sdk.Filter source;
+        /**
+         * Accepts: {from, to} | null.
+         * Build it with {@link eu.tillor.sdk.Filter}.
+         */
+        public eu.tillor.sdk.Filter recipientReadAt;
+        /**
+         * Accepts: {from, to} | null.
+         * Build it with {@link eu.tillor.sdk.Filter}.
+         */
+        public eu.tillor.sdk.Filter createdAt;
+        /**
+         * Accepts: {from, to} | null.
+         * Build it with {@link eu.tillor.sdk.Filter}.
+         */
+        public eu.tillor.sdk.Filter updatedAt;
+        /**
+         * Accepts: string | string[] | {in, contains, startsWith, endsWith, mode}.
+         * Build it with {@link eu.tillor.sdk.Filter}.
+         */
+        public eu.tillor.sdk.Filter notificationName;
+        /**
+         * Accepts: string | string[] | {in, contains, startsWith, endsWith, mode}.
+         * Build it with {@link eu.tillor.sdk.Filter}.
+         */
+        public eu.tillor.sdk.Filter externalSource;
+        /**
+         * Accepts: string | string[] | {in, contains, startsWith, endsWith, mode}.
+         * Build it with {@link eu.tillor.sdk.Filter}.
+         */
+        public eu.tillor.sdk.Filter externalReference;
+        /**
+         * Accepts: string | string[] | {in, contains, startsWith, endsWith, mode}.
+         * Build it with {@link eu.tillor.sdk.Filter}.
+         */
+        public eu.tillor.sdk.Filter createdByApiKeyName;
+        /**
+         * Accepts: {key: value}.
+         */
+        public java.util.Map<String, Object> metadata;
+        /**
+         * Accepts: boolean.
+         */
+        public Boolean hasEmailDeliveries;
+        /**
+         * Accepts: boolean.
+         */
+        public Boolean hasNoEmailDeliveries;
+        /**
+         * Accepts: boolean.
+         */
+        public Boolean hasSmsDeliveries;
+        /**
+         * Accepts: boolean.
+         */
+        public Boolean hasNoSmsDeliveries;
+        /**
+         * Accepts: boolean.
+         */
+        public Boolean hasPostDeliveries;
+        /**
+         * Accepts: boolean.
+         */
+        public Boolean hasNoPostDeliveries;
+        /**
+         * Accepts: boolean.
+         */
+        public Boolean hasWhatsappDeliveries;
+        /**
+         * Accepts: boolean.
+         */
+        public Boolean hasNoWhatsappDeliveries;
+        /**
+         * Accepts: boolean.
+         */
+        public Boolean hasPushDeliveries;
+        /**
+         * Accepts: boolean.
+         */
+        public Boolean hasNoPushDeliveries;
+        /**
+         * Accepts: boolean.
+         */
+        public Boolean hasVoiceDeliveries;
+        /**
+         * Accepts: boolean.
+         */
+        public Boolean hasNoVoiceDeliveries;
+        /**
+         * Accepts: string | string[] | {in, contains, startsWith, endsWith, mode}.
+         * Build it with {@link eu.tillor.sdk.Filter}.
+         */
+        public eu.tillor.sdk.Filter emailDeliveryId;
+        /**
+         * Accepts: string | string[] | {in, contains, startsWith, endsWith, mode}.
+         * Build it with {@link eu.tillor.sdk.Filter}.
+         */
+        public eu.tillor.sdk.Filter smsDeliveryId;
+        /**
+         * Accepts: string | string[] | {in, contains, startsWith, endsWith, mode}.
+         * Build it with {@link eu.tillor.sdk.Filter}.
+         */
+        public eu.tillor.sdk.Filter postDeliveryId;
+        /**
+         * Accepts: string | string[] | {in, contains, startsWith, endsWith, mode}.
+         * Build it with {@link eu.tillor.sdk.Filter}.
+         */
+        public eu.tillor.sdk.Filter whatsappDeliveryId;
+        /**
+         * Accepts: string | string[] | {in, contains, startsWith, endsWith, mode}.
+         * Build it with {@link eu.tillor.sdk.Filter}.
+         */
+        public eu.tillor.sdk.Filter pushDeliveryId;
+        /**
+         * Accepts: string | string[] | {in, contains, startsWith, endsWith, mode}.
+         * Build it with {@link eu.tillor.sdk.Filter}.
+         */
+        public eu.tillor.sdk.Filter voiceDeliveryId;
+        /**
+         * Accepts: boolean.
+         */
+        public Boolean hasCustomer;
+        /**
+         * Accepts: boolean.
+         */
+        public Boolean hasNoCustomer;
+        /**
+         * Accepts: boolean.
+         */
+        public Boolean hasInvoice;
+        /**
+         * Accepts: boolean.
+         */
+        public Boolean hasNoInvoice;
+        /**
+         * Accepts: boolean.
+         */
+        public Boolean hasPayment;
+        /**
+         * Accepts: boolean.
+         */
+        public Boolean hasNoPayment;
+        /**
+         * Accepts: boolean.
+         */
+        public Boolean hasTriggeredByUser;
+        /**
+         * Accepts: boolean.
+         */
+        public Boolean hasNoTriggeredByUser;
+        /**
+         * Accepts: "BOUNCED" | "FAILED" | "PENDING" | "RECENT".
+         * The values are in {@link OverviewAttemptFilter}.
+         */
+        public OverviewAttemptFilter overviewAttemptFilter;
+        /**
+         * Accepts: "EMAIL" | "SMS" | "POST" | "WHATSAPP" | "PUSH" | "VOICE" | ("EMAIL" | "SMS" | "POST" | "WHATSAPP" | "PUSH" | "VOICE")[] | {in, notIn}.
+         * Build it with {@link eu.tillor.sdk.Filter}; the values are in {@link DeliveryChannel}.
+         */
+        public eu.tillor.sdk.Filter deliveryChannel;
+        /**
+         * Accepts: string.
+         */
+        public String search;
+
+        /** Values the API accepts for {@code sortBy}. */
+        public enum SortBy implements com.microsoft.kiota.serialization.ValuedEnum {
+            Id("id"),
+            NotificationType("notificationType"),
+            NotificationName("notificationName"),
+            Metadata("metadata"),
+            Source("source"),
+            ExternalSource("externalSource"),
+            ExternalReference("externalReference"),
+            CreatedByApiKeyId("createdByApiKeyId"),
+            CreatedByApiKeyName("createdByApiKeyName"),
+            CustomerId("customerId"),
+            InvoiceId("invoiceId"),
+            PaymentId("paymentId"),
+            TriggeredByUserId("triggeredByUserId"),
+            RecipientUserId("recipientUserId"),
+            RecipientReadAt("recipientReadAt"),
+            CreatedAt("createdAt"),
+            UpdatedAt("updatedAt");
+
+            private final String value;
+
+            SortBy(String value) {
+                this.value = value;
+            }
+
+            @Override
+            public String getValue() {
+                return value;
+            }
+        }
+
+        /** Values the API accepts for {@code sortDir}. */
+        public enum SortDir implements com.microsoft.kiota.serialization.ValuedEnum {
+            Asc("asc"),
+            Desc("desc");
+
+            private final String value;
+
+            SortDir(String value) {
+                this.value = value;
+            }
+
+            @Override
+            public String getValue() {
+                return value;
+            }
+        }
+
+        /** Values the API accepts for {@code include}. */
+        public enum Include implements com.microsoft.kiota.serialization.ValuedEnum {
+            Customer("customer"),
+            Invoice("invoice"),
+            Payment("payment"),
+            TriggeredByUser("triggeredByUser"),
+            EmailDeliveries("emailDeliveries"),
+            SmsDeliveries("smsDeliveries"),
+            PostDeliveries("postDeliveries"),
+            WhatsappDeliveries("whatsappDeliveries"),
+            PushDeliveries("pushDeliveries"),
+            VoiceDeliveries("voiceDeliveries");
+
+            private final String value;
+
+            Include(String value) {
+                this.value = value;
+            }
+
+            @Override
+            public String getValue() {
+                return value;
+            }
+        }
+
+        /** Values the API accepts for {@code notificationType}. */
+        public enum NotificationType implements com.microsoft.kiota.serialization.ValuedEnum {
+            NEW_INVOICE_NOTIFICATION("NEW_INVOICE_NOTIFICATION"),
+            INVOICE_PAID_NOTIFICATION("INVOICE_PAID_NOTIFICATION"),
+            INVOICE_REMINDER_NOTIFICATION("INVOICE_REMINDER_NOTIFICATION"),
+            MANUAL_BANK_TRANSFER_REMINDER_NOTIFICATION("MANUAL_BANK_TRANSFER_REMINDER_NOTIFICATION"),
+            INVOICE_ARCHIVE_NOTIFICATION("INVOICE_ARCHIVE_NOTIFICATION"),
+            REVERTED_INVOICES_REBOOKED_NOTIFICATION("REVERTED_INVOICES_REBOOKED_NOTIFICATION"),
+            USER_WELCOME_NOTIFICATION("USER_WELCOME_NOTIFICATION"),
+            INSTATUS_INCIDENT_NOTIFICATION("INSTATUS_INCIDENT_NOTIFICATION"),
+            GRAFANA_ALERT_NOTIFICATION("GRAFANA_ALERT_NOTIFICATION"),
+            METER_REMOVAL_NOTIFICATION("METER_REMOVAL_NOTIFICATION"),
+            METERS_NEEDING_ATTENTION_NOTIFICATION("METERS_NEEDING_ATTENTION_NOTIFICATION"),
+            INTEGRATION_ALARM_CREATED_NOTIFICATION("INTEGRATION_ALARM_CREATED_NOTIFICATION"),
+            INTEGRATION_ALARM_RESOLVED_NOTIFICATION("INTEGRATION_ALARM_RESOLVED_NOTIFICATION"),
+            NFC_TAG_LOW_BALANCE_NOTIFICATION("NFC_TAG_LOW_BALANCE_NOTIFICATION"),
+            NFC_OFFLINE_SYNC_ANOMALY_NOTIFICATION("NFC_OFFLINE_SYNC_ANOMALY_NOTIFICATION"),
+            COMMENT_REPLY_NOTIFICATION("COMMENT_REPLY_NOTIFICATION"),
+            COMMENT_MENTION_NOTIFICATION("COMMENT_MENTION_NOTIFICATION"),
+            COMMENT_RESOLVED_NOTIFICATION("COMMENT_RESOLVED_NOTIFICATION"),
+            COMMENT_INBOUND_EMAIL_MISMATCH_NOTIFICATION("COMMENT_INBOUND_EMAIL_MISMATCH_NOTIFICATION"),
+            DOCUMENT_DELETED_NOTIFICATION("DOCUMENT_DELETED_NOTIFICATION"),
+            MANDATE_AGREEMENT_SIGN_REQUEST_NOTIFICATION("MANDATE_AGREEMENT_SIGN_REQUEST_NOTIFICATION"),
+            MANDATE_AGREEMENT_VERIFICATION_CODE_NOTIFICATION("MANDATE_AGREEMENT_VERIFICATION_CODE_NOTIFICATION"),
+            MANDATE_AGREEMENT_SIGNED_NOTIFICATION("MANDATE_AGREEMENT_SIGNED_NOTIFICATION"),
+            MANDATE_AGREEMENT_REVOKED_NOTIFICATION("MANDATE_AGREEMENT_REVOKED_NOTIFICATION"),
+            SIGNATURE_REQUEST_SIGN_REQUEST_NOTIFICATION("SIGNATURE_REQUEST_SIGN_REQUEST_NOTIFICATION"),
+            SIGNATURE_REQUEST_VERIFICATION_CODE_NOTIFICATION("SIGNATURE_REQUEST_VERIFICATION_CODE_NOTIFICATION"),
+            CUSTOMER_PORTAL_LOGIN_CODE_NOTIFICATION("CUSTOMER_PORTAL_LOGIN_CODE_NOTIFICATION"),
+            SIGNATURE_REQUEST_COMPLETED_NOTIFICATION("SIGNATURE_REQUEST_COMPLETED_NOTIFICATION"),
+            SIGNATURE_REQUEST_DECLINED_NOTIFICATION("SIGNATURE_REQUEST_DECLINED_NOTIFICATION"),
+            ACCOUNTING_INVOICE_SEND_FAILURE_NOTIFICATION("ACCOUNTING_INVOICE_SEND_FAILURE_NOTIFICATION"),
+            ACCOUNTING_INVOICE_SEND_RECOVERED_NOTIFICATION("ACCOUNTING_INVOICE_SEND_RECOVERED_NOTIFICATION"),
+            ACCOUNTING_PAYMENT_REPORT_SEND_FAILURE_NOTIFICATION("ACCOUNTING_PAYMENT_REPORT_SEND_FAILURE_NOTIFICATION"),
+            PEPPOL_INVOICE_SEND_FAILURE_NOTIFICATION("PEPPOL_INVOICE_SEND_FAILURE_NOTIFICATION"),
+            INBOX_MESSAGE_RECEIVED_NOTIFICATION("INBOX_MESSAGE_RECEIVED_NOTIFICATION"),
+            INBOX_URGENT_HANDOFF_NOTIFICATION("INBOX_URGENT_HANDOFF_NOTIFICATION"),
+            WEBSITE_INBOX_UNREAD_REPLY_NOTIFICATION("WEBSITE_INBOX_UNREAD_REPLY_NOTIFICATION"),
+            ORGANIZATION_DETAILS_NOTIFICATION("ORGANIZATION_DETAILS_NOTIFICATION"),
+            CONTACT_FORM_NOTIFICATION("CONTACT_FORM_NOTIFICATION"),
+            CONNECTOR_HEARTBEAT_STALE_NOTIFICATION("CONNECTOR_HEARTBEAT_STALE_NOTIFICATION"),
+            CONNECTOR_HEARTBEAT_RECONNECTED_NOTIFICATION("CONNECTOR_HEARTBEAT_RECONNECTED_NOTIFICATION"),
+            CONNECTOR_LAN_INGRESS_DOWN_NOTIFICATION("CONNECTOR_LAN_INGRESS_DOWN_NOTIFICATION"),
+            NATIVE_DEVICE_OFFLINE_NOTIFICATION("NATIVE_DEVICE_OFFLINE_NOTIFICATION"),
+            NATIVE_DEVICE_BATTERY_LOW_NOTIFICATION("NATIVE_DEVICE_BATTERY_LOW_NOTIFICATION"),
+            NATIVE_DEVICE_NATIVE_UPDATE_NEEDED_NOTIFICATION("NATIVE_DEVICE_NATIVE_UPDATE_NEEDED_NOTIFICATION"),
+            SECURITY_ALERT_NOTIFICATION("SECURITY_ALERT_NOTIFICATION"),
+            SUPER_ADMIN_ACTION_CODE_NOTIFICATION("SUPER_ADMIN_ACTION_CODE_NOTIFICATION"),
+            EMAIL_VERIFICATION_NOTIFICATION("EMAIL_VERIFICATION_NOTIFICATION"),
+            CONTROLLER_HEARTBEAT_STALE_NOTIFICATION("CONTROLLER_HEARTBEAT_STALE_NOTIFICATION"),
+            CONTROLLER_CHIP_HOT_NOTIFICATION("CONTROLLER_CHIP_HOT_NOTIFICATION"),
+            LORA_GATEWAY_OUTAGE_NOTIFICATION("LORA_GATEWAY_OUTAGE_NOTIFICATION"),
+            PRODUCT_PRICE_APPLIED_NOTIFICATION("PRODUCT_PRICE_APPLIED_NOTIFICATION"),
+            MACHINE_START_AUTO_REFUND_NOTIFICATION("MACHINE_START_AUTO_REFUND_NOTIFICATION"),
+            PONTO_AUTO_RECONCILE_MISMATCH_NOTIFICATION("PONTO_AUTO_RECONCILE_MISMATCH_NOTIFICATION"),
+            UTILITY_INVOICE_WATER_OUTLIER_NOTIFICATION("UTILITY_INVOICE_WATER_OUTLIER_NOTIFICATION"),
+            RESERVATION_REQUESTED_NOTIFICATION("RESERVATION_REQUESTED_NOTIFICATION"),
+            RESERVATION_CONFIRMED_NOTIFICATION("RESERVATION_CONFIRMED_NOTIFICATION"),
+            RESERVATION_DECLINED_NOTIFICATION("RESERVATION_DECLINED_NOTIFICATION"),
+            RESERVATION_CANCELED_NOTIFICATION("RESERVATION_CANCELED_NOTIFICATION"),
+            RESERVATION_CANCELLATION_DECLINED_NOTIFICATION("RESERVATION_CANCELLATION_DECLINED_NOTIFICATION"),
+            RESERVATION_RECEIVED_NOTIFICATION("RESERVATION_RECEIVED_NOTIFICATION"),
+            RESERVATION_ARRIVAL_REMINDER_NOTIFICATION("RESERVATION_ARRIVAL_REMINDER_NOTIFICATION"),
+            RESERVATION_CHECKOUT_FOLLOW_UP_NOTIFICATION("RESERVATION_CHECKOUT_FOLLOW_UP_NOTIFICATION"),
+            RESERVATION_BALANCE_REMINDER_NOTIFICATION("RESERVATION_BALANCE_REMINDER_NOTIFICATION"),
+            RESERVATION_ACCESS_PIN_NOTIFICATION("RESERVATION_ACCESS_PIN_NOTIFICATION"),
+            ACCESS_POINT_OPEN_TOO_LONG_NOTIFICATION("ACCESS_POINT_OPEN_TOO_LONG_NOTIFICATION"),
+            LPR_CAMERA_HEARTBEAT_STALE_NOTIFICATION("LPR_CAMERA_HEARTBEAT_STALE_NOTIFICATION"),
+            LPR_EXIT_GRACE_SUMMARY_NOTIFICATION("LPR_EXIT_GRACE_SUMMARY_NOTIFICATION"),
+            QR_ACCESS_METHOD_NOTIFICATION("QR_ACCESS_METHOD_NOTIFICATION"),
+            WEBHOOK_DELIVERY_DEGRADED_NOTIFICATION("WEBHOOK_DELIVERY_DEGRADED_NOTIFICATION"),
+            WEBHOOK_DELIVERY_PERMANENTLY_FAILED_NOTIFICATION("WEBHOOK_DELIVERY_PERMANENTLY_FAILED_NOTIFICATION"),
+            TASK_REMINDER_NOTIFICATION("TASK_REMINDER_NOTIFICATION"),
+            TASK_DEADLINE_NOTIFICATION("TASK_DEADLINE_NOTIFICATION"),
+            TASK_ASSIGNED_NOTIFICATION("TASK_ASSIGNED_NOTIFICATION"),
+            TASK_RESOLVED_NOTIFICATION("TASK_RESOLVED_NOTIFICATION"),
+            TASK_UNASSIGNED_NOTIFICATION("TASK_UNASSIGNED_NOTIFICATION"),
+            TASK_VIEW_DIGEST_NOTIFICATION("TASK_VIEW_DIGEST_NOTIFICATION"),
+            HOLIDAY_OPENING_HOURS_REMINDER_NOTIFICATION("HOLIDAY_OPENING_HOURS_REMINDER_NOTIFICATION"),
+            ORGANIZATION_INVITE_NOTIFICATION("ORGANIZATION_INVITE_NOTIFICATION"),
+            EXTERNAL_NOTIFICATION("EXTERNAL_NOTIFICATION"),
+            AUTOMATION_CUSTOMER_MESSAGE("AUTOMATION_CUSTOMER_MESSAGE"),
+            AUTOMATION_STAFF_NOTIFICATION("AUTOMATION_STAFF_NOTIFICATION"),
+            AUTOMATION_RUN_FAILED_NOTIFICATION("AUTOMATION_RUN_FAILED_NOTIFICATION");
+
+            private final String value;
+
+            NotificationType(String value) {
+                this.value = value;
+            }
+
+            @Override
+            public String getValue() {
+                return value;
+            }
+        }
+
+        /** Values the API accepts for {@code source}. */
+        public enum Source implements com.microsoft.kiota.serialization.ValuedEnum {
+            INTERNAL("INTERNAL"),
+            EXTERNAL("EXTERNAL");
+
+            private final String value;
+
+            Source(String value) {
+                this.value = value;
+            }
+
+            @Override
+            public String getValue() {
+                return value;
+            }
+        }
+
+        /** Values the API accepts for {@code overviewAttemptFilter}. */
+        public enum OverviewAttemptFilter implements com.microsoft.kiota.serialization.ValuedEnum {
+            BOUNCED("BOUNCED"),
+            FAILED("FAILED"),
+            PENDING("PENDING"),
+            RECENT("RECENT");
+
+            private final String value;
+
+            OverviewAttemptFilter(String value) {
+                this.value = value;
+            }
+
+            @Override
+            public String getValue() {
+                return value;
+            }
+        }
+
+        /** Values the API accepts for {@code deliveryChannel}. */
+        public enum DeliveryChannel implements com.microsoft.kiota.serialization.ValuedEnum {
+            EMAIL("EMAIL"),
+            SMS("SMS"),
+            POST("POST"),
+            WHATSAPP("WHATSAPP"),
+            PUSH("PUSH"),
+            VOICE("VOICE");
+
+            private final String value;
+
+            DeliveryChannel(String value) {
+                this.value = value;
+            }
+
+            @Override
+            public String getValue() {
+                return value;
+            }
+        }
+
+        @Override
+        public java.util.LinkedHashMap<String, Object> toQueryMap() {
+            java.util.LinkedHashMap<String, Object> query = new java.util.LinkedHashMap<>();
+            query.put("page", page);
+            query.put("limit", limit);
+            query.put("sortBy", sortBy);
+            query.put("sortDir", sortDir);
+            query.put("include", include);
+            query.put("createdByApiKeyId", createdByApiKeyId);
+            query.put("customerId", customerId);
+            query.put("invoiceId", invoiceId);
+            query.put("paymentId", paymentId);
+            query.put("triggeredByUserId", triggeredByUserId);
+            query.put("recipientUserId", recipientUserId);
+            query.put("notificationType", notificationType);
+            query.put("source", source);
+            query.put("recipientReadAt", recipientReadAt);
+            query.put("createdAt", createdAt);
+            query.put("updatedAt", updatedAt);
+            query.put("notificationName", notificationName);
+            query.put("externalSource", externalSource);
+            query.put("externalReference", externalReference);
+            query.put("createdByApiKeyName", createdByApiKeyName);
+            query.put("metadata", metadata);
+            query.put("hasEmailDeliveries", hasEmailDeliveries);
+            query.put("hasNoEmailDeliveries", hasNoEmailDeliveries);
+            query.put("hasSmsDeliveries", hasSmsDeliveries);
+            query.put("hasNoSmsDeliveries", hasNoSmsDeliveries);
+            query.put("hasPostDeliveries", hasPostDeliveries);
+            query.put("hasNoPostDeliveries", hasNoPostDeliveries);
+            query.put("hasWhatsappDeliveries", hasWhatsappDeliveries);
+            query.put("hasNoWhatsappDeliveries", hasNoWhatsappDeliveries);
+            query.put("hasPushDeliveries", hasPushDeliveries);
+            query.put("hasNoPushDeliveries", hasNoPushDeliveries);
+            query.put("hasVoiceDeliveries", hasVoiceDeliveries);
+            query.put("hasNoVoiceDeliveries", hasNoVoiceDeliveries);
+            query.put("emailDeliveryId", emailDeliveryId);
+            query.put("smsDeliveryId", smsDeliveryId);
+            query.put("postDeliveryId", postDeliveryId);
+            query.put("whatsappDeliveryId", whatsappDeliveryId);
+            query.put("pushDeliveryId", pushDeliveryId);
+            query.put("voiceDeliveryId", voiceDeliveryId);
+            query.put("hasCustomer", hasCustomer);
+            query.put("hasNoCustomer", hasNoCustomer);
+            query.put("hasInvoice", hasInvoice);
+            query.put("hasNoInvoice", hasNoInvoice);
+            query.put("hasPayment", hasPayment);
+            query.put("hasNoPayment", hasNoPayment);
+            query.put("hasTriggeredByUser", hasTriggeredByUser);
+            query.put("hasNoTriggeredByUser", hasNoTriggeredByUser);
+            query.put("overviewAttemptFilter", overviewAttemptFilter);
+            query.put("deliveryChannel", deliveryChannel);
+            query.put("search", search);
+            return query;
+        }
     }
 
     /**
@@ -28,7 +533,16 @@ public final class NotificationsResource {
      *
      * Lists notification deliveries with pagination, filtering, sorting, and includes. Use overviewAttemptFilter for card-specific status scopes, deliveryChannel to filter by channel (EMAIL, SMS, POST, WHATSAPP, PUSH), and include for relations.
      */
-    public eu.tillor.sdk.Page<eu.tillor.sdk.generated.models.NotificationDeliveryWithRelations> listDeliveries(Consumer<eu.tillor.sdk.generated.orgs.item.notifications.NotificationsRequestBuilder.GetQueryParameters> options) {
+    public eu.tillor.sdk.Page<eu.tillor.sdk.generated.models.NotificationDeliveryWithRelations> listDeliveries(Consumer<ListDeliveriesQuery> options, RequestOptions request) {
+        return ctx.page(Ops.O650, new String[] {}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.notifications.NotificationsRequestBuilder(p, a), (b, c) -> b.get(rc -> c.accept(rc)), r -> r.getItems(), r -> r.getMeta(), ClientContext.query(new ListDeliveriesQuery(), options), request);
+    }
+
+    /**
+     * List Notification Deliveries
+     *
+     * Lists notification deliveries with pagination, filtering, sorting, and includes. Use overviewAttemptFilter for card-specific status scopes, deliveryChannel to filter by channel (EMAIL, SMS, POST, WHATSAPP, PUSH), and include for relations.
+     */
+    public eu.tillor.sdk.Page<eu.tillor.sdk.generated.models.NotificationDeliveryWithRelations> listDeliveries(Consumer<ListDeliveriesQuery> options) {
         return listDeliveries(options, null);
     }
 
@@ -46,8 +560,8 @@ public final class NotificationsResource {
      *
      * Lists notification deliveries with pagination, filtering, sorting, and includes. Use overviewAttemptFilter for card-specific status scopes, deliveryChannel to filter by channel (EMAIL, SMS, POST, WHATSAPP, PUSH), and include for relations.
      */
-    public eu.tillor.sdk.PageIterable<eu.tillor.sdk.generated.models.NotificationDeliveryWithRelations> iterateDeliveries(Consumer<eu.tillor.sdk.generated.orgs.item.notifications.NotificationsRequestBuilder.GetQueryParameters> options, RequestOptions request) {
-        return ctx.iterate(Ops.O650, new String[] {}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.notifications.NotificationsRequestBuilder(p, a), (b, c, page) -> b.get(rc -> { c.accept(rc); if (options != null) options.accept(rc.queryParameters); if (page != null) rc.queryParameters.page = page; }), r -> r.getItems(), r -> r.getMeta(), request);
+    public eu.tillor.sdk.PageIterable<eu.tillor.sdk.generated.models.NotificationDeliveryWithRelations> iterateDeliveries(Consumer<ListDeliveriesQuery> options, RequestOptions request) {
+        return ctx.iterate(Ops.O650, new String[] {}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.notifications.NotificationsRequestBuilder(p, a), (b, c) -> b.get(rc -> c.accept(rc)), r -> r.getItems(), r -> r.getMeta(), ClientContext.query(new ListDeliveriesQuery(), options), request);
     }
 
     /**
@@ -55,7 +569,7 @@ public final class NotificationsResource {
      *
      * Lists notification deliveries with pagination, filtering, sorting, and includes. Use overviewAttemptFilter for card-specific status scopes, deliveryChannel to filter by channel (EMAIL, SMS, POST, WHATSAPP, PUSH), and include for relations.
      */
-    public eu.tillor.sdk.PageIterable<eu.tillor.sdk.generated.models.NotificationDeliveryWithRelations> iterateDeliveries(Consumer<eu.tillor.sdk.generated.orgs.item.notifications.NotificationsRequestBuilder.GetQueryParameters> options) {
+    public eu.tillor.sdk.PageIterable<eu.tillor.sdk.generated.models.NotificationDeliveryWithRelations> iterateDeliveries(Consumer<ListDeliveriesQuery> options) {
         return iterateDeliveries(options, null);
     }
 
@@ -68,13 +582,45 @@ public final class NotificationsResource {
         return iterateDeliveries(null, null);
     }
 
-    /**
-     * Get Notification Delivery
-     *
-     * Retrieves a notification delivery by its ID. Use include for relations.
-     */
-    public eu.tillor.sdk.generated.models.NotificationDeliveryWithRelations getDelivery(String id, Consumer<eu.tillor.sdk.generated.orgs.item.notifications.item.NotificationsItemRequestBuilder.GetQueryParameters> options, RequestOptions request) {
-        return ctx.send(Ops.O651, new String[] {id}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.notifications.item.NotificationsItemRequestBuilder(p, a), (b, c, page) -> b.get(rc -> { c.accept(rc); if (options != null) options.accept(rc.queryParameters); }), request);
+    /** Query parameters of {@code notifications.getDelivery}. Unset fields are not sent. */
+    public static final class GetDeliveryQuery implements eu.tillor.sdk.internal.TillorQuery {
+        /**
+         * Accepts: ("customer" | "invoice" | "payment" | "triggeredByUser" | "emailDeliveries" | "smsDeliveries" | "postDeliveries" | "whatsappDeliveries" | "pushDeliveries" | "voiceDeliveries")[].
+         * The values are in {@link Include}.
+         */
+        public java.util.List<Include> include;
+
+        /** Values the API accepts for {@code include}. */
+        public enum Include implements com.microsoft.kiota.serialization.ValuedEnum {
+            Customer("customer"),
+            Invoice("invoice"),
+            Payment("payment"),
+            TriggeredByUser("triggeredByUser"),
+            EmailDeliveries("emailDeliveries"),
+            SmsDeliveries("smsDeliveries"),
+            PostDeliveries("postDeliveries"),
+            WhatsappDeliveries("whatsappDeliveries"),
+            PushDeliveries("pushDeliveries"),
+            VoiceDeliveries("voiceDeliveries");
+
+            private final String value;
+
+            Include(String value) {
+                this.value = value;
+            }
+
+            @Override
+            public String getValue() {
+                return value;
+            }
+        }
+
+        @Override
+        public java.util.LinkedHashMap<String, Object> toQueryMap() {
+            java.util.LinkedHashMap<String, Object> query = new java.util.LinkedHashMap<>();
+            query.put("include", include);
+            return query;
+        }
     }
 
     /**
@@ -82,7 +628,16 @@ public final class NotificationsResource {
      *
      * Retrieves a notification delivery by its ID. Use include for relations.
      */
-    public eu.tillor.sdk.generated.models.NotificationDeliveryWithRelations getDelivery(String id, Consumer<eu.tillor.sdk.generated.orgs.item.notifications.item.NotificationsItemRequestBuilder.GetQueryParameters> options) {
+    public eu.tillor.sdk.generated.models.NotificationDeliveryWithRelations getDelivery(String id, Consumer<GetDeliveryQuery> options, RequestOptions request) {
+        return ctx.send(Ops.O651, new String[] {id}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.notifications.item.NotificationsItemRequestBuilder(p, a), (b, c) -> b.get(rc -> c.accept(rc)), ClientContext.query(new GetDeliveryQuery(), options), request);
+    }
+
+    /**
+     * Get Notification Delivery
+     *
+     * Retrieves a notification delivery by its ID. Use include for relations.
+     */
+    public eu.tillor.sdk.generated.models.NotificationDeliveryWithRelations getDelivery(String id, Consumer<GetDeliveryQuery> options) {
         return getDelivery(id, options, null);
     }
 
@@ -101,7 +656,7 @@ public final class NotificationsResource {
      * Registers a notification that your own system already sent (e.g. an email to a customer) so staff can see it in Tillor. Tillor does not send anything. Idempotent on externalSource + externalReference: repeating the call returns the existing notification. Read registered notifications with GET /notifications?source=EXTERNAL. Requires the notifications:external:write permission.
      */
     public eu.tillor.sdk.generated.models.NotificationDeliveryWithRelationsForCreateExternalNotification createExternal(eu.tillor.sdk.generated.orgs.item.notifications.external.ExternalPostRequestBody body, RequestOptions request) {
-        return ctx.send(Ops.O652, new String[] {}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.notifications.external.ExternalRequestBuilder(p, a), (b, c, page) -> b.post(body, rc -> c.accept(rc)), request);
+        return ctx.send(Ops.O652, new String[] {}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.notifications.external.ExternalRequestBuilder(p, a), (b, c) -> b.post(body, rc -> c.accept(rc)), null, request);
     }
 
     /**
@@ -119,7 +674,7 @@ public final class NotificationsResource {
      * Permanently deletes an externally registered notification. Only notifications you registered yourself, unless you hold notifications:external:manage-others. Notifications sent by Tillor cannot be deleted.
      */
     public java.io.InputStream deleteExternal(String id, RequestOptions request) {
-        return ctx.send(Ops.O653, new String[] {id}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.notifications.external.item.ExternalItemRequestBuilder(p, a), (b, c, page) -> b.delete(rc -> c.accept(rc)), request);
+        return ctx.send(Ops.O653, new String[] {id}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.notifications.external.item.ExternalItemRequestBuilder(p, a), (b, c) -> b.delete(rc -> c.accept(rc)), null, request);
     }
 
     /**
@@ -137,7 +692,7 @@ public final class NotificationsResource {
      * Updates the status, timestamps or content of an externally registered notification. Only notifications you registered yourself, unless you hold notifications:external:manage-others. Notifications sent by Tillor cannot be changed.
      */
     public eu.tillor.sdk.generated.models.NotificationDeliveryWithRelationsForCreateExternalNotification updateExternal(String id, eu.tillor.sdk.generated.orgs.item.notifications.external.item.ExternalPatchRequestBody body, RequestOptions request) {
-        return ctx.send(Ops.O654, new String[] {id}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.notifications.external.item.ExternalItemRequestBuilder(p, a), (b, c, page) -> b.patch(body, rc -> c.accept(rc)), request);
+        return ctx.send(Ops.O654, new String[] {id}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.notifications.external.item.ExternalItemRequestBuilder(p, a), (b, c) -> b.patch(body, rc -> c.accept(rc)), null, request);
     }
 
     /**

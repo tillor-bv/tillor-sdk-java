@@ -52,7 +52,7 @@ public class TaskWithRelationsForGetTaskByIdBlockedBy implements AdditionalDataH
      */
     @jakarta.annotation.Nonnull
     public Map<String, Object> getAdditionalData() {
-        return this.additionalData;
+        return eu.tillor.sdk.internal.Json.nativeValues(this.additionalData);
     }
     /**
      * Gets the blockedTaskId property value. The blockedTaskId property
@@ -109,7 +109,7 @@ public class TaskWithRelationsForGetTaskByIdBlockedBy implements AdditionalDataH
         writer.writeStringValue("blockerTaskId", this.getBlockerTaskId());
         writer.writeOffsetDateTimeValue("createdAt", this.getCreatedAt());
         writer.writeStringValue("id", this.getId());
-        writer.writeAdditionalData(this.getAdditionalData());
+        writer.writeAdditionalData(eu.tillor.sdk.internal.Json.nodeValues(this.getAdditionalData()));
     }
     /**
      * Sets the AdditionalData property value. Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.

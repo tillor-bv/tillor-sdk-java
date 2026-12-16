@@ -47,7 +47,7 @@ public class SyncPaymentsPostResponse implements AdditionalDataHolder, Parsable 
      */
     @jakarta.annotation.Nonnull
     public Map<String, Object> getAdditionalData() {
-        return this.additionalData;
+        return eu.tillor.sdk.internal.Json.nativeValues(this.additionalData);
     }
     /**
      * Gets the failed property value. The failed property
@@ -94,7 +94,7 @@ public class SyncPaymentsPostResponse implements AdditionalDataHolder, Parsable 
         writer.writeCollectionOfObjectValues("failed", this.getFailed());
         writer.writeIntegerValue("skipped", this.getSkipped());
         writer.writeIntegerValue("synced", this.getSynced());
-        writer.writeAdditionalData(this.getAdditionalData());
+        writer.writeAdditionalData(eu.tillor.sdk.internal.Json.nodeValues(this.getAdditionalData()));
     }
     /**
      * Sets the AdditionalData property value. Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.

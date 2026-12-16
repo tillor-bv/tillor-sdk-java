@@ -14,13 +14,319 @@ public final class PrintQueueResource {
         this.ctx = ctx;
     }
 
-    /**
-     * List print queue jobs
-     *
-     * Lists print queue jobs with pagination, filtering, and sorting. Use status and type filters to monitor pending, processing, completed, or failed jobs.
-     */
-    public eu.tillor.sdk.Page<eu.tillor.sdk.generated.models.PrintQueueJobWithRelations> listJobs(Consumer<eu.tillor.sdk.generated.orgs.item.printqueue.PrintQueueRequestBuilder.GetQueryParameters> options, RequestOptions request) {
-        return ctx.page(Ops.O628, new String[] {}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.printqueue.PrintQueueRequestBuilder(p, a), (b, c, page) -> b.get(rc -> { c.accept(rc); if (options != null) options.accept(rc.queryParameters); if (page != null) rc.queryParameters.page = page; }), r -> r.getItems(), r -> r.getMeta(), request);
+    /** Query parameters of {@code printQueue.listJobs}. Unset fields are not sent. */
+    public static final class ListJobsQuery implements eu.tillor.sdk.internal.TillorQuery {
+        /**
+         * Accepts: integer.
+         */
+        public Integer page;
+        /**
+         * Accepts: integer.
+         */
+        public Integer limit;
+        /**
+         * Accepts: "id" | "type" | "referenceId" | "status" | "invoiceId" | "paymentReportId" | "accessMethodId" | "identityDocumentScanId" | "taskId" | "documentId" | "pdfUrl" | "scheduledAt" | "attemptCount" | "lastError" | "claimedAt" | "finishedAt" | "createdAt" | "updatedAt".
+         * The values are in {@link SortBy}.
+         */
+        public SortBy sortBy;
+        /**
+         * Accepts: "asc" | "desc".
+         * The values are in {@link SortDir}.
+         */
+        public SortDir sortDir;
+        /**
+         * Accepts: ("invoice" | "paymentReport" | "accessMethod" | "identityDocumentScan" | "task" | "document")[].
+         * The values are in {@link Include}.
+         */
+        public java.util.List<Include> include;
+        /**
+         * Accepts: string | string[] | null.
+         * Build it with {@link eu.tillor.sdk.Filter}.
+         */
+        public eu.tillor.sdk.Filter invoiceId;
+        /**
+         * Accepts: string | string[] | null.
+         * Build it with {@link eu.tillor.sdk.Filter}.
+         */
+        public eu.tillor.sdk.Filter paymentReportId;
+        /**
+         * Accepts: string | string[] | null.
+         * Build it with {@link eu.tillor.sdk.Filter}.
+         */
+        public eu.tillor.sdk.Filter accessMethodId;
+        /**
+         * Accepts: string | string[] | null.
+         * Build it with {@link eu.tillor.sdk.Filter}.
+         */
+        public eu.tillor.sdk.Filter identityDocumentScanId;
+        /**
+         * Accepts: string | string[] | null.
+         * Build it with {@link eu.tillor.sdk.Filter}.
+         */
+        public eu.tillor.sdk.Filter taskId;
+        /**
+         * Accepts: string | string[] | null.
+         * Build it with {@link eu.tillor.sdk.Filter}.
+         */
+        public eu.tillor.sdk.Filter documentId;
+        /**
+         * Accepts: "INVOICE_A4" | "INVOICE_POS" | "PAYMENT_REPORT" | "IDENTITY_DOCUMENT_SCAN" | "ACCESS_METHOD_POS" | "TASK_A4" | "TASK_POS" | "DOCUMENT_A4" | ("INVOICE_A4" | "INVOICE_POS" | "PAYMENT_REPORT" | "IDENTITY_DOCUMENT_SCAN" | "ACCESS_METHOD_POS" | "TASK_A4" | "TASK_POS" | "DOCUMENT_A4")[] | {in, notIn}.
+         * Build it with {@link eu.tillor.sdk.Filter}; the values are in {@link Type}.
+         */
+        public eu.tillor.sdk.Filter type;
+        /**
+         * Accepts: "PENDING" | "SCHEDULED" | "PROCESSING" | "COMPLETED" | "FAILED" | "CANCELLED" | ("PENDING" | "SCHEDULED" | "PROCESSING" | "COMPLETED" | "FAILED" | "CANCELLED")[] | {in, notIn}.
+         * Build it with {@link eu.tillor.sdk.Filter}; the values are in {@link Status}.
+         */
+        public eu.tillor.sdk.Filter status;
+        /**
+         * Accepts: number | {or} | {min, max, eq}.
+         * Build it with {@link eu.tillor.sdk.Filter}.
+         */
+        public eu.tillor.sdk.Filter attemptCount;
+        /**
+         * Accepts: {from, to} | null.
+         * Build it with {@link eu.tillor.sdk.Filter}.
+         */
+        public eu.tillor.sdk.Filter scheduledAt;
+        /**
+         * Accepts: {from, to} | null.
+         * Build it with {@link eu.tillor.sdk.Filter}.
+         */
+        public eu.tillor.sdk.Filter claimedAt;
+        /**
+         * Accepts: {from, to} | null.
+         * Build it with {@link eu.tillor.sdk.Filter}.
+         */
+        public eu.tillor.sdk.Filter finishedAt;
+        /**
+         * Accepts: {from, to} | null.
+         * Build it with {@link eu.tillor.sdk.Filter}.
+         */
+        public eu.tillor.sdk.Filter createdAt;
+        /**
+         * Accepts: {from, to} | null.
+         * Build it with {@link eu.tillor.sdk.Filter}.
+         */
+        public eu.tillor.sdk.Filter updatedAt;
+        /**
+         * Accepts: string | string[] | {in, contains, startsWith, endsWith, mode}.
+         * Build it with {@link eu.tillor.sdk.Filter}.
+         */
+        public eu.tillor.sdk.Filter referenceId;
+        /**
+         * Accepts: string | string[] | {in, contains, startsWith, endsWith, mode}.
+         * Build it with {@link eu.tillor.sdk.Filter}.
+         */
+        public eu.tillor.sdk.Filter pdfUrl;
+        /**
+         * Accepts: string | string[] | {in, contains, startsWith, endsWith, mode}.
+         * Build it with {@link eu.tillor.sdk.Filter}.
+         */
+        public eu.tillor.sdk.Filter lastError;
+        /**
+         * Accepts: boolean.
+         */
+        public Boolean hasInvoice;
+        /**
+         * Accepts: boolean.
+         */
+        public Boolean hasNoInvoice;
+        /**
+         * Accepts: boolean.
+         */
+        public Boolean hasPaymentReport;
+        /**
+         * Accepts: boolean.
+         */
+        public Boolean hasNoPaymentReport;
+        /**
+         * Accepts: boolean.
+         */
+        public Boolean hasAccessMethod;
+        /**
+         * Accepts: boolean.
+         */
+        public Boolean hasNoAccessMethod;
+        /**
+         * Accepts: boolean.
+         */
+        public Boolean hasIdentityDocumentScan;
+        /**
+         * Accepts: boolean.
+         */
+        public Boolean hasNoIdentityDocumentScan;
+        /**
+         * Accepts: boolean.
+         */
+        public Boolean hasTask;
+        /**
+         * Accepts: boolean.
+         */
+        public Boolean hasNoTask;
+        /**
+         * Accepts: boolean.
+         */
+        public Boolean hasDocument;
+        /**
+         * Accepts: boolean.
+         */
+        public Boolean hasNoDocument;
+
+        /** Values the API accepts for {@code sortBy}. */
+        public enum SortBy implements com.microsoft.kiota.serialization.ValuedEnum {
+            Id("id"),
+            Type("type"),
+            ReferenceId("referenceId"),
+            Status("status"),
+            InvoiceId("invoiceId"),
+            PaymentReportId("paymentReportId"),
+            AccessMethodId("accessMethodId"),
+            IdentityDocumentScanId("identityDocumentScanId"),
+            TaskId("taskId"),
+            DocumentId("documentId"),
+            PdfUrl("pdfUrl"),
+            ScheduledAt("scheduledAt"),
+            AttemptCount("attemptCount"),
+            LastError("lastError"),
+            ClaimedAt("claimedAt"),
+            FinishedAt("finishedAt"),
+            CreatedAt("createdAt"),
+            UpdatedAt("updatedAt");
+
+            private final String value;
+
+            SortBy(String value) {
+                this.value = value;
+            }
+
+            @Override
+            public String getValue() {
+                return value;
+            }
+        }
+
+        /** Values the API accepts for {@code sortDir}. */
+        public enum SortDir implements com.microsoft.kiota.serialization.ValuedEnum {
+            Asc("asc"),
+            Desc("desc");
+
+            private final String value;
+
+            SortDir(String value) {
+                this.value = value;
+            }
+
+            @Override
+            public String getValue() {
+                return value;
+            }
+        }
+
+        /** Values the API accepts for {@code include}. */
+        public enum Include implements com.microsoft.kiota.serialization.ValuedEnum {
+            Invoice("invoice"),
+            PaymentReport("paymentReport"),
+            AccessMethod("accessMethod"),
+            IdentityDocumentScan("identityDocumentScan"),
+            Task("task"),
+            Document("document");
+
+            private final String value;
+
+            Include(String value) {
+                this.value = value;
+            }
+
+            @Override
+            public String getValue() {
+                return value;
+            }
+        }
+
+        /** Values the API accepts for {@code type}. */
+        public enum Type implements com.microsoft.kiota.serialization.ValuedEnum {
+            INVOICE_A4("INVOICE_A4"),
+            INVOICE_POS("INVOICE_POS"),
+            PAYMENT_REPORT("PAYMENT_REPORT"),
+            IDENTITY_DOCUMENT_SCAN("IDENTITY_DOCUMENT_SCAN"),
+            ACCESS_METHOD_POS("ACCESS_METHOD_POS"),
+            TASK_A4("TASK_A4"),
+            TASK_POS("TASK_POS"),
+            DOCUMENT_A4("DOCUMENT_A4");
+
+            private final String value;
+
+            Type(String value) {
+                this.value = value;
+            }
+
+            @Override
+            public String getValue() {
+                return value;
+            }
+        }
+
+        /** Values the API accepts for {@code status}. */
+        public enum Status implements com.microsoft.kiota.serialization.ValuedEnum {
+            PENDING("PENDING"),
+            SCHEDULED("SCHEDULED"),
+            PROCESSING("PROCESSING"),
+            COMPLETED("COMPLETED"),
+            FAILED("FAILED"),
+            CANCELLED("CANCELLED");
+
+            private final String value;
+
+            Status(String value) {
+                this.value = value;
+            }
+
+            @Override
+            public String getValue() {
+                return value;
+            }
+        }
+
+        @Override
+        public java.util.LinkedHashMap<String, Object> toQueryMap() {
+            java.util.LinkedHashMap<String, Object> query = new java.util.LinkedHashMap<>();
+            query.put("page", page);
+            query.put("limit", limit);
+            query.put("sortBy", sortBy);
+            query.put("sortDir", sortDir);
+            query.put("include", include);
+            query.put("invoiceId", invoiceId);
+            query.put("paymentReportId", paymentReportId);
+            query.put("accessMethodId", accessMethodId);
+            query.put("identityDocumentScanId", identityDocumentScanId);
+            query.put("taskId", taskId);
+            query.put("documentId", documentId);
+            query.put("type", type);
+            query.put("status", status);
+            query.put("attemptCount", attemptCount);
+            query.put("scheduledAt", scheduledAt);
+            query.put("claimedAt", claimedAt);
+            query.put("finishedAt", finishedAt);
+            query.put("createdAt", createdAt);
+            query.put("updatedAt", updatedAt);
+            query.put("referenceId", referenceId);
+            query.put("pdfUrl", pdfUrl);
+            query.put("lastError", lastError);
+            query.put("hasInvoice", hasInvoice);
+            query.put("hasNoInvoice", hasNoInvoice);
+            query.put("hasPaymentReport", hasPaymentReport);
+            query.put("hasNoPaymentReport", hasNoPaymentReport);
+            query.put("hasAccessMethod", hasAccessMethod);
+            query.put("hasNoAccessMethod", hasNoAccessMethod);
+            query.put("hasIdentityDocumentScan", hasIdentityDocumentScan);
+            query.put("hasNoIdentityDocumentScan", hasNoIdentityDocumentScan);
+            query.put("hasTask", hasTask);
+            query.put("hasNoTask", hasNoTask);
+            query.put("hasDocument", hasDocument);
+            query.put("hasNoDocument", hasNoDocument);
+            return query;
+        }
     }
 
     /**
@@ -28,7 +334,16 @@ public final class PrintQueueResource {
      *
      * Lists print queue jobs with pagination, filtering, and sorting. Use status and type filters to monitor pending, processing, completed, or failed jobs.
      */
-    public eu.tillor.sdk.Page<eu.tillor.sdk.generated.models.PrintQueueJobWithRelations> listJobs(Consumer<eu.tillor.sdk.generated.orgs.item.printqueue.PrintQueueRequestBuilder.GetQueryParameters> options) {
+    public eu.tillor.sdk.Page<eu.tillor.sdk.generated.models.PrintQueueJobWithRelations> listJobs(Consumer<ListJobsQuery> options, RequestOptions request) {
+        return ctx.page(Ops.O628, new String[] {}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.printqueue.PrintQueueRequestBuilder(p, a), (b, c) -> b.get(rc -> c.accept(rc)), r -> r.getItems(), r -> r.getMeta(), ClientContext.query(new ListJobsQuery(), options), request);
+    }
+
+    /**
+     * List print queue jobs
+     *
+     * Lists print queue jobs with pagination, filtering, and sorting. Use status and type filters to monitor pending, processing, completed, or failed jobs.
+     */
+    public eu.tillor.sdk.Page<eu.tillor.sdk.generated.models.PrintQueueJobWithRelations> listJobs(Consumer<ListJobsQuery> options) {
         return listJobs(options, null);
     }
 
@@ -46,8 +361,8 @@ public final class PrintQueueResource {
      *
      * Lists print queue jobs with pagination, filtering, and sorting. Use status and type filters to monitor pending, processing, completed, or failed jobs.
      */
-    public eu.tillor.sdk.PageIterable<eu.tillor.sdk.generated.models.PrintQueueJobWithRelations> iterateJobs(Consumer<eu.tillor.sdk.generated.orgs.item.printqueue.PrintQueueRequestBuilder.GetQueryParameters> options, RequestOptions request) {
-        return ctx.iterate(Ops.O628, new String[] {}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.printqueue.PrintQueueRequestBuilder(p, a), (b, c, page) -> b.get(rc -> { c.accept(rc); if (options != null) options.accept(rc.queryParameters); if (page != null) rc.queryParameters.page = page; }), r -> r.getItems(), r -> r.getMeta(), request);
+    public eu.tillor.sdk.PageIterable<eu.tillor.sdk.generated.models.PrintQueueJobWithRelations> iterateJobs(Consumer<ListJobsQuery> options, RequestOptions request) {
+        return ctx.iterate(Ops.O628, new String[] {}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.printqueue.PrintQueueRequestBuilder(p, a), (b, c) -> b.get(rc -> c.accept(rc)), r -> r.getItems(), r -> r.getMeta(), ClientContext.query(new ListJobsQuery(), options), request);
     }
 
     /**
@@ -55,7 +370,7 @@ public final class PrintQueueResource {
      *
      * Lists print queue jobs with pagination, filtering, and sorting. Use status and type filters to monitor pending, processing, completed, or failed jobs.
      */
-    public eu.tillor.sdk.PageIterable<eu.tillor.sdk.generated.models.PrintQueueJobWithRelations> iterateJobs(Consumer<eu.tillor.sdk.generated.orgs.item.printqueue.PrintQueueRequestBuilder.GetQueryParameters> options) {
+    public eu.tillor.sdk.PageIterable<eu.tillor.sdk.generated.models.PrintQueueJobWithRelations> iterateJobs(Consumer<ListJobsQuery> options) {
         return iterateJobs(options, null);
     }
 
@@ -74,7 +389,7 @@ public final class PrintQueueResource {
      * Returns whether printing is paused for the organization, and until when. While paused, instant and delayed print jobs stay queued and are not processed.
      */
     public eu.tillor.sdk.generated.orgs.item.printqueue.control.ControlGetResponse getControl(RequestOptions request) {
-        return ctx.send(Ops.O629, new String[] {}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.printqueue.control.ControlRequestBuilder(p, a), (b, c, page) -> b.get(rc -> c.accept(rc)), request);
+        return ctx.send(Ops.O629, new String[] {}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.printqueue.control.ControlRequestBuilder(p, a), (b, c) -> b.get(rc -> c.accept(rc)), null, request);
     }
 
     /**
@@ -92,7 +407,7 @@ public final class PrintQueueResource {
      * Pauses printing for a duration (15m, 1h, 4h, 6h, 1d, or until resumed) or resumes it. Jobs keep queueing while paused. Timed pauses schedule a flush when they expire; resuming flushes due jobs immediately.
      */
     public eu.tillor.sdk.generated.orgs.item.printqueue.pause.PausePostResponse setPaused(eu.tillor.sdk.generated.orgs.item.printqueue.pause.PausePostRequestBody body, RequestOptions request) {
-        return ctx.send(Ops.O630, new String[] {}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.printqueue.pause.PauseRequestBuilder(p, a), (b, c, page) -> b.post(body, rc -> c.accept(rc)), request);
+        return ctx.send(Ops.O630, new String[] {}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.printqueue.pause.PauseRequestBuilder(p, a), (b, c) -> b.post(body, rc -> c.accept(rc)), null, request);
     }
 
     /**
@@ -104,13 +419,41 @@ public final class PrintQueueResource {
         return setPaused(body, null);
     }
 
-    /**
-     * Get print queue job
-     *
-     * Retrieves a print queue job by its ID.
-     */
-    public eu.tillor.sdk.generated.models.PrintQueueJobWithRelations getJob(String id, Consumer<eu.tillor.sdk.generated.orgs.item.printqueue.item.PrintQueueItemRequestBuilder.GetQueryParameters> options, RequestOptions request) {
-        return ctx.send(Ops.O631, new String[] {id}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.printqueue.item.PrintQueueItemRequestBuilder(p, a), (b, c, page) -> b.get(rc -> { c.accept(rc); if (options != null) options.accept(rc.queryParameters); }), request);
+    /** Query parameters of {@code printQueue.getJob}. Unset fields are not sent. */
+    public static final class GetJobQuery implements eu.tillor.sdk.internal.TillorQuery {
+        /**
+         * Accepts: ("invoice" | "paymentReport" | "accessMethod" | "identityDocumentScan" | "task" | "document")[].
+         * The values are in {@link Include}.
+         */
+        public java.util.List<Include> include;
+
+        /** Values the API accepts for {@code include}. */
+        public enum Include implements com.microsoft.kiota.serialization.ValuedEnum {
+            Invoice("invoice"),
+            PaymentReport("paymentReport"),
+            AccessMethod("accessMethod"),
+            IdentityDocumentScan("identityDocumentScan"),
+            Task("task"),
+            Document("document");
+
+            private final String value;
+
+            Include(String value) {
+                this.value = value;
+            }
+
+            @Override
+            public String getValue() {
+                return value;
+            }
+        }
+
+        @Override
+        public java.util.LinkedHashMap<String, Object> toQueryMap() {
+            java.util.LinkedHashMap<String, Object> query = new java.util.LinkedHashMap<>();
+            query.put("include", include);
+            return query;
+        }
     }
 
     /**
@@ -118,7 +461,16 @@ public final class PrintQueueResource {
      *
      * Retrieves a print queue job by its ID.
      */
-    public eu.tillor.sdk.generated.models.PrintQueueJobWithRelations getJob(String id, Consumer<eu.tillor.sdk.generated.orgs.item.printqueue.item.PrintQueueItemRequestBuilder.GetQueryParameters> options) {
+    public eu.tillor.sdk.generated.models.PrintQueueJobWithRelations getJob(String id, Consumer<GetJobQuery> options, RequestOptions request) {
+        return ctx.send(Ops.O631, new String[] {id}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.printqueue.item.PrintQueueItemRequestBuilder(p, a), (b, c) -> b.get(rc -> c.accept(rc)), ClientContext.query(new GetJobQuery(), options), request);
+    }
+
+    /**
+     * Get print queue job
+     *
+     * Retrieves a print queue job by its ID.
+     */
+    public eu.tillor.sdk.generated.models.PrintQueueJobWithRelations getJob(String id, Consumer<GetJobQuery> options) {
         return getJob(id, options, null);
     }
 
@@ -137,7 +489,7 @@ public final class PrintQueueResource {
      * Resets a failed print queue job to pending, clears attempt count and last error, and triggers a queue flush.
      */
     public eu.tillor.sdk.generated.models.PrintQueueJobWithRelationsForCancelPrintQueueJob retryJob(String id, RequestOptions request) {
-        return ctx.send(Ops.O632, new String[] {id}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.printqueue.item.retry.RetryRequestBuilder(p, a), (b, c, page) -> b.post(rc -> c.accept(rc)), request);
+        return ctx.send(Ops.O632, new String[] {id}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.printqueue.item.retry.RetryRequestBuilder(p, a), (b, c) -> b.post(rc -> c.accept(rc)), null, request);
     }
 
     /**
@@ -155,7 +507,7 @@ public final class PrintQueueResource {
      * Cancels a pending, scheduled, or failed print queue job so it will not be printed.
      */
     public eu.tillor.sdk.generated.models.PrintQueueJobWithRelationsForCancelPrintQueueJob cancelJob(String id, RequestOptions request) {
-        return ctx.send(Ops.O633, new String[] {id}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.printqueue.item.cancel.CancelRequestBuilder(p, a), (b, c, page) -> b.post(rc -> c.accept(rc)), request);
+        return ctx.send(Ops.O633, new String[] {id}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.printqueue.item.cancel.CancelRequestBuilder(p, a), (b, c) -> b.post(rc -> c.accept(rc)), null, request);
     }
 
     /**
@@ -173,7 +525,7 @@ public final class PrintQueueResource {
      * Promotes all scheduled print queue jobs to pending (due now), then schedules an immediate background run to process pending and due jobs for the organization. No-ops while printing is paused.
      */
     public eu.tillor.sdk.generated.orgs.item.printqueue.flush.FlushPostResponse flush(eu.tillor.sdk.generated.orgs.item.printqueue.flush.FlushPostRequestBody body, RequestOptions request) {
-        return ctx.send(Ops.O634, new String[] {}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.printqueue.flush.FlushRequestBuilder(p, a), (b, c, page) -> b.post(body, rc -> c.accept(rc)), request);
+        return ctx.send(Ops.O634, new String[] {}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.printqueue.flush.FlushRequestBuilder(p, a), (b, c) -> b.post(body, rc -> c.accept(rc)), null, request);
     }
 
     /**

@@ -42,11 +42,11 @@ public class PaymentReportWithRelations implements AdditionalDataHolder, Parsabl
     /**
      * The metadata property
      */
-    private UntypedNode metadata;
+    private Object metadata;
     /**
      * The mollieSettlement property
      */
-    private UntypedNode mollieSettlement;
+    private Object mollieSettlement;
     /**
      * The mollieSettlementId property
      */
@@ -101,7 +101,7 @@ public class PaymentReportWithRelations implements AdditionalDataHolder, Parsabl
      */
     @jakarta.annotation.Nonnull
     public Map<String, Object> getAdditionalData() {
-        return this.additionalData;
+        return eu.tillor.sdk.internal.Json.nativeValues(this.additionalData);
     }
     /**
      * Gets the bankAccountTransactions property value. Only in the response when the request has `include=bankAccountTransactions`.
@@ -156,8 +156,8 @@ public class PaymentReportWithRelations implements AdditionalDataHolder, Parsabl
         deserializerMap.put("displayId", (n) -> { this.setDisplayId(n.getStringValue()); });
         deserializerMap.put("eventLogs", (n) -> { this.setEventLogs(n.getCollectionOfObjectValues(EventLog::createFromDiscriminatorValue)); });
         deserializerMap.put("id", (n) -> { this.setId(n.getStringValue()); });
-        deserializerMap.put("metadata", (n) -> { this.setMetadata(n.getObjectValue(UntypedNode::createFromDiscriminatorValue)); });
-        deserializerMap.put("mollieSettlement", (n) -> { this.setMollieSettlement(n.getObjectValue(UntypedNode::createFromDiscriminatorValue)); });
+        deserializerMap.put("metadata", (n) -> { this.setMetadata(eu.tillor.sdk.internal.Json.toNative(n.getObjectValue(UntypedNode::createFromDiscriminatorValue))); });
+        deserializerMap.put("mollieSettlement", (n) -> { this.setMollieSettlement(eu.tillor.sdk.internal.Json.toNative(n.getObjectValue(UntypedNode::createFromDiscriminatorValue))); });
         deserializerMap.put("mollieSettlementId", (n) -> { this.setMollieSettlementId(n.getStringValue()); });
         deserializerMap.put("paymentCount", (n) -> { this.setPaymentCount(n.getDoubleValue()); });
         deserializerMap.put("payments", (n) -> { this.setPayments(n.getCollectionOfObjectValues(Payment::createFromDiscriminatorValue)); });
@@ -178,18 +178,18 @@ public class PaymentReportWithRelations implements AdditionalDataHolder, Parsabl
     }
     /**
      * Gets the metadata property value. The metadata property
-     * @return a {@link UntypedNode}
+     * @return a {@link Object}: a Map, List, String, Number, Boolean or null
      */
     @jakarta.annotation.Nullable
-    public UntypedNode getMetadata() {
+    public Object getMetadata() {
         return this.metadata;
     }
     /**
      * Gets the mollieSettlement property value. The mollieSettlement property
-     * @return a {@link UntypedNode}
+     * @return a {@link Object}: a Map, List, String, Number, Boolean or null
      */
     @jakarta.annotation.Nullable
-    public UntypedNode getMollieSettlement() {
+    public Object getMollieSettlement() {
         return this.mollieSettlement;
     }
     /**
@@ -268,8 +268,8 @@ public class PaymentReportWithRelations implements AdditionalDataHolder, Parsabl
         writer.writeStringValue("displayId", this.getDisplayId());
         writer.writeCollectionOfObjectValues("eventLogs", this.getEventLogs());
         writer.writeStringValue("id", this.getId());
-        writer.writeObjectValue("metadata", this.getMetadata());
-        writer.writeObjectValue("mollieSettlement", this.getMollieSettlement());
+        writer.writeObjectValue("metadata", eu.tillor.sdk.internal.Json.toNode(this.getMetadata()));
+        writer.writeObjectValue("mollieSettlement", eu.tillor.sdk.internal.Json.toNode(this.getMollieSettlement()));
         writer.writeStringValue("mollieSettlementId", this.getMollieSettlementId());
         writer.writeDoubleValue("paymentCount", this.getPaymentCount());
         writer.writeCollectionOfObjectValues("payments", this.getPayments());
@@ -278,7 +278,7 @@ public class PaymentReportWithRelations implements AdditionalDataHolder, Parsabl
         writer.writeEnumValue("status", this.getStatus());
         writer.writeDoubleValue("totalAmount", this.getTotalAmount());
         writer.writeOffsetDateTimeValue("updatedAt", this.getUpdatedAt());
-        writer.writeAdditionalData(this.getAdditionalData());
+        writer.writeAdditionalData(eu.tillor.sdk.internal.Json.nodeValues(this.getAdditionalData()));
     }
     /**
      * Sets the AdditionalData property value. Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.
@@ -333,14 +333,14 @@ public class PaymentReportWithRelations implements AdditionalDataHolder, Parsabl
      * Sets the metadata property value. The metadata property
      * @param value Value to set for the metadata property.
      */
-    public void setMetadata(@jakarta.annotation.Nullable final UntypedNode value) {
+    public void setMetadata(@jakarta.annotation.Nullable final Object value) {
         this.metadata = value;
     }
     /**
      * Sets the mollieSettlement property value. The mollieSettlement property
      * @param value Value to set for the mollieSettlement property.
      */
-    public void setMollieSettlement(@jakarta.annotation.Nullable final UntypedNode value) {
+    public void setMollieSettlement(@jakarta.annotation.Nullable final Object value) {
         this.mollieSettlement = value;
     }
     /**

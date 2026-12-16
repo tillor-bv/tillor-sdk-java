@@ -14,13 +14,24 @@ public final class WeatherResource {
         this.ctx = ctx;
     }
 
-    /**
-     * List daily weather
-     *
-     * Returns stored daily weather for the organization map center between two calendar dates (org timezone). Data is populated by scheduled sync tasks.
-     */
-    public eu.tillor.sdk.generated.orgs.item.weather.WeatherGetResponse listDaily(Consumer<eu.tillor.sdk.generated.orgs.item.weather.WeatherRequestBuilder.GetQueryParameters> options, RequestOptions request) {
-        return ctx.send(Ops.O412, new String[] {}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.weather.WeatherRequestBuilder(p, a), (b, c, page) -> b.get(rc -> { c.accept(rc); if (options != null) options.accept(rc.queryParameters); }), request);
+    /** Query parameters of {@code weather.listDaily}. Unset fields are not sent. */
+    public static final class ListDailyQuery implements eu.tillor.sdk.internal.TillorQuery {
+        /**
+         * Accepts: string.
+         */
+        public String from;
+        /**
+         * Accepts: string.
+         */
+        public String to;
+
+        @Override
+        public java.util.LinkedHashMap<String, Object> toQueryMap() {
+            java.util.LinkedHashMap<String, Object> query = new java.util.LinkedHashMap<>();
+            query.put("from", from);
+            query.put("to", to);
+            return query;
+        }
     }
 
     /**
@@ -28,7 +39,16 @@ public final class WeatherResource {
      *
      * Returns stored daily weather for the organization map center between two calendar dates (org timezone). Data is populated by scheduled sync tasks.
      */
-    public eu.tillor.sdk.generated.orgs.item.weather.WeatherGetResponse listDaily(Consumer<eu.tillor.sdk.generated.orgs.item.weather.WeatherRequestBuilder.GetQueryParameters> options) {
+    public eu.tillor.sdk.generated.orgs.item.weather.WeatherGetResponse listDaily(Consumer<ListDailyQuery> options, RequestOptions request) {
+        return ctx.send(Ops.O412, new String[] {}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.weather.WeatherRequestBuilder(p, a), (b, c) -> b.get(rc -> c.accept(rc)), ClientContext.query(new ListDailyQuery(), options), request);
+    }
+
+    /**
+     * List daily weather
+     *
+     * Returns stored daily weather for the organization map center between two calendar dates (org timezone). Data is populated by scheduled sync tasks.
+     */
+    public eu.tillor.sdk.generated.orgs.item.weather.WeatherGetResponse listDaily(Consumer<ListDailyQuery> options) {
         return listDaily(options, null);
     }
 

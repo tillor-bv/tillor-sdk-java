@@ -66,7 +66,7 @@ public class WalletPass implements AdditionalDataHolder, Parsable {
     /**
      * The deviceRawData property
      */
-    private UntypedNode deviceRawData;
+    private Object deviceRawData;
     /**
      * The id property
      */
@@ -137,7 +137,7 @@ public class WalletPass implements AdditionalDataHolder, Parsable {
      */
     @jakarta.annotation.Nonnull
     public Map<String, Object> getAdditionalData() {
-        return this.additionalData;
+        return eu.tillor.sdk.internal.Json.nativeValues(this.additionalData);
     }
     /**
      * Gets the appleLastRegisteredAt property value. The appleLastRegisteredAt property
@@ -229,10 +229,10 @@ public class WalletPass implements AdditionalDataHolder, Parsable {
     }
     /**
      * Gets the deviceRawData property value. The deviceRawData property
-     * @return a {@link UntypedNode}
+     * @return a {@link Object}: a Map, List, String, Number, Boolean or null
      */
     @jakarta.annotation.Nullable
-    public UntypedNode getDeviceRawData() {
+    public Object getDeviceRawData() {
         return this.deviceRawData;
     }
     /**
@@ -254,7 +254,7 @@ public class WalletPass implements AdditionalDataHolder, Parsable {
         deserializerMap.put("deviceName", (n) -> { this.setDeviceName(n.getStringValue()); });
         deserializerMap.put("deviceOs", (n) -> { this.setDeviceOs(n.getStringValue()); });
         deserializerMap.put("devicePlatform", (n) -> { this.setDevicePlatform(n.getStringValue()); });
-        deserializerMap.put("deviceRawData", (n) -> { this.setDeviceRawData(n.getObjectValue(UntypedNode::createFromDiscriminatorValue)); });
+        deserializerMap.put("deviceRawData", (n) -> { this.setDeviceRawData(eu.tillor.sdk.internal.Json.toNative(n.getObjectValue(UntypedNode::createFromDiscriminatorValue))); });
         deserializerMap.put("id", (n) -> { this.setId(n.getStringValue()); });
         deserializerMap.put("issuedUserAgent", (n) -> { this.setIssuedUserAgent(n.getStringValue()); });
         deserializerMap.put("issuedVia", (n) -> { this.setIssuedVia(n.getEnumValue(WalletPassIssuedVia::forValue)); });
@@ -365,7 +365,7 @@ public class WalletPass implements AdditionalDataHolder, Parsable {
         writer.writeStringValue("deviceName", this.getDeviceName());
         writer.writeStringValue("deviceOs", this.getDeviceOs());
         writer.writeStringValue("devicePlatform", this.getDevicePlatform());
-        writer.writeObjectValue("deviceRawData", this.getDeviceRawData());
+        writer.writeObjectValue("deviceRawData", eu.tillor.sdk.internal.Json.toNode(this.getDeviceRawData()));
         writer.writeStringValue("id", this.getId());
         writer.writeStringValue("issuedUserAgent", this.getIssuedUserAgent());
         writer.writeEnumValue("issuedVia", this.getIssuedVia());
@@ -376,7 +376,7 @@ public class WalletPass implements AdditionalDataHolder, Parsable {
         writer.writeStringValue("serialNumber", this.getSerialNumber());
         writer.writeOffsetDateTimeValue("updatedAt", this.getUpdatedAt());
         writer.writeStringValue("websiteShortCode", this.getWebsiteShortCode());
-        writer.writeAdditionalData(this.getAdditionalData());
+        writer.writeAdditionalData(eu.tillor.sdk.internal.Json.nodeValues(this.getAdditionalData()));
     }
     /**
      * Sets the accessMethodId property value. The accessMethodId property
@@ -473,7 +473,7 @@ public class WalletPass implements AdditionalDataHolder, Parsable {
      * Sets the deviceRawData property value. The deviceRawData property
      * @param value Value to set for the deviceRawData property.
      */
-    public void setDeviceRawData(@jakarta.annotation.Nullable final UntypedNode value) {
+    public void setDeviceRawData(@jakarta.annotation.Nullable final Object value) {
         this.deviceRawData = value;
     }
     /**

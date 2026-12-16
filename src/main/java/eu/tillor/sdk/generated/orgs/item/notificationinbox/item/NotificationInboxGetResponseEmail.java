@@ -18,7 +18,7 @@ public class NotificationInboxGetResponseEmail implements AdditionalDataHolder, 
     /**
      * The attachments property
      */
-    private UntypedNode attachments;
+    private Object attachments;
     /**
      * The body property
      */
@@ -61,14 +61,14 @@ public class NotificationInboxGetResponseEmail implements AdditionalDataHolder, 
      */
     @jakarta.annotation.Nonnull
     public Map<String, Object> getAdditionalData() {
-        return this.additionalData;
+        return eu.tillor.sdk.internal.Json.nativeValues(this.additionalData);
     }
     /**
      * Gets the attachments property value. The attachments property
-     * @return a {@link UntypedNode}
+     * @return a {@link Object}: a Map, List, String, Number, Boolean or null
      */
     @jakarta.annotation.Nullable
-    public UntypedNode getAttachments() {
+    public Object getAttachments() {
         return this.attachments;
     }
     /**
@@ -86,7 +86,7 @@ public class NotificationInboxGetResponseEmail implements AdditionalDataHolder, 
     @jakarta.annotation.Nonnull
     public Map<String, java.util.function.Consumer<ParseNode>> getFieldDeserializers() {
         final HashMap<String, java.util.function.Consumer<ParseNode>> deserializerMap = new HashMap<String, java.util.function.Consumer<ParseNode>>(6);
-        deserializerMap.put("attachments", (n) -> { this.setAttachments(n.getObjectValue(UntypedNode::createFromDiscriminatorValue)); });
+        deserializerMap.put("attachments", (n) -> { this.setAttachments(eu.tillor.sdk.internal.Json.toNative(n.getObjectValue(UntypedNode::createFromDiscriminatorValue))); });
         deserializerMap.put("body", (n) -> { this.setBody(n.getStringValue()); });
         deserializerMap.put("htmlBody", (n) -> { this.setHtmlBody(n.getStringValue()); });
         deserializerMap.put("id", (n) -> { this.setId(n.getStringValue()); });
@@ -132,13 +132,13 @@ public class NotificationInboxGetResponseEmail implements AdditionalDataHolder, 
      */
     public void serialize(@jakarta.annotation.Nonnull final SerializationWriter writer) {
         Objects.requireNonNull(writer);
-        writer.writeObjectValue("attachments", this.getAttachments());
+        writer.writeObjectValue("attachments", eu.tillor.sdk.internal.Json.toNode(this.getAttachments()));
         writer.writeStringValue("body", this.getBody());
         writer.writeStringValue("htmlBody", this.getHtmlBody());
         writer.writeStringValue("id", this.getId());
         writer.writeOffsetDateTimeValue("sentAt", this.getSentAt());
         writer.writeStringValue("subject", this.getSubject());
-        writer.writeAdditionalData(this.getAdditionalData());
+        writer.writeAdditionalData(eu.tillor.sdk.internal.Json.nodeValues(this.getAdditionalData()));
     }
     /**
      * Sets the AdditionalData property value. Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.
@@ -151,7 +151,7 @@ public class NotificationInboxGetResponseEmail implements AdditionalDataHolder, 
      * Sets the attachments property value. The attachments property
      * @param value Value to set for the attachments property.
      */
-    public void setAttachments(@jakarta.annotation.Nullable final UntypedNode value) {
+    public void setAttachments(@jakarta.annotation.Nullable final Object value) {
         this.attachments = value;
     }
     /**

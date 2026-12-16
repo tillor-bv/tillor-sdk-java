@@ -17,7 +17,7 @@ public class MandatesPostResponseMember1 implements AdditionalDataHolder, Parsab
     /**
      * The agreementId property
      */
-    private UntypedNode agreementId;
+    private Object agreementId;
     /**
      * The authorizationUrl property
      */
@@ -44,14 +44,14 @@ public class MandatesPostResponseMember1 implements AdditionalDataHolder, Parsab
      */
     @jakarta.annotation.Nonnull
     public Map<String, Object> getAdditionalData() {
-        return this.additionalData;
+        return eu.tillor.sdk.internal.Json.nativeValues(this.additionalData);
     }
     /**
      * Gets the agreementId property value. The agreementId property
-     * @return a {@link UntypedNode}
+     * @return a {@link Object}: a Map, List, String, Number, Boolean or null
      */
     @jakarta.annotation.Nullable
-    public UntypedNode getAgreementId() {
+    public Object getAgreementId() {
         return this.agreementId;
     }
     /**
@@ -69,7 +69,7 @@ public class MandatesPostResponseMember1 implements AdditionalDataHolder, Parsab
     @jakarta.annotation.Nonnull
     public Map<String, java.util.function.Consumer<ParseNode>> getFieldDeserializers() {
         final HashMap<String, java.util.function.Consumer<ParseNode>> deserializerMap = new HashMap<String, java.util.function.Consumer<ParseNode>>(2);
-        deserializerMap.put("agreementId", (n) -> { this.setAgreementId(n.getObjectValue(UntypedNode::createFromDiscriminatorValue)); });
+        deserializerMap.put("agreementId", (n) -> { this.setAgreementId(eu.tillor.sdk.internal.Json.toNative(n.getObjectValue(UntypedNode::createFromDiscriminatorValue))); });
         deserializerMap.put("authorizationUrl", (n) -> { this.setAuthorizationUrl(n.getStringValue()); });
         return deserializerMap;
     }
@@ -79,9 +79,9 @@ public class MandatesPostResponseMember1 implements AdditionalDataHolder, Parsab
      */
     public void serialize(@jakarta.annotation.Nonnull final SerializationWriter writer) {
         Objects.requireNonNull(writer);
-        writer.writeObjectValue("agreementId", this.getAgreementId());
+        writer.writeObjectValue("agreementId", eu.tillor.sdk.internal.Json.toNode(this.getAgreementId()));
         writer.writeStringValue("authorizationUrl", this.getAuthorizationUrl());
-        writer.writeAdditionalData(this.getAdditionalData());
+        writer.writeAdditionalData(eu.tillor.sdk.internal.Json.nodeValues(this.getAdditionalData()));
     }
     /**
      * Sets the AdditionalData property value. Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.
@@ -94,7 +94,7 @@ public class MandatesPostResponseMember1 implements AdditionalDataHolder, Parsab
      * Sets the agreementId property value. The agreementId property
      * @param value Value to set for the agreementId property.
      */
-    public void setAgreementId(@jakarta.annotation.Nullable final UntypedNode value) {
+    public void setAgreementId(@jakarta.annotation.Nullable final Object value) {
         this.agreementId = value;
     }
     /**

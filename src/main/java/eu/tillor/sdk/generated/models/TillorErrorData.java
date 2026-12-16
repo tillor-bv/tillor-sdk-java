@@ -21,7 +21,7 @@ public class TillorErrorData implements AdditionalDataHolder, Parsable {
     /**
      * What was wrong with the input (400 only).
      */
-    private UntypedNode issues;
+    private Object issues;
     /**
      * The spanId property
      */
@@ -52,7 +52,7 @@ public class TillorErrorData implements AdditionalDataHolder, Parsable {
      */
     @jakarta.annotation.Nonnull
     public Map<String, Object> getAdditionalData() {
-        return this.additionalData;
+        return eu.tillor.sdk.internal.Json.nativeValues(this.additionalData);
     }
     /**
      * Gets the domainCode property value. The specific error, stable across messages (4xx only).
@@ -70,17 +70,17 @@ public class TillorErrorData implements AdditionalDataHolder, Parsable {
     public Map<String, java.util.function.Consumer<ParseNode>> getFieldDeserializers() {
         final HashMap<String, java.util.function.Consumer<ParseNode>> deserializerMap = new HashMap<String, java.util.function.Consumer<ParseNode>>(4);
         deserializerMap.put("domainCode", (n) -> { this.setDomainCode(n.getStringValue()); });
-        deserializerMap.put("issues", (n) -> { this.setIssues(n.getObjectValue(UntypedNode::createFromDiscriminatorValue)); });
+        deserializerMap.put("issues", (n) -> { this.setIssues(eu.tillor.sdk.internal.Json.toNative(n.getObjectValue(UntypedNode::createFromDiscriminatorValue))); });
         deserializerMap.put("spanId", (n) -> { this.setSpanId(n.getStringValue()); });
         deserializerMap.put("traceId", (n) -> { this.setTraceId(n.getStringValue()); });
         return deserializerMap;
     }
     /**
      * Gets the issues property value. What was wrong with the input (400 only).
-     * @return a {@link UntypedNode}
+     * @return a {@link Object}: a Map, List, String, Number, Boolean or null
      */
     @jakarta.annotation.Nullable
-    public UntypedNode getIssues() {
+    public Object getIssues() {
         return this.issues;
     }
     /**
@@ -106,10 +106,10 @@ public class TillorErrorData implements AdditionalDataHolder, Parsable {
     public void serialize(@jakarta.annotation.Nonnull final SerializationWriter writer) {
         Objects.requireNonNull(writer);
         writer.writeStringValue("domainCode", this.getDomainCode());
-        writer.writeObjectValue("issues", this.getIssues());
+        writer.writeObjectValue("issues", eu.tillor.sdk.internal.Json.toNode(this.getIssues()));
         writer.writeStringValue("spanId", this.getSpanId());
         writer.writeStringValue("traceId", this.getTraceId());
-        writer.writeAdditionalData(this.getAdditionalData());
+        writer.writeAdditionalData(eu.tillor.sdk.internal.Json.nodeValues(this.getAdditionalData()));
     }
     /**
      * Sets the AdditionalData property value. Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.
@@ -129,7 +129,7 @@ public class TillorErrorData implements AdditionalDataHolder, Parsable {
      * Sets the issues property value. What was wrong with the input (400 only).
      * @param value Value to set for the issues property.
      */
-    public void setIssues(@jakarta.annotation.Nullable final UntypedNode value) {
+    public void setIssues(@jakarta.annotation.Nullable final Object value) {
         this.issues = value;
     }
     /**

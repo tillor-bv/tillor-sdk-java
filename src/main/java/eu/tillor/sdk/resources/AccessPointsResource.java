@@ -20,7 +20,7 @@ public final class AccessPointsResource {
      * Opens an access point by ID
      */
     public eu.tillor.sdk.generated.orgs.item.accesspoints.item.open.OpenPostResponse open(String accessPointId, RequestOptions request) {
-        return ctx.send(Ops.O515, new String[] {accessPointId}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.accesspoints.item.open.OpenRequestBuilder(p, a), (b, c, page) -> b.post(rc -> c.accept(rc)), request);
+        return ctx.send(Ops.O515, new String[] {accessPointId}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.accesspoints.item.open.OpenRequestBuilder(p, a), (b, c) -> b.post(rc -> c.accept(rc)), null, request);
     }
 
     /**
@@ -38,7 +38,7 @@ public final class AccessPointsResource {
      * Closes an access point by ID (optional closeConfig required for CONNECTOR)
      */
     public eu.tillor.sdk.generated.orgs.item.accesspoints.item.close.ClosePostResponse close(String accessPointId, RequestOptions request) {
-        return ctx.send(Ops.O516, new String[] {accessPointId}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.accesspoints.item.close.CloseRequestBuilder(p, a), (b, c, page) -> b.post(rc -> c.accept(rc)), request);
+        return ctx.send(Ops.O516, new String[] {accessPointId}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.accesspoints.item.close.CloseRequestBuilder(p, a), (b, c) -> b.post(rc -> c.accept(rc)), null, request);
     }
 
     /**
@@ -50,13 +50,315 @@ public final class AccessPointsResource {
         return close(accessPointId, null);
     }
 
-    /**
-     * List access points
-     *
-     * Lists all access points with filtering, sorting, and pagination
-     */
-    public eu.tillor.sdk.Page<eu.tillor.sdk.generated.models.AccessPointWithRelations> page(Consumer<eu.tillor.sdk.generated.orgs.item.accesspoints.AccessPointsRequestBuilder.GetQueryParameters> options, RequestOptions request) {
-        return ctx.page(Ops.O517, new String[] {}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.accesspoints.AccessPointsRequestBuilder(p, a), (b, c, page) -> b.get(rc -> { c.accept(rc); if (options != null) options.accept(rc.queryParameters); if (page != null) rc.queryParameters.page = page; }), r -> r.getItems(), r -> r.getMeta(), request);
+    /** Query parameters of {@code accessPoints.list}. Unset fields are not sent. */
+    public static final class ListQuery implements eu.tillor.sdk.internal.TillorQuery {
+        /**
+         * Accepts: integer.
+         */
+        public Integer page;
+        /**
+         * Accepts: integer.
+         */
+        public Integer limit;
+        /**
+         * Accepts: "id" | "name" | "type" | "actuatorType" | "isActive" | "description" | "physicalState" | "physicalStateChangedAt" | "lastLprHeartbeatAt" | "createdAt" | "updatedAt".
+         * The values are in {@link SortBy}.
+         */
+        public SortBy sortBy;
+        /**
+         * Accepts: "asc" | "desc".
+         * The values are in {@link SortDir}.
+         */
+        public SortDir sortDir;
+        /**
+         * Accepts: ("accessLogEntries" | "accessControllerLinks" | "vehiclePresences" | "stateEvents" | "eventLogs" | "auditLogs")[].
+         * The values are in {@link Include}.
+         */
+        public java.util.List<Include> include;
+        /**
+         * Accepts: "ENTRANCE" | "EXIT" | ("ENTRANCE" | "EXIT")[] | {in, notIn}.
+         * Build it with {@link eu.tillor.sdk.Filter}; the values are in {@link Type}.
+         */
+        public eu.tillor.sdk.Filter type;
+        /**
+         * Accepts: "CONNECTOR" | "SHELLY" | "UNIFI" | ("CONNECTOR" | "SHELLY" | "UNIFI")[] | {in, notIn}.
+         * Build it with {@link eu.tillor.sdk.Filter}; the values are in {@link ActuatorType}.
+         */
+        public eu.tillor.sdk.Filter actuatorType;
+        /**
+         * Accepts: "OPEN" | "CLOSED" | "MOVING" | "UNKNOWN" | ("OPEN" | "CLOSED" | "MOVING" | "UNKNOWN")[] | {in, notIn}.
+         * Build it with {@link eu.tillor.sdk.Filter}; the values are in {@link PhysicalState}.
+         */
+        public eu.tillor.sdk.Filter physicalState;
+        /**
+         * Accepts: boolean.
+         */
+        public Boolean isActive;
+        /**
+         * Accepts: {from, to} | null.
+         * Build it with {@link eu.tillor.sdk.Filter}.
+         */
+        public eu.tillor.sdk.Filter physicalStateChangedAt;
+        /**
+         * Accepts: {from, to} | null.
+         * Build it with {@link eu.tillor.sdk.Filter}.
+         */
+        public eu.tillor.sdk.Filter lastLprHeartbeatAt;
+        /**
+         * Accepts: {from, to} | null.
+         * Build it with {@link eu.tillor.sdk.Filter}.
+         */
+        public eu.tillor.sdk.Filter createdAt;
+        /**
+         * Accepts: {from, to} | null.
+         * Build it with {@link eu.tillor.sdk.Filter}.
+         */
+        public eu.tillor.sdk.Filter updatedAt;
+        /**
+         * Accepts: string | string[] | {in, contains, startsWith, endsWith, mode}.
+         * Build it with {@link eu.tillor.sdk.Filter}.
+         */
+        public eu.tillor.sdk.Filter name;
+        /**
+         * Accepts: string | string[] | {in, contains, startsWith, endsWith, mode}.
+         * Build it with {@link eu.tillor.sdk.Filter}.
+         */
+        public eu.tillor.sdk.Filter description;
+        /**
+         * Accepts: boolean.
+         */
+        public Boolean hasAccessLogEntries;
+        /**
+         * Accepts: boolean.
+         */
+        public Boolean hasNoAccessLogEntries;
+        /**
+         * Accepts: boolean.
+         */
+        public Boolean hasAccessControllerLinks;
+        /**
+         * Accepts: boolean.
+         */
+        public Boolean hasNoAccessControllerLinks;
+        /**
+         * Accepts: boolean.
+         */
+        public Boolean hasVehiclePresences;
+        /**
+         * Accepts: boolean.
+         */
+        public Boolean hasNoVehiclePresences;
+        /**
+         * Accepts: boolean.
+         */
+        public Boolean hasStateEvents;
+        /**
+         * Accepts: boolean.
+         */
+        public Boolean hasNoStateEvents;
+        /**
+         * Accepts: boolean.
+         */
+        public Boolean hasEventLogs;
+        /**
+         * Accepts: boolean.
+         */
+        public Boolean hasNoEventLogs;
+        /**
+         * Accepts: boolean.
+         */
+        public Boolean hasAuditLogs;
+        /**
+         * Accepts: boolean.
+         */
+        public Boolean hasNoAuditLogs;
+        /**
+         * Accepts: string | string[] | {in, contains, startsWith, endsWith, mode}.
+         * Build it with {@link eu.tillor.sdk.Filter}.
+         */
+        public eu.tillor.sdk.Filter accessLogEntryId;
+        /**
+         * Accepts: string | string[] | {in, contains, startsWith, endsWith, mode}.
+         * Build it with {@link eu.tillor.sdk.Filter}.
+         */
+        public eu.tillor.sdk.Filter accessControllerLinkId;
+        /**
+         * Accepts: string | string[] | {in, contains, startsWith, endsWith, mode}.
+         * Build it with {@link eu.tillor.sdk.Filter}.
+         */
+        public eu.tillor.sdk.Filter vehiclePresenceId;
+        /**
+         * Accepts: string | string[] | {in, contains, startsWith, endsWith, mode}.
+         * Build it with {@link eu.tillor.sdk.Filter}.
+         */
+        public eu.tillor.sdk.Filter stateEventId;
+        /**
+         * Accepts: string | string[] | {in, contains, startsWith, endsWith, mode}.
+         * Build it with {@link eu.tillor.sdk.Filter}.
+         */
+        public eu.tillor.sdk.Filter eventLogId;
+        /**
+         * Accepts: string | string[] | {in, contains, startsWith, endsWith, mode}.
+         * Build it with {@link eu.tillor.sdk.Filter}.
+         */
+        public eu.tillor.sdk.Filter auditLogId;
+
+        /** Values the API accepts for {@code sortBy}. */
+        public enum SortBy implements com.microsoft.kiota.serialization.ValuedEnum {
+            Id("id"),
+            Name("name"),
+            Type("type"),
+            ActuatorType("actuatorType"),
+            IsActive("isActive"),
+            Description("description"),
+            PhysicalState("physicalState"),
+            PhysicalStateChangedAt("physicalStateChangedAt"),
+            LastLprHeartbeatAt("lastLprHeartbeatAt"),
+            CreatedAt("createdAt"),
+            UpdatedAt("updatedAt");
+
+            private final String value;
+
+            SortBy(String value) {
+                this.value = value;
+            }
+
+            @Override
+            public String getValue() {
+                return value;
+            }
+        }
+
+        /** Values the API accepts for {@code sortDir}. */
+        public enum SortDir implements com.microsoft.kiota.serialization.ValuedEnum {
+            Asc("asc"),
+            Desc("desc");
+
+            private final String value;
+
+            SortDir(String value) {
+                this.value = value;
+            }
+
+            @Override
+            public String getValue() {
+                return value;
+            }
+        }
+
+        /** Values the API accepts for {@code include}. */
+        public enum Include implements com.microsoft.kiota.serialization.ValuedEnum {
+            AccessLogEntries("accessLogEntries"),
+            AccessControllerLinks("accessControllerLinks"),
+            VehiclePresences("vehiclePresences"),
+            StateEvents("stateEvents"),
+            EventLogs("eventLogs"),
+            AuditLogs("auditLogs");
+
+            private final String value;
+
+            Include(String value) {
+                this.value = value;
+            }
+
+            @Override
+            public String getValue() {
+                return value;
+            }
+        }
+
+        /** Values the API accepts for {@code type}. */
+        public enum Type implements com.microsoft.kiota.serialization.ValuedEnum {
+            ENTRANCE("ENTRANCE"),
+            EXIT("EXIT");
+
+            private final String value;
+
+            Type(String value) {
+                this.value = value;
+            }
+
+            @Override
+            public String getValue() {
+                return value;
+            }
+        }
+
+        /** Values the API accepts for {@code actuatorType}. */
+        public enum ActuatorType implements com.microsoft.kiota.serialization.ValuedEnum {
+            CONNECTOR("CONNECTOR"),
+            SHELLY("SHELLY"),
+            UNIFI("UNIFI");
+
+            private final String value;
+
+            ActuatorType(String value) {
+                this.value = value;
+            }
+
+            @Override
+            public String getValue() {
+                return value;
+            }
+        }
+
+        /** Values the API accepts for {@code physicalState}. */
+        public enum PhysicalState implements com.microsoft.kiota.serialization.ValuedEnum {
+            OPEN("OPEN"),
+            CLOSED("CLOSED"),
+            MOVING("MOVING"),
+            UNKNOWN("UNKNOWN");
+
+            private final String value;
+
+            PhysicalState(String value) {
+                this.value = value;
+            }
+
+            @Override
+            public String getValue() {
+                return value;
+            }
+        }
+
+        @Override
+        public java.util.LinkedHashMap<String, Object> toQueryMap() {
+            java.util.LinkedHashMap<String, Object> query = new java.util.LinkedHashMap<>();
+            query.put("page", page);
+            query.put("limit", limit);
+            query.put("sortBy", sortBy);
+            query.put("sortDir", sortDir);
+            query.put("include", include);
+            query.put("type", type);
+            query.put("actuatorType", actuatorType);
+            query.put("physicalState", physicalState);
+            query.put("isActive", isActive);
+            query.put("physicalStateChangedAt", physicalStateChangedAt);
+            query.put("lastLprHeartbeatAt", lastLprHeartbeatAt);
+            query.put("createdAt", createdAt);
+            query.put("updatedAt", updatedAt);
+            query.put("name", name);
+            query.put("description", description);
+            query.put("hasAccessLogEntries", hasAccessLogEntries);
+            query.put("hasNoAccessLogEntries", hasNoAccessLogEntries);
+            query.put("hasAccessControllerLinks", hasAccessControllerLinks);
+            query.put("hasNoAccessControllerLinks", hasNoAccessControllerLinks);
+            query.put("hasVehiclePresences", hasVehiclePresences);
+            query.put("hasNoVehiclePresences", hasNoVehiclePresences);
+            query.put("hasStateEvents", hasStateEvents);
+            query.put("hasNoStateEvents", hasNoStateEvents);
+            query.put("hasEventLogs", hasEventLogs);
+            query.put("hasNoEventLogs", hasNoEventLogs);
+            query.put("hasAuditLogs", hasAuditLogs);
+            query.put("hasNoAuditLogs", hasNoAuditLogs);
+            query.put("accessLogEntryId", accessLogEntryId);
+            query.put("accessControllerLinkId", accessControllerLinkId);
+            query.put("vehiclePresenceId", vehiclePresenceId);
+            query.put("stateEventId", stateEventId);
+            query.put("eventLogId", eventLogId);
+            query.put("auditLogId", auditLogId);
+            return query;
+        }
     }
 
     /**
@@ -64,7 +366,16 @@ public final class AccessPointsResource {
      *
      * Lists all access points with filtering, sorting, and pagination
      */
-    public eu.tillor.sdk.Page<eu.tillor.sdk.generated.models.AccessPointWithRelations> page(Consumer<eu.tillor.sdk.generated.orgs.item.accesspoints.AccessPointsRequestBuilder.GetQueryParameters> options) {
+    public eu.tillor.sdk.Page<eu.tillor.sdk.generated.models.AccessPointWithRelations> page(Consumer<ListQuery> options, RequestOptions request) {
+        return ctx.page(Ops.O517, new String[] {}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.accesspoints.AccessPointsRequestBuilder(p, a), (b, c) -> b.get(rc -> c.accept(rc)), r -> r.getItems(), r -> r.getMeta(), ClientContext.query(new ListQuery(), options), request);
+    }
+
+    /**
+     * List access points
+     *
+     * Lists all access points with filtering, sorting, and pagination
+     */
+    public eu.tillor.sdk.Page<eu.tillor.sdk.generated.models.AccessPointWithRelations> page(Consumer<ListQuery> options) {
         return page(options, null);
     }
 
@@ -82,8 +393,8 @@ public final class AccessPointsResource {
      *
      * Lists all access points with filtering, sorting, and pagination
      */
-    public eu.tillor.sdk.PageIterable<eu.tillor.sdk.generated.models.AccessPointWithRelations> iterate(Consumer<eu.tillor.sdk.generated.orgs.item.accesspoints.AccessPointsRequestBuilder.GetQueryParameters> options, RequestOptions request) {
-        return ctx.iterate(Ops.O517, new String[] {}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.accesspoints.AccessPointsRequestBuilder(p, a), (b, c, page) -> b.get(rc -> { c.accept(rc); if (options != null) options.accept(rc.queryParameters); if (page != null) rc.queryParameters.page = page; }), r -> r.getItems(), r -> r.getMeta(), request);
+    public eu.tillor.sdk.PageIterable<eu.tillor.sdk.generated.models.AccessPointWithRelations> iterate(Consumer<ListQuery> options, RequestOptions request) {
+        return ctx.iterate(Ops.O517, new String[] {}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.accesspoints.AccessPointsRequestBuilder(p, a), (b, c) -> b.get(rc -> c.accept(rc)), r -> r.getItems(), r -> r.getMeta(), ClientContext.query(new ListQuery(), options), request);
     }
 
     /**
@@ -91,7 +402,7 @@ public final class AccessPointsResource {
      *
      * Lists all access points with filtering, sorting, and pagination
      */
-    public eu.tillor.sdk.PageIterable<eu.tillor.sdk.generated.models.AccessPointWithRelations> iterate(Consumer<eu.tillor.sdk.generated.orgs.item.accesspoints.AccessPointsRequestBuilder.GetQueryParameters> options) {
+    public eu.tillor.sdk.PageIterable<eu.tillor.sdk.generated.models.AccessPointWithRelations> iterate(Consumer<ListQuery> options) {
         return iterate(options, null);
     }
 
@@ -110,7 +421,7 @@ public final class AccessPointsResource {
      * Creates a new access point
      */
     public eu.tillor.sdk.generated.models.AccessPoint create(eu.tillor.sdk.generated.orgs.item.accesspoints.AccessPointsPostRequestBody body, RequestOptions request) {
-        return ctx.send(Ops.O518, new String[] {}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.accesspoints.AccessPointsRequestBuilder(p, a), (b, c, page) -> b.post(body, rc -> c.accept(rc)), request);
+        return ctx.send(Ops.O518, new String[] {}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.accesspoints.AccessPointsRequestBuilder(p, a), (b, c) -> b.post(body, rc -> c.accept(rc)), null, request);
     }
 
     /**
@@ -128,7 +439,7 @@ public final class AccessPointsResource {
      * Returns the cloud console id and access-point camera mapping used to open Protect timelapse links.
      */
     public eu.tillor.sdk.generated.orgs.item.accesspoints.unifiprotectplayback.UnifiProtectPlaybackGetResponse getUnifiProtectPlaybackContext(RequestOptions request) {
-        return ctx.send(Ops.O519, new String[] {}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.accesspoints.unifiprotectplayback.UnifiProtectPlaybackRequestBuilder(p, a), (b, c, page) -> b.get(rc -> c.accept(rc)), request);
+        return ctx.send(Ops.O519, new String[] {}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.accesspoints.unifiprotectplayback.UnifiProtectPlaybackRequestBuilder(p, a), (b, c) -> b.get(rc -> c.accept(rc)), null, request);
     }
 
     /**
@@ -140,13 +451,41 @@ public final class AccessPointsResource {
         return getUnifiProtectPlaybackContext(null);
     }
 
-    /**
-     * Get AccessPoint by ID
-     *
-     * Gets an access point by its ID with optional includes
-     */
-    public eu.tillor.sdk.generated.models.AccessPointWithRelations get(String id, Consumer<eu.tillor.sdk.generated.orgs.item.accesspoints.item.AccessPointItemRequestBuilder.GetQueryParameters> options, RequestOptions request) {
-        return ctx.send(Ops.O520, new String[] {id}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.accesspoints.item.AccessPointItemRequestBuilder(p, a), (b, c, page) -> b.get(rc -> { c.accept(rc); if (options != null) options.accept(rc.queryParameters); }), request);
+    /** Query parameters of {@code accessPoints.get}. Unset fields are not sent. */
+    public static final class GetQuery implements eu.tillor.sdk.internal.TillorQuery {
+        /**
+         * Accepts: ("accessLogEntries" | "accessControllerLinks" | "vehiclePresences" | "stateEvents" | "eventLogs" | "auditLogs")[].
+         * The values are in {@link Include}.
+         */
+        public java.util.List<Include> include;
+
+        /** Values the API accepts for {@code include}. */
+        public enum Include implements com.microsoft.kiota.serialization.ValuedEnum {
+            AccessLogEntries("accessLogEntries"),
+            AccessControllerLinks("accessControllerLinks"),
+            VehiclePresences("vehiclePresences"),
+            StateEvents("stateEvents"),
+            EventLogs("eventLogs"),
+            AuditLogs("auditLogs");
+
+            private final String value;
+
+            Include(String value) {
+                this.value = value;
+            }
+
+            @Override
+            public String getValue() {
+                return value;
+            }
+        }
+
+        @Override
+        public java.util.LinkedHashMap<String, Object> toQueryMap() {
+            java.util.LinkedHashMap<String, Object> query = new java.util.LinkedHashMap<>();
+            query.put("include", include);
+            return query;
+        }
     }
 
     /**
@@ -154,7 +493,16 @@ public final class AccessPointsResource {
      *
      * Gets an access point by its ID with optional includes
      */
-    public eu.tillor.sdk.generated.models.AccessPointWithRelations get(String id, Consumer<eu.tillor.sdk.generated.orgs.item.accesspoints.item.AccessPointItemRequestBuilder.GetQueryParameters> options) {
+    public eu.tillor.sdk.generated.models.AccessPointWithRelations get(String id, Consumer<GetQuery> options, RequestOptions request) {
+        return ctx.send(Ops.O520, new String[] {id}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.accesspoints.item.AccessPointItemRequestBuilder(p, a), (b, c) -> b.get(rc -> c.accept(rc)), ClientContext.query(new GetQuery(), options), request);
+    }
+
+    /**
+     * Get AccessPoint by ID
+     *
+     * Gets an access point by its ID with optional includes
+     */
+    public eu.tillor.sdk.generated.models.AccessPointWithRelations get(String id, Consumer<GetQuery> options) {
         return get(id, options, null);
     }
 
@@ -173,7 +521,7 @@ public final class AccessPointsResource {
      * Updates an access point
      */
     public eu.tillor.sdk.generated.models.AccessPoint update(String id, eu.tillor.sdk.generated.orgs.item.accesspoints.item.AccessPointPutRequestBody body, RequestOptions request) {
-        return ctx.send(Ops.O521, new String[] {id}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.accesspoints.item.AccessPointItemRequestBuilder(p, a), (b, c, page) -> b.put(body, rc -> c.accept(rc)), request);
+        return ctx.send(Ops.O521, new String[] {id}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.accesspoints.item.AccessPointItemRequestBuilder(p, a), (b, c) -> b.put(body, rc -> c.accept(rc)), null, request);
     }
 
     /**
@@ -191,7 +539,7 @@ public final class AccessPointsResource {
      * Deletes an access point
      */
     public eu.tillor.sdk.generated.models.AccessPoint delete(String id, RequestOptions request) {
-        return ctx.send(Ops.O522, new String[] {id}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.accesspoints.item.AccessPointItemRequestBuilder(p, a), (b, c, page) -> b.delete(rc -> c.accept(rc)), request);
+        return ctx.send(Ops.O522, new String[] {id}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.accesspoints.item.AccessPointItemRequestBuilder(p, a), (b, c) -> b.delete(rc -> c.accept(rc)), null, request);
     }
 
     /**

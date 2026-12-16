@@ -79,7 +79,7 @@ public class PromoCodePostResponseBillingMember1 implements AdditionalDataHolder
      */
     @jakarta.annotation.Nonnull
     public Map<String, Object> getAdditionalData() {
-        return this.additionalData;
+        return eu.tillor.sdk.internal.Json.nativeValues(this.additionalData);
     }
     /**
      * Gets the canceled property value. The canceled property
@@ -178,7 +178,7 @@ public class PromoCodePostResponseBillingMember1 implements AdditionalDataHolder
         writer.writeCollectionOfObjectValues("lines", this.getLines());
         writer.writeEnumValue("mode", this.getMode());
         writer.writeDoubleValue("untrackedTotal", this.getUntrackedTotal());
-        writer.writeAdditionalData(this.getAdditionalData());
+        writer.writeAdditionalData(eu.tillor.sdk.internal.Json.nodeValues(this.getAdditionalData()));
     }
     /**
      * Sets the action property value. The action property

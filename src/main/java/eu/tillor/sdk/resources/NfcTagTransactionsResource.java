@@ -14,13 +14,360 @@ public final class NfcTagTransactionsResource {
         this.ctx = ctx;
     }
 
-    /**
-     * List NFC Tag Transactions
-     *
-     * Lists NFC tag transactions with pagination, filtering, and sorting. Use include parameter to include relations like nfcTag, controller.
-     */
-    public eu.tillor.sdk.Page<eu.tillor.sdk.generated.models.NfcTagTransactionWithControllerAndNfcTag> page(Consumer<eu.tillor.sdk.generated.orgs.item.nfctagtransactions.NfcTagTransactionsRequestBuilder.GetQueryParameters> options, RequestOptions request) {
-        return ctx.page(Ops.O149, new String[] {}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.nfctagtransactions.NfcTagTransactionsRequestBuilder(p, a), (b, c, page) -> b.get(rc -> { c.accept(rc); if (options != null) options.accept(rc.queryParameters); if (page != null) rc.queryParameters.page = page; }), r -> r.getItems(), r -> r.getMeta(), request);
+    /** Query parameters of {@code nfcTagTransactions.list}. Unset fields are not sent. */
+    public static final class ListQuery implements eu.tillor.sdk.internal.TillorQuery {
+        /**
+         * Accepts: integer.
+         */
+        public Integer page;
+        /**
+         * Accepts: integer.
+         */
+        public Integer limit;
+        /**
+         * Accepts: "id" | "transactionId" | "nfcTagId" | "actorType" | "actorId" | "controllerId" | "reasonTranslationKey" | "reasonTranslationData" | "description" | "amount" | "origin" | "medium" | "status" | "cancelReason" | "projectedBalance" | "cardBalanceBefore" | "cardBalanceAfter" | "occurredAt" | "syncedAt" | "confirmedAt" | "expiresAt" | "controllerSequence" | "tapId" | "createdAt" | "updatedAt".
+         * The values are in {@link SortBy}.
+         */
+        public SortBy sortBy;
+        /**
+         * Accepts: "asc" | "desc".
+         * The values are in {@link SortDir}.
+         */
+        public SortDir sortDir;
+        /**
+         * Accepts: ("nfcTag" | "controller")[].
+         * The values are in {@link Include}.
+         */
+        public java.util.List<Include> include;
+        /**
+         * Accepts: string | string[] | null.
+         * Build it with {@link eu.tillor.sdk.Filter}.
+         */
+        public eu.tillor.sdk.Filter controllerId;
+        /**
+         * Accepts: string | string[] | null.
+         * Build it with {@link eu.tillor.sdk.Filter}.
+         */
+        public eu.tillor.sdk.Filter tapId;
+        /**
+         * Accepts: "CONTROLLER" | "USER" | "APP" | "SYSTEM" | ("CONTROLLER" | "USER" | "APP" | "SYSTEM")[] | {in, notIn}.
+         * Build it with {@link eu.tillor.sdk.Filter}; the values are in {@link ActorType}.
+         */
+        public eu.tillor.sdk.Filter actorType;
+        /**
+         * Accepts: "ONLINE" | "OFFLINE" | ("ONLINE" | "OFFLINE")[] | {in, notIn}.
+         * Build it with {@link eu.tillor.sdk.Filter}; the values are in {@link Origin}.
+         */
+        public eu.tillor.sdk.Filter origin;
+        /**
+         * Accepts: "DIGITAL" | "PHYSICAL" | ("DIGITAL" | "PHYSICAL")[] | {in, notIn}.
+         * Build it with {@link eu.tillor.sdk.Filter}; the values are in {@link Medium}.
+         */
+        public eu.tillor.sdk.Filter medium;
+        /**
+         * Accepts: "PENDING" | "COMMITTED" | "CANCELLED" | "EXPIRED" | ("PENDING" | "COMMITTED" | "CANCELLED" | "EXPIRED")[] | {in, notIn}.
+         * Build it with {@link eu.tillor.sdk.Filter}; the values are in {@link Status}.
+         */
+        public eu.tillor.sdk.Filter status;
+        /**
+         * Accepts: "INSUFFICIENT_BALANCE" | "UNAUTHORIZED" | "CARD_WRITE_FAILED" | "EXPIRED" | ("INSUFFICIENT_BALANCE" | "UNAUTHORIZED" | "CARD_WRITE_FAILED" | "EXPIRED")[] | {in, notIn}.
+         * Build it with {@link eu.tillor.sdk.Filter}; the values are in {@link CancelReason}.
+         */
+        public eu.tillor.sdk.Filter cancelReason;
+        /**
+         * Accepts: number | {or} | {min, max, eq}.
+         * Build it with {@link eu.tillor.sdk.Filter}.
+         */
+        public eu.tillor.sdk.Filter amount;
+        /**
+         * Accepts: number | {or} | {min, max, eq}.
+         * Build it with {@link eu.tillor.sdk.Filter}.
+         */
+        public eu.tillor.sdk.Filter projectedBalance;
+        /**
+         * Accepts: number | {or} | {min, max, eq}.
+         * Build it with {@link eu.tillor.sdk.Filter}.
+         */
+        public eu.tillor.sdk.Filter cardBalanceBefore;
+        /**
+         * Accepts: number | {or} | {min, max, eq}.
+         * Build it with {@link eu.tillor.sdk.Filter}.
+         */
+        public eu.tillor.sdk.Filter cardBalanceAfter;
+        /**
+         * Accepts: number | {or} | {min, max, eq}.
+         * Build it with {@link eu.tillor.sdk.Filter}.
+         */
+        public eu.tillor.sdk.Filter controllerSequence;
+        /**
+         * Accepts: {from, to} | null.
+         * Build it with {@link eu.tillor.sdk.Filter}.
+         */
+        public eu.tillor.sdk.Filter occurredAt;
+        /**
+         * Accepts: {from, to} | null.
+         * Build it with {@link eu.tillor.sdk.Filter}.
+         */
+        public eu.tillor.sdk.Filter syncedAt;
+        /**
+         * Accepts: {from, to} | null.
+         * Build it with {@link eu.tillor.sdk.Filter}.
+         */
+        public eu.tillor.sdk.Filter confirmedAt;
+        /**
+         * Accepts: {from, to} | null.
+         * Build it with {@link eu.tillor.sdk.Filter}.
+         */
+        public eu.tillor.sdk.Filter expiresAt;
+        /**
+         * Accepts: {from, to} | null.
+         * Build it with {@link eu.tillor.sdk.Filter}.
+         */
+        public eu.tillor.sdk.Filter createdAt;
+        /**
+         * Accepts: {from, to} | null.
+         * Build it with {@link eu.tillor.sdk.Filter}.
+         */
+        public eu.tillor.sdk.Filter updatedAt;
+        /**
+         * Accepts: string | string[] | {in, contains, startsWith, endsWith, mode}.
+         * Build it with {@link eu.tillor.sdk.Filter}.
+         */
+        public eu.tillor.sdk.Filter transactionId;
+        /**
+         * Accepts: string | string[] | {in, contains, startsWith, endsWith, mode}.
+         * Build it with {@link eu.tillor.sdk.Filter}.
+         */
+        public eu.tillor.sdk.Filter nfcTagId;
+        /**
+         * Accepts: string | string[] | {in, contains, startsWith, endsWith, mode}.
+         * Build it with {@link eu.tillor.sdk.Filter}.
+         */
+        public eu.tillor.sdk.Filter actorId;
+        /**
+         * Accepts: string | string[] | {in, contains, startsWith, endsWith, mode}.
+         * Build it with {@link eu.tillor.sdk.Filter}.
+         */
+        public eu.tillor.sdk.Filter reasonTranslationKey;
+        /**
+         * Accepts: string | string[] | {in, contains, startsWith, endsWith, mode}.
+         * Build it with {@link eu.tillor.sdk.Filter}.
+         */
+        public eu.tillor.sdk.Filter description;
+        /**
+         * Accepts: {key: value}.
+         */
+        public java.util.Map<String, Object> reasonTranslationData;
+        /**
+         * Accepts: boolean.
+         */
+        public Boolean hasController;
+        /**
+         * Accepts: boolean.
+         */
+        public Boolean hasNoController;
+
+        /** Values the API accepts for {@code sortBy}. */
+        public enum SortBy implements com.microsoft.kiota.serialization.ValuedEnum {
+            Id("id"),
+            TransactionId("transactionId"),
+            NfcTagId("nfcTagId"),
+            ActorType("actorType"),
+            ActorId("actorId"),
+            ControllerId("controllerId"),
+            ReasonTranslationKey("reasonTranslationKey"),
+            ReasonTranslationData("reasonTranslationData"),
+            Description("description"),
+            Amount("amount"),
+            Origin("origin"),
+            Medium("medium"),
+            Status("status"),
+            CancelReason("cancelReason"),
+            ProjectedBalance("projectedBalance"),
+            CardBalanceBefore("cardBalanceBefore"),
+            CardBalanceAfter("cardBalanceAfter"),
+            OccurredAt("occurredAt"),
+            SyncedAt("syncedAt"),
+            ConfirmedAt("confirmedAt"),
+            ExpiresAt("expiresAt"),
+            ControllerSequence("controllerSequence"),
+            TapId("tapId"),
+            CreatedAt("createdAt"),
+            UpdatedAt("updatedAt");
+
+            private final String value;
+
+            SortBy(String value) {
+                this.value = value;
+            }
+
+            @Override
+            public String getValue() {
+                return value;
+            }
+        }
+
+        /** Values the API accepts for {@code sortDir}. */
+        public enum SortDir implements com.microsoft.kiota.serialization.ValuedEnum {
+            Asc("asc"),
+            Desc("desc");
+
+            private final String value;
+
+            SortDir(String value) {
+                this.value = value;
+            }
+
+            @Override
+            public String getValue() {
+                return value;
+            }
+        }
+
+        /** Values the API accepts for {@code include}. */
+        public enum Include implements com.microsoft.kiota.serialization.ValuedEnum {
+            NfcTag("nfcTag"),
+            Controller("controller");
+
+            private final String value;
+
+            Include(String value) {
+                this.value = value;
+            }
+
+            @Override
+            public String getValue() {
+                return value;
+            }
+        }
+
+        /** Values the API accepts for {@code actorType}. */
+        public enum ActorType implements com.microsoft.kiota.serialization.ValuedEnum {
+            CONTROLLER("CONTROLLER"),
+            USER("USER"),
+            APP("APP"),
+            SYSTEM("SYSTEM");
+
+            private final String value;
+
+            ActorType(String value) {
+                this.value = value;
+            }
+
+            @Override
+            public String getValue() {
+                return value;
+            }
+        }
+
+        /** Values the API accepts for {@code origin}. */
+        public enum Origin implements com.microsoft.kiota.serialization.ValuedEnum {
+            ONLINE("ONLINE"),
+            OFFLINE("OFFLINE");
+
+            private final String value;
+
+            Origin(String value) {
+                this.value = value;
+            }
+
+            @Override
+            public String getValue() {
+                return value;
+            }
+        }
+
+        /** Values the API accepts for {@code medium}. */
+        public enum Medium implements com.microsoft.kiota.serialization.ValuedEnum {
+            DIGITAL("DIGITAL"),
+            PHYSICAL("PHYSICAL");
+
+            private final String value;
+
+            Medium(String value) {
+                this.value = value;
+            }
+
+            @Override
+            public String getValue() {
+                return value;
+            }
+        }
+
+        /** Values the API accepts for {@code status}. */
+        public enum Status implements com.microsoft.kiota.serialization.ValuedEnum {
+            PENDING("PENDING"),
+            COMMITTED("COMMITTED"),
+            CANCELLED("CANCELLED"),
+            EXPIRED("EXPIRED");
+
+            private final String value;
+
+            Status(String value) {
+                this.value = value;
+            }
+
+            @Override
+            public String getValue() {
+                return value;
+            }
+        }
+
+        /** Values the API accepts for {@code cancelReason}. */
+        public enum CancelReason implements com.microsoft.kiota.serialization.ValuedEnum {
+            INSUFFICIENT_BALANCE("INSUFFICIENT_BALANCE"),
+            UNAUTHORIZED("UNAUTHORIZED"),
+            CARD_WRITE_FAILED("CARD_WRITE_FAILED"),
+            EXPIRED("EXPIRED");
+
+            private final String value;
+
+            CancelReason(String value) {
+                this.value = value;
+            }
+
+            @Override
+            public String getValue() {
+                return value;
+            }
+        }
+
+        @Override
+        public java.util.LinkedHashMap<String, Object> toQueryMap() {
+            java.util.LinkedHashMap<String, Object> query = new java.util.LinkedHashMap<>();
+            query.put("page", page);
+            query.put("limit", limit);
+            query.put("sortBy", sortBy);
+            query.put("sortDir", sortDir);
+            query.put("include", include);
+            query.put("controllerId", controllerId);
+            query.put("tapId", tapId);
+            query.put("actorType", actorType);
+            query.put("origin", origin);
+            query.put("medium", medium);
+            query.put("status", status);
+            query.put("cancelReason", cancelReason);
+            query.put("amount", amount);
+            query.put("projectedBalance", projectedBalance);
+            query.put("cardBalanceBefore", cardBalanceBefore);
+            query.put("cardBalanceAfter", cardBalanceAfter);
+            query.put("controllerSequence", controllerSequence);
+            query.put("occurredAt", occurredAt);
+            query.put("syncedAt", syncedAt);
+            query.put("confirmedAt", confirmedAt);
+            query.put("expiresAt", expiresAt);
+            query.put("createdAt", createdAt);
+            query.put("updatedAt", updatedAt);
+            query.put("transactionId", transactionId);
+            query.put("nfcTagId", nfcTagId);
+            query.put("actorId", actorId);
+            query.put("reasonTranslationKey", reasonTranslationKey);
+            query.put("description", description);
+            query.put("reasonTranslationData", reasonTranslationData);
+            query.put("hasController", hasController);
+            query.put("hasNoController", hasNoController);
+            return query;
+        }
     }
 
     /**
@@ -28,7 +375,16 @@ public final class NfcTagTransactionsResource {
      *
      * Lists NFC tag transactions with pagination, filtering, and sorting. Use include parameter to include relations like nfcTag, controller.
      */
-    public eu.tillor.sdk.Page<eu.tillor.sdk.generated.models.NfcTagTransactionWithControllerAndNfcTag> page(Consumer<eu.tillor.sdk.generated.orgs.item.nfctagtransactions.NfcTagTransactionsRequestBuilder.GetQueryParameters> options) {
+    public eu.tillor.sdk.Page<eu.tillor.sdk.generated.models.NfcTagTransactionWithControllerAndNfcTag> page(Consumer<ListQuery> options, RequestOptions request) {
+        return ctx.page(Ops.O149, new String[] {}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.nfctagtransactions.NfcTagTransactionsRequestBuilder(p, a), (b, c) -> b.get(rc -> c.accept(rc)), r -> r.getItems(), r -> r.getMeta(), ClientContext.query(new ListQuery(), options), request);
+    }
+
+    /**
+     * List NFC Tag Transactions
+     *
+     * Lists NFC tag transactions with pagination, filtering, and sorting. Use include parameter to include relations like nfcTag, controller.
+     */
+    public eu.tillor.sdk.Page<eu.tillor.sdk.generated.models.NfcTagTransactionWithControllerAndNfcTag> page(Consumer<ListQuery> options) {
         return page(options, null);
     }
 
@@ -46,8 +402,8 @@ public final class NfcTagTransactionsResource {
      *
      * Lists NFC tag transactions with pagination, filtering, and sorting. Use include parameter to include relations like nfcTag, controller.
      */
-    public eu.tillor.sdk.PageIterable<eu.tillor.sdk.generated.models.NfcTagTransactionWithControllerAndNfcTag> iterate(Consumer<eu.tillor.sdk.generated.orgs.item.nfctagtransactions.NfcTagTransactionsRequestBuilder.GetQueryParameters> options, RequestOptions request) {
-        return ctx.iterate(Ops.O149, new String[] {}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.nfctagtransactions.NfcTagTransactionsRequestBuilder(p, a), (b, c, page) -> b.get(rc -> { c.accept(rc); if (options != null) options.accept(rc.queryParameters); if (page != null) rc.queryParameters.page = page; }), r -> r.getItems(), r -> r.getMeta(), request);
+    public eu.tillor.sdk.PageIterable<eu.tillor.sdk.generated.models.NfcTagTransactionWithControllerAndNfcTag> iterate(Consumer<ListQuery> options, RequestOptions request) {
+        return ctx.iterate(Ops.O149, new String[] {}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.nfctagtransactions.NfcTagTransactionsRequestBuilder(p, a), (b, c) -> b.get(rc -> c.accept(rc)), r -> r.getItems(), r -> r.getMeta(), ClientContext.query(new ListQuery(), options), request);
     }
 
     /**
@@ -55,7 +411,7 @@ public final class NfcTagTransactionsResource {
      *
      * Lists NFC tag transactions with pagination, filtering, and sorting. Use include parameter to include relations like nfcTag, controller.
      */
-    public eu.tillor.sdk.PageIterable<eu.tillor.sdk.generated.models.NfcTagTransactionWithControllerAndNfcTag> iterate(Consumer<eu.tillor.sdk.generated.orgs.item.nfctagtransactions.NfcTagTransactionsRequestBuilder.GetQueryParameters> options) {
+    public eu.tillor.sdk.PageIterable<eu.tillor.sdk.generated.models.NfcTagTransactionWithControllerAndNfcTag> iterate(Consumer<ListQuery> options) {
         return iterate(options, null);
     }
 
@@ -68,13 +424,37 @@ public final class NfcTagTransactionsResource {
         return iterate(null, null);
     }
 
-    /**
-     * Get NFC Tag Transaction
-     *
-     * Gets an NFC tag transaction by its ID. Use include parameter to include relations like nfcTag, controller.
-     */
-    public eu.tillor.sdk.generated.models.NfcTagTransactionWithControllerAndNfcTag get(String id, Consumer<eu.tillor.sdk.generated.orgs.item.nfctagtransactions.item.NfcTagTransactionsItemRequestBuilder.GetQueryParameters> options, RequestOptions request) {
-        return ctx.send(Ops.O150, new String[] {id}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.nfctagtransactions.item.NfcTagTransactionsItemRequestBuilder(p, a), (b, c, page) -> b.get(rc -> { c.accept(rc); if (options != null) options.accept(rc.queryParameters); }), request);
+    /** Query parameters of {@code nfcTagTransactions.get}. Unset fields are not sent. */
+    public static final class GetQuery implements eu.tillor.sdk.internal.TillorQuery {
+        /**
+         * Accepts: ("nfcTag" | "controller")[].
+         * The values are in {@link Include}.
+         */
+        public java.util.List<Include> include;
+
+        /** Values the API accepts for {@code include}. */
+        public enum Include implements com.microsoft.kiota.serialization.ValuedEnum {
+            NfcTag("nfcTag"),
+            Controller("controller");
+
+            private final String value;
+
+            Include(String value) {
+                this.value = value;
+            }
+
+            @Override
+            public String getValue() {
+                return value;
+            }
+        }
+
+        @Override
+        public java.util.LinkedHashMap<String, Object> toQueryMap() {
+            java.util.LinkedHashMap<String, Object> query = new java.util.LinkedHashMap<>();
+            query.put("include", include);
+            return query;
+        }
     }
 
     /**
@@ -82,7 +462,16 @@ public final class NfcTagTransactionsResource {
      *
      * Gets an NFC tag transaction by its ID. Use include parameter to include relations like nfcTag, controller.
      */
-    public eu.tillor.sdk.generated.models.NfcTagTransactionWithControllerAndNfcTag get(String id, Consumer<eu.tillor.sdk.generated.orgs.item.nfctagtransactions.item.NfcTagTransactionsItemRequestBuilder.GetQueryParameters> options) {
+    public eu.tillor.sdk.generated.models.NfcTagTransactionWithControllerAndNfcTag get(String id, Consumer<GetQuery> options, RequestOptions request) {
+        return ctx.send(Ops.O150, new String[] {id}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.nfctagtransactions.item.NfcTagTransactionsItemRequestBuilder(p, a), (b, c) -> b.get(rc -> c.accept(rc)), ClientContext.query(new GetQuery(), options), request);
+    }
+
+    /**
+     * Get NFC Tag Transaction
+     *
+     * Gets an NFC tag transaction by its ID. Use include parameter to include relations like nfcTag, controller.
+     */
+    public eu.tillor.sdk.generated.models.NfcTagTransactionWithControllerAndNfcTag get(String id, Consumer<GetQuery> options) {
         return get(id, options, null);
     }
 

@@ -34,7 +34,7 @@ public class ReservationWithRelationsForReservationGroupReservations implements 
     /**
      * The bookingSnapshot property
      */
-    private UntypedNode bookingSnapshot;
+    private Object bookingSnapshot;
     /**
      * The canceledAt property
      */
@@ -74,7 +74,7 @@ public class ReservationWithRelationsForReservationGroupReservations implements 
     /**
      * The customFields property
      */
-    private UntypedNode customFields;
+    private Object customFields;
     /**
      * The displayId property
      */
@@ -185,7 +185,7 @@ public class ReservationWithRelationsForReservationGroupReservations implements 
      */
     @jakarta.annotation.Nonnull
     public Map<String, Object> getAdditionalData() {
-        return this.additionalData;
+        return eu.tillor.sdk.internal.Json.nativeValues(this.additionalData);
     }
     /**
      * Gets the allowOnlinePayments property value. The allowOnlinePayments property
@@ -221,10 +221,10 @@ public class ReservationWithRelationsForReservationGroupReservations implements 
     }
     /**
      * Gets the bookingSnapshot property value. The bookingSnapshot property
-     * @return a {@link UntypedNode}
+     * @return a {@link Object}: a Map, List, String, Number, Boolean or null
      */
     @jakarta.annotation.Nullable
-    public UntypedNode getBookingSnapshot() {
+    public Object getBookingSnapshot() {
         return this.bookingSnapshot;
     }
     /**
@@ -301,10 +301,10 @@ public class ReservationWithRelationsForReservationGroupReservations implements 
     }
     /**
      * Gets the customFields property value. The customFields property
-     * @return a {@link UntypedNode}
+     * @return a {@link Object}: a Map, List, String, Number, Boolean or null
      */
     @jakarta.annotation.Nullable
-    public UntypedNode getCustomFields() {
+    public Object getCustomFields() {
         return this.customFields;
     }
     /**
@@ -334,7 +334,7 @@ public class ReservationWithRelationsForReservationGroupReservations implements 
         deserializerMap.put("arrivalReminderSentAt", (n) -> { this.setArrivalReminderSentAt(n.getOffsetDateTimeValue()); });
         deserializerMap.put("balanceReminderSentAt", (n) -> { this.setBalanceReminderSentAt(n.getOffsetDateTimeValue()); });
         deserializerMap.put("bookingReference", (n) -> { this.setBookingReference(n.getStringValue()); });
-        deserializerMap.put("bookingSnapshot", (n) -> { this.setBookingSnapshot(n.getObjectValue(UntypedNode::createFromDiscriminatorValue)); });
+        deserializerMap.put("bookingSnapshot", (n) -> { this.setBookingSnapshot(eu.tillor.sdk.internal.Json.toNative(n.getObjectValue(UntypedNode::createFromDiscriminatorValue))); });
         deserializerMap.put("canceledAt", (n) -> { this.setCanceledAt(n.getOffsetDateTimeValue()); });
         deserializerMap.put("checkIn", (n) -> { this.setCheckIn(n.getOffsetDateTimeValue()); });
         deserializerMap.put("checkOut", (n) -> { this.setCheckOut(n.getOffsetDateTimeValue()); });
@@ -342,7 +342,7 @@ public class ReservationWithRelationsForReservationGroupReservations implements 
         deserializerMap.put("checkedOutAt", (n) -> { this.setCheckedOutAt(n.getOffsetDateTimeValue()); });
         deserializerMap.put("checkoutFollowUpSentAt", (n) -> { this.setCheckoutFollowUpSentAt(n.getOffsetDateTimeValue()); });
         deserializerMap.put("createdAt", (n) -> { this.setCreatedAt(n.getOffsetDateTimeValue()); });
-        deserializerMap.put("customFields", (n) -> { this.setCustomFields(n.getObjectValue(UntypedNode::createFromDiscriminatorValue)); });
+        deserializerMap.put("customFields", (n) -> { this.setCustomFields(eu.tillor.sdk.internal.Json.toNative(n.getObjectValue(UntypedNode::createFromDiscriminatorValue))); });
         deserializerMap.put("customer", (n) -> { this.setCustomer(n.getObjectValue(Customer::createFromDiscriminatorValue)); });
         deserializerMap.put("customerId", (n) -> { this.setCustomerId(n.getStringValue()); });
         deserializerMap.put("displayId", (n) -> { this.setDisplayId(n.getStringValue()); });
@@ -539,7 +539,7 @@ public class ReservationWithRelationsForReservationGroupReservations implements 
         writer.writeOffsetDateTimeValue("arrivalReminderSentAt", this.getArrivalReminderSentAt());
         writer.writeOffsetDateTimeValue("balanceReminderSentAt", this.getBalanceReminderSentAt());
         writer.writeStringValue("bookingReference", this.getBookingReference());
-        writer.writeObjectValue("bookingSnapshot", this.getBookingSnapshot());
+        writer.writeObjectValue("bookingSnapshot", eu.tillor.sdk.internal.Json.toNode(this.getBookingSnapshot()));
         writer.writeOffsetDateTimeValue("canceledAt", this.getCanceledAt());
         writer.writeOffsetDateTimeValue("checkedInAt", this.getCheckedInAt());
         writer.writeOffsetDateTimeValue("checkedOutAt", this.getCheckedOutAt());
@@ -549,7 +549,7 @@ public class ReservationWithRelationsForReservationGroupReservations implements 
         writer.writeOffsetDateTimeValue("createdAt", this.getCreatedAt());
         writer.writeObjectValue("customer", this.getCustomer());
         writer.writeStringValue("customerId", this.getCustomerId());
-        writer.writeObjectValue("customFields", this.getCustomFields());
+        writer.writeObjectValue("customFields", eu.tillor.sdk.internal.Json.toNode(this.getCustomFields()));
         writer.writeStringValue("displayId", this.getDisplayId());
         writer.writeCollectionOfObjectValues("extras", this.getExtras());
         writer.writeCollectionOfObjectValues("guestSegments", this.getGuestSegments());
@@ -572,7 +572,7 @@ public class ReservationWithRelationsForReservationGroupReservations implements 
         writer.writeEnumValue("source", this.getSource());
         writer.writeEnumValue("status", this.getStatus());
         writer.writeOffsetDateTimeValue("updatedAt", this.getUpdatedAt());
-        writer.writeAdditionalData(this.getAdditionalData());
+        writer.writeAdditionalData(eu.tillor.sdk.internal.Json.nodeValues(this.getAdditionalData()));
     }
     /**
      * Sets the AdditionalData property value. Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.
@@ -613,7 +613,7 @@ public class ReservationWithRelationsForReservationGroupReservations implements 
      * Sets the bookingSnapshot property value. The bookingSnapshot property
      * @param value Value to set for the bookingSnapshot property.
      */
-    public void setBookingSnapshot(@jakarta.annotation.Nullable final UntypedNode value) {
+    public void setBookingSnapshot(@jakarta.annotation.Nullable final Object value) {
         this.bookingSnapshot = value;
     }
     /**
@@ -683,7 +683,7 @@ public class ReservationWithRelationsForReservationGroupReservations implements 
      * Sets the customFields property value. The customFields property
      * @param value Value to set for the customFields property.
      */
-    public void setCustomFields(@jakarta.annotation.Nullable final UntypedNode value) {
+    public void setCustomFields(@jakarta.annotation.Nullable final Object value) {
         this.customFields = value;
     }
     /**

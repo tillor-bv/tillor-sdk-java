@@ -20,7 +20,7 @@ public final class IntegrationsResource {
      * Lists all available VoIP accounts from the Voys provider.
      */
     public java.util.List<eu.tillor.sdk.generated.orgs.item.integrations.voys.accounts.Accounts> listAccounts(RequestOptions request) {
-        return ctx.send(Ops.O171, new String[] {}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.integrations.voys.accounts.AccountsRequestBuilder(p, a), (b, c, page) -> b.get(rc -> c.accept(rc)), request);
+        return ctx.send(Ops.O171, new String[] {}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.integrations.voys.accounts.AccountsRequestBuilder(p, a), (b, c) -> b.get(rc -> c.accept(rc)), null, request);
     }
 
     /**
@@ -38,7 +38,7 @@ public final class IntegrationsResource {
      * Returns the organization's phonebook in XML format for VoIP phones
      */
     public java.io.InputStream getPhonebook(RequestOptions request) {
-        return ctx.send(Ops.O172, new String[] {}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.integrations.voys.phonebook.PhonebookRequestBuilder(p, a), (b, c, page) -> b.get(rc -> c.accept(rc)), request);
+        return ctx.send(Ops.O172, new String[] {}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.integrations.voys.phonebook.PhonebookRequestBuilder(p, a), (b, c) -> b.get(rc -> c.accept(rc)), null, request);
     }
 
     /**

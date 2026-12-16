@@ -14,13 +14,1543 @@ public final class CustomerEventsResource {
         this.ctx = ctx;
     }
 
-    /**
-     * List Customer Audit Logs
-     *
-     * Lists audit logs for a customer with filtering, sorting, and pagination.
-     */
-    public eu.tillor.sdk.Page<eu.tillor.sdk.generated.models.EventLogWithRelations> listAuditLogs(String customerId, Consumer<eu.tillor.sdk.generated.orgs.item.customers.item.events.EventsRequestBuilder.GetQueryParameters> options, RequestOptions request) {
-        return ctx.page(Ops.O567, new String[] {customerId}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.customers.item.events.EventsRequestBuilder(p, a), (b, c, page) -> b.get(rc -> { c.accept(rc); if (options != null) options.accept(rc.queryParameters); if (page != null) rc.queryParameters.page = page; }), r -> r.getItems(), r -> r.getMeta(), request);
+    /** Query parameters of {@code customerEvents.listAuditLogs}. Unset fields are not sent. */
+    public static final class ListAuditLogsQuery implements eu.tillor.sdk.internal.TillorQuery {
+        /**
+         * Accepts: integer.
+         */
+        public Integer page;
+        /**
+         * Accepts: integer.
+         */
+        public Integer limit;
+        /**
+         * Accepts: "id" | "type" | "metadata" | "translationKey" | "translationData" | "invoiceId" | "paymentId" | "paymentReportId" | "triggeredById" | "userId" | "customerId" | "occupationId" | "terrainId" | "meterId" | "meterReadingId" | "reservationId" | "productId" | "taskId" | "commentId" | "organizationSettingsId" | "organizationMembershipId" | "nativeDeviceId" | "oauthClientId" | "oauthConsentId" | "accessMethodId" | "contactId" | "customerInvoicingSettingsId" | "nfcTagId" | "identityDocumentScanId" | "documentId" | "mandateId" | "signatureRequestId" | "paymentGroupId" | "controllerId" | "accessPointId" | "accessControllerId" | "organizationId" | "organizationInvitationId" | "apiKeyId" | "integrationInstallationId" | "webhookId" | "automationId" | "staffGroupId" | "terrainTypeId" | "meterCabinetId" | "thermostatId" | "controllerGroupId" | "controllerTariffPlanId" | "controllerPaymentPointId" | "customFieldDefinitionId" | "customEnumId" | "customerCommunicationSettingsId" | "taskLabelId" | "inboxTagId" | "taskViewId" | "customerLedgerOpeningBalanceId" | "bookingRateId" | "bookingExtraId" | "bookingPromoCodeId" | "bookingClosureId" | "tillieKnowledgeSourceId" | "tillieInstructionId" | "tillieMcpServerId" | "nfcTagDisplayNameId" | "auditLogId" | "actorKind" | "actorApiKeyId" | "actorOauthClientId" | "actorImpersonatedById" | "actorAutomationId" | "actorAutomationName" | "actorAutomationRunId" | "originKind" | "originId" | "createdAt" | "updatedAt".
+         * The values are in {@link SortBy}.
+         */
+        public SortBy sortBy;
+        /**
+         * Accepts: "asc" | "desc".
+         * The values are in {@link SortDir}.
+         */
+        public SortDir sortDir;
+        /**
+         * Accepts: ("invoice" | "payment" | "paymentReport" | "triggeredBy" | "user" | "customer" | "occupation" | "terrain" | "meter" | "meterReading" | "reservation" | "product" | "task" | "comment" | "accessMethod" | "contact" | "customerInvoicingSettings" | "nfcTag" | "identityDocumentScan" | "document" | "mandate" | "signatureRequest" | "paymentGroup" | "controller" | "accessPoint" | "accessController" | "webhook" | "automation" | "staffGroup" | "terrainType" | "meterCabinet" | "thermostat" | "controllerGroup" | "controllerTariffPlan" | "controllerPaymentPoint" | "customFieldDefinition" | "customEnum" | "customerCommunicationSettings" | "taskLabel" | "inboxTag" | "taskView" | "customerLedgerOpeningBalance" | "bookingRate" | "bookingExtra" | "bookingPromoCode" | "bookingClosure" | "tillieKnowledgeSource" | "tillieInstruction" | "tillieMcpServer" | "nfcTagDisplayName" | "attachments" | "auditLog")[].
+         * The values are in {@link Include}.
+         */
+        public java.util.List<Include> include;
+        /**
+         * Accepts: string | string[] | null.
+         * Build it with {@link eu.tillor.sdk.Filter}.
+         */
+        public eu.tillor.sdk.Filter invoiceId;
+        /**
+         * Accepts: string | string[] | null.
+         * Build it with {@link eu.tillor.sdk.Filter}.
+         */
+        public eu.tillor.sdk.Filter paymentId;
+        /**
+         * Accepts: string | string[] | null.
+         * Build it with {@link eu.tillor.sdk.Filter}.
+         */
+        public eu.tillor.sdk.Filter paymentReportId;
+        /**
+         * Accepts: string | string[] | null.
+         * Build it with {@link eu.tillor.sdk.Filter}.
+         */
+        public eu.tillor.sdk.Filter triggeredById;
+        /**
+         * Accepts: string | string[] | null.
+         * Build it with {@link eu.tillor.sdk.Filter}.
+         */
+        public eu.tillor.sdk.Filter userId;
+        /**
+         * Accepts: string | string[] | null.
+         * Build it with {@link eu.tillor.sdk.Filter}.
+         */
+        public eu.tillor.sdk.Filter occupationId;
+        /**
+         * Accepts: string | string[] | null.
+         * Build it with {@link eu.tillor.sdk.Filter}.
+         */
+        public eu.tillor.sdk.Filter terrainId;
+        /**
+         * Accepts: string | string[] | null.
+         * Build it with {@link eu.tillor.sdk.Filter}.
+         */
+        public eu.tillor.sdk.Filter meterId;
+        /**
+         * Accepts: string | string[] | null.
+         * Build it with {@link eu.tillor.sdk.Filter}.
+         */
+        public eu.tillor.sdk.Filter meterReadingId;
+        /**
+         * Accepts: string | string[] | null.
+         * Build it with {@link eu.tillor.sdk.Filter}.
+         */
+        public eu.tillor.sdk.Filter reservationId;
+        /**
+         * Accepts: string | string[] | null.
+         * Build it with {@link eu.tillor.sdk.Filter}.
+         */
+        public eu.tillor.sdk.Filter productId;
+        /**
+         * Accepts: string | string[] | null.
+         * Build it with {@link eu.tillor.sdk.Filter}.
+         */
+        public eu.tillor.sdk.Filter taskId;
+        /**
+         * Accepts: string | string[] | null.
+         * Build it with {@link eu.tillor.sdk.Filter}.
+         */
+        public eu.tillor.sdk.Filter commentId;
+        /**
+         * Accepts: string | string[] | null.
+         * Build it with {@link eu.tillor.sdk.Filter}.
+         */
+        public eu.tillor.sdk.Filter organizationSettingsId;
+        /**
+         * Accepts: string | string[] | null.
+         * Build it with {@link eu.tillor.sdk.Filter}.
+         */
+        public eu.tillor.sdk.Filter organizationMembershipId;
+        /**
+         * Accepts: string | string[] | null.
+         * Build it with {@link eu.tillor.sdk.Filter}.
+         */
+        public eu.tillor.sdk.Filter nativeDeviceId;
+        /**
+         * Accepts: string | string[] | null.
+         * Build it with {@link eu.tillor.sdk.Filter}.
+         */
+        public eu.tillor.sdk.Filter oauthClientId;
+        /**
+         * Accepts: string | string[] | null.
+         * Build it with {@link eu.tillor.sdk.Filter}.
+         */
+        public eu.tillor.sdk.Filter oauthConsentId;
+        /**
+         * Accepts: string | string[] | null.
+         * Build it with {@link eu.tillor.sdk.Filter}.
+         */
+        public eu.tillor.sdk.Filter accessMethodId;
+        /**
+         * Accepts: string | string[] | null.
+         * Build it with {@link eu.tillor.sdk.Filter}.
+         */
+        public eu.tillor.sdk.Filter contactId;
+        /**
+         * Accepts: string | string[] | null.
+         * Build it with {@link eu.tillor.sdk.Filter}.
+         */
+        public eu.tillor.sdk.Filter customerInvoicingSettingsId;
+        /**
+         * Accepts: string | string[] | null.
+         * Build it with {@link eu.tillor.sdk.Filter}.
+         */
+        public eu.tillor.sdk.Filter nfcTagId;
+        /**
+         * Accepts: string | string[] | null.
+         * Build it with {@link eu.tillor.sdk.Filter}.
+         */
+        public eu.tillor.sdk.Filter identityDocumentScanId;
+        /**
+         * Accepts: string | string[] | null.
+         * Build it with {@link eu.tillor.sdk.Filter}.
+         */
+        public eu.tillor.sdk.Filter documentId;
+        /**
+         * Accepts: string | string[] | null.
+         * Build it with {@link eu.tillor.sdk.Filter}.
+         */
+        public eu.tillor.sdk.Filter mandateId;
+        /**
+         * Accepts: string | string[] | null.
+         * Build it with {@link eu.tillor.sdk.Filter}.
+         */
+        public eu.tillor.sdk.Filter signatureRequestId;
+        /**
+         * Accepts: string | string[] | null.
+         * Build it with {@link eu.tillor.sdk.Filter}.
+         */
+        public eu.tillor.sdk.Filter paymentGroupId;
+        /**
+         * Accepts: string | string[] | null.
+         * Build it with {@link eu.tillor.sdk.Filter}.
+         */
+        public eu.tillor.sdk.Filter controllerId;
+        /**
+         * Accepts: string | string[] | null.
+         * Build it with {@link eu.tillor.sdk.Filter}.
+         */
+        public eu.tillor.sdk.Filter accessPointId;
+        /**
+         * Accepts: string | string[] | null.
+         * Build it with {@link eu.tillor.sdk.Filter}.
+         */
+        public eu.tillor.sdk.Filter accessControllerId;
+        /**
+         * Accepts: string | string[] | null.
+         * Build it with {@link eu.tillor.sdk.Filter}.
+         */
+        public eu.tillor.sdk.Filter organizationId;
+        /**
+         * Accepts: string | string[] | null.
+         * Build it with {@link eu.tillor.sdk.Filter}.
+         */
+        public eu.tillor.sdk.Filter organizationInvitationId;
+        /**
+         * Accepts: string | string[] | null.
+         * Build it with {@link eu.tillor.sdk.Filter}.
+         */
+        public eu.tillor.sdk.Filter apiKeyId;
+        /**
+         * Accepts: string | string[] | null.
+         * Build it with {@link eu.tillor.sdk.Filter}.
+         */
+        public eu.tillor.sdk.Filter integrationInstallationId;
+        /**
+         * Accepts: string | string[] | null.
+         * Build it with {@link eu.tillor.sdk.Filter}.
+         */
+        public eu.tillor.sdk.Filter webhookId;
+        /**
+         * Accepts: string | string[] | null.
+         * Build it with {@link eu.tillor.sdk.Filter}.
+         */
+        public eu.tillor.sdk.Filter automationId;
+        /**
+         * Accepts: string | string[] | null.
+         * Build it with {@link eu.tillor.sdk.Filter}.
+         */
+        public eu.tillor.sdk.Filter staffGroupId;
+        /**
+         * Accepts: string | string[] | null.
+         * Build it with {@link eu.tillor.sdk.Filter}.
+         */
+        public eu.tillor.sdk.Filter terrainTypeId;
+        /**
+         * Accepts: string | string[] | null.
+         * Build it with {@link eu.tillor.sdk.Filter}.
+         */
+        public eu.tillor.sdk.Filter meterCabinetId;
+        /**
+         * Accepts: string | string[] | null.
+         * Build it with {@link eu.tillor.sdk.Filter}.
+         */
+        public eu.tillor.sdk.Filter thermostatId;
+        /**
+         * Accepts: string | string[] | null.
+         * Build it with {@link eu.tillor.sdk.Filter}.
+         */
+        public eu.tillor.sdk.Filter controllerGroupId;
+        /**
+         * Accepts: string | string[] | null.
+         * Build it with {@link eu.tillor.sdk.Filter}.
+         */
+        public eu.tillor.sdk.Filter controllerTariffPlanId;
+        /**
+         * Accepts: string | string[] | null.
+         * Build it with {@link eu.tillor.sdk.Filter}.
+         */
+        public eu.tillor.sdk.Filter controllerPaymentPointId;
+        /**
+         * Accepts: string | string[] | null.
+         * Build it with {@link eu.tillor.sdk.Filter}.
+         */
+        public eu.tillor.sdk.Filter customFieldDefinitionId;
+        /**
+         * Accepts: string | string[] | null.
+         * Build it with {@link eu.tillor.sdk.Filter}.
+         */
+        public eu.tillor.sdk.Filter customEnumId;
+        /**
+         * Accepts: string | string[] | null.
+         * Build it with {@link eu.tillor.sdk.Filter}.
+         */
+        public eu.tillor.sdk.Filter customerCommunicationSettingsId;
+        /**
+         * Accepts: string | string[] | null.
+         * Build it with {@link eu.tillor.sdk.Filter}.
+         */
+        public eu.tillor.sdk.Filter taskLabelId;
+        /**
+         * Accepts: string | string[] | null.
+         * Build it with {@link eu.tillor.sdk.Filter}.
+         */
+        public eu.tillor.sdk.Filter inboxTagId;
+        /**
+         * Accepts: string | string[] | null.
+         * Build it with {@link eu.tillor.sdk.Filter}.
+         */
+        public eu.tillor.sdk.Filter taskViewId;
+        /**
+         * Accepts: string | string[] | null.
+         * Build it with {@link eu.tillor.sdk.Filter}.
+         */
+        public eu.tillor.sdk.Filter customerLedgerOpeningBalanceId;
+        /**
+         * Accepts: string | string[] | null.
+         * Build it with {@link eu.tillor.sdk.Filter}.
+         */
+        public eu.tillor.sdk.Filter bookingRateId;
+        /**
+         * Accepts: string | string[] | null.
+         * Build it with {@link eu.tillor.sdk.Filter}.
+         */
+        public eu.tillor.sdk.Filter bookingExtraId;
+        /**
+         * Accepts: string | string[] | null.
+         * Build it with {@link eu.tillor.sdk.Filter}.
+         */
+        public eu.tillor.sdk.Filter bookingPromoCodeId;
+        /**
+         * Accepts: string | string[] | null.
+         * Build it with {@link eu.tillor.sdk.Filter}.
+         */
+        public eu.tillor.sdk.Filter bookingClosureId;
+        /**
+         * Accepts: string | string[] | null.
+         * Build it with {@link eu.tillor.sdk.Filter}.
+         */
+        public eu.tillor.sdk.Filter tillieKnowledgeSourceId;
+        /**
+         * Accepts: string | string[] | null.
+         * Build it with {@link eu.tillor.sdk.Filter}.
+         */
+        public eu.tillor.sdk.Filter tillieInstructionId;
+        /**
+         * Accepts: string | string[] | null.
+         * Build it with {@link eu.tillor.sdk.Filter}.
+         */
+        public eu.tillor.sdk.Filter tillieMcpServerId;
+        /**
+         * Accepts: string | string[] | null.
+         * Build it with {@link eu.tillor.sdk.Filter}.
+         */
+        public eu.tillor.sdk.Filter nfcTagDisplayNameId;
+        /**
+         * Accepts: string | string[] | null.
+         * Build it with {@link eu.tillor.sdk.Filter}.
+         */
+        public eu.tillor.sdk.Filter auditLogId;
+        /**
+         * Accepts: string | string[] | null.
+         * Build it with {@link eu.tillor.sdk.Filter}.
+         */
+        public eu.tillor.sdk.Filter actorApiKeyId;
+        /**
+         * Accepts: string | string[] | null.
+         * Build it with {@link eu.tillor.sdk.Filter}.
+         */
+        public eu.tillor.sdk.Filter actorOauthClientId;
+        /**
+         * Accepts: string | string[] | null.
+         * Build it with {@link eu.tillor.sdk.Filter}.
+         */
+        public eu.tillor.sdk.Filter actorImpersonatedById;
+        /**
+         * Accepts: string | string[] | null.
+         * Build it with {@link eu.tillor.sdk.Filter}.
+         */
+        public eu.tillor.sdk.Filter actorAutomationId;
+        /**
+         * Accepts: string | string[] | null.
+         * Build it with {@link eu.tillor.sdk.Filter}.
+         */
+        public eu.tillor.sdk.Filter actorAutomationRunId;
+        /**
+         * Accepts: string | string[] | null.
+         * Build it with {@link eu.tillor.sdk.Filter}.
+         */
+        public eu.tillor.sdk.Filter originId;
+        /**
+         * Accepts: "INVOICE_CREATED" | "INVOICE_BOOKED" | "INVOICE_REVERSED" | "INVOICE_REVERTED_TO_DRAFT" | "INVOICE_REBOOKED" | "INVOICE_LEDGER_BALANCE_OVERRIDDEN" | "CUSTOMER_LEDGER_OPENING_BALANCE_CREATED" | "CUSTOMER_LEDGER_OPENING_BALANCE_UPDATED" | "CUSTOMER_LEDGER_OPENING_BALANCE_DELETED" | "BOOKING_RATE_CREATED" | "BOOKING_RATE_UPDATED" | "BOOKING_RATE_DELETED" | "BOOKING_EXTRA_CREATED" | "BOOKING_EXTRA_UPDATED" | "BOOKING_EXTRA_DELETED" | "BOOKING_PROMO_CODE_CREATED" | "BOOKING_PROMO_CODE_UPDATED" | "BOOKING_PROMO_CODE_DELETED" | "BOOKING_CLOSURE_CREATED" | "BOOKING_CLOSURE_UPDATED" | "BOOKING_CLOSURE_DELETED" | "INVOICE_SENT_TO_ADMISOL" | "INVOICE_FAILED_TO_SEND_TO_ADMISOL" | "PAYMENT_REPORT_SENT_TO_ADMISOL" | "PAYMENT_REPORT_FAILED_TO_SEND_TO_ADMISOL" | "INVOICE_SENT_TO_ODOO" | "INVOICE_FAILED_TO_SEND_TO_ODOO" | "INVOICE_SENT_TO_PEPPOL" | "INVOICE_FAILED_TO_SEND_TO_PEPPOL" | "INVOICE_PEPPOL_DELIVERY_CONFIRMED" | "INVOICE_PEPPOL_DELIVERY_FAILED" | "INVOICE_SENT_TO_PRINTER_QUEUE" | "PAYMENT_CREATED" | "PAYMENT_REPORT_CREATED" | "PAYMENT_REPORT_FINALIZED" | "EXTERNAL_NOTIFICATION_UPDATED" | "PUSH_NOTIFICATION_RESENT" | "EXTERNAL_NOTIFICATION_DELETED" | "BANK_ACCOUNT_TRANSACTION_SYNCED" | "BANK_ACCOUNT_SUPERSEDED_MANUAL_PAYMENT" | "CUSTOMER_CREATED" | "CUSTOMER_UPDATED" | "CUSTOMER_DELETED" | "OCCUPATION_CREATED" | "OCCUPATION_DELETED" | "OCCUPATION_UPDATED" | "OCCUPATION_EXTENDED_VIA_INVOICE_PAYMENT" | "ACCESS_METHOD_EXTENDED_VIA_INVOICE_PAYMENT" | "ACCESS_METHOD_CREATED_VIA_INVOICE_PAYMENT" | "NFC_TAG_TOPPED_UP_VIA_INVOICE_PAYMENT" | "CONTACT_DETAILS_CAPTURED_VIA_INVOICE_BOOKING" | "RESERVATION_CREATED_VIA_INVOICE" | "RESERVATION_UPDATED_VIA_INVOICE" | "RESERVATION_CANCELED_VIA_INVOICE" | "RESERVATION_CHECKED_IN_VIA_INVOICE_PAYMENT" | "RESERVATION_CHECKED_IN_VIA_INVOICE_BOOKING" | "TERRAIN_CREATED" | "TERRAIN_UPDATED" | "TERRAIN_DELETED" | "METER_CREATED" | "METER_UPDATED" | "METER_DELETED" | "METER_READING_CREATED" | "METER_READING_UPDATED" | "METER_READING_DELETED" | "METER_AMPERAGE_WARNING_COUNT_INCREASED" | "METER_COMMAND_FAILED" | "METER_SYNCHRONIZED" | "METER_SYNC_FAILED" | "PRODUCT_CREATED" | "PRODUCT_UPDATED" | "PRODUCT_DELETED" | "PRODUCT_PRICE_CHANGE_PLANNED" | "PRODUCT_PRICE_CHANGE_UPDATED" | "PRODUCT_PRICE_CHANGE_CANCELLED" | "PRODUCT_PRICE_CHANGE_APPLIED" | "RESERVATION_CREATED" | "RESERVATION_CHECKED_IN" | "RESERVATION_CHECKED_OUT" | "RESERVATION_CANCELED" | "RESERVATION_CHECK_IN_REVERTED" | "RESERVATION_CHECK_OUT_REVERTED" | "RESERVATION_CANCELLATION_REVERTED" | "RESERVATION_DETAILS_UPDATED" | "RESERVATION_REQUESTED" | "RESERVATION_CONFIRMED" | "RESERVATION_DECLINED" | "RESERVATION_PAYMENT_EXPIRED" | "TASK_CREATED" | "TASK_UPDATED" | "TASK_DELETED" | "COMMENT_CREATED" | "COMMENT_UPDATED" | "COMMENT_DELETED" | "USER_SIGNED_IN" | "USER_SIGNED_OUT" | "CUSTOMER_PORTAL_SIGNED_IN" | "CUSTOMER_PORTAL_SIGNED_OUT" | "CUSTOMER_PORTAL_LOGIN_LINK_CREATED" | "OAUTH_CLIENT_CREATED" | "OAUTH_CLIENT_UPDATED" | "OAUTH_CLIENT_DELETED" | "OAUTH_CLIENT_SECRET_ROTATED" | "OAUTH_CONSENT_GRANTED" | "OAUTH_CONSENT_DENIED" | "OAUTH_CONSENT_REVOKED" | "INVOICE_UPDATED" | "INVOICE_DELETED" | "PAYMENT_UPDATED" | "PAYMENT_MANDATE_DELAY_SKIPPED" | "PAYMENT_MANDATE_COLLECTION_SETTLED" | "PAYMENT_SENT_TO_PROVIDER" | "PAYMENT_FAILED" | "PAYMENT_DELETED" | "ORGANIZATION_SETTINGS_UPDATED" | "ORGANIZATION_MEMBERSHIP_UPDATED" | "ORGANIZATION_MEMBERSHIP_DELETED" | "NATIVE_DEVICE_UPDATED" | "NATIVE_DEVICE_DELETED" | "NATIVE_DEVICE_REGISTERED" | "NATIVE_DEVICE_BACK_ONLINE" | "NATIVE_DEVICE_OFFLINE_ALERT" | "NATIVE_DEVICE_BATTERY_LOW" | "NATIVE_DEVICE_NATIVE_UPDATE_ALERT" | "NATIVE_DEVICE_CRASHED" | "NATIVE_DEVICE_COMMAND" | "NATIVE_DEVICE_APP_UPDATED" | "NATIVE_DEVICE_HOME_ACTION" | "ACCESS_METHOD_CREATED" | "ACCESS_METHOD_UPDATED" | "ACCESS_METHOD_DELETED" | "CONTACT_CREATED" | "CONTACT_UPDATED" | "CONTACT_DELETED" | "CUSTOMER_INVOICING_SETTINGS_CREATED" | "CUSTOMER_INVOICING_SETTINGS_UPDATED" | "NFC_TAG_UPDATED" | "NFC_TAG_PROVISIONED" | "NFC_TAG_UNPROVISIONED" | "NFC_TAG_WALLET_ISSUED" | "IDENTITY_DOCUMENT_SCAN_LINKED" | "IDENTITY_DOCUMENT_SCAN_UNLINKED" | "IDENTITY_DOCUMENT_SCAN_DELETED" | "MANDATE_AGREEMENT_SENT" | "MANDATE_AGREEMENT_SIGNED" | "MANDATE_AGREEMENT_ACTIVATED" | "MANDATE_AGREEMENT_FAILED" | "MANDATE_AGREEMENT_EXPIRED" | "MANDATE_AGREEMENT_CANCELED" | "MANDATE_AGREEMENT_REVOKED" | "SIGNATURE_REQUEST_CREATED" | "SIGNATURE_REQUEST_UPDATED" | "SIGNATURE_REQUEST_DELETED" | "SIGNATURE_REQUEST_SENT" | "SIGNATURE_REQUEST_SIGNER_NOTIFIED" | "SIGNATURE_REQUEST_VIEWED" | "SIGNATURE_REQUEST_CODE_SENT" | "SIGNATURE_REQUEST_CODE_REJECTED" | "SIGNATURE_REQUEST_REVERTED_TO_DRAFT" | "SIGNATURE_REQUEST_SIGNED" | "SIGNATURE_REQUEST_COMPLETED" | "SIGNATURE_REQUEST_DECLINED" | "SIGNATURE_REQUEST_CANCELED" | "SIGNATURE_REQUEST_EXPIRED" | "DOCUMENT_CREATED" | "DOCUMENT_UPDATED" | "DOCUMENT_DELETED" | "MANDATE_CREATED" | "MANDATE_UPDATED" | "MANDATE_DELETED" | "PAYMENT_GROUP_CREATED" | "PAYMENT_GROUP_UPDATED" | "PAYMENT_GROUP_DELETED" | "PAYMENT_GROUP_PAYMENTS_ADDED" | "PAYMENT_GROUP_PAYMENTS_REMOVED" | "CONTROLLER_CREATED" | "CONTROLLER_UPDATED" | "CONTROLLER_DELETED" | "CONTROLLER_ADOPTION_APPROVED" | "CONTROLLER_ADOPTION_REJECTED" | "CONTROLLER_REBOOTED" | "CONTROLLER_FIRMWARE_UPDATED" | "CONTROLLER_BACK_ONLINE" | "CONTROLLER_OVERHEATED" | "CONTROLLER_COMMAND_SENT" | "CONTROLLER_COMMAND_FAILED" | "ACCESS_POINT_CREATED" | "ACCESS_POINT_UPDATED" | "ACCESS_POINT_DELETED" | "ACCESS_POINT_OPENED" | "ACCESS_POINT_CLOSED" | "ACCESS_POINT_REBOOTED" | "ACCESS_POINT_COMMAND_FAILED" | "ACCESS_POINT_DIAL_CODE_REJECTED" | "ACCESS_LOG_SECOND_READING_FLAGGED" | "CONNECTOR_COMMAND_SENT" | "CONNECTOR_COMMAND_FAILED" | "PRINT_QUEUE_ACTION" | "ACCESS_CONTROLLER_CREATED" | "ACCESS_CONTROLLER_UPDATED" | "ACCESS_CONTROLLER_DELETED" | "CUSTOM_FIELD_DEFINITION_CREATED" | "CUSTOM_FIELD_DEFINITION_UPDATED" | "CUSTOM_FIELD_DEFINITION_DELETED" | "CUSTOM_ENUM_CREATED" | "CUSTOM_ENUM_UPDATED" | "CUSTOM_ENUM_DELETED" | "CUSTOMER_COMMUNICATION_SETTINGS_CREATED" | "CUSTOMER_COMMUNICATION_SETTINGS_UPDATED" | "TASK_LABEL_CREATED" | "TASK_LABEL_UPDATED" | "TASK_LABEL_DELETED" | "INBOX_TAG_CREATED" | "INBOX_TAG_UPDATED" | "INBOX_TAG_DELETED" | "TILLIE_KNOWLEDGE_SOURCE_CREATED" | "TILLIE_KNOWLEDGE_SOURCE_UPDATED" | "TILLIE_KNOWLEDGE_SOURCE_DELETED" | "TILLIE_KNOWLEDGE_SOURCE_INDEXED" | "TILLIE_KNOWLEDGE_SOURCE_INDEX_FAILED" | "TILLIE_INSTRUCTION_CREATED" | "TILLIE_INSTRUCTION_UPDATED" | "TILLIE_INSTRUCTION_DELETED" | "TILLIE_MCP_SERVER_CREATED" | "TILLIE_MCP_SERVER_UPDATED" | "TILLIE_MCP_SERVER_DELETED" | "NFC_TAG_DISPLAY_NAME_CREATED" | "NFC_TAG_DISPLAY_NAME_UPDATED" | "NFC_TAG_DISPLAY_NAME_DELETED" | "NFC_TAG_DISPLAY_NAMES_IMPORTED" | "TASK_TIME_ENTRY_CREATED" | "TASK_TIME_ENTRY_DELETED" | "TASK_SHARE_CREATED" | "TASK_SHARE_REVOKED" | "MQTT_STATIC_CREDENTIAL_CREATED" | "MQTT_STATIC_CREDENTIAL_DELETED" | "ATTACHMENT_ADDED" | "ATTACHMENT_RENAMED" | "ATTACHMENT_DELETED" | "INBOX_MESSAGE_EDITED" | "INBOX_MESSAGE_REMOVED" | "PAYMENT_REPORT_RECALCULATED" | "METER_CONSUMPTION_BATCH_INVOICED" | "METER_CONSUMPTION_BATCH_UNINVOICED" | "TASK_VIEW_CREATED" | "TASK_VIEW_UPDATED" | "TASK_VIEW_DELETED" | "IDENTITY_DOCUMENT_SCAN_CREATED" | "ORGANIZATION_UPDATED" | "ORGANIZATION_INVITATION_CREATED" | "ORGANIZATION_INVITATION_REVOKED" | "ORGANIZATION_INVITATION_REDEEMED" | "ORGANIZATION_INVITE_LINK_CREATED" | "ORGANIZATION_INVITE_LINK_REVOKED" | "ORGANIZATION_INVITE_LINK_REDEEMED" | "ORGANIZATION_MEMBERSHIP_CREATED" | "API_KEY_CREATED" | "API_KEY_UPDATED" | "API_KEY_RENEWED" | "API_KEY_DELETED" | "USER_SESSION_REVOKED" | "USER_IMPERSONATION_STARTED" | "USER_IMPERSONATION_ENDED" | "WEBHOOK_CREATED" | "WEBHOOK_UPDATED" | "WEBHOOK_DELETED" | "AUTOMATION_CREATED" | "AUTOMATION_UPDATED" | "AUTOMATION_DELETED" | "STAFF_GROUP_CREATED" | "STAFF_GROUP_UPDATED" | "STAFF_GROUP_DELETED" | "TERRAIN_TYPE_CREATED" | "TERRAIN_TYPE_UPDATED" | "TERRAIN_TYPE_DELETED" | "METER_CABINET_CREATED" | "METER_CABINET_UPDATED" | "METER_CABINET_DELETED" | "THERMOSTAT_CREATED" | "THERMOSTAT_UPDATED" | "THERMOSTAT_DELETED" | "THERMOSTAT_COMMAND_SENT" | "THERMOSTAT_COMMAND_FAILED" | "THERMOSTAT_COMMAND_REQUESTED" | "THERMOSTAT_COMMAND_APPLIED" | "THERMOSTAT_COMMAND_REJECTED" | "THERMOSTAT_COMMAND_UNCONFIRMED" | "THERMOSTAT_COMMAND_CANCELED" | "THERMOSTAT_ALARM_CHANGED" | "THERMOSTAT_SENSOR_ERROR_CHANGED" | "CONTROLLER_GROUP_CREATED" | "CONTROLLER_GROUP_UPDATED" | "CONTROLLER_GROUP_DELETED" | "CONTROLLER_TARIFF_PLAN_CREATED" | "CONTROLLER_TARIFF_PLAN_UPDATED" | "CONTROLLER_TARIFF_PLAN_DELETED" | "CONTROLLER_PAYMENT_POINT_CREATED" | "CONTROLLER_PAYMENT_POINT_UPDATED" | "CONTROLLER_PAYMENT_POINT_DELETED" | "CONTROLLER_HARDWARE_REPLACED" | "CONTROLLER_IDENTITY_ROTATED" | "CONTROLLER_MACHINE_STARTED" | "CONTROLLER_MACHINE_START_FAILED" | "CONTROLLER_MACHINE_START_REFUSED" | "INTEGRATION_INSTALLED" | "INTEGRATION_UPDATED" | "INTEGRATION_UNINSTALLED" | "SCIM_TOKEN_ROTATED" | "SCIM_GROUP_LINKED" | "SCIM_GROUP_UNLINKED" | "SCIM_SYNC_RECEIVED" | "DOCUMENT_VIEWED" | "DOCUMENT_DOWNLOADED" | "IDENTITY_DOCUMENT_SCAN_VIEWED" | "IDENTITY_DOCUMENT_SCAN_DOWNLOADED" | "IDENTITY_DOCUMENT_READER_CERTIFICATE_ISSUED" | "IDENTITY_DOCUMENT_READER_AUTHORITY_REPLACED" | "INVOICE_PDF_VIEWED" | "INVOICE_PDF_SENT_TO_IPAD" | "INVOICE_ARCHIVE_SENT" | "INVOICE_ARCHIVE_DOWNLOADED" | "USER_SIGN_IN_FAILED" | "API_KEY_REJECTED" | "OAUTH_TOKEN_REJECTED" | "ACCESS_DENIED" | "RATE_LIMITED" | "SUPER_ADMIN_ORGANIZATION_ACCESS" | "ORGANIZATION_CREATED" | "DATABASE_BACKUP_CREATED" | "DATABASE_BACKUP_DELETED" | "DATABASE_RESTORED" | "DATABASE_MIGRATED" | "DEMO_DATA_RESEEDED" | "ORGANIZATION_DELETED" | "CONTROLLER_ENVIRONMENT_ROUTE_CHANGED" | "AUDIT_LOG_VIEWED" | "AUDIT_LOG_EXPORTED" | "AUDIT_LOG_ENTRY_DELETED" | "DATA_EXPORTED" | "DATA_ACCESSED" | "SECURITY_ALERT_RAISED" | ("INVOICE_CREATED" | "INVOICE_BOOKED" | "INVOICE_REVERSED" | "INVOICE_REVERTED_TO_DRAFT" | "INVOICE_REBOOKED" | "INVOICE_LEDGER_BALANCE_OVERRIDDEN" | "CUSTOMER_LEDGER_OPENING_BALANCE_CREATED" | "CUSTOMER_LEDGER_OPENING_BALANCE_UPDATED" | "CUSTOMER_LEDGER_OPENING_BALANCE_DELETED" | "BOOKING_RATE_CREATED" | "BOOKING_RATE_UPDATED" | "BOOKING_RATE_DELETED" | "BOOKING_EXTRA_CREATED" | "BOOKING_EXTRA_UPDATED" | "BOOKING_EXTRA_DELETED" | "BOOKING_PROMO_CODE_CREATED" | "BOOKING_PROMO_CODE_UPDATED" | "BOOKING_PROMO_CODE_DELETED" | "BOOKING_CLOSURE_CREATED" | "BOOKING_CLOSURE_UPDATED" | "BOOKING_CLOSURE_DELETED" | "INVOICE_SENT_TO_ADMISOL" | "INVOICE_FAILED_TO_SEND_TO_ADMISOL" | "PAYMENT_REPORT_SENT_TO_ADMISOL" | "PAYMENT_REPORT_FAILED_TO_SEND_TO_ADMISOL" | "INVOICE_SENT_TO_ODOO" | "INVOICE_FAILED_TO_SEND_TO_ODOO" | "INVOICE_SENT_TO_PEPPOL" | "INVOICE_FAILED_TO_SEND_TO_PEPPOL" | "INVOICE_PEPPOL_DELIVERY_CONFIRMED" | "INVOICE_PEPPOL_DELIVERY_FAILED" | "INVOICE_SENT_TO_PRINTER_QUEUE" | "PAYMENT_CREATED" | "PAYMENT_REPORT_CREATED" | "PAYMENT_REPORT_FINALIZED" | "EXTERNAL_NOTIFICATION_UPDATED" | "PUSH_NOTIFICATION_RESENT" | "EXTERNAL_NOTIFICATION_DELETED" | "BANK_ACCOUNT_TRANSACTION_SYNCED" | "BANK_ACCOUNT_SUPERSEDED_MANUAL_PAYMENT" | "CUSTOMER_CREATED" | "CUSTOMER_UPDATED" | "CUSTOMER_DELETED" | "OCCUPATION_CREATED" | "OCCUPATION_DELETED" | "OCCUPATION_UPDATED" | "OCCUPATION_EXTENDED_VIA_INVOICE_PAYMENT" | "ACCESS_METHOD_EXTENDED_VIA_INVOICE_PAYMENT" | "ACCESS_METHOD_CREATED_VIA_INVOICE_PAYMENT" | "NFC_TAG_TOPPED_UP_VIA_INVOICE_PAYMENT" | "CONTACT_DETAILS_CAPTURED_VIA_INVOICE_BOOKING" | "RESERVATION_CREATED_VIA_INVOICE" | "RESERVATION_UPDATED_VIA_INVOICE" | "RESERVATION_CANCELED_VIA_INVOICE" | "RESERVATION_CHECKED_IN_VIA_INVOICE_PAYMENT" | "RESERVATION_CHECKED_IN_VIA_INVOICE_BOOKING" | "TERRAIN_CREATED" | "TERRAIN_UPDATED" | "TERRAIN_DELETED" | "METER_CREATED" | "METER_UPDATED" | "METER_DELETED" | "METER_READING_CREATED" | "METER_READING_UPDATED" | "METER_READING_DELETED" | "METER_AMPERAGE_WARNING_COUNT_INCREASED" | "METER_COMMAND_FAILED" | "METER_SYNCHRONIZED" | "METER_SYNC_FAILED" | "PRODUCT_CREATED" | "PRODUCT_UPDATED" | "PRODUCT_DELETED" | "PRODUCT_PRICE_CHANGE_PLANNED" | "PRODUCT_PRICE_CHANGE_UPDATED" | "PRODUCT_PRICE_CHANGE_CANCELLED" | "PRODUCT_PRICE_CHANGE_APPLIED" | "RESERVATION_CREATED" | "RESERVATION_CHECKED_IN" | "RESERVATION_CHECKED_OUT" | "RESERVATION_CANCELED" | "RESERVATION_CHECK_IN_REVERTED" | "RESERVATION_CHECK_OUT_REVERTED" | "RESERVATION_CANCELLATION_REVERTED" | "RESERVATION_DETAILS_UPDATED" | "RESERVATION_REQUESTED" | "RESERVATION_CONFIRMED" | "RESERVATION_DECLINED" | "RESERVATION_PAYMENT_EXPIRED" | "TASK_CREATED" | "TASK_UPDATED" | "TASK_DELETED" | "COMMENT_CREATED" | "COMMENT_UPDATED" | "COMMENT_DELETED" | "USER_SIGNED_IN" | "USER_SIGNED_OUT" | "CUSTOMER_PORTAL_SIGNED_IN" | "CUSTOMER_PORTAL_SIGNED_OUT" | "CUSTOMER_PORTAL_LOGIN_LINK_CREATED" | "OAUTH_CLIENT_CREATED" | "OAUTH_CLIENT_UPDATED" | "OAUTH_CLIENT_DELETED" | "OAUTH_CLIENT_SECRET_ROTATED" | "OAUTH_CONSENT_GRANTED" | "OAUTH_CONSENT_DENIED" | "OAUTH_CONSENT_REVOKED" | "INVOICE_UPDATED" | "INVOICE_DELETED" | "PAYMENT_UPDATED" | "PAYMENT_MANDATE_DELAY_SKIPPED" | "PAYMENT_MANDATE_COLLECTION_SETTLED" | "PAYMENT_SENT_TO_PROVIDER" | "PAYMENT_FAILED" | "PAYMENT_DELETED" | "ORGANIZATION_SETTINGS_UPDATED" | "ORGANIZATION_MEMBERSHIP_UPDATED" | "ORGANIZATION_MEMBERSHIP_DELETED" | "NATIVE_DEVICE_UPDATED" | "NATIVE_DEVICE_DELETED" | "NATIVE_DEVICE_REGISTERED" | "NATIVE_DEVICE_BACK_ONLINE" | "NATIVE_DEVICE_OFFLINE_ALERT" | "NATIVE_DEVICE_BATTERY_LOW" | "NATIVE_DEVICE_NATIVE_UPDATE_ALERT" | "NATIVE_DEVICE_CRASHED" | "NATIVE_DEVICE_COMMAND" | "NATIVE_DEVICE_APP_UPDATED" | "NATIVE_DEVICE_HOME_ACTION" | "ACCESS_METHOD_CREATED" | "ACCESS_METHOD_UPDATED" | "ACCESS_METHOD_DELETED" | "CONTACT_CREATED" | "CONTACT_UPDATED" | "CONTACT_DELETED" | "CUSTOMER_INVOICING_SETTINGS_CREATED" | "CUSTOMER_INVOICING_SETTINGS_UPDATED" | "NFC_TAG_UPDATED" | "NFC_TAG_PROVISIONED" | "NFC_TAG_UNPROVISIONED" | "NFC_TAG_WALLET_ISSUED" | "IDENTITY_DOCUMENT_SCAN_LINKED" | "IDENTITY_DOCUMENT_SCAN_UNLINKED" | "IDENTITY_DOCUMENT_SCAN_DELETED" | "MANDATE_AGREEMENT_SENT" | "MANDATE_AGREEMENT_SIGNED" | "MANDATE_AGREEMENT_ACTIVATED" | "MANDATE_AGREEMENT_FAILED" | "MANDATE_AGREEMENT_EXPIRED" | "MANDATE_AGREEMENT_CANCELED" | "MANDATE_AGREEMENT_REVOKED" | "SIGNATURE_REQUEST_CREATED" | "SIGNATURE_REQUEST_UPDATED" | "SIGNATURE_REQUEST_DELETED" | "SIGNATURE_REQUEST_SENT" | "SIGNATURE_REQUEST_SIGNER_NOTIFIED" | "SIGNATURE_REQUEST_VIEWED" | "SIGNATURE_REQUEST_CODE_SENT" | "SIGNATURE_REQUEST_CODE_REJECTED" | "SIGNATURE_REQUEST_REVERTED_TO_DRAFT" | "SIGNATURE_REQUEST_SIGNED" | "SIGNATURE_REQUEST_COMPLETED" | "SIGNATURE_REQUEST_DECLINED" | "SIGNATURE_REQUEST_CANCELED" | "SIGNATURE_REQUEST_EXPIRED" | "DOCUMENT_CREATED" | "DOCUMENT_UPDATED" | "DOCUMENT_DELETED" | "MANDATE_CREATED" | "MANDATE_UPDATED" | "MANDATE_DELETED" | "PAYMENT_GROUP_CREATED" | "PAYMENT_GROUP_UPDATED" | "PAYMENT_GROUP_DELETED" | "PAYMENT_GROUP_PAYMENTS_ADDED" | "PAYMENT_GROUP_PAYMENTS_REMOVED" | "CONTROLLER_CREATED" | "CONTROLLER_UPDATED" | "CONTROLLER_DELETED" | "CONTROLLER_ADOPTION_APPROVED" | "CONTROLLER_ADOPTION_REJECTED" | "CONTROLLER_REBOOTED" | "CONTROLLER_FIRMWARE_UPDATED" | "CONTROLLER_BACK_ONLINE" | "CONTROLLER_OVERHEATED" | "CONTROLLER_COMMAND_SENT" | "CONTROLLER_COMMAND_FAILED" | "ACCESS_POINT_CREATED" | "ACCESS_POINT_UPDATED" | "ACCESS_POINT_DELETED" | "ACCESS_POINT_OPENED" | "ACCESS_POINT_CLOSED" | "ACCESS_POINT_REBOOTED" | "ACCESS_POINT_COMMAND_FAILED" | "ACCESS_POINT_DIAL_CODE_REJECTED" | "ACCESS_LOG_SECOND_READING_FLAGGED" | "CONNECTOR_COMMAND_SENT" | "CONNECTOR_COMMAND_FAILED" | "PRINT_QUEUE_ACTION" | "ACCESS_CONTROLLER_CREATED" | "ACCESS_CONTROLLER_UPDATED" | "ACCESS_CONTROLLER_DELETED" | "CUSTOM_FIELD_DEFINITION_CREATED" | "CUSTOM_FIELD_DEFINITION_UPDATED" | "CUSTOM_FIELD_DEFINITION_DELETED" | "CUSTOM_ENUM_CREATED" | "CUSTOM_ENUM_UPDATED" | "CUSTOM_ENUM_DELETED" | "CUSTOMER_COMMUNICATION_SETTINGS_CREATED" | "CUSTOMER_COMMUNICATION_SETTINGS_UPDATED" | "TASK_LABEL_CREATED" | "TASK_LABEL_UPDATED" | "TASK_LABEL_DELETED" | "INBOX_TAG_CREATED" | "INBOX_TAG_UPDATED" | "INBOX_TAG_DELETED" | "TILLIE_KNOWLEDGE_SOURCE_CREATED" | "TILLIE_KNOWLEDGE_SOURCE_UPDATED" | "TILLIE_KNOWLEDGE_SOURCE_DELETED" | "TILLIE_KNOWLEDGE_SOURCE_INDEXED" | "TILLIE_KNOWLEDGE_SOURCE_INDEX_FAILED" | "TILLIE_INSTRUCTION_CREATED" | "TILLIE_INSTRUCTION_UPDATED" | "TILLIE_INSTRUCTION_DELETED" | "TILLIE_MCP_SERVER_CREATED" | "TILLIE_MCP_SERVER_UPDATED" | "TILLIE_MCP_SERVER_DELETED" | "NFC_TAG_DISPLAY_NAME_CREATED" | "NFC_TAG_DISPLAY_NAME_UPDATED" | "NFC_TAG_DISPLAY_NAME_DELETED" | "NFC_TAG_DISPLAY_NAMES_IMPORTED" | "TASK_TIME_ENTRY_CREATED" | "TASK_TIME_ENTRY_DELETED" | "TASK_SHARE_CREATED" | "TASK_SHARE_REVOKED" | "MQTT_STATIC_CREDENTIAL_CREATED" | "MQTT_STATIC_CREDENTIAL_DELETED" | "ATTACHMENT_ADDED" | "ATTACHMENT_RENAMED" | "ATTACHMENT_DELETED" | "INBOX_MESSAGE_EDITED" | "INBOX_MESSAGE_REMOVED" | "PAYMENT_REPORT_RECALCULATED" | "METER_CONSUMPTION_BATCH_INVOICED" | "METER_CONSUMPTION_BATCH_UNINVOICED" | "TASK_VIEW_CREATED" | "TASK_VIEW_UPDATED" | "TASK_VIEW_DELETED" | "IDENTITY_DOCUMENT_SCAN_CREATED" | "ORGANIZATION_UPDATED" | "ORGANIZATION_INVITATION_CREATED" | "ORGANIZATION_INVITATION_REVOKED" | "ORGANIZATION_INVITATION_REDEEMED" | "ORGANIZATION_INVITE_LINK_CREATED" | "ORGANIZATION_INVITE_LINK_REVOKED" | "ORGANIZATION_INVITE_LINK_REDEEMED" | "ORGANIZATION_MEMBERSHIP_CREATED" | "API_KEY_CREATED" | "API_KEY_UPDATED" | "API_KEY_RENEWED" | "API_KEY_DELETED" | "USER_SESSION_REVOKED" | "USER_IMPERSONATION_STARTED" | "USER_IMPERSONATION_ENDED" | "WEBHOOK_CREATED" | "WEBHOOK_UPDATED" | "WEBHOOK_DELETED" | "AUTOMATION_CREATED" | "AUTOMATION_UPDATED" | "AUTOMATION_DELETED" | "STAFF_GROUP_CREATED" | "STAFF_GROUP_UPDATED" | "STAFF_GROUP_DELETED" | "TERRAIN_TYPE_CREATED" | "TERRAIN_TYPE_UPDATED" | "TERRAIN_TYPE_DELETED" | "METER_CABINET_CREATED" | "METER_CABINET_UPDATED" | "METER_CABINET_DELETED" | "THERMOSTAT_CREATED" | "THERMOSTAT_UPDATED" | "THERMOSTAT_DELETED" | "THERMOSTAT_COMMAND_SENT" | "THERMOSTAT_COMMAND_FAILED" | "THERMOSTAT_COMMAND_REQUESTED" | "THERMOSTAT_COMMAND_APPLIED" | "THERMOSTAT_COMMAND_REJECTED" | "THERMOSTAT_COMMAND_UNCONFIRMED" | "THERMOSTAT_COMMAND_CANCELED" | "THERMOSTAT_ALARM_CHANGED" | "THERMOSTAT_SENSOR_ERROR_CHANGED" | "CONTROLLER_GROUP_CREATED" | "CONTROLLER_GROUP_UPDATED" | "CONTROLLER_GROUP_DELETED" | "CONTROLLER_TARIFF_PLAN_CREATED" | "CONTROLLER_TARIFF_PLAN_UPDATED" | "CONTROLLER_TARIFF_PLAN_DELETED" | "CONTROLLER_PAYMENT_POINT_CREATED" | "CONTROLLER_PAYMENT_POINT_UPDATED" | "CONTROLLER_PAYMENT_POINT_DELETED" | "CONTROLLER_HARDWARE_REPLACED" | "CONTROLLER_IDENTITY_ROTATED" | "CONTROLLER_MACHINE_STARTED" | "CONTROLLER_MACHINE_START_FAILED" | "CONTROLLER_MACHINE_START_REFUSED" | "INTEGRATION_INSTALLED" | "INTEGRATION_UPDATED" | "INTEGRATION_UNINSTALLED" | "SCIM_TOKEN_ROTATED" | "SCIM_GROUP_LINKED" | "SCIM_GROUP_UNLINKED" | "SCIM_SYNC_RECEIVED" | "DOCUMENT_VIEWED" | "DOCUMENT_DOWNLOADED" | "IDENTITY_DOCUMENT_SCAN_VIEWED" | "IDENTITY_DOCUMENT_SCAN_DOWNLOADED" | "IDENTITY_DOCUMENT_READER_CERTIFICATE_ISSUED" | "IDENTITY_DOCUMENT_READER_AUTHORITY_REPLACED" | "INVOICE_PDF_VIEWED" | "INVOICE_PDF_SENT_TO_IPAD" | "INVOICE_ARCHIVE_SENT" | "INVOICE_ARCHIVE_DOWNLOADED" | "USER_SIGN_IN_FAILED" | "API_KEY_REJECTED" | "OAUTH_TOKEN_REJECTED" | "ACCESS_DENIED" | "RATE_LIMITED" | "SUPER_ADMIN_ORGANIZATION_ACCESS" | "ORGANIZATION_CREATED" | "DATABASE_BACKUP_CREATED" | "DATABASE_BACKUP_DELETED" | "DATABASE_RESTORED" | "DATABASE_MIGRATED" | "DEMO_DATA_RESEEDED" | "ORGANIZATION_DELETED" | "CONTROLLER_ENVIRONMENT_ROUTE_CHANGED" | "AUDIT_LOG_VIEWED" | "AUDIT_LOG_EXPORTED" | "AUDIT_LOG_ENTRY_DELETED" | "DATA_EXPORTED" | "DATA_ACCESSED" | "SECURITY_ALERT_RAISED")[] | {in, notIn}.
+         * Build it with {@link eu.tillor.sdk.Filter}; the values are in {@link Type}.
+         */
+        public eu.tillor.sdk.Filter type;
+        /**
+         * Accepts: "USER" | "API_KEY" | "OAUTH_CLIENT" | "AUTOMATION" | "CONNECTOR" | "SYSTEM" | "ASSISTANT" | ("USER" | "API_KEY" | "OAUTH_CLIENT" | "AUTOMATION" | "CONNECTOR" | "SYSTEM" | "ASSISTANT")[] | {in, notIn}.
+         * Build it with {@link eu.tillor.sdk.Filter}; the values are in {@link ActorKind}.
+         */
+        public eu.tillor.sdk.Filter actorKind;
+        /**
+         * Accepts: {from, to} | null.
+         * Build it with {@link eu.tillor.sdk.Filter}.
+         */
+        public eu.tillor.sdk.Filter createdAt;
+        /**
+         * Accepts: {from, to} | null.
+         * Build it with {@link eu.tillor.sdk.Filter}.
+         */
+        public eu.tillor.sdk.Filter updatedAt;
+        /**
+         * Accepts: string | string[] | {in, contains, startsWith, endsWith, mode}.
+         * Build it with {@link eu.tillor.sdk.Filter}.
+         */
+        public eu.tillor.sdk.Filter translationKey;
+        /**
+         * Accepts: string | string[] | {in, contains, startsWith, endsWith, mode}.
+         * Build it with {@link eu.tillor.sdk.Filter}.
+         */
+        public eu.tillor.sdk.Filter actorAutomationName;
+        /**
+         * Accepts: string | string[] | {in, contains, startsWith, endsWith, mode}.
+         * Build it with {@link eu.tillor.sdk.Filter}.
+         */
+        public eu.tillor.sdk.Filter originKind;
+        /**
+         * Accepts: {key: value}.
+         */
+        public java.util.Map<String, Object> metadata;
+        /**
+         * Accepts: {key: value}.
+         */
+        public java.util.Map<String, Object> translationData;
+        /**
+         * Accepts: boolean.
+         */
+        public Boolean hasAttachments;
+        /**
+         * Accepts: boolean.
+         */
+        public Boolean hasNoAttachments;
+        /**
+         * Accepts: string | string[] | {in, contains, startsWith, endsWith, mode}.
+         * Build it with {@link eu.tillor.sdk.Filter}.
+         */
+        public eu.tillor.sdk.Filter attachmentId;
+        /**
+         * Accepts: boolean.
+         */
+        public Boolean hasInvoice;
+        /**
+         * Accepts: boolean.
+         */
+        public Boolean hasNoInvoice;
+        /**
+         * Accepts: boolean.
+         */
+        public Boolean hasPayment;
+        /**
+         * Accepts: boolean.
+         */
+        public Boolean hasNoPayment;
+        /**
+         * Accepts: boolean.
+         */
+        public Boolean hasPaymentReport;
+        /**
+         * Accepts: boolean.
+         */
+        public Boolean hasNoPaymentReport;
+        /**
+         * Accepts: boolean.
+         */
+        public Boolean hasTriggeredBy;
+        /**
+         * Accepts: boolean.
+         */
+        public Boolean hasNoTriggeredBy;
+        /**
+         * Accepts: boolean.
+         */
+        public Boolean hasUser;
+        /**
+         * Accepts: boolean.
+         */
+        public Boolean hasNoUser;
+        /**
+         * Accepts: boolean.
+         */
+        public Boolean hasOccupation;
+        /**
+         * Accepts: boolean.
+         */
+        public Boolean hasNoOccupation;
+        /**
+         * Accepts: boolean.
+         */
+        public Boolean hasTerrain;
+        /**
+         * Accepts: boolean.
+         */
+        public Boolean hasNoTerrain;
+        /**
+         * Accepts: boolean.
+         */
+        public Boolean hasMeter;
+        /**
+         * Accepts: boolean.
+         */
+        public Boolean hasNoMeter;
+        /**
+         * Accepts: boolean.
+         */
+        public Boolean hasMeterReading;
+        /**
+         * Accepts: boolean.
+         */
+        public Boolean hasNoMeterReading;
+        /**
+         * Accepts: boolean.
+         */
+        public Boolean hasReservation;
+        /**
+         * Accepts: boolean.
+         */
+        public Boolean hasNoReservation;
+        /**
+         * Accepts: boolean.
+         */
+        public Boolean hasProduct;
+        /**
+         * Accepts: boolean.
+         */
+        public Boolean hasNoProduct;
+        /**
+         * Accepts: boolean.
+         */
+        public Boolean hasTask;
+        /**
+         * Accepts: boolean.
+         */
+        public Boolean hasNoTask;
+        /**
+         * Accepts: boolean.
+         */
+        public Boolean hasComment;
+        /**
+         * Accepts: boolean.
+         */
+        public Boolean hasNoComment;
+        /**
+         * Accepts: boolean.
+         */
+        public Boolean hasAccessMethod;
+        /**
+         * Accepts: boolean.
+         */
+        public Boolean hasNoAccessMethod;
+        /**
+         * Accepts: boolean.
+         */
+        public Boolean hasContact;
+        /**
+         * Accepts: boolean.
+         */
+        public Boolean hasNoContact;
+        /**
+         * Accepts: boolean.
+         */
+        public Boolean hasCustomerInvoicingSettings;
+        /**
+         * Accepts: boolean.
+         */
+        public Boolean hasNoCustomerInvoicingSettings;
+        /**
+         * Accepts: boolean.
+         */
+        public Boolean hasNfcTag;
+        /**
+         * Accepts: boolean.
+         */
+        public Boolean hasNoNfcTag;
+        /**
+         * Accepts: boolean.
+         */
+        public Boolean hasIdentityDocumentScan;
+        /**
+         * Accepts: boolean.
+         */
+        public Boolean hasNoIdentityDocumentScan;
+        /**
+         * Accepts: boolean.
+         */
+        public Boolean hasDocument;
+        /**
+         * Accepts: boolean.
+         */
+        public Boolean hasNoDocument;
+        /**
+         * Accepts: boolean.
+         */
+        public Boolean hasMandate;
+        /**
+         * Accepts: boolean.
+         */
+        public Boolean hasNoMandate;
+        /**
+         * Accepts: boolean.
+         */
+        public Boolean hasSignatureRequest;
+        /**
+         * Accepts: boolean.
+         */
+        public Boolean hasNoSignatureRequest;
+        /**
+         * Accepts: boolean.
+         */
+        public Boolean hasPaymentGroup;
+        /**
+         * Accepts: boolean.
+         */
+        public Boolean hasNoPaymentGroup;
+        /**
+         * Accepts: boolean.
+         */
+        public Boolean hasController;
+        /**
+         * Accepts: boolean.
+         */
+        public Boolean hasNoController;
+        /**
+         * Accepts: boolean.
+         */
+        public Boolean hasAccessPoint;
+        /**
+         * Accepts: boolean.
+         */
+        public Boolean hasNoAccessPoint;
+        /**
+         * Accepts: boolean.
+         */
+        public Boolean hasAccessController;
+        /**
+         * Accepts: boolean.
+         */
+        public Boolean hasNoAccessController;
+        /**
+         * Accepts: boolean.
+         */
+        public Boolean hasWebhook;
+        /**
+         * Accepts: boolean.
+         */
+        public Boolean hasNoWebhook;
+        /**
+         * Accepts: boolean.
+         */
+        public Boolean hasAutomation;
+        /**
+         * Accepts: boolean.
+         */
+        public Boolean hasNoAutomation;
+        /**
+         * Accepts: boolean.
+         */
+        public Boolean hasStaffGroup;
+        /**
+         * Accepts: boolean.
+         */
+        public Boolean hasNoStaffGroup;
+        /**
+         * Accepts: boolean.
+         */
+        public Boolean hasTerrainType;
+        /**
+         * Accepts: boolean.
+         */
+        public Boolean hasNoTerrainType;
+        /**
+         * Accepts: boolean.
+         */
+        public Boolean hasMeterCabinet;
+        /**
+         * Accepts: boolean.
+         */
+        public Boolean hasNoMeterCabinet;
+        /**
+         * Accepts: boolean.
+         */
+        public Boolean hasThermostat;
+        /**
+         * Accepts: boolean.
+         */
+        public Boolean hasNoThermostat;
+        /**
+         * Accepts: boolean.
+         */
+        public Boolean hasControllerGroup;
+        /**
+         * Accepts: boolean.
+         */
+        public Boolean hasNoControllerGroup;
+        /**
+         * Accepts: boolean.
+         */
+        public Boolean hasControllerTariffPlan;
+        /**
+         * Accepts: boolean.
+         */
+        public Boolean hasNoControllerTariffPlan;
+        /**
+         * Accepts: boolean.
+         */
+        public Boolean hasControllerPaymentPoint;
+        /**
+         * Accepts: boolean.
+         */
+        public Boolean hasNoControllerPaymentPoint;
+        /**
+         * Accepts: boolean.
+         */
+        public Boolean hasCustomFieldDefinition;
+        /**
+         * Accepts: boolean.
+         */
+        public Boolean hasNoCustomFieldDefinition;
+        /**
+         * Accepts: boolean.
+         */
+        public Boolean hasCustomEnum;
+        /**
+         * Accepts: boolean.
+         */
+        public Boolean hasNoCustomEnum;
+        /**
+         * Accepts: boolean.
+         */
+        public Boolean hasCustomerCommunicationSettings;
+        /**
+         * Accepts: boolean.
+         */
+        public Boolean hasNoCustomerCommunicationSettings;
+        /**
+         * Accepts: boolean.
+         */
+        public Boolean hasTaskLabel;
+        /**
+         * Accepts: boolean.
+         */
+        public Boolean hasNoTaskLabel;
+        /**
+         * Accepts: boolean.
+         */
+        public Boolean hasInboxTag;
+        /**
+         * Accepts: boolean.
+         */
+        public Boolean hasNoInboxTag;
+        /**
+         * Accepts: boolean.
+         */
+        public Boolean hasTaskView;
+        /**
+         * Accepts: boolean.
+         */
+        public Boolean hasNoTaskView;
+        /**
+         * Accepts: boolean.
+         */
+        public Boolean hasCustomerLedgerOpeningBalance;
+        /**
+         * Accepts: boolean.
+         */
+        public Boolean hasNoCustomerLedgerOpeningBalance;
+        /**
+         * Accepts: boolean.
+         */
+        public Boolean hasBookingRate;
+        /**
+         * Accepts: boolean.
+         */
+        public Boolean hasNoBookingRate;
+        /**
+         * Accepts: boolean.
+         */
+        public Boolean hasBookingExtra;
+        /**
+         * Accepts: boolean.
+         */
+        public Boolean hasNoBookingExtra;
+        /**
+         * Accepts: boolean.
+         */
+        public Boolean hasBookingPromoCode;
+        /**
+         * Accepts: boolean.
+         */
+        public Boolean hasNoBookingPromoCode;
+        /**
+         * Accepts: boolean.
+         */
+        public Boolean hasBookingClosure;
+        /**
+         * Accepts: boolean.
+         */
+        public Boolean hasNoBookingClosure;
+        /**
+         * Accepts: boolean.
+         */
+        public Boolean hasTillieKnowledgeSource;
+        /**
+         * Accepts: boolean.
+         */
+        public Boolean hasNoTillieKnowledgeSource;
+        /**
+         * Accepts: boolean.
+         */
+        public Boolean hasTillieInstruction;
+        /**
+         * Accepts: boolean.
+         */
+        public Boolean hasNoTillieInstruction;
+        /**
+         * Accepts: boolean.
+         */
+        public Boolean hasTillieMcpServer;
+        /**
+         * Accepts: boolean.
+         */
+        public Boolean hasNoTillieMcpServer;
+        /**
+         * Accepts: boolean.
+         */
+        public Boolean hasNfcTagDisplayName;
+        /**
+         * Accepts: boolean.
+         */
+        public Boolean hasNoNfcTagDisplayName;
+
+        /** Values the API accepts for {@code sortBy}. */
+        public enum SortBy implements com.microsoft.kiota.serialization.ValuedEnum {
+            Id("id"),
+            Type("type"),
+            Metadata("metadata"),
+            TranslationKey("translationKey"),
+            TranslationData("translationData"),
+            InvoiceId("invoiceId"),
+            PaymentId("paymentId"),
+            PaymentReportId("paymentReportId"),
+            TriggeredById("triggeredById"),
+            UserId("userId"),
+            CustomerId("customerId"),
+            OccupationId("occupationId"),
+            TerrainId("terrainId"),
+            MeterId("meterId"),
+            MeterReadingId("meterReadingId"),
+            ReservationId("reservationId"),
+            ProductId("productId"),
+            TaskId("taskId"),
+            CommentId("commentId"),
+            OrganizationSettingsId("organizationSettingsId"),
+            OrganizationMembershipId("organizationMembershipId"),
+            NativeDeviceId("nativeDeviceId"),
+            OauthClientId("oauthClientId"),
+            OauthConsentId("oauthConsentId"),
+            AccessMethodId("accessMethodId"),
+            ContactId("contactId"),
+            CustomerInvoicingSettingsId("customerInvoicingSettingsId"),
+            NfcTagId("nfcTagId"),
+            IdentityDocumentScanId("identityDocumentScanId"),
+            DocumentId("documentId"),
+            MandateId("mandateId"),
+            SignatureRequestId("signatureRequestId"),
+            PaymentGroupId("paymentGroupId"),
+            ControllerId("controllerId"),
+            AccessPointId("accessPointId"),
+            AccessControllerId("accessControllerId"),
+            OrganizationId("organizationId"),
+            OrganizationInvitationId("organizationInvitationId"),
+            ApiKeyId("apiKeyId"),
+            IntegrationInstallationId("integrationInstallationId"),
+            WebhookId("webhookId"),
+            AutomationId("automationId"),
+            StaffGroupId("staffGroupId"),
+            TerrainTypeId("terrainTypeId"),
+            MeterCabinetId("meterCabinetId"),
+            ThermostatId("thermostatId"),
+            ControllerGroupId("controllerGroupId"),
+            ControllerTariffPlanId("controllerTariffPlanId"),
+            ControllerPaymentPointId("controllerPaymentPointId"),
+            CustomFieldDefinitionId("customFieldDefinitionId"),
+            CustomEnumId("customEnumId"),
+            CustomerCommunicationSettingsId("customerCommunicationSettingsId"),
+            TaskLabelId("taskLabelId"),
+            InboxTagId("inboxTagId"),
+            TaskViewId("taskViewId"),
+            CustomerLedgerOpeningBalanceId("customerLedgerOpeningBalanceId"),
+            BookingRateId("bookingRateId"),
+            BookingExtraId("bookingExtraId"),
+            BookingPromoCodeId("bookingPromoCodeId"),
+            BookingClosureId("bookingClosureId"),
+            TillieKnowledgeSourceId("tillieKnowledgeSourceId"),
+            TillieInstructionId("tillieInstructionId"),
+            TillieMcpServerId("tillieMcpServerId"),
+            NfcTagDisplayNameId("nfcTagDisplayNameId"),
+            AuditLogId("auditLogId"),
+            ActorKind("actorKind"),
+            ActorApiKeyId("actorApiKeyId"),
+            ActorOauthClientId("actorOauthClientId"),
+            ActorImpersonatedById("actorImpersonatedById"),
+            ActorAutomationId("actorAutomationId"),
+            ActorAutomationName("actorAutomationName"),
+            ActorAutomationRunId("actorAutomationRunId"),
+            OriginKind("originKind"),
+            OriginId("originId"),
+            CreatedAt("createdAt"),
+            UpdatedAt("updatedAt");
+
+            private final String value;
+
+            SortBy(String value) {
+                this.value = value;
+            }
+
+            @Override
+            public String getValue() {
+                return value;
+            }
+        }
+
+        /** Values the API accepts for {@code sortDir}. */
+        public enum SortDir implements com.microsoft.kiota.serialization.ValuedEnum {
+            Asc("asc"),
+            Desc("desc");
+
+            private final String value;
+
+            SortDir(String value) {
+                this.value = value;
+            }
+
+            @Override
+            public String getValue() {
+                return value;
+            }
+        }
+
+        /** Values the API accepts for {@code include}. */
+        public enum Include implements com.microsoft.kiota.serialization.ValuedEnum {
+            Invoice("invoice"),
+            Payment("payment"),
+            PaymentReport("paymentReport"),
+            TriggeredBy("triggeredBy"),
+            User("user"),
+            Customer("customer"),
+            Occupation("occupation"),
+            Terrain("terrain"),
+            Meter("meter"),
+            MeterReading("meterReading"),
+            Reservation("reservation"),
+            Product("product"),
+            Task("task"),
+            Comment("comment"),
+            AccessMethod("accessMethod"),
+            Contact("contact"),
+            CustomerInvoicingSettings("customerInvoicingSettings"),
+            NfcTag("nfcTag"),
+            IdentityDocumentScan("identityDocumentScan"),
+            Document("document"),
+            Mandate("mandate"),
+            SignatureRequest("signatureRequest"),
+            PaymentGroup("paymentGroup"),
+            Controller("controller"),
+            AccessPoint("accessPoint"),
+            AccessController("accessController"),
+            Webhook("webhook"),
+            Automation("automation"),
+            StaffGroup("staffGroup"),
+            TerrainType("terrainType"),
+            MeterCabinet("meterCabinet"),
+            Thermostat("thermostat"),
+            ControllerGroup("controllerGroup"),
+            ControllerTariffPlan("controllerTariffPlan"),
+            ControllerPaymentPoint("controllerPaymentPoint"),
+            CustomFieldDefinition("customFieldDefinition"),
+            CustomEnum("customEnum"),
+            CustomerCommunicationSettings("customerCommunicationSettings"),
+            TaskLabel("taskLabel"),
+            InboxTag("inboxTag"),
+            TaskView("taskView"),
+            CustomerLedgerOpeningBalance("customerLedgerOpeningBalance"),
+            BookingRate("bookingRate"),
+            BookingExtra("bookingExtra"),
+            BookingPromoCode("bookingPromoCode"),
+            BookingClosure("bookingClosure"),
+            TillieKnowledgeSource("tillieKnowledgeSource"),
+            TillieInstruction("tillieInstruction"),
+            TillieMcpServer("tillieMcpServer"),
+            NfcTagDisplayName("nfcTagDisplayName"),
+            Attachments("attachments"),
+            AuditLog("auditLog");
+
+            private final String value;
+
+            Include(String value) {
+                this.value = value;
+            }
+
+            @Override
+            public String getValue() {
+                return value;
+            }
+        }
+
+        /** Values the API accepts for {@code type}. */
+        public enum Type implements com.microsoft.kiota.serialization.ValuedEnum {
+            INVOICE_CREATED("INVOICE_CREATED"),
+            INVOICE_BOOKED("INVOICE_BOOKED"),
+            INVOICE_REVERSED("INVOICE_REVERSED"),
+            INVOICE_REVERTED_TO_DRAFT("INVOICE_REVERTED_TO_DRAFT"),
+            INVOICE_REBOOKED("INVOICE_REBOOKED"),
+            INVOICE_LEDGER_BALANCE_OVERRIDDEN("INVOICE_LEDGER_BALANCE_OVERRIDDEN"),
+            CUSTOMER_LEDGER_OPENING_BALANCE_CREATED("CUSTOMER_LEDGER_OPENING_BALANCE_CREATED"),
+            CUSTOMER_LEDGER_OPENING_BALANCE_UPDATED("CUSTOMER_LEDGER_OPENING_BALANCE_UPDATED"),
+            CUSTOMER_LEDGER_OPENING_BALANCE_DELETED("CUSTOMER_LEDGER_OPENING_BALANCE_DELETED"),
+            BOOKING_RATE_CREATED("BOOKING_RATE_CREATED"),
+            BOOKING_RATE_UPDATED("BOOKING_RATE_UPDATED"),
+            BOOKING_RATE_DELETED("BOOKING_RATE_DELETED"),
+            BOOKING_EXTRA_CREATED("BOOKING_EXTRA_CREATED"),
+            BOOKING_EXTRA_UPDATED("BOOKING_EXTRA_UPDATED"),
+            BOOKING_EXTRA_DELETED("BOOKING_EXTRA_DELETED"),
+            BOOKING_PROMO_CODE_CREATED("BOOKING_PROMO_CODE_CREATED"),
+            BOOKING_PROMO_CODE_UPDATED("BOOKING_PROMO_CODE_UPDATED"),
+            BOOKING_PROMO_CODE_DELETED("BOOKING_PROMO_CODE_DELETED"),
+            BOOKING_CLOSURE_CREATED("BOOKING_CLOSURE_CREATED"),
+            BOOKING_CLOSURE_UPDATED("BOOKING_CLOSURE_UPDATED"),
+            BOOKING_CLOSURE_DELETED("BOOKING_CLOSURE_DELETED"),
+            INVOICE_SENT_TO_ADMISOL("INVOICE_SENT_TO_ADMISOL"),
+            INVOICE_FAILED_TO_SEND_TO_ADMISOL("INVOICE_FAILED_TO_SEND_TO_ADMISOL"),
+            PAYMENT_REPORT_SENT_TO_ADMISOL("PAYMENT_REPORT_SENT_TO_ADMISOL"),
+            PAYMENT_REPORT_FAILED_TO_SEND_TO_ADMISOL("PAYMENT_REPORT_FAILED_TO_SEND_TO_ADMISOL"),
+            INVOICE_SENT_TO_ODOO("INVOICE_SENT_TO_ODOO"),
+            INVOICE_FAILED_TO_SEND_TO_ODOO("INVOICE_FAILED_TO_SEND_TO_ODOO"),
+            INVOICE_SENT_TO_PEPPOL("INVOICE_SENT_TO_PEPPOL"),
+            INVOICE_FAILED_TO_SEND_TO_PEPPOL("INVOICE_FAILED_TO_SEND_TO_PEPPOL"),
+            INVOICE_PEPPOL_DELIVERY_CONFIRMED("INVOICE_PEPPOL_DELIVERY_CONFIRMED"),
+            INVOICE_PEPPOL_DELIVERY_FAILED("INVOICE_PEPPOL_DELIVERY_FAILED"),
+            INVOICE_SENT_TO_PRINTER_QUEUE("INVOICE_SENT_TO_PRINTER_QUEUE"),
+            PAYMENT_CREATED("PAYMENT_CREATED"),
+            PAYMENT_REPORT_CREATED("PAYMENT_REPORT_CREATED"),
+            PAYMENT_REPORT_FINALIZED("PAYMENT_REPORT_FINALIZED"),
+            EXTERNAL_NOTIFICATION_UPDATED("EXTERNAL_NOTIFICATION_UPDATED"),
+            PUSH_NOTIFICATION_RESENT("PUSH_NOTIFICATION_RESENT"),
+            EXTERNAL_NOTIFICATION_DELETED("EXTERNAL_NOTIFICATION_DELETED"),
+            BANK_ACCOUNT_TRANSACTION_SYNCED("BANK_ACCOUNT_TRANSACTION_SYNCED"),
+            BANK_ACCOUNT_SUPERSEDED_MANUAL_PAYMENT("BANK_ACCOUNT_SUPERSEDED_MANUAL_PAYMENT"),
+            CUSTOMER_CREATED("CUSTOMER_CREATED"),
+            CUSTOMER_UPDATED("CUSTOMER_UPDATED"),
+            CUSTOMER_DELETED("CUSTOMER_DELETED"),
+            OCCUPATION_CREATED("OCCUPATION_CREATED"),
+            OCCUPATION_DELETED("OCCUPATION_DELETED"),
+            OCCUPATION_UPDATED("OCCUPATION_UPDATED"),
+            OCCUPATION_EXTENDED_VIA_INVOICE_PAYMENT("OCCUPATION_EXTENDED_VIA_INVOICE_PAYMENT"),
+            ACCESS_METHOD_EXTENDED_VIA_INVOICE_PAYMENT("ACCESS_METHOD_EXTENDED_VIA_INVOICE_PAYMENT"),
+            ACCESS_METHOD_CREATED_VIA_INVOICE_PAYMENT("ACCESS_METHOD_CREATED_VIA_INVOICE_PAYMENT"),
+            NFC_TAG_TOPPED_UP_VIA_INVOICE_PAYMENT("NFC_TAG_TOPPED_UP_VIA_INVOICE_PAYMENT"),
+            CONTACT_DETAILS_CAPTURED_VIA_INVOICE_BOOKING("CONTACT_DETAILS_CAPTURED_VIA_INVOICE_BOOKING"),
+            RESERVATION_CREATED_VIA_INVOICE("RESERVATION_CREATED_VIA_INVOICE"),
+            RESERVATION_UPDATED_VIA_INVOICE("RESERVATION_UPDATED_VIA_INVOICE"),
+            RESERVATION_CANCELED_VIA_INVOICE("RESERVATION_CANCELED_VIA_INVOICE"),
+            RESERVATION_CHECKED_IN_VIA_INVOICE_PAYMENT("RESERVATION_CHECKED_IN_VIA_INVOICE_PAYMENT"),
+            RESERVATION_CHECKED_IN_VIA_INVOICE_BOOKING("RESERVATION_CHECKED_IN_VIA_INVOICE_BOOKING"),
+            TERRAIN_CREATED("TERRAIN_CREATED"),
+            TERRAIN_UPDATED("TERRAIN_UPDATED"),
+            TERRAIN_DELETED("TERRAIN_DELETED"),
+            METER_CREATED("METER_CREATED"),
+            METER_UPDATED("METER_UPDATED"),
+            METER_DELETED("METER_DELETED"),
+            METER_READING_CREATED("METER_READING_CREATED"),
+            METER_READING_UPDATED("METER_READING_UPDATED"),
+            METER_READING_DELETED("METER_READING_DELETED"),
+            METER_AMPERAGE_WARNING_COUNT_INCREASED("METER_AMPERAGE_WARNING_COUNT_INCREASED"),
+            METER_COMMAND_FAILED("METER_COMMAND_FAILED"),
+            METER_SYNCHRONIZED("METER_SYNCHRONIZED"),
+            METER_SYNC_FAILED("METER_SYNC_FAILED"),
+            PRODUCT_CREATED("PRODUCT_CREATED"),
+            PRODUCT_UPDATED("PRODUCT_UPDATED"),
+            PRODUCT_DELETED("PRODUCT_DELETED"),
+            PRODUCT_PRICE_CHANGE_PLANNED("PRODUCT_PRICE_CHANGE_PLANNED"),
+            PRODUCT_PRICE_CHANGE_UPDATED("PRODUCT_PRICE_CHANGE_UPDATED"),
+            PRODUCT_PRICE_CHANGE_CANCELLED("PRODUCT_PRICE_CHANGE_CANCELLED"),
+            PRODUCT_PRICE_CHANGE_APPLIED("PRODUCT_PRICE_CHANGE_APPLIED"),
+            RESERVATION_CREATED("RESERVATION_CREATED"),
+            RESERVATION_CHECKED_IN("RESERVATION_CHECKED_IN"),
+            RESERVATION_CHECKED_OUT("RESERVATION_CHECKED_OUT"),
+            RESERVATION_CANCELED("RESERVATION_CANCELED"),
+            RESERVATION_CHECK_IN_REVERTED("RESERVATION_CHECK_IN_REVERTED"),
+            RESERVATION_CHECK_OUT_REVERTED("RESERVATION_CHECK_OUT_REVERTED"),
+            RESERVATION_CANCELLATION_REVERTED("RESERVATION_CANCELLATION_REVERTED"),
+            RESERVATION_DETAILS_UPDATED("RESERVATION_DETAILS_UPDATED"),
+            RESERVATION_REQUESTED("RESERVATION_REQUESTED"),
+            RESERVATION_CONFIRMED("RESERVATION_CONFIRMED"),
+            RESERVATION_DECLINED("RESERVATION_DECLINED"),
+            RESERVATION_PAYMENT_EXPIRED("RESERVATION_PAYMENT_EXPIRED"),
+            TASK_CREATED("TASK_CREATED"),
+            TASK_UPDATED("TASK_UPDATED"),
+            TASK_DELETED("TASK_DELETED"),
+            COMMENT_CREATED("COMMENT_CREATED"),
+            COMMENT_UPDATED("COMMENT_UPDATED"),
+            COMMENT_DELETED("COMMENT_DELETED"),
+            USER_SIGNED_IN("USER_SIGNED_IN"),
+            USER_SIGNED_OUT("USER_SIGNED_OUT"),
+            CUSTOMER_PORTAL_SIGNED_IN("CUSTOMER_PORTAL_SIGNED_IN"),
+            CUSTOMER_PORTAL_SIGNED_OUT("CUSTOMER_PORTAL_SIGNED_OUT"),
+            CUSTOMER_PORTAL_LOGIN_LINK_CREATED("CUSTOMER_PORTAL_LOGIN_LINK_CREATED"),
+            OAUTH_CLIENT_CREATED("OAUTH_CLIENT_CREATED"),
+            OAUTH_CLIENT_UPDATED("OAUTH_CLIENT_UPDATED"),
+            OAUTH_CLIENT_DELETED("OAUTH_CLIENT_DELETED"),
+            OAUTH_CLIENT_SECRET_ROTATED("OAUTH_CLIENT_SECRET_ROTATED"),
+            OAUTH_CONSENT_GRANTED("OAUTH_CONSENT_GRANTED"),
+            OAUTH_CONSENT_DENIED("OAUTH_CONSENT_DENIED"),
+            OAUTH_CONSENT_REVOKED("OAUTH_CONSENT_REVOKED"),
+            INVOICE_UPDATED("INVOICE_UPDATED"),
+            INVOICE_DELETED("INVOICE_DELETED"),
+            PAYMENT_UPDATED("PAYMENT_UPDATED"),
+            PAYMENT_MANDATE_DELAY_SKIPPED("PAYMENT_MANDATE_DELAY_SKIPPED"),
+            PAYMENT_MANDATE_COLLECTION_SETTLED("PAYMENT_MANDATE_COLLECTION_SETTLED"),
+            PAYMENT_SENT_TO_PROVIDER("PAYMENT_SENT_TO_PROVIDER"),
+            PAYMENT_FAILED("PAYMENT_FAILED"),
+            PAYMENT_DELETED("PAYMENT_DELETED"),
+            ORGANIZATION_SETTINGS_UPDATED("ORGANIZATION_SETTINGS_UPDATED"),
+            ORGANIZATION_MEMBERSHIP_UPDATED("ORGANIZATION_MEMBERSHIP_UPDATED"),
+            ORGANIZATION_MEMBERSHIP_DELETED("ORGANIZATION_MEMBERSHIP_DELETED"),
+            NATIVE_DEVICE_UPDATED("NATIVE_DEVICE_UPDATED"),
+            NATIVE_DEVICE_DELETED("NATIVE_DEVICE_DELETED"),
+            NATIVE_DEVICE_REGISTERED("NATIVE_DEVICE_REGISTERED"),
+            NATIVE_DEVICE_BACK_ONLINE("NATIVE_DEVICE_BACK_ONLINE"),
+            NATIVE_DEVICE_OFFLINE_ALERT("NATIVE_DEVICE_OFFLINE_ALERT"),
+            NATIVE_DEVICE_BATTERY_LOW("NATIVE_DEVICE_BATTERY_LOW"),
+            NATIVE_DEVICE_NATIVE_UPDATE_ALERT("NATIVE_DEVICE_NATIVE_UPDATE_ALERT"),
+            NATIVE_DEVICE_CRASHED("NATIVE_DEVICE_CRASHED"),
+            NATIVE_DEVICE_COMMAND("NATIVE_DEVICE_COMMAND"),
+            NATIVE_DEVICE_APP_UPDATED("NATIVE_DEVICE_APP_UPDATED"),
+            NATIVE_DEVICE_HOME_ACTION("NATIVE_DEVICE_HOME_ACTION"),
+            ACCESS_METHOD_CREATED("ACCESS_METHOD_CREATED"),
+            ACCESS_METHOD_UPDATED("ACCESS_METHOD_UPDATED"),
+            ACCESS_METHOD_DELETED("ACCESS_METHOD_DELETED"),
+            CONTACT_CREATED("CONTACT_CREATED"),
+            CONTACT_UPDATED("CONTACT_UPDATED"),
+            CONTACT_DELETED("CONTACT_DELETED"),
+            CUSTOMER_INVOICING_SETTINGS_CREATED("CUSTOMER_INVOICING_SETTINGS_CREATED"),
+            CUSTOMER_INVOICING_SETTINGS_UPDATED("CUSTOMER_INVOICING_SETTINGS_UPDATED"),
+            NFC_TAG_UPDATED("NFC_TAG_UPDATED"),
+            NFC_TAG_PROVISIONED("NFC_TAG_PROVISIONED"),
+            NFC_TAG_UNPROVISIONED("NFC_TAG_UNPROVISIONED"),
+            NFC_TAG_WALLET_ISSUED("NFC_TAG_WALLET_ISSUED"),
+            IDENTITY_DOCUMENT_SCAN_LINKED("IDENTITY_DOCUMENT_SCAN_LINKED"),
+            IDENTITY_DOCUMENT_SCAN_UNLINKED("IDENTITY_DOCUMENT_SCAN_UNLINKED"),
+            IDENTITY_DOCUMENT_SCAN_DELETED("IDENTITY_DOCUMENT_SCAN_DELETED"),
+            MANDATE_AGREEMENT_SENT("MANDATE_AGREEMENT_SENT"),
+            MANDATE_AGREEMENT_SIGNED("MANDATE_AGREEMENT_SIGNED"),
+            MANDATE_AGREEMENT_ACTIVATED("MANDATE_AGREEMENT_ACTIVATED"),
+            MANDATE_AGREEMENT_FAILED("MANDATE_AGREEMENT_FAILED"),
+            MANDATE_AGREEMENT_EXPIRED("MANDATE_AGREEMENT_EXPIRED"),
+            MANDATE_AGREEMENT_CANCELED("MANDATE_AGREEMENT_CANCELED"),
+            MANDATE_AGREEMENT_REVOKED("MANDATE_AGREEMENT_REVOKED"),
+            SIGNATURE_REQUEST_CREATED("SIGNATURE_REQUEST_CREATED"),
+            SIGNATURE_REQUEST_UPDATED("SIGNATURE_REQUEST_UPDATED"),
+            SIGNATURE_REQUEST_DELETED("SIGNATURE_REQUEST_DELETED"),
+            SIGNATURE_REQUEST_SENT("SIGNATURE_REQUEST_SENT"),
+            SIGNATURE_REQUEST_SIGNER_NOTIFIED("SIGNATURE_REQUEST_SIGNER_NOTIFIED"),
+            SIGNATURE_REQUEST_VIEWED("SIGNATURE_REQUEST_VIEWED"),
+            SIGNATURE_REQUEST_CODE_SENT("SIGNATURE_REQUEST_CODE_SENT"),
+            SIGNATURE_REQUEST_CODE_REJECTED("SIGNATURE_REQUEST_CODE_REJECTED"),
+            SIGNATURE_REQUEST_REVERTED_TO_DRAFT("SIGNATURE_REQUEST_REVERTED_TO_DRAFT"),
+            SIGNATURE_REQUEST_SIGNED("SIGNATURE_REQUEST_SIGNED"),
+            SIGNATURE_REQUEST_COMPLETED("SIGNATURE_REQUEST_COMPLETED"),
+            SIGNATURE_REQUEST_DECLINED("SIGNATURE_REQUEST_DECLINED"),
+            SIGNATURE_REQUEST_CANCELED("SIGNATURE_REQUEST_CANCELED"),
+            SIGNATURE_REQUEST_EXPIRED("SIGNATURE_REQUEST_EXPIRED"),
+            DOCUMENT_CREATED("DOCUMENT_CREATED"),
+            DOCUMENT_UPDATED("DOCUMENT_UPDATED"),
+            DOCUMENT_DELETED("DOCUMENT_DELETED"),
+            MANDATE_CREATED("MANDATE_CREATED"),
+            MANDATE_UPDATED("MANDATE_UPDATED"),
+            MANDATE_DELETED("MANDATE_DELETED"),
+            PAYMENT_GROUP_CREATED("PAYMENT_GROUP_CREATED"),
+            PAYMENT_GROUP_UPDATED("PAYMENT_GROUP_UPDATED"),
+            PAYMENT_GROUP_DELETED("PAYMENT_GROUP_DELETED"),
+            PAYMENT_GROUP_PAYMENTS_ADDED("PAYMENT_GROUP_PAYMENTS_ADDED"),
+            PAYMENT_GROUP_PAYMENTS_REMOVED("PAYMENT_GROUP_PAYMENTS_REMOVED"),
+            CONTROLLER_CREATED("CONTROLLER_CREATED"),
+            CONTROLLER_UPDATED("CONTROLLER_UPDATED"),
+            CONTROLLER_DELETED("CONTROLLER_DELETED"),
+            CONTROLLER_ADOPTION_APPROVED("CONTROLLER_ADOPTION_APPROVED"),
+            CONTROLLER_ADOPTION_REJECTED("CONTROLLER_ADOPTION_REJECTED"),
+            CONTROLLER_REBOOTED("CONTROLLER_REBOOTED"),
+            CONTROLLER_FIRMWARE_UPDATED("CONTROLLER_FIRMWARE_UPDATED"),
+            CONTROLLER_BACK_ONLINE("CONTROLLER_BACK_ONLINE"),
+            CONTROLLER_OVERHEATED("CONTROLLER_OVERHEATED"),
+            CONTROLLER_COMMAND_SENT("CONTROLLER_COMMAND_SENT"),
+            CONTROLLER_COMMAND_FAILED("CONTROLLER_COMMAND_FAILED"),
+            ACCESS_POINT_CREATED("ACCESS_POINT_CREATED"),
+            ACCESS_POINT_UPDATED("ACCESS_POINT_UPDATED"),
+            ACCESS_POINT_DELETED("ACCESS_POINT_DELETED"),
+            ACCESS_POINT_OPENED("ACCESS_POINT_OPENED"),
+            ACCESS_POINT_CLOSED("ACCESS_POINT_CLOSED"),
+            ACCESS_POINT_REBOOTED("ACCESS_POINT_REBOOTED"),
+            ACCESS_POINT_COMMAND_FAILED("ACCESS_POINT_COMMAND_FAILED"),
+            ACCESS_POINT_DIAL_CODE_REJECTED("ACCESS_POINT_DIAL_CODE_REJECTED"),
+            ACCESS_LOG_SECOND_READING_FLAGGED("ACCESS_LOG_SECOND_READING_FLAGGED"),
+            CONNECTOR_COMMAND_SENT("CONNECTOR_COMMAND_SENT"),
+            CONNECTOR_COMMAND_FAILED("CONNECTOR_COMMAND_FAILED"),
+            PRINT_QUEUE_ACTION("PRINT_QUEUE_ACTION"),
+            ACCESS_CONTROLLER_CREATED("ACCESS_CONTROLLER_CREATED"),
+            ACCESS_CONTROLLER_UPDATED("ACCESS_CONTROLLER_UPDATED"),
+            ACCESS_CONTROLLER_DELETED("ACCESS_CONTROLLER_DELETED"),
+            CUSTOM_FIELD_DEFINITION_CREATED("CUSTOM_FIELD_DEFINITION_CREATED"),
+            CUSTOM_FIELD_DEFINITION_UPDATED("CUSTOM_FIELD_DEFINITION_UPDATED"),
+            CUSTOM_FIELD_DEFINITION_DELETED("CUSTOM_FIELD_DEFINITION_DELETED"),
+            CUSTOM_ENUM_CREATED("CUSTOM_ENUM_CREATED"),
+            CUSTOM_ENUM_UPDATED("CUSTOM_ENUM_UPDATED"),
+            CUSTOM_ENUM_DELETED("CUSTOM_ENUM_DELETED"),
+            CUSTOMER_COMMUNICATION_SETTINGS_CREATED("CUSTOMER_COMMUNICATION_SETTINGS_CREATED"),
+            CUSTOMER_COMMUNICATION_SETTINGS_UPDATED("CUSTOMER_COMMUNICATION_SETTINGS_UPDATED"),
+            TASK_LABEL_CREATED("TASK_LABEL_CREATED"),
+            TASK_LABEL_UPDATED("TASK_LABEL_UPDATED"),
+            TASK_LABEL_DELETED("TASK_LABEL_DELETED"),
+            INBOX_TAG_CREATED("INBOX_TAG_CREATED"),
+            INBOX_TAG_UPDATED("INBOX_TAG_UPDATED"),
+            INBOX_TAG_DELETED("INBOX_TAG_DELETED"),
+            TILLIE_KNOWLEDGE_SOURCE_CREATED("TILLIE_KNOWLEDGE_SOURCE_CREATED"),
+            TILLIE_KNOWLEDGE_SOURCE_UPDATED("TILLIE_KNOWLEDGE_SOURCE_UPDATED"),
+            TILLIE_KNOWLEDGE_SOURCE_DELETED("TILLIE_KNOWLEDGE_SOURCE_DELETED"),
+            TILLIE_KNOWLEDGE_SOURCE_INDEXED("TILLIE_KNOWLEDGE_SOURCE_INDEXED"),
+            TILLIE_KNOWLEDGE_SOURCE_INDEX_FAILED("TILLIE_KNOWLEDGE_SOURCE_INDEX_FAILED"),
+            TILLIE_INSTRUCTION_CREATED("TILLIE_INSTRUCTION_CREATED"),
+            TILLIE_INSTRUCTION_UPDATED("TILLIE_INSTRUCTION_UPDATED"),
+            TILLIE_INSTRUCTION_DELETED("TILLIE_INSTRUCTION_DELETED"),
+            TILLIE_MCP_SERVER_CREATED("TILLIE_MCP_SERVER_CREATED"),
+            TILLIE_MCP_SERVER_UPDATED("TILLIE_MCP_SERVER_UPDATED"),
+            TILLIE_MCP_SERVER_DELETED("TILLIE_MCP_SERVER_DELETED"),
+            NFC_TAG_DISPLAY_NAME_CREATED("NFC_TAG_DISPLAY_NAME_CREATED"),
+            NFC_TAG_DISPLAY_NAME_UPDATED("NFC_TAG_DISPLAY_NAME_UPDATED"),
+            NFC_TAG_DISPLAY_NAME_DELETED("NFC_TAG_DISPLAY_NAME_DELETED"),
+            NFC_TAG_DISPLAY_NAMES_IMPORTED("NFC_TAG_DISPLAY_NAMES_IMPORTED"),
+            TASK_TIME_ENTRY_CREATED("TASK_TIME_ENTRY_CREATED"),
+            TASK_TIME_ENTRY_DELETED("TASK_TIME_ENTRY_DELETED"),
+            TASK_SHARE_CREATED("TASK_SHARE_CREATED"),
+            TASK_SHARE_REVOKED("TASK_SHARE_REVOKED"),
+            MQTT_STATIC_CREDENTIAL_CREATED("MQTT_STATIC_CREDENTIAL_CREATED"),
+            MQTT_STATIC_CREDENTIAL_DELETED("MQTT_STATIC_CREDENTIAL_DELETED"),
+            ATTACHMENT_ADDED("ATTACHMENT_ADDED"),
+            ATTACHMENT_RENAMED("ATTACHMENT_RENAMED"),
+            ATTACHMENT_DELETED("ATTACHMENT_DELETED"),
+            INBOX_MESSAGE_EDITED("INBOX_MESSAGE_EDITED"),
+            INBOX_MESSAGE_REMOVED("INBOX_MESSAGE_REMOVED"),
+            PAYMENT_REPORT_RECALCULATED("PAYMENT_REPORT_RECALCULATED"),
+            METER_CONSUMPTION_BATCH_INVOICED("METER_CONSUMPTION_BATCH_INVOICED"),
+            METER_CONSUMPTION_BATCH_UNINVOICED("METER_CONSUMPTION_BATCH_UNINVOICED"),
+            TASK_VIEW_CREATED("TASK_VIEW_CREATED"),
+            TASK_VIEW_UPDATED("TASK_VIEW_UPDATED"),
+            TASK_VIEW_DELETED("TASK_VIEW_DELETED"),
+            IDENTITY_DOCUMENT_SCAN_CREATED("IDENTITY_DOCUMENT_SCAN_CREATED"),
+            ORGANIZATION_UPDATED("ORGANIZATION_UPDATED"),
+            ORGANIZATION_INVITATION_CREATED("ORGANIZATION_INVITATION_CREATED"),
+            ORGANIZATION_INVITATION_REVOKED("ORGANIZATION_INVITATION_REVOKED"),
+            ORGANIZATION_INVITATION_REDEEMED("ORGANIZATION_INVITATION_REDEEMED"),
+            ORGANIZATION_INVITE_LINK_CREATED("ORGANIZATION_INVITE_LINK_CREATED"),
+            ORGANIZATION_INVITE_LINK_REVOKED("ORGANIZATION_INVITE_LINK_REVOKED"),
+            ORGANIZATION_INVITE_LINK_REDEEMED("ORGANIZATION_INVITE_LINK_REDEEMED"),
+            ORGANIZATION_MEMBERSHIP_CREATED("ORGANIZATION_MEMBERSHIP_CREATED"),
+            API_KEY_CREATED("API_KEY_CREATED"),
+            API_KEY_UPDATED("API_KEY_UPDATED"),
+            API_KEY_RENEWED("API_KEY_RENEWED"),
+            API_KEY_DELETED("API_KEY_DELETED"),
+            USER_SESSION_REVOKED("USER_SESSION_REVOKED"),
+            USER_IMPERSONATION_STARTED("USER_IMPERSONATION_STARTED"),
+            USER_IMPERSONATION_ENDED("USER_IMPERSONATION_ENDED"),
+            WEBHOOK_CREATED("WEBHOOK_CREATED"),
+            WEBHOOK_UPDATED("WEBHOOK_UPDATED"),
+            WEBHOOK_DELETED("WEBHOOK_DELETED"),
+            AUTOMATION_CREATED("AUTOMATION_CREATED"),
+            AUTOMATION_UPDATED("AUTOMATION_UPDATED"),
+            AUTOMATION_DELETED("AUTOMATION_DELETED"),
+            STAFF_GROUP_CREATED("STAFF_GROUP_CREATED"),
+            STAFF_GROUP_UPDATED("STAFF_GROUP_UPDATED"),
+            STAFF_GROUP_DELETED("STAFF_GROUP_DELETED"),
+            TERRAIN_TYPE_CREATED("TERRAIN_TYPE_CREATED"),
+            TERRAIN_TYPE_UPDATED("TERRAIN_TYPE_UPDATED"),
+            TERRAIN_TYPE_DELETED("TERRAIN_TYPE_DELETED"),
+            METER_CABINET_CREATED("METER_CABINET_CREATED"),
+            METER_CABINET_UPDATED("METER_CABINET_UPDATED"),
+            METER_CABINET_DELETED("METER_CABINET_DELETED"),
+            THERMOSTAT_CREATED("THERMOSTAT_CREATED"),
+            THERMOSTAT_UPDATED("THERMOSTAT_UPDATED"),
+            THERMOSTAT_DELETED("THERMOSTAT_DELETED"),
+            THERMOSTAT_COMMAND_SENT("THERMOSTAT_COMMAND_SENT"),
+            THERMOSTAT_COMMAND_FAILED("THERMOSTAT_COMMAND_FAILED"),
+            THERMOSTAT_COMMAND_REQUESTED("THERMOSTAT_COMMAND_REQUESTED"),
+            THERMOSTAT_COMMAND_APPLIED("THERMOSTAT_COMMAND_APPLIED"),
+            THERMOSTAT_COMMAND_REJECTED("THERMOSTAT_COMMAND_REJECTED"),
+            THERMOSTAT_COMMAND_UNCONFIRMED("THERMOSTAT_COMMAND_UNCONFIRMED"),
+            THERMOSTAT_COMMAND_CANCELED("THERMOSTAT_COMMAND_CANCELED"),
+            THERMOSTAT_ALARM_CHANGED("THERMOSTAT_ALARM_CHANGED"),
+            THERMOSTAT_SENSOR_ERROR_CHANGED("THERMOSTAT_SENSOR_ERROR_CHANGED"),
+            CONTROLLER_GROUP_CREATED("CONTROLLER_GROUP_CREATED"),
+            CONTROLLER_GROUP_UPDATED("CONTROLLER_GROUP_UPDATED"),
+            CONTROLLER_GROUP_DELETED("CONTROLLER_GROUP_DELETED"),
+            CONTROLLER_TARIFF_PLAN_CREATED("CONTROLLER_TARIFF_PLAN_CREATED"),
+            CONTROLLER_TARIFF_PLAN_UPDATED("CONTROLLER_TARIFF_PLAN_UPDATED"),
+            CONTROLLER_TARIFF_PLAN_DELETED("CONTROLLER_TARIFF_PLAN_DELETED"),
+            CONTROLLER_PAYMENT_POINT_CREATED("CONTROLLER_PAYMENT_POINT_CREATED"),
+            CONTROLLER_PAYMENT_POINT_UPDATED("CONTROLLER_PAYMENT_POINT_UPDATED"),
+            CONTROLLER_PAYMENT_POINT_DELETED("CONTROLLER_PAYMENT_POINT_DELETED"),
+            CONTROLLER_HARDWARE_REPLACED("CONTROLLER_HARDWARE_REPLACED"),
+            CONTROLLER_IDENTITY_ROTATED("CONTROLLER_IDENTITY_ROTATED"),
+            CONTROLLER_MACHINE_STARTED("CONTROLLER_MACHINE_STARTED"),
+            CONTROLLER_MACHINE_START_FAILED("CONTROLLER_MACHINE_START_FAILED"),
+            CONTROLLER_MACHINE_START_REFUSED("CONTROLLER_MACHINE_START_REFUSED"),
+            INTEGRATION_INSTALLED("INTEGRATION_INSTALLED"),
+            INTEGRATION_UPDATED("INTEGRATION_UPDATED"),
+            INTEGRATION_UNINSTALLED("INTEGRATION_UNINSTALLED"),
+            SCIM_TOKEN_ROTATED("SCIM_TOKEN_ROTATED"),
+            SCIM_GROUP_LINKED("SCIM_GROUP_LINKED"),
+            SCIM_GROUP_UNLINKED("SCIM_GROUP_UNLINKED"),
+            SCIM_SYNC_RECEIVED("SCIM_SYNC_RECEIVED"),
+            DOCUMENT_VIEWED("DOCUMENT_VIEWED"),
+            DOCUMENT_DOWNLOADED("DOCUMENT_DOWNLOADED"),
+            IDENTITY_DOCUMENT_SCAN_VIEWED("IDENTITY_DOCUMENT_SCAN_VIEWED"),
+            IDENTITY_DOCUMENT_SCAN_DOWNLOADED("IDENTITY_DOCUMENT_SCAN_DOWNLOADED"),
+            IDENTITY_DOCUMENT_READER_CERTIFICATE_ISSUED("IDENTITY_DOCUMENT_READER_CERTIFICATE_ISSUED"),
+            IDENTITY_DOCUMENT_READER_AUTHORITY_REPLACED("IDENTITY_DOCUMENT_READER_AUTHORITY_REPLACED"),
+            INVOICE_PDF_VIEWED("INVOICE_PDF_VIEWED"),
+            INVOICE_PDF_SENT_TO_IPAD("INVOICE_PDF_SENT_TO_IPAD"),
+            INVOICE_ARCHIVE_SENT("INVOICE_ARCHIVE_SENT"),
+            INVOICE_ARCHIVE_DOWNLOADED("INVOICE_ARCHIVE_DOWNLOADED"),
+            USER_SIGN_IN_FAILED("USER_SIGN_IN_FAILED"),
+            API_KEY_REJECTED("API_KEY_REJECTED"),
+            OAUTH_TOKEN_REJECTED("OAUTH_TOKEN_REJECTED"),
+            ACCESS_DENIED("ACCESS_DENIED"),
+            RATE_LIMITED("RATE_LIMITED"),
+            SUPER_ADMIN_ORGANIZATION_ACCESS("SUPER_ADMIN_ORGANIZATION_ACCESS"),
+            ORGANIZATION_CREATED("ORGANIZATION_CREATED"),
+            DATABASE_BACKUP_CREATED("DATABASE_BACKUP_CREATED"),
+            DATABASE_BACKUP_DELETED("DATABASE_BACKUP_DELETED"),
+            DATABASE_RESTORED("DATABASE_RESTORED"),
+            DATABASE_MIGRATED("DATABASE_MIGRATED"),
+            DEMO_DATA_RESEEDED("DEMO_DATA_RESEEDED"),
+            ORGANIZATION_DELETED("ORGANIZATION_DELETED"),
+            CONTROLLER_ENVIRONMENT_ROUTE_CHANGED("CONTROLLER_ENVIRONMENT_ROUTE_CHANGED"),
+            AUDIT_LOG_VIEWED("AUDIT_LOG_VIEWED"),
+            AUDIT_LOG_EXPORTED("AUDIT_LOG_EXPORTED"),
+            AUDIT_LOG_ENTRY_DELETED("AUDIT_LOG_ENTRY_DELETED"),
+            DATA_EXPORTED("DATA_EXPORTED"),
+            DATA_ACCESSED("DATA_ACCESSED"),
+            SECURITY_ALERT_RAISED("SECURITY_ALERT_RAISED");
+
+            private final String value;
+
+            Type(String value) {
+                this.value = value;
+            }
+
+            @Override
+            public String getValue() {
+                return value;
+            }
+        }
+
+        /** Values the API accepts for {@code actorKind}. */
+        public enum ActorKind implements com.microsoft.kiota.serialization.ValuedEnum {
+            USER("USER"),
+            API_KEY("API_KEY"),
+            OAUTH_CLIENT("OAUTH_CLIENT"),
+            AUTOMATION("AUTOMATION"),
+            CONNECTOR("CONNECTOR"),
+            SYSTEM("SYSTEM"),
+            ASSISTANT("ASSISTANT");
+
+            private final String value;
+
+            ActorKind(String value) {
+                this.value = value;
+            }
+
+            @Override
+            public String getValue() {
+                return value;
+            }
+        }
+
+        @Override
+        public java.util.LinkedHashMap<String, Object> toQueryMap() {
+            java.util.LinkedHashMap<String, Object> query = new java.util.LinkedHashMap<>();
+            query.put("page", page);
+            query.put("limit", limit);
+            query.put("sortBy", sortBy);
+            query.put("sortDir", sortDir);
+            query.put("include", include);
+            query.put("invoiceId", invoiceId);
+            query.put("paymentId", paymentId);
+            query.put("paymentReportId", paymentReportId);
+            query.put("triggeredById", triggeredById);
+            query.put("userId", userId);
+            query.put("occupationId", occupationId);
+            query.put("terrainId", terrainId);
+            query.put("meterId", meterId);
+            query.put("meterReadingId", meterReadingId);
+            query.put("reservationId", reservationId);
+            query.put("productId", productId);
+            query.put("taskId", taskId);
+            query.put("commentId", commentId);
+            query.put("organizationSettingsId", organizationSettingsId);
+            query.put("organizationMembershipId", organizationMembershipId);
+            query.put("nativeDeviceId", nativeDeviceId);
+            query.put("oauthClientId", oauthClientId);
+            query.put("oauthConsentId", oauthConsentId);
+            query.put("accessMethodId", accessMethodId);
+            query.put("contactId", contactId);
+            query.put("customerInvoicingSettingsId", customerInvoicingSettingsId);
+            query.put("nfcTagId", nfcTagId);
+            query.put("identityDocumentScanId", identityDocumentScanId);
+            query.put("documentId", documentId);
+            query.put("mandateId", mandateId);
+            query.put("signatureRequestId", signatureRequestId);
+            query.put("paymentGroupId", paymentGroupId);
+            query.put("controllerId", controllerId);
+            query.put("accessPointId", accessPointId);
+            query.put("accessControllerId", accessControllerId);
+            query.put("organizationId", organizationId);
+            query.put("organizationInvitationId", organizationInvitationId);
+            query.put("apiKeyId", apiKeyId);
+            query.put("integrationInstallationId", integrationInstallationId);
+            query.put("webhookId", webhookId);
+            query.put("automationId", automationId);
+            query.put("staffGroupId", staffGroupId);
+            query.put("terrainTypeId", terrainTypeId);
+            query.put("meterCabinetId", meterCabinetId);
+            query.put("thermostatId", thermostatId);
+            query.put("controllerGroupId", controllerGroupId);
+            query.put("controllerTariffPlanId", controllerTariffPlanId);
+            query.put("controllerPaymentPointId", controllerPaymentPointId);
+            query.put("customFieldDefinitionId", customFieldDefinitionId);
+            query.put("customEnumId", customEnumId);
+            query.put("customerCommunicationSettingsId", customerCommunicationSettingsId);
+            query.put("taskLabelId", taskLabelId);
+            query.put("inboxTagId", inboxTagId);
+            query.put("taskViewId", taskViewId);
+            query.put("customerLedgerOpeningBalanceId", customerLedgerOpeningBalanceId);
+            query.put("bookingRateId", bookingRateId);
+            query.put("bookingExtraId", bookingExtraId);
+            query.put("bookingPromoCodeId", bookingPromoCodeId);
+            query.put("bookingClosureId", bookingClosureId);
+            query.put("tillieKnowledgeSourceId", tillieKnowledgeSourceId);
+            query.put("tillieInstructionId", tillieInstructionId);
+            query.put("tillieMcpServerId", tillieMcpServerId);
+            query.put("nfcTagDisplayNameId", nfcTagDisplayNameId);
+            query.put("auditLogId", auditLogId);
+            query.put("actorApiKeyId", actorApiKeyId);
+            query.put("actorOauthClientId", actorOauthClientId);
+            query.put("actorImpersonatedById", actorImpersonatedById);
+            query.put("actorAutomationId", actorAutomationId);
+            query.put("actorAutomationRunId", actorAutomationRunId);
+            query.put("originId", originId);
+            query.put("type", type);
+            query.put("actorKind", actorKind);
+            query.put("createdAt", createdAt);
+            query.put("updatedAt", updatedAt);
+            query.put("translationKey", translationKey);
+            query.put("actorAutomationName", actorAutomationName);
+            query.put("originKind", originKind);
+            query.put("metadata", metadata);
+            query.put("translationData", translationData);
+            query.put("hasAttachments", hasAttachments);
+            query.put("hasNoAttachments", hasNoAttachments);
+            query.put("attachmentId", attachmentId);
+            query.put("hasInvoice", hasInvoice);
+            query.put("hasNoInvoice", hasNoInvoice);
+            query.put("hasPayment", hasPayment);
+            query.put("hasNoPayment", hasNoPayment);
+            query.put("hasPaymentReport", hasPaymentReport);
+            query.put("hasNoPaymentReport", hasNoPaymentReport);
+            query.put("hasTriggeredBy", hasTriggeredBy);
+            query.put("hasNoTriggeredBy", hasNoTriggeredBy);
+            query.put("hasUser", hasUser);
+            query.put("hasNoUser", hasNoUser);
+            query.put("hasOccupation", hasOccupation);
+            query.put("hasNoOccupation", hasNoOccupation);
+            query.put("hasTerrain", hasTerrain);
+            query.put("hasNoTerrain", hasNoTerrain);
+            query.put("hasMeter", hasMeter);
+            query.put("hasNoMeter", hasNoMeter);
+            query.put("hasMeterReading", hasMeterReading);
+            query.put("hasNoMeterReading", hasNoMeterReading);
+            query.put("hasReservation", hasReservation);
+            query.put("hasNoReservation", hasNoReservation);
+            query.put("hasProduct", hasProduct);
+            query.put("hasNoProduct", hasNoProduct);
+            query.put("hasTask", hasTask);
+            query.put("hasNoTask", hasNoTask);
+            query.put("hasComment", hasComment);
+            query.put("hasNoComment", hasNoComment);
+            query.put("hasAccessMethod", hasAccessMethod);
+            query.put("hasNoAccessMethod", hasNoAccessMethod);
+            query.put("hasContact", hasContact);
+            query.put("hasNoContact", hasNoContact);
+            query.put("hasCustomerInvoicingSettings", hasCustomerInvoicingSettings);
+            query.put("hasNoCustomerInvoicingSettings", hasNoCustomerInvoicingSettings);
+            query.put("hasNfcTag", hasNfcTag);
+            query.put("hasNoNfcTag", hasNoNfcTag);
+            query.put("hasIdentityDocumentScan", hasIdentityDocumentScan);
+            query.put("hasNoIdentityDocumentScan", hasNoIdentityDocumentScan);
+            query.put("hasDocument", hasDocument);
+            query.put("hasNoDocument", hasNoDocument);
+            query.put("hasMandate", hasMandate);
+            query.put("hasNoMandate", hasNoMandate);
+            query.put("hasSignatureRequest", hasSignatureRequest);
+            query.put("hasNoSignatureRequest", hasNoSignatureRequest);
+            query.put("hasPaymentGroup", hasPaymentGroup);
+            query.put("hasNoPaymentGroup", hasNoPaymentGroup);
+            query.put("hasController", hasController);
+            query.put("hasNoController", hasNoController);
+            query.put("hasAccessPoint", hasAccessPoint);
+            query.put("hasNoAccessPoint", hasNoAccessPoint);
+            query.put("hasAccessController", hasAccessController);
+            query.put("hasNoAccessController", hasNoAccessController);
+            query.put("hasWebhook", hasWebhook);
+            query.put("hasNoWebhook", hasNoWebhook);
+            query.put("hasAutomation", hasAutomation);
+            query.put("hasNoAutomation", hasNoAutomation);
+            query.put("hasStaffGroup", hasStaffGroup);
+            query.put("hasNoStaffGroup", hasNoStaffGroup);
+            query.put("hasTerrainType", hasTerrainType);
+            query.put("hasNoTerrainType", hasNoTerrainType);
+            query.put("hasMeterCabinet", hasMeterCabinet);
+            query.put("hasNoMeterCabinet", hasNoMeterCabinet);
+            query.put("hasThermostat", hasThermostat);
+            query.put("hasNoThermostat", hasNoThermostat);
+            query.put("hasControllerGroup", hasControllerGroup);
+            query.put("hasNoControllerGroup", hasNoControllerGroup);
+            query.put("hasControllerTariffPlan", hasControllerTariffPlan);
+            query.put("hasNoControllerTariffPlan", hasNoControllerTariffPlan);
+            query.put("hasControllerPaymentPoint", hasControllerPaymentPoint);
+            query.put("hasNoControllerPaymentPoint", hasNoControllerPaymentPoint);
+            query.put("hasCustomFieldDefinition", hasCustomFieldDefinition);
+            query.put("hasNoCustomFieldDefinition", hasNoCustomFieldDefinition);
+            query.put("hasCustomEnum", hasCustomEnum);
+            query.put("hasNoCustomEnum", hasNoCustomEnum);
+            query.put("hasCustomerCommunicationSettings", hasCustomerCommunicationSettings);
+            query.put("hasNoCustomerCommunicationSettings", hasNoCustomerCommunicationSettings);
+            query.put("hasTaskLabel", hasTaskLabel);
+            query.put("hasNoTaskLabel", hasNoTaskLabel);
+            query.put("hasInboxTag", hasInboxTag);
+            query.put("hasNoInboxTag", hasNoInboxTag);
+            query.put("hasTaskView", hasTaskView);
+            query.put("hasNoTaskView", hasNoTaskView);
+            query.put("hasCustomerLedgerOpeningBalance", hasCustomerLedgerOpeningBalance);
+            query.put("hasNoCustomerLedgerOpeningBalance", hasNoCustomerLedgerOpeningBalance);
+            query.put("hasBookingRate", hasBookingRate);
+            query.put("hasNoBookingRate", hasNoBookingRate);
+            query.put("hasBookingExtra", hasBookingExtra);
+            query.put("hasNoBookingExtra", hasNoBookingExtra);
+            query.put("hasBookingPromoCode", hasBookingPromoCode);
+            query.put("hasNoBookingPromoCode", hasNoBookingPromoCode);
+            query.put("hasBookingClosure", hasBookingClosure);
+            query.put("hasNoBookingClosure", hasNoBookingClosure);
+            query.put("hasTillieKnowledgeSource", hasTillieKnowledgeSource);
+            query.put("hasNoTillieKnowledgeSource", hasNoTillieKnowledgeSource);
+            query.put("hasTillieInstruction", hasTillieInstruction);
+            query.put("hasNoTillieInstruction", hasNoTillieInstruction);
+            query.put("hasTillieMcpServer", hasTillieMcpServer);
+            query.put("hasNoTillieMcpServer", hasNoTillieMcpServer);
+            query.put("hasNfcTagDisplayName", hasNfcTagDisplayName);
+            query.put("hasNoNfcTagDisplayName", hasNoNfcTagDisplayName);
+            return query;
+        }
     }
 
     /**
@@ -28,7 +1558,16 @@ public final class CustomerEventsResource {
      *
      * Lists audit logs for a customer with filtering, sorting, and pagination.
      */
-    public eu.tillor.sdk.Page<eu.tillor.sdk.generated.models.EventLogWithRelations> listAuditLogs(String customerId, Consumer<eu.tillor.sdk.generated.orgs.item.customers.item.events.EventsRequestBuilder.GetQueryParameters> options) {
+    public eu.tillor.sdk.Page<eu.tillor.sdk.generated.models.EventLogWithRelations> listAuditLogs(String customerId, Consumer<ListAuditLogsQuery> options, RequestOptions request) {
+        return ctx.page(Ops.O567, new String[] {customerId}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.customers.item.events.EventsRequestBuilder(p, a), (b, c) -> b.get(rc -> c.accept(rc)), r -> r.getItems(), r -> r.getMeta(), ClientContext.query(new ListAuditLogsQuery(), options), request);
+    }
+
+    /**
+     * List Customer Audit Logs
+     *
+     * Lists audit logs for a customer with filtering, sorting, and pagination.
+     */
+    public eu.tillor.sdk.Page<eu.tillor.sdk.generated.models.EventLogWithRelations> listAuditLogs(String customerId, Consumer<ListAuditLogsQuery> options) {
         return listAuditLogs(customerId, options, null);
     }
 
@@ -46,8 +1585,8 @@ public final class CustomerEventsResource {
      *
      * Lists audit logs for a customer with filtering, sorting, and pagination.
      */
-    public eu.tillor.sdk.PageIterable<eu.tillor.sdk.generated.models.EventLogWithRelations> iterateAuditLogs(String customerId, Consumer<eu.tillor.sdk.generated.orgs.item.customers.item.events.EventsRequestBuilder.GetQueryParameters> options, RequestOptions request) {
-        return ctx.iterate(Ops.O567, new String[] {customerId}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.customers.item.events.EventsRequestBuilder(p, a), (b, c, page) -> b.get(rc -> { c.accept(rc); if (options != null) options.accept(rc.queryParameters); if (page != null) rc.queryParameters.page = page; }), r -> r.getItems(), r -> r.getMeta(), request);
+    public eu.tillor.sdk.PageIterable<eu.tillor.sdk.generated.models.EventLogWithRelations> iterateAuditLogs(String customerId, Consumer<ListAuditLogsQuery> options, RequestOptions request) {
+        return ctx.iterate(Ops.O567, new String[] {customerId}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.customers.item.events.EventsRequestBuilder(p, a), (b, c) -> b.get(rc -> c.accept(rc)), r -> r.getItems(), r -> r.getMeta(), ClientContext.query(new ListAuditLogsQuery(), options), request);
     }
 
     /**
@@ -55,7 +1594,7 @@ public final class CustomerEventsResource {
      *
      * Lists audit logs for a customer with filtering, sorting, and pagination.
      */
-    public eu.tillor.sdk.PageIterable<eu.tillor.sdk.generated.models.EventLogWithRelations> iterateAuditLogs(String customerId, Consumer<eu.tillor.sdk.generated.orgs.item.customers.item.events.EventsRequestBuilder.GetQueryParameters> options) {
+    public eu.tillor.sdk.PageIterable<eu.tillor.sdk.generated.models.EventLogWithRelations> iterateAuditLogs(String customerId, Consumer<ListAuditLogsQuery> options) {
         return iterateAuditLogs(customerId, options, null);
     }
 

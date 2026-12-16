@@ -55,7 +55,7 @@ public class ClearApbListPostResponse implements AdditionalDataHolder, Parsable 
      */
     @jakarta.annotation.Nonnull
     public Map<String, Object> getAdditionalData() {
-        return this.additionalData;
+        return eu.tillor.sdk.internal.Json.nativeValues(this.additionalData);
     }
     /**
      * Gets the controllerCount property value. The controllerCount property
@@ -94,7 +94,7 @@ public class ClearApbListPostResponse implements AdditionalDataHolder, Parsable 
         writer.writeEnumValue("accessMethodType", this.getAccessMethodType());
         writer.writeDoubleValue("controllerCount", this.getControllerCount());
         writer.writeDoubleValue("enqueuedOperationCount", this.getEnqueuedOperationCount());
-        writer.writeAdditionalData(this.getAdditionalData());
+        writer.writeAdditionalData(eu.tillor.sdk.internal.Json.nodeValues(this.getAdditionalData()));
     }
     /**
      * Sets the accessMethodType property value. The accessMethodType property

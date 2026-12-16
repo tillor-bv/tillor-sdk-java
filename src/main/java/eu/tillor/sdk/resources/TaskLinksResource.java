@@ -20,7 +20,7 @@ public final class TaskLinksResource {
      * Gets the customer a terrain, invoice, reservation or meter belongs to, so it can be linked to a task as well.
      */
     public eu.tillor.sdk.generated.orgs.item.tasklinks.item.item.customer.CustomerGetResponse getCustomer(String kind, String id, RequestOptions request) {
-        return ctx.send(Ops.O95, new String[] {kind, id}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.tasklinks.item.item.customer.CustomerRequestBuilder(p, a), (b, c, page) -> b.get(rc -> c.accept(rc)), request);
+        return ctx.send(Ops.O95, new String[] {kind, id}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.tasklinks.item.item.customer.CustomerRequestBuilder(p, a), (b, c) -> b.get(rc -> c.accept(rc)), null, request);
     }
 
     /**

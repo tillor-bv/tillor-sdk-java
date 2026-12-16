@@ -34,7 +34,7 @@ public class MandateAgreementWithCustomerAndMandateAndSignedDocument implements 
     /**
      * The creditorSnapshot property
      */
-    private UntypedNode creditorSnapshot;
+    private Object creditorSnapshot;
     /**
      * Only in the response when the request has `include=customer`.
      */
@@ -46,7 +46,7 @@ public class MandateAgreementWithCustomerAndMandateAndSignedDocument implements 
     /**
      * The debtorAddress property
      */
-    private UntypedNode debtorAddress;
+    private Object debtorAddress;
     /**
      * The debtorEmail property
      */
@@ -193,7 +193,7 @@ public class MandateAgreementWithCustomerAndMandateAndSignedDocument implements 
      */
     @jakarta.annotation.Nonnull
     public Map<String, Object> getAdditionalData() {
-        return this.additionalData;
+        return eu.tillor.sdk.internal.Json.nativeValues(this.additionalData);
     }
     /**
      * Gets the bic property value. The bic property
@@ -229,10 +229,10 @@ public class MandateAgreementWithCustomerAndMandateAndSignedDocument implements 
     }
     /**
      * Gets the creditorSnapshot property value. The creditorSnapshot property
-     * @return a {@link UntypedNode}
+     * @return a {@link Object}: a Map, List, String, Number, Boolean or null
      */
     @jakarta.annotation.Nullable
-    public UntypedNode getCreditorSnapshot() {
+    public Object getCreditorSnapshot() {
         return this.creditorSnapshot;
     }
     /**
@@ -253,10 +253,10 @@ public class MandateAgreementWithCustomerAndMandateAndSignedDocument implements 
     }
     /**
      * Gets the debtorAddress property value. The debtorAddress property
-     * @return a {@link UntypedNode}
+     * @return a {@link Object}: a Map, List, String, Number, Boolean or null
      */
     @jakarta.annotation.Nullable
-    public UntypedNode getDebtorAddress() {
+    public Object getDebtorAddress() {
         return this.debtorAddress;
     }
     /**
@@ -326,10 +326,10 @@ public class MandateAgreementWithCustomerAndMandateAndSignedDocument implements 
         deserializerMap.put("codeSentAt", (n) -> { this.setCodeSentAt(n.getOffsetDateTimeValue()); });
         deserializerMap.put("createdAt", (n) -> { this.setCreatedAt(n.getOffsetDateTimeValue()); });
         deserializerMap.put("createdById", (n) -> { this.setCreatedById(n.getStringValue()); });
-        deserializerMap.put("creditorSnapshot", (n) -> { this.setCreditorSnapshot(n.getObjectValue(UntypedNode::createFromDiscriminatorValue)); });
+        deserializerMap.put("creditorSnapshot", (n) -> { this.setCreditorSnapshot(eu.tillor.sdk.internal.Json.toNative(n.getObjectValue(UntypedNode::createFromDiscriminatorValue))); });
         deserializerMap.put("customer", (n) -> { this.setCustomer(n.getObjectValue(MandateAgreementWithCustomerAndMandateAndSignedDocumentCustomer::createFromDiscriminatorValue)); });
         deserializerMap.put("customerId", (n) -> { this.setCustomerId(n.getStringValue()); });
-        deserializerMap.put("debtorAddress", (n) -> { this.setDebtorAddress(n.getObjectValue(UntypedNode::createFromDiscriminatorValue)); });
+        deserializerMap.put("debtorAddress", (n) -> { this.setDebtorAddress(eu.tillor.sdk.internal.Json.toNative(n.getObjectValue(UntypedNode::createFromDiscriminatorValue))); });
         deserializerMap.put("debtorEmail", (n) -> { this.setDebtorEmail(n.getStringValue()); });
         deserializerMap.put("debtorName", (n) -> { this.setDebtorName(n.getStringValue()); });
         deserializerMap.put("debtorPhone", (n) -> { this.setDebtorPhone(n.getStringValue()); });
@@ -565,10 +565,10 @@ public class MandateAgreementWithCustomerAndMandateAndSignedDocument implements 
         writer.writeOffsetDateTimeValue("codeSentAt", this.getCodeSentAt());
         writer.writeOffsetDateTimeValue("createdAt", this.getCreatedAt());
         writer.writeStringValue("createdById", this.getCreatedById());
-        writer.writeObjectValue("creditorSnapshot", this.getCreditorSnapshot());
+        writer.writeObjectValue("creditorSnapshot", eu.tillor.sdk.internal.Json.toNode(this.getCreditorSnapshot()));
         writer.writeObjectValue("customer", this.getCustomer());
         writer.writeStringValue("customerId", this.getCustomerId());
-        writer.writeObjectValue("debtorAddress", this.getDebtorAddress());
+        writer.writeObjectValue("debtorAddress", eu.tillor.sdk.internal.Json.toNode(this.getDebtorAddress()));
         writer.writeStringValue("debtorEmail", this.getDebtorEmail());
         writer.writeStringValue("debtorName", this.getDebtorName());
         writer.writeStringValue("debtorPhone", this.getDebtorPhone());
@@ -600,7 +600,7 @@ public class MandateAgreementWithCustomerAndMandateAndSignedDocument implements 
         writer.writeStringValue("verificationCodeHash", this.getVerificationCodeHash());
         writer.writeStringValue("verificationTarget", this.getVerificationTarget());
         writer.writeStringValue("viewTokenHash", this.getViewTokenHash());
-        writer.writeAdditionalData(this.getAdditionalData());
+        writer.writeAdditionalData(eu.tillor.sdk.internal.Json.nodeValues(this.getAdditionalData()));
     }
     /**
      * Sets the AdditionalData property value. Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.
@@ -641,7 +641,7 @@ public class MandateAgreementWithCustomerAndMandateAndSignedDocument implements 
      * Sets the creditorSnapshot property value. The creditorSnapshot property
      * @param value Value to set for the creditorSnapshot property.
      */
-    public void setCreditorSnapshot(@jakarta.annotation.Nullable final UntypedNode value) {
+    public void setCreditorSnapshot(@jakarta.annotation.Nullable final Object value) {
         this.creditorSnapshot = value;
     }
     /**
@@ -662,7 +662,7 @@ public class MandateAgreementWithCustomerAndMandateAndSignedDocument implements 
      * Sets the debtorAddress property value. The debtorAddress property
      * @param value Value to set for the debtorAddress property.
      */
-    public void setDebtorAddress(@jakarta.annotation.Nullable final UntypedNode value) {
+    public void setDebtorAddress(@jakarta.annotation.Nullable final Object value) {
         this.debtorAddress = value;
     }
     /**

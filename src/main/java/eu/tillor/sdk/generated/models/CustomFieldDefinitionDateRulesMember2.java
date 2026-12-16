@@ -55,7 +55,7 @@ public class CustomFieldDefinitionDateRulesMember2 implements AdditionalDataHold
      */
     @jakarta.annotation.Nonnull
     public Map<String, Object> getAdditionalData() {
-        return this.additionalData;
+        return eu.tillor.sdk.internal.Json.nativeValues(this.additionalData);
     }
     /**
      * The deserialization information for the current model
@@ -122,7 +122,7 @@ public class CustomFieldDefinitionDateRulesMember2 implements AdditionalDataHold
         writer.writeObjectValue("offset", this.getOffset());
         writer.writeEnumValue("operator", this.getOperator());
         writer.writeStringValue("path", this.getPath());
-        writer.writeAdditionalData(this.getAdditionalData());
+        writer.writeAdditionalData(eu.tillor.sdk.internal.Json.nodeValues(this.getAdditionalData()));
     }
     /**
      * Sets the AdditionalData property value. Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.

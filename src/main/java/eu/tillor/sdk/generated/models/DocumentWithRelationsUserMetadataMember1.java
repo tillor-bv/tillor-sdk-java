@@ -61,7 +61,7 @@ public class DocumentWithRelationsUserMetadataMember1 implements AdditionalDataH
      */
     @jakarta.annotation.Nonnull
     public Map<String, Object> getAdditionalData() {
-        return this.additionalData;
+        return eu.tillor.sdk.internal.Json.nativeValues(this.additionalData);
     }
     /**
      * Gets the aiSuggestedCustomerId property value. The aiSuggestedCustomerId property
@@ -138,7 +138,7 @@ public class DocumentWithRelationsUserMetadataMember1 implements AdditionalDataH
         writer.writeStringValue("comments", this.getComments());
         writer.writeStringValue("documentType", this.getDocumentType());
         writer.writeObjectValue("insuranceExpiryDate", this.getInsuranceExpiryDate());
-        writer.writeAdditionalData(this.getAdditionalData());
+        writer.writeAdditionalData(eu.tillor.sdk.internal.Json.nodeValues(this.getAdditionalData()));
     }
     /**
      * Sets the AdditionalData property value. Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.

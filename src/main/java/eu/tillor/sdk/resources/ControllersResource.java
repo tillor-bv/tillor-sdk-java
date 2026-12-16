@@ -14,13 +14,311 @@ public final class ControllersResource {
         this.ctx = ctx;
     }
 
-    /**
-     * List Controllers
-     *
-     * Lists controllers with pagination, filtering, and sorting.
-     */
-    public eu.tillor.sdk.Page<eu.tillor.sdk.generated.models.ControllerWithRelations> page(Consumer<eu.tillor.sdk.generated.orgs.item.controllers.ControllersRequestBuilder.GetQueryParameters> options, RequestOptions request) {
-        return ctx.page(Ops.O319, new String[] {}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.controllers.ControllersRequestBuilder(p, a), (b, c, page) -> b.get(rc -> { c.accept(rc); if (options != null) options.accept(rc.queryParameters); if (page != null) rc.queryParameters.page = page; }), r -> r.getItems(), r -> r.getMeta(), request);
+    /** Query parameters of {@code controllers.list}. Unset fields are not sent. */
+    public static final class ListQuery implements eu.tillor.sdk.internal.TillorQuery {
+        /**
+         * Accepts: integer.
+         */
+        public Integer page;
+        /**
+         * Accepts: integer.
+         */
+        public Integer limit;
+        /**
+         * Accepts: "id" | "name" | "efuseId" | "publicKeyPem" | "model" | "type" | "createdAt" | "updatedAt" | "lastSeenAt" | "lastSyncAt" | "version" | "metadata" | "commandManifest" | "controllerGroupId" | "tariffPlanId" | "paymentPointId" | "shortCode" | "controllerSettingsId".
+         * The values are in {@link SortBy}.
+         */
+        public SortBy sortBy;
+        /**
+         * Accepts: "asc" | "desc".
+         * The values are in {@link SortDir}.
+         */
+        public SortDir sortDir;
+        /**
+         * Accepts: ("nfcTagTransactions" | "controllerGroup" | "tariffPlan" | "paymentPoint" | "settings" | "eventLogs" | "auditLogs")[].
+         * The values are in {@link Include}.
+         */
+        public java.util.List<Include> include;
+        /**
+         * Accepts: string | string[] | null.
+         * Build it with {@link eu.tillor.sdk.Filter}.
+         */
+        public eu.tillor.sdk.Filter controllerGroupId;
+        /**
+         * Accepts: string | string[] | null.
+         * Build it with {@link eu.tillor.sdk.Filter}.
+         */
+        public eu.tillor.sdk.Filter tariffPlanId;
+        /**
+         * Accepts: string | string[] | null.
+         * Build it with {@link eu.tillor.sdk.Filter}.
+         */
+        public eu.tillor.sdk.Filter paymentPointId;
+        /**
+         * Accepts: "ACCESS" | "SHOWER" | "CHARGE_POINT" | "MACHINE" | ("ACCESS" | "SHOWER" | "CHARGE_POINT" | "MACHINE")[] | {in, notIn}.
+         * Build it with {@link eu.tillor.sdk.Filter}; the values are in {@link Type}.
+         */
+        public eu.tillor.sdk.Filter type;
+        /**
+         * Accepts: {from, to} | null.
+         * Build it with {@link eu.tillor.sdk.Filter}.
+         */
+        public eu.tillor.sdk.Filter createdAt;
+        /**
+         * Accepts: {from, to} | null.
+         * Build it with {@link eu.tillor.sdk.Filter}.
+         */
+        public eu.tillor.sdk.Filter updatedAt;
+        /**
+         * Accepts: {from, to} | null.
+         * Build it with {@link eu.tillor.sdk.Filter}.
+         */
+        public eu.tillor.sdk.Filter lastSeenAt;
+        /**
+         * Accepts: {from, to} | null.
+         * Build it with {@link eu.tillor.sdk.Filter}.
+         */
+        public eu.tillor.sdk.Filter lastSyncAt;
+        /**
+         * Accepts: string | string[] | {in, contains, startsWith, endsWith, mode}.
+         * Build it with {@link eu.tillor.sdk.Filter}.
+         */
+        public eu.tillor.sdk.Filter name;
+        /**
+         * Accepts: string | string[] | {in, contains, startsWith, endsWith, mode}.
+         * Build it with {@link eu.tillor.sdk.Filter}.
+         */
+        public eu.tillor.sdk.Filter efuseId;
+        /**
+         * Accepts: string | string[] | {in, contains, startsWith, endsWith, mode}.
+         * Build it with {@link eu.tillor.sdk.Filter}.
+         */
+        public eu.tillor.sdk.Filter publicKeyPem;
+        /**
+         * Accepts: string | string[] | {in, contains, startsWith, endsWith, mode}.
+         * Build it with {@link eu.tillor.sdk.Filter}.
+         */
+        public eu.tillor.sdk.Filter model;
+        /**
+         * Accepts: string | string[] | {in, contains, startsWith, endsWith, mode}.
+         * Build it with {@link eu.tillor.sdk.Filter}.
+         */
+        public eu.tillor.sdk.Filter version;
+        /**
+         * Accepts: string | string[] | {in, contains, startsWith, endsWith, mode}.
+         * Build it with {@link eu.tillor.sdk.Filter}.
+         */
+        public eu.tillor.sdk.Filter shortCode;
+        /**
+         * Accepts: string | string[] | {in, contains, startsWith, endsWith, mode}.
+         * Build it with {@link eu.tillor.sdk.Filter}.
+         */
+        public eu.tillor.sdk.Filter controllerSettingsId;
+        /**
+         * Accepts: {key: value}.
+         */
+        public java.util.Map<String, Object> metadata;
+        /**
+         * Accepts: {key: value}.
+         */
+        public java.util.Map<String, Object> commandManifest;
+        /**
+         * Accepts: boolean.
+         */
+        public Boolean hasNfcTagTransactions;
+        /**
+         * Accepts: boolean.
+         */
+        public Boolean hasNoNfcTagTransactions;
+        /**
+         * Accepts: boolean.
+         */
+        public Boolean hasEventLogs;
+        /**
+         * Accepts: boolean.
+         */
+        public Boolean hasNoEventLogs;
+        /**
+         * Accepts: boolean.
+         */
+        public Boolean hasAuditLogs;
+        /**
+         * Accepts: boolean.
+         */
+        public Boolean hasNoAuditLogs;
+        /**
+         * Accepts: string | string[] | {in, contains, startsWith, endsWith, mode}.
+         * Build it with {@link eu.tillor.sdk.Filter}.
+         */
+        public eu.tillor.sdk.Filter nfcTagTransactionId;
+        /**
+         * Accepts: string | string[] | {in, contains, startsWith, endsWith, mode}.
+         * Build it with {@link eu.tillor.sdk.Filter}.
+         */
+        public eu.tillor.sdk.Filter eventLogId;
+        /**
+         * Accepts: string | string[] | {in, contains, startsWith, endsWith, mode}.
+         * Build it with {@link eu.tillor.sdk.Filter}.
+         */
+        public eu.tillor.sdk.Filter auditLogId;
+        /**
+         * Accepts: boolean.
+         */
+        public Boolean hasControllerGroup;
+        /**
+         * Accepts: boolean.
+         */
+        public Boolean hasNoControllerGroup;
+        /**
+         * Accepts: boolean.
+         */
+        public Boolean hasTariffPlan;
+        /**
+         * Accepts: boolean.
+         */
+        public Boolean hasNoTariffPlan;
+        /**
+         * Accepts: boolean.
+         */
+        public Boolean hasPaymentPoint;
+        /**
+         * Accepts: boolean.
+         */
+        public Boolean hasNoPaymentPoint;
+
+        /** Values the API accepts for {@code sortBy}. */
+        public enum SortBy implements com.microsoft.kiota.serialization.ValuedEnum {
+            Id("id"),
+            Name("name"),
+            EfuseId("efuseId"),
+            PublicKeyPem("publicKeyPem"),
+            Model("model"),
+            Type("type"),
+            CreatedAt("createdAt"),
+            UpdatedAt("updatedAt"),
+            LastSeenAt("lastSeenAt"),
+            LastSyncAt("lastSyncAt"),
+            Version("version"),
+            Metadata("metadata"),
+            CommandManifest("commandManifest"),
+            ControllerGroupId("controllerGroupId"),
+            TariffPlanId("tariffPlanId"),
+            PaymentPointId("paymentPointId"),
+            ShortCode("shortCode"),
+            ControllerSettingsId("controllerSettingsId");
+
+            private final String value;
+
+            SortBy(String value) {
+                this.value = value;
+            }
+
+            @Override
+            public String getValue() {
+                return value;
+            }
+        }
+
+        /** Values the API accepts for {@code sortDir}. */
+        public enum SortDir implements com.microsoft.kiota.serialization.ValuedEnum {
+            Asc("asc"),
+            Desc("desc");
+
+            private final String value;
+
+            SortDir(String value) {
+                this.value = value;
+            }
+
+            @Override
+            public String getValue() {
+                return value;
+            }
+        }
+
+        /** Values the API accepts for {@code include}. */
+        public enum Include implements com.microsoft.kiota.serialization.ValuedEnum {
+            NfcTagTransactions("nfcTagTransactions"),
+            ControllerGroup("controllerGroup"),
+            TariffPlan("tariffPlan"),
+            PaymentPoint("paymentPoint"),
+            Settings("settings"),
+            EventLogs("eventLogs"),
+            AuditLogs("auditLogs");
+
+            private final String value;
+
+            Include(String value) {
+                this.value = value;
+            }
+
+            @Override
+            public String getValue() {
+                return value;
+            }
+        }
+
+        /** Values the API accepts for {@code type}. */
+        public enum Type implements com.microsoft.kiota.serialization.ValuedEnum {
+            ACCESS("ACCESS"),
+            SHOWER("SHOWER"),
+            CHARGE_POINT("CHARGE_POINT"),
+            MACHINE("MACHINE");
+
+            private final String value;
+
+            Type(String value) {
+                this.value = value;
+            }
+
+            @Override
+            public String getValue() {
+                return value;
+            }
+        }
+
+        @Override
+        public java.util.LinkedHashMap<String, Object> toQueryMap() {
+            java.util.LinkedHashMap<String, Object> query = new java.util.LinkedHashMap<>();
+            query.put("page", page);
+            query.put("limit", limit);
+            query.put("sortBy", sortBy);
+            query.put("sortDir", sortDir);
+            query.put("include", include);
+            query.put("controllerGroupId", controllerGroupId);
+            query.put("tariffPlanId", tariffPlanId);
+            query.put("paymentPointId", paymentPointId);
+            query.put("type", type);
+            query.put("createdAt", createdAt);
+            query.put("updatedAt", updatedAt);
+            query.put("lastSeenAt", lastSeenAt);
+            query.put("lastSyncAt", lastSyncAt);
+            query.put("name", name);
+            query.put("efuseId", efuseId);
+            query.put("publicKeyPem", publicKeyPem);
+            query.put("model", model);
+            query.put("version", version);
+            query.put("shortCode", shortCode);
+            query.put("controllerSettingsId", controllerSettingsId);
+            query.put("metadata", metadata);
+            query.put("commandManifest", commandManifest);
+            query.put("hasNfcTagTransactions", hasNfcTagTransactions);
+            query.put("hasNoNfcTagTransactions", hasNoNfcTagTransactions);
+            query.put("hasEventLogs", hasEventLogs);
+            query.put("hasNoEventLogs", hasNoEventLogs);
+            query.put("hasAuditLogs", hasAuditLogs);
+            query.put("hasNoAuditLogs", hasNoAuditLogs);
+            query.put("nfcTagTransactionId", nfcTagTransactionId);
+            query.put("eventLogId", eventLogId);
+            query.put("auditLogId", auditLogId);
+            query.put("hasControllerGroup", hasControllerGroup);
+            query.put("hasNoControllerGroup", hasNoControllerGroup);
+            query.put("hasTariffPlan", hasTariffPlan);
+            query.put("hasNoTariffPlan", hasNoTariffPlan);
+            query.put("hasPaymentPoint", hasPaymentPoint);
+            query.put("hasNoPaymentPoint", hasNoPaymentPoint);
+            return query;
+        }
     }
 
     /**
@@ -28,7 +326,16 @@ public final class ControllersResource {
      *
      * Lists controllers with pagination, filtering, and sorting.
      */
-    public eu.tillor.sdk.Page<eu.tillor.sdk.generated.models.ControllerWithRelations> page(Consumer<eu.tillor.sdk.generated.orgs.item.controllers.ControllersRequestBuilder.GetQueryParameters> options) {
+    public eu.tillor.sdk.Page<eu.tillor.sdk.generated.models.ControllerWithRelations> page(Consumer<ListQuery> options, RequestOptions request) {
+        return ctx.page(Ops.O319, new String[] {}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.controllers.ControllersRequestBuilder(p, a), (b, c) -> b.get(rc -> c.accept(rc)), r -> r.getItems(), r -> r.getMeta(), ClientContext.query(new ListQuery(), options), request);
+    }
+
+    /**
+     * List Controllers
+     *
+     * Lists controllers with pagination, filtering, and sorting.
+     */
+    public eu.tillor.sdk.Page<eu.tillor.sdk.generated.models.ControllerWithRelations> page(Consumer<ListQuery> options) {
         return page(options, null);
     }
 
@@ -46,8 +353,8 @@ public final class ControllersResource {
      *
      * Lists controllers with pagination, filtering, and sorting.
      */
-    public eu.tillor.sdk.PageIterable<eu.tillor.sdk.generated.models.ControllerWithRelations> iterate(Consumer<eu.tillor.sdk.generated.orgs.item.controllers.ControllersRequestBuilder.GetQueryParameters> options, RequestOptions request) {
-        return ctx.iterate(Ops.O319, new String[] {}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.controllers.ControllersRequestBuilder(p, a), (b, c, page) -> b.get(rc -> { c.accept(rc); if (options != null) options.accept(rc.queryParameters); if (page != null) rc.queryParameters.page = page; }), r -> r.getItems(), r -> r.getMeta(), request);
+    public eu.tillor.sdk.PageIterable<eu.tillor.sdk.generated.models.ControllerWithRelations> iterate(Consumer<ListQuery> options, RequestOptions request) {
+        return ctx.iterate(Ops.O319, new String[] {}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.controllers.ControllersRequestBuilder(p, a), (b, c) -> b.get(rc -> c.accept(rc)), r -> r.getItems(), r -> r.getMeta(), ClientContext.query(new ListQuery(), options), request);
     }
 
     /**
@@ -55,7 +362,7 @@ public final class ControllersResource {
      *
      * Lists controllers with pagination, filtering, and sorting.
      */
-    public eu.tillor.sdk.PageIterable<eu.tillor.sdk.generated.models.ControllerWithRelations> iterate(Consumer<eu.tillor.sdk.generated.orgs.item.controllers.ControllersRequestBuilder.GetQueryParameters> options) {
+    public eu.tillor.sdk.PageIterable<eu.tillor.sdk.generated.models.ControllerWithRelations> iterate(Consumer<ListQuery> options) {
         return iterate(options, null);
     }
 
@@ -68,13 +375,42 @@ public final class ControllersResource {
         return iterate(null, null);
     }
 
-    /**
-     * Get Controller
-     *
-     * Gets a controller by its ID. Use include parameter to include relations like controllerGroup, settings.
-     */
-    public eu.tillor.sdk.generated.models.ControllerWithRelations get(String id, Consumer<eu.tillor.sdk.generated.orgs.item.controllers.item.ControllersItemRequestBuilder.GetQueryParameters> options, RequestOptions request) {
-        return ctx.send(Ops.O320, new String[] {id}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.controllers.item.ControllersItemRequestBuilder(p, a), (b, c, page) -> b.get(rc -> { c.accept(rc); if (options != null) options.accept(rc.queryParameters); }), request);
+    /** Query parameters of {@code controllers.get}. Unset fields are not sent. */
+    public static final class GetQuery implements eu.tillor.sdk.internal.TillorQuery {
+        /**
+         * Accepts: ("nfcTagTransactions" | "controllerGroup" | "tariffPlan" | "paymentPoint" | "settings" | "eventLogs" | "auditLogs")[].
+         * The values are in {@link Include}.
+         */
+        public java.util.List<Include> include;
+
+        /** Values the API accepts for {@code include}. */
+        public enum Include implements com.microsoft.kiota.serialization.ValuedEnum {
+            NfcTagTransactions("nfcTagTransactions"),
+            ControllerGroup("controllerGroup"),
+            TariffPlan("tariffPlan"),
+            PaymentPoint("paymentPoint"),
+            Settings("settings"),
+            EventLogs("eventLogs"),
+            AuditLogs("auditLogs");
+
+            private final String value;
+
+            Include(String value) {
+                this.value = value;
+            }
+
+            @Override
+            public String getValue() {
+                return value;
+            }
+        }
+
+        @Override
+        public java.util.LinkedHashMap<String, Object> toQueryMap() {
+            java.util.LinkedHashMap<String, Object> query = new java.util.LinkedHashMap<>();
+            query.put("include", include);
+            return query;
+        }
     }
 
     /**
@@ -82,7 +418,16 @@ public final class ControllersResource {
      *
      * Gets a controller by its ID. Use include parameter to include relations like controllerGroup, settings.
      */
-    public eu.tillor.sdk.generated.models.ControllerWithRelations get(String id, Consumer<eu.tillor.sdk.generated.orgs.item.controllers.item.ControllersItemRequestBuilder.GetQueryParameters> options) {
+    public eu.tillor.sdk.generated.models.ControllerWithRelations get(String id, Consumer<GetQuery> options, RequestOptions request) {
+        return ctx.send(Ops.O320, new String[] {id}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.controllers.item.ControllersItemRequestBuilder(p, a), (b, c) -> b.get(rc -> c.accept(rc)), ClientContext.query(new GetQuery(), options), request);
+    }
+
+    /**
+     * Get Controller
+     *
+     * Gets a controller by its ID. Use include parameter to include relations like controllerGroup, settings.
+     */
+    public eu.tillor.sdk.generated.models.ControllerWithRelations get(String id, Consumer<GetQuery> options) {
         return get(id, options, null);
     }
 
@@ -101,7 +446,7 @@ public final class ControllersResource {
      * Updates a controller's properties. settings.targetVersion is only applied for super admins.
      */
     public eu.tillor.sdk.generated.orgs.item.controllers.item.ControllersPutResponse update(String id, eu.tillor.sdk.generated.orgs.item.controllers.item.ControllersPutRequestBody body, RequestOptions request) {
-        return ctx.send(Ops.O321, new String[] {id}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.controllers.item.ControllersItemRequestBuilder(p, a), (b, c, page) -> b.put(body, rc -> c.accept(rc)), request);
+        return ctx.send(Ops.O321, new String[] {id}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.controllers.item.ControllersItemRequestBuilder(p, a), (b, c) -> b.put(body, rc -> c.accept(rc)), null, request);
     }
 
     /**
@@ -119,7 +464,7 @@ public final class ControllersResource {
      * Deletes a controller. The controller can request adoption again to be re-added.
      */
     public eu.tillor.sdk.generated.orgs.item.controllers.item.ControllersDeleteResponse delete(String id, RequestOptions request) {
-        return ctx.send(Ops.O322, new String[] {id}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.controllers.item.ControllersItemRequestBuilder(p, a), (b, c, page) -> b.delete(rc -> c.accept(rc)), request);
+        return ctx.send(Ops.O322, new String[] {id}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.controllers.item.ControllersItemRequestBuilder(p, a), (b, c) -> b.delete(rc -> c.accept(rc)), null, request);
     }
 
     /**

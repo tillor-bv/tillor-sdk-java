@@ -61,7 +61,7 @@ public class AttachmentWithRelationsInboxMessage implements AdditionalDataHolder
     /**
      * The metadata property
      */
-    private UntypedNode metadata;
+    private Object metadata;
     /**
      * The outboundSenderType property
      */
@@ -69,7 +69,7 @@ public class AttachmentWithRelationsInboxMessage implements AdditionalDataHolder
     /**
      * The reactions property
      */
-    private UntypedNode reactions;
+    private Object reactions;
     /**
      * The readAt property
      */
@@ -112,7 +112,7 @@ public class AttachmentWithRelationsInboxMessage implements AdditionalDataHolder
      */
     @jakarta.annotation.Nonnull
     public Map<String, Object> getAdditionalData() {
-        return this.additionalData;
+        return eu.tillor.sdk.internal.Json.nativeValues(this.additionalData);
     }
     /**
      * Gets the body property value. The body property
@@ -203,9 +203,9 @@ public class AttachmentWithRelationsInboxMessage implements AdditionalDataHolder
         deserializerMap.put("externalMessageId", (n) -> { this.setExternalMessageId(n.getStringValue()); });
         deserializerMap.put("failedAt", (n) -> { this.setFailedAt(n.getOffsetDateTimeValue()); });
         deserializerMap.put("id", (n) -> { this.setId(n.getStringValue()); });
-        deserializerMap.put("metadata", (n) -> { this.setMetadata(n.getObjectValue(UntypedNode::createFromDiscriminatorValue)); });
+        deserializerMap.put("metadata", (n) -> { this.setMetadata(eu.tillor.sdk.internal.Json.toNative(n.getObjectValue(UntypedNode::createFromDiscriminatorValue))); });
         deserializerMap.put("outboundSenderType", (n) -> { this.setOutboundSenderType(n.getEnumValue(AttachmentWithRelationsInboxMessageOutboundSenderType::forValue)); });
-        deserializerMap.put("reactions", (n) -> { this.setReactions(n.getObjectValue(UntypedNode::createFromDiscriminatorValue)); });
+        deserializerMap.put("reactions", (n) -> { this.setReactions(eu.tillor.sdk.internal.Json.toNative(n.getObjectValue(UntypedNode::createFromDiscriminatorValue))); });
         deserializerMap.put("readAt", (n) -> { this.setReadAt(n.getOffsetDateTimeValue()); });
         deserializerMap.put("replyToMessageId", (n) -> { this.setReplyToMessageId(n.getStringValue()); });
         deserializerMap.put("sentAt", (n) -> { this.setSentAt(n.getOffsetDateTimeValue()); });
@@ -223,10 +223,10 @@ public class AttachmentWithRelationsInboxMessage implements AdditionalDataHolder
     }
     /**
      * Gets the metadata property value. The metadata property
-     * @return a {@link UntypedNode}
+     * @return a {@link Object}: a Map, List, String, Number, Boolean or null
      */
     @jakarta.annotation.Nullable
-    public UntypedNode getMetadata() {
+    public Object getMetadata() {
         return this.metadata;
     }
     /**
@@ -239,10 +239,10 @@ public class AttachmentWithRelationsInboxMessage implements AdditionalDataHolder
     }
     /**
      * Gets the reactions property value. The reactions property
-     * @return a {@link UntypedNode}
+     * @return a {@link Object}: a Map, List, String, Number, Boolean or null
      */
     @jakarta.annotation.Nullable
-    public UntypedNode getReactions() {
+    public Object getReactions() {
         return this.reactions;
     }
     /**
@@ -301,15 +301,15 @@ public class AttachmentWithRelationsInboxMessage implements AdditionalDataHolder
         writer.writeStringValue("externalMessageId", this.getExternalMessageId());
         writer.writeOffsetDateTimeValue("failedAt", this.getFailedAt());
         writer.writeStringValue("id", this.getId());
-        writer.writeObjectValue("metadata", this.getMetadata());
+        writer.writeObjectValue("metadata", eu.tillor.sdk.internal.Json.toNode(this.getMetadata()));
         writer.writeEnumValue("outboundSenderType", this.getOutboundSenderType());
-        writer.writeObjectValue("reactions", this.getReactions());
+        writer.writeObjectValue("reactions", eu.tillor.sdk.internal.Json.toNode(this.getReactions()));
         writer.writeOffsetDateTimeValue("readAt", this.getReadAt());
         writer.writeStringValue("replyToMessageId", this.getReplyToMessageId());
         writer.writeOffsetDateTimeValue("sentAt", this.getSentAt());
         writer.writeStringValue("sentByUserId", this.getSentByUserId());
         writer.writeStringValue("threadId", this.getThreadId());
-        writer.writeAdditionalData(this.getAdditionalData());
+        writer.writeAdditionalData(eu.tillor.sdk.internal.Json.nodeValues(this.getAdditionalData()));
     }
     /**
      * Sets the AdditionalData property value. Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.
@@ -392,7 +392,7 @@ public class AttachmentWithRelationsInboxMessage implements AdditionalDataHolder
      * Sets the metadata property value. The metadata property
      * @param value Value to set for the metadata property.
      */
-    public void setMetadata(@jakarta.annotation.Nullable final UntypedNode value) {
+    public void setMetadata(@jakarta.annotation.Nullable final Object value) {
         this.metadata = value;
     }
     /**
@@ -406,7 +406,7 @@ public class AttachmentWithRelationsInboxMessage implements AdditionalDataHolder
      * Sets the reactions property value. The reactions property
      * @param value Value to set for the reactions property.
      */
-    public void setReactions(@jakarta.annotation.Nullable final UntypedNode value) {
+    public void setReactions(@jakarta.annotation.Nullable final Object value) {
         this.reactions = value;
     }
     /**

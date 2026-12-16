@@ -43,7 +43,7 @@ public class DetectLanguagePostResponse implements AdditionalDataHolder, Parsabl
      */
     @jakarta.annotation.Nonnull
     public Map<String, Object> getAdditionalData() {
-        return this.additionalData;
+        return eu.tillor.sdk.internal.Json.nativeValues(this.additionalData);
     }
     /**
      * Gets the detectedLocales property value. The detectedLocales property
@@ -80,7 +80,7 @@ public class DetectLanguagePostResponse implements AdditionalDataHolder, Parsabl
         Objects.requireNonNull(writer);
         writer.writeCollectionOfPrimitiveValues("detectedLocales", this.getDetectedLocales());
         writer.writeIntegerValue("translatedCount", this.getTranslatedCount());
-        writer.writeAdditionalData(this.getAdditionalData());
+        writer.writeAdditionalData(eu.tillor.sdk.internal.Json.nodeValues(this.getAdditionalData()));
     }
     /**
      * Sets the AdditionalData property value. Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.

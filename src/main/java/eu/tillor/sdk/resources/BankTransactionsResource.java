@@ -14,13 +14,224 @@ public final class BankTransactionsResource {
         this.ctx = ctx;
     }
 
-    /**
-     * List Bank Account Transactions
-     *
-     * Lists bank account transactions with filtering, sorting, and pagination
-     */
-    public eu.tillor.sdk.Page<eu.tillor.sdk.generated.models.BankAccountTransactionWithPaymentAndPaymentReportAndTasks> listBankAccountTransactions(Consumer<eu.tillor.sdk.generated.orgs.item.banktransactions.BankTransactionsRequestBuilder.GetQueryParameters> options, RequestOptions request) {
-        return ctx.page(Ops.O478, new String[] {}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.banktransactions.BankTransactionsRequestBuilder(p, a), (b, c, page) -> b.get(rc -> { c.accept(rc); if (options != null) options.accept(rc.queryParameters); if (page != null) rc.queryParameters.page = page; }), r -> r.getItems(), r -> r.getMeta(), request);
+    /** Query parameters of {@code bankTransactions.listBankAccountTransactions}. Unset fields are not sent. */
+    public static final class ListBankAccountTransactionsQuery implements eu.tillor.sdk.internal.TillorQuery {
+        /**
+         * Accepts: integer.
+         */
+        public Integer page;
+        /**
+         * Accepts: integer.
+         */
+        public Integer limit;
+        /**
+         * Accepts: "id" | "externalId" | "accountId" | "currency" | "amount" | "fee" | "executionDate" | "createdAt" | "updatedAt" | "valueDate" | "paymentReportId" | "paymentId".
+         * The values are in {@link SortBy}.
+         */
+        public SortBy sortBy;
+        /**
+         * Accepts: "asc" | "desc".
+         * The values are in {@link SortDir}.
+         */
+        public SortDir sortDir;
+        /**
+         * Accepts: ("paymentReport" | "payment" | "tasks")[].
+         * The values are in {@link Include}.
+         */
+        public java.util.List<Include> include;
+        /**
+         * Accepts: string | string[] | null.
+         * Build it with {@link eu.tillor.sdk.Filter}.
+         */
+        public eu.tillor.sdk.Filter externalId;
+        /**
+         * Accepts: string | string[] | null.
+         * Build it with {@link eu.tillor.sdk.Filter}.
+         */
+        public eu.tillor.sdk.Filter creditorId;
+        /**
+         * Accepts: string | string[] | null.
+         * Build it with {@link eu.tillor.sdk.Filter}.
+         */
+        public eu.tillor.sdk.Filter endToEndId;
+        /**
+         * Accepts: string | string[] | null.
+         * Build it with {@link eu.tillor.sdk.Filter}.
+         */
+        public eu.tillor.sdk.Filter mandateId;
+        /**
+         * Accepts: string | string[] | null.
+         * Build it with {@link eu.tillor.sdk.Filter}.
+         */
+        public eu.tillor.sdk.Filter paymentReportId;
+        /**
+         * Accepts: string | string[] | null.
+         * Build it with {@link eu.tillor.sdk.Filter}.
+         */
+        public eu.tillor.sdk.Filter paymentId;
+        /**
+         * Accepts: number | {or} | {min, max, eq}.
+         * Build it with {@link eu.tillor.sdk.Filter}.
+         */
+        public eu.tillor.sdk.Filter amount;
+        /**
+         * Accepts: number | {or} | {min, max, eq}.
+         * Build it with {@link eu.tillor.sdk.Filter}.
+         */
+        public eu.tillor.sdk.Filter fee;
+        /**
+         * Accepts: {from, to} | null.
+         * Build it with {@link eu.tillor.sdk.Filter}.
+         */
+        public eu.tillor.sdk.Filter executionDate;
+        /**
+         * Accepts: {from, to} | null.
+         * Build it with {@link eu.tillor.sdk.Filter}.
+         */
+        public eu.tillor.sdk.Filter createdAt;
+        /**
+         * Accepts: {from, to} | null.
+         * Build it with {@link eu.tillor.sdk.Filter}.
+         */
+        public eu.tillor.sdk.Filter updatedAt;
+        /**
+         * Accepts: {from, to} | null.
+         * Build it with {@link eu.tillor.sdk.Filter}.
+         */
+        public eu.tillor.sdk.Filter valueDate;
+        /**
+         * Accepts: string | string[] | {in, contains, startsWith, endsWith, mode}.
+         * Build it with {@link eu.tillor.sdk.Filter}.
+         */
+        public eu.tillor.sdk.Filter accountId;
+        /**
+         * Accepts: string | string[] | {in, contains, startsWith, endsWith, mode}.
+         * Build it with {@link eu.tillor.sdk.Filter}.
+         */
+        public eu.tillor.sdk.Filter currency;
+        /**
+         * Accepts: boolean.
+         */
+        public Boolean hasTasks;
+        /**
+         * Accepts: boolean.
+         */
+        public Boolean hasNoTasks;
+        /**
+         * Accepts: string | string[] | {in, contains, startsWith, endsWith, mode}.
+         * Build it with {@link eu.tillor.sdk.Filter}.
+         */
+        public eu.tillor.sdk.Filter taskId;
+        /**
+         * Accepts: boolean.
+         */
+        public Boolean hasPaymentReport;
+        /**
+         * Accepts: boolean.
+         */
+        public Boolean hasNoPaymentReport;
+        /**
+         * Accepts: boolean.
+         */
+        public Boolean hasPayment;
+        /**
+         * Accepts: boolean.
+         */
+        public Boolean hasNoPayment;
+
+        /** Values the API accepts for {@code sortBy}. */
+        public enum SortBy implements com.microsoft.kiota.serialization.ValuedEnum {
+            Id("id"),
+            ExternalId("externalId"),
+            AccountId("accountId"),
+            Currency("currency"),
+            Amount("amount"),
+            Fee("fee"),
+            ExecutionDate("executionDate"),
+            CreatedAt("createdAt"),
+            UpdatedAt("updatedAt"),
+            ValueDate("valueDate"),
+            PaymentReportId("paymentReportId"),
+            PaymentId("paymentId");
+
+            private final String value;
+
+            SortBy(String value) {
+                this.value = value;
+            }
+
+            @Override
+            public String getValue() {
+                return value;
+            }
+        }
+
+        /** Values the API accepts for {@code sortDir}. */
+        public enum SortDir implements com.microsoft.kiota.serialization.ValuedEnum {
+            Asc("asc"),
+            Desc("desc");
+
+            private final String value;
+
+            SortDir(String value) {
+                this.value = value;
+            }
+
+            @Override
+            public String getValue() {
+                return value;
+            }
+        }
+
+        /** Values the API accepts for {@code include}. */
+        public enum Include implements com.microsoft.kiota.serialization.ValuedEnum {
+            PaymentReport("paymentReport"),
+            Payment("payment"),
+            Tasks("tasks");
+
+            private final String value;
+
+            Include(String value) {
+                this.value = value;
+            }
+
+            @Override
+            public String getValue() {
+                return value;
+            }
+        }
+
+        @Override
+        public java.util.LinkedHashMap<String, Object> toQueryMap() {
+            java.util.LinkedHashMap<String, Object> query = new java.util.LinkedHashMap<>();
+            query.put("page", page);
+            query.put("limit", limit);
+            query.put("sortBy", sortBy);
+            query.put("sortDir", sortDir);
+            query.put("include", include);
+            query.put("externalId", externalId);
+            query.put("creditorId", creditorId);
+            query.put("endToEndId", endToEndId);
+            query.put("mandateId", mandateId);
+            query.put("paymentReportId", paymentReportId);
+            query.put("paymentId", paymentId);
+            query.put("amount", amount);
+            query.put("fee", fee);
+            query.put("executionDate", executionDate);
+            query.put("createdAt", createdAt);
+            query.put("updatedAt", updatedAt);
+            query.put("valueDate", valueDate);
+            query.put("accountId", accountId);
+            query.put("currency", currency);
+            query.put("hasTasks", hasTasks);
+            query.put("hasNoTasks", hasNoTasks);
+            query.put("taskId", taskId);
+            query.put("hasPaymentReport", hasPaymentReport);
+            query.put("hasNoPaymentReport", hasNoPaymentReport);
+            query.put("hasPayment", hasPayment);
+            query.put("hasNoPayment", hasNoPayment);
+            return query;
+        }
     }
 
     /**
@@ -28,7 +239,16 @@ public final class BankTransactionsResource {
      *
      * Lists bank account transactions with filtering, sorting, and pagination
      */
-    public eu.tillor.sdk.Page<eu.tillor.sdk.generated.models.BankAccountTransactionWithPaymentAndPaymentReportAndTasks> listBankAccountTransactions(Consumer<eu.tillor.sdk.generated.orgs.item.banktransactions.BankTransactionsRequestBuilder.GetQueryParameters> options) {
+    public eu.tillor.sdk.Page<eu.tillor.sdk.generated.models.BankAccountTransactionWithPaymentAndPaymentReportAndTasks> listBankAccountTransactions(Consumer<ListBankAccountTransactionsQuery> options, RequestOptions request) {
+        return ctx.page(Ops.O478, new String[] {}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.banktransactions.BankTransactionsRequestBuilder(p, a), (b, c) -> b.get(rc -> c.accept(rc)), r -> r.getItems(), r -> r.getMeta(), ClientContext.query(new ListBankAccountTransactionsQuery(), options), request);
+    }
+
+    /**
+     * List Bank Account Transactions
+     *
+     * Lists bank account transactions with filtering, sorting, and pagination
+     */
+    public eu.tillor.sdk.Page<eu.tillor.sdk.generated.models.BankAccountTransactionWithPaymentAndPaymentReportAndTasks> listBankAccountTransactions(Consumer<ListBankAccountTransactionsQuery> options) {
         return listBankAccountTransactions(options, null);
     }
 
@@ -46,8 +266,8 @@ public final class BankTransactionsResource {
      *
      * Lists bank account transactions with filtering, sorting, and pagination
      */
-    public eu.tillor.sdk.PageIterable<eu.tillor.sdk.generated.models.BankAccountTransactionWithPaymentAndPaymentReportAndTasks> iterateBankAccountTransactions(Consumer<eu.tillor.sdk.generated.orgs.item.banktransactions.BankTransactionsRequestBuilder.GetQueryParameters> options, RequestOptions request) {
-        return ctx.iterate(Ops.O478, new String[] {}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.banktransactions.BankTransactionsRequestBuilder(p, a), (b, c, page) -> b.get(rc -> { c.accept(rc); if (options != null) options.accept(rc.queryParameters); if (page != null) rc.queryParameters.page = page; }), r -> r.getItems(), r -> r.getMeta(), request);
+    public eu.tillor.sdk.PageIterable<eu.tillor.sdk.generated.models.BankAccountTransactionWithPaymentAndPaymentReportAndTasks> iterateBankAccountTransactions(Consumer<ListBankAccountTransactionsQuery> options, RequestOptions request) {
+        return ctx.iterate(Ops.O478, new String[] {}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.banktransactions.BankTransactionsRequestBuilder(p, a), (b, c) -> b.get(rc -> c.accept(rc)), r -> r.getItems(), r -> r.getMeta(), ClientContext.query(new ListBankAccountTransactionsQuery(), options), request);
     }
 
     /**
@@ -55,7 +275,7 @@ public final class BankTransactionsResource {
      *
      * Lists bank account transactions with filtering, sorting, and pagination
      */
-    public eu.tillor.sdk.PageIterable<eu.tillor.sdk.generated.models.BankAccountTransactionWithPaymentAndPaymentReportAndTasks> iterateBankAccountTransactions(Consumer<eu.tillor.sdk.generated.orgs.item.banktransactions.BankTransactionsRequestBuilder.GetQueryParameters> options) {
+    public eu.tillor.sdk.PageIterable<eu.tillor.sdk.generated.models.BankAccountTransactionWithPaymentAndPaymentReportAndTasks> iterateBankAccountTransactions(Consumer<ListBankAccountTransactionsQuery> options) {
         return iterateBankAccountTransactions(options, null);
     }
 
@@ -68,13 +288,38 @@ public final class BankTransactionsResource {
         return iterateBankAccountTransactions(null, null);
     }
 
-    /**
-     * Get Bank Account Transaction
-     *
-     * Get a bank account transaction by ID
-     */
-    public eu.tillor.sdk.generated.models.BankAccountTransactionWithPaymentAndPaymentReportAndTasks getBankAccountTransaction(String id, Consumer<eu.tillor.sdk.generated.orgs.item.banktransactions.item.BankTransactionsItemRequestBuilder.GetQueryParameters> options, RequestOptions request) {
-        return ctx.send(Ops.O479, new String[] {id}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.banktransactions.item.BankTransactionsItemRequestBuilder(p, a), (b, c, page) -> b.get(rc -> { c.accept(rc); if (options != null) options.accept(rc.queryParameters); }), request);
+    /** Query parameters of {@code bankTransactions.getBankAccountTransaction}. Unset fields are not sent. */
+    public static final class GetBankAccountTransactionQuery implements eu.tillor.sdk.internal.TillorQuery {
+        /**
+         * Accepts: ("paymentReport" | "payment" | "tasks")[].
+         * The values are in {@link Include}.
+         */
+        public java.util.List<Include> include;
+
+        /** Values the API accepts for {@code include}. */
+        public enum Include implements com.microsoft.kiota.serialization.ValuedEnum {
+            PaymentReport("paymentReport"),
+            Payment("payment"),
+            Tasks("tasks");
+
+            private final String value;
+
+            Include(String value) {
+                this.value = value;
+            }
+
+            @Override
+            public String getValue() {
+                return value;
+            }
+        }
+
+        @Override
+        public java.util.LinkedHashMap<String, Object> toQueryMap() {
+            java.util.LinkedHashMap<String, Object> query = new java.util.LinkedHashMap<>();
+            query.put("include", include);
+            return query;
+        }
     }
 
     /**
@@ -82,7 +327,16 @@ public final class BankTransactionsResource {
      *
      * Get a bank account transaction by ID
      */
-    public eu.tillor.sdk.generated.models.BankAccountTransactionWithPaymentAndPaymentReportAndTasks getBankAccountTransaction(String id, Consumer<eu.tillor.sdk.generated.orgs.item.banktransactions.item.BankTransactionsItemRequestBuilder.GetQueryParameters> options) {
+    public eu.tillor.sdk.generated.models.BankAccountTransactionWithPaymentAndPaymentReportAndTasks getBankAccountTransaction(String id, Consumer<GetBankAccountTransactionQuery> options, RequestOptions request) {
+        return ctx.send(Ops.O479, new String[] {id}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.banktransactions.item.BankTransactionsItemRequestBuilder(p, a), (b, c) -> b.get(rc -> c.accept(rc)), ClientContext.query(new GetBankAccountTransactionQuery(), options), request);
+    }
+
+    /**
+     * Get Bank Account Transaction
+     *
+     * Get a bank account transaction by ID
+     */
+    public eu.tillor.sdk.generated.models.BankAccountTransactionWithPaymentAndPaymentReportAndTasks getBankAccountTransaction(String id, Consumer<GetBankAccountTransactionQuery> options) {
         return getBankAccountTransaction(id, options, null);
     }
 
@@ -101,7 +355,7 @@ public final class BankTransactionsResource {
      * Starts a background run that requests a fresh bank synchronization for all linked accounts and imports the transactions into Tillor. Returns the run with a read-only token to follow it over Trigger.dev realtime.
      */
     public eu.tillor.sdk.generated.orgs.item.banktransactions.sync.SyncPostResponse syncBankAccountTransactions(RequestOptions request) {
-        return ctx.send(Ops.O480, new String[] {}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.banktransactions.sync.SyncRequestBuilder(p, a), (b, c, page) -> b.post(rc -> c.accept(rc)), request);
+        return ctx.send(Ops.O480, new String[] {}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.banktransactions.sync.SyncRequestBuilder(p, a), (b, c) -> b.post(rc -> c.accept(rc)), null, request);
     }
 
     /**
@@ -119,7 +373,7 @@ public final class BankTransactionsResource {
      * Creates or reuses a Ponto bank-transfer payment for the transaction and assigns it to a booked invoice. Manual assignment allows later unassignment from the payment or bank transactions table.
      */
     public eu.tillor.sdk.generated.orgs.item.banktransactions.item.assigninvoice.AssignInvoicePostResponse assignBankAccountTransactionToInvoice(String id, eu.tillor.sdk.generated.orgs.item.banktransactions.item.assigninvoice.AssignInvoicePostRequestBody body, RequestOptions request) {
-        return ctx.send(Ops.O481, new String[] {id}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.banktransactions.item.assigninvoice.AssignInvoiceRequestBuilder(p, a), (b, c, page) -> b.post(body, rc -> c.accept(rc)), request);
+        return ctx.send(Ops.O481, new String[] {id}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.banktransactions.item.assigninvoice.AssignInvoiceRequestBuilder(p, a), (b, c) -> b.post(body, rc -> c.accept(rc)), null, request);
     }
 
     /**

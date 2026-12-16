@@ -62,7 +62,7 @@ public class ThermostatCommand implements AdditionalDataHolder, Parsable {
     /**
      * The parameters property
      */
-    private UntypedNode parameters;
+    private Object parameters;
     /**
      * The payload property
      */
@@ -105,7 +105,7 @@ public class ThermostatCommand implements AdditionalDataHolder, Parsable {
      */
     @jakarta.annotation.Nonnull
     public Map<String, Object> getAdditionalData() {
-        return this.additionalData;
+        return eu.tillor.sdk.internal.Json.nativeValues(this.additionalData);
     }
     /**
      * Gets the attempts property value. The attempts property
@@ -157,7 +157,7 @@ public class ThermostatCommand implements AdditionalDataHolder, Parsable {
         deserializerMap.put("lastError", (n) -> { this.setLastError(n.getStringValue()); });
         deserializerMap.put("lastSentAt", (n) -> { this.setLastSentAt(n.getOffsetDateTimeValue()); });
         deserializerMap.put("nextAttemptAt", (n) -> { this.setNextAttemptAt(n.getOffsetDateTimeValue()); });
-        deserializerMap.put("parameters", (n) -> { this.setParameters(n.getObjectValue(UntypedNode::createFromDiscriminatorValue)); });
+        deserializerMap.put("parameters", (n) -> { this.setParameters(eu.tillor.sdk.internal.Json.toNative(n.getObjectValue(UntypedNode::createFromDiscriminatorValue))); });
         deserializerMap.put("payload", (n) -> { this.setPayload(n.getStringValue()); });
         deserializerMap.put("settingKey", (n) -> { this.setSettingKey(n.getStringValue()); });
         deserializerMap.put("status", (n) -> { this.setStatus(n.getEnumValue(ThermostatCommandStatus::forValue)); });
@@ -223,10 +223,10 @@ public class ThermostatCommand implements AdditionalDataHolder, Parsable {
     }
     /**
      * Gets the parameters property value. The parameters property
-     * @return a {@link UntypedNode}
+     * @return a {@link Object}: a Map, List, String, Number, Boolean or null
      */
     @jakarta.annotation.Nullable
-    public UntypedNode getParameters() {
+    public Object getParameters() {
         return this.parameters;
     }
     /**
@@ -286,13 +286,13 @@ public class ThermostatCommand implements AdditionalDataHolder, Parsable {
         writer.writeStringValue("lastError", this.getLastError());
         writer.writeOffsetDateTimeValue("lastSentAt", this.getLastSentAt());
         writer.writeOffsetDateTimeValue("nextAttemptAt", this.getNextAttemptAt());
-        writer.writeObjectValue("parameters", this.getParameters());
+        writer.writeObjectValue("parameters", eu.tillor.sdk.internal.Json.toNode(this.getParameters()));
         writer.writeStringValue("payload", this.getPayload());
         writer.writeStringValue("settingKey", this.getSettingKey());
         writer.writeEnumValue("status", this.getStatus());
         writer.writeStringValue("thermostatId", this.getThermostatId());
         writer.writeStringValue("type", this.getType());
-        writer.writeAdditionalData(this.getAdditionalData());
+        writer.writeAdditionalData(eu.tillor.sdk.internal.Json.nodeValues(this.getAdditionalData()));
     }
     /**
      * Sets the AdditionalData property value. Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.
@@ -382,7 +382,7 @@ public class ThermostatCommand implements AdditionalDataHolder, Parsable {
      * Sets the parameters property value. The parameters property
      * @param value Value to set for the parameters property.
      */
-    public void setParameters(@jakarta.annotation.Nullable final UntypedNode value) {
+    public void setParameters(@jakarta.annotation.Nullable final Object value) {
         this.parameters = value;
     }
     /**

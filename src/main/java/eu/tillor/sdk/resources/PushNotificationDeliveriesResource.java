@@ -14,13 +14,155 @@ public final class PushNotificationDeliveriesResource {
         this.ctx = ctx;
     }
 
-    /**
-     * List Push Notification Deliveries
-     *
-     * Lists push notification deliveries with pagination, filtering, sorting, and includes. Use include for relations.
-     */
-    public eu.tillor.sdk.Page<eu.tillor.sdk.generated.models.PushNotificationDeliveryWithNotificationDelivery> page(Consumer<eu.tillor.sdk.generated.orgs.item.pushnotificationdeliveries.PushNotificationDeliveriesRequestBuilder.GetQueryParameters> options, RequestOptions request) {
-        return ctx.page(Ops.O667, new String[] {}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.pushnotificationdeliveries.PushNotificationDeliveriesRequestBuilder(p, a), (b, c, page) -> b.get(rc -> { c.accept(rc); if (options != null) options.accept(rc.queryParameters); if (page != null) rc.queryParameters.page = page; }), r -> r.getItems(), r -> r.getMeta(), request);
+    /** Query parameters of {@code pushNotificationDeliveries.list}. Unset fields are not sent. */
+    public static final class ListQuery implements eu.tillor.sdk.internal.TillorQuery {
+        /**
+         * Accepts: integer.
+         */
+        public Integer page;
+        /**
+         * Accepts: integer.
+         */
+        public Integer limit;
+        /**
+         * Accepts: "id" | "notificationDeliveryId" | "status" | "userId" | "createdAt" | "updatedAt" | "sentAt".
+         * The values are in {@link SortBy}.
+         */
+        public SortBy sortBy;
+        /**
+         * Accepts: "asc" | "desc".
+         * The values are in {@link SortDir}.
+         */
+        public SortDir sortDir;
+        /**
+         * Accepts: "notificationDelivery"[].
+         * The values are in {@link Include}.
+         */
+        public java.util.List<Include> include;
+        /**
+         * Accepts: "PENDING" | "DELAYED" | "SENT" | "FAILED" | "SKIPPED" | "BOUNCED" | "COMPLAINED" | ("PENDING" | "DELAYED" | "SENT" | "FAILED" | "SKIPPED" | "BOUNCED" | "COMPLAINED")[] | {in, notIn}.
+         * Build it with {@link eu.tillor.sdk.Filter}; the values are in {@link Status}.
+         */
+        public eu.tillor.sdk.Filter status;
+        /**
+         * Accepts: {from, to} | null.
+         * Build it with {@link eu.tillor.sdk.Filter}.
+         */
+        public eu.tillor.sdk.Filter createdAt;
+        /**
+         * Accepts: {from, to} | null.
+         * Build it with {@link eu.tillor.sdk.Filter}.
+         */
+        public eu.tillor.sdk.Filter updatedAt;
+        /**
+         * Accepts: {from, to} | null.
+         * Build it with {@link eu.tillor.sdk.Filter}.
+         */
+        public eu.tillor.sdk.Filter sentAt;
+        /**
+         * Accepts: string | string[] | {in, contains, startsWith, endsWith, mode}.
+         * Build it with {@link eu.tillor.sdk.Filter}.
+         */
+        public eu.tillor.sdk.Filter notificationDeliveryId;
+        /**
+         * Accepts: string | string[] | {in, contains, startsWith, endsWith, mode}.
+         * Build it with {@link eu.tillor.sdk.Filter}.
+         */
+        public eu.tillor.sdk.Filter userId;
+
+        /** Values the API accepts for {@code sortBy}. */
+        public enum SortBy implements com.microsoft.kiota.serialization.ValuedEnum {
+            Id("id"),
+            NotificationDeliveryId("notificationDeliveryId"),
+            Status("status"),
+            UserId("userId"),
+            CreatedAt("createdAt"),
+            UpdatedAt("updatedAt"),
+            SentAt("sentAt");
+
+            private final String value;
+
+            SortBy(String value) {
+                this.value = value;
+            }
+
+            @Override
+            public String getValue() {
+                return value;
+            }
+        }
+
+        /** Values the API accepts for {@code sortDir}. */
+        public enum SortDir implements com.microsoft.kiota.serialization.ValuedEnum {
+            Asc("asc"),
+            Desc("desc");
+
+            private final String value;
+
+            SortDir(String value) {
+                this.value = value;
+            }
+
+            @Override
+            public String getValue() {
+                return value;
+            }
+        }
+
+        /** Values the API accepts for {@code include}. */
+        public enum Include implements com.microsoft.kiota.serialization.ValuedEnum {
+            NotificationDelivery("notificationDelivery");
+
+            private final String value;
+
+            Include(String value) {
+                this.value = value;
+            }
+
+            @Override
+            public String getValue() {
+                return value;
+            }
+        }
+
+        /** Values the API accepts for {@code status}. */
+        public enum Status implements com.microsoft.kiota.serialization.ValuedEnum {
+            PENDING("PENDING"),
+            DELAYED("DELAYED"),
+            SENT("SENT"),
+            FAILED("FAILED"),
+            SKIPPED("SKIPPED"),
+            BOUNCED("BOUNCED"),
+            COMPLAINED("COMPLAINED");
+
+            private final String value;
+
+            Status(String value) {
+                this.value = value;
+            }
+
+            @Override
+            public String getValue() {
+                return value;
+            }
+        }
+
+        @Override
+        public java.util.LinkedHashMap<String, Object> toQueryMap() {
+            java.util.LinkedHashMap<String, Object> query = new java.util.LinkedHashMap<>();
+            query.put("page", page);
+            query.put("limit", limit);
+            query.put("sortBy", sortBy);
+            query.put("sortDir", sortDir);
+            query.put("include", include);
+            query.put("status", status);
+            query.put("createdAt", createdAt);
+            query.put("updatedAt", updatedAt);
+            query.put("sentAt", sentAt);
+            query.put("notificationDeliveryId", notificationDeliveryId);
+            query.put("userId", userId);
+            return query;
+        }
     }
 
     /**
@@ -28,7 +170,16 @@ public final class PushNotificationDeliveriesResource {
      *
      * Lists push notification deliveries with pagination, filtering, sorting, and includes. Use include for relations.
      */
-    public eu.tillor.sdk.Page<eu.tillor.sdk.generated.models.PushNotificationDeliveryWithNotificationDelivery> page(Consumer<eu.tillor.sdk.generated.orgs.item.pushnotificationdeliveries.PushNotificationDeliveriesRequestBuilder.GetQueryParameters> options) {
+    public eu.tillor.sdk.Page<eu.tillor.sdk.generated.models.PushNotificationDeliveryWithNotificationDelivery> page(Consumer<ListQuery> options, RequestOptions request) {
+        return ctx.page(Ops.O667, new String[] {}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.pushnotificationdeliveries.PushNotificationDeliveriesRequestBuilder(p, a), (b, c) -> b.get(rc -> c.accept(rc)), r -> r.getItems(), r -> r.getMeta(), ClientContext.query(new ListQuery(), options), request);
+    }
+
+    /**
+     * List Push Notification Deliveries
+     *
+     * Lists push notification deliveries with pagination, filtering, sorting, and includes. Use include for relations.
+     */
+    public eu.tillor.sdk.Page<eu.tillor.sdk.generated.models.PushNotificationDeliveryWithNotificationDelivery> page(Consumer<ListQuery> options) {
         return page(options, null);
     }
 
@@ -46,8 +197,8 @@ public final class PushNotificationDeliveriesResource {
      *
      * Lists push notification deliveries with pagination, filtering, sorting, and includes. Use include for relations.
      */
-    public eu.tillor.sdk.PageIterable<eu.tillor.sdk.generated.models.PushNotificationDeliveryWithNotificationDelivery> iterate(Consumer<eu.tillor.sdk.generated.orgs.item.pushnotificationdeliveries.PushNotificationDeliveriesRequestBuilder.GetQueryParameters> options, RequestOptions request) {
-        return ctx.iterate(Ops.O667, new String[] {}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.pushnotificationdeliveries.PushNotificationDeliveriesRequestBuilder(p, a), (b, c, page) -> b.get(rc -> { c.accept(rc); if (options != null) options.accept(rc.queryParameters); if (page != null) rc.queryParameters.page = page; }), r -> r.getItems(), r -> r.getMeta(), request);
+    public eu.tillor.sdk.PageIterable<eu.tillor.sdk.generated.models.PushNotificationDeliveryWithNotificationDelivery> iterate(Consumer<ListQuery> options, RequestOptions request) {
+        return ctx.iterate(Ops.O667, new String[] {}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.pushnotificationdeliveries.PushNotificationDeliveriesRequestBuilder(p, a), (b, c) -> b.get(rc -> c.accept(rc)), r -> r.getItems(), r -> r.getMeta(), ClientContext.query(new ListQuery(), options), request);
     }
 
     /**
@@ -55,7 +206,7 @@ public final class PushNotificationDeliveriesResource {
      *
      * Lists push notification deliveries with pagination, filtering, sorting, and includes. Use include for relations.
      */
-    public eu.tillor.sdk.PageIterable<eu.tillor.sdk.generated.models.PushNotificationDeliveryWithNotificationDelivery> iterate(Consumer<eu.tillor.sdk.generated.orgs.item.pushnotificationdeliveries.PushNotificationDeliveriesRequestBuilder.GetQueryParameters> options) {
+    public eu.tillor.sdk.PageIterable<eu.tillor.sdk.generated.models.PushNotificationDeliveryWithNotificationDelivery> iterate(Consumer<ListQuery> options) {
         return iterate(options, null);
     }
 
@@ -68,13 +219,36 @@ public final class PushNotificationDeliveriesResource {
         return iterate(null, null);
     }
 
-    /**
-     * Get Push Notification Delivery
-     *
-     * Retrieves a push notification delivery by its ID. Use include for relations.
-     */
-    public eu.tillor.sdk.generated.models.PushNotificationDeliveryWithNotificationDelivery get(String id, Consumer<eu.tillor.sdk.generated.orgs.item.pushnotificationdeliveries.item.PushNotificationDeliveriesItemRequestBuilder.GetQueryParameters> options, RequestOptions request) {
-        return ctx.send(Ops.O668, new String[] {id}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.pushnotificationdeliveries.item.PushNotificationDeliveriesItemRequestBuilder(p, a), (b, c, page) -> b.get(rc -> { c.accept(rc); if (options != null) options.accept(rc.queryParameters); }), request);
+    /** Query parameters of {@code pushNotificationDeliveries.get}. Unset fields are not sent. */
+    public static final class GetQuery implements eu.tillor.sdk.internal.TillorQuery {
+        /**
+         * Accepts: "notificationDelivery"[].
+         * The values are in {@link Include}.
+         */
+        public java.util.List<Include> include;
+
+        /** Values the API accepts for {@code include}. */
+        public enum Include implements com.microsoft.kiota.serialization.ValuedEnum {
+            NotificationDelivery("notificationDelivery");
+
+            private final String value;
+
+            Include(String value) {
+                this.value = value;
+            }
+
+            @Override
+            public String getValue() {
+                return value;
+            }
+        }
+
+        @Override
+        public java.util.LinkedHashMap<String, Object> toQueryMap() {
+            java.util.LinkedHashMap<String, Object> query = new java.util.LinkedHashMap<>();
+            query.put("include", include);
+            return query;
+        }
     }
 
     /**
@@ -82,7 +256,16 @@ public final class PushNotificationDeliveriesResource {
      *
      * Retrieves a push notification delivery by its ID. Use include for relations.
      */
-    public eu.tillor.sdk.generated.models.PushNotificationDeliveryWithNotificationDelivery get(String id, Consumer<eu.tillor.sdk.generated.orgs.item.pushnotificationdeliveries.item.PushNotificationDeliveriesItemRequestBuilder.GetQueryParameters> options) {
+    public eu.tillor.sdk.generated.models.PushNotificationDeliveryWithNotificationDelivery get(String id, Consumer<GetQuery> options, RequestOptions request) {
+        return ctx.send(Ops.O668, new String[] {id}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.pushnotificationdeliveries.item.PushNotificationDeliveriesItemRequestBuilder(p, a), (b, c) -> b.get(rc -> c.accept(rc)), ClientContext.query(new GetQuery(), options), request);
+    }
+
+    /**
+     * Get Push Notification Delivery
+     *
+     * Retrieves a push notification delivery by its ID. Use include for relations.
+     */
+    public eu.tillor.sdk.generated.models.PushNotificationDeliveryWithNotificationDelivery get(String id, Consumer<GetQuery> options) {
         return get(id, options, null);
     }
 
@@ -101,7 +284,7 @@ public final class PushNotificationDeliveriesResource {
      * Sends a new push attempt to the original recipient's current subscriptions.
      */
     public eu.tillor.sdk.generated.orgs.item.pushnotificationdeliveries.item.resend.ResendPostResponse resend(String id, RequestOptions request) {
-        return ctx.send(Ops.O669, new String[] {id}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.pushnotificationdeliveries.item.resend.ResendRequestBuilder(p, a), (b, c, page) -> b.post(rc -> c.accept(rc)), request);
+        return ctx.send(Ops.O669, new String[] {id}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.pushnotificationdeliveries.item.resend.ResendRequestBuilder(p, a), (b, c) -> b.post(rc -> c.accept(rc)), null, request);
     }
 
     /**

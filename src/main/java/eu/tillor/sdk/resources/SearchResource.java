@@ -14,13 +14,70 @@ public final class SearchResource {
         this.ctx = ctx;
     }
 
-    /**
-     * Search
-     *
-     * Searches across multiple resources.
-     */
-    public eu.tillor.sdk.generated.orgs.item.search.SearchGetResponse search(Consumer<eu.tillor.sdk.generated.orgs.item.search.SearchRequestBuilder.GetQueryParameters> options, RequestOptions request) {
-        return ctx.send(Ops.O208, new String[] {}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.search.SearchRequestBuilder(p, a), (b, c, page) -> b.get(rc -> { c.accept(rc); if (options != null) options.accept(rc.queryParameters); }), request);
+    /** Query parameters of {@code search.search}. Unset fields are not sent. */
+    public static final class SearchQuery implements eu.tillor.sdk.internal.TillorQuery {
+        /**
+         * Accepts: ("customer" | "invoice" | "occupation" | "paymentReport" | "reservation" | "voipcall" | "terrain" | "meter" | "task" | "nfcTag")[].
+         * The values are in {@link Indexes}.
+         */
+        public java.util.List<Indexes> indexes;
+        /**
+         * Accepts: string.
+         */
+        public String query;
+        /**
+         * Accepts: number.
+         */
+        public Double skip;
+        /**
+         * Accepts: number.
+         */
+        public Double limit;
+        /**
+         * Accepts: {key: value}.
+         */
+        public java.util.Map<String, Object> limits;
+        /**
+         * Accepts: boolean.
+         */
+        public Boolean data;
+
+        /** Values the API accepts for {@code indexes}. */
+        public enum Indexes implements com.microsoft.kiota.serialization.ValuedEnum {
+            Customer("customer"),
+            Invoice("invoice"),
+            Occupation("occupation"),
+            PaymentReport("paymentReport"),
+            Reservation("reservation"),
+            Voipcall("voipcall"),
+            Terrain("terrain"),
+            Meter("meter"),
+            Task("task"),
+            NfcTag("nfcTag");
+
+            private final String value;
+
+            Indexes(String value) {
+                this.value = value;
+            }
+
+            @Override
+            public String getValue() {
+                return value;
+            }
+        }
+
+        @Override
+        public java.util.LinkedHashMap<String, Object> toQueryMap() {
+            java.util.LinkedHashMap<String, Object> query = new java.util.LinkedHashMap<>();
+            query.put("indexes", indexes);
+            query.put("query", query);
+            query.put("skip", skip);
+            query.put("limit", limit);
+            query.put("limits", limits);
+            query.put("data", data);
+            return query;
+        }
     }
 
     /**
@@ -28,7 +85,16 @@ public final class SearchResource {
      *
      * Searches across multiple resources.
      */
-    public eu.tillor.sdk.generated.orgs.item.search.SearchGetResponse search(Consumer<eu.tillor.sdk.generated.orgs.item.search.SearchRequestBuilder.GetQueryParameters> options) {
+    public eu.tillor.sdk.generated.orgs.item.search.SearchGetResponse search(Consumer<SearchQuery> options, RequestOptions request) {
+        return ctx.send(Ops.O208, new String[] {}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.search.SearchRequestBuilder(p, a), (b, c) -> b.get(rc -> c.accept(rc)), ClientContext.query(new SearchQuery(), options), request);
+    }
+
+    /**
+     * Search
+     *
+     * Searches across multiple resources.
+     */
+    public eu.tillor.sdk.generated.orgs.item.search.SearchGetResponse search(Consumer<SearchQuery> options) {
         return search(options, null);
     }
 

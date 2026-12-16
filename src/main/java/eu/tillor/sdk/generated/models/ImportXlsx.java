@@ -55,7 +55,7 @@ public class ImportXlsx implements AdditionalDataHolder, Parsable {
      */
     @jakarta.annotation.Nonnull
     public Map<String, Object> getAdditionalData() {
-        return this.additionalData;
+        return eu.tillor.sdk.internal.Json.nativeValues(this.additionalData);
     }
     /**
      * Gets the created property value. The created property
@@ -122,7 +122,7 @@ public class ImportXlsx implements AdditionalDataHolder, Parsable {
         writer.writeStringValue("message", this.getMessage());
         writer.writeBooleanValue("success", this.getSuccess());
         writer.writeDoubleValue("updated", this.getUpdated());
-        writer.writeAdditionalData(this.getAdditionalData());
+        writer.writeAdditionalData(eu.tillor.sdk.internal.Json.nodeValues(this.getAdditionalData()));
     }
     /**
      * Sets the AdditionalData property value. Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.

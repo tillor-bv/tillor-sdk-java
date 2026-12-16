@@ -22,7 +22,7 @@ public class ControllerWithRelations implements AdditionalDataHolder, Parsable {
     /**
      * The commandManifest property
      */
-    private UntypedNode commandManifest;
+    private Object commandManifest;
     /**
      * Only in the response when the request has `include=controllerGroup`.
      */
@@ -62,7 +62,7 @@ public class ControllerWithRelations implements AdditionalDataHolder, Parsable {
     /**
      * The metadata property
      */
-    private UntypedNode metadata;
+    private Object metadata;
     /**
      * The model property
      */
@@ -137,7 +137,7 @@ public class ControllerWithRelations implements AdditionalDataHolder, Parsable {
      */
     @jakarta.annotation.Nonnull
     public Map<String, Object> getAdditionalData() {
-        return this.additionalData;
+        return eu.tillor.sdk.internal.Json.nativeValues(this.additionalData);
     }
     /**
      * Gets the auditLogs property value. Only in the response when the request has `include=auditLogs`.
@@ -149,10 +149,10 @@ public class ControllerWithRelations implements AdditionalDataHolder, Parsable {
     }
     /**
      * Gets the commandManifest property value. The commandManifest property
-     * @return a {@link UntypedNode}
+     * @return a {@link Object}: a Map, List, String, Number, Boolean or null
      */
     @jakarta.annotation.Nullable
-    public UntypedNode getCommandManifest() {
+    public Object getCommandManifest() {
         return this.commandManifest;
     }
     /**
@@ -211,7 +211,7 @@ public class ControllerWithRelations implements AdditionalDataHolder, Parsable {
     public Map<String, java.util.function.Consumer<ParseNode>> getFieldDeserializers() {
         final HashMap<String, java.util.function.Consumer<ParseNode>> deserializerMap = new HashMap<String, java.util.function.Consumer<ParseNode>>(25);
         deserializerMap.put("auditLogs", (n) -> { this.setAuditLogs(n.getCollectionOfObjectValues(AuditLog::createFromDiscriminatorValue)); });
-        deserializerMap.put("commandManifest", (n) -> { this.setCommandManifest(n.getObjectValue(UntypedNode::createFromDiscriminatorValue)); });
+        deserializerMap.put("commandManifest", (n) -> { this.setCommandManifest(eu.tillor.sdk.internal.Json.toNative(n.getObjectValue(UntypedNode::createFromDiscriminatorValue))); });
         deserializerMap.put("controllerGroup", (n) -> { this.setControllerGroup(n.getObjectValue(ControllerWithRelationsControllerGroup::createFromDiscriminatorValue)); });
         deserializerMap.put("controllerGroupId", (n) -> { this.setControllerGroupId(n.getStringValue()); });
         deserializerMap.put("controllerSettingsId", (n) -> { this.setControllerSettingsId(n.getStringValue()); });
@@ -221,7 +221,7 @@ public class ControllerWithRelations implements AdditionalDataHolder, Parsable {
         deserializerMap.put("id", (n) -> { this.setId(n.getStringValue()); });
         deserializerMap.put("lastSeenAt", (n) -> { this.setLastSeenAt(n.getOffsetDateTimeValue()); });
         deserializerMap.put("lastSyncAt", (n) -> { this.setLastSyncAt(n.getOffsetDateTimeValue()); });
-        deserializerMap.put("metadata", (n) -> { this.setMetadata(n.getObjectValue(UntypedNode::createFromDiscriminatorValue)); });
+        deserializerMap.put("metadata", (n) -> { this.setMetadata(eu.tillor.sdk.internal.Json.toNative(n.getObjectValue(UntypedNode::createFromDiscriminatorValue))); });
         deserializerMap.put("model", (n) -> { this.setModel(n.getStringValue()); });
         deserializerMap.put("name", (n) -> { this.setName(n.getStringValue()); });
         deserializerMap.put("nfcTagTransactions", (n) -> { this.setNfcTagTransactions(n.getCollectionOfObjectValues(NfcTagTransaction::createFromDiscriminatorValue)); });
@@ -263,10 +263,10 @@ public class ControllerWithRelations implements AdditionalDataHolder, Parsable {
     }
     /**
      * Gets the metadata property value. The metadata property
-     * @return a {@link UntypedNode}
+     * @return a {@link Object}: a Map, List, String, Number, Boolean or null
      */
     @jakarta.annotation.Nullable
-    public UntypedNode getMetadata() {
+    public Object getMetadata() {
         return this.metadata;
     }
     /**
@@ -380,7 +380,7 @@ public class ControllerWithRelations implements AdditionalDataHolder, Parsable {
     public void serialize(@jakarta.annotation.Nonnull final SerializationWriter writer) {
         Objects.requireNonNull(writer);
         writer.writeCollectionOfObjectValues("auditLogs", this.getAuditLogs());
-        writer.writeObjectValue("commandManifest", this.getCommandManifest());
+        writer.writeObjectValue("commandManifest", eu.tillor.sdk.internal.Json.toNode(this.getCommandManifest()));
         writer.writeObjectValue("controllerGroup", this.getControllerGroup());
         writer.writeStringValue("controllerGroupId", this.getControllerGroupId());
         writer.writeStringValue("controllerSettingsId", this.getControllerSettingsId());
@@ -390,7 +390,7 @@ public class ControllerWithRelations implements AdditionalDataHolder, Parsable {
         writer.writeStringValue("id", this.getId());
         writer.writeOffsetDateTimeValue("lastSeenAt", this.getLastSeenAt());
         writer.writeOffsetDateTimeValue("lastSyncAt", this.getLastSyncAt());
-        writer.writeObjectValue("metadata", this.getMetadata());
+        writer.writeObjectValue("metadata", eu.tillor.sdk.internal.Json.toNode(this.getMetadata()));
         writer.writeStringValue("model", this.getModel());
         writer.writeStringValue("name", this.getName());
         writer.writeCollectionOfObjectValues("nfcTagTransactions", this.getNfcTagTransactions());
@@ -404,7 +404,7 @@ public class ControllerWithRelations implements AdditionalDataHolder, Parsable {
         writer.writeEnumValue("type", this.getType());
         writer.writeOffsetDateTimeValue("updatedAt", this.getUpdatedAt());
         writer.writeStringValue("version", this.getVersion());
-        writer.writeAdditionalData(this.getAdditionalData());
+        writer.writeAdditionalData(eu.tillor.sdk.internal.Json.nodeValues(this.getAdditionalData()));
     }
     /**
      * Sets the AdditionalData property value. Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.
@@ -424,7 +424,7 @@ public class ControllerWithRelations implements AdditionalDataHolder, Parsable {
      * Sets the commandManifest property value. The commandManifest property
      * @param value Value to set for the commandManifest property.
      */
-    public void setCommandManifest(@jakarta.annotation.Nullable final UntypedNode value) {
+    public void setCommandManifest(@jakarta.annotation.Nullable final Object value) {
         this.commandManifest = value;
     }
     /**
@@ -494,7 +494,7 @@ public class ControllerWithRelations implements AdditionalDataHolder, Parsable {
      * Sets the metadata property value. The metadata property
      * @param value Value to set for the metadata property.
      */
-    public void setMetadata(@jakarta.annotation.Nullable final UntypedNode value) {
+    public void setMetadata(@jakarta.annotation.Nullable final Object value) {
         this.metadata = value;
     }
     /**

@@ -49,7 +49,7 @@ public class ApiOperationsResponseFields implements AdditionalDataHolder, Parsab
      */
     @jakarta.annotation.Nonnull
     public Map<String, Object> getAdditionalData() {
-        return this.additionalData;
+        return eu.tillor.sdk.internal.Json.nativeValues(this.additionalData);
     }
     /**
      * Gets the enum property value. The enum property
@@ -96,7 +96,7 @@ public class ApiOperationsResponseFields implements AdditionalDataHolder, Parsab
         writer.writeObjectValue("enum", this.getEnum());
         writer.writeStringValue("path", this.getPath());
         writer.writeStringValue("schemaType", this.getSchemaType());
-        writer.writeAdditionalData(this.getAdditionalData());
+        writer.writeAdditionalData(eu.tillor.sdk.internal.Json.nodeValues(this.getAdditionalData()));
     }
     /**
      * Sets the AdditionalData property value. Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.

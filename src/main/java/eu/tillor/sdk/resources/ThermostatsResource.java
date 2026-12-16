@@ -14,13 +14,572 @@ public final class ThermostatsResource {
         this.ctx = ctx;
     }
 
-    /**
-     * List Thermostats
-     *
-     * Lists thermostats with their latest reported state and, in `pendingSettings`, the desired values the device has not confirmed yet.
-     */
-    public eu.tillor.sdk.Page<eu.tillor.sdk.generated.models.ThermostatWithRelations> page(Consumer<eu.tillor.sdk.generated.orgs.item.thermostats.ThermostatsRequestBuilder.GetQueryParameters> options, RequestOptions request) {
-        return ctx.page(Ops.O348, new String[] {}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.thermostats.ThermostatsRequestBuilder(p, a), (b, c, page) -> b.get(rc -> { c.accept(rc); if (options != null) options.accept(rc.queryParameters); if (page != null) rc.queryParameters.page = page; }), r -> r.getItems(), r -> r.getMeta(), request);
+    /** Query parameters of {@code thermostats.list}. Unset fields are not sent. */
+    public static final class ListQuery implements eu.tillor.sdk.internal.TillorQuery {
+        /**
+         * Accepts: integer.
+         */
+        public Integer page;
+        /**
+         * Accepts: integer.
+         */
+        public Integer limit;
+        /**
+         * Accepts: "id" | "name" | "devEui" | "terrainId" | "loraApplicationId" | "lastSeenAt" | "temperature" | "targetTemperature" | "humidity" | "systemOn" | "mode" | "controlStatus" | "fanMode" | "serialNumber" | "hardwareVersion" | "firmwareVersion" | "lorawanClass" | "fanStatus" | "planEvent" | "relays" | "wiring" | "supported" | "temperatureAlarm" | "temperatureAlarmAt" | "temperatureSensorError" | "humiditySensorError" | "lastDownlinkAt" | "heardDownlinkFrame" | "heardDownlinkFrameAt" | "downlinkSettledAt" | "rssi" | "snr" | "sf" | "signalQuality" | "createdAt" | "updatedAt".
+         * The values are in {@link SortBy}.
+         */
+        public SortBy sortBy;
+        /**
+         * Accepts: "asc" | "desc".
+         * The values are in {@link SortDir}.
+         */
+        public SortDir sortDir;
+        /**
+         * Accepts: ("terrain" | "thermostatCommands" | "eventLogs" | "auditLogs")[].
+         * The values are in {@link Include}.
+         */
+        public java.util.List<Include> include;
+        /**
+         * Accepts: string | string[] | null.
+         * Build it with {@link eu.tillor.sdk.Filter}.
+         */
+        public eu.tillor.sdk.Filter terrainId;
+        /**
+         * Accepts: string | string[] | null.
+         * Build it with {@link eu.tillor.sdk.Filter}.
+         */
+        public eu.tillor.sdk.Filter loraApplicationId;
+        /**
+         * Accepts: "HEAT" | "EM_HEAT" | "COOL" | "AUTO" | ("HEAT" | "EM_HEAT" | "COOL" | "AUTO")[] | {in, notIn}.
+         * Build it with {@link eu.tillor.sdk.Filter}; the values are in {@link Mode}.
+         */
+        public eu.tillor.sdk.Filter mode;
+        /**
+         * Accepts: "STANDBY" | "HEAT_STAGE_1" | "HEAT_STAGE_2" | "HEAT_STAGE_3" | "HEAT_STAGE_4" | "EM_HEAT" | "COOL_STAGE_1" | "COOL_STAGE_2" | ("STANDBY" | "HEAT_STAGE_1" | "HEAT_STAGE_2" | "HEAT_STAGE_3" | "HEAT_STAGE_4" | "EM_HEAT" | "COOL_STAGE_1" | "COOL_STAGE_2")[] | {in, notIn}.
+         * Build it with {@link eu.tillor.sdk.Filter}; the values are in {@link ControlStatus}.
+         */
+        public eu.tillor.sdk.Filter controlStatus;
+        /**
+         * Accepts: "AUTO" | "ON" | "CIRCULATE" | "DISABLED" | ("AUTO" | "ON" | "CIRCULATE" | "DISABLED")[] | {in, notIn}.
+         * Build it with {@link eu.tillor.sdk.Filter}; the values are in {@link FanMode}.
+         */
+        public eu.tillor.sdk.Filter fanMode;
+        /**
+         * Accepts: "A" | "B" | "C" | "C_TO_B" | ("A" | "B" | "C" | "C_TO_B")[] | {in, notIn}.
+         * Build it with {@link eu.tillor.sdk.Filter}; the values are in {@link LorawanClass}.
+         */
+        public eu.tillor.sdk.Filter lorawanClass;
+        /**
+         * Accepts: "STANDBY" | "HIGH_SPEED" | "LOW_SPEED" | "ON" | ("STANDBY" | "HIGH_SPEED" | "LOW_SPEED" | "ON")[] | {in, notIn}.
+         * Build it with {@link eu.tillor.sdk.Filter}; the values are in {@link FanStatus}.
+         */
+        public eu.tillor.sdk.Filter fanStatus;
+        /**
+         * Accepts: "NOT_EXECUTED" | "WAKE" | "AWAY" | "HOME" | "SLEEP" | ("NOT_EXECUTED" | "WAKE" | "AWAY" | "HOME" | "SLEEP")[] | {in, notIn}.
+         * Build it with {@link eu.tillor.sdk.Filter}; the values are in {@link PlanEvent}.
+         */
+        public eu.tillor.sdk.Filter planEvent;
+        /**
+         * Accepts: "EMERGENCY_HEATING_TIMEOUT" | "AUXILIARY_HEATING_TIMEOUT" | "PERSISTENT_LOW_TEMPERATURE" | "PERSISTENT_HIGH_TEMPERATURE" | "FREEZE_PROTECTION" | "THRESHOLD" | ("EMERGENCY_HEATING_TIMEOUT" | "AUXILIARY_HEATING_TIMEOUT" | "PERSISTENT_LOW_TEMPERATURE" | "PERSISTENT_HIGH_TEMPERATURE" | "FREEZE_PROTECTION" | "THRESHOLD")[] | {in, notIn}.
+         * Build it with {@link eu.tillor.sdk.Filter}; the values are in {@link TemperatureAlarm}.
+         */
+        public eu.tillor.sdk.Filter temperatureAlarm;
+        /**
+         * Accepts: "READ_FAILED" | "OUT_OF_RANGE" | ("READ_FAILED" | "OUT_OF_RANGE")[] | {in, notIn}.
+         * Build it with {@link eu.tillor.sdk.Filter}; the values are in {@link TemperatureSensorError}.
+         */
+        public eu.tillor.sdk.Filter temperatureSensorError;
+        /**
+         * Accepts: "READ_FAILED" | "OUT_OF_RANGE" | ("READ_FAILED" | "OUT_OF_RANGE")[] | {in, notIn}.
+         * Build it with {@link eu.tillor.sdk.Filter}; the values are in {@link HumiditySensorError}.
+         */
+        public eu.tillor.sdk.Filter humiditySensorError;
+        /**
+         * Accepts: boolean.
+         */
+        public Boolean systemOn;
+        /**
+         * Accepts: number | {or} | {min, max, eq}.
+         * Build it with {@link eu.tillor.sdk.Filter}.
+         */
+        public eu.tillor.sdk.Filter temperature;
+        /**
+         * Accepts: number | {or} | {min, max, eq}.
+         * Build it with {@link eu.tillor.sdk.Filter}.
+         */
+        public eu.tillor.sdk.Filter targetTemperature;
+        /**
+         * Accepts: number | {or} | {min, max, eq}.
+         * Build it with {@link eu.tillor.sdk.Filter}.
+         */
+        public eu.tillor.sdk.Filter humidity;
+        /**
+         * Accepts: number | {or} | {min, max, eq}.
+         * Build it with {@link eu.tillor.sdk.Filter}.
+         */
+        public eu.tillor.sdk.Filter heardDownlinkFrame;
+        /**
+         * Accepts: number | {or} | {min, max, eq}.
+         * Build it with {@link eu.tillor.sdk.Filter}.
+         */
+        public eu.tillor.sdk.Filter rssi;
+        /**
+         * Accepts: number | {or} | {min, max, eq}.
+         * Build it with {@link eu.tillor.sdk.Filter}.
+         */
+        public eu.tillor.sdk.Filter snr;
+        /**
+         * Accepts: number | {or} | {min, max, eq}.
+         * Build it with {@link eu.tillor.sdk.Filter}.
+         */
+        public eu.tillor.sdk.Filter sf;
+        /**
+         * Accepts: number | {or} | {min, max, eq}.
+         * Build it with {@link eu.tillor.sdk.Filter}.
+         */
+        public eu.tillor.sdk.Filter signalQuality;
+        /**
+         * Accepts: {from, to} | null.
+         * Build it with {@link eu.tillor.sdk.Filter}.
+         */
+        public eu.tillor.sdk.Filter lastSeenAt;
+        /**
+         * Accepts: {from, to} | null.
+         * Build it with {@link eu.tillor.sdk.Filter}.
+         */
+        public eu.tillor.sdk.Filter temperatureAlarmAt;
+        /**
+         * Accepts: {from, to} | null.
+         * Build it with {@link eu.tillor.sdk.Filter}.
+         */
+        public eu.tillor.sdk.Filter lastDownlinkAt;
+        /**
+         * Accepts: {from, to} | null.
+         * Build it with {@link eu.tillor.sdk.Filter}.
+         */
+        public eu.tillor.sdk.Filter heardDownlinkFrameAt;
+        /**
+         * Accepts: {from, to} | null.
+         * Build it with {@link eu.tillor.sdk.Filter}.
+         */
+        public eu.tillor.sdk.Filter downlinkSettledAt;
+        /**
+         * Accepts: {from, to} | null.
+         * Build it with {@link eu.tillor.sdk.Filter}.
+         */
+        public eu.tillor.sdk.Filter createdAt;
+        /**
+         * Accepts: {from, to} | null.
+         * Build it with {@link eu.tillor.sdk.Filter}.
+         */
+        public eu.tillor.sdk.Filter updatedAt;
+        /**
+         * Accepts: string | string[] | {in, contains, startsWith, endsWith, mode}.
+         * Build it with {@link eu.tillor.sdk.Filter}.
+         */
+        public eu.tillor.sdk.Filter name;
+        /**
+         * Accepts: string | string[] | {in, contains, startsWith, endsWith, mode}.
+         * Build it with {@link eu.tillor.sdk.Filter}.
+         */
+        public eu.tillor.sdk.Filter devEui;
+        /**
+         * Accepts: string | string[] | {in, contains, startsWith, endsWith, mode}.
+         * Build it with {@link eu.tillor.sdk.Filter}.
+         */
+        public eu.tillor.sdk.Filter serialNumber;
+        /**
+         * Accepts: string | string[] | {in, contains, startsWith, endsWith, mode}.
+         * Build it with {@link eu.tillor.sdk.Filter}.
+         */
+        public eu.tillor.sdk.Filter hardwareVersion;
+        /**
+         * Accepts: string | string[] | {in, contains, startsWith, endsWith, mode}.
+         * Build it with {@link eu.tillor.sdk.Filter}.
+         */
+        public eu.tillor.sdk.Filter firmwareVersion;
+        /**
+         * Accepts: {key: value}.
+         */
+        public java.util.Map<String, Object> relays;
+        /**
+         * Accepts: {key: value}.
+         */
+        public java.util.Map<String, Object> wiring;
+        /**
+         * Accepts: {key: value}.
+         */
+        public java.util.Map<String, Object> supported;
+        /**
+         * Accepts: boolean.
+         */
+        public Boolean hasThermostatCommands;
+        /**
+         * Accepts: boolean.
+         */
+        public Boolean hasNoThermostatCommands;
+        /**
+         * Accepts: boolean.
+         */
+        public Boolean hasEventLogs;
+        /**
+         * Accepts: boolean.
+         */
+        public Boolean hasNoEventLogs;
+        /**
+         * Accepts: boolean.
+         */
+        public Boolean hasAuditLogs;
+        /**
+         * Accepts: boolean.
+         */
+        public Boolean hasNoAuditLogs;
+        /**
+         * Accepts: string | string[] | {in, contains, startsWith, endsWith, mode}.
+         * Build it with {@link eu.tillor.sdk.Filter}.
+         */
+        public eu.tillor.sdk.Filter thermostatCommandId;
+        /**
+         * Accepts: string | string[] | {in, contains, startsWith, endsWith, mode}.
+         * Build it with {@link eu.tillor.sdk.Filter}.
+         */
+        public eu.tillor.sdk.Filter eventLogId;
+        /**
+         * Accepts: string | string[] | {in, contains, startsWith, endsWith, mode}.
+         * Build it with {@link eu.tillor.sdk.Filter}.
+         */
+        public eu.tillor.sdk.Filter auditLogId;
+        /**
+         * Accepts: boolean.
+         */
+        public Boolean hasTerrain;
+        /**
+         * Accepts: boolean.
+         */
+        public Boolean hasNoTerrain;
+        /**
+         * Accepts: string.
+         */
+        public String search;
+
+        /** Values the API accepts for {@code sortBy}. */
+        public enum SortBy implements com.microsoft.kiota.serialization.ValuedEnum {
+            Id("id"),
+            Name("name"),
+            DevEui("devEui"),
+            TerrainId("terrainId"),
+            LoraApplicationId("loraApplicationId"),
+            LastSeenAt("lastSeenAt"),
+            Temperature("temperature"),
+            TargetTemperature("targetTemperature"),
+            Humidity("humidity"),
+            SystemOn("systemOn"),
+            Mode("mode"),
+            ControlStatus("controlStatus"),
+            FanMode("fanMode"),
+            SerialNumber("serialNumber"),
+            HardwareVersion("hardwareVersion"),
+            FirmwareVersion("firmwareVersion"),
+            LorawanClass("lorawanClass"),
+            FanStatus("fanStatus"),
+            PlanEvent("planEvent"),
+            Relays("relays"),
+            Wiring("wiring"),
+            Supported("supported"),
+            TemperatureAlarm("temperatureAlarm"),
+            TemperatureAlarmAt("temperatureAlarmAt"),
+            TemperatureSensorError("temperatureSensorError"),
+            HumiditySensorError("humiditySensorError"),
+            LastDownlinkAt("lastDownlinkAt"),
+            HeardDownlinkFrame("heardDownlinkFrame"),
+            HeardDownlinkFrameAt("heardDownlinkFrameAt"),
+            DownlinkSettledAt("downlinkSettledAt"),
+            Rssi("rssi"),
+            Snr("snr"),
+            Sf("sf"),
+            SignalQuality("signalQuality"),
+            CreatedAt("createdAt"),
+            UpdatedAt("updatedAt");
+
+            private final String value;
+
+            SortBy(String value) {
+                this.value = value;
+            }
+
+            @Override
+            public String getValue() {
+                return value;
+            }
+        }
+
+        /** Values the API accepts for {@code sortDir}. */
+        public enum SortDir implements com.microsoft.kiota.serialization.ValuedEnum {
+            Asc("asc"),
+            Desc("desc");
+
+            private final String value;
+
+            SortDir(String value) {
+                this.value = value;
+            }
+
+            @Override
+            public String getValue() {
+                return value;
+            }
+        }
+
+        /** Values the API accepts for {@code include}. */
+        public enum Include implements com.microsoft.kiota.serialization.ValuedEnum {
+            Terrain("terrain"),
+            ThermostatCommands("thermostatCommands"),
+            EventLogs("eventLogs"),
+            AuditLogs("auditLogs");
+
+            private final String value;
+
+            Include(String value) {
+                this.value = value;
+            }
+
+            @Override
+            public String getValue() {
+                return value;
+            }
+        }
+
+        /** Values the API accepts for {@code mode}. */
+        public enum Mode implements com.microsoft.kiota.serialization.ValuedEnum {
+            HEAT("HEAT"),
+            EM_HEAT("EM_HEAT"),
+            COOL("COOL"),
+            AUTO("AUTO");
+
+            private final String value;
+
+            Mode(String value) {
+                this.value = value;
+            }
+
+            @Override
+            public String getValue() {
+                return value;
+            }
+        }
+
+        /** Values the API accepts for {@code controlStatus}. */
+        public enum ControlStatus implements com.microsoft.kiota.serialization.ValuedEnum {
+            STANDBY("STANDBY"),
+            HEAT_STAGE_1("HEAT_STAGE_1"),
+            HEAT_STAGE_2("HEAT_STAGE_2"),
+            HEAT_STAGE_3("HEAT_STAGE_3"),
+            HEAT_STAGE_4("HEAT_STAGE_4"),
+            EM_HEAT("EM_HEAT"),
+            COOL_STAGE_1("COOL_STAGE_1"),
+            COOL_STAGE_2("COOL_STAGE_2");
+
+            private final String value;
+
+            ControlStatus(String value) {
+                this.value = value;
+            }
+
+            @Override
+            public String getValue() {
+                return value;
+            }
+        }
+
+        /** Values the API accepts for {@code fanMode}. */
+        public enum FanMode implements com.microsoft.kiota.serialization.ValuedEnum {
+            AUTO("AUTO"),
+            ON("ON"),
+            CIRCULATE("CIRCULATE"),
+            DISABLED("DISABLED");
+
+            private final String value;
+
+            FanMode(String value) {
+                this.value = value;
+            }
+
+            @Override
+            public String getValue() {
+                return value;
+            }
+        }
+
+        /** Values the API accepts for {@code lorawanClass}. */
+        public enum LorawanClass implements com.microsoft.kiota.serialization.ValuedEnum {
+            A("A"),
+            B("B"),
+            C("C"),
+            C_TO_B("C_TO_B");
+
+            private final String value;
+
+            LorawanClass(String value) {
+                this.value = value;
+            }
+
+            @Override
+            public String getValue() {
+                return value;
+            }
+        }
+
+        /** Values the API accepts for {@code fanStatus}. */
+        public enum FanStatus implements com.microsoft.kiota.serialization.ValuedEnum {
+            STANDBY("STANDBY"),
+            HIGH_SPEED("HIGH_SPEED"),
+            LOW_SPEED("LOW_SPEED"),
+            ON("ON");
+
+            private final String value;
+
+            FanStatus(String value) {
+                this.value = value;
+            }
+
+            @Override
+            public String getValue() {
+                return value;
+            }
+        }
+
+        /** Values the API accepts for {@code planEvent}. */
+        public enum PlanEvent implements com.microsoft.kiota.serialization.ValuedEnum {
+            NOT_EXECUTED("NOT_EXECUTED"),
+            WAKE("WAKE"),
+            AWAY("AWAY"),
+            HOME("HOME"),
+            SLEEP("SLEEP");
+
+            private final String value;
+
+            PlanEvent(String value) {
+                this.value = value;
+            }
+
+            @Override
+            public String getValue() {
+                return value;
+            }
+        }
+
+        /** Values the API accepts for {@code temperatureAlarm}. */
+        public enum TemperatureAlarm implements com.microsoft.kiota.serialization.ValuedEnum {
+            EMERGENCY_HEATING_TIMEOUT("EMERGENCY_HEATING_TIMEOUT"),
+            AUXILIARY_HEATING_TIMEOUT("AUXILIARY_HEATING_TIMEOUT"),
+            PERSISTENT_LOW_TEMPERATURE("PERSISTENT_LOW_TEMPERATURE"),
+            PERSISTENT_HIGH_TEMPERATURE("PERSISTENT_HIGH_TEMPERATURE"),
+            FREEZE_PROTECTION("FREEZE_PROTECTION"),
+            THRESHOLD("THRESHOLD");
+
+            private final String value;
+
+            TemperatureAlarm(String value) {
+                this.value = value;
+            }
+
+            @Override
+            public String getValue() {
+                return value;
+            }
+        }
+
+        /** Values the API accepts for {@code temperatureSensorError}. */
+        public enum TemperatureSensorError implements com.microsoft.kiota.serialization.ValuedEnum {
+            READ_FAILED("READ_FAILED"),
+            OUT_OF_RANGE("OUT_OF_RANGE");
+
+            private final String value;
+
+            TemperatureSensorError(String value) {
+                this.value = value;
+            }
+
+            @Override
+            public String getValue() {
+                return value;
+            }
+        }
+
+        /** Values the API accepts for {@code humiditySensorError}. */
+        public enum HumiditySensorError implements com.microsoft.kiota.serialization.ValuedEnum {
+            READ_FAILED("READ_FAILED"),
+            OUT_OF_RANGE("OUT_OF_RANGE");
+
+            private final String value;
+
+            HumiditySensorError(String value) {
+                this.value = value;
+            }
+
+            @Override
+            public String getValue() {
+                return value;
+            }
+        }
+
+        @Override
+        public java.util.LinkedHashMap<String, Object> toQueryMap() {
+            java.util.LinkedHashMap<String, Object> query = new java.util.LinkedHashMap<>();
+            query.put("page", page);
+            query.put("limit", limit);
+            query.put("sortBy", sortBy);
+            query.put("sortDir", sortDir);
+            query.put("include", include);
+            query.put("terrainId", terrainId);
+            query.put("loraApplicationId", loraApplicationId);
+            query.put("mode", mode);
+            query.put("controlStatus", controlStatus);
+            query.put("fanMode", fanMode);
+            query.put("lorawanClass", lorawanClass);
+            query.put("fanStatus", fanStatus);
+            query.put("planEvent", planEvent);
+            query.put("temperatureAlarm", temperatureAlarm);
+            query.put("temperatureSensorError", temperatureSensorError);
+            query.put("humiditySensorError", humiditySensorError);
+            query.put("systemOn", systemOn);
+            query.put("temperature", temperature);
+            query.put("targetTemperature", targetTemperature);
+            query.put("humidity", humidity);
+            query.put("heardDownlinkFrame", heardDownlinkFrame);
+            query.put("rssi", rssi);
+            query.put("snr", snr);
+            query.put("sf", sf);
+            query.put("signalQuality", signalQuality);
+            query.put("lastSeenAt", lastSeenAt);
+            query.put("temperatureAlarmAt", temperatureAlarmAt);
+            query.put("lastDownlinkAt", lastDownlinkAt);
+            query.put("heardDownlinkFrameAt", heardDownlinkFrameAt);
+            query.put("downlinkSettledAt", downlinkSettledAt);
+            query.put("createdAt", createdAt);
+            query.put("updatedAt", updatedAt);
+            query.put("name", name);
+            query.put("devEui", devEui);
+            query.put("serialNumber", serialNumber);
+            query.put("hardwareVersion", hardwareVersion);
+            query.put("firmwareVersion", firmwareVersion);
+            query.put("relays", relays);
+            query.put("wiring", wiring);
+            query.put("supported", supported);
+            query.put("hasThermostatCommands", hasThermostatCommands);
+            query.put("hasNoThermostatCommands", hasNoThermostatCommands);
+            query.put("hasEventLogs", hasEventLogs);
+            query.put("hasNoEventLogs", hasNoEventLogs);
+            query.put("hasAuditLogs", hasAuditLogs);
+            query.put("hasNoAuditLogs", hasNoAuditLogs);
+            query.put("thermostatCommandId", thermostatCommandId);
+            query.put("eventLogId", eventLogId);
+            query.put("auditLogId", auditLogId);
+            query.put("hasTerrain", hasTerrain);
+            query.put("hasNoTerrain", hasNoTerrain);
+            query.put("search", search);
+            return query;
+        }
     }
 
     /**
@@ -28,7 +587,16 @@ public final class ThermostatsResource {
      *
      * Lists thermostats with their latest reported state and, in `pendingSettings`, the desired values the device has not confirmed yet.
      */
-    public eu.tillor.sdk.Page<eu.tillor.sdk.generated.models.ThermostatWithRelations> page(Consumer<eu.tillor.sdk.generated.orgs.item.thermostats.ThermostatsRequestBuilder.GetQueryParameters> options) {
+    public eu.tillor.sdk.Page<eu.tillor.sdk.generated.models.ThermostatWithRelations> page(Consumer<ListQuery> options, RequestOptions request) {
+        return ctx.page(Ops.O348, new String[] {}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.thermostats.ThermostatsRequestBuilder(p, a), (b, c) -> b.get(rc -> c.accept(rc)), r -> r.getItems(), r -> r.getMeta(), ClientContext.query(new ListQuery(), options), request);
+    }
+
+    /**
+     * List Thermostats
+     *
+     * Lists thermostats with their latest reported state and, in `pendingSettings`, the desired values the device has not confirmed yet.
+     */
+    public eu.tillor.sdk.Page<eu.tillor.sdk.generated.models.ThermostatWithRelations> page(Consumer<ListQuery> options) {
         return page(options, null);
     }
 
@@ -46,8 +614,8 @@ public final class ThermostatsResource {
      *
      * Lists thermostats with their latest reported state and, in `pendingSettings`, the desired values the device has not confirmed yet.
      */
-    public eu.tillor.sdk.PageIterable<eu.tillor.sdk.generated.models.ThermostatWithRelations> iterate(Consumer<eu.tillor.sdk.generated.orgs.item.thermostats.ThermostatsRequestBuilder.GetQueryParameters> options, RequestOptions request) {
-        return ctx.iterate(Ops.O348, new String[] {}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.thermostats.ThermostatsRequestBuilder(p, a), (b, c, page) -> b.get(rc -> { c.accept(rc); if (options != null) options.accept(rc.queryParameters); if (page != null) rc.queryParameters.page = page; }), r -> r.getItems(), r -> r.getMeta(), request);
+    public eu.tillor.sdk.PageIterable<eu.tillor.sdk.generated.models.ThermostatWithRelations> iterate(Consumer<ListQuery> options, RequestOptions request) {
+        return ctx.iterate(Ops.O348, new String[] {}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.thermostats.ThermostatsRequestBuilder(p, a), (b, c) -> b.get(rc -> c.accept(rc)), r -> r.getItems(), r -> r.getMeta(), ClientContext.query(new ListQuery(), options), request);
     }
 
     /**
@@ -55,7 +623,7 @@ public final class ThermostatsResource {
      *
      * Lists thermostats with their latest reported state and, in `pendingSettings`, the desired values the device has not confirmed yet.
      */
-    public eu.tillor.sdk.PageIterable<eu.tillor.sdk.generated.models.ThermostatWithRelations> iterate(Consumer<eu.tillor.sdk.generated.orgs.item.thermostats.ThermostatsRequestBuilder.GetQueryParameters> options) {
+    public eu.tillor.sdk.PageIterable<eu.tillor.sdk.generated.models.ThermostatWithRelations> iterate(Consumer<ListQuery> options) {
         return iterate(options, null);
     }
 
@@ -74,7 +642,7 @@ public final class ThermostatsResource {
      * Registers a LoRaWAN thermostat by its DevEUI.
      */
     public eu.tillor.sdk.generated.models.Thermostat create(eu.tillor.sdk.generated.orgs.item.thermostats.ThermostatsPostRequestBody body, RequestOptions request) {
-        return ctx.send(Ops.O349, new String[] {}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.thermostats.ThermostatsRequestBuilder(p, a), (b, c, page) -> b.post(body, rc -> c.accept(rc)), request);
+        return ctx.send(Ops.O349, new String[] {}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.thermostats.ThermostatsRequestBuilder(p, a), (b, c) -> b.post(body, rc -> c.accept(rc)), null, request);
     }
 
     /**
@@ -86,13 +654,39 @@ public final class ThermostatsResource {
         return create(body, null);
     }
 
-    /**
-     * Get Thermostat
-     *
-     * Retrieves a thermostat by its ID, with its latest reported state and the unconfirmed desired values in `pendingSettings`.
-     */
-    public eu.tillor.sdk.generated.models.ThermostatWithRelations get(String id, Consumer<eu.tillor.sdk.generated.orgs.item.thermostats.item.ThermostatsItemRequestBuilder.GetQueryParameters> options, RequestOptions request) {
-        return ctx.send(Ops.O350, new String[] {id}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.thermostats.item.ThermostatsItemRequestBuilder(p, a), (b, c, page) -> b.get(rc -> { c.accept(rc); if (options != null) options.accept(rc.queryParameters); }), request);
+    /** Query parameters of {@code thermostats.get}. Unset fields are not sent. */
+    public static final class GetQuery implements eu.tillor.sdk.internal.TillorQuery {
+        /**
+         * Accepts: ("terrain" | "thermostatCommands" | "eventLogs" | "auditLogs")[].
+         * The values are in {@link Include}.
+         */
+        public java.util.List<Include> include;
+
+        /** Values the API accepts for {@code include}. */
+        public enum Include implements com.microsoft.kiota.serialization.ValuedEnum {
+            Terrain("terrain"),
+            ThermostatCommands("thermostatCommands"),
+            EventLogs("eventLogs"),
+            AuditLogs("auditLogs");
+
+            private final String value;
+
+            Include(String value) {
+                this.value = value;
+            }
+
+            @Override
+            public String getValue() {
+                return value;
+            }
+        }
+
+        @Override
+        public java.util.LinkedHashMap<String, Object> toQueryMap() {
+            java.util.LinkedHashMap<String, Object> query = new java.util.LinkedHashMap<>();
+            query.put("include", include);
+            return query;
+        }
     }
 
     /**
@@ -100,7 +694,16 @@ public final class ThermostatsResource {
      *
      * Retrieves a thermostat by its ID, with its latest reported state and the unconfirmed desired values in `pendingSettings`.
      */
-    public eu.tillor.sdk.generated.models.ThermostatWithRelations get(String id, Consumer<eu.tillor.sdk.generated.orgs.item.thermostats.item.ThermostatsItemRequestBuilder.GetQueryParameters> options) {
+    public eu.tillor.sdk.generated.models.ThermostatWithRelations get(String id, Consumer<GetQuery> options, RequestOptions request) {
+        return ctx.send(Ops.O350, new String[] {id}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.thermostats.item.ThermostatsItemRequestBuilder(p, a), (b, c) -> b.get(rc -> c.accept(rc)), ClientContext.query(new GetQuery(), options), request);
+    }
+
+    /**
+     * Get Thermostat
+     *
+     * Retrieves a thermostat by its ID, with its latest reported state and the unconfirmed desired values in `pendingSettings`.
+     */
+    public eu.tillor.sdk.generated.models.ThermostatWithRelations get(String id, Consumer<GetQuery> options) {
         return get(id, options, null);
     }
 
@@ -119,7 +722,7 @@ public final class ThermostatsResource {
      * Deletes a thermostat. The device itself keeps its settings.
      */
     public eu.tillor.sdk.generated.models.Thermostat delete(String id, RequestOptions request) {
-        return ctx.send(Ops.O351, new String[] {id}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.thermostats.item.ThermostatsItemRequestBuilder(p, a), (b, c, page) -> b.delete(rc -> c.accept(rc)), request);
+        return ctx.send(Ops.O351, new String[] {id}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.thermostats.item.ThermostatsItemRequestBuilder(p, a), (b, c) -> b.delete(rc -> c.accept(rc)), null, request);
     }
 
     /**
@@ -137,7 +740,7 @@ public final class ThermostatsResource {
      * Renames a thermostat, or assigns it to a terrain or removes it from one.
      */
     public eu.tillor.sdk.generated.models.Thermostat update(String id, eu.tillor.sdk.generated.orgs.item.thermostats.item.ThermostatsPatchRequestBody body, RequestOptions request) {
-        return ctx.send(Ops.O352, new String[] {id}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.thermostats.item.ThermostatsItemRequestBuilder(p, a), (b, c, page) -> b.patch(body, rc -> c.accept(rc)), request);
+        return ctx.send(Ops.O352, new String[] {id}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.thermostats.item.ThermostatsItemRequestBuilder(p, a), (b, c) -> b.patch(body, rc -> c.accept(rc)), null, request);
     }
 
     /**

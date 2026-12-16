@@ -60,7 +60,7 @@ public class ProductsPostRequestBodyConfiguredActions implements AdditionalDataH
      */
     @jakarta.annotation.Nonnull
     public Map<String, Object> getAdditionalData() {
-        return this.additionalData;
+        return eu.tillor.sdk.internal.Json.nativeValues(this.additionalData);
     }
     /**
      * Gets the config property value. The config property
@@ -109,7 +109,7 @@ public class ProductsPostRequestBodyConfiguredActions implements AdditionalDataH
         writer.writeObjectValue("config", this.getConfig());
         writer.writeStringValue("id", this.getId());
         writer.writeIntegerValue("sortOrder", this.getSortOrder());
-        writer.writeAdditionalData(this.getAdditionalData());
+        writer.writeAdditionalData(eu.tillor.sdk.internal.Json.nodeValues(this.getAdditionalData()));
     }
     /**
      * Sets the actionType property value. The actionType property

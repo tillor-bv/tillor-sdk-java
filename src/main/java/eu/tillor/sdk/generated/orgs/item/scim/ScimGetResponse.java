@@ -52,7 +52,7 @@ public class ScimGetResponse implements AdditionalDataHolder, Parsable {
      */
     @jakarta.annotation.Nonnull
     public Map<String, Object> getAdditionalData() {
-        return this.additionalData;
+        return eu.tillor.sdk.internal.Json.nativeValues(this.additionalData);
     }
     /**
      * Gets the configured property value. The configured property
@@ -109,7 +109,7 @@ public class ScimGetResponse implements AdditionalDataHolder, Parsable {
         writer.writeCollectionOfObjectValues("groups", this.getGroups());
         writer.writeOffsetDateTimeValue("lastSyncAt", this.getLastSyncAt());
         writer.writeStringValue("tenantUrl", this.getTenantUrl());
-        writer.writeAdditionalData(this.getAdditionalData());
+        writer.writeAdditionalData(eu.tillor.sdk.internal.Json.nodeValues(this.getAdditionalData()));
     }
     /**
      * Sets the AdditionalData property value. Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.

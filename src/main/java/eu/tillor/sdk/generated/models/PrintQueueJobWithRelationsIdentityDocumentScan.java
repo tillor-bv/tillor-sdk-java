@@ -81,7 +81,7 @@ public class PrintQueueJobWithRelationsIdentityDocumentScan implements Additiona
     /**
      * The metadata property
      */
-    private UntypedNode metadata;
+    private Object metadata;
     /**
      * The mrzPersonalNumber property
      */
@@ -132,7 +132,7 @@ public class PrintQueueJobWithRelationsIdentityDocumentScan implements Additiona
      */
     @jakarta.annotation.Nonnull
     public Map<String, Object> getAdditionalData() {
-        return this.additionalData;
+        return eu.tillor.sdk.internal.Json.nativeValues(this.additionalData);
     }
     /**
      * Gets the backPageS3Key property value. The backPageS3Key property
@@ -228,7 +228,7 @@ public class PrintQueueJobWithRelationsIdentityDocumentScan implements Additiona
         deserializerMap.put("id", (n) -> { this.setId(n.getStringValue()); });
         deserializerMap.put("matchingByPersonalNumber", (n) -> { this.setMatchingByPersonalNumber(n.getBooleanValue()); });
         deserializerMap.put("matchingCustomerId", (n) -> { this.setMatchingCustomerId(n.getStringValue()); });
-        deserializerMap.put("metadata", (n) -> { this.setMetadata(n.getObjectValue(UntypedNode::createFromDiscriminatorValue)); });
+        deserializerMap.put("metadata", (n) -> { this.setMetadata(eu.tillor.sdk.internal.Json.toNative(n.getObjectValue(UntypedNode::createFromDiscriminatorValue))); });
         deserializerMap.put("mrzPersonalNumber", (n) -> { this.setMrzPersonalNumber(n.getStringValue()); });
         deserializerMap.put("nationality", (n) -> { this.setNationality(n.getStringValue()); });
         deserializerMap.put("provider", (n) -> { this.setProvider(n.getStringValue()); });
@@ -288,10 +288,10 @@ public class PrintQueueJobWithRelationsIdentityDocumentScan implements Additiona
     }
     /**
      * Gets the metadata property value. The metadata property
-     * @return a {@link UntypedNode}
+     * @return a {@link Object}: a Map, List, String, Number, Boolean or null
      */
     @jakarta.annotation.Nullable
-    public UntypedNode getMetadata() {
+    public Object getMetadata() {
         return this.metadata;
     }
     /**
@@ -371,7 +371,7 @@ public class PrintQueueJobWithRelationsIdentityDocumentScan implements Additiona
         writer.writeStringValue("id", this.getId());
         writer.writeBooleanValue("matchingByPersonalNumber", this.getMatchingByPersonalNumber());
         writer.writeStringValue("matchingCustomerId", this.getMatchingCustomerId());
-        writer.writeObjectValue("metadata", this.getMetadata());
+        writer.writeObjectValue("metadata", eu.tillor.sdk.internal.Json.toNode(this.getMetadata()));
         writer.writeStringValue("mrzPersonalNumber", this.getMrzPersonalNumber());
         writer.writeStringValue("nationality", this.getNationality());
         writer.writeStringValue("provider", this.getProvider());
@@ -379,7 +379,7 @@ public class PrintQueueJobWithRelationsIdentityDocumentScan implements Additiona
         writer.writeStringValue("sex", this.getSex());
         writer.writeStringValue("storageFolder", this.getStorageFolder());
         writer.writeStringValue("surname", this.getSurname());
-        writer.writeAdditionalData(this.getAdditionalData());
+        writer.writeAdditionalData(eu.tillor.sdk.internal.Json.nodeValues(this.getAdditionalData()));
     }
     /**
      * Sets the AdditionalData property value. Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.
@@ -497,7 +497,7 @@ public class PrintQueueJobWithRelationsIdentityDocumentScan implements Additiona
      * Sets the metadata property value. The metadata property
      * @param value Value to set for the metadata property.
      */
-    public void setMetadata(@jakarta.annotation.Nullable final UntypedNode value) {
+    public void setMetadata(@jakarta.annotation.Nullable final Object value) {
         this.metadata = value;
     }
     /**

@@ -20,7 +20,7 @@ public final class OrganizationSettingsResource {
      * Returns organization settings for the current organization. Requires organization:settings:read or organization:settings:write.
      */
     public eu.tillor.sdk.generated.models.GetOrganizationSettings get(RequestOptions request) {
-        return ctx.send(Ops.O638, new String[] {}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.organizationsettings.OrganizationSettingsRequestBuilder(p, a), (b, c, page) -> b.get(rc -> c.accept(rc)), request);
+        return ctx.send(Ops.O638, new String[] {}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.organizationsettings.OrganizationSettingsRequestBuilder(p, a), (b, c) -> b.get(rc -> c.accept(rc)), null, request);
     }
 
     /**
@@ -38,7 +38,7 @@ public final class OrganizationSettingsResource {
      * Partially updates organization settings. Requires organization:settings:write; `terrainTariffFormula` also requires terrain-tariff:write.
      */
     public eu.tillor.sdk.generated.models.GetOrganizationSettings update(eu.tillor.sdk.generated.orgs.item.organizationsettings.OrganizationSettingsPatchRequestBody body, RequestOptions request) {
-        return ctx.send(Ops.O639, new String[] {}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.organizationsettings.OrganizationSettingsRequestBuilder(p, a), (b, c, page) -> b.patch(body, rc -> c.accept(rc)), request);
+        return ctx.send(Ops.O639, new String[] {}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.organizationsettings.OrganizationSettingsRequestBuilder(p, a), (b, c) -> b.patch(body, rc -> c.accept(rc)), null, request);
     }
 
     /**
@@ -56,7 +56,7 @@ public final class OrganizationSettingsResource {
      * Returns the feature flags enabled for the current organization. Available to every organization member; flags are managed by Tillor super-admins.
      */
     public eu.tillor.sdk.generated.orgs.item.organizationsettings.featureflags.FeatureFlagsGetResponse getOrganizationFeatureFlags(RequestOptions request) {
-        return ctx.send(Ops.O640, new String[] {}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.organizationsettings.featureflags.FeatureFlagsRequestBuilder(p, a), (b, c, page) -> b.get(rc -> c.accept(rc)), request);
+        return ctx.send(Ops.O640, new String[] {}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.organizationsettings.featureflags.FeatureFlagsRequestBuilder(p, a), (b, c) -> b.get(rc -> c.accept(rc)), null, request);
     }
 
     /**
@@ -74,7 +74,7 @@ public final class OrganizationSettingsResource {
      * Returns the VAT percentages products and invoice lines of the current organization may use. Available to every organization member, since product forms need them; they are edited through PATCH /organization-settings.
      */
     public java.util.List<Double> getValidTaxPercentages(RequestOptions request) {
-        return ctx.send(Ops.O641, new String[] {}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.organizationsettings.taxpercentages.TaxPercentagesRequestBuilder(p, a), (b, c, page) -> b.get(rc -> c.accept(rc)), request);
+        return ctx.send(Ops.O641, new String[] {}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.organizationsettings.taxpercentages.TaxPercentagesRequestBuilder(p, a), (b, c) -> b.get(rc -> c.accept(rc)), null, request);
     }
 
     /**
@@ -92,7 +92,7 @@ public final class OrganizationSettingsResource {
      * Returns the TypeScript formula that calculates a terrain's annual tariff. Available to every organization member, since occupation prices derive from it; it is edited through PATCH /organization-settings.
      */
     public eu.tillor.sdk.generated.orgs.item.organizationsettings.terraintariffformula.TerrainTariffFormulaGetResponse getTerrainTariffFormula(RequestOptions request) {
-        return ctx.send(Ops.O642, new String[] {}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.organizationsettings.terraintariffformula.TerrainTariffFormulaRequestBuilder(p, a), (b, c, page) -> b.get(rc -> c.accept(rc)), request);
+        return ctx.send(Ops.O642, new String[] {}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.organizationsettings.terraintariffformula.TerrainTariffFormulaRequestBuilder(p, a), (b, c) -> b.get(rc -> c.accept(rc)), null, request);
     }
 
     /**
@@ -104,13 +104,34 @@ public final class OrganizationSettingsResource {
         return getTerrainTariffFormula(null);
     }
 
-    /**
-     * List opening hours for a date or range
-     *
-     * Resolves published opening hours for one civil date (`date`) or an inclusive range (`from` and `to`, max 366 days). Omit the dates to use today in the organization timezone. Exceptions override seasonal periods, which override the regular weekly hours. Public holidays overlapping the range are included (`holidays` and `items[].holiday`). Optional `languageIsoCode` localizes holiday names. Requires organization:settings:read or organization:settings:write.
-     */
-    public eu.tillor.sdk.generated.orgs.item.organizationsettings.openinghours.OpeningHoursGetResponse listOpeningHours(Consumer<eu.tillor.sdk.generated.orgs.item.organizationsettings.openinghours.OpeningHoursRequestBuilder.GetQueryParameters> options, RequestOptions request) {
-        return ctx.send(Ops.O643, new String[] {}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.organizationsettings.openinghours.OpeningHoursRequestBuilder(p, a), (b, c, page) -> b.get(rc -> { c.accept(rc); if (options != null) options.accept(rc.queryParameters); }), request);
+    /** Query parameters of {@code organizationSettings.listOpeningHours}. Unset fields are not sent. */
+    public static final class ListOpeningHoursQuery implements eu.tillor.sdk.internal.TillorQuery {
+        /**
+         * Accepts: string.
+         */
+        public String date;
+        /**
+         * Accepts: string.
+         */
+        public String from;
+        /**
+         * Accepts: string.
+         */
+        public String to;
+        /**
+         * Accepts: string.
+         */
+        public String languageIsoCode;
+
+        @Override
+        public java.util.LinkedHashMap<String, Object> toQueryMap() {
+            java.util.LinkedHashMap<String, Object> query = new java.util.LinkedHashMap<>();
+            query.put("date", date);
+            query.put("from", from);
+            query.put("to", to);
+            query.put("languageIsoCode", languageIsoCode);
+            return query;
+        }
     }
 
     /**
@@ -118,7 +139,16 @@ public final class OrganizationSettingsResource {
      *
      * Resolves published opening hours for one civil date (`date`) or an inclusive range (`from` and `to`, max 366 days). Omit the dates to use today in the organization timezone. Exceptions override seasonal periods, which override the regular weekly hours. Public holidays overlapping the range are included (`holidays` and `items[].holiday`). Optional `languageIsoCode` localizes holiday names. Requires organization:settings:read or organization:settings:write.
      */
-    public eu.tillor.sdk.generated.orgs.item.organizationsettings.openinghours.OpeningHoursGetResponse listOpeningHours(Consumer<eu.tillor.sdk.generated.orgs.item.organizationsettings.openinghours.OpeningHoursRequestBuilder.GetQueryParameters> options) {
+    public eu.tillor.sdk.generated.orgs.item.organizationsettings.openinghours.OpeningHoursGetResponse listOpeningHours(Consumer<ListOpeningHoursQuery> options, RequestOptions request) {
+        return ctx.send(Ops.O643, new String[] {}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.organizationsettings.openinghours.OpeningHoursRequestBuilder(p, a), (b, c) -> b.get(rc -> c.accept(rc)), ClientContext.query(new ListOpeningHoursQuery(), options), request);
+    }
+
+    /**
+     * List opening hours for a date or range
+     *
+     * Resolves published opening hours for one civil date (`date`) or an inclusive range (`from` and `to`, max 366 days). Omit the dates to use today in the organization timezone. Exceptions override seasonal periods, which override the regular weekly hours. Public holidays overlapping the range are included (`holidays` and `items[].holiday`). Optional `languageIsoCode` localizes holiday names. Requires organization:settings:read or organization:settings:write.
+     */
+    public eu.tillor.sdk.generated.orgs.item.organizationsettings.openinghours.OpeningHoursGetResponse listOpeningHours(Consumer<ListOpeningHoursQuery> options) {
         return listOpeningHours(options, null);
     }
 
@@ -131,13 +161,19 @@ public final class OrganizationSettingsResource {
         return listOpeningHours(null, null);
     }
 
-    /**
-     * Get the opening hours overview
-     *
-     * Everything a website needs to show opening hours: the regular week and every seasonal period as weekly schedules (`schedules`, the one that applies today marked `current`), and the dates from today through the next six days that deviate from their weekly schedule (`upcoming`): an exception that changes the hours, or a public holiday the park is open on. An exception that matches the normal hours, such as closed on an already closed Sunday, is not listed. Optional `languageIsoCode` localizes holiday names. Requires organization:settings:read or organization:settings:write.
-     */
-    public eu.tillor.sdk.generated.orgs.item.organizationsettings.openinghours.overview.OverviewGetResponse getOpeningHoursOverview(Consumer<eu.tillor.sdk.generated.orgs.item.organizationsettings.openinghours.overview.OverviewRequestBuilder.GetQueryParameters> options, RequestOptions request) {
-        return ctx.send(Ops.O644, new String[] {}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.organizationsettings.openinghours.overview.OverviewRequestBuilder(p, a), (b, c, page) -> b.get(rc -> { c.accept(rc); if (options != null) options.accept(rc.queryParameters); }), request);
+    /** Query parameters of {@code organizationSettings.getOpeningHoursOverview}. Unset fields are not sent. */
+    public static final class GetOpeningHoursOverviewQuery implements eu.tillor.sdk.internal.TillorQuery {
+        /**
+         * Accepts: string.
+         */
+        public String languageIsoCode;
+
+        @Override
+        public java.util.LinkedHashMap<String, Object> toQueryMap() {
+            java.util.LinkedHashMap<String, Object> query = new java.util.LinkedHashMap<>();
+            query.put("languageIsoCode", languageIsoCode);
+            return query;
+        }
     }
 
     /**
@@ -145,7 +181,16 @@ public final class OrganizationSettingsResource {
      *
      * Everything a website needs to show opening hours: the regular week and every seasonal period as weekly schedules (`schedules`, the one that applies today marked `current`), and the dates from today through the next six days that deviate from their weekly schedule (`upcoming`): an exception that changes the hours, or a public holiday the park is open on. An exception that matches the normal hours, such as closed on an already closed Sunday, is not listed. Optional `languageIsoCode` localizes holiday names. Requires organization:settings:read or organization:settings:write.
      */
-    public eu.tillor.sdk.generated.orgs.item.organizationsettings.openinghours.overview.OverviewGetResponse getOpeningHoursOverview(Consumer<eu.tillor.sdk.generated.orgs.item.organizationsettings.openinghours.overview.OverviewRequestBuilder.GetQueryParameters> options) {
+    public eu.tillor.sdk.generated.orgs.item.organizationsettings.openinghours.overview.OverviewGetResponse getOpeningHoursOverview(Consumer<GetOpeningHoursOverviewQuery> options, RequestOptions request) {
+        return ctx.send(Ops.O644, new String[] {}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.organizationsettings.openinghours.overview.OverviewRequestBuilder(p, a), (b, c) -> b.get(rc -> c.accept(rc)), ClientContext.query(new GetOpeningHoursOverviewQuery(), options), request);
+    }
+
+    /**
+     * Get the opening hours overview
+     *
+     * Everything a website needs to show opening hours: the regular week and every seasonal period as weekly schedules (`schedules`, the one that applies today marked `current`), and the dates from today through the next six days that deviate from their weekly schedule (`upcoming`): an exception that changes the hours, or a public holiday the park is open on. An exception that matches the normal hours, such as closed on an already closed Sunday, is not listed. Optional `languageIsoCode` localizes holiday names. Requires organization:settings:read or organization:settings:write.
+     */
+    public eu.tillor.sdk.generated.orgs.item.organizationsettings.openinghours.overview.OverviewGetResponse getOpeningHoursOverview(Consumer<GetOpeningHoursOverviewQuery> options) {
         return getOpeningHoursOverview(options, null);
     }
 
@@ -164,7 +209,7 @@ public final class OrganizationSettingsResource {
      * Returns whether a custom Apple Wallet Poster Generic background is configured.
      */
     public eu.tillor.sdk.generated.orgs.item.organizationsettings.walletpassbackground.WalletPassBackgroundGetResponse getWalletPassBackgroundStatus(RequestOptions request) {
-        return ctx.send(Ops.O645, new String[] {}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.organizationsettings.walletpassbackground.WalletPassBackgroundRequestBuilder(p, a), (b, c, page) -> b.get(rc -> c.accept(rc)), request);
+        return ctx.send(Ops.O645, new String[] {}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.organizationsettings.walletpassbackground.WalletPassBackgroundRequestBuilder(p, a), (b, c) -> b.get(rc -> c.accept(rc)), null, request);
     }
 
     /**
@@ -182,7 +227,7 @@ public final class OrganizationSettingsResource {
      * Uploads a custom background image for Apple Wallet Poster Generic passes (JPEG, PNG, or WebP). Large images are downscaled server-side to a 4× &#64;3x master before storage.
      */
     public eu.tillor.sdk.generated.models.GetOrganizationSettings uploadWalletPassBackground(java.util.Map<String, ?> body, RequestOptions request) {
-        return ctx.send(Ops.O646, new String[] {}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.organizationsettings.walletpassbackground.WalletPassBackgroundRequestBuilder(p, a), (b, c, page) -> b.post(ClientContext.multipart(body), rc -> c.accept(rc)), request);
+        return ctx.send(Ops.O646, new String[] {}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.organizationsettings.walletpassbackground.WalletPassBackgroundRequestBuilder(p, a), (b, c) -> b.post(ClientContext.multipart(body), rc -> c.accept(rc)), null, request);
     }
 
     /**
@@ -200,7 +245,7 @@ public final class OrganizationSettingsResource {
      * Removes the custom Apple Wallet background and restores the default gradient.
      */
     public eu.tillor.sdk.generated.models.GetOrganizationSettings removeWalletPassBackground(eu.tillor.sdk.generated.orgs.item.organizationsettings.walletpassbackground.WalletPassBackgroundDeleteRequestBody body, RequestOptions request) {
-        return ctx.send(Ops.O647, new String[] {}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.organizationsettings.walletpassbackground.WalletPassBackgroundRequestBuilder(p, a), (b, c, page) -> b.delete(body, rc -> c.accept(rc)), request);
+        return ctx.send(Ops.O647, new String[] {}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.organizationsettings.walletpassbackground.WalletPassBackgroundRequestBuilder(p, a), (b, c) -> b.delete(body, rc -> c.accept(rc)), null, request);
     }
 
     /**
@@ -218,7 +263,7 @@ public final class OrganizationSettingsResource {
      * Returns the uploaded Apple Wallet background image for settings preview.
      */
     public java.io.InputStream getWalletPassBackgroundPreview(RequestOptions request) {
-        return ctx.send(Ops.O648, new String[] {}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.organizationsettings.walletpassbackground.preview.PreviewRequestBuilder(p, a), (b, c, page) -> b.get(rc -> c.accept(rc)), request);
+        return ctx.send(Ops.O648, new String[] {}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.organizationsettings.walletpassbackground.preview.PreviewRequestBuilder(p, a), (b, c) -> b.get(rc -> c.accept(rc)), null, request);
     }
 
     /**

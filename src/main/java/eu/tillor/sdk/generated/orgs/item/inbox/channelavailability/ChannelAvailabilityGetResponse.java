@@ -51,7 +51,7 @@ public class ChannelAvailabilityGetResponse implements AdditionalDataHolder, Par
      */
     @jakarta.annotation.Nonnull
     public Map<String, Object> getAdditionalData() {
-        return this.additionalData;
+        return eu.tillor.sdk.internal.Json.nativeValues(this.additionalData);
     }
     /**
      * The deserialization information for the current model
@@ -108,7 +108,7 @@ public class ChannelAvailabilityGetResponse implements AdditionalDataHolder, Par
         writer.writeBooleanValue("MESSENGER", this.getMESSENGER());
         writer.writeBooleanValue("WEBSITE", this.getWEBSITE());
         writer.writeBooleanValue("WHATSAPP", this.getWHATSAPP());
-        writer.writeAdditionalData(this.getAdditionalData());
+        writer.writeAdditionalData(eu.tillor.sdk.internal.Json.nodeValues(this.getAdditionalData()));
     }
     /**
      * Sets the AdditionalData property value. Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.

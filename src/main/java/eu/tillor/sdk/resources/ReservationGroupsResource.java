@@ -20,7 +20,7 @@ public final class ReservationGroupsResource {
      * The lead customer, the invoice and every stay in the group with its guests and extras.
      */
     public eu.tillor.sdk.generated.models.ReservationGroupWithInvoiceAndLeadCustomerAndReservations get(String reservationGroupId, RequestOptions request) {
-        return ctx.send(Ops.O379, new String[] {reservationGroupId}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.reservationgroups.item.WithReservationGroupItemRequestBuilder(p, a), (b, c, page) -> b.get(rc -> c.accept(rc)), request);
+        return ctx.send(Ops.O379, new String[] {reservationGroupId}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.reservationgroups.item.WithReservationGroupItemRequestBuilder(p, a), (b, c) -> b.get(rc -> c.accept(rc)), null, request);
     }
 
     /**
@@ -38,7 +38,7 @@ public final class ReservationGroupsResource {
      * Name and note of the group.
      */
     public eu.tillor.sdk.generated.models.ReservationGroupWithInvoiceAndLeadCustomerAndReservations update(String reservationGroupId, eu.tillor.sdk.generated.orgs.item.reservationgroups.item.WithReservationGroupPatchRequestBody body, RequestOptions request) {
-        return ctx.send(Ops.O380, new String[] {reservationGroupId}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.reservationgroups.item.WithReservationGroupItemRequestBuilder(p, a), (b, c, page) -> b.patch(body, rc -> c.accept(rc)), request);
+        return ctx.send(Ops.O380, new String[] {reservationGroupId}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.reservationgroups.item.WithReservationGroupItemRequestBuilder(p, a), (b, c) -> b.patch(body, rc -> c.accept(rc)), null, request);
     }
 
     /**
@@ -56,7 +56,7 @@ public final class ReservationGroupsResource {
      * The reservation becomes the group's first stay and its customer the lead.
      */
     public eu.tillor.sdk.generated.models.ReservationGroupWithInvoiceAndLeadCustomerAndReservations create(eu.tillor.sdk.generated.orgs.item.reservationgroups.ReservationGroupsPostRequestBody body, RequestOptions request) {
-        return ctx.send(Ops.O381, new String[] {}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.reservationgroups.ReservationGroupsRequestBuilder(p, a), (b, c, page) -> b.post(body, rc -> c.accept(rc)), request);
+        return ctx.send(Ops.O381, new String[] {}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.reservationgroups.ReservationGroupsRequestBuilder(p, a), (b, c) -> b.post(body, rc -> c.accept(rc)), null, request);
     }
 
     /**
@@ -68,13 +68,19 @@ public final class ReservationGroupsResource {
         return create(body, null);
     }
 
-    /**
-     * Reservations that can join a group booking
-     *
-     * Ungrouped, live reservations around the group's dates; `search` matches number, reference or guest.
-     */
-    public java.util.List<eu.tillor.sdk.generated.orgs.item.reservationgroups.item.candidates.Candidates> listCandidates(String reservationGroupId, Consumer<eu.tillor.sdk.generated.orgs.item.reservationgroups.item.candidates.CandidatesRequestBuilder.GetQueryParameters> options, RequestOptions request) {
-        return ctx.send(Ops.O382, new String[] {reservationGroupId}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.reservationgroups.item.candidates.CandidatesRequestBuilder(p, a), (b, c, page) -> b.get(rc -> { c.accept(rc); if (options != null) options.accept(rc.queryParameters); }), request);
+    /** Query parameters of {@code reservationGroups.listCandidates}. Unset fields are not sent. */
+    public static final class ListCandidatesQuery implements eu.tillor.sdk.internal.TillorQuery {
+        /**
+         * Accepts: string.
+         */
+        public String search;
+
+        @Override
+        public java.util.LinkedHashMap<String, Object> toQueryMap() {
+            java.util.LinkedHashMap<String, Object> query = new java.util.LinkedHashMap<>();
+            query.put("search", search);
+            return query;
+        }
     }
 
     /**
@@ -82,7 +88,16 @@ public final class ReservationGroupsResource {
      *
      * Ungrouped, live reservations around the group's dates; `search` matches number, reference or guest.
      */
-    public java.util.List<eu.tillor.sdk.generated.orgs.item.reservationgroups.item.candidates.Candidates> listCandidates(String reservationGroupId, Consumer<eu.tillor.sdk.generated.orgs.item.reservationgroups.item.candidates.CandidatesRequestBuilder.GetQueryParameters> options) {
+    public java.util.List<eu.tillor.sdk.generated.orgs.item.reservationgroups.item.candidates.Candidates> listCandidates(String reservationGroupId, Consumer<ListCandidatesQuery> options, RequestOptions request) {
+        return ctx.send(Ops.O382, new String[] {reservationGroupId}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.reservationgroups.item.candidates.CandidatesRequestBuilder(p, a), (b, c) -> b.get(rc -> c.accept(rc)), ClientContext.query(new ListCandidatesQuery(), options), request);
+    }
+
+    /**
+     * Reservations that can join a group booking
+     *
+     * Ungrouped, live reservations around the group's dates; `search` matches number, reference or guest.
+     */
+    public java.util.List<eu.tillor.sdk.generated.orgs.item.reservationgroups.item.candidates.Candidates> listCandidates(String reservationGroupId, Consumer<ListCandidatesQuery> options) {
         return listCandidates(reservationGroupId, options, null);
     }
 

@@ -20,7 +20,7 @@ public final class MembersResource {
      * Returns the effective permission ids for the current user in the current organization.
      */
     public eu.tillor.sdk.generated.orgs.item.organization.permissions.PermissionsGetResponse getMyPermissions(RequestOptions request) {
-        return ctx.send(Ops.O32, new String[] {}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.organization.permissions.PermissionsRequestBuilder(p, a), (b, c, page) -> b.get(rc -> c.accept(rc)), request);
+        return ctx.send(Ops.O32, new String[] {}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.organization.permissions.PermissionsRequestBuilder(p, a), (b, c) -> b.get(rc -> c.accept(rc)), null, request);
     }
 
     /**
@@ -32,13 +32,119 @@ public final class MembersResource {
         return getMyPermissions(null);
     }
 
-    /**
-     * List Organization Memberships
-     *
-     * Returns paginated organization memberships for the current organization. Supports filters, sorting, and optional includes (organization, user).
-     */
-    public eu.tillor.sdk.Page<eu.tillor.sdk.generated.orgs.item.organization.memberships.MembershipsGetResponseItems> listMemberships(Consumer<eu.tillor.sdk.generated.orgs.item.organization.memberships.MembershipsRequestBuilder.GetQueryParameters> options, RequestOptions request) {
-        return ctx.page(Ops.O33, new String[] {}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.organization.memberships.MembershipsRequestBuilder(p, a), (b, c, page) -> b.get(rc -> { c.accept(rc); if (options != null) options.accept(rc.queryParameters); if (page != null) rc.queryParameters.page = page; }), r -> r.getItems(), r -> r.getMeta(), request);
+    /** Query parameters of {@code members.listMemberships}. Unset fields are not sent. */
+    public static final class ListMembershipsQuery implements eu.tillor.sdk.internal.TillorQuery {
+        /**
+         * Accepts: integer.
+         */
+        public Integer page;
+        /**
+         * Accepts: integer.
+         */
+        public Integer limit;
+        /**
+         * Accepts: "id" | "userId" | "organizationId" | "permissions" | "notificationPreferences".
+         * The values are in {@link SortBy}.
+         */
+        public SortBy sortBy;
+        /**
+         * Accepts: "asc" | "desc".
+         * The values are in {@link SortDir}.
+         */
+        public SortDir sortDir;
+        /**
+         * Accepts: ("organization" | "user")[].
+         * The values are in {@link Include}.
+         */
+        public java.util.List<Include> include;
+        /**
+         * Accepts: string | string[] | {in, contains, startsWith, endsWith, mode}.
+         * Build it with {@link eu.tillor.sdk.Filter}.
+         */
+        public eu.tillor.sdk.Filter userId;
+        /**
+         * Accepts: string | string[] | {in, contains, startsWith, endsWith, mode}.
+         * Build it with {@link eu.tillor.sdk.Filter}.
+         */
+        public eu.tillor.sdk.Filter organizationId;
+        /**
+         * Accepts: string | string[] | {in, contains, startsWith, endsWith, mode}.
+         * Build it with {@link eu.tillor.sdk.Filter}.
+         */
+        public eu.tillor.sdk.Filter permissions;
+        /**
+         * Accepts: {key: value}.
+         */
+        public java.util.Map<String, Object> notificationPreferences;
+
+        /** Values the API accepts for {@code sortBy}. */
+        public enum SortBy implements com.microsoft.kiota.serialization.ValuedEnum {
+            Id("id"),
+            UserId("userId"),
+            OrganizationId("organizationId"),
+            Permissions("permissions"),
+            NotificationPreferences("notificationPreferences");
+
+            private final String value;
+
+            SortBy(String value) {
+                this.value = value;
+            }
+
+            @Override
+            public String getValue() {
+                return value;
+            }
+        }
+
+        /** Values the API accepts for {@code sortDir}. */
+        public enum SortDir implements com.microsoft.kiota.serialization.ValuedEnum {
+            Asc("asc"),
+            Desc("desc");
+
+            private final String value;
+
+            SortDir(String value) {
+                this.value = value;
+            }
+
+            @Override
+            public String getValue() {
+                return value;
+            }
+        }
+
+        /** Values the API accepts for {@code include}. */
+        public enum Include implements com.microsoft.kiota.serialization.ValuedEnum {
+            Organization("organization"),
+            User("user");
+
+            private final String value;
+
+            Include(String value) {
+                this.value = value;
+            }
+
+            @Override
+            public String getValue() {
+                return value;
+            }
+        }
+
+        @Override
+        public java.util.LinkedHashMap<String, Object> toQueryMap() {
+            java.util.LinkedHashMap<String, Object> query = new java.util.LinkedHashMap<>();
+            query.put("page", page);
+            query.put("limit", limit);
+            query.put("sortBy", sortBy);
+            query.put("sortDir", sortDir);
+            query.put("include", include);
+            query.put("userId", userId);
+            query.put("organizationId", organizationId);
+            query.put("permissions", permissions);
+            query.put("notificationPreferences", notificationPreferences);
+            return query;
+        }
     }
 
     /**
@@ -46,7 +152,16 @@ public final class MembersResource {
      *
      * Returns paginated organization memberships for the current organization. Supports filters, sorting, and optional includes (organization, user).
      */
-    public eu.tillor.sdk.Page<eu.tillor.sdk.generated.orgs.item.organization.memberships.MembershipsGetResponseItems> listMemberships(Consumer<eu.tillor.sdk.generated.orgs.item.organization.memberships.MembershipsRequestBuilder.GetQueryParameters> options) {
+    public eu.tillor.sdk.Page<eu.tillor.sdk.generated.orgs.item.organization.memberships.MembershipsGetResponseItems> listMemberships(Consumer<ListMembershipsQuery> options, RequestOptions request) {
+        return ctx.page(Ops.O33, new String[] {}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.organization.memberships.MembershipsRequestBuilder(p, a), (b, c) -> b.get(rc -> c.accept(rc)), r -> r.getItems(), r -> r.getMeta(), ClientContext.query(new ListMembershipsQuery(), options), request);
+    }
+
+    /**
+     * List Organization Memberships
+     *
+     * Returns paginated organization memberships for the current organization. Supports filters, sorting, and optional includes (organization, user).
+     */
+    public eu.tillor.sdk.Page<eu.tillor.sdk.generated.orgs.item.organization.memberships.MembershipsGetResponseItems> listMemberships(Consumer<ListMembershipsQuery> options) {
         return listMemberships(options, null);
     }
 
@@ -64,8 +179,8 @@ public final class MembersResource {
      *
      * Returns paginated organization memberships for the current organization. Supports filters, sorting, and optional includes (organization, user).
      */
-    public eu.tillor.sdk.PageIterable<eu.tillor.sdk.generated.orgs.item.organization.memberships.MembershipsGetResponseItems> iterateMemberships(Consumer<eu.tillor.sdk.generated.orgs.item.organization.memberships.MembershipsRequestBuilder.GetQueryParameters> options, RequestOptions request) {
-        return ctx.iterate(Ops.O33, new String[] {}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.organization.memberships.MembershipsRequestBuilder(p, a), (b, c, page) -> b.get(rc -> { c.accept(rc); if (options != null) options.accept(rc.queryParameters); if (page != null) rc.queryParameters.page = page; }), r -> r.getItems(), r -> r.getMeta(), request);
+    public eu.tillor.sdk.PageIterable<eu.tillor.sdk.generated.orgs.item.organization.memberships.MembershipsGetResponseItems> iterateMemberships(Consumer<ListMembershipsQuery> options, RequestOptions request) {
+        return ctx.iterate(Ops.O33, new String[] {}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.organization.memberships.MembershipsRequestBuilder(p, a), (b, c) -> b.get(rc -> c.accept(rc)), r -> r.getItems(), r -> r.getMeta(), ClientContext.query(new ListMembershipsQuery(), options), request);
     }
 
     /**
@@ -73,7 +188,7 @@ public final class MembersResource {
      *
      * Returns paginated organization memberships for the current organization. Supports filters, sorting, and optional includes (organization, user).
      */
-    public eu.tillor.sdk.PageIterable<eu.tillor.sdk.generated.orgs.item.organization.memberships.MembershipsGetResponseItems> iterateMemberships(Consumer<eu.tillor.sdk.generated.orgs.item.organization.memberships.MembershipsRequestBuilder.GetQueryParameters> options) {
+    public eu.tillor.sdk.PageIterable<eu.tillor.sdk.generated.orgs.item.organization.memberships.MembershipsGetResponseItems> iterateMemberships(Consumer<ListMembershipsQuery> options) {
         return iterateMemberships(options, null);
     }
 
@@ -92,7 +207,7 @@ public final class MembersResource {
      * Returns a list of users in the current organization.
      */
     public java.util.List<eu.tillor.sdk.generated.orgs.item.organization.users.Users> getUsers(RequestOptions request) {
-        return ctx.send(Ops.O34, new String[] {}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.organization.users.UsersRequestBuilder(p, a), (b, c, page) -> b.get(rc -> c.accept(rc)), request);
+        return ctx.send(Ops.O34, new String[] {}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.organization.users.UsersRequestBuilder(p, a), (b, c) -> b.get(rc -> c.accept(rc)), null, request);
     }
 
     /**
@@ -110,7 +225,7 @@ public final class MembersResource {
      * Returns pending invitations for the current organization. Requires organization:memberships:write.
      */
     public java.util.List<eu.tillor.sdk.generated.orgs.item.organization.invitations.Invitations> listInvitations(RequestOptions request) {
-        return ctx.send(Ops.O35, new String[] {}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.organization.invitations.InvitationsRequestBuilder(p, a), (b, c, page) -> b.get(rc -> c.accept(rc)), request);
+        return ctx.send(Ops.O35, new String[] {}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.organization.invitations.InvitationsRequestBuilder(p, a), (b, c) -> b.get(rc -> c.accept(rc)), null, request);
     }
 
     /**
@@ -128,7 +243,7 @@ public final class MembersResource {
      * Invites a user by email. Existing accounts are added as members immediately; unknown emails get a pending invitation that is redeemed when they first sign in. Requires organization:memberships:write.
      */
     public eu.tillor.sdk.generated.orgs.item.organization.invitations.InvitationsPostResponse invite(eu.tillor.sdk.generated.orgs.item.organization.invitations.InvitationsPostRequestBody body, RequestOptions request) {
-        return ctx.send(Ops.O36, new String[] {}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.organization.invitations.InvitationsRequestBuilder(p, a), (b, c, page) -> b.post(body, rc -> c.accept(rc)), request);
+        return ctx.send(Ops.O36, new String[] {}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.organization.invitations.InvitationsRequestBuilder(p, a), (b, c) -> b.post(body, rc -> c.accept(rc)), null, request);
     }
 
     /**
@@ -146,7 +261,7 @@ public final class MembersResource {
      * Deletes a pending invitation from the current organization. Requires organization:memberships:write.
      */
     public eu.tillor.sdk.generated.orgs.item.organization.invitations.item.WithInvitationDeleteResponse deleteInvitation(String invitationId, RequestOptions request) {
-        return ctx.send(Ops.O37, new String[] {invitationId}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.organization.invitations.item.WithInvitationItemRequestBuilder(p, a), (b, c, page) -> b.delete(rc -> c.accept(rc)), request);
+        return ctx.send(Ops.O37, new String[] {invitationId}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.organization.invitations.item.WithInvitationItemRequestBuilder(p, a), (b, c) -> b.delete(rc -> c.accept(rc)), null, request);
     }
 
     /**
@@ -164,7 +279,7 @@ public final class MembersResource {
      * Removes a membership from the current organization. Requires organization:memberships:write.
      */
     public eu.tillor.sdk.generated.orgs.item.organization.memberships.item.WithMembershipDeleteResponse deleteMembership(String membershipId, RequestOptions request) {
-        return ctx.send(Ops.O38, new String[] {membershipId}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.organization.memberships.item.WithMembershipItemRequestBuilder(p, a), (b, c, page) -> b.delete(rc -> c.accept(rc)), request);
+        return ctx.send(Ops.O38, new String[] {membershipId}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.organization.memberships.item.WithMembershipItemRequestBuilder(p, a), (b, c) -> b.delete(rc -> c.accept(rc)), null, request);
     }
 
     /**
@@ -182,7 +297,7 @@ public final class MembersResource {
      * Updates membership permissions for a user in the current organization. Requires organization:memberships:write.
      */
     public eu.tillor.sdk.generated.orgs.item.organization.memberships.item.permissions.PermissionsPatchResponse updateMembershipPermissions(String membershipId, eu.tillor.sdk.generated.orgs.item.organization.memberships.item.permissions.PermissionsPatchRequestBody body, RequestOptions request) {
-        return ctx.send(Ops.O39, new String[] {membershipId}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.organization.memberships.item.permissions.PermissionsRequestBuilder(p, a), (b, c, page) -> b.patch(body, rc -> c.accept(rc)), request);
+        return ctx.send(Ops.O39, new String[] {membershipId}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.organization.memberships.item.permissions.PermissionsRequestBuilder(p, a), (b, c) -> b.patch(body, rc -> c.accept(rc)), null, request);
     }
 
     /**
