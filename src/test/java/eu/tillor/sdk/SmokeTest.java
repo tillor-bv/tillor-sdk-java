@@ -264,7 +264,7 @@ class SmokeTest {
     }
 
     @Test
-    void neverSendsCredentialsToTheHostARedirectPointsAt() throws IOException {
+    void followsARedirectToTheFileWithoutSendingCredentialsToItsHost() throws IOException {
         List<Map<String, List<String>>> storageSeen = new CopyOnWriteArrayList<>();
         HttpServer storage = HttpServer.create(new InetSocketAddress("127.0.0.1", 0), 0);
         storage.createContext("/", ex -> {
@@ -279,10 +279,8 @@ class SmokeTest {
             String location = "http://127.0.0.1:" + storage.getAddress().getPort() + "/doc_1.pdf?sig=abc";
             handler = s -> new Answer(307, "", Map.of("Location", location));
             Tillor tillor = Tillor.builder().apiKey("secret_key").organization("o").baseUrl(baseUrl).retry(FAST).build();
-            try {
-                tillor.documents().getPdf("doc_1");
-            } catch (TillorException ignored) {
-                // The body is a PDF; only the headers of the hop matter here.
+            try (java.io.InputStream file = tillor.documents().getPdf("doc_1")) {
+                assertEquals("%PDF-1.7", new String(file.readAllBytes(), StandardCharsets.UTF_8));
             }
             assertEquals("secret_key", seen.get(0).header("x-api-key"));
             assertEquals(1, storageSeen.size());

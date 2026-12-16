@@ -54,9 +54,10 @@ public final class WalletPassResource {
      * Save QR pass to Google Wallet (staff)
      *
      * Creates or refreshes a Google Wallet Generic pass and redirects to the Save to Google Wallet flow.
+     * &#64;return The file the API redirects to. Credentials are not sent to its host.
      */
-    public void downloadAccessMethodGoogle(String id, RequestOptions request) {
-        ctx.send(Ops.O544, new String[] {id}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.walletpass.accessmethods.item.google.GoogleRequestBuilder(p, a), (b, c, page) -> { b.get(rc -> c.accept(rc)); return null; }, request);
+    public java.io.InputStream downloadAccessMethodGoogle(String id, RequestOptions request) {
+        return ctx.send(Ops.O544, new String[] {id}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.walletpass.accessmethods.item.google.GoogleRequestBuilder(p, a), (b, c, page) -> ctx.file(b.toGetRequestInformation(rc -> c.accept(rc)), ClientContext.errors("400", (com.microsoft.kiota.serialization.ParsableFactory<?>) eu.tillor.sdk.generated.models.TillorError::createFromDiscriminatorValue, "401", (com.microsoft.kiota.serialization.ParsableFactory<?>) eu.tillor.sdk.generated.models.TillorError::createFromDiscriminatorValue, "403", (com.microsoft.kiota.serialization.ParsableFactory<?>) eu.tillor.sdk.generated.models.TillorError::createFromDiscriminatorValue, "404", (com.microsoft.kiota.serialization.ParsableFactory<?>) eu.tillor.sdk.generated.models.TillorError::createFromDiscriminatorValue, "409", (com.microsoft.kiota.serialization.ParsableFactory<?>) eu.tillor.sdk.generated.models.ConflictError::createFromDiscriminatorValue, "410", (com.microsoft.kiota.serialization.ParsableFactory<?>) eu.tillor.sdk.generated.models.TillorError::createFromDiscriminatorValue, "416", (com.microsoft.kiota.serialization.ParsableFactory<?>) eu.tillor.sdk.generated.models.TillorError::createFromDiscriminatorValue, "422", (com.microsoft.kiota.serialization.ParsableFactory<?>) eu.tillor.sdk.generated.models.UnprocessableContentError::createFromDiscriminatorValue, "429", (com.microsoft.kiota.serialization.ParsableFactory<?>) eu.tillor.sdk.generated.models.TooManyRequestsError::createFromDiscriminatorValue, "500", (com.microsoft.kiota.serialization.ParsableFactory<?>) eu.tillor.sdk.generated.models.TillorError::createFromDiscriminatorValue, "503", (com.microsoft.kiota.serialization.ParsableFactory<?>) eu.tillor.sdk.generated.models.TillorError::createFromDiscriminatorValue)), request);
     }
 
     /**
@@ -64,8 +65,8 @@ public final class WalletPassResource {
      *
      * Creates or refreshes a Google Wallet Generic pass and redirects to the Save to Google Wallet flow.
      */
-    public void downloadAccessMethodGoogle(String id) {
-        downloadAccessMethodGoogle(id, null);
+    public java.io.InputStream downloadAccessMethodGoogle(String id) {
+        return downloadAccessMethodGoogle(id, null);
     }
 
     /**
@@ -216,9 +217,10 @@ public final class WalletPassResource {
      * Save Google Wallet pass (public link)
      *
      * Issues a Save to Google Wallet JWT when the query parameter v contains a valid personal-view token, then redirects to Google Wallet.
+     * &#64;return The file the API redirects to. Credentials are not sent to its host.
      */
-    public void downloadAccessMethodGooglePublic(String id, Consumer<eu.tillor.sdk.generated.orgs.item.walletpass.publicescaped.accessmethods.item.google.GoogleRequestBuilder.GetQueryParameters> options, RequestOptions request) {
-        ctx.send(Ops.O552, new String[] {id}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.walletpass.publicescaped.accessmethods.item.google.GoogleRequestBuilder(p, a), (b, c, page) -> { b.get(rc -> { c.accept(rc); if (options != null) options.accept(rc.queryParameters); }); return null; }, request);
+    public java.io.InputStream downloadAccessMethodGooglePublic(String id, Consumer<eu.tillor.sdk.generated.orgs.item.walletpass.publicescaped.accessmethods.item.google.GoogleRequestBuilder.GetQueryParameters> options, RequestOptions request) {
+        return ctx.send(Ops.O552, new String[] {id}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.walletpass.publicescaped.accessmethods.item.google.GoogleRequestBuilder(p, a), (b, c, page) -> ctx.file(b.toGetRequestInformation(rc -> { c.accept(rc); if (options != null) options.accept(rc.queryParameters); }), ClientContext.errors("400", (com.microsoft.kiota.serialization.ParsableFactory<?>) eu.tillor.sdk.generated.models.TillorError::createFromDiscriminatorValue, "401", (com.microsoft.kiota.serialization.ParsableFactory<?>) eu.tillor.sdk.generated.models.TillorError::createFromDiscriminatorValue, "403", (com.microsoft.kiota.serialization.ParsableFactory<?>) eu.tillor.sdk.generated.models.TillorError::createFromDiscriminatorValue, "404", (com.microsoft.kiota.serialization.ParsableFactory<?>) eu.tillor.sdk.generated.models.TillorError::createFromDiscriminatorValue, "409", (com.microsoft.kiota.serialization.ParsableFactory<?>) eu.tillor.sdk.generated.models.ConflictError::createFromDiscriminatorValue, "410", (com.microsoft.kiota.serialization.ParsableFactory<?>) eu.tillor.sdk.generated.models.TillorError::createFromDiscriminatorValue, "416", (com.microsoft.kiota.serialization.ParsableFactory<?>) eu.tillor.sdk.generated.models.TillorError::createFromDiscriminatorValue, "422", (com.microsoft.kiota.serialization.ParsableFactory<?>) eu.tillor.sdk.generated.models.UnprocessableContentError::createFromDiscriminatorValue, "429", (com.microsoft.kiota.serialization.ParsableFactory<?>) eu.tillor.sdk.generated.models.TooManyRequestsError::createFromDiscriminatorValue, "500", (com.microsoft.kiota.serialization.ParsableFactory<?>) eu.tillor.sdk.generated.models.TillorError::createFromDiscriminatorValue, "503", (com.microsoft.kiota.serialization.ParsableFactory<?>) eu.tillor.sdk.generated.models.TillorError::createFromDiscriminatorValue)), request);
     }
 
     /**
@@ -226,8 +228,8 @@ public final class WalletPassResource {
      *
      * Issues a Save to Google Wallet JWT when the query parameter v contains a valid personal-view token, then redirects to Google Wallet.
      */
-    public void downloadAccessMethodGooglePublic(String id, Consumer<eu.tillor.sdk.generated.orgs.item.walletpass.publicescaped.accessmethods.item.google.GoogleRequestBuilder.GetQueryParameters> options) {
-        downloadAccessMethodGooglePublic(id, options, null);
+    public java.io.InputStream downloadAccessMethodGooglePublic(String id, Consumer<eu.tillor.sdk.generated.orgs.item.walletpass.publicescaped.accessmethods.item.google.GoogleRequestBuilder.GetQueryParameters> options) {
+        return downloadAccessMethodGooglePublic(id, options, null);
     }
 
     /**
@@ -235,8 +237,8 @@ public final class WalletPassResource {
      *
      * Issues a Save to Google Wallet JWT when the query parameter v contains a valid personal-view token, then redirects to Google Wallet.
      */
-    public void downloadAccessMethodGooglePublic(String id) {
-        downloadAccessMethodGooglePublic(id, null, null);
+    public java.io.InputStream downloadAccessMethodGooglePublic(String id) {
+        return downloadAccessMethodGooglePublic(id, null, null);
     }
 
     /**
@@ -324,9 +326,10 @@ public final class WalletPassResource {
      * Save a virtual NFC tag to Google Wallet (public link)
      *
      * Redirects to Save to Google Wallet for a virtual NFC tag's Smart Tap pass when the query parameter v holds the tag's validation code.
+     * &#64;return The file the API redirects to. Credentials are not sent to its host.
      */
-    public void saveNfcTagGooglePublic(String id, Consumer<eu.tillor.sdk.generated.orgs.item.walletpass.publicescaped.nfctags.item.google.GoogleRequestBuilder.GetQueryParameters> options, RequestOptions request) {
-        ctx.send(Ops.O557, new String[] {id}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.walletpass.publicescaped.nfctags.item.google.GoogleRequestBuilder(p, a), (b, c, page) -> { b.get(rc -> { c.accept(rc); if (options != null) options.accept(rc.queryParameters); }); return null; }, request);
+    public java.io.InputStream saveNfcTagGooglePublic(String id, Consumer<eu.tillor.sdk.generated.orgs.item.walletpass.publicescaped.nfctags.item.google.GoogleRequestBuilder.GetQueryParameters> options, RequestOptions request) {
+        return ctx.send(Ops.O557, new String[] {id}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.walletpass.publicescaped.nfctags.item.google.GoogleRequestBuilder(p, a), (b, c, page) -> ctx.file(b.toGetRequestInformation(rc -> { c.accept(rc); if (options != null) options.accept(rc.queryParameters); }), ClientContext.errors("400", (com.microsoft.kiota.serialization.ParsableFactory<?>) eu.tillor.sdk.generated.models.TillorError::createFromDiscriminatorValue, "401", (com.microsoft.kiota.serialization.ParsableFactory<?>) eu.tillor.sdk.generated.models.TillorError::createFromDiscriminatorValue, "403", (com.microsoft.kiota.serialization.ParsableFactory<?>) eu.tillor.sdk.generated.models.TillorError::createFromDiscriminatorValue, "404", (com.microsoft.kiota.serialization.ParsableFactory<?>) eu.tillor.sdk.generated.models.TillorError::createFromDiscriminatorValue, "409", (com.microsoft.kiota.serialization.ParsableFactory<?>) eu.tillor.sdk.generated.models.ConflictError::createFromDiscriminatorValue, "410", (com.microsoft.kiota.serialization.ParsableFactory<?>) eu.tillor.sdk.generated.models.TillorError::createFromDiscriminatorValue, "416", (com.microsoft.kiota.serialization.ParsableFactory<?>) eu.tillor.sdk.generated.models.TillorError::createFromDiscriminatorValue, "422", (com.microsoft.kiota.serialization.ParsableFactory<?>) eu.tillor.sdk.generated.models.UnprocessableContentError::createFromDiscriminatorValue, "429", (com.microsoft.kiota.serialization.ParsableFactory<?>) eu.tillor.sdk.generated.models.TooManyRequestsError::createFromDiscriminatorValue, "500", (com.microsoft.kiota.serialization.ParsableFactory<?>) eu.tillor.sdk.generated.models.TillorError::createFromDiscriminatorValue, "503", (com.microsoft.kiota.serialization.ParsableFactory<?>) eu.tillor.sdk.generated.models.TillorError::createFromDiscriminatorValue)), request);
     }
 
     /**
@@ -334,8 +337,8 @@ public final class WalletPassResource {
      *
      * Redirects to Save to Google Wallet for a virtual NFC tag's Smart Tap pass when the query parameter v holds the tag's validation code.
      */
-    public void saveNfcTagGooglePublic(String id, Consumer<eu.tillor.sdk.generated.orgs.item.walletpass.publicescaped.nfctags.item.google.GoogleRequestBuilder.GetQueryParameters> options) {
-        saveNfcTagGooglePublic(id, options, null);
+    public java.io.InputStream saveNfcTagGooglePublic(String id, Consumer<eu.tillor.sdk.generated.orgs.item.walletpass.publicescaped.nfctags.item.google.GoogleRequestBuilder.GetQueryParameters> options) {
+        return saveNfcTagGooglePublic(id, options, null);
     }
 
     /**
@@ -343,7 +346,7 @@ public final class WalletPassResource {
      *
      * Redirects to Save to Google Wallet for a virtual NFC tag's Smart Tap pass when the query parameter v holds the tag's validation code.
      */
-    public void saveNfcTagGooglePublic(String id) {
-        saveNfcTagGooglePublic(id, null, null);
+    public java.io.InputStream saveNfcTagGooglePublic(String id) {
+        return saveNfcTagGooglePublic(id, null, null);
     }
 }

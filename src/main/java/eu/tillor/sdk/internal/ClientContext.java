@@ -3,6 +3,9 @@ package eu.tillor.sdk.internal;
 import com.microsoft.kiota.BaseRequestConfiguration;
 import com.microsoft.kiota.RequestAdapter;
 import com.microsoft.kiota.MultipartBody;
+import com.microsoft.kiota.RequestInformation;
+import com.microsoft.kiota.serialization.Parsable;
+import com.microsoft.kiota.serialization.ParsableFactory;
 import eu.tillor.sdk.FileInput;
 import eu.tillor.sdk.Page;
 import eu.tillor.sdk.PageIterable;
@@ -68,6 +71,20 @@ public final class ClientContext {
             }
         });
         return body;
+    }
+
+    /** Sends a request the API answers with a redirect and returns the file at its Location (OkHttp follows it). */
+    public InputStream file(RequestInformation info, HashMap<String, ParsableFactory<? extends Parsable>> errorMapping) {
+        InputStream stream = adapter.sendPrimitive(info, errorMapping, InputStream.class);
+        return stream == null ? InputStream.nullInputStream() : stream;
+    }
+
+    /** An error mapping from status code and factory pairs, as the generated builders build it. */
+    @SuppressWarnings("unchecked")
+    public static HashMap<String, ParsableFactory<? extends Parsable>> errors(Object... pairs) {
+        HashMap<String, ParsableFactory<? extends Parsable>> map = new HashMap<>();
+        for (int i = 0; i < pairs.length; i += 2) map.put((String) pairs[i], (ParsableFactory<? extends Parsable>) pairs[i + 1]);
+        return map;
     }
 
     public <B, R> R send(Operation op, String[] pathValues, BiFunction<RequestAdapter, HashMap<String, Object>, B> build, Call<B, R> call, RequestOptions request) {

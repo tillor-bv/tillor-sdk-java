@@ -135,9 +135,10 @@ public final class DocumentsResource {
      * Get Document PDF
      *
      * Retrieves a document preview PDF by its ID.
+     * &#64;return The file the API redirects to. Credentials are not sent to its host.
      */
-    public void getPdf(String documentId, Consumer<eu.tillor.sdk.generated.orgs.item.documents.item.pdf.PdfRequestBuilder.GetQueryParameters> options, RequestOptions request) {
-        ctx.send(Ops.O418, new String[] {documentId}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.documents.item.pdf.PdfRequestBuilder(p, a), (b, c, page) -> { b.get(rc -> { c.accept(rc); if (options != null) options.accept(rc.queryParameters); }); return null; }, request);
+    public java.io.InputStream getPdf(String documentId, Consumer<eu.tillor.sdk.generated.orgs.item.documents.item.pdf.PdfRequestBuilder.GetQueryParameters> options, RequestOptions request) {
+        return ctx.send(Ops.O418, new String[] {documentId}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.documents.item.pdf.PdfRequestBuilder(p, a), (b, c, page) -> ctx.file(b.toGetRequestInformation(rc -> { c.accept(rc); if (options != null) options.accept(rc.queryParameters); }), ClientContext.errors("400", (com.microsoft.kiota.serialization.ParsableFactory<?>) eu.tillor.sdk.generated.models.TillorError::createFromDiscriminatorValue, "401", (com.microsoft.kiota.serialization.ParsableFactory<?>) eu.tillor.sdk.generated.models.TillorError::createFromDiscriminatorValue, "403", (com.microsoft.kiota.serialization.ParsableFactory<?>) eu.tillor.sdk.generated.models.TillorError::createFromDiscriminatorValue, "404", (com.microsoft.kiota.serialization.ParsableFactory<?>) eu.tillor.sdk.generated.models.TillorError::createFromDiscriminatorValue, "409", (com.microsoft.kiota.serialization.ParsableFactory<?>) eu.tillor.sdk.generated.models.ConflictError::createFromDiscriminatorValue, "410", (com.microsoft.kiota.serialization.ParsableFactory<?>) eu.tillor.sdk.generated.models.TillorError::createFromDiscriminatorValue, "416", (com.microsoft.kiota.serialization.ParsableFactory<?>) eu.tillor.sdk.generated.models.TillorError::createFromDiscriminatorValue, "422", (com.microsoft.kiota.serialization.ParsableFactory<?>) eu.tillor.sdk.generated.models.UnprocessableContentError::createFromDiscriminatorValue, "429", (com.microsoft.kiota.serialization.ParsableFactory<?>) eu.tillor.sdk.generated.models.TooManyRequestsError::createFromDiscriminatorValue, "500", (com.microsoft.kiota.serialization.ParsableFactory<?>) eu.tillor.sdk.generated.models.TillorError::createFromDiscriminatorValue, "503", (com.microsoft.kiota.serialization.ParsableFactory<?>) eu.tillor.sdk.generated.models.TillorError::createFromDiscriminatorValue)), request);
     }
 
     /**
@@ -145,8 +146,8 @@ public final class DocumentsResource {
      *
      * Retrieves a document preview PDF by its ID.
      */
-    public void getPdf(String documentId, Consumer<eu.tillor.sdk.generated.orgs.item.documents.item.pdf.PdfRequestBuilder.GetQueryParameters> options) {
-        getPdf(documentId, options, null);
+    public java.io.InputStream getPdf(String documentId, Consumer<eu.tillor.sdk.generated.orgs.item.documents.item.pdf.PdfRequestBuilder.GetQueryParameters> options) {
+        return getPdf(documentId, options, null);
     }
 
     /**
@@ -154,8 +155,18 @@ public final class DocumentsResource {
      *
      * Retrieves a document preview PDF by its ID.
      */
-    public void getPdf(String documentId) {
-        getPdf(documentId, null, null);
+    public java.io.InputStream getPdf(String documentId) {
+        return getPdf(documentId, null, null);
+    }
+
+    /**
+     * Download Document
+     *
+     * Retrieves the original document file for download.
+     * &#64;return The file the API redirects to. Credentials are not sent to its host.
+     */
+    public java.io.InputStream getDownload(String documentId, RequestOptions request) {
+        return ctx.send(Ops.O419, new String[] {documentId}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.documents.item.download.DownloadRequestBuilder(p, a), (b, c, page) -> ctx.file(b.toGetRequestInformation(rc -> c.accept(rc)), ClientContext.errors("400", (com.microsoft.kiota.serialization.ParsableFactory<?>) eu.tillor.sdk.generated.models.TillorError::createFromDiscriminatorValue, "401", (com.microsoft.kiota.serialization.ParsableFactory<?>) eu.tillor.sdk.generated.models.TillorError::createFromDiscriminatorValue, "403", (com.microsoft.kiota.serialization.ParsableFactory<?>) eu.tillor.sdk.generated.models.TillorError::createFromDiscriminatorValue, "404", (com.microsoft.kiota.serialization.ParsableFactory<?>) eu.tillor.sdk.generated.models.TillorError::createFromDiscriminatorValue, "409", (com.microsoft.kiota.serialization.ParsableFactory<?>) eu.tillor.sdk.generated.models.ConflictError::createFromDiscriminatorValue, "410", (com.microsoft.kiota.serialization.ParsableFactory<?>) eu.tillor.sdk.generated.models.TillorError::createFromDiscriminatorValue, "416", (com.microsoft.kiota.serialization.ParsableFactory<?>) eu.tillor.sdk.generated.models.TillorError::createFromDiscriminatorValue, "422", (com.microsoft.kiota.serialization.ParsableFactory<?>) eu.tillor.sdk.generated.models.UnprocessableContentError::createFromDiscriminatorValue, "429", (com.microsoft.kiota.serialization.ParsableFactory<?>) eu.tillor.sdk.generated.models.TooManyRequestsError::createFromDiscriminatorValue, "500", (com.microsoft.kiota.serialization.ParsableFactory<?>) eu.tillor.sdk.generated.models.TillorError::createFromDiscriminatorValue, "503", (com.microsoft.kiota.serialization.ParsableFactory<?>) eu.tillor.sdk.generated.models.TillorError::createFromDiscriminatorValue)), request);
     }
 
     /**
@@ -163,17 +174,8 @@ public final class DocumentsResource {
      *
      * Retrieves the original document file for download.
      */
-    public void getDownload(String documentId, RequestOptions request) {
-        ctx.send(Ops.O419, new String[] {documentId}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.documents.item.download.DownloadRequestBuilder(p, a), (b, c, page) -> { b.get(rc -> c.accept(rc)); return null; }, request);
-    }
-
-    /**
-     * Download Document
-     *
-     * Retrieves the original document file for download.
-     */
-    public void getDownload(String documentId) {
-        getDownload(documentId, null);
+    public java.io.InputStream getDownload(String documentId) {
+        return getDownload(documentId, null);
     }
 
     /**
