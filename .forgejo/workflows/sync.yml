@@ -1,0 +1,150 @@
+name: 🔄 Sync with the API spec and release
+
+# Hourly and on demand. Compares https://tillor.eu/api/openapi.json with openapi/openapi.json:
+#   - unchanged and the current version is released: stop;
+#   - changed: regenerate with the pinned Kiota, bump the version (0.x: minor when oasdiff finds a
+#     breaking change, else patch), add a CHANGELOG entry, build and test, commit
+#     "sync with API spec <hash>", tag vX.Y.Z, push, publish;
+#   - the current version has no tag yet (first release): build, test, tag, push, publish;
+#   - tagged but its publish did not finish (no Forgejo release for the tag): publish that tag again.
+# Missing secrets fail the job before anything is committed, tagged or published; a failing build
+# or test leaves no tag. A Forgejo release on the tag marks a finished publish.
+on:
+  schedule:
+    - cron: "17 * * * *"
+  workflow_dispatch:
+
+concurrency:
+  group: sync-${{ github.repository }}
+  cancel-in-progress: false
+
+jobs:
+  sync:
+    name: "🔄 Sync and release"
+    runs-on: [tillor-runner-set]
+    timeout-minutes: 120
+    env:
+      FORGEJO_API: ${{ github.server_url }}/api/v1
+      FORGEJO_TOKEN: ${{ github.token }}
+    steps:
+      - name: Checkout main with tags
+        uses: actions/checkout@v7
+        with:
+          ref: main
+          fetch-depth: 0
+      - name: Install Temurin 17 (no root needed)
+        run: |
+          mkdir -p "$RUNNER_TEMP/jdk"
+          curl -fsSL "https://api.adoptium.net/v3/binary/latest/17/ga/linux/x64/jdk/hotspot/normal/eclipse" | tar xz -C "$RUNNER_TEMP/jdk" --strip-components 1
+          echo "JAVA_HOME=$RUNNER_TEMP/jdk" >> "$GITHUB_ENV"
+          echo "$RUNNER_TEMP/jdk/bin" >> "$GITHUB_PATH"
+      - name: Compare the live spec with the committed one
+        id: plan
+        run: node codegen/sync.mjs plan --lang java
+
+      - name: Decide
+        id: decide
+        env:
+          CHANGED: ${{ steps.plan.outputs.changed }}
+          TAGGED: ${{ steps.plan.outputs.tagged }}
+          VERSION: ${{ steps.plan.outputs.version }}
+        run: |
+          if [ "$CHANGED" = "true" ]; then
+            mode=sync
+          elif [ "$TAGGED" = "false" ]; then
+            mode=first
+          elif ! curl -fsS -o /dev/null -H "Authorization: token ${FORGEJO_TOKEN}" "${FORGEJO_API}/repos/${GITHUB_REPOSITORY}/releases/tags/v${VERSION}"; then
+            mode=retry
+          else
+            mode=none
+          fi
+          echo "mode=$mode" >> "$GITHUB_OUTPUT"
+          echo "Mode: $mode (spec changed: $CHANGED, v$VERSION tagged: $TAGGED)"
+
+      - name: Check the publish secrets before changing anything
+        if: steps.decide.outputs.mode != 'none'
+        env:
+          MAVEN_CENTRAL_USERNAME: ${{ secrets.MAVEN_CENTRAL_USERNAME }}
+          MAVEN_CENTRAL_PASSWORD: ${{ secrets.MAVEN_CENTRAL_PASSWORD }}
+          GPG_PRIVATE_KEY: ${{ secrets.GPG_PRIVATE_KEY }}
+          GPG_PASSPHRASE: ${{ secrets.GPG_PASSPHRASE }}
+        run: |
+          missing=""
+          for name in MAVEN_CENTRAL_USERNAME MAVEN_CENTRAL_PASSWORD GPG_PRIVATE_KEY GPG_PASSPHRASE; do
+            [ -n "${!name}" ] || missing="$missing $name"
+          done
+          if [ -n "$missing" ]; then
+            echo "::error::Repo secret(s) not set:$missing. Nothing was committed, tagged or published."
+            exit 1
+          fi
+          # The key must import and sign, and Central must accept the token, before anything is tagged.
+          command -v gpg >/dev/null || { echo "::error::gpg is not available in the job image."; exit 1; }
+          export GNUPGHOME="$(mktemp -d)"
+          trap 'rm -rf "$GNUPGHOME"' EXIT
+          printf '%s\n' "$GPG_PRIVATE_KEY" | gpg --batch --quiet --import 2>/dev/null || { echo "::error::GPG_PRIVATE_KEY does not import (armored private key expected)."; exit 1; }
+          echo probe | gpg --batch --quiet --pinentry-mode loopback --passphrase-fd 3 --clearsign 3<<<"$GPG_PASSPHRASE" >/dev/null 2>&1 || { echo "::error::GPG_PASSPHRASE does not unlock GPG_PRIVATE_KEY."; exit 1; }
+          bearer=$(printf '%s:%s' "$MAVEN_CENTRAL_USERNAME" "$MAVEN_CENTRAL_PASSWORD" | base64 -w0)
+          code=$(curl -s -o /dev/null -w '%{http_code}' -H "Authorization: Bearer ${bearer}" "https://central.sonatype.com/api/v1/publisher/published?namespace=eu.tillor&name=tillor-java&version=0.0.0")
+          if [ "$code" = "401" ] || [ "$code" = "403" ]; then echo "::error::MAVEN_CENTRAL_USERNAME / MAVEN_CENTRAL_PASSWORD rejected by Central (HTTP $code); use a Central Portal user token."; exit 1; fi
+
+      - name: Check out the tag to publish again
+        if: steps.decide.outputs.mode == 'retry'
+        run: git checkout -q "v${{ steps.plan.outputs.version }}"
+
+      - name: Regenerate, bump the version and add a changelog entry
+        id: apply
+        if: steps.decide.outputs.mode == 'sync'
+        run: node codegen/sync.mjs apply --lang java
+
+      - name: Build and test
+        if: steps.decide.outputs.mode != 'none'
+        run: ./mvnw -B -ntp verify
+
+      - name: Commit, tag and push
+        if: steps.decide.outputs.mode == 'sync' || steps.decide.outputs.mode == 'first'
+        env:
+          MODE: ${{ steps.decide.outputs.mode }}
+          SPEC_HASH: ${{ steps.plan.outputs.spec_hash }}
+          VERSION: ${{ steps.apply.outputs.version || steps.plan.outputs.version }}
+        run: |
+          git config user.name "Tillor SDK bot"
+          git config user.email "sdk-bot@tillor.eu"
+          if [ "$MODE" = "sync" ]; then
+            git add -A
+            git commit -q -m "✨ feat: sync with API spec ${SPEC_HASH}"
+          fi
+          git tag -a "v${VERSION}" -m "v${VERSION} (API spec ${SPEC_HASH})"
+          git push --atomic origin HEAD:refs/heads/main "refs/tags/v${VERSION}"
+
+      - name: Publish
+        if: steps.decide.outputs.mode != 'none'
+        env:
+          VERSION: ${{ steps.apply.outputs.version || steps.plan.outputs.version }}
+          MAVEN_CENTRAL_USERNAME: ${{ secrets.MAVEN_CENTRAL_USERNAME }}
+          MAVEN_CENTRAL_PASSWORD: ${{ secrets.MAVEN_CENTRAL_PASSWORD }}
+          GPG_PRIVATE_KEY: ${{ secrets.GPG_PRIVATE_KEY }}
+          GPG_PASSPHRASE: ${{ secrets.GPG_PASSPHRASE }}
+        run: |
+          command -v gpg >/dev/null || { echo "::error::gpg is not in the job image"; exit 1; }
+          export GNUPGHOME="$RUNNER_TEMP/gnupg" MAVEN_GPG_PASSPHRASE="${GPG_PASSPHRASE}"
+          mkdir -m 700 -p "$GNUPGHOME"
+          trap 'rm -rf "$GNUPGHOME" "$RUNNER_TEMP/settings.xml"' EXIT
+          printf '%s\n' "$GPG_PRIVATE_KEY" | gpg --batch --quiet --import
+          cat > "$RUNNER_TEMP/settings.xml" <<'XML'
+          <settings><servers><server><id>central</id>
+            <username>${env.MAVEN_CENTRAL_USERNAME}</username>
+            <password>${env.MAVEN_CENTRAL_PASSWORD}</password>
+          </server></servers></settings>
+          XML
+          ./mvnw -B -ntp -s "$RUNNER_TEMP/settings.xml" -P release -DskipTests deploy
+
+      - name: Mark the release as published
+        if: steps.decide.outputs.mode != 'none'
+        env:
+          VERSION: ${{ steps.apply.outputs.version || steps.plan.outputs.version }}
+        run: |
+          body="$(awk -v v="## ${VERSION}" '$0 == v || index($0, v " ") == 1 { on = 1; next } /^## / { on = 0 } on' CHANGELOG.md)"
+          jq -n --arg tag "v${VERSION}" --arg body "$body" '{tag_name: $tag, name: $tag, body: $body}' \
+            | curl -fsS -X POST -H "Authorization: token ${FORGEJO_TOKEN}" -H "Content-Type: application/json" -d @- \
+              "${FORGEJO_API}/repos/${GITHUB_REPOSITORY}/releases" >/dev/null
+          echo "::notice::Released v${VERSION}."

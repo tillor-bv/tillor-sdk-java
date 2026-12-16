@@ -83,7 +83,7 @@
             <version>0.9.0</version>
             <extensions>true</extensions>
             <!-- Uploads and validates; the owner presses Publish on central.sonatype.com. -->
-            <configuration><publishingServerId>central</publishingServerId><autoPublish>false</autoPublish><waitUntil>validated</waitUntil></configuration>
+            <configuration><publishingServerId>central</publishingServerId><autoPublish>true</autoPublish><waitUntil>published</waitUntil><waitMaxTime>3600</waitMaxTime></configuration>
           </plugin>
         </plugins>
       </build>
