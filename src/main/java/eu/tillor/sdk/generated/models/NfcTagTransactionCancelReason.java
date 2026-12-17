@@ -10,6 +10,7 @@ public enum NfcTagTransactionCancelReason implements ValuedEnum {
     INSUFFICIENT_BALANCE("INSUFFICIENT_BALANCE"),
     NOT_ALLOWED_HERE("NOT_ALLOWED_HERE"),
     NO_CUSTOMER("NO_CUSTOMER"),
+    NO_TARIFF("NO_TARIFF"),
     TAG_BLOCKED("TAG_BLOCKED"),
     TAG_EXPIRED("TAG_EXPIRED"),
     TAG_NOT_PROVISIONED("TAG_NOT_PROVISIONED"),
@@ -32,6 +33,7 @@ public enum NfcTagTransactionCancelReason implements ValuedEnum {
             case "INSUFFICIENT_BALANCE": return INSUFFICIENT_BALANCE;
             case "NOT_ALLOWED_HERE": return NOT_ALLOWED_HERE;
             case "NO_CUSTOMER": return NO_CUSTOMER;
+            case "NO_TARIFF": return NO_TARIFF;
             case "TAG_BLOCKED": return TAG_BLOCKED;
             case "TAG_EXPIRED": return TAG_EXPIRED;
             case "TAG_NOT_PROVISIONED": return TAG_NOT_PROVISIONED;

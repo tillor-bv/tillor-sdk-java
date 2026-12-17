@@ -7,6 +7,7 @@ import java.util.Objects;
 public enum NfcTapResultRejectReason implements ValuedEnum {
     Insufficient_balance("insufficient_balance"),
     No_customer("no_customer"),
+    No_tariff("no_tariff"),
     Not_allowed_here("not_allowed_here"),
     Tag_blocked("tag_blocked"),
     Tag_expired("tag_expired"),
@@ -25,6 +26,7 @@ public enum NfcTapResultRejectReason implements ValuedEnum {
         switch(searchValue) {
             case "insufficient_balance": return Insufficient_balance;
             case "no_customer": return No_customer;
+            case "no_tariff": return No_tariff;
             case "not_allowed_here": return Not_allowed_here;
             case "tag_blocked": return Tag_blocked;
             case "tag_expired": return Tag_expired;

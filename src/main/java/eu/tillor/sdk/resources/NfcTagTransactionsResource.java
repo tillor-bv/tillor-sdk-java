@@ -70,7 +70,7 @@ public final class NfcTagTransactionsResource {
          */
         public eu.tillor.sdk.Filter status;
         /**
-         * Accepts: "INSUFFICIENT_BALANCE" | "UNAUTHORIZED" | "CARD_WRITE_FAILED" | "EXPIRED" | "NO_CUSTOMER" | "TAG_BLOCKED" | "TAG_NOT_YET_ACTIVE" | "TAG_EXPIRED" | "TAG_NOT_PROVISIONED" | "WRONG_CREDENTIAL" | "NOT_ALLOWED_HERE" | ("INSUFFICIENT_BALANCE" | "UNAUTHORIZED" | "CARD_WRITE_FAILED" | "EXPIRED" | "NO_CUSTOMER" | "TAG_BLOCKED" | "TAG_NOT_YET_ACTIVE" | "TAG_EXPIRED" | "TAG_NOT_PROVISIONED" | "WRONG_CREDENTIAL" | "NOT_ALLOWED_HERE")[] | {in, notIn}.
+         * Accepts: "INSUFFICIENT_BALANCE" | "UNAUTHORIZED" | "CARD_WRITE_FAILED" | "EXPIRED" | "NO_CUSTOMER" | "TAG_BLOCKED" | "TAG_NOT_YET_ACTIVE" | "TAG_EXPIRED" | "TAG_NOT_PROVISIONED" | "WRONG_CREDENTIAL" | "NOT_ALLOWED_HERE" | "NO_TARIFF" | ("INSUFFICIENT_BALANCE" | "UNAUTHORIZED" | "CARD_WRITE_FAILED" | "EXPIRED" | "NO_CUSTOMER" | "TAG_BLOCKED" | "TAG_NOT_YET_ACTIVE" | "TAG_EXPIRED" | "TAG_NOT_PROVISIONED" | "WRONG_CREDENTIAL" | "NOT_ALLOWED_HERE" | "NO_TARIFF")[] | {in, notIn}.
          * Build it with {@link eu.tillor.sdk.Filter}; the values are in {@link CancelReason}.
          */
         public eu.tillor.sdk.Filter cancelReason;
@@ -325,7 +325,8 @@ public final class NfcTagTransactionsResource {
             TAG_EXPIRED("TAG_EXPIRED"),
             TAG_NOT_PROVISIONED("TAG_NOT_PROVISIONED"),
             WRONG_CREDENTIAL("WRONG_CREDENTIAL"),
-            NOT_ALLOWED_HERE("NOT_ALLOWED_HERE");
+            NOT_ALLOWED_HERE("NOT_ALLOWED_HERE"),
+            NO_TARIFF("NO_TARIFF");
 
             private final String value;
 
