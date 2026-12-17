@@ -51,6 +51,10 @@ public class OccupationsGetResponseExtendProduct implements AdditionalDataHolder
      */
     private String id;
     /**
+     * The invoiceDescription property
+     */
+    private String invoiceDescription;
+    /**
      * The ledger property
      */
     private Double ledger;
@@ -144,7 +148,7 @@ public class OccupationsGetResponseExtendProduct implements AdditionalDataHolder
      */
     @jakarta.annotation.Nonnull
     public Map<String, java.util.function.Consumer<ParseNode>> getFieldDeserializers() {
-        final HashMap<String, java.util.function.Consumer<ParseNode>> deserializerMap = new HashMap<String, java.util.function.Consumer<ParseNode>>(14);
+        final HashMap<String, java.util.function.Consumer<ParseNode>> deserializerMap = new HashMap<String, java.util.function.Consumer<ParseNode>>(15);
         deserializerMap.put("amountPerUnit", (n) -> { this.setAmountPerUnit(n.getDoubleValue()); });
         deserializerMap.put("createdAt", (n) -> { this.setCreatedAt(n.getOffsetDateTimeValue()); });
         deserializerMap.put("customFields", (n) -> { this.setCustomFields(eu.tillor.sdk.internal.Json.toNative(n.getObjectValue(UntypedNode::createFromDiscriminatorValue))); });
@@ -153,6 +157,7 @@ public class OccupationsGetResponseExtendProduct implements AdditionalDataHolder
         deserializerMap.put("guardAdditionalLedgers", (n) -> { this.setGuardAdditionalLedgers(n.getCollectionOfPrimitiveValues(Double.class)); });
         deserializerMap.put("guardCustomerLedgerBalance", (n) -> { this.setGuardCustomerLedgerBalance(n.getBooleanValue()); });
         deserializerMap.put("id", (n) -> { this.setId(n.getStringValue()); });
+        deserializerMap.put("invoiceDescription", (n) -> { this.setInvoiceDescription(n.getStringValue()); });
         deserializerMap.put("ledger", (n) -> { this.setLedger(n.getDoubleValue()); });
         deserializerMap.put("metadata", (n) -> { this.setMetadata(n.getObjectValue(OccupationsGetResponseExtendProductMetadata::createFromDiscriminatorValue)); });
         deserializerMap.put("name", (n) -> { this.setName(n.getStringValue()); });
@@ -184,6 +189,14 @@ public class OccupationsGetResponseExtendProduct implements AdditionalDataHolder
     @jakarta.annotation.Nullable
     public String getId() {
         return this.id;
+    }
+    /**
+     * Gets the invoiceDescription property value. The invoiceDescription property
+     * @return a {@link String}
+     */
+    @jakarta.annotation.Nullable
+    public String getInvoiceDescription() {
+        return this.invoiceDescription;
     }
     /**
      * Gets the ledger property value. The ledger property
@@ -247,6 +260,7 @@ public class OccupationsGetResponseExtendProduct implements AdditionalDataHolder
         writer.writeCollectionOfPrimitiveValues("guardAdditionalLedgers", this.getGuardAdditionalLedgers());
         writer.writeBooleanValue("guardCustomerLedgerBalance", this.getGuardCustomerLedgerBalance());
         writer.writeStringValue("id", this.getId());
+        writer.writeStringValue("invoiceDescription", this.getInvoiceDescription());
         writer.writeDoubleValue("ledger", this.getLedger());
         writer.writeObjectValue("metadata", this.getMetadata());
         writer.writeStringValue("name", this.getName());
@@ -317,6 +331,13 @@ public class OccupationsGetResponseExtendProduct implements AdditionalDataHolder
      */
     public void setId(@jakarta.annotation.Nullable final String value) {
         this.id = value;
+    }
+    /**
+     * Sets the invoiceDescription property value. The invoiceDescription property
+     * @param value Value to set for the invoiceDescription property.
+     */
+    public void setInvoiceDescription(@jakarta.annotation.Nullable final String value) {
+        this.invoiceDescription = value;
     }
     /**
      * Sets the ledger property value. The ledger property

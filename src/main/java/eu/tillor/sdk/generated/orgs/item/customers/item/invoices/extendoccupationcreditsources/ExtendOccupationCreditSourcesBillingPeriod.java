@@ -14,6 +14,10 @@ public class ExtendOccupationCreditSourcesBillingPeriod implements AdditionalDat
      */
     private Map<String, Object> additionalData;
     /**
+     * The anchorDay property
+     */
+    private Integer anchorDay;
+    /**
      * The monthCount property
      */
     private Integer monthCount;
@@ -46,12 +50,21 @@ public class ExtendOccupationCreditSourcesBillingPeriod implements AdditionalDat
         return eu.tillor.sdk.internal.Json.nativeValues(this.additionalData);
     }
     /**
+     * Gets the anchorDay property value. The anchorDay property
+     * @return a {@link Integer}
+     */
+    @jakarta.annotation.Nullable
+    public Integer getAnchorDay() {
+        return this.anchorDay;
+    }
+    /**
      * The deserialization information for the current model
      * @return a {@link Map<String, java.util.function.Consumer<ParseNode>>}
      */
     @jakarta.annotation.Nonnull
     public Map<String, java.util.function.Consumer<ParseNode>> getFieldDeserializers() {
-        final HashMap<String, java.util.function.Consumer<ParseNode>> deserializerMap = new HashMap<String, java.util.function.Consumer<ParseNode>>(2);
+        final HashMap<String, java.util.function.Consumer<ParseNode>> deserializerMap = new HashMap<String, java.util.function.Consumer<ParseNode>>(3);
+        deserializerMap.put("anchorDay", (n) -> { this.setAnchorDay(n.getIntegerValue()); });
         deserializerMap.put("monthCount", (n) -> { this.setMonthCount(n.getIntegerValue()); });
         deserializerMap.put("startMonth", (n) -> { this.setStartMonth(n.getIntegerValue()); });
         return deserializerMap;
@@ -78,6 +91,7 @@ public class ExtendOccupationCreditSourcesBillingPeriod implements AdditionalDat
      */
     public void serialize(@jakarta.annotation.Nonnull final SerializationWriter writer) {
         Objects.requireNonNull(writer);
+        writer.writeIntegerValue("anchorDay", this.getAnchorDay());
         writer.writeIntegerValue("monthCount", this.getMonthCount());
         writer.writeIntegerValue("startMonth", this.getStartMonth());
         writer.writeAdditionalData(eu.tillor.sdk.internal.Json.nodeValues(this.getAdditionalData()));
@@ -88,6 +102,13 @@ public class ExtendOccupationCreditSourcesBillingPeriod implements AdditionalDat
      */
     public void setAdditionalData(@jakarta.annotation.Nullable final Map<String, Object> value) {
         this.additionalData = value;
+    }
+    /**
+     * Sets the anchorDay property value. The anchorDay property
+     * @param value Value to set for the anchorDay property.
+     */
+    public void setAnchorDay(@jakarta.annotation.Nullable final Integer value) {
+        this.anchorDay = value;
     }
     /**
      * Sets the monthCount property value. The monthCount property

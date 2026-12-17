@@ -17,6 +17,7 @@ public enum GetSortByQueryParameterType implements ValuedEnum {
     CustomFields("customFields"),
     CreatedAt("createdAt"),
     UpdatedAt("updatedAt"),
+    InvoiceDescription("invoiceDescription"),
     GuardCustomerLedgerBalance("guardCustomerLedgerBalance"),
     GuardAdditionalLedgers("guardAdditionalLedgers");
     public final String value;
@@ -41,6 +42,7 @@ public enum GetSortByQueryParameterType implements ValuedEnum {
             case "customFields": return CustomFields;
             case "createdAt": return CreatedAt;
             case "updatedAt": return UpdatedAt;
+            case "invoiceDescription": return InvoiceDescription;
             case "guardCustomerLedgerBalance": return GuardCustomerLedgerBalance;
             case "guardAdditionalLedgers": return GuardAdditionalLedgers;
             default: return null;

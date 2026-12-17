@@ -64,6 +64,10 @@ public class ProductWithRelations implements AdditionalDataHolder, Parsable {
      */
     private String id;
     /**
+     * The invoiceDescription property
+     */
+    private String invoiceDescription;
+    /**
      * Only in the response when the request has `include=items`.
      */
     private java.util.List<InvoiceItem> items;
@@ -201,7 +205,7 @@ public class ProductWithRelations implements AdditionalDataHolder, Parsable {
      */
     @jakarta.annotation.Nonnull
     public Map<String, java.util.function.Consumer<ParseNode>> getFieldDeserializers() {
-        final HashMap<String, java.util.function.Consumer<ParseNode>> deserializerMap = new HashMap<String, java.util.function.Consumer<ParseNode>>(21);
+        final HashMap<String, java.util.function.Consumer<ParseNode>> deserializerMap = new HashMap<String, java.util.function.Consumer<ParseNode>>(22);
         deserializerMap.put("amountPerUnit", (n) -> { this.setAmountPerUnit(n.getDoubleValue()); });
         deserializerMap.put("auditLogs", (n) -> { this.setAuditLogs(n.getCollectionOfObjectValues(AuditLog::createFromDiscriminatorValue)); });
         deserializerMap.put("configuredActions", (n) -> { this.setConfiguredActions(n.getCollectionOfObjectValues(ProductConfiguredAction::createFromDiscriminatorValue)); });
@@ -214,6 +218,7 @@ public class ProductWithRelations implements AdditionalDataHolder, Parsable {
         deserializerMap.put("guardAdditionalLedgers", (n) -> { this.setGuardAdditionalLedgers(n.getCollectionOfPrimitiveValues(Double.class)); });
         deserializerMap.put("guardCustomerLedgerBalance", (n) -> { this.setGuardCustomerLedgerBalance(n.getBooleanValue()); });
         deserializerMap.put("id", (n) -> { this.setId(n.getStringValue()); });
+        deserializerMap.put("invoiceDescription", (n) -> { this.setInvoiceDescription(n.getStringValue()); });
         deserializerMap.put("items", (n) -> { this.setItems(n.getCollectionOfObjectValues(InvoiceItem::createFromDiscriminatorValue)); });
         deserializerMap.put("ledger", (n) -> { this.setLedger(n.getDoubleValue()); });
         deserializerMap.put("metadata", (n) -> { this.setMetadata(n.getObjectValue(ProductWithRelationsMetadata::createFromDiscriminatorValue)); });
@@ -248,6 +253,14 @@ public class ProductWithRelations implements AdditionalDataHolder, Parsable {
     @jakarta.annotation.Nullable
     public String getId() {
         return this.id;
+    }
+    /**
+     * Gets the invoiceDescription property value. The invoiceDescription property
+     * @return a {@link String}
+     */
+    @jakarta.annotation.Nullable
+    public String getInvoiceDescription() {
+        return this.invoiceDescription;
     }
     /**
      * Gets the items property value. Only in the response when the request has `include=items`.
@@ -339,6 +352,7 @@ public class ProductWithRelations implements AdditionalDataHolder, Parsable {
         writer.writeCollectionOfPrimitiveValues("guardAdditionalLedgers", this.getGuardAdditionalLedgers());
         writer.writeBooleanValue("guardCustomerLedgerBalance", this.getGuardCustomerLedgerBalance());
         writer.writeStringValue("id", this.getId());
+        writer.writeStringValue("invoiceDescription", this.getInvoiceDescription());
         writer.writeCollectionOfObjectValues("items", this.getItems());
         writer.writeDoubleValue("ledger", this.getLedger());
         writer.writeObjectValue("metadata", this.getMetadata());
@@ -440,6 +454,13 @@ public class ProductWithRelations implements AdditionalDataHolder, Parsable {
      */
     public void setId(@jakarta.annotation.Nullable final String value) {
         this.id = value;
+    }
+    /**
+     * Sets the invoiceDescription property value. The invoiceDescription property
+     * @param value Value to set for the invoiceDescription property.
+     */
+    public void setInvoiceDescription(@jakarta.annotation.Nullable final String value) {
+        this.invoiceDescription = value;
     }
     /**
      * Sets the items property value. Only in the response when the request has `include=items`.

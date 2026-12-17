@@ -42,6 +42,10 @@ public class ProductsPostRequestBody implements AdditionalDataHolder, Parsable {
      */
     private Boolean guardCustomerLedgerBalance;
     /**
+     * The invoiceDescription property
+     */
+    private String invoiceDescription;
+    /**
      * The ledger property
      */
     private Double ledger;
@@ -132,7 +136,7 @@ public class ProductsPostRequestBody implements AdditionalDataHolder, Parsable {
      */
     @jakarta.annotation.Nonnull
     public Map<String, java.util.function.Consumer<ParseNode>> getFieldDeserializers() {
-        final HashMap<String, java.util.function.Consumer<ParseNode>> deserializerMap = new HashMap<String, java.util.function.Consumer<ParseNode>>(12);
+        final HashMap<String, java.util.function.Consumer<ParseNode>> deserializerMap = new HashMap<String, java.util.function.Consumer<ParseNode>>(13);
         deserializerMap.put("amountPerUnit", (n) -> { this.setAmountPerUnit(n.getDoubleValue()); });
         deserializerMap.put("configuredActions", (n) -> { this.setConfiguredActions(n.getCollectionOfObjectValues(ProductsPostRequestBodyConfiguredActions::createFromDiscriminatorValue)); });
         deserializerMap.put("customFields", (n) -> { this.setCustomFields(n.getObjectValue(ProductsPostRequestBodyCustomFields::createFromDiscriminatorValue)); });
@@ -140,6 +144,7 @@ public class ProductsPostRequestBody implements AdditionalDataHolder, Parsable {
         deserializerMap.put("disabled", (n) -> { this.setDisabled(n.getBooleanValue()); });
         deserializerMap.put("guardAdditionalLedgers", (n) -> { this.setGuardAdditionalLedgers(n.getCollectionOfPrimitiveValues(Integer.class)); });
         deserializerMap.put("guardCustomerLedgerBalance", (n) -> { this.setGuardCustomerLedgerBalance(n.getBooleanValue()); });
+        deserializerMap.put("invoiceDescription", (n) -> { this.setInvoiceDescription(n.getStringValue()); });
         deserializerMap.put("ledger", (n) -> { this.setLedger(n.getDoubleValue()); });
         deserializerMap.put("metadata", (n) -> { this.setMetadata(n.getObjectValue(ProductsPostRequestBodyMetadata::createFromDiscriminatorValue)); });
         deserializerMap.put("name", (n) -> { this.setName(n.getStringValue()); });
@@ -162,6 +167,14 @@ public class ProductsPostRequestBody implements AdditionalDataHolder, Parsable {
     @jakarta.annotation.Nullable
     public Boolean getGuardCustomerLedgerBalance() {
         return this.guardCustomerLedgerBalance;
+    }
+    /**
+     * Gets the invoiceDescription property value. The invoiceDescription property
+     * @return a {@link String}
+     */
+    @jakarta.annotation.Nullable
+    public String getInvoiceDescription() {
+        return this.invoiceDescription;
     }
     /**
      * Gets the ledger property value. The ledger property
@@ -216,6 +229,7 @@ public class ProductsPostRequestBody implements AdditionalDataHolder, Parsable {
         writer.writeBooleanValue("disabled", this.getDisabled());
         writer.writeCollectionOfPrimitiveValues("guardAdditionalLedgers", this.getGuardAdditionalLedgers());
         writer.writeBooleanValue("guardCustomerLedgerBalance", this.getGuardCustomerLedgerBalance());
+        writer.writeStringValue("invoiceDescription", this.getInvoiceDescription());
         writer.writeDoubleValue("ledger", this.getLedger());
         writer.writeObjectValue("metadata", this.getMetadata());
         writer.writeStringValue("name", this.getName());
@@ -278,6 +292,13 @@ public class ProductsPostRequestBody implements AdditionalDataHolder, Parsable {
      */
     public void setGuardCustomerLedgerBalance(@jakarta.annotation.Nullable final Boolean value) {
         this.guardCustomerLedgerBalance = value;
+    }
+    /**
+     * Sets the invoiceDescription property value. The invoiceDescription property
+     * @param value Value to set for the invoiceDescription property.
+     */
+    public void setInvoiceDescription(@jakarta.annotation.Nullable final String value) {
+        this.invoiceDescription = value;
     }
     /**
      * Sets the ledger property value. The ledger property

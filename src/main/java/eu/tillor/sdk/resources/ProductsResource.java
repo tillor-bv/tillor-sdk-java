@@ -25,7 +25,7 @@ public final class ProductsResource {
          */
         public Integer limit;
         /**
-         * Accepts: "id" | "name" | "description" | "amountPerUnit" | "ledger" | "taxPercentage" | "taxRegime" | "disabled" | "metadata" | "customFields" | "createdAt" | "updatedAt" | "guardCustomerLedgerBalance" | "guardAdditionalLedgers".
+         * Accepts: "id" | "name" | "description" | "amountPerUnit" | "ledger" | "taxPercentage" | "taxRegime" | "disabled" | "metadata" | "customFields" | "createdAt" | "updatedAt" | "invoiceDescription" | "guardCustomerLedgerBalance" | "guardAdditionalLedgers".
          * The values are in {@link SortBy}.
          */
         public SortBy sortBy;
@@ -87,6 +87,11 @@ public final class ProductsResource {
          * Build it with {@link eu.tillor.sdk.Filter}.
          */
         public eu.tillor.sdk.Filter description;
+        /**
+         * Accepts: string | string[] | {in, contains, startsWith, endsWith, mode}.
+         * Build it with {@link eu.tillor.sdk.Filter}.
+         */
+        public eu.tillor.sdk.Filter invoiceDescription;
         /**
          * Accepts: {key: value}.
          */
@@ -224,6 +229,7 @@ public final class ProductsResource {
             CustomFields("customFields"),
             CreatedAt("createdAt"),
             UpdatedAt("updatedAt"),
+            InvoiceDescription("invoiceDescription"),
             GuardCustomerLedgerBalance("guardCustomerLedgerBalance"),
             GuardAdditionalLedgers("guardAdditionalLedgers");
 
@@ -380,6 +386,7 @@ public final class ProductsResource {
             query.put("updatedAt", updatedAt);
             query.put("name", name);
             query.put("description", description);
+            query.put("invoiceDescription", invoiceDescription);
             query.put("metadata", metadata);
             query.put("customFields", customFields);
             query.put("hasItems", hasItems);

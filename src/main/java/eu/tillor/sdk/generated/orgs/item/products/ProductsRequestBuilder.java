@@ -42,7 +42,7 @@ public class ProductsRequestBuilder extends BaseRequestBuilder {
      * @param requestAdapter The request adapter to use to execute the requests.
      */
     public ProductsRequestBuilder(@jakarta.annotation.Nonnull final HashMap<String, Object> pathParameters, @jakarta.annotation.Nonnull final RequestAdapter requestAdapter) {
-        super(requestAdapter, "{+baseurl}/orgs/{organizationId}/products{?amountPerUnit*,auditLogId*,configuredActionId*,configuredActionType*,createdAt*,customFields*,description*,disabled*,eventLogId*,extendOccupationId*,guardCustomerLedgerBalance*,hasAuditLogs*,hasConfiguredActions*,hasEventLogs*,hasExtendOccupations*,hasItems*,hasNoAuditLogs*,hasNoConfiguredActions*,hasNoEventLogs*,hasNoExtendOccupations*,hasNoItems*,hasNoPriceChanges*,hasNoTasks*,hasPriceChanges*,hasTasks*,include*,itemId*,ledger*,limit*,metadata*,meterConsumptionCustomerType*,meterConsumptionMeterType*,name*,page*,priceChangeId*,search*,sortBy*,sortDir*,taskId*,taxPercentage*,taxRegime*,updatedAt*,vat*}", pathParameters);
+        super(requestAdapter, "{+baseurl}/orgs/{organizationId}/products{?amountPerUnit*,auditLogId*,configuredActionId*,configuredActionType*,createdAt*,customFields*,description*,disabled*,eventLogId*,extendOccupationId*,guardCustomerLedgerBalance*,hasAuditLogs*,hasConfiguredActions*,hasEventLogs*,hasExtendOccupations*,hasItems*,hasNoAuditLogs*,hasNoConfiguredActions*,hasNoEventLogs*,hasNoExtendOccupations*,hasNoItems*,hasNoPriceChanges*,hasNoTasks*,hasPriceChanges*,hasTasks*,include*,invoiceDescription*,itemId*,ledger*,limit*,metadata*,meterConsumptionCustomerType*,meterConsumptionMeterType*,name*,page*,priceChangeId*,search*,sortBy*,sortDir*,taskId*,taxPercentage*,taxRegime*,updatedAt*,vat*}", pathParameters);
     }
     /**
      * Instantiates a new {@link ProductsRequestBuilder} and sets the default values.
@@ -50,7 +50,7 @@ public class ProductsRequestBuilder extends BaseRequestBuilder {
      * @param requestAdapter The request adapter to use to execute the requests.
      */
     public ProductsRequestBuilder(@jakarta.annotation.Nonnull final String rawUrl, @jakarta.annotation.Nonnull final RequestAdapter requestAdapter) {
-        super(requestAdapter, "{+baseurl}/orgs/{organizationId}/products{?amountPerUnit*,auditLogId*,configuredActionId*,configuredActionType*,createdAt*,customFields*,description*,disabled*,eventLogId*,extendOccupationId*,guardCustomerLedgerBalance*,hasAuditLogs*,hasConfiguredActions*,hasEventLogs*,hasExtendOccupations*,hasItems*,hasNoAuditLogs*,hasNoConfiguredActions*,hasNoEventLogs*,hasNoExtendOccupations*,hasNoItems*,hasNoPriceChanges*,hasNoTasks*,hasPriceChanges*,hasTasks*,include*,itemId*,ledger*,limit*,metadata*,meterConsumptionCustomerType*,meterConsumptionMeterType*,name*,page*,priceChangeId*,search*,sortBy*,sortDir*,taskId*,taxPercentage*,taxRegime*,updatedAt*,vat*}", rawUrl);
+        super(requestAdapter, "{+baseurl}/orgs/{organizationId}/products{?amountPerUnit*,auditLogId*,configuredActionId*,configuredActionType*,createdAt*,customFields*,description*,disabled*,eventLogId*,extendOccupationId*,guardCustomerLedgerBalance*,hasAuditLogs*,hasConfiguredActions*,hasEventLogs*,hasExtendOccupations*,hasItems*,hasNoAuditLogs*,hasNoConfiguredActions*,hasNoEventLogs*,hasNoExtendOccupations*,hasNoItems*,hasNoPriceChanges*,hasNoTasks*,hasPriceChanges*,hasTasks*,include*,invoiceDescription*,itemId*,ledger*,limit*,metadata*,meterConsumptionCustomerType*,meterConsumptionMeterType*,name*,page*,priceChangeId*,search*,sortBy*,sortDir*,taskId*,taxPercentage*,taxRegime*,updatedAt*,vat*}", rawUrl);
     }
     /**
      * Lists all products with optional filtering and sorting. Filter by configured side-effect type via `configuredActionType` (include `null` for products without actions).
@@ -271,6 +271,8 @@ public class ProductsRequestBuilder extends BaseRequestBuilder {
         @jakarta.annotation.Nonnull
         public GetIncludeQueryParameterType[] include;
         @jakarta.annotation.Nullable
+        public String invoiceDescription;
+        @jakarta.annotation.Nullable
         public String itemId;
         @jakarta.annotation.Nullable
         public Double ledger;
@@ -338,6 +340,7 @@ public class ProductsRequestBuilder extends BaseRequestBuilder {
             allQueryParams.put("hasNoTasks", hasNoTasks);
             allQueryParams.put("hasPriceChanges", hasPriceChanges);
             allQueryParams.put("hasTasks", hasTasks);
+            allQueryParams.put("invoiceDescription", invoiceDescription);
             allQueryParams.put("itemId", itemId);
             allQueryParams.put("ledger", ledger);
             allQueryParams.put("limit", limit);

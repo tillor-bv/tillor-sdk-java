@@ -14,6 +14,10 @@ public class WithMeterGetResponseOccupationRentPeriod implements AdditionalDataH
      */
     private Map<String, Object> additionalData;
     /**
+     * Day of the month each rental month starts on, used when roundToNextPeriod is false; a month without that day starts on the 1st of the next. On update, omit it to keep the stored day and send null to clear it
+     */
+    private Integer anchorDay;
+    /**
      * The label property
      */
     private String label;
@@ -54,12 +58,21 @@ public class WithMeterGetResponseOccupationRentPeriod implements AdditionalDataH
         return eu.tillor.sdk.internal.Json.nativeValues(this.additionalData);
     }
     /**
+     * Gets the anchorDay property value. Day of the month each rental month starts on, used when roundToNextPeriod is false; a month without that day starts on the 1st of the next. On update, omit it to keep the stored day and send null to clear it
+     * @return a {@link Integer}
+     */
+    @jakarta.annotation.Nullable
+    public Integer getAnchorDay() {
+        return this.anchorDay;
+    }
+    /**
      * The deserialization information for the current model
      * @return a {@link Map<String, java.util.function.Consumer<ParseNode>>}
      */
     @jakarta.annotation.Nonnull
     public Map<String, java.util.function.Consumer<ParseNode>> getFieldDeserializers() {
-        final HashMap<String, java.util.function.Consumer<ParseNode>> deserializerMap = new HashMap<String, java.util.function.Consumer<ParseNode>>(4);
+        final HashMap<String, java.util.function.Consumer<ParseNode>> deserializerMap = new HashMap<String, java.util.function.Consumer<ParseNode>>(5);
+        deserializerMap.put("anchorDay", (n) -> { this.setAnchorDay(n.getIntegerValue()); });
         deserializerMap.put("label", (n) -> { this.setLabel(n.getStringValue()); });
         deserializerMap.put("monthCount", (n) -> { this.setMonthCount(n.getIntegerValue()); });
         deserializerMap.put("roundToNextPeriod", (n) -> { this.setRoundToNextPeriod(n.getBooleanValue()); });
@@ -104,6 +117,7 @@ public class WithMeterGetResponseOccupationRentPeriod implements AdditionalDataH
      */
     public void serialize(@jakarta.annotation.Nonnull final SerializationWriter writer) {
         Objects.requireNonNull(writer);
+        writer.writeIntegerValue("anchorDay", this.getAnchorDay());
         writer.writeStringValue("label", this.getLabel());
         writer.writeIntegerValue("monthCount", this.getMonthCount());
         writer.writeBooleanValue("roundToNextPeriod", this.getRoundToNextPeriod());
@@ -116,6 +130,13 @@ public class WithMeterGetResponseOccupationRentPeriod implements AdditionalDataH
      */
     public void setAdditionalData(@jakarta.annotation.Nullable final Map<String, Object> value) {
         this.additionalData = value;
+    }
+    /**
+     * Sets the anchorDay property value. Day of the month each rental month starts on, used when roundToNextPeriod is false; a month without that day starts on the 1st of the next. On update, omit it to keep the stored day and send null to clear it
+     * @param value Value to set for the anchorDay property.
+     */
+    public void setAnchorDay(@jakarta.annotation.Nullable final Integer value) {
+        this.anchorDay = value;
     }
     /**
      * Sets the label property value. The label property
