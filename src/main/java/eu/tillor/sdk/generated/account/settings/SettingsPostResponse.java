@@ -18,6 +18,10 @@ public class SettingsPostResponse implements AdditionalDataHolder, Parsable {
      */
     private Boolean showLedgerInProductSelect;
     /**
+     * The taskCardDensity property
+     */
+    private SettingsPostResponseTaskCardDensity taskCardDensity;
+    /**
      * Instantiates a new {@link SettingsPostResponse} and sets the default values.
      */
     public SettingsPostResponse() {
@@ -47,8 +51,9 @@ public class SettingsPostResponse implements AdditionalDataHolder, Parsable {
      */
     @jakarta.annotation.Nonnull
     public Map<String, java.util.function.Consumer<ParseNode>> getFieldDeserializers() {
-        final HashMap<String, java.util.function.Consumer<ParseNode>> deserializerMap = new HashMap<String, java.util.function.Consumer<ParseNode>>(1);
+        final HashMap<String, java.util.function.Consumer<ParseNode>> deserializerMap = new HashMap<String, java.util.function.Consumer<ParseNode>>(2);
         deserializerMap.put("showLedgerInProductSelect", (n) -> { this.setShowLedgerInProductSelect(n.getBooleanValue()); });
+        deserializerMap.put("taskCardDensity", (n) -> { this.setTaskCardDensity(n.getEnumValue(SettingsPostResponseTaskCardDensity::forValue)); });
         return deserializerMap;
     }
     /**
@@ -60,12 +65,21 @@ public class SettingsPostResponse implements AdditionalDataHolder, Parsable {
         return this.showLedgerInProductSelect;
     }
     /**
+     * Gets the taskCardDensity property value. The taskCardDensity property
+     * @return a {@link SettingsPostResponseTaskCardDensity}
+     */
+    @jakarta.annotation.Nullable
+    public SettingsPostResponseTaskCardDensity getTaskCardDensity() {
+        return this.taskCardDensity;
+    }
+    /**
      * Serializes information the current object
      * @param writer Serialization writer to use to serialize this model
      */
     public void serialize(@jakarta.annotation.Nonnull final SerializationWriter writer) {
         Objects.requireNonNull(writer);
         writer.writeBooleanValue("showLedgerInProductSelect", this.getShowLedgerInProductSelect());
+        writer.writeEnumValue("taskCardDensity", this.getTaskCardDensity());
         writer.writeAdditionalData(eu.tillor.sdk.internal.Json.nodeValues(this.getAdditionalData()));
     }
     /**
@@ -81,5 +95,12 @@ public class SettingsPostResponse implements AdditionalDataHolder, Parsable {
      */
     public void setShowLedgerInProductSelect(@jakarta.annotation.Nullable final Boolean value) {
         this.showLedgerInProductSelect = value;
+    }
+    /**
+     * Sets the taskCardDensity property value. The taskCardDensity property
+     * @param value Value to set for the taskCardDensity property.
+     */
+    public void setTaskCardDensity(@jakarta.annotation.Nullable final SettingsPostResponseTaskCardDensity value) {
+        this.taskCardDensity = value;
     }
 }

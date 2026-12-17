@@ -13,6 +13,10 @@ public class SettingsPostRequestBody implements Parsable {
      */
     private Boolean showLedgerInProductSelect;
     /**
+     * The taskCardDensity property
+     */
+    private SettingsPostRequestBodyTaskCardDensity taskCardDensity;
+    /**
      * Creates a new instance of the appropriate class based on discriminator value
      * @param parseNode The parse node to use to read the discriminator value and create the object
      * @return a {@link SettingsPostRequestBody}
@@ -28,8 +32,9 @@ public class SettingsPostRequestBody implements Parsable {
      */
     @jakarta.annotation.Nonnull
     public Map<String, java.util.function.Consumer<ParseNode>> getFieldDeserializers() {
-        final HashMap<String, java.util.function.Consumer<ParseNode>> deserializerMap = new HashMap<String, java.util.function.Consumer<ParseNode>>(1);
+        final HashMap<String, java.util.function.Consumer<ParseNode>> deserializerMap = new HashMap<String, java.util.function.Consumer<ParseNode>>(2);
         deserializerMap.put("showLedgerInProductSelect", (n) -> { this.setShowLedgerInProductSelect(n.getBooleanValue()); });
+        deserializerMap.put("taskCardDensity", (n) -> { this.setTaskCardDensity(n.getEnumValue(SettingsPostRequestBodyTaskCardDensity::forValue)); });
         return deserializerMap;
     }
     /**
@@ -41,12 +46,21 @@ public class SettingsPostRequestBody implements Parsable {
         return this.showLedgerInProductSelect;
     }
     /**
+     * Gets the taskCardDensity property value. The taskCardDensity property
+     * @return a {@link SettingsPostRequestBodyTaskCardDensity}
+     */
+    @jakarta.annotation.Nullable
+    public SettingsPostRequestBodyTaskCardDensity getTaskCardDensity() {
+        return this.taskCardDensity;
+    }
+    /**
      * Serializes information the current object
      * @param writer Serialization writer to use to serialize this model
      */
     public void serialize(@jakarta.annotation.Nonnull final SerializationWriter writer) {
         Objects.requireNonNull(writer);
         writer.writeBooleanValue("showLedgerInProductSelect", this.getShowLedgerInProductSelect());
+        writer.writeEnumValue("taskCardDensity", this.getTaskCardDensity());
     }
     /**
      * Sets the showLedgerInProductSelect property value. The showLedgerInProductSelect property
@@ -54,5 +68,12 @@ public class SettingsPostRequestBody implements Parsable {
      */
     public void setShowLedgerInProductSelect(@jakarta.annotation.Nullable final Boolean value) {
         this.showLedgerInProductSelect = value;
+    }
+    /**
+     * Sets the taskCardDensity property value. The taskCardDensity property
+     * @param value Value to set for the taskCardDensity property.
+     */
+    public void setTaskCardDensity(@jakarta.annotation.Nullable final SettingsPostRequestBodyTaskCardDensity value) {
+        this.taskCardDensity = value;
     }
 }
