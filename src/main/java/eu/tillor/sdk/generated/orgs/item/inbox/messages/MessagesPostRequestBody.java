@@ -7,6 +7,7 @@ import com.microsoft.kiota.serialization.SerializationWriter;
 import java.util.HashMap;
 import java.util.Map;
 import java.util.Objects;
+import java.util.UUID;
 @jakarta.annotation.Generated("com.microsoft.kiota")
 public class MessagesPostRequestBody implements AdditionalDataHolder, Parsable {
     /**
@@ -21,6 +22,10 @@ public class MessagesPostRequestBody implements AdditionalDataHolder, Parsable {
      * The body property
      */
     private String body;
+    /**
+     * The clientMessageId property
+     */
+    private UUID clientMessageId;
     /**
      * The forceWhatsAppTemplate property
      */
@@ -86,14 +91,23 @@ public class MessagesPostRequestBody implements AdditionalDataHolder, Parsable {
         return this.body;
     }
     /**
+     * Gets the clientMessageId property value. The clientMessageId property
+     * @return a {@link UUID}
+     */
+    @jakarta.annotation.Nullable
+    public UUID getClientMessageId() {
+        return this.clientMessageId;
+    }
+    /**
      * The deserialization information for the current model
      * @return a {@link Map<String, java.util.function.Consumer<ParseNode>>}
      */
     @jakarta.annotation.Nonnull
     public Map<String, java.util.function.Consumer<ParseNode>> getFieldDeserializers() {
-        final HashMap<String, java.util.function.Consumer<ParseNode>> deserializerMap = new HashMap<String, java.util.function.Consumer<ParseNode>>(8);
+        final HashMap<String, java.util.function.Consumer<ParseNode>> deserializerMap = new HashMap<String, java.util.function.Consumer<ParseNode>>(9);
         deserializerMap.put("attachmentIds", (n) -> { this.setAttachmentIds(n.getCollectionOfPrimitiveValues(String.class)); });
         deserializerMap.put("body", (n) -> { this.setBody(n.getStringValue()); });
+        deserializerMap.put("clientMessageId", (n) -> { this.setClientMessageId(n.getUUIDValue()); });
         deserializerMap.put("forceWhatsAppTemplate", (n) -> { this.setForceWhatsAppTemplate(n.getBooleanValue()); });
         deserializerMap.put("replyToMessageId", (n) -> { this.setReplyToMessageId(n.getStringValue()); });
         deserializerMap.put("sourceLocale", (n) -> { this.setSourceLocale(n.getStringValue()); });
@@ -158,6 +172,7 @@ public class MessagesPostRequestBody implements AdditionalDataHolder, Parsable {
         Objects.requireNonNull(writer);
         writer.writeCollectionOfPrimitiveValues("attachmentIds", this.getAttachmentIds());
         writer.writeStringValue("body", this.getBody());
+        writer.writeUUIDValue("clientMessageId", this.getClientMessageId());
         writer.writeBooleanValue("forceWhatsAppTemplate", this.getForceWhatsAppTemplate());
         writer.writeStringValue("replyToMessageId", this.getReplyToMessageId());
         writer.writeStringValue("sourceLocale", this.getSourceLocale());
@@ -186,6 +201,13 @@ public class MessagesPostRequestBody implements AdditionalDataHolder, Parsable {
      */
     public void setBody(@jakarta.annotation.Nullable final String value) {
         this.body = value;
+    }
+    /**
+     * Sets the clientMessageId property value. The clientMessageId property
+     * @param value Value to set for the clientMessageId property.
+     */
+    public void setClientMessageId(@jakarta.annotation.Nullable final UUID value) {
+        this.clientMessageId = value;
     }
     /**
      * Sets the forceWhatsAppTemplate property value. The forceWhatsAppTemplate property

@@ -100,7 +100,7 @@ public class InboxRequestBuilder extends BaseRequestBuilder {
      * @param requestAdapter The request adapter to use to execute the requests.
      */
     public InboxRequestBuilder(@jakarta.annotation.Nonnull final HashMap<String, Object> pathParameters, @jakarta.annotation.Nonnull final RequestAdapter requestAdapter) {
-        super(requestAdapter, "{+baseurl}/orgs/{organizationId}/inbox{?aiAssistantMode*,aiAssistantPausedUntil*,aiHandoffId*,channel*,contactId*,createdAt*,customerId*,emailReplyTokenId*,eventId*,externalThreadId*,hasAiHandoffs*,hasContact*,hasCustomer*,hasEmailReplyTokens*,hasEvents*,hasMessages*,hasNoAiHandoffs*,hasNoContact*,hasNoCustomer*,hasNoEmailReplyTokens*,hasNoEvents*,hasNoMessages*,hasNoTags*,hasNoTasks*,hasTags*,hasTasks*,hasUnread*,include*,lastMessageAt*,lastMessageDirection*,lastMessagePreview*,limit*,messageId*,page*,participantAvatarS3Folder*,participantAvatarS3Key*,participantCurrentPageUrl*,participantCustomFields*,participantDisplayName*,participantEmail*,participantExternalId*,participantIpAddress*,participantLastSeenAt*,participantLocale*,participantPhone*,participantTracingData*,participantTypingExpiresAt*,participantUnreadFollowupEmailSentAt*,participantUserAgent*,pinnedAt*,search*,sortBy*,sortDir*,staffTypingExpiresAt*,status*,tagId*,taskId*,updatedAt*}", pathParameters);
+        super(requestAdapter, "{+baseurl}/orgs/{organizationId}/inbox{?aiAssistantMode*,aiAssistantPausedUntil*,aiHandoffId*,channel*,contactId*,createdAt*,customerId*,emailReplyTokenId*,eventId*,externalThreadId*,hasAiHandoffs*,hasContact*,hasCustomer*,hasEmailReplyTokens*,hasEvents*,hasMessages*,hasNoAiHandoffs*,hasNoContact*,hasNoCustomer*,hasNoEmailReplyTokens*,hasNoEvents*,hasNoMessages*,hasNoSendOperations*,hasNoTags*,hasNoTasks*,hasSendOperations*,hasTags*,hasTasks*,hasUnread*,include*,lastMessageAt*,lastMessageDirection*,lastMessagePreview*,limit*,messageId*,page*,participantAvatarS3Folder*,participantAvatarS3Key*,participantCurrentPageUrl*,participantCustomFields*,participantDisplayName*,participantEmail*,participantExternalId*,participantIpAddress*,participantLastSeenAt*,participantLocale*,participantPhone*,participantTracingData*,participantTypingExpiresAt*,participantUnreadFollowupEmailSentAt*,participantUserAgent*,pinnedAt*,search*,sendOperationId*,sortBy*,sortDir*,staffTypingExpiresAt*,status*,tagId*,taskId*,updatedAt*}", pathParameters);
     }
     /**
      * Instantiates a new {@link InboxRequestBuilder} and sets the default values.
@@ -108,7 +108,7 @@ public class InboxRequestBuilder extends BaseRequestBuilder {
      * @param requestAdapter The request adapter to use to execute the requests.
      */
     public InboxRequestBuilder(@jakarta.annotation.Nonnull final String rawUrl, @jakarta.annotation.Nonnull final RequestAdapter requestAdapter) {
-        super(requestAdapter, "{+baseurl}/orgs/{organizationId}/inbox{?aiAssistantMode*,aiAssistantPausedUntil*,aiHandoffId*,channel*,contactId*,createdAt*,customerId*,emailReplyTokenId*,eventId*,externalThreadId*,hasAiHandoffs*,hasContact*,hasCustomer*,hasEmailReplyTokens*,hasEvents*,hasMessages*,hasNoAiHandoffs*,hasNoContact*,hasNoCustomer*,hasNoEmailReplyTokens*,hasNoEvents*,hasNoMessages*,hasNoTags*,hasNoTasks*,hasTags*,hasTasks*,hasUnread*,include*,lastMessageAt*,lastMessageDirection*,lastMessagePreview*,limit*,messageId*,page*,participantAvatarS3Folder*,participantAvatarS3Key*,participantCurrentPageUrl*,participantCustomFields*,participantDisplayName*,participantEmail*,participantExternalId*,participantIpAddress*,participantLastSeenAt*,participantLocale*,participantPhone*,participantTracingData*,participantTypingExpiresAt*,participantUnreadFollowupEmailSentAt*,participantUserAgent*,pinnedAt*,search*,sortBy*,sortDir*,staffTypingExpiresAt*,status*,tagId*,taskId*,updatedAt*}", rawUrl);
+        super(requestAdapter, "{+baseurl}/orgs/{organizationId}/inbox{?aiAssistantMode*,aiAssistantPausedUntil*,aiHandoffId*,channel*,contactId*,createdAt*,customerId*,emailReplyTokenId*,eventId*,externalThreadId*,hasAiHandoffs*,hasContact*,hasCustomer*,hasEmailReplyTokens*,hasEvents*,hasMessages*,hasNoAiHandoffs*,hasNoContact*,hasNoCustomer*,hasNoEmailReplyTokens*,hasNoEvents*,hasNoMessages*,hasNoSendOperations*,hasNoTags*,hasNoTasks*,hasSendOperations*,hasTags*,hasTasks*,hasUnread*,include*,lastMessageAt*,lastMessageDirection*,lastMessagePreview*,limit*,messageId*,page*,participantAvatarS3Folder*,participantAvatarS3Key*,participantCurrentPageUrl*,participantCustomFields*,participantDisplayName*,participantEmail*,participantExternalId*,participantIpAddress*,participantLastSeenAt*,participantLocale*,participantPhone*,participantTracingData*,participantTypingExpiresAt*,participantUnreadFollowupEmailSentAt*,participantUserAgent*,pinnedAt*,search*,sendOperationId*,sortBy*,sortDir*,staffTypingExpiresAt*,status*,tagId*,taskId*,updatedAt*}", rawUrl);
     }
     /**
      * Lists omnichannel inbox conversation threads for the organization.
@@ -242,9 +242,13 @@ public class InboxRequestBuilder extends BaseRequestBuilder {
         @jakarta.annotation.Nullable
         public Boolean hasNoMessages;
         @jakarta.annotation.Nullable
+        public Boolean hasNoSendOperations;
+        @jakarta.annotation.Nullable
         public Boolean hasNoTags;
         @jakarta.annotation.Nullable
         public Boolean hasNoTasks;
+        @jakarta.annotation.Nullable
+        public Boolean hasSendOperations;
         @jakarta.annotation.Nullable
         public Boolean hasTags;
         @jakarta.annotation.Nullable
@@ -300,6 +304,8 @@ public class InboxRequestBuilder extends BaseRequestBuilder {
         @jakarta.annotation.Nullable
         public String search;
         @jakarta.annotation.Nullable
+        public String sendOperationId;
+        @jakarta.annotation.Nullable
         public GetSortByQueryParameterType sortBy;
         @jakarta.annotation.Nullable
         public GetSortDirQueryParameterType sortDir;
@@ -344,8 +350,10 @@ public class InboxRequestBuilder extends BaseRequestBuilder {
             allQueryParams.put("hasNoEmailReplyTokens", hasNoEmailReplyTokens);
             allQueryParams.put("hasNoEvents", hasNoEvents);
             allQueryParams.put("hasNoMessages", hasNoMessages);
+            allQueryParams.put("hasNoSendOperations", hasNoSendOperations);
             allQueryParams.put("hasNoTags", hasNoTags);
             allQueryParams.put("hasNoTasks", hasNoTasks);
+            allQueryParams.put("hasSendOperations", hasSendOperations);
             allQueryParams.put("hasTags", hasTags);
             allQueryParams.put("hasTasks", hasTasks);
             allQueryParams.put("hasUnread", hasUnread);
@@ -372,6 +380,7 @@ public class InboxRequestBuilder extends BaseRequestBuilder {
             allQueryParams.put("participantUserAgent", participantUserAgent);
             allQueryParams.put("pinnedAt", pinnedAt);
             allQueryParams.put("search", search);
+            allQueryParams.put("sendOperationId", sendOperationId);
             allQueryParams.put("staffTypingExpiresAt", staffTypingExpiresAt);
             allQueryParams.put("status", status);
             allQueryParams.put("tagId", tagId);

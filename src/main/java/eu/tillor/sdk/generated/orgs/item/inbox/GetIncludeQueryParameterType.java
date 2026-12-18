@@ -12,7 +12,8 @@ public enum GetIncludeQueryParameterType implements ValuedEnum {
     Events("events"),
     AiHandoffs("aiHandoffs"),
     Tags("tags"),
-    Tasks("tasks");
+    Tasks("tasks"),
+    SendOperations("sendOperations");
     public final String value;
     GetIncludeQueryParameterType(final String value) {
         this.value = value;
@@ -31,6 +32,7 @@ public enum GetIncludeQueryParameterType implements ValuedEnum {
             case "aiHandoffs": return AiHandoffs;
             case "tags": return Tags;
             case "tasks": return Tasks;
+            case "sendOperations": return SendOperations;
             default: return null;
         }
     }

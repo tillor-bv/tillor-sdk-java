@@ -35,6 +35,10 @@ public class PrintQueueJobWithRelations implements AdditionalDataHolder, Parsabl
      */
     private OffsetDateTime createdAt;
     /**
+     * The dispatchRevision property
+     */
+    private Double dispatchRevision;
+    /**
      * Only in the response when the request has `include=document`.
      */
     private PrintQueueJobWithRelationsDocument document;
@@ -70,6 +74,10 @@ public class PrintQueueJobWithRelations implements AdditionalDataHolder, Parsabl
      * The lastError property
      */
     private String lastError;
+    /**
+     * The outcomeUncertain property
+     */
+    private Boolean outcomeUncertain;
     /**
      * Only in the response when the request has `include=paymentReport`.
      */
@@ -175,6 +183,14 @@ public class PrintQueueJobWithRelations implements AdditionalDataHolder, Parsabl
         return this.createdAt;
     }
     /**
+     * Gets the dispatchRevision property value. The dispatchRevision property
+     * @return a {@link Double}
+     */
+    @jakarta.annotation.Nullable
+    public Double getDispatchRevision() {
+        return this.dispatchRevision;
+    }
+    /**
      * Gets the document property value. Only in the response when the request has `include=document`.
      * @return a {@link PrintQueueJobWithRelationsDocument}
      */
@@ -196,12 +212,13 @@ public class PrintQueueJobWithRelations implements AdditionalDataHolder, Parsabl
      */
     @jakarta.annotation.Nonnull
     public Map<String, java.util.function.Consumer<ParseNode>> getFieldDeserializers() {
-        final HashMap<String, java.util.function.Consumer<ParseNode>> deserializerMap = new HashMap<String, java.util.function.Consumer<ParseNode>>(24);
+        final HashMap<String, java.util.function.Consumer<ParseNode>> deserializerMap = new HashMap<String, java.util.function.Consumer<ParseNode>>(26);
         deserializerMap.put("accessMethod", (n) -> { this.setAccessMethod(n.getObjectValue(PrintQueueJobWithRelationsAccessMethod::createFromDiscriminatorValue)); });
         deserializerMap.put("accessMethodId", (n) -> { this.setAccessMethodId(n.getStringValue()); });
         deserializerMap.put("attemptCount", (n) -> { this.setAttemptCount(n.getDoubleValue()); });
         deserializerMap.put("claimedAt", (n) -> { this.setClaimedAt(n.getOffsetDateTimeValue()); });
         deserializerMap.put("createdAt", (n) -> { this.setCreatedAt(n.getOffsetDateTimeValue()); });
+        deserializerMap.put("dispatchRevision", (n) -> { this.setDispatchRevision(n.getDoubleValue()); });
         deserializerMap.put("document", (n) -> { this.setDocument(n.getObjectValue(PrintQueueJobWithRelationsDocument::createFromDiscriminatorValue)); });
         deserializerMap.put("documentId", (n) -> { this.setDocumentId(n.getStringValue()); });
         deserializerMap.put("finishedAt", (n) -> { this.setFinishedAt(n.getOffsetDateTimeValue()); });
@@ -211,6 +228,7 @@ public class PrintQueueJobWithRelations implements AdditionalDataHolder, Parsabl
         deserializerMap.put("invoice", (n) -> { this.setInvoice(n.getObjectValue(PrintQueueJobWithRelationsInvoice::createFromDiscriminatorValue)); });
         deserializerMap.put("invoiceId", (n) -> { this.setInvoiceId(n.getStringValue()); });
         deserializerMap.put("lastError", (n) -> { this.setLastError(n.getStringValue()); });
+        deserializerMap.put("outcomeUncertain", (n) -> { this.setOutcomeUncertain(n.getBooleanValue()); });
         deserializerMap.put("paymentReport", (n) -> { this.setPaymentReport(n.getObjectValue(PrintQueueJobWithRelationsPaymentReport::createFromDiscriminatorValue)); });
         deserializerMap.put("paymentReportId", (n) -> { this.setPaymentReportId(n.getStringValue()); });
         deserializerMap.put("pdfUrl", (n) -> { this.setPdfUrl(n.getStringValue()); });
@@ -278,6 +296,14 @@ public class PrintQueueJobWithRelations implements AdditionalDataHolder, Parsabl
     @jakarta.annotation.Nullable
     public String getLastError() {
         return this.lastError;
+    }
+    /**
+     * Gets the outcomeUncertain property value. The outcomeUncertain property
+     * @return a {@link Boolean}
+     */
+    @jakarta.annotation.Nullable
+    public Boolean getOutcomeUncertain() {
+        return this.outcomeUncertain;
     }
     /**
      * Gets the paymentReport property value. Only in the response when the request has `include=paymentReport`.
@@ -370,6 +396,7 @@ public class PrintQueueJobWithRelations implements AdditionalDataHolder, Parsabl
         writer.writeDoubleValue("attemptCount", this.getAttemptCount());
         writer.writeOffsetDateTimeValue("claimedAt", this.getClaimedAt());
         writer.writeOffsetDateTimeValue("createdAt", this.getCreatedAt());
+        writer.writeDoubleValue("dispatchRevision", this.getDispatchRevision());
         writer.writeObjectValue("document", this.getDocument());
         writer.writeStringValue("documentId", this.getDocumentId());
         writer.writeOffsetDateTimeValue("finishedAt", this.getFinishedAt());
@@ -379,6 +406,7 @@ public class PrintQueueJobWithRelations implements AdditionalDataHolder, Parsabl
         writer.writeObjectValue("invoice", this.getInvoice());
         writer.writeStringValue("invoiceId", this.getInvoiceId());
         writer.writeStringValue("lastError", this.getLastError());
+        writer.writeBooleanValue("outcomeUncertain", this.getOutcomeUncertain());
         writer.writeObjectValue("paymentReport", this.getPaymentReport());
         writer.writeStringValue("paymentReportId", this.getPaymentReportId());
         writer.writeStringValue("pdfUrl", this.getPdfUrl());
@@ -432,6 +460,13 @@ public class PrintQueueJobWithRelations implements AdditionalDataHolder, Parsabl
      */
     public void setCreatedAt(@jakarta.annotation.Nullable final OffsetDateTime value) {
         this.createdAt = value;
+    }
+    /**
+     * Sets the dispatchRevision property value. The dispatchRevision property
+     * @param value Value to set for the dispatchRevision property.
+     */
+    public void setDispatchRevision(@jakarta.annotation.Nullable final Double value) {
+        this.dispatchRevision = value;
     }
     /**
      * Sets the document property value. Only in the response when the request has `include=document`.
@@ -495,6 +530,13 @@ public class PrintQueueJobWithRelations implements AdditionalDataHolder, Parsabl
      */
     public void setLastError(@jakarta.annotation.Nullable final String value) {
         this.lastError = value;
+    }
+    /**
+     * Sets the outcomeUncertain property value. The outcomeUncertain property
+     * @param value Value to set for the outcomeUncertain property.
+     */
+    public void setOutcomeUncertain(@jakarta.annotation.Nullable final Boolean value) {
+        this.outcomeUncertain = value;
     }
     /**
      * Sets the paymentReport property value. Only in the response when the request has `include=paymentReport`.

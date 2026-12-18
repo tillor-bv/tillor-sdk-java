@@ -39,7 +39,7 @@ public class PaymentsRequestBuilder extends BaseRequestBuilder {
         super(requestAdapter, "{+baseurl}/orgs/{organizationId}/terminals/{terminalId}/payments", rawUrl);
     }
     /**
-     * Executes a payment using a terminal.
+     * Executes a terminal payment. Send retry: true with the original operationId to explicitly retry an uncertain result.
      * @param body The request body
      * @return a {@link Payment}
      * @throws TillorError When receiving a 400 status code
@@ -59,7 +59,7 @@ public class PaymentsRequestBuilder extends BaseRequestBuilder {
         return post(body, null);
     }
     /**
-     * Executes a payment using a terminal.
+     * Executes a terminal payment. Send retry: true with the original operationId to explicitly retry an uncertain result.
      * @param body The request body
      * @param requestConfiguration Configuration for the request such as headers, query parameters, and middleware options.
      * @return a {@link Payment}
@@ -94,7 +94,7 @@ public class PaymentsRequestBuilder extends BaseRequestBuilder {
         return this.requestAdapter.send(requestInfo, errorMapping, Payment::createFromDiscriminatorValue);
     }
     /**
-     * Executes a payment using a terminal.
+     * Executes a terminal payment. Send retry: true with the original operationId to explicitly retry an uncertain result.
      * @param body The request body
      * @return a {@link RequestInformation}
      */
@@ -103,7 +103,7 @@ public class PaymentsRequestBuilder extends BaseRequestBuilder {
         return toPostRequestInformation(body, null);
     }
     /**
-     * Executes a payment using a terminal.
+     * Executes a terminal payment. Send retry: true with the original operationId to explicitly retry an uncertain result.
      * @param body The request body
      * @param requestConfiguration Configuration for the request such as headers, query parameters, and middleware options.
      * @return a {@link RequestInformation}

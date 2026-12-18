@@ -19,6 +19,8 @@ public enum GetSortByQueryParameterType implements ValuedEnum {
     ScheduledAt("scheduledAt"),
     AttemptCount("attemptCount"),
     LastError("lastError"),
+    OutcomeUncertain("outcomeUncertain"),
+    DispatchRevision("dispatchRevision"),
     ClaimedAt("claimedAt"),
     FinishedAt("finishedAt"),
     CreatedAt("createdAt"),
@@ -47,6 +49,8 @@ public enum GetSortByQueryParameterType implements ValuedEnum {
             case "scheduledAt": return ScheduledAt;
             case "attemptCount": return AttemptCount;
             case "lastError": return LastError;
+            case "outcomeUncertain": return OutcomeUncertain;
+            case "dispatchRevision": return DispatchRevision;
             case "claimedAt": return ClaimedAt;
             case "finishedAt": return FinishedAt;
             case "createdAt": return CreatedAt;

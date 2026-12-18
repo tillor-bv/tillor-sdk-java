@@ -4,7 +4,7 @@
   <modelVersion>4.0.0</modelVersion>
   <groupId>eu.tillor</groupId>
   <artifactId>tillor-java</artifactId>
-  <version>0.8.2</version>
+  <version>0.9.0</version>
   <packaging>jar</packaging>
   <name>Tillor SDK for Java</name>
   <description>Official Tillor API SDK for Java</description>

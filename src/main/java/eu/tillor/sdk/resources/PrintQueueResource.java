@@ -25,7 +25,7 @@ public final class PrintQueueResource {
          */
         public Integer limit;
         /**
-         * Accepts: "id" | "type" | "referenceId" | "status" | "invoiceId" | "paymentReportId" | "accessMethodId" | "identityDocumentScanId" | "taskId" | "documentId" | "pdfUrl" | "scheduledAt" | "attemptCount" | "lastError" | "claimedAt" | "finishedAt" | "createdAt" | "updatedAt".
+         * Accepts: "id" | "type" | "referenceId" | "status" | "invoiceId" | "paymentReportId" | "accessMethodId" | "identityDocumentScanId" | "taskId" | "documentId" | "pdfUrl" | "scheduledAt" | "attemptCount" | "lastError" | "outcomeUncertain" | "dispatchRevision" | "claimedAt" | "finishedAt" | "createdAt" | "updatedAt".
          * The values are in {@link SortBy}.
          */
         public SortBy sortBy;
@@ -80,10 +80,19 @@ public final class PrintQueueResource {
          */
         public eu.tillor.sdk.Filter status;
         /**
+         * Accepts: boolean.
+         */
+        public Boolean outcomeUncertain;
+        /**
          * Accepts: number | {or} | {min, max, eq}.
          * Build it with {@link eu.tillor.sdk.Filter}.
          */
         public eu.tillor.sdk.Filter attemptCount;
+        /**
+         * Accepts: number | {or} | {min, max, eq}.
+         * Build it with {@link eu.tillor.sdk.Filter}.
+         */
+        public eu.tillor.sdk.Filter dispatchRevision;
         /**
          * Accepts: {from, to}.
          * Build it with {@link eu.tillor.sdk.Filter}.
@@ -189,6 +198,8 @@ public final class PrintQueueResource {
             ScheduledAt("scheduledAt"),
             AttemptCount("attemptCount"),
             LastError("lastError"),
+            OutcomeUncertain("outcomeUncertain"),
+            DispatchRevision("dispatchRevision"),
             ClaimedAt("claimedAt"),
             FinishedAt("finishedAt"),
             CreatedAt("createdAt"),
@@ -304,7 +315,9 @@ public final class PrintQueueResource {
             query.put("documentId", documentId);
             query.put("type", type);
             query.put("status", status);
+            query.put("outcomeUncertain", outcomeUncertain);
             query.put("attemptCount", attemptCount);
+            query.put("dispatchRevision", dispatchRevision);
             query.put("scheduledAt", scheduledAt);
             query.put("claimedAt", claimedAt);
             query.put("finishedAt", finishedAt);

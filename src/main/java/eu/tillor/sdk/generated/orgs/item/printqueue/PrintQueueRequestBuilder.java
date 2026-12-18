@@ -68,7 +68,7 @@ public class PrintQueueRequestBuilder extends BaseRequestBuilder {
      * @param requestAdapter The request adapter to use to execute the requests.
      */
     public PrintQueueRequestBuilder(@jakarta.annotation.Nonnull final HashMap<String, Object> pathParameters, @jakarta.annotation.Nonnull final RequestAdapter requestAdapter) {
-        super(requestAdapter, "{+baseurl}/orgs/{organizationId}/print-queue{?accessMethodId*,attemptCount*,claimedAt*,createdAt*,documentId*,finishedAt*,hasAccessMethod*,hasDocument*,hasIdentityDocumentScan*,hasInvoice*,hasNoAccessMethod*,hasNoDocument*,hasNoIdentityDocumentScan*,hasNoInvoice*,hasNoPaymentReport*,hasNoTask*,hasPaymentReport*,hasTask*,identityDocumentScanId*,include*,invoiceId*,lastError*,limit*,page*,paymentReportId*,pdfUrl*,referenceId*,scheduledAt*,sortBy*,sortDir*,status*,taskId*,type*,updatedAt*}", pathParameters);
+        super(requestAdapter, "{+baseurl}/orgs/{organizationId}/print-queue{?accessMethodId*,attemptCount*,claimedAt*,createdAt*,dispatchRevision*,documentId*,finishedAt*,hasAccessMethod*,hasDocument*,hasIdentityDocumentScan*,hasInvoice*,hasNoAccessMethod*,hasNoDocument*,hasNoIdentityDocumentScan*,hasNoInvoice*,hasNoPaymentReport*,hasNoTask*,hasPaymentReport*,hasTask*,identityDocumentScanId*,include*,invoiceId*,lastError*,limit*,outcomeUncertain*,page*,paymentReportId*,pdfUrl*,referenceId*,scheduledAt*,sortBy*,sortDir*,status*,taskId*,type*,updatedAt*}", pathParameters);
     }
     /**
      * Instantiates a new {@link PrintQueueRequestBuilder} and sets the default values.
@@ -76,7 +76,7 @@ public class PrintQueueRequestBuilder extends BaseRequestBuilder {
      * @param requestAdapter The request adapter to use to execute the requests.
      */
     public PrintQueueRequestBuilder(@jakarta.annotation.Nonnull final String rawUrl, @jakarta.annotation.Nonnull final RequestAdapter requestAdapter) {
-        super(requestAdapter, "{+baseurl}/orgs/{organizationId}/print-queue{?accessMethodId*,attemptCount*,claimedAt*,createdAt*,documentId*,finishedAt*,hasAccessMethod*,hasDocument*,hasIdentityDocumentScan*,hasInvoice*,hasNoAccessMethod*,hasNoDocument*,hasNoIdentityDocumentScan*,hasNoInvoice*,hasNoPaymentReport*,hasNoTask*,hasPaymentReport*,hasTask*,identityDocumentScanId*,include*,invoiceId*,lastError*,limit*,page*,paymentReportId*,pdfUrl*,referenceId*,scheduledAt*,sortBy*,sortDir*,status*,taskId*,type*,updatedAt*}", rawUrl);
+        super(requestAdapter, "{+baseurl}/orgs/{organizationId}/print-queue{?accessMethodId*,attemptCount*,claimedAt*,createdAt*,dispatchRevision*,documentId*,finishedAt*,hasAccessMethod*,hasDocument*,hasIdentityDocumentScan*,hasInvoice*,hasNoAccessMethod*,hasNoDocument*,hasNoIdentityDocumentScan*,hasNoInvoice*,hasNoPaymentReport*,hasNoTask*,hasPaymentReport*,hasTask*,identityDocumentScanId*,include*,invoiceId*,lastError*,limit*,outcomeUncertain*,page*,paymentReportId*,pdfUrl*,referenceId*,scheduledAt*,sortBy*,sortDir*,status*,taskId*,type*,updatedAt*}", rawUrl);
     }
     /**
      * Lists print queue jobs with pagination, filtering, and sorting. Use status and type filters to monitor pending, processing, completed, or failed jobs.
@@ -174,6 +174,8 @@ public class PrintQueueRequestBuilder extends BaseRequestBuilder {
         @jakarta.annotation.Nullable
         public String createdAt;
         @jakarta.annotation.Nullable
+        public Double dispatchRevision;
+        @jakarta.annotation.Nullable
         public String documentId;
         @jakarta.annotation.Nullable
         public String finishedAt;
@@ -212,6 +214,8 @@ public class PrintQueueRequestBuilder extends BaseRequestBuilder {
         @jakarta.annotation.Nullable
         public Integer limit;
         @jakarta.annotation.Nullable
+        public Boolean outcomeUncertain;
+        @jakarta.annotation.Nullable
         public Integer page;
         @jakarta.annotation.Nullable
         public String paymentReportId;
@@ -246,6 +250,7 @@ public class PrintQueueRequestBuilder extends BaseRequestBuilder {
             allQueryParams.put("attemptCount", attemptCount);
             allQueryParams.put("claimedAt", claimedAt);
             allQueryParams.put("createdAt", createdAt);
+            allQueryParams.put("dispatchRevision", dispatchRevision);
             allQueryParams.put("documentId", documentId);
             allQueryParams.put("finishedAt", finishedAt);
             allQueryParams.put("hasAccessMethod", hasAccessMethod);
@@ -264,6 +269,7 @@ public class PrintQueueRequestBuilder extends BaseRequestBuilder {
             allQueryParams.put("invoiceId", invoiceId);
             allQueryParams.put("lastError", lastError);
             allQueryParams.put("limit", limit);
+            allQueryParams.put("outcomeUncertain", outcomeUncertain);
             allQueryParams.put("page", page);
             allQueryParams.put("paymentReportId", paymentReportId);
             allQueryParams.put("pdfUrl", pdfUrl);

@@ -7,6 +7,7 @@ import com.microsoft.kiota.serialization.SerializationWriter;
 import java.util.HashMap;
 import java.util.Map;
 import java.util.Objects;
+import java.util.UUID;
 @jakarta.annotation.Generated("com.microsoft.kiota")
 public class PaymentsPostRequestBody implements AdditionalDataHolder, Parsable {
     /**
@@ -21,6 +22,14 @@ public class PaymentsPostRequestBody implements AdditionalDataHolder, Parsable {
      * The invoiceId property
      */
     private String invoiceId;
+    /**
+     * The operationId property
+     */
+    private UUID operationId;
+    /**
+     * The retry property
+     */
+    private Boolean retry;
     /**
      * Instantiates a new {@link PaymentsPostRequestBody} and sets the default values.
      */
@@ -59,9 +68,11 @@ public class PaymentsPostRequestBody implements AdditionalDataHolder, Parsable {
      */
     @jakarta.annotation.Nonnull
     public Map<String, java.util.function.Consumer<ParseNode>> getFieldDeserializers() {
-        final HashMap<String, java.util.function.Consumer<ParseNode>> deserializerMap = new HashMap<String, java.util.function.Consumer<ParseNode>>(2);
+        final HashMap<String, java.util.function.Consumer<ParseNode>> deserializerMap = new HashMap<String, java.util.function.Consumer<ParseNode>>(4);
         deserializerMap.put("amount", (n) -> { this.setAmount(n.getDoubleValue()); });
         deserializerMap.put("invoiceId", (n) -> { this.setInvoiceId(n.getStringValue()); });
+        deserializerMap.put("operationId", (n) -> { this.setOperationId(n.getUUIDValue()); });
+        deserializerMap.put("retry", (n) -> { this.setRetry(n.getBooleanValue()); });
         return deserializerMap;
     }
     /**
@@ -73,6 +84,22 @@ public class PaymentsPostRequestBody implements AdditionalDataHolder, Parsable {
         return this.invoiceId;
     }
     /**
+     * Gets the operationId property value. The operationId property
+     * @return a {@link UUID}
+     */
+    @jakarta.annotation.Nullable
+    public UUID getOperationId() {
+        return this.operationId;
+    }
+    /**
+     * Gets the retry property value. The retry property
+     * @return a {@link Boolean}
+     */
+    @jakarta.annotation.Nullable
+    public Boolean getRetry() {
+        return this.retry;
+    }
+    /**
      * Serializes information the current object
      * @param writer Serialization writer to use to serialize this model
      */
@@ -80,6 +107,8 @@ public class PaymentsPostRequestBody implements AdditionalDataHolder, Parsable {
         Objects.requireNonNull(writer);
         writer.writeDoubleValue("amount", this.getAmount());
         writer.writeStringValue("invoiceId", this.getInvoiceId());
+        writer.writeUUIDValue("operationId", this.getOperationId());
+        writer.writeBooleanValue("retry", this.getRetry());
         writer.writeAdditionalData(eu.tillor.sdk.internal.Json.nodeValues(this.getAdditionalData()));
     }
     /**
@@ -102,5 +131,19 @@ public class PaymentsPostRequestBody implements AdditionalDataHolder, Parsable {
      */
     public void setInvoiceId(@jakarta.annotation.Nullable final String value) {
         this.invoiceId = value;
+    }
+    /**
+     * Sets the operationId property value. The operationId property
+     * @param value Value to set for the operationId property.
+     */
+    public void setOperationId(@jakarta.annotation.Nullable final UUID value) {
+        this.operationId = value;
+    }
+    /**
+     * Sets the retry property value. The retry property
+     * @param value Value to set for the retry property.
+     */
+    public void setRetry(@jakarta.annotation.Nullable final Boolean value) {
+        this.retry = value;
     }
 }

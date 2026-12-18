@@ -64,7 +64,7 @@ public final class TerminalsResource {
     /**
      * Execute Terminal Payment
      *
-     * Executes a payment using a terminal.
+     * Executes a terminal payment. Send retry: true with the original operationId to explicitly retry an uncertain result.
      */
     public eu.tillor.sdk.generated.models.Payment executePayment(String terminalId, eu.tillor.sdk.generated.orgs.item.terminals.item.payments.PaymentsPostRequestBody body, RequestOptions request) {
         return ctx.send(Ops.O458, new String[] {terminalId}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.terminals.item.payments.PaymentsRequestBuilder(p, a), (b, c) -> b.post(body, rc -> c.accept(rc)), null, request);
@@ -73,7 +73,7 @@ public final class TerminalsResource {
     /**
      * Execute Terminal Payment
      *
-     * Executes a payment using a terminal.
+     * Executes a terminal payment. Send retry: true with the original operationId to explicitly retry an uncertain result.
      */
     public eu.tillor.sdk.generated.models.Payment executePayment(String terminalId, eu.tillor.sdk.generated.orgs.item.terminals.item.payments.PaymentsPostRequestBody body) {
         return executePayment(terminalId, body, null);

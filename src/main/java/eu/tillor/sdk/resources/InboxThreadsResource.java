@@ -40,7 +40,7 @@ public final class InboxThreadsResource {
          */
         public SortDir sortDir;
         /**
-         * Accepts: ("emailReplyTokens" | "customer" | "contact" | "messages" | "events" | "aiHandoffs" | "tags" | "tasks")[].
+         * Accepts: ("emailReplyTokens" | "customer" | "contact" | "messages" | "events" | "aiHandoffs" | "tags" | "tasks" | "sendOperations")[].
          * The values are in {@link Include}.
          */
         public java.util.List<Include> include;
@@ -240,6 +240,14 @@ public final class InboxThreadsResource {
          */
         public Boolean hasNoTasks;
         /**
+         * Accepts: boolean.
+         */
+        public Boolean hasSendOperations;
+        /**
+         * Accepts: boolean.
+         */
+        public Boolean hasNoSendOperations;
+        /**
          * Accepts: string | string[] | {in, contains, startsWith, endsWith, mode}.
          * Build it with {@link eu.tillor.sdk.Filter}.
          */
@@ -269,6 +277,11 @@ public final class InboxThreadsResource {
          * Build it with {@link eu.tillor.sdk.Filter}.
          */
         public eu.tillor.sdk.Filter taskId;
+        /**
+         * Accepts: string | string[] | {in, contains, startsWith, endsWith, mode}.
+         * Build it with {@link eu.tillor.sdk.Filter}.
+         */
+        public eu.tillor.sdk.Filter sendOperationId;
         /**
          * Accepts: boolean.
          */
@@ -362,7 +375,8 @@ public final class InboxThreadsResource {
             Events("events"),
             AiHandoffs("aiHandoffs"),
             Tags("tags"),
-            Tasks("tasks");
+            Tasks("tasks"),
+            SendOperations("sendOperations");
 
             private final String value;
 
@@ -497,12 +511,15 @@ public final class InboxThreadsResource {
             query.put("hasNoTags", hasNoTags);
             query.put("hasTasks", hasTasks);
             query.put("hasNoTasks", hasNoTasks);
+            query.put("hasSendOperations", hasSendOperations);
+            query.put("hasNoSendOperations", hasNoSendOperations);
             query.put("emailReplyTokenId", emailReplyTokenId);
             query.put("messageId", messageId);
             query.put("eventId", eventId);
             query.put("aiHandoffId", aiHandoffId);
             query.put("tagId", tagId);
             query.put("taskId", taskId);
+            query.put("sendOperationId", sendOperationId);
             query.put("hasCustomer", hasCustomer);
             query.put("hasNoCustomer", hasNoCustomer);
             query.put("hasContact", hasContact);
@@ -569,7 +586,7 @@ public final class InboxThreadsResource {
     /** Query parameters of {@code inbox.threads.get}. Unset fields are not sent. */
     public static final class GetQuery implements eu.tillor.sdk.internal.TillorQuery {
         /**
-         * Accepts: ("emailReplyTokens" | "customer" | "contact" | "messages" | "events" | "aiHandoffs" | "tags" | "tasks")[].
+         * Accepts: ("emailReplyTokens" | "customer" | "contact" | "messages" | "events" | "aiHandoffs" | "tags" | "tasks" | "sendOperations")[].
          * The values are in {@link Include}.
          */
         public java.util.List<Include> include;
@@ -583,7 +600,8 @@ public final class InboxThreadsResource {
             Events("events"),
             AiHandoffs("aiHandoffs"),
             Tags("tags"),
-            Tasks("tasks");
+            Tasks("tasks"),
+            SendOperations("sendOperations");
 
             private final String value;
 
@@ -653,7 +671,7 @@ public final class InboxThreadsResource {
     /** Query parameters of {@code inbox.threads.getParticipantProfile}. Unset fields are not sent. */
     public static final class GetParticipantProfileQuery implements eu.tillor.sdk.internal.TillorQuery {
         /**
-         * Accepts: ("emailReplyTokens" | "customer" | "contact" | "messages" | "events" | "aiHandoffs" | "tags" | "tasks")[].
+         * Accepts: ("emailReplyTokens" | "customer" | "contact" | "messages" | "events" | "aiHandoffs" | "tags" | "tasks" | "sendOperations")[].
          * The values are in {@link Include}.
          */
         public java.util.List<Include> include;
@@ -667,7 +685,8 @@ public final class InboxThreadsResource {
             Events("events"),
             AiHandoffs("aiHandoffs"),
             Tags("tags"),
-            Tasks("tasks");
+            Tasks("tasks"),
+            SendOperations("sendOperations");
 
             private final String value;
 
@@ -719,7 +738,7 @@ public final class InboxThreadsResource {
     /** Query parameters of {@code inbox.threads.getParticipantAvatar}. Unset fields are not sent. */
     public static final class GetParticipantAvatarQuery implements eu.tillor.sdk.internal.TillorQuery {
         /**
-         * Accepts: ("emailReplyTokens" | "customer" | "contact" | "messages" | "events" | "aiHandoffs" | "tags" | "tasks")[].
+         * Accepts: ("emailReplyTokens" | "customer" | "contact" | "messages" | "events" | "aiHandoffs" | "tags" | "tasks" | "sendOperations")[].
          * The values are in {@link Include}.
          */
         public java.util.List<Include> include;
@@ -733,7 +752,8 @@ public final class InboxThreadsResource {
             Events("events"),
             AiHandoffs("aiHandoffs"),
             Tags("tags"),
-            Tasks("tasks");
+            Tasks("tasks"),
+            SendOperations("sendOperations");
 
             private final String value;
 
@@ -821,7 +841,7 @@ public final class InboxThreadsResource {
     /** Query parameters of {@code inbox.threads.getTyping}. Unset fields are not sent. */
     public static final class GetTypingQuery implements eu.tillor.sdk.internal.TillorQuery {
         /**
-         * Accepts: ("emailReplyTokens" | "customer" | "contact" | "messages" | "events" | "aiHandoffs" | "tags" | "tasks")[].
+         * Accepts: ("emailReplyTokens" | "customer" | "contact" | "messages" | "events" | "aiHandoffs" | "tags" | "tasks" | "sendOperations")[].
          * The values are in {@link Include}.
          */
         public java.util.List<Include> include;
@@ -835,7 +855,8 @@ public final class InboxThreadsResource {
             Events("events"),
             AiHandoffs("aiHandoffs"),
             Tags("tags"),
-            Tasks("tasks");
+            Tasks("tasks"),
+            SendOperations("sendOperations");
 
             private final String value;
 

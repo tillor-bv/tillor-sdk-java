@@ -31,6 +31,10 @@ public class PrintQueueJob implements AdditionalDataHolder, Parsable {
      */
     private OffsetDateTime createdAt;
     /**
+     * The dispatchRevision property
+     */
+    private Double dispatchRevision;
+    /**
      * The documentId property
      */
     private String documentId;
@@ -54,6 +58,10 @@ public class PrintQueueJob implements AdditionalDataHolder, Parsable {
      * The lastError property
      */
     private String lastError;
+    /**
+     * The outcomeUncertain property
+     */
+    private Boolean outcomeUncertain;
     /**
      * The paymentReportId property
      */
@@ -143,6 +151,14 @@ public class PrintQueueJob implements AdditionalDataHolder, Parsable {
         return this.createdAt;
     }
     /**
+     * Gets the dispatchRevision property value. The dispatchRevision property
+     * @return a {@link Double}
+     */
+    @jakarta.annotation.Nullable
+    public Double getDispatchRevision() {
+        return this.dispatchRevision;
+    }
+    /**
      * Gets the documentId property value. The documentId property
      * @return a {@link String}
      */
@@ -156,17 +172,19 @@ public class PrintQueueJob implements AdditionalDataHolder, Parsable {
      */
     @jakarta.annotation.Nonnull
     public Map<String, java.util.function.Consumer<ParseNode>> getFieldDeserializers() {
-        final HashMap<String, java.util.function.Consumer<ParseNode>> deserializerMap = new HashMap<String, java.util.function.Consumer<ParseNode>>(18);
+        final HashMap<String, java.util.function.Consumer<ParseNode>> deserializerMap = new HashMap<String, java.util.function.Consumer<ParseNode>>(20);
         deserializerMap.put("accessMethodId", (n) -> { this.setAccessMethodId(n.getStringValue()); });
         deserializerMap.put("attemptCount", (n) -> { this.setAttemptCount(n.getDoubleValue()); });
         deserializerMap.put("claimedAt", (n) -> { this.setClaimedAt(n.getOffsetDateTimeValue()); });
         deserializerMap.put("createdAt", (n) -> { this.setCreatedAt(n.getOffsetDateTimeValue()); });
+        deserializerMap.put("dispatchRevision", (n) -> { this.setDispatchRevision(n.getDoubleValue()); });
         deserializerMap.put("documentId", (n) -> { this.setDocumentId(n.getStringValue()); });
         deserializerMap.put("finishedAt", (n) -> { this.setFinishedAt(n.getOffsetDateTimeValue()); });
         deserializerMap.put("id", (n) -> { this.setId(n.getStringValue()); });
         deserializerMap.put("identityDocumentScanId", (n) -> { this.setIdentityDocumentScanId(n.getStringValue()); });
         deserializerMap.put("invoiceId", (n) -> { this.setInvoiceId(n.getStringValue()); });
         deserializerMap.put("lastError", (n) -> { this.setLastError(n.getStringValue()); });
+        deserializerMap.put("outcomeUncertain", (n) -> { this.setOutcomeUncertain(n.getBooleanValue()); });
         deserializerMap.put("paymentReportId", (n) -> { this.setPaymentReportId(n.getStringValue()); });
         deserializerMap.put("pdfUrl", (n) -> { this.setPdfUrl(n.getStringValue()); });
         deserializerMap.put("referenceId", (n) -> { this.setReferenceId(n.getStringValue()); });
@@ -216,6 +234,14 @@ public class PrintQueueJob implements AdditionalDataHolder, Parsable {
     @jakarta.annotation.Nullable
     public String getLastError() {
         return this.lastError;
+    }
+    /**
+     * Gets the outcomeUncertain property value. The outcomeUncertain property
+     * @return a {@link Boolean}
+     */
+    @jakarta.annotation.Nullable
+    public Boolean getOutcomeUncertain() {
+        return this.outcomeUncertain;
     }
     /**
      * Gets the paymentReportId property value. The paymentReportId property
@@ -291,12 +317,14 @@ public class PrintQueueJob implements AdditionalDataHolder, Parsable {
         writer.writeDoubleValue("attemptCount", this.getAttemptCount());
         writer.writeOffsetDateTimeValue("claimedAt", this.getClaimedAt());
         writer.writeOffsetDateTimeValue("createdAt", this.getCreatedAt());
+        writer.writeDoubleValue("dispatchRevision", this.getDispatchRevision());
         writer.writeStringValue("documentId", this.getDocumentId());
         writer.writeOffsetDateTimeValue("finishedAt", this.getFinishedAt());
         writer.writeStringValue("id", this.getId());
         writer.writeStringValue("identityDocumentScanId", this.getIdentityDocumentScanId());
         writer.writeStringValue("invoiceId", this.getInvoiceId());
         writer.writeStringValue("lastError", this.getLastError());
+        writer.writeBooleanValue("outcomeUncertain", this.getOutcomeUncertain());
         writer.writeStringValue("paymentReportId", this.getPaymentReportId());
         writer.writeStringValue("pdfUrl", this.getPdfUrl());
         writer.writeStringValue("referenceId", this.getReferenceId());
@@ -343,6 +371,13 @@ public class PrintQueueJob implements AdditionalDataHolder, Parsable {
         this.createdAt = value;
     }
     /**
+     * Sets the dispatchRevision property value. The dispatchRevision property
+     * @param value Value to set for the dispatchRevision property.
+     */
+    public void setDispatchRevision(@jakarta.annotation.Nullable final Double value) {
+        this.dispatchRevision = value;
+    }
+    /**
      * Sets the documentId property value. The documentId property
      * @param value Value to set for the documentId property.
      */
@@ -383,6 +418,13 @@ public class PrintQueueJob implements AdditionalDataHolder, Parsable {
      */
     public void setLastError(@jakarta.annotation.Nullable final String value) {
         this.lastError = value;
+    }
+    /**
+     * Sets the outcomeUncertain property value. The outcomeUncertain property
+     * @param value Value to set for the outcomeUncertain property.
+     */
+    public void setOutcomeUncertain(@jakarta.annotation.Nullable final Boolean value) {
+        this.outcomeUncertain = value;
     }
     /**
      * Sets the paymentReportId property value. The paymentReportId property
