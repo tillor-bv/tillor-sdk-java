@@ -919,7 +919,7 @@ public final class InvoicesResource {
     /**
      * Update Invoice Mandate
      *
-     * Couples a customer mandate to the invoice, or clears it. Credit notes cannot use mandates. On booked invoices this creates a pending mandate payment immediately and sends it to the bank two days later.
+     * Couples a customer mandate to the invoice, or clears it. Credit notes cannot use mandates. On booked invoices this creates a pending mandate payment immediately and sends it to the bank two days later, so coupling a mandate to a booked invoice with an outstanding amount also requires payments:charge. Coupling on a draft and clearing need only invoices:write.
      */
     public eu.tillor.sdk.generated.models.Invoice updateMandate(String id, eu.tillor.sdk.generated.orgs.item.invoices.item.mandate.MandatePostRequestBody body, RequestOptions request) {
         return ctx.send(Ops.O259, new String[] {id}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.invoices.item.mandate.MandateRequestBuilder(p, a), (b, c) -> b.post(body, rc -> c.accept(rc)), null, request);
@@ -928,7 +928,7 @@ public final class InvoicesResource {
     /**
      * Update Invoice Mandate
      *
-     * Couples a customer mandate to the invoice, or clears it. Credit notes cannot use mandates. On booked invoices this creates a pending mandate payment immediately and sends it to the bank two days later.
+     * Couples a customer mandate to the invoice, or clears it. Credit notes cannot use mandates. On booked invoices this creates a pending mandate payment immediately and sends it to the bank two days later, so coupling a mandate to a booked invoice with an outstanding amount also requires payments:charge. Coupling on a draft and clearing need only invoices:write.
      */
     public eu.tillor.sdk.generated.models.Invoice updateMandate(String id, eu.tillor.sdk.generated.orgs.item.invoices.item.mandate.MandatePostRequestBody body) {
         return updateMandate(id, body, null);

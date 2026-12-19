@@ -52,7 +52,7 @@ public class MembershipsRequestBuilder extends BaseRequestBuilder {
         super(requestAdapter, "{+baseurl}/orgs/{organizationId}/organization/memberships{?include*,limit*,notificationPreferences*,organizationId*,page*,permissions*,sortBy*,sortDir*,userId*}", rawUrl);
     }
     /**
-     * Returns paginated organization memberships for the current organization. Supports filters, sorting, and optional includes (organization, user).
+     * Returns paginated organization memberships for the current organization. Supports filters, sorting, and optional includes. `user` gives the member&apos;s id, name and image, plus e-mail and phone for callers who may open the members settings (organization:memberships:write, organization:settings:read or :write, organization:integrations:read or :write). `organization` leaves out the VAT number, bank account and accountant addresses without organization:settings:read or :write.
      * @return a {@link MembershipsGetResponse}
      * @throws TillorError When receiving a 400 status code
      * @throws TillorError When receiving a 401 status code
@@ -71,7 +71,7 @@ public class MembershipsRequestBuilder extends BaseRequestBuilder {
         return get(null);
     }
     /**
-     * Returns paginated organization memberships for the current organization. Supports filters, sorting, and optional includes (organization, user).
+     * Returns paginated organization memberships for the current organization. Supports filters, sorting, and optional includes. `user` gives the member&apos;s id, name and image, plus e-mail and phone for callers who may open the members settings (organization:memberships:write, organization:settings:read or :write, organization:integrations:read or :write). `organization` leaves out the VAT number, bank account and accountant addresses without organization:settings:read or :write.
      * @param requestConfiguration Configuration for the request such as headers, query parameters, and middleware options.
      * @return a {@link MembershipsGetResponse}
      * @throws TillorError When receiving a 400 status code
@@ -104,7 +104,7 @@ public class MembershipsRequestBuilder extends BaseRequestBuilder {
         return this.requestAdapter.send(requestInfo, errorMapping, MembershipsGetResponse::createFromDiscriminatorValue);
     }
     /**
-     * Returns paginated organization memberships for the current organization. Supports filters, sorting, and optional includes (organization, user).
+     * Returns paginated organization memberships for the current organization. Supports filters, sorting, and optional includes. `user` gives the member&apos;s id, name and image, plus e-mail and phone for callers who may open the members settings (organization:memberships:write, organization:settings:read or :write, organization:integrations:read or :write). `organization` leaves out the VAT number, bank account and accountant addresses without organization:settings:read or :write.
      * @return a {@link RequestInformation}
      */
     @jakarta.annotation.Nonnull
@@ -112,7 +112,7 @@ public class MembershipsRequestBuilder extends BaseRequestBuilder {
         return toGetRequestInformation(null);
     }
     /**
-     * Returns paginated organization memberships for the current organization. Supports filters, sorting, and optional includes (organization, user).
+     * Returns paginated organization memberships for the current organization. Supports filters, sorting, and optional includes. `user` gives the member&apos;s id, name and image, plus e-mail and phone for callers who may open the members settings (organization:memberships:write, organization:settings:read or :write, organization:integrations:read or :write). `organization` leaves out the VAT number, bank account and accountant addresses without organization:settings:read or :write.
      * @param requestConfiguration Configuration for the request such as headers, query parameters, and middleware options.
      * @return a {@link RequestInformation}
      */
@@ -134,7 +134,7 @@ public class MembershipsRequestBuilder extends BaseRequestBuilder {
         return new MembershipsRequestBuilder(rawUrl, requestAdapter);
     }
     /**
-     * Returns paginated organization memberships for the current organization. Supports filters, sorting, and optional includes (organization, user).
+     * Returns paginated organization memberships for the current organization. Supports filters, sorting, and optional includes. `user` gives the member&apos;s id, name and image, plus e-mail and phone for callers who may open the members settings (organization:memberships:write, organization:settings:read or :write, organization:integrations:read or :write). `organization` leaves out the VAT number, bank account and accountant addresses without organization:settings:read or :write.
      */
     @jakarta.annotation.Generated("com.microsoft.kiota")
     public class GetQueryParameters implements QueryParameters {

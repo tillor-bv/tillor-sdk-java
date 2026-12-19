@@ -64,6 +64,10 @@ public class NativeDevices implements AdditionalDataHolder, Parsable {
      */
     private Double freeStorageMb;
     /**
+     * The hasSettingsPin property
+     */
+    private Boolean hasSettingsPin;
+    /**
      * The id property
      */
     private String id;
@@ -187,6 +191,18 @@ public class NativeDevices implements AdditionalDataHolder, Parsable {
      * The platform property
      */
     private String platform;
+    /**
+     * The registeredByUserId property
+     */
+    private String registeredByUserId;
+    /**
+     * The reportingAccountBoundAt property
+     */
+    private OffsetDateTime reportingAccountBoundAt;
+    /**
+     * The reportingAccountStatus property
+     */
+    private NativeDevicesReportingAccountStatus reportingAccountStatus;
     /**
      * The runtimeVersion property
      */
@@ -337,7 +353,7 @@ public class NativeDevices implements AdditionalDataHolder, Parsable {
      */
     @jakarta.annotation.Nonnull
     public Map<String, java.util.function.Consumer<ParseNode>> getFieldDeserializers() {
-        final HashMap<String, java.util.function.Consumer<ParseNode>> deserializerMap = new HashMap<String, java.util.function.Consumer<ParseNode>>(51);
+        final HashMap<String, java.util.function.Consumer<ParseNode>> deserializerMap = new HashMap<String, java.util.function.Consumer<ParseNode>>(55);
         deserializerMap.put("alertsEnabled", (n) -> { this.setAlertsEnabled(n.getBooleanValue()); });
         deserializerMap.put("appVersion", (n) -> { this.setAppVersion(n.getStringValue()); });
         deserializerMap.put("batteryLevel", (n) -> { this.setBatteryLevel(n.getDoubleValue()); });
@@ -350,6 +366,7 @@ public class NativeDevices implements AdditionalDataHolder, Parsable {
         deserializerMap.put("deviceLocale", (n) -> { this.setDeviceLocale(n.getStringValue()); });
         deserializerMap.put("deviceName", (n) -> { this.setDeviceName(n.getStringValue()); });
         deserializerMap.put("freeStorageMb", (n) -> { this.setFreeStorageMb(n.getDoubleValue()); });
+        deserializerMap.put("hasSettingsPin", (n) -> { this.setHasSettingsPin(n.getBooleanValue()); });
         deserializerMap.put("id", (n) -> { this.setId(n.getStringValue()); });
         deserializerMap.put("installationId", (n) -> { this.setInstallationId(n.getStringValue()); });
         deserializerMap.put("isCharging", (n) -> { this.setIsCharging(n.getBooleanValue()); });
@@ -381,6 +398,9 @@ public class NativeDevices implements AdditionalDataHolder, Parsable {
         deserializerMap.put("organizationId", (n) -> { this.setOrganizationId(n.getStringValue()); });
         deserializerMap.put("osVersion", (n) -> { this.setOsVersion(n.getStringValue()); });
         deserializerMap.put("platform", (n) -> { this.setPlatform(n.getStringValue()); });
+        deserializerMap.put("registeredByUserId", (n) -> { this.setRegisteredByUserId(n.getStringValue()); });
+        deserializerMap.put("reportingAccountBoundAt", (n) -> { this.setReportingAccountBoundAt(n.getOffsetDateTimeValue()); });
+        deserializerMap.put("reportingAccountStatus", (n) -> { this.setReportingAccountStatus(n.getEnumValue(NativeDevicesReportingAccountStatus::forValue)); });
         deserializerMap.put("runtimeVersion", (n) -> { this.setRuntimeVersion(n.getStringValue()); });
         deserializerMap.put("screenAsleep", (n) -> { this.setScreenAsleep(n.getBooleanValue()); });
         deserializerMap.put("screenshotAt", (n) -> { this.setScreenshotAt(n.getOffsetDateTimeValue()); });
@@ -398,6 +418,14 @@ public class NativeDevices implements AdditionalDataHolder, Parsable {
     @jakarta.annotation.Nullable
     public Double getFreeStorageMb() {
         return this.freeStorageMb;
+    }
+    /**
+     * Gets the hasSettingsPin property value. The hasSettingsPin property
+     * @return a {@link Boolean}
+     */
+    @jakarta.annotation.Nullable
+    public Boolean getHasSettingsPin() {
+        return this.hasSettingsPin;
     }
     /**
      * Gets the id property value. The id property
@@ -648,6 +676,30 @@ public class NativeDevices implements AdditionalDataHolder, Parsable {
         return this.platform;
     }
     /**
+     * Gets the registeredByUserId property value. The registeredByUserId property
+     * @return a {@link String}
+     */
+    @jakarta.annotation.Nullable
+    public String getRegisteredByUserId() {
+        return this.registeredByUserId;
+    }
+    /**
+     * Gets the reportingAccountBoundAt property value. The reportingAccountBoundAt property
+     * @return a {@link OffsetDateTime}
+     */
+    @jakarta.annotation.Nullable
+    public OffsetDateTime getReportingAccountBoundAt() {
+        return this.reportingAccountBoundAt;
+    }
+    /**
+     * Gets the reportingAccountStatus property value. The reportingAccountStatus property
+     * @return a {@link NativeDevicesReportingAccountStatus}
+     */
+    @jakarta.annotation.Nullable
+    public NativeDevicesReportingAccountStatus getReportingAccountStatus() {
+        return this.reportingAccountStatus;
+    }
+    /**
      * Gets the runtimeVersion property value. The runtimeVersion property
      * @return a {@link String}
      */
@@ -729,6 +781,7 @@ public class NativeDevices implements AdditionalDataHolder, Parsable {
         writer.writeStringValue("deviceLocale", this.getDeviceLocale());
         writer.writeStringValue("deviceName", this.getDeviceName());
         writer.writeDoubleValue("freeStorageMb", this.getFreeStorageMb());
+        writer.writeBooleanValue("hasSettingsPin", this.getHasSettingsPin());
         writer.writeStringValue("id", this.getId());
         writer.writeStringValue("installationId", this.getInstallationId());
         writer.writeBooleanValue("isCharging", this.getIsCharging());
@@ -760,6 +813,9 @@ public class NativeDevices implements AdditionalDataHolder, Parsable {
         writer.writeStringValue("organizationId", this.getOrganizationId());
         writer.writeStringValue("osVersion", this.getOsVersion());
         writer.writeStringValue("platform", this.getPlatform());
+        writer.writeStringValue("registeredByUserId", this.getRegisteredByUserId());
+        writer.writeOffsetDateTimeValue("reportingAccountBoundAt", this.getReportingAccountBoundAt());
+        writer.writeEnumValue("reportingAccountStatus", this.getReportingAccountStatus());
         writer.writeStringValue("runtimeVersion", this.getRuntimeVersion());
         writer.writeBooleanValue("screenAsleep", this.getScreenAsleep());
         writer.writeOffsetDateTimeValue("screenshotAt", this.getScreenshotAt());
@@ -860,6 +916,13 @@ public class NativeDevices implements AdditionalDataHolder, Parsable {
      */
     public void setFreeStorageMb(@jakarta.annotation.Nullable final Double value) {
         this.freeStorageMb = value;
+    }
+    /**
+     * Sets the hasSettingsPin property value. The hasSettingsPin property
+     * @param value Value to set for the hasSettingsPin property.
+     */
+    public void setHasSettingsPin(@jakarta.annotation.Nullable final Boolean value) {
+        this.hasSettingsPin = value;
     }
     /**
      * Sets the id property value. The id property
@@ -1077,6 +1140,27 @@ public class NativeDevices implements AdditionalDataHolder, Parsable {
      */
     public void setPlatform(@jakarta.annotation.Nullable final String value) {
         this.platform = value;
+    }
+    /**
+     * Sets the registeredByUserId property value. The registeredByUserId property
+     * @param value Value to set for the registeredByUserId property.
+     */
+    public void setRegisteredByUserId(@jakarta.annotation.Nullable final String value) {
+        this.registeredByUserId = value;
+    }
+    /**
+     * Sets the reportingAccountBoundAt property value. The reportingAccountBoundAt property
+     * @param value Value to set for the reportingAccountBoundAt property.
+     */
+    public void setReportingAccountBoundAt(@jakarta.annotation.Nullable final OffsetDateTime value) {
+        this.reportingAccountBoundAt = value;
+    }
+    /**
+     * Sets the reportingAccountStatus property value. The reportingAccountStatus property
+     * @param value Value to set for the reportingAccountStatus property.
+     */
+    public void setReportingAccountStatus(@jakarta.annotation.Nullable final NativeDevicesReportingAccountStatus value) {
+        this.reportingAccountStatus = value;
     }
     /**
      * Sets the runtimeVersion property value. The runtimeVersion property

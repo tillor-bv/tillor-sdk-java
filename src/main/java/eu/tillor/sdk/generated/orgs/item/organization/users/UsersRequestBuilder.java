@@ -38,7 +38,7 @@ public class UsersRequestBuilder extends BaseRequestBuilder {
         super(requestAdapter, "{+baseurl}/orgs/{organizationId}/organization/users", rawUrl);
     }
     /**
-     * Returns a list of users in the current organization.
+     * Returns the users of the current organization. `email` is null unless the caller may open the members settings (organization:memberships:write, organization:settings:read or :write, organization:integrations:read or :write); `phone` is also given with calls:write.
      * @return a {@link java.util.List<Users>}
      * @throws TillorError When receiving a 400 status code
      * @throws TillorError When receiving a 401 status code
@@ -57,7 +57,7 @@ public class UsersRequestBuilder extends BaseRequestBuilder {
         return get(null);
     }
     /**
-     * Returns a list of users in the current organization.
+     * Returns the users of the current organization. `email` is null unless the caller may open the members settings (organization:memberships:write, organization:settings:read or :write, organization:integrations:read or :write); `phone` is also given with calls:write.
      * @param requestConfiguration Configuration for the request such as headers, query parameters, and middleware options.
      * @return a {@link java.util.List<Users>}
      * @throws TillorError When receiving a 400 status code
@@ -90,7 +90,7 @@ public class UsersRequestBuilder extends BaseRequestBuilder {
         return this.requestAdapter.sendCollection(requestInfo, errorMapping, Users::createFromDiscriminatorValue);
     }
     /**
-     * Returns a list of users in the current organization.
+     * Returns the users of the current organization. `email` is null unless the caller may open the members settings (organization:memberships:write, organization:settings:read or :write, organization:integrations:read or :write); `phone` is also given with calls:write.
      * @return a {@link RequestInformation}
      */
     @jakarta.annotation.Nonnull
@@ -98,7 +98,7 @@ public class UsersRequestBuilder extends BaseRequestBuilder {
         return toGetRequestInformation(null);
     }
     /**
-     * Returns a list of users in the current organization.
+     * Returns the users of the current organization. `email` is null unless the caller may open the members settings (organization:memberships:write, organization:settings:read or :write, organization:integrations:read or :write); `phone` is also given with calls:write.
      * @param requestConfiguration Configuration for the request such as headers, query parameters, and middleware options.
      * @return a {@link RequestInformation}
      */

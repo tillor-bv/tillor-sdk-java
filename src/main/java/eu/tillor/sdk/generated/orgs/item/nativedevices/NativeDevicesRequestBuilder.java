@@ -60,7 +60,7 @@ public class NativeDevicesRequestBuilder extends BaseRequestBuilder {
         super(requestAdapter, "{+baseurl}/orgs/{organizationId}/native-devices", rawUrl);
     }
     /**
-     * Tablets and kiosks running the Tillor app for this organization, with their last heartbeat and pushed settings.
+     * Tablets and kiosks with their last heartbeat and pushed settings. Returns hasSettingsPin. Reading config.settingsPin requires native-devices:write.
      * @return a {@link java.util.List<NativeDevices>}
      * @throws TillorError When receiving a 400 status code
      * @throws TillorError When receiving a 401 status code
@@ -79,7 +79,7 @@ public class NativeDevicesRequestBuilder extends BaseRequestBuilder {
         return get(null);
     }
     /**
-     * Tablets and kiosks running the Tillor app for this organization, with their last heartbeat and pushed settings.
+     * Tablets and kiosks with their last heartbeat and pushed settings. Returns hasSettingsPin. Reading config.settingsPin requires native-devices:write.
      * @param requestConfiguration Configuration for the request such as headers, query parameters, and middleware options.
      * @return a {@link java.util.List<NativeDevices>}
      * @throws TillorError When receiving a 400 status code
@@ -112,7 +112,7 @@ public class NativeDevicesRequestBuilder extends BaseRequestBuilder {
         return this.requestAdapter.sendCollection(requestInfo, errorMapping, NativeDevices::createFromDiscriminatorValue);
     }
     /**
-     * Tablets and kiosks running the Tillor app for this organization, with their last heartbeat and pushed settings.
+     * Tablets and kiosks with their last heartbeat and pushed settings. Returns hasSettingsPin. Reading config.settingsPin requires native-devices:write.
      * @return a {@link RequestInformation}
      */
     @jakarta.annotation.Nonnull
@@ -120,7 +120,7 @@ public class NativeDevicesRequestBuilder extends BaseRequestBuilder {
         return toGetRequestInformation(null);
     }
     /**
-     * Tablets and kiosks running the Tillor app for this organization, with their last heartbeat and pushed settings.
+     * Tablets and kiosks with their last heartbeat and pushed settings. Returns hasSettingsPin. Reading config.settingsPin requires native-devices:write.
      * @param requestConfiguration Configuration for the request such as headers, query parameters, and middleware options.
      * @return a {@link RequestInformation}
      */

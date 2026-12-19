@@ -39,6 +39,14 @@ public class MeGetResponseSession implements AdditionalDataHolder, Parsable {
      */
     private String oauthClientId;
     /**
+     * The oauthOrganizationIds property
+     */
+    private java.util.List<String> oauthOrganizationIds;
+    /**
+     * The oauthScopes property
+     */
+    private java.util.List<String> oauthScopes;
+    /**
      * The token property
      */
     private String token;
@@ -100,13 +108,15 @@ public class MeGetResponseSession implements AdditionalDataHolder, Parsable {
      */
     @jakarta.annotation.Nonnull
     public Map<String, java.util.function.Consumer<ParseNode>> getFieldDeserializers() {
-        final HashMap<String, java.util.function.Consumer<ParseNode>> deserializerMap = new HashMap<String, java.util.function.Consumer<ParseNode>>(10);
+        final HashMap<String, java.util.function.Consumer<ParseNode>> deserializerMap = new HashMap<String, java.util.function.Consumer<ParseNode>>(12);
         deserializerMap.put("createdAt", (n) -> { this.setCreatedAt(n.getOffsetDateTimeValue()); });
         deserializerMap.put("expiresAt", (n) -> { this.setExpiresAt(n.getOffsetDateTimeValue()); });
         deserializerMap.put("id", (n) -> { this.setId(n.getStringValue()); });
         deserializerMap.put("impersonatedBy", (n) -> { this.setImpersonatedBy(n.getStringValue()); });
         deserializerMap.put("ipAddress", (n) -> { this.setIpAddress(n.getStringValue()); });
         deserializerMap.put("oauthClientId", (n) -> { this.setOauthClientId(n.getStringValue()); });
+        deserializerMap.put("oauthOrganizationIds", (n) -> { this.setOauthOrganizationIds(n.getCollectionOfPrimitiveValues(String.class)); });
+        deserializerMap.put("oauthScopes", (n) -> { this.setOauthScopes(n.getCollectionOfPrimitiveValues(String.class)); });
         deserializerMap.put("token", (n) -> { this.setToken(n.getStringValue()); });
         deserializerMap.put("updatedAt", (n) -> { this.setUpdatedAt(n.getOffsetDateTimeValue()); });
         deserializerMap.put("userAgent", (n) -> { this.setUserAgent(n.getStringValue()); });
@@ -144,6 +154,22 @@ public class MeGetResponseSession implements AdditionalDataHolder, Parsable {
     @jakarta.annotation.Nullable
     public String getOauthClientId() {
         return this.oauthClientId;
+    }
+    /**
+     * Gets the oauthOrganizationIds property value. The oauthOrganizationIds property
+     * @return a {@link java.util.List<String>}
+     */
+    @jakarta.annotation.Nullable
+    public java.util.List<String> getOauthOrganizationIds() {
+        return this.oauthOrganizationIds;
+    }
+    /**
+     * Gets the oauthScopes property value. The oauthScopes property
+     * @return a {@link java.util.List<String>}
+     */
+    @jakarta.annotation.Nullable
+    public java.util.List<String> getOauthScopes() {
+        return this.oauthScopes;
     }
     /**
      * Gets the token property value. The token property
@@ -189,6 +215,8 @@ public class MeGetResponseSession implements AdditionalDataHolder, Parsable {
         writer.writeStringValue("impersonatedBy", this.getImpersonatedBy());
         writer.writeStringValue("ipAddress", this.getIpAddress());
         writer.writeStringValue("oauthClientId", this.getOauthClientId());
+        writer.writeCollectionOfPrimitiveValues("oauthOrganizationIds", this.getOauthOrganizationIds());
+        writer.writeCollectionOfPrimitiveValues("oauthScopes", this.getOauthScopes());
         writer.writeStringValue("token", this.getToken());
         writer.writeOffsetDateTimeValue("updatedAt", this.getUpdatedAt());
         writer.writeStringValue("userAgent", this.getUserAgent());
@@ -243,6 +271,20 @@ public class MeGetResponseSession implements AdditionalDataHolder, Parsable {
      */
     public void setOauthClientId(@jakarta.annotation.Nullable final String value) {
         this.oauthClientId = value;
+    }
+    /**
+     * Sets the oauthOrganizationIds property value. The oauthOrganizationIds property
+     * @param value Value to set for the oauthOrganizationIds property.
+     */
+    public void setOauthOrganizationIds(@jakarta.annotation.Nullable final java.util.List<String> value) {
+        this.oauthOrganizationIds = value;
+    }
+    /**
+     * Sets the oauthScopes property value. The oauthScopes property
+     * @param value Value to set for the oauthScopes property.
+     */
+    public void setOauthScopes(@jakarta.annotation.Nullable final java.util.List<String> value) {
+        this.oauthScopes = value;
     }
     /**
      * Sets the token property value. The token property

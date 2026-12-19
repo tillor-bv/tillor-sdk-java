@@ -4,7 +4,6 @@ import com.microsoft.kiota.serialization.AdditionalDataHolder;
 import com.microsoft.kiota.serialization.Parsable;
 import com.microsoft.kiota.serialization.ParseNode;
 import com.microsoft.kiota.serialization.SerializationWriter;
-import java.time.OffsetDateTime;
 import java.util.HashMap;
 import java.util.Map;
 import java.util.Objects;
@@ -26,10 +25,6 @@ public class MembershipsGetResponseItemsOrganization implements AdditionalDataHo
      */
     private String address;
     /**
-     * The autoAssignToOrganization property
-     */
-    private Boolean autoAssignToOrganization;
-    /**
      * The backgroundImage property
      */
     private String backgroundImage;
@@ -46,10 +41,6 @@ public class MembershipsGetResponseItemsOrganization implements AdditionalDataHo
      */
     private String country;
     /**
-     * The createdAt property
-     */
-    private OffsetDateTime createdAt;
-    /**
      * The currency property
      */
     private String currency;
@@ -65,10 +56,6 @@ public class MembershipsGetResponseItemsOrganization implements AdditionalDataHo
      * The id property
      */
     private String id;
-    /**
-     * The isDemo property
-     */
-    private Boolean isDemo;
     /**
      * The legalForm property
      */
@@ -101,14 +88,6 @@ public class MembershipsGetResponseItemsOrganization implements AdditionalDataHo
      * The supportEmail property
      */
     private String supportEmail;
-    /**
-     * The tenantIds property
-     */
-    private java.util.List<String> tenantIds;
-    /**
-     * The updatedAt property
-     */
-    private OffsetDateTime updatedAt;
     /**
      * The vatNumber property
      */
@@ -162,14 +141,6 @@ public class MembershipsGetResponseItemsOrganization implements AdditionalDataHo
         return this.address;
     }
     /**
-     * Gets the autoAssignToOrganization property value. The autoAssignToOrganization property
-     * @return a {@link Boolean}
-     */
-    @jakarta.annotation.Nullable
-    public Boolean getAutoAssignToOrganization() {
-        return this.autoAssignToOrganization;
-    }
-    /**
      * Gets the backgroundImage property value. The backgroundImage property
      * @return a {@link String}
      */
@@ -202,14 +173,6 @@ public class MembershipsGetResponseItemsOrganization implements AdditionalDataHo
         return this.country;
     }
     /**
-     * Gets the createdAt property value. The createdAt property
-     * @return a {@link OffsetDateTime}
-     */
-    @jakarta.annotation.Nullable
-    public OffsetDateTime getCreatedAt() {
-        return this.createdAt;
-    }
-    /**
      * Gets the currency property value. The currency property
      * @return a {@link String}
      */
@@ -231,20 +194,17 @@ public class MembershipsGetResponseItemsOrganization implements AdditionalDataHo
      */
     @jakarta.annotation.Nonnull
     public Map<String, java.util.function.Consumer<ParseNode>> getFieldDeserializers() {
-        final HashMap<String, java.util.function.Consumer<ParseNode>> deserializerMap = new HashMap<String, java.util.function.Consumer<ParseNode>>(26);
+        final HashMap<String, java.util.function.Consumer<ParseNode>> deserializerMap = new HashMap<String, java.util.function.Consumer<ParseNode>>(21);
         deserializerMap.put("accountantEmails", (n) -> { this.setAccountantEmails(n.getCollectionOfPrimitiveValues(String.class)); });
         deserializerMap.put("address", (n) -> { this.setAddress(n.getStringValue()); });
-        deserializerMap.put("autoAssignToOrganization", (n) -> { this.setAutoAssignToOrganization(n.getBooleanValue()); });
         deserializerMap.put("backgroundImage", (n) -> { this.setBackgroundImage(n.getStringValue()); });
         deserializerMap.put("bic", (n) -> { this.setBic(n.getStringValue()); });
         deserializerMap.put("city", (n) -> { this.setCity(n.getStringValue()); });
         deserializerMap.put("country", (n) -> { this.setCountry(n.getStringValue()); });
-        deserializerMap.put("createdAt", (n) -> { this.setCreatedAt(n.getOffsetDateTimeValue()); });
         deserializerMap.put("currency", (n) -> { this.setCurrency(n.getStringValue()); });
         deserializerMap.put("email", (n) -> { this.setEmail(n.getStringValue()); });
         deserializerMap.put("iban", (n) -> { this.setIban(n.getStringValue()); });
         deserializerMap.put("id", (n) -> { this.setId(n.getStringValue()); });
-        deserializerMap.put("isDemo", (n) -> { this.setIsDemo(n.getBooleanValue()); });
         deserializerMap.put("legalForm", (n) -> { this.setLegalForm(n.getStringValue()); });
         deserializerMap.put("legalName", (n) -> { this.setLegalName(n.getStringValue()); });
         deserializerMap.put("locale", (n) -> { this.setLocale(n.getStringValue()); });
@@ -253,8 +213,6 @@ public class MembershipsGetResponseItemsOrganization implements AdditionalDataHo
         deserializerMap.put("name", (n) -> { this.setName(n.getStringValue()); });
         deserializerMap.put("phone", (n) -> { this.setPhone(n.getStringValue()); });
         deserializerMap.put("supportEmail", (n) -> { this.setSupportEmail(n.getStringValue()); });
-        deserializerMap.put("tenantIds", (n) -> { this.setTenantIds(n.getCollectionOfPrimitiveValues(String.class)); });
-        deserializerMap.put("updatedAt", (n) -> { this.setUpdatedAt(n.getOffsetDateTimeValue()); });
         deserializerMap.put("vatNumber", (n) -> { this.setVatNumber(n.getStringValue()); });
         deserializerMap.put("website", (n) -> { this.setWebsite(n.getStringValue()); });
         deserializerMap.put("zipCode", (n) -> { this.setZipCode(n.getStringValue()); });
@@ -275,14 +233,6 @@ public class MembershipsGetResponseItemsOrganization implements AdditionalDataHo
     @jakarta.annotation.Nullable
     public String getId() {
         return this.id;
-    }
-    /**
-     * Gets the isDemo property value. The isDemo property
-     * @return a {@link Boolean}
-     */
-    @jakarta.annotation.Nullable
-    public Boolean getIsDemo() {
-        return this.isDemo;
     }
     /**
      * Gets the legalForm property value. The legalForm property
@@ -349,22 +299,6 @@ public class MembershipsGetResponseItemsOrganization implements AdditionalDataHo
         return this.supportEmail;
     }
     /**
-     * Gets the tenantIds property value. The tenantIds property
-     * @return a {@link java.util.List<String>}
-     */
-    @jakarta.annotation.Nullable
-    public java.util.List<String> getTenantIds() {
-        return this.tenantIds;
-    }
-    /**
-     * Gets the updatedAt property value. The updatedAt property
-     * @return a {@link OffsetDateTime}
-     */
-    @jakarta.annotation.Nullable
-    public OffsetDateTime getUpdatedAt() {
-        return this.updatedAt;
-    }
-    /**
      * Gets the vatNumber property value. The vatNumber property
      * @return a {@link String}
      */
@@ -396,17 +330,14 @@ public class MembershipsGetResponseItemsOrganization implements AdditionalDataHo
         Objects.requireNonNull(writer);
         writer.writeCollectionOfPrimitiveValues("accountantEmails", this.getAccountantEmails());
         writer.writeStringValue("address", this.getAddress());
-        writer.writeBooleanValue("autoAssignToOrganization", this.getAutoAssignToOrganization());
         writer.writeStringValue("backgroundImage", this.getBackgroundImage());
         writer.writeStringValue("bic", this.getBic());
         writer.writeStringValue("city", this.getCity());
         writer.writeStringValue("country", this.getCountry());
-        writer.writeOffsetDateTimeValue("createdAt", this.getCreatedAt());
         writer.writeStringValue("currency", this.getCurrency());
         writer.writeStringValue("email", this.getEmail());
         writer.writeStringValue("iban", this.getIban());
         writer.writeStringValue("id", this.getId());
-        writer.writeBooleanValue("isDemo", this.getIsDemo());
         writer.writeStringValue("legalForm", this.getLegalForm());
         writer.writeStringValue("legalName", this.getLegalName());
         writer.writeStringValue("locale", this.getLocale());
@@ -415,8 +346,6 @@ public class MembershipsGetResponseItemsOrganization implements AdditionalDataHo
         writer.writeStringValue("name", this.getName());
         writer.writeStringValue("phone", this.getPhone());
         writer.writeStringValue("supportEmail", this.getSupportEmail());
-        writer.writeCollectionOfPrimitiveValues("tenantIds", this.getTenantIds());
-        writer.writeOffsetDateTimeValue("updatedAt", this.getUpdatedAt());
         writer.writeStringValue("vatNumber", this.getVatNumber());
         writer.writeStringValue("website", this.getWebsite());
         writer.writeStringValue("zipCode", this.getZipCode());
@@ -442,13 +371,6 @@ public class MembershipsGetResponseItemsOrganization implements AdditionalDataHo
      */
     public void setAddress(@jakarta.annotation.Nullable final String value) {
         this.address = value;
-    }
-    /**
-     * Sets the autoAssignToOrganization property value. The autoAssignToOrganization property
-     * @param value Value to set for the autoAssignToOrganization property.
-     */
-    public void setAutoAssignToOrganization(@jakarta.annotation.Nullable final Boolean value) {
-        this.autoAssignToOrganization = value;
     }
     /**
      * Sets the backgroundImage property value. The backgroundImage property
@@ -479,13 +401,6 @@ public class MembershipsGetResponseItemsOrganization implements AdditionalDataHo
         this.country = value;
     }
     /**
-     * Sets the createdAt property value. The createdAt property
-     * @param value Value to set for the createdAt property.
-     */
-    public void setCreatedAt(@jakarta.annotation.Nullable final OffsetDateTime value) {
-        this.createdAt = value;
-    }
-    /**
      * Sets the currency property value. The currency property
      * @param value Value to set for the currency property.
      */
@@ -512,13 +427,6 @@ public class MembershipsGetResponseItemsOrganization implements AdditionalDataHo
      */
     public void setId(@jakarta.annotation.Nullable final String value) {
         this.id = value;
-    }
-    /**
-     * Sets the isDemo property value. The isDemo property
-     * @param value Value to set for the isDemo property.
-     */
-    public void setIsDemo(@jakarta.annotation.Nullable final Boolean value) {
-        this.isDemo = value;
     }
     /**
      * Sets the legalForm property value. The legalForm property
@@ -575,20 +483,6 @@ public class MembershipsGetResponseItemsOrganization implements AdditionalDataHo
      */
     public void setSupportEmail(@jakarta.annotation.Nullable final String value) {
         this.supportEmail = value;
-    }
-    /**
-     * Sets the tenantIds property value. The tenantIds property
-     * @param value Value to set for the tenantIds property.
-     */
-    public void setTenantIds(@jakarta.annotation.Nullable final java.util.List<String> value) {
-        this.tenantIds = value;
-    }
-    /**
-     * Sets the updatedAt property value. The updatedAt property
-     * @param value Value to set for the updatedAt property.
-     */
-    public void setUpdatedAt(@jakarta.annotation.Nullable final OffsetDateTime value) {
-        this.updatedAt = value;
     }
     /**
      * Sets the vatNumber property value. The vatNumber property

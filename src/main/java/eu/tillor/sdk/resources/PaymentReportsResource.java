@@ -281,7 +281,7 @@ public final class PaymentReportsResource {
      * Lists all payment reports with filtering, sorting, and pagination.
      */
     public eu.tillor.sdk.Page<eu.tillor.sdk.generated.models.PaymentReportWithRelations> page(Consumer<ListQuery> options, RequestOptions request) {
-        return ctx.page(Ops.O591, new String[] {}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.paymentreports.PaymentReportsRequestBuilder(p, a), (b, c) -> b.get(rc -> c.accept(rc)), r -> r.getItems(), r -> r.getMeta(), ClientContext.query(new ListQuery(), options), request);
+        return ctx.page(Ops.O594, new String[] {}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.paymentreports.PaymentReportsRequestBuilder(p, a), (b, c) -> b.get(rc -> c.accept(rc)), r -> r.getItems(), r -> r.getMeta(), ClientContext.query(new ListQuery(), options), request);
     }
 
     /**
@@ -308,7 +308,7 @@ public final class PaymentReportsResource {
      * Lists all payment reports with filtering, sorting, and pagination.
      */
     public eu.tillor.sdk.PageIterable<eu.tillor.sdk.generated.models.PaymentReportWithRelations> iterate(Consumer<ListQuery> options, RequestOptions request) {
-        return ctx.iterate(Ops.O591, new String[] {}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.paymentreports.PaymentReportsRequestBuilder(p, a), (b, c) -> b.get(rc -> c.accept(rc)), r -> r.getItems(), r -> r.getMeta(), ClientContext.query(new ListQuery(), options), request);
+        return ctx.iterate(Ops.O594, new String[] {}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.paymentreports.PaymentReportsRequestBuilder(p, a), (b, c) -> b.get(rc -> c.accept(rc)), r -> r.getItems(), r -> r.getMeta(), ClientContext.query(new ListQuery(), options), request);
     }
 
     /**
@@ -371,7 +371,7 @@ public final class PaymentReportsResource {
      * Retrieves a payment report by its ID with associated payments.
      */
     public eu.tillor.sdk.generated.models.PaymentReportWithRelations get(String id, Consumer<GetQuery> options, RequestOptions request) {
-        return ctx.send(Ops.O592, new String[] {id}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.paymentreports.item.PaymentReportsItemRequestBuilder(p, a), (b, c) -> b.get(rc -> c.accept(rc)), ClientContext.query(new GetQuery(), options), request);
+        return ctx.send(Ops.O595, new String[] {id}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.paymentreports.item.PaymentReportsItemRequestBuilder(p, a), (b, c) -> b.get(rc -> c.accept(rc)), ClientContext.query(new GetQuery(), options), request);
     }
 
     /**
@@ -398,7 +398,7 @@ public final class PaymentReportsResource {
      * Gets navigation information for a payment report.
      */
     public eu.tillor.sdk.generated.orgs.item.paymentreports.item.navigation.NavigationGetResponse getNavigation(String id, RequestOptions request) {
-        return ctx.send(Ops.O593, new String[] {id}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.paymentreports.item.navigation.NavigationRequestBuilder(p, a), (b, c) -> b.get(rc -> c.accept(rc)), null, request);
+        return ctx.send(Ops.O596, new String[] {id}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.paymentreports.item.navigation.NavigationRequestBuilder(p, a), (b, c) -> b.get(rc -> c.accept(rc)), null, request);
     }
 
     /**
@@ -416,7 +416,7 @@ public final class PaymentReportsResource {
      * Generates a PDF for the payment report and returns a URL for inline viewing.
      */
     public String getPdf(String id, RequestOptions request) {
-        return ctx.send(Ops.O594, new String[] {id}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.paymentreports.item.pdf.PdfRequestBuilder(p, a), (b, c) -> b.post(rc -> c.accept(rc)), null, request);
+        return ctx.send(Ops.O597, new String[] {id}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.paymentreports.item.pdf.PdfRequestBuilder(p, a), (b, c) -> b.post(rc -> c.accept(rc)), null, request);
     }
 
     /**
@@ -434,7 +434,7 @@ public final class PaymentReportsResource {
      * Sends the payment report PDF to a printer.
      */
     public eu.tillor.sdk.generated.orgs.item.paymentreports.item.print.PrintPostResponse print(String id, RequestOptions request) {
-        return ctx.send(Ops.O595, new String[] {id}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.paymentreports.item.print.PrintRequestBuilder(p, a), (b, c) -> b.post(rc -> c.accept(rc)), null, request);
+        return ctx.send(Ops.O598, new String[] {id}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.paymentreports.item.print.PrintRequestBuilder(p, a), (b, c) -> b.post(rc -> c.accept(rc)), null, request);
     }
 
     /**
@@ -452,7 +452,7 @@ public final class PaymentReportsResource {
      * Starts a background run that exports the payment report to the organization's installed accounting integration. Returns the run with a read-only token to follow it over Trigger.dev realtime.
      */
     public eu.tillor.sdk.generated.orgs.item.paymentreports.item.exporttoaccounting.ExportToAccountingPostResponse exportToAccounting(String id, RequestOptions request) {
-        return ctx.send(Ops.O596, new String[] {id}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.paymentreports.item.exporttoaccounting.ExportToAccountingRequestBuilder(p, a), (b, c) -> b.post(rc -> c.accept(rc)), null, request);
+        return ctx.send(Ops.O599, new String[] {id}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.paymentreports.item.exporttoaccounting.ExportToAccountingRequestBuilder(p, a), (b, c) -> b.post(rc -> c.accept(rc)), null, request);
     }
 
     /**
@@ -495,7 +495,7 @@ public final class PaymentReportsResource {
      * Returns one merged export file for payment reports in the selected range. Use year + month (1-12) for the Brussels calendar month of each report's settlement date, or year + period (0-12) for the Admisol book period (period 0 = 1 January book date; 1-12 = remaining calendar months). Format depends on the active accounting integration.
      */
     public java.io.InputStream getMonthlyExport(Consumer<GetMonthlyExportQuery> options, RequestOptions request) {
-        return ctx.send(Ops.O597, new String[] {}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.paymentreports.export.monthly.MonthlyRequestBuilder(p, a), (b, c) -> b.get(rc -> c.accept(rc)), ClientContext.query(new GetMonthlyExportQuery(), options), request);
+        return ctx.send(Ops.O600, new String[] {}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.paymentreports.export.monthly.MonthlyRequestBuilder(p, a), (b, c) -> b.get(rc -> c.accept(rc)), ClientContext.query(new GetMonthlyExportQuery(), options), request);
     }
 
     /**
@@ -522,7 +522,7 @@ public final class PaymentReportsResource {
      * Recalculates total amount and payment count from linked payments, syncs Mollie settlement refund links when the report has a settlement, and emits update events for accounting export when configured.
      */
     public eu.tillor.sdk.generated.orgs.item.paymentreports.item.recalculate.RecalculatePostResponse recalculate(String id, RequestOptions request) {
-        return ctx.send(Ops.O598, new String[] {id}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.paymentreports.item.recalculate.RecalculateRequestBuilder(p, a), (b, c) -> b.post(rc -> c.accept(rc)), null, request);
+        return ctx.send(Ops.O601, new String[] {id}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.paymentreports.item.recalculate.RecalculateRequestBuilder(p, a), (b, c) -> b.post(rc -> c.accept(rc)), null, request);
     }
 
     /**

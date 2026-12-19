@@ -132,7 +132,7 @@ public final class MembersMembershipsResource {
     /**
      * List Organization Memberships
      *
-     * Returns paginated organization memberships for the current organization. Supports filters, sorting, and optional includes (organization, user).
+     * Returns paginated organization memberships for the current organization. Supports filters, sorting, and optional includes. `user` gives the member's id, name and image, plus e-mail and phone for callers who may open the members settings (organization:memberships:write, organization:settings:read or :write, organization:integrations:read or :write). `organization` leaves out the VAT number, bank account and accountant addresses without organization:settings:read or :write.
      */
     public eu.tillor.sdk.Page<eu.tillor.sdk.generated.orgs.item.organization.memberships.MembershipsGetResponseItems> page(Consumer<ListQuery> options, RequestOptions request) {
         return ctx.page(Ops.O34, new String[] {}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.organization.memberships.MembershipsRequestBuilder(p, a), (b, c) -> b.get(rc -> c.accept(rc)), r -> r.getItems(), r -> r.getMeta(), ClientContext.query(new ListQuery(), options), request);
@@ -141,7 +141,7 @@ public final class MembersMembershipsResource {
     /**
      * List Organization Memberships
      *
-     * Returns paginated organization memberships for the current organization. Supports filters, sorting, and optional includes (organization, user).
+     * Returns paginated organization memberships for the current organization. Supports filters, sorting, and optional includes. `user` gives the member's id, name and image, plus e-mail and phone for callers who may open the members settings (organization:memberships:write, organization:settings:read or :write, organization:integrations:read or :write). `organization` leaves out the VAT number, bank account and accountant addresses without organization:settings:read or :write.
      */
     public eu.tillor.sdk.Page<eu.tillor.sdk.generated.orgs.item.organization.memberships.MembershipsGetResponseItems> page(Consumer<ListQuery> options) {
         return page(options, null);
@@ -150,7 +150,7 @@ public final class MembersMembershipsResource {
     /**
      * List Organization Memberships
      *
-     * Returns paginated organization memberships for the current organization. Supports filters, sorting, and optional includes (organization, user).
+     * Returns paginated organization memberships for the current organization. Supports filters, sorting, and optional includes. `user` gives the member's id, name and image, plus e-mail and phone for callers who may open the members settings (organization:memberships:write, organization:settings:read or :write, organization:integrations:read or :write). `organization` leaves out the VAT number, bank account and accountant addresses without organization:settings:read or :write.
      */
     public eu.tillor.sdk.Page<eu.tillor.sdk.generated.orgs.item.organization.memberships.MembershipsGetResponseItems> page() {
         return page(null, null);
@@ -159,7 +159,7 @@ public final class MembersMembershipsResource {
     /**
      * List Organization Memberships
      *
-     * Returns paginated organization memberships for the current organization. Supports filters, sorting, and optional includes (organization, user).
+     * Returns paginated organization memberships for the current organization. Supports filters, sorting, and optional includes. `user` gives the member's id, name and image, plus e-mail and phone for callers who may open the members settings (organization:memberships:write, organization:settings:read or :write, organization:integrations:read or :write). `organization` leaves out the VAT number, bank account and accountant addresses without organization:settings:read or :write.
      */
     public eu.tillor.sdk.PageIterable<eu.tillor.sdk.generated.orgs.item.organization.memberships.MembershipsGetResponseItems> iterate(Consumer<ListQuery> options, RequestOptions request) {
         return ctx.iterate(Ops.O34, new String[] {}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.organization.memberships.MembershipsRequestBuilder(p, a), (b, c) -> b.get(rc -> c.accept(rc)), r -> r.getItems(), r -> r.getMeta(), ClientContext.query(new ListQuery(), options), request);
@@ -168,7 +168,7 @@ public final class MembersMembershipsResource {
     /**
      * List Organization Memberships
      *
-     * Returns paginated organization memberships for the current organization. Supports filters, sorting, and optional includes (organization, user).
+     * Returns paginated organization memberships for the current organization. Supports filters, sorting, and optional includes. `user` gives the member's id, name and image, plus e-mail and phone for callers who may open the members settings (organization:memberships:write, organization:settings:read or :write, organization:integrations:read or :write). `organization` leaves out the VAT number, bank account and accountant addresses without organization:settings:read or :write.
      */
     public eu.tillor.sdk.PageIterable<eu.tillor.sdk.generated.orgs.item.organization.memberships.MembershipsGetResponseItems> iterate(Consumer<ListQuery> options) {
         return iterate(options, null);
@@ -177,7 +177,7 @@ public final class MembersMembershipsResource {
     /**
      * List Organization Memberships
      *
-     * Returns paginated organization memberships for the current organization. Supports filters, sorting, and optional includes (organization, user).
+     * Returns paginated organization memberships for the current organization. Supports filters, sorting, and optional includes. `user` gives the member's id, name and image, plus e-mail and phone for callers who may open the members settings (organization:memberships:write, organization:settings:read or :write, organization:integrations:read or :write). `organization` leaves out the VAT number, bank account and accountant addresses without organization:settings:read or :write.
      */
     public eu.tillor.sdk.PageIterable<eu.tillor.sdk.generated.orgs.item.organization.memberships.MembershipsGetResponseItems> iterate() {
         return iterate(null, null);

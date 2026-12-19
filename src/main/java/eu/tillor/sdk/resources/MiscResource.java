@@ -18,7 +18,7 @@ public final class MiscResource {
      * Send image to display (testing)
      */
     public eu.tillor.sdk.generated.orgs.item.misc.display.sendimage.SendImagePostResponse sendImage(eu.tillor.sdk.generated.orgs.item.misc.display.sendimage.SendImagePostRequestBody body, RequestOptions request) {
-        return ctx.send(Ops.O639, new String[] {}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.misc.display.sendimage.SendImageRequestBuilder(p, a), (b, c) -> b.post(body, rc -> c.accept(rc)), null, request);
+        return ctx.send(Ops.O642, new String[] {}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.misc.display.sendimage.SendImageRequestBuilder(p, a), (b, c) -> b.post(body, rc -> c.accept(rc)), null, request);
     }
 
     /**
@@ -32,7 +32,7 @@ public final class MiscResource {
      * Send PDF to display (testing)
      */
     public eu.tillor.sdk.generated.orgs.item.misc.display.sendpdf.SendPdfPostResponse sendPdf(eu.tillor.sdk.generated.orgs.item.misc.display.sendpdf.SendPdfPostRequestBody body, RequestOptions request) {
-        return ctx.send(Ops.O640, new String[] {}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.misc.display.sendpdf.SendPdfRequestBuilder(p, a), (b, c) -> b.post(body, rc -> c.accept(rc)), null, request);
+        return ctx.send(Ops.O643, new String[] {}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.misc.display.sendpdf.SendPdfRequestBuilder(p, a), (b, c) -> b.post(body, rc -> c.accept(rc)), null, request);
     }
 
     /**
@@ -48,7 +48,7 @@ public final class MiscResource {
      * Returns what should currently be shown on the on-site iPad (PDF, image, or nothing). Used by the display device to re-sync after reconnecting, so a stale receipt is cleared or an active one restored even if a realtime event was missed during the disconnect.
      */
     public eu.tillor.sdk.generated.orgs.item.misc.display.current.CurrentGetResponse getCurrentDisplay(RequestOptions request) {
-        return ctx.send(Ops.O641, new String[] {}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.misc.display.current.CurrentRequestBuilder(p, a), (b, c) -> b.get(rc -> c.accept(rc)), null, request);
+        return ctx.send(Ops.O644, new String[] {}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.misc.display.current.CurrentRequestBuilder(p, a), (b, c) -> b.get(rc -> c.accept(rc)), null, request);
     }
 
     /**

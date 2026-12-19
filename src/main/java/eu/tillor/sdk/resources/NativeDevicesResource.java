@@ -22,7 +22,7 @@ public final class NativeDevicesResource {
     /**
      * List tablets and kiosks
      *
-     * Tablets and kiosks running the Tillor app for this organization, with their last heartbeat and pushed settings.
+     * Tablets and kiosks with their last heartbeat and pushed settings. Returns hasSettingsPin. Reading config.settingsPin requires native-devices:write.
      */
     public java.util.List<eu.tillor.sdk.generated.orgs.item.nativedevices.NativeDevices> list(RequestOptions request) {
         return ctx.send(Ops.O155, new String[] {}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.nativedevices.NativeDevicesRequestBuilder(p, a), (b, c) -> b.get(rc -> c.accept(rc)), null, request);
@@ -31,7 +31,7 @@ public final class NativeDevicesResource {
     /**
      * List tablets and kiosks
      *
-     * Tablets and kiosks running the Tillor app for this organization, with their last heartbeat and pushed settings.
+     * Tablets and kiosks with their last heartbeat and pushed settings. Returns hasSettingsPin. Reading config.settingsPin requires native-devices:write.
      */
     public java.util.List<eu.tillor.sdk.generated.orgs.item.nativedevices.NativeDevices> list() {
         return list(null);
@@ -40,7 +40,7 @@ public final class NativeDevicesResource {
     /**
      * Get a tablet, kiosk or phone
      *
-     * One device with its last heartbeat and pushed settings.
+     * One device with its last heartbeat and pushed settings. Returns hasSettingsPin. Reading config.settingsPin requires native-devices:write.
      */
     public eu.tillor.sdk.generated.orgs.item.nativedevices.item.NativeDevicesGetResponse get(String id, RequestOptions request) {
         return ctx.send(Ops.O156, new String[] {id}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.nativedevices.item.NativeDevicesItemRequestBuilder(p, a), (b, c) -> b.get(rc -> c.accept(rc)), null, request);
@@ -49,7 +49,7 @@ public final class NativeDevicesResource {
     /**
      * Get a tablet, kiosk or phone
      *
-     * One device with its last heartbeat and pushed settings.
+     * One device with its last heartbeat and pushed settings. Returns hasSettingsPin. Reading config.settingsPin requires native-devices:write.
      */
     public eu.tillor.sdk.generated.orgs.item.nativedevices.item.NativeDevicesGetResponse get(String id) {
         return get(id, null);

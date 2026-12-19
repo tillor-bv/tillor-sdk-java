@@ -45,7 +45,7 @@ public final class MembersResource {
     /**
      * List Organization Users
      *
-     * Returns a list of users in the current organization.
+     * Returns the users of the current organization. `email` is null unless the caller may open the members settings (organization:memberships:write, organization:settings:read or :write, organization:integrations:read or :write); `phone` is also given with calls:write.
      */
     public java.util.List<eu.tillor.sdk.generated.orgs.item.organization.users.Users> getUsers(RequestOptions request) {
         return ctx.send(Ops.O33, new String[] {}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.organization.users.UsersRequestBuilder(p, a), (b, c) -> b.get(rc -> c.accept(rc)), null, request);
@@ -54,7 +54,7 @@ public final class MembersResource {
     /**
      * List Organization Users
      *
-     * Returns a list of users in the current organization.
+     * Returns the users of the current organization. `email` is null unless the caller may open the members settings (organization:memberships:write, organization:settings:read or :write, organization:integrations:read or :write); `phone` is also given with calls:write.
      */
     public java.util.List<eu.tillor.sdk.generated.orgs.item.organization.users.Users> getUsers() {
         return getUsers(null);

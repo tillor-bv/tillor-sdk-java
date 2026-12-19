@@ -401,6 +401,11 @@ public abstract class TillorResources {
         return ctx.resource("ConnectorDeviceKeysResource", ConnectorDeviceKeysResource::new);
     }
 
+    /** The connectorDeviceKeyRequests resource. */
+    public ConnectorDeviceKeyRequestsResource connectorDeviceKeyRequests() {
+        return ctx.resource("ConnectorDeviceKeyRequestsResource", ConnectorDeviceKeyRequestsResource::new);
+    }
+
     /** The identityDocumentScans resource. */
     public IdentityDocumentScansResource identityDocumentScans() {
         return ctx.resource("IdentityDocumentScansResource", IdentityDocumentScansResource::new);

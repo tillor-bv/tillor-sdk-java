@@ -23,6 +23,10 @@ public class ConnectorDeviceKeys implements AdditionalDataHolder, Parsable {
      */
     private OffsetDateTime createdAt;
     /**
+     * The deviceId property
+     */
+    private String deviceId;
+    /**
      * The fingerprint property
      */
     private String fingerprint;
@@ -30,6 +34,10 @@ public class ConnectorDeviceKeys implements AdditionalDataHolder, Parsable {
      * The id property
      */
     private String id;
+    /**
+     * The lastHeartbeatAt property
+     */
+    private OffsetDateTime lastHeartbeatAt;
     /**
      * The lastProofAt property
      */
@@ -91,16 +99,26 @@ public class ConnectorDeviceKeys implements AdditionalDataHolder, Parsable {
         return this.createdAt;
     }
     /**
+     * Gets the deviceId property value. The deviceId property
+     * @return a {@link String}
+     */
+    @jakarta.annotation.Nullable
+    public String getDeviceId() {
+        return this.deviceId;
+    }
+    /**
      * The deserialization information for the current model
      * @return a {@link Map<String, java.util.function.Consumer<ParseNode>>}
      */
     @jakarta.annotation.Nonnull
     public Map<String, java.util.function.Consumer<ParseNode>> getFieldDeserializers() {
-        final HashMap<String, java.util.function.Consumer<ParseNode>> deserializerMap = new HashMap<String, java.util.function.Consumer<ParseNode>>(9);
+        final HashMap<String, java.util.function.Consumer<ParseNode>> deserializerMap = new HashMap<String, java.util.function.Consumer<ParseNode>>(11);
         deserializerMap.put("adoptedById", (n) -> { this.setAdoptedById(n.getStringValue()); });
         deserializerMap.put("createdAt", (n) -> { this.setCreatedAt(n.getOffsetDateTimeValue()); });
+        deserializerMap.put("deviceId", (n) -> { this.setDeviceId(n.getStringValue()); });
         deserializerMap.put("fingerprint", (n) -> { this.setFingerprint(n.getStringValue()); });
         deserializerMap.put("id", (n) -> { this.setId(n.getStringValue()); });
+        deserializerMap.put("lastHeartbeatAt", (n) -> { this.setLastHeartbeatAt(n.getOffsetDateTimeValue()); });
         deserializerMap.put("lastProofAt", (n) -> { this.setLastProofAt(n.getOffsetDateTimeValue()); });
         deserializerMap.put("name", (n) -> { this.setName(n.getStringValue()); });
         deserializerMap.put("publicKey", (n) -> { this.setPublicKey(n.getStringValue()); });
@@ -123,6 +141,14 @@ public class ConnectorDeviceKeys implements AdditionalDataHolder, Parsable {
     @jakarta.annotation.Nullable
     public String getId() {
         return this.id;
+    }
+    /**
+     * Gets the lastHeartbeatAt property value. The lastHeartbeatAt property
+     * @return a {@link OffsetDateTime}
+     */
+    @jakarta.annotation.Nullable
+    public OffsetDateTime getLastHeartbeatAt() {
+        return this.lastHeartbeatAt;
     }
     /**
      * Gets the lastProofAt property value. The lastProofAt property
@@ -172,8 +198,10 @@ public class ConnectorDeviceKeys implements AdditionalDataHolder, Parsable {
         Objects.requireNonNull(writer);
         writer.writeStringValue("adoptedById", this.getAdoptedById());
         writer.writeOffsetDateTimeValue("createdAt", this.getCreatedAt());
+        writer.writeStringValue("deviceId", this.getDeviceId());
         writer.writeStringValue("fingerprint", this.getFingerprint());
         writer.writeStringValue("id", this.getId());
+        writer.writeOffsetDateTimeValue("lastHeartbeatAt", this.getLastHeartbeatAt());
         writer.writeOffsetDateTimeValue("lastProofAt", this.getLastProofAt());
         writer.writeStringValue("name", this.getName());
         writer.writeStringValue("publicKey", this.getPublicKey());
@@ -203,6 +231,13 @@ public class ConnectorDeviceKeys implements AdditionalDataHolder, Parsable {
         this.createdAt = value;
     }
     /**
+     * Sets the deviceId property value. The deviceId property
+     * @param value Value to set for the deviceId property.
+     */
+    public void setDeviceId(@jakarta.annotation.Nullable final String value) {
+        this.deviceId = value;
+    }
+    /**
      * Sets the fingerprint property value. The fingerprint property
      * @param value Value to set for the fingerprint property.
      */
@@ -215,6 +250,13 @@ public class ConnectorDeviceKeys implements AdditionalDataHolder, Parsable {
      */
     public void setId(@jakarta.annotation.Nullable final String value) {
         this.id = value;
+    }
+    /**
+     * Sets the lastHeartbeatAt property value. The lastHeartbeatAt property
+     * @param value Value to set for the lastHeartbeatAt property.
+     */
+    public void setLastHeartbeatAt(@jakarta.annotation.Nullable final OffsetDateTime value) {
+        this.lastHeartbeatAt = value;
     }
     /**
      * Sets the lastProofAt property value. The lastProofAt property

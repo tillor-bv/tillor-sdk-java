@@ -13,6 +13,7 @@ import eu.tillor.sdk.generated.models.TillorError;
 import eu.tillor.sdk.generated.models.TooManyRequestsError;
 import eu.tillor.sdk.generated.models.UnprocessableContentError;
 import eu.tillor.sdk.generated.orgs.item.connectordevicekeys.item.ConnectorDeviceKeysItemRequestBuilder;
+import eu.tillor.sdk.generated.orgs.item.connectordevicekeys.overview.OverviewRequestBuilder;
 import java.util.Collection;
 import java.util.HashMap;
 import java.util.Map;
@@ -22,6 +23,14 @@ import java.util.Objects;
  */
 @jakarta.annotation.Generated("com.microsoft.kiota")
 public class ConnectorDeviceKeysRequestBuilder extends BaseRequestBuilder {
+    /**
+     * The overview property
+     * @return a {@link OverviewRequestBuilder}
+     */
+    @jakarta.annotation.Nonnull
+    public OverviewRequestBuilder overview() {
+        return new OverviewRequestBuilder(pathParameters, requestAdapter);
+    }
     /**
      * Gets an item from the eu.tillor.sdk.generated.orgs.item.connectorDeviceKeys.item collection
      * @param id Unique identifier of the item

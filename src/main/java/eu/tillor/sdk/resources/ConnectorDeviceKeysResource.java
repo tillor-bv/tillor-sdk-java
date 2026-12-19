@@ -51,12 +51,30 @@ public final class ConnectorDeviceKeysResource {
     }
 
     /**
+     * Connector keys and connection requests
+     *
+     * Open connection requests and every connector key of this organization, with its connection (`CONNECTED` within three minutes of its last heartbeat, `OFFLINE`, `NEVER`; null once revoked). Requires organization:memberships:write.
+     */
+    public eu.tillor.sdk.generated.orgs.item.connectordevicekeys.overview.OverviewGetResponse getOverview(RequestOptions request) {
+        return ctx.send(Ops.O497, new String[] {}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.connectordevicekeys.overview.OverviewRequestBuilder(p, a), (b, c) -> b.get(rc -> c.accept(rc)), null, request);
+    }
+
+    /**
+     * Connector keys and connection requests
+     *
+     * Open connection requests and every connector key of this organization, with its connection (`CONNECTED` within three minutes of its last heartbeat, `OFFLINE`, `NEVER`; null once revoked). Requires organization:memberships:write.
+     */
+    public eu.tillor.sdk.generated.orgs.item.connectordevicekeys.overview.OverviewGetResponse getOverview() {
+        return getOverview(null);
+    }
+
+    /**
      * Revoke a connector key
      *
      * Revokes an adopted connector key: its sessions stop at the next request and no new session is issued. MQTT credentials already issued stay valid until they expire (at most one hour). A revoked key cannot be adopted again; the connector needs a new key. Requires organization:memberships:write.
      */
     public eu.tillor.sdk.generated.orgs.item.connectordevicekeys.item.revoke.RevokePostResponse revoke(String id, RequestOptions request) {
-        return ctx.send(Ops.O497, new String[] {id}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.connectordevicekeys.item.revoke.RevokeRequestBuilder(p, a), (b, c) -> b.post(rc -> c.accept(rc)), null, request);
+        return ctx.send(Ops.O498, new String[] {id}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.connectordevicekeys.item.revoke.RevokeRequestBuilder(p, a), (b, c) -> b.post(rc -> c.accept(rc)), null, request);
     }
 
     /**

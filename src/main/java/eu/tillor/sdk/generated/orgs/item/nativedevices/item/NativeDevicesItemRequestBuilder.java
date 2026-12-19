@@ -118,7 +118,7 @@ public class NativeDevicesItemRequestBuilder extends BaseRequestBuilder {
         return this.requestAdapter.send(requestInfo, errorMapping, NativeDevicesDeleteResponse::createFromDiscriminatorValue);
     }
     /**
-     * One device with its last heartbeat and pushed settings.
+     * One device with its last heartbeat and pushed settings. Returns hasSettingsPin. Reading config.settingsPin requires native-devices:write.
      * @return a {@link NativeDevicesGetResponse}
      * @throws TillorError When receiving a 400 status code
      * @throws TillorError When receiving a 401 status code
@@ -137,7 +137,7 @@ public class NativeDevicesItemRequestBuilder extends BaseRequestBuilder {
         return get(null);
     }
     /**
-     * One device with its last heartbeat and pushed settings.
+     * One device with its last heartbeat and pushed settings. Returns hasSettingsPin. Reading config.settingsPin requires native-devices:write.
      * @param requestConfiguration Configuration for the request such as headers, query parameters, and middleware options.
      * @return a {@link NativeDevicesGetResponse}
      * @throws TillorError When receiving a 400 status code
@@ -245,7 +245,7 @@ public class NativeDevicesItemRequestBuilder extends BaseRequestBuilder {
         return requestInfo;
     }
     /**
-     * One device with its last heartbeat and pushed settings.
+     * One device with its last heartbeat and pushed settings. Returns hasSettingsPin. Reading config.settingsPin requires native-devices:write.
      * @return a {@link RequestInformation}
      */
     @jakarta.annotation.Nonnull
@@ -253,7 +253,7 @@ public class NativeDevicesItemRequestBuilder extends BaseRequestBuilder {
         return toGetRequestInformation(null);
     }
     /**
-     * One device with its last heartbeat and pushed settings.
+     * One device with its last heartbeat and pushed settings. Returns hasSettingsPin. Reading config.settingsPin requires native-devices:write.
      * @param requestConfiguration Configuration for the request such as headers, query parameters, and middleware options.
      * @return a {@link RequestInformation}
      */
