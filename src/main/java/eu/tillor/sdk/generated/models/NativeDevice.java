@@ -211,6 +211,10 @@ public class NativeDevice implements AdditionalDataHolder, Parsable {
      */
     private OffsetDateTime screenshotAt;
     /**
+     * The settingsPinRotatedAt property
+     */
+    private OffsetDateTime settingsPinRotatedAt;
+    /**
      * The supportsScreenshot property
      */
     private Boolean supportsScreenshot;
@@ -348,7 +352,7 @@ public class NativeDevice implements AdditionalDataHolder, Parsable {
      */
     @jakarta.annotation.Nonnull
     public Map<String, java.util.function.Consumer<ParseNode>> getFieldDeserializers() {
-        final HashMap<String, java.util.function.Consumer<ParseNode>> deserializerMap = new HashMap<String, java.util.function.Consumer<ParseNode>>(54);
+        final HashMap<String, java.util.function.Consumer<ParseNode>> deserializerMap = new HashMap<String, java.util.function.Consumer<ParseNode>>(55);
         deserializerMap.put("alertsEnabled", (n) -> { this.setAlertsEnabled(n.getBooleanValue()); });
         deserializerMap.put("appVersion", (n) -> { this.setAppVersion(n.getStringValue()); });
         deserializerMap.put("batteryLevel", (n) -> { this.setBatteryLevel(n.getDoubleValue()); });
@@ -398,6 +402,7 @@ public class NativeDevice implements AdditionalDataHolder, Parsable {
         deserializerMap.put("runtimeVersion", (n) -> { this.setRuntimeVersion(n.getStringValue()); });
         deserializerMap.put("screenAsleep", (n) -> { this.setScreenAsleep(n.getBooleanValue()); });
         deserializerMap.put("screenshotAt", (n) -> { this.setScreenshotAt(n.getOffsetDateTimeValue()); });
+        deserializerMap.put("settingsPinRotatedAt", (n) -> { this.setSettingsPinRotatedAt(n.getOffsetDateTimeValue()); });
         deserializerMap.put("supportsScreenshot", (n) -> { this.setSupportsScreenshot(n.getBooleanValue()); });
         deserializerMap.put("timeZone", (n) -> { this.setTimeZone(n.getStringValue()); });
         deserializerMap.put("updateCheckedAt", (n) -> { this.setUpdateCheckedAt(n.getOffsetDateTimeValue()); });
@@ -710,6 +715,14 @@ public class NativeDevice implements AdditionalDataHolder, Parsable {
         return this.screenshotAt;
     }
     /**
+     * Gets the settingsPinRotatedAt property value. The settingsPinRotatedAt property
+     * @return a {@link OffsetDateTime}
+     */
+    @jakarta.annotation.Nullable
+    public OffsetDateTime getSettingsPinRotatedAt() {
+        return this.settingsPinRotatedAt;
+    }
+    /**
      * Gets the supportsScreenshot property value. The supportsScreenshot property
      * @return a {@link Boolean}
      */
@@ -804,6 +817,7 @@ public class NativeDevice implements AdditionalDataHolder, Parsable {
         writer.writeStringValue("runtimeVersion", this.getRuntimeVersion());
         writer.writeBooleanValue("screenAsleep", this.getScreenAsleep());
         writer.writeOffsetDateTimeValue("screenshotAt", this.getScreenshotAt());
+        writer.writeOffsetDateTimeValue("settingsPinRotatedAt", this.getSettingsPinRotatedAt());
         writer.writeBooleanValue("supportsScreenshot", this.getSupportsScreenshot());
         writer.writeStringValue("timeZone", this.getTimeZone());
         writer.writeOffsetDateTimeValue("updateCheckedAt", this.getUpdateCheckedAt());
@@ -1160,6 +1174,13 @@ public class NativeDevice implements AdditionalDataHolder, Parsable {
      */
     public void setScreenshotAt(@jakarta.annotation.Nullable final OffsetDateTime value) {
         this.screenshotAt = value;
+    }
+    /**
+     * Sets the settingsPinRotatedAt property value. The settingsPinRotatedAt property
+     * @param value Value to set for the settingsPinRotatedAt property.
+     */
+    public void setSettingsPinRotatedAt(@jakarta.annotation.Nullable final OffsetDateTime value) {
+        this.settingsPinRotatedAt = value;
     }
     /**
      * Sets the supportsScreenshot property value. The supportsScreenshot property

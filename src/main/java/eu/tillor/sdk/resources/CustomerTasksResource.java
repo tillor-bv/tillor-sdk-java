@@ -804,7 +804,7 @@ public final class CustomerTasksResource {
      * Lists tasks for a customer with pagination, filtering, and sorting.
      */
     public eu.tillor.sdk.Page<eu.tillor.sdk.generated.models.TaskWithRelationsForGetTaskById> page(String customerId, Consumer<ListQuery> options, RequestOptions request) {
-        return ctx.page(Ops.O94, new String[] {customerId}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.customers.item.tasks.TasksRequestBuilder(p, a), (b, c) -> b.get(rc -> c.accept(rc)), r -> r.getItems(), r -> r.getMeta(), ClientContext.query(new ListQuery(), options), request);
+        return ctx.page(Ops.O96, new String[] {customerId}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.customers.item.tasks.TasksRequestBuilder(p, a), (b, c) -> b.get(rc -> c.accept(rc)), r -> r.getItems(), r -> r.getMeta(), ClientContext.query(new ListQuery(), options), request);
     }
 
     /**
@@ -831,7 +831,7 @@ public final class CustomerTasksResource {
      * Lists tasks for a customer with pagination, filtering, and sorting.
      */
     public eu.tillor.sdk.PageIterable<eu.tillor.sdk.generated.models.TaskWithRelationsForGetTaskById> iterate(String customerId, Consumer<ListQuery> options, RequestOptions request) {
-        return ctx.iterate(Ops.O94, new String[] {customerId}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.customers.item.tasks.TasksRequestBuilder(p, a), (b, c) -> b.get(rc -> c.accept(rc)), r -> r.getItems(), r -> r.getMeta(), ClientContext.query(new ListQuery(), options), request);
+        return ctx.iterate(Ops.O96, new String[] {customerId}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.customers.item.tasks.TasksRequestBuilder(p, a), (b, c) -> b.get(rc -> c.accept(rc)), r -> r.getItems(), r -> r.getMeta(), ClientContext.query(new ListQuery(), options), request);
     }
 
     /**

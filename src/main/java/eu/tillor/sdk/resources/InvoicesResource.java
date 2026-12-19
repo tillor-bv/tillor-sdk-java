@@ -685,7 +685,7 @@ public final class InvoicesResource {
      * Lists all invoices in the system with pagination support.
      */
     public eu.tillor.sdk.Page<eu.tillor.sdk.generated.orgs.item.invoices.InvoicesGetResponseItems> page(Consumer<ListQuery> options, RequestOptions request) {
-        return ctx.page(Ops.O251, new String[] {}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.invoices.InvoicesRequestBuilder(p, a), (b, c) -> b.get(rc -> c.accept(rc)), r -> r.getItems(), r -> r.getMeta(), ClientContext.query(new ListQuery(), options), request);
+        return ctx.page(Ops.O253, new String[] {}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.invoices.InvoicesRequestBuilder(p, a), (b, c) -> b.get(rc -> c.accept(rc)), r -> r.getItems(), r -> r.getMeta(), ClientContext.query(new ListQuery(), options), request);
     }
 
     /**
@@ -712,7 +712,7 @@ public final class InvoicesResource {
      * Lists all invoices in the system with pagination support.
      */
     public eu.tillor.sdk.PageIterable<eu.tillor.sdk.generated.orgs.item.invoices.InvoicesGetResponseItems> iterate(Consumer<ListQuery> options, RequestOptions request) {
-        return ctx.iterate(Ops.O251, new String[] {}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.invoices.InvoicesRequestBuilder(p, a), (b, c) -> b.get(rc -> c.accept(rc)), r -> r.getItems(), r -> r.getMeta(), ClientContext.query(new ListQuery(), options), request);
+        return ctx.iterate(Ops.O253, new String[] {}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.invoices.InvoicesRequestBuilder(p, a), (b, c) -> b.get(rc -> c.accept(rc)), r -> r.getItems(), r -> r.getMeta(), ClientContext.query(new ListQuery(), options), request);
     }
 
     /**
@@ -739,7 +739,7 @@ public final class InvoicesResource {
      * Creates a new invoice with the provided data.
      */
     public eu.tillor.sdk.generated.models.InvoiceWithItems create(eu.tillor.sdk.generated.orgs.item.invoices.InvoicesPostRequestBody body, RequestOptions request) {
-        return ctx.send(Ops.O252, new String[] {}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.invoices.InvoicesRequestBuilder(p, a), (b, c) -> b.post(body, rc -> c.accept(rc)), null, request);
+        return ctx.send(Ops.O254, new String[] {}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.invoices.InvoicesRequestBuilder(p, a), (b, c) -> b.post(body, rc -> c.accept(rc)), null, request);
     }
 
     /**
@@ -757,7 +757,7 @@ public final class InvoicesResource {
      * Returns total invoice count, open and overdue counts (unpaid or partially paid booked invoices, credit notes excluded), and the sum of outstanding amounts for open booked invoices and credit notes in the organization's currency.
      */
     public eu.tillor.sdk.generated.orgs.item.invoices.dashboardstats.DashboardStatsGetResponse getDashboardStats(RequestOptions request) {
-        return ctx.send(Ops.O253, new String[] {}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.invoices.dashboardstats.DashboardStatsRequestBuilder(p, a), (b, c) -> b.get(rc -> c.accept(rc)), null, request);
+        return ctx.send(Ops.O255, new String[] {}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.invoices.dashboardstats.DashboardStatsRequestBuilder(p, a), (b, c) -> b.get(rc -> c.accept(rc)), null, request);
     }
 
     /**
@@ -823,7 +823,7 @@ public final class InvoicesResource {
      * Gets an invoice by its ID with optional includes. Use include parameter to include relations like items, customer.
      */
     public eu.tillor.sdk.generated.orgs.item.invoices.item.GetResponse get(String id, Consumer<GetQuery> options, RequestOptions request) {
-        return ctx.send(Ops.O254, new String[] {id}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.invoices.item.ItemRequestBuilder(p, a), (b, c) -> b.get(rc -> c.accept(rc)), ClientContext.query(new GetQuery(), options), request);
+        return ctx.send(Ops.O256, new String[] {id}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.invoices.item.ItemRequestBuilder(p, a), (b, c) -> b.get(rc -> c.accept(rc)), ClientContext.query(new GetQuery(), options), request);
     }
 
     /**
@@ -850,7 +850,7 @@ public final class InvoicesResource {
      * Replaces an existing invoice with new data. For lines whose product defines metadata.invoiceBundle, bundle child rows are regenerated server-side only when that anchor's product, quantity, or (Extend occupation period) occupation changed versus the stored invoice; otherwise the submitted bundle children are preserved.
      */
     public eu.tillor.sdk.generated.models.InvoiceWithItemsAndPayments update(String id, eu.tillor.sdk.generated.orgs.item.invoices.item.PutRequestBody body, RequestOptions request) {
-        return ctx.send(Ops.O255, new String[] {id}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.invoices.item.ItemRequestBuilder(p, a), (b, c) -> b.put(body, rc -> c.accept(rc)), null, request);
+        return ctx.send(Ops.O257, new String[] {id}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.invoices.item.ItemRequestBuilder(p, a), (b, c) -> b.put(body, rc -> c.accept(rc)), null, request);
     }
 
     /**
@@ -868,7 +868,7 @@ public final class InvoicesResource {
      * Deletes an invoice by its ID.
      */
     public eu.tillor.sdk.generated.models.Invoice delete(String id, RequestOptions request) {
-        return ctx.send(Ops.O256, new String[] {id}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.invoices.item.ItemRequestBuilder(p, a), (b, c) -> b.delete(rc -> c.accept(rc)), null, request);
+        return ctx.send(Ops.O258, new String[] {id}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.invoices.item.ItemRequestBuilder(p, a), (b, c) -> b.delete(rc -> c.accept(rc)), null, request);
     }
 
     /**
@@ -886,7 +886,7 @@ public final class InvoicesResource {
      * Generates and returns a PDF for the specified invoice.
      */
     public String getPdf(String id, RequestOptions request) {
-        return ctx.send(Ops.O257, new String[] {id}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.invoices.item.pdf.PdfRequestBuilder(p, a), (b, c) -> b.get(rc -> c.accept(rc)), null, request);
+        return ctx.send(Ops.O259, new String[] {id}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.invoices.item.pdf.PdfRequestBuilder(p, a), (b, c) -> b.get(rc -> c.accept(rc)), null, request);
     }
 
     /**
@@ -904,7 +904,7 @@ public final class InvoicesResource {
      * Generates a personal URL for accessing the invoice.
      */
     public String createPersonalUrl(String id, eu.tillor.sdk.generated.orgs.item.invoices.item.personalurl.PersonalUrlPostRequestBody body, RequestOptions request) {
-        return ctx.send(Ops.O258, new String[] {id}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.invoices.item.personalurl.PersonalUrlRequestBuilder(p, a), (b, c) -> b.post(body, rc -> c.accept(rc)), null, request);
+        return ctx.send(Ops.O260, new String[] {id}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.invoices.item.personalurl.PersonalUrlRequestBuilder(p, a), (b, c) -> b.post(body, rc -> c.accept(rc)), null, request);
     }
 
     /**
@@ -922,7 +922,7 @@ public final class InvoicesResource {
      * Couples a customer mandate to the invoice, or clears it. Credit notes cannot use mandates. On booked invoices this creates a pending mandate payment immediately and sends it to the bank two days later, so coupling a mandate to a booked invoice with an outstanding amount also requires payments:charge. Coupling on a draft and clearing need only invoices:write.
      */
     public eu.tillor.sdk.generated.models.Invoice updateMandate(String id, eu.tillor.sdk.generated.orgs.item.invoices.item.mandate.MandatePostRequestBody body, RequestOptions request) {
-        return ctx.send(Ops.O259, new String[] {id}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.invoices.item.mandate.MandateRequestBuilder(p, a), (b, c) -> b.post(body, rc -> c.accept(rc)), null, request);
+        return ctx.send(Ops.O261, new String[] {id}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.invoices.item.mandate.MandateRequestBuilder(p, a), (b, c) -> b.post(body, rc -> c.accept(rc)), null, request);
     }
 
     /**
@@ -940,7 +940,7 @@ public final class InvoicesResource {
      * Keeps this invoice out of automated overdue reminder flows, or lets it take part again. An optional end date brings it back into those flows after that day. Other invoices of the customer are not affected.
      */
     public eu.tillor.sdk.generated.orgs.item.invoices.item.automatedreminders.AutomatedRemindersPostResponse updateAutomatedReminders(String id, eu.tillor.sdk.generated.orgs.item.invoices.item.automatedreminders.AutomatedRemindersPostRequestBody body, RequestOptions request) {
-        return ctx.send(Ops.O260, new String[] {id}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.invoices.item.automatedreminders.AutomatedRemindersRequestBuilder(p, a), (b, c) -> b.post(body, rc -> c.accept(rc)), null, request);
+        return ctx.send(Ops.O262, new String[] {id}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.invoices.item.automatedreminders.AutomatedRemindersRequestBuilder(p, a), (b, c) -> b.post(body, rc -> c.accept(rc)), null, request);
     }
 
     /**
@@ -958,7 +958,7 @@ public final class InvoicesResource {
      * Resolves bundle child lines for a product with metadata.invoiceBundle using the same resolver and expand rules as replaceInvoice when that invoice rebuild runs for an anchor. Pass anchorLineQuantity when bundle steps use quantityScale anchor_line_quantity so preview matches the extend-occupation / period main line. When the anchor is Extend occupation period, pass terrainId so ICY meter steps match that terrain, and invoiceBillingAnchorEndDateIso (anchor endDate) when steps use extendAccessMethod. Pass invoiceItemsForBillOnceContext and anchorItemListIndex together so steps with billOncePerInvoice behave like replaceInvoice (shared steps only under the first eligible anchor in array order). Optional existingAnchorSnapshots aligns regenerate detection with the last-loaded invoice for preview.
      */
     public java.util.List<eu.tillor.sdk.generated.orgs.item.invoices.previewbundlelines.PreviewBundleLines> previewBundleLines(eu.tillor.sdk.generated.orgs.item.invoices.previewbundlelines.PreviewBundleLinesPostRequestBody body, RequestOptions request) {
-        return ctx.send(Ops.O261, new String[] {}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.invoices.previewbundlelines.PreviewBundleLinesRequestBuilder(p, a), (b, c) -> b.post(body, rc -> c.accept(rc)), null, request);
+        return ctx.send(Ops.O263, new String[] {}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.invoices.previewbundlelines.PreviewBundleLinesRequestBuilder(p, a), (b, c) -> b.post(body, rc -> c.accept(rc)), null, request);
     }
 
     /**
@@ -976,7 +976,7 @@ public final class InvoicesResource {
      * Books an invoice, transitioning it from draft to final state. With force: true, users with invoicing:correct may book offer-only extend-occupation lines. With ledgerBalanceOverride, users with invoicing:override-ledger-balance may take a customer's balance on a guarded ledger below zero; the motivation is recorded on the timeline.
      */
     public eu.tillor.sdk.generated.models.InvoiceWithItems book(String id, eu.tillor.sdk.generated.orgs.item.invoices.item.book.BookPostRequestBody body, RequestOptions request) {
-        return ctx.send(Ops.O262, new String[] {id}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.invoices.item.book.BookRequestBuilder(p, a), (b, c) -> b.post(body, rc -> c.accept(rc)), null, request);
+        return ctx.send(Ops.O264, new String[] {id}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.invoices.item.book.BookRequestBuilder(p, a), (b, c) -> b.post(body, rc -> c.accept(rc)), null, request);
     }
 
     /**
@@ -994,7 +994,7 @@ public final class InvoicesResource {
      * Gets navigation information for an invoice.
      */
     public eu.tillor.sdk.generated.orgs.item.invoices.item.navigation.NavigationGetResponse getNavigation(String id, RequestOptions request) {
-        return ctx.send(Ops.O263, new String[] {id}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.invoices.item.navigation.NavigationRequestBuilder(p, a), (b, c) -> b.get(rc -> c.accept(rc)), null, request);
+        return ctx.send(Ops.O265, new String[] {id}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.invoices.item.navigation.NavigationRequestBuilder(p, a), (b, c) -> b.get(rc -> c.accept(rc)), null, request);
     }
 
     /**
@@ -1012,7 +1012,7 @@ public final class InvoicesResource {
      * Prints an invoice PDF.
      */
     public java.io.InputStream printPdf(String id, eu.tillor.sdk.generated.orgs.item.invoices.item.printpdf.PrintPdfPostRequestBody body, RequestOptions request) {
-        return ctx.send(Ops.O264, new String[] {id}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.invoices.item.printpdf.PrintPdfRequestBuilder(p, a), (b, c) -> b.post(body, rc -> c.accept(rc)), null, request);
+        return ctx.send(Ops.O266, new String[] {id}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.invoices.item.printpdf.PrintPdfRequestBuilder(p, a), (b, c) -> b.post(body, rc -> c.accept(rc)), null, request);
     }
 
     /**
@@ -1030,7 +1030,7 @@ public final class InvoicesResource {
      * Gets payment information for an invoice.
      */
     public eu.tillor.sdk.generated.orgs.item.invoices.item.paymentinfo.PaymentInfoGetResponse getPaymentInformation(String id, RequestOptions request) {
-        return ctx.send(Ops.O265, new String[] {id}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.invoices.item.paymentinfo.PaymentInfoRequestBuilder(p, a), (b, c) -> b.get(rc -> c.accept(rc)), null, request);
+        return ctx.send(Ops.O267, new String[] {id}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.invoices.item.paymentinfo.PaymentInfoRequestBuilder(p, a), (b, c) -> b.get(rc -> c.accept(rc)), null, request);
     }
 
     /**
@@ -1048,7 +1048,7 @@ public final class InvoicesResource {
      * Manually sends a new invoice notification for the specified invoice.
      */
     public eu.tillor.sdk.generated.orgs.item.invoices.item.sendnotification.SendNotificationPostResponse sendNotification(String id, eu.tillor.sdk.generated.orgs.item.invoices.item.sendnotification.SendNotificationPostRequestBody body, RequestOptions request) {
-        return ctx.send(Ops.O266, new String[] {id}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.invoices.item.sendnotification.SendNotificationRequestBuilder(p, a), (b, c) -> b.post(body, rc -> c.accept(rc)), null, request);
+        return ctx.send(Ops.O268, new String[] {id}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.invoices.item.sendnotification.SendNotificationRequestBuilder(p, a), (b, c) -> b.post(body, rc -> c.accept(rc)), null, request);
     }
 
     /**
@@ -1066,7 +1066,7 @@ public final class InvoicesResource {
      * Manually sends a reminder notification for the specified invoice.
      */
     public eu.tillor.sdk.generated.orgs.item.invoices.item.sendreminder.SendReminderPostResponse sendReminder(String id, eu.tillor.sdk.generated.orgs.item.invoices.item.sendreminder.SendReminderPostRequestBody body, RequestOptions request) {
-        return ctx.send(Ops.O267, new String[] {id}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.invoices.item.sendreminder.SendReminderRequestBuilder(p, a), (b, c) -> b.post(body, rc -> c.accept(rc)), null, request);
+        return ctx.send(Ops.O269, new String[] {id}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.invoices.item.sendreminder.SendReminderRequestBuilder(p, a), (b, c) -> b.post(body, rc -> c.accept(rc)), null, request);
     }
 
     /**
@@ -1084,7 +1084,7 @@ public final class InvoicesResource {
      * Creates a new draft invoice with the same items as the source invoice.
      */
     public eu.tillor.sdk.generated.models.InvoiceWithItems copy(String id, RequestOptions request) {
-        return ctx.send(Ops.O268, new String[] {id}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.invoices.item.copy.CopyRequestBuilder(p, a), (b, c) -> b.post(rc -> c.accept(rc)), null, request);
+        return ctx.send(Ops.O270, new String[] {id}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.invoices.item.copy.CopyRequestBuilder(p, a), (b, c) -> b.post(rc -> c.accept(rc)), null, request);
     }
 
     /**
@@ -1102,7 +1102,7 @@ public final class InvoicesResource {
      * Creates a new draft invoice with reversed type (credit note becomes invoice, invoice becomes credit note) and negated amounts.
      */
     public eu.tillor.sdk.generated.models.InvoiceWithItems reverse(String id, RequestOptions request) {
-        return ctx.send(Ops.O269, new String[] {id}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.invoices.item.reverse.ReverseRequestBuilder(p, a), (b, c) -> b.post(rc -> c.accept(rc)), null, request);
+        return ctx.send(Ops.O271, new String[] {id}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.invoices.item.reverse.ReverseRequestBuilder(p, a), (b, c) -> b.post(rc -> c.accept(rc)), null, request);
     }
 
     /**
@@ -1120,7 +1120,7 @@ public final class InvoicesResource {
      * Recalculates all amounts for an invoice including subtotal, tax, total, amount paid, and outstanding amount. Also updates payment status.
      */
     public eu.tillor.sdk.generated.models.InvoiceWithItemsAndPayments recalculate(String id, RequestOptions request) {
-        return ctx.send(Ops.O270, new String[] {id}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.invoices.item.recalculate.RecalculateRequestBuilder(p, a), (b, c) -> b.post(rc -> c.accept(rc)), null, request);
+        return ctx.send(Ops.O272, new String[] {id}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.invoices.item.recalculate.RecalculateRequestBuilder(p, a), (b, c) -> b.post(rc -> c.accept(rc)), null, request);
     }
 
     /**
@@ -1138,7 +1138,7 @@ public final class InvoicesResource {
      * Reverts a booked invoice to DRAFT state, preserving the original displayId for rebooking. By default, only if no notifications have been sent, not on Peppol, and within one week. With force: true, super admins may bypass those rules. With ledgerBalanceOverride, users with invoicing:override-ledger-balance may take a customer's balance on a guarded ledger below zero; the motivation is recorded on the timeline.
      */
     public eu.tillor.sdk.generated.models.Invoice revertToDraft(String id, eu.tillor.sdk.generated.orgs.item.invoices.item.reverttodraft.RevertToDraftPostRequestBody body, RequestOptions request) {
-        return ctx.send(Ops.O271, new String[] {id}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.invoices.item.reverttodraft.RevertToDraftRequestBuilder(p, a), (b, c) -> b.post(body, rc -> c.accept(rc)), null, request);
+        return ctx.send(Ops.O273, new String[] {id}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.invoices.item.reverttodraft.RevertToDraftRequestBuilder(p, a), (b, c) -> b.post(body, rc -> c.accept(rc)), null, request);
     }
 
     /**
@@ -1156,7 +1156,7 @@ public final class InvoicesResource {
      * Restores the invoice lines and product actions captured on an earlier revert-to-draft event. If the invoice is currently booked it is reverted to draft first (with force: true, super admins may bypass the revert window).
      */
     public eu.tillor.sdk.generated.models.InvoiceWithItemsAndPayments restoreVersion(String id, eu.tillor.sdk.generated.orgs.item.invoices.item.restoreversion.RestoreVersionPostRequestBody body, RequestOptions request) {
-        return ctx.send(Ops.O272, new String[] {id}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.invoices.item.restoreversion.RestoreVersionRequestBuilder(p, a), (b, c) -> b.post(body, rc -> c.accept(rc)), null, request);
+        return ctx.send(Ops.O274, new String[] {id}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.invoices.item.restoreversion.RestoreVersionRequestBuilder(p, a), (b, c) -> b.post(body, rc -> c.accept(rc)), null, request);
     }
 
     /**
@@ -1174,7 +1174,7 @@ public final class InvoicesResource {
      * Relocates an invoice to a different customer: updates the invoice, linked payments, meter consumption batches linked to the invoice, and invoice comments that referred to the previous customer. For booked invoices, queues a job to export the invoice to the installed accounting integration. Blocked when a Peppol document id is set.
      */
     public eu.tillor.sdk.generated.orgs.item.invoices.item.movetocustomer.MoveToCustomerPostResponse moveToCustomer(String id, eu.tillor.sdk.generated.orgs.item.invoices.item.movetocustomer.MoveToCustomerPostRequestBody body, RequestOptions request) {
-        return ctx.send(Ops.O273, new String[] {id}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.invoices.item.movetocustomer.MoveToCustomerRequestBuilder(p, a), (b, c) -> b.post(body, rc -> c.accept(rc)), null, request);
+        return ctx.send(Ops.O275, new String[] {id}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.invoices.item.movetocustomer.MoveToCustomerRequestBuilder(p, a), (b, c) -> b.post(body, rc -> c.accept(rc)), null, request);
     }
 
     /**
@@ -1192,7 +1192,7 @@ public final class InvoicesResource {
      * Exports a booked invoice to the organization's installed accounting integration.
      */
     public eu.tillor.sdk.generated.orgs.item.invoices.item.exporttoaccounting.ExportToAccountingPostResponse exportToAccounting(String id, RequestOptions request) {
-        return ctx.send(Ops.O274, new String[] {id}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.invoices.item.exporttoaccounting.ExportToAccountingRequestBuilder(p, a), (b, c) -> b.post(rc -> c.accept(rc)), null, request);
+        return ctx.send(Ops.O276, new String[] {id}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.invoices.item.exporttoaccounting.ExportToAccountingRequestBuilder(p, a), (b, c) -> b.post(rc -> c.accept(rc)), null, request);
     }
 
     /**
@@ -1210,7 +1210,7 @@ public final class InvoicesResource {
      * Sends the invoice PDF to iPad devices via realtime event.
      */
     public eu.tillor.sdk.generated.orgs.item.invoices.item.sendpdftoipad.SendPdfToIpadPostResponse sendPdfToIpad(String id, RequestOptions request) {
-        return ctx.send(Ops.O275, new String[] {id}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.invoices.item.sendpdftoipad.SendPdfToIpadRequestBuilder(p, a), (b, c) -> b.post(rc -> c.accept(rc)), null, request);
+        return ctx.send(Ops.O277, new String[] {id}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.invoices.item.sendpdftoipad.SendPdfToIpadRequestBuilder(p, a), (b, c) -> b.post(rc -> c.accept(rc)), null, request);
     }
 
     /**
@@ -1228,7 +1228,7 @@ public final class InvoicesResource {
      * Manually sends a booked invoice over Peppol after confirming eligibility (booked, not yet sent, customer has a Peppol recipient id). Recovers invoices whose automatic send on booking did not go out.
      */
     public java.io.InputStream sendOverPeppol(String id, RequestOptions request) {
-        return ctx.send(Ops.O276, new String[] {id}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.invoices.item.sendoverpeppol.SendOverPeppolRequestBuilder(p, a), (b, c) -> b.post(rc -> c.accept(rc)), null, request);
+        return ctx.send(Ops.O278, new String[] {id}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.invoices.item.sendoverpeppol.SendOverPeppolRequestBuilder(p, a), (b, c) -> b.post(rc -> c.accept(rc)), null, request);
     }
 
     /**
@@ -1246,7 +1246,7 @@ public final class InvoicesResource {
      * Lists all terminal payments for an invoice.
      */
     public java.util.List<eu.tillor.sdk.generated.models.Payment> listPayments(String invoiceId, RequestOptions request) {
-        return ctx.send(Ops.O277, new String[] {invoiceId}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.invoices.item.terminalpayments.TerminalPaymentsRequestBuilder(p, a), (b, c) -> b.get(rc -> c.accept(rc)), null, request);
+        return ctx.send(Ops.O279, new String[] {invoiceId}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.invoices.item.terminalpayments.TerminalPaymentsRequestBuilder(p, a), (b, c) -> b.get(rc -> c.accept(rc)), null, request);
     }
 
     /**
@@ -1264,7 +1264,7 @@ public final class InvoicesResource {
      * Returns the link to the invoice's payment page, where the customer picks a method in Tillor's checkout. Pass amount for a part payment; without it the link asks for the whole open balance. Pass method to skip the checkout: the payment is created at once and the link goes straight to the payment provider for that method.
      */
     public String createPaymentLink(String invoiceId, eu.tillor.sdk.generated.orgs.item.invoices.item.paymentlink.PaymentLinkPostRequestBody body, RequestOptions request) {
-        return ctx.send(Ops.O278, new String[] {invoiceId}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.invoices.item.paymentlink.PaymentLinkRequestBuilder(p, a), (b, c) -> b.post(body, rc -> c.accept(rc)), null, request);
+        return ctx.send(Ops.O280, new String[] {invoiceId}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.invoices.item.paymentlink.PaymentLinkRequestBuilder(p, a), (b, c) -> b.post(body, rc -> c.accept(rc)), null, request);
     }
 
     /**

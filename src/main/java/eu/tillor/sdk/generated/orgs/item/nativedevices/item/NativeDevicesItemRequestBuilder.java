@@ -170,7 +170,7 @@ public class NativeDevicesItemRequestBuilder extends BaseRequestBuilder {
         return this.requestAdapter.send(requestInfo, errorMapping, NativeDevicesGetResponse::createFromDiscriminatorValue);
     }
     /**
-     * Renames the device, changes its kind or replaces its settings, and pushes the settings to the device right away. Settings left out stay the device&apos;s own choice.
+     * Renames the device, changes its kind or replaces its settings, and pushes the settings to the device right away. Settings left out stay the device&apos;s own choice. To change a rotated settings PIN, send settingsPinRotatedAt from the current device read. A stale value returns 409.
      * @param body The request body
      * @return a {@link NativeDevice}
      * @throws TillorError When receiving a 400 status code
@@ -190,7 +190,7 @@ public class NativeDevicesItemRequestBuilder extends BaseRequestBuilder {
         return patch(body, null);
     }
     /**
-     * Renames the device, changes its kind or replaces its settings, and pushes the settings to the device right away. Settings left out stay the device&apos;s own choice.
+     * Renames the device, changes its kind or replaces its settings, and pushes the settings to the device right away. Settings left out stay the device&apos;s own choice. To change a rotated settings PIN, send settingsPinRotatedAt from the current device read. A stale value returns 409.
      * @param body The request body
      * @param requestConfiguration Configuration for the request such as headers, query parameters, and middleware options.
      * @return a {@link NativeDevice}
@@ -265,7 +265,7 @@ public class NativeDevicesItemRequestBuilder extends BaseRequestBuilder {
         return requestInfo;
     }
     /**
-     * Renames the device, changes its kind or replaces its settings, and pushes the settings to the device right away. Settings left out stay the device&apos;s own choice.
+     * Renames the device, changes its kind or replaces its settings, and pushes the settings to the device right away. Settings left out stay the device&apos;s own choice. To change a rotated settings PIN, send settingsPinRotatedAt from the current device read. A stale value returns 409.
      * @param body The request body
      * @return a {@link RequestInformation}
      */
@@ -274,7 +274,7 @@ public class NativeDevicesItemRequestBuilder extends BaseRequestBuilder {
         return toPatchRequestInformation(body, null);
     }
     /**
-     * Renames the device, changes its kind or replaces its settings, and pushes the settings to the device right away. Settings left out stay the device&apos;s own choice.
+     * Renames the device, changes its kind or replaces its settings, and pushes the settings to the device right away. Settings left out stay the device&apos;s own choice. To change a rotated settings PIN, send settingsPinRotatedAt from the current device read. A stale value returns 409.
      * @param body The request body
      * @param requestConfiguration Configuration for the request such as headers, query parameters, and middleware options.
      * @return a {@link RequestInformation}

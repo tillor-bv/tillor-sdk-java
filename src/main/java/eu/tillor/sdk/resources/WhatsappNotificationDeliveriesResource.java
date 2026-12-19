@@ -202,7 +202,7 @@ public final class WhatsappNotificationDeliveriesResource {
      * Lists WhatsApp notification deliveries with pagination, filtering, sorting, and includes. Use include for relations.
      */
     public eu.tillor.sdk.Page<eu.tillor.sdk.generated.models.WhatsAppNotificationDeliveryWithNotificationDelivery> page(Consumer<ListQuery> options, RequestOptions request) {
-        return ctx.page(Ops.O672, new String[] {}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.whatsappnotificationdeliveries.WhatsappNotificationDeliveriesRequestBuilder(p, a), (b, c) -> b.get(rc -> c.accept(rc)), r -> r.getItems(), r -> r.getMeta(), ClientContext.query(new ListQuery(), options), request);
+        return ctx.page(Ops.O675, new String[] {}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.whatsappnotificationdeliveries.WhatsappNotificationDeliveriesRequestBuilder(p, a), (b, c) -> b.get(rc -> c.accept(rc)), r -> r.getItems(), r -> r.getMeta(), ClientContext.query(new ListQuery(), options), request);
     }
 
     /**
@@ -229,7 +229,7 @@ public final class WhatsappNotificationDeliveriesResource {
      * Lists WhatsApp notification deliveries with pagination, filtering, sorting, and includes. Use include for relations.
      */
     public eu.tillor.sdk.PageIterable<eu.tillor.sdk.generated.models.WhatsAppNotificationDeliveryWithNotificationDelivery> iterate(Consumer<ListQuery> options, RequestOptions request) {
-        return ctx.iterate(Ops.O672, new String[] {}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.whatsappnotificationdeliveries.WhatsappNotificationDeliveriesRequestBuilder(p, a), (b, c) -> b.get(rc -> c.accept(rc)), r -> r.getItems(), r -> r.getMeta(), ClientContext.query(new ListQuery(), options), request);
+        return ctx.iterate(Ops.O675, new String[] {}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.whatsappnotificationdeliveries.WhatsappNotificationDeliveriesRequestBuilder(p, a), (b, c) -> b.get(rc -> c.accept(rc)), r -> r.getItems(), r -> r.getMeta(), ClientContext.query(new ListQuery(), options), request);
     }
 
     /**
@@ -288,7 +288,7 @@ public final class WhatsappNotificationDeliveriesResource {
      * Retrieves a WhatsApp notification delivery by its ID. Use include for relations.
      */
     public eu.tillor.sdk.generated.models.WhatsAppNotificationDeliveryWithNotificationDelivery get(String id, Consumer<GetQuery> options, RequestOptions request) {
-        return ctx.send(Ops.O673, new String[] {id}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.whatsappnotificationdeliveries.item.WhatsappNotificationDeliveriesItemRequestBuilder(p, a), (b, c) -> b.get(rc -> c.accept(rc)), ClientContext.query(new GetQuery(), options), request);
+        return ctx.send(Ops.O676, new String[] {id}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.whatsappnotificationdeliveries.item.WhatsappNotificationDeliveriesItemRequestBuilder(p, a), (b, c) -> b.get(rc -> c.accept(rc)), ClientContext.query(new GetQuery(), options), request);
     }
 
     /**

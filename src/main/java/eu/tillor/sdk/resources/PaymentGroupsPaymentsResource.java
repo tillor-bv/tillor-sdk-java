@@ -20,7 +20,7 @@ public final class PaymentGroupsPaymentsResource {
      * Adds one or more payments to an OPEN payment group. Each payment must be PAID, transferrable (synced Mollie / Ponto), unassigned to an invoice, and not already in another group.
      */
     public eu.tillor.sdk.generated.models.PaymentGroup add(String id, eu.tillor.sdk.generated.orgs.item.paymentgroups.item.payments.PaymentsPostRequestBody body, RequestOptions request) {
-        return ctx.send(Ops.O610, new String[] {id}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.paymentgroups.item.payments.PaymentsRequestBuilder(p, a), (b, c) -> b.post(body, rc -> c.accept(rc)), null, request);
+        return ctx.send(Ops.O612, new String[] {id}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.paymentgroups.item.payments.PaymentsRequestBuilder(p, a), (b, c) -> b.post(body, rc -> c.accept(rc)), null, request);
     }
 
     /**
@@ -38,7 +38,7 @@ public final class PaymentGroupsPaymentsResource {
      * Unlinks one or more payments from an OPEN payment group.
      */
     public eu.tillor.sdk.generated.models.PaymentGroup remove(String id, eu.tillor.sdk.generated.orgs.item.paymentgroups.item.payments.PaymentsDeleteRequestBody body, RequestOptions request) {
-        return ctx.send(Ops.O611, new String[] {id}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.paymentgroups.item.payments.PaymentsRequestBuilder(p, a), (b, c) -> b.delete(body, rc -> c.accept(rc)), null, request);
+        return ctx.send(Ops.O613, new String[] {id}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.paymentgroups.item.payments.PaymentsRequestBuilder(p, a), (b, c) -> b.delete(body, rc -> c.accept(rc)), null, request);
     }
 
     /**

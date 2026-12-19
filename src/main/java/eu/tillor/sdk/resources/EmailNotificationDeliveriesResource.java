@@ -209,7 +209,7 @@ public final class EmailNotificationDeliveriesResource {
      * Lists email notification deliveries with pagination, filtering, sorting, and includes. Use include for relations.
      */
     public eu.tillor.sdk.Page<eu.tillor.sdk.generated.models.EmailNotificationDeliveryWithNotificationDelivery> page(Consumer<ListQuery> options, RequestOptions request) {
-        return ctx.page(Ops.O667, new String[] {}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.emailnotificationdeliveries.EmailNotificationDeliveriesRequestBuilder(p, a), (b, c) -> b.get(rc -> c.accept(rc)), r -> r.getItems(), r -> r.getMeta(), ClientContext.query(new ListQuery(), options), request);
+        return ctx.page(Ops.O670, new String[] {}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.emailnotificationdeliveries.EmailNotificationDeliveriesRequestBuilder(p, a), (b, c) -> b.get(rc -> c.accept(rc)), r -> r.getItems(), r -> r.getMeta(), ClientContext.query(new ListQuery(), options), request);
     }
 
     /**
@@ -236,7 +236,7 @@ public final class EmailNotificationDeliveriesResource {
      * Lists email notification deliveries with pagination, filtering, sorting, and includes. Use include for relations.
      */
     public eu.tillor.sdk.PageIterable<eu.tillor.sdk.generated.models.EmailNotificationDeliveryWithNotificationDelivery> iterate(Consumer<ListQuery> options, RequestOptions request) {
-        return ctx.iterate(Ops.O667, new String[] {}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.emailnotificationdeliveries.EmailNotificationDeliveriesRequestBuilder(p, a), (b, c) -> b.get(rc -> c.accept(rc)), r -> r.getItems(), r -> r.getMeta(), ClientContext.query(new ListQuery(), options), request);
+        return ctx.iterate(Ops.O670, new String[] {}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.emailnotificationdeliveries.EmailNotificationDeliveriesRequestBuilder(p, a), (b, c) -> b.get(rc -> c.accept(rc)), r -> r.getItems(), r -> r.getMeta(), ClientContext.query(new ListQuery(), options), request);
     }
 
     /**
@@ -295,7 +295,7 @@ public final class EmailNotificationDeliveriesResource {
      * Retrieves an email notification delivery by its ID. Use include for relations.
      */
     public eu.tillor.sdk.generated.models.EmailNotificationDeliveryWithNotificationDelivery get(String id, Consumer<GetQuery> options, RequestOptions request) {
-        return ctx.send(Ops.O668, new String[] {id}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.emailnotificationdeliveries.item.EmailNotificationDeliveriesItemRequestBuilder(p, a), (b, c) -> b.get(rc -> c.accept(rc)), ClientContext.query(new GetQuery(), options), request);
+        return ctx.send(Ops.O671, new String[] {id}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.emailnotificationdeliveries.item.EmailNotificationDeliveriesItemRequestBuilder(p, a), (b, c) -> b.get(rc -> c.accept(rc)), ClientContext.query(new GetQuery(), options), request);
     }
 
     /**
@@ -322,7 +322,7 @@ public final class EmailNotificationDeliveriesResource {
      * Returns a short-lived download URL for an attachment of a sent email. Links to stored files are signed again on every call, so they keep working after the link in the email expired.
      */
     public eu.tillor.sdk.generated.orgs.item.emailnotificationdeliveries.item.attachments.item.url.UrlGetResponse getAttachmentUrl(String id, String index, RequestOptions request) {
-        return ctx.send(Ops.O669, new String[] {id, index}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.emailnotificationdeliveries.item.attachments.item.url.UrlRequestBuilder(p, a), (b, c) -> b.get(rc -> c.accept(rc)), null, request);
+        return ctx.send(Ops.O672, new String[] {id, index}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.emailnotificationdeliveries.item.attachments.item.url.UrlRequestBuilder(p, a), (b, c) -> b.get(rc -> c.accept(rc)), null, request);
     }
 
     /**

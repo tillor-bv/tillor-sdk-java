@@ -83,7 +83,7 @@ public final class CustomFieldsDefinitionsResource {
      * Lists the organization's custom field definitions, ordered per entity by position.
      */
     public java.util.List<eu.tillor.sdk.generated.orgs.item.customfields.definitions.DefinitionsRequestBuilder.Definitions> list(Consumer<ListQuery> options, RequestOptions request) {
-        return ctx.send(Ops.O107, new String[] {}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.customfields.definitions.DefinitionsRequestBuilder(p, a), (b, c) -> b.get(rc -> c.accept(rc)), ClientContext.query(new ListQuery(), options), request);
+        return ctx.send(Ops.O109, new String[] {}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.customfields.definitions.DefinitionsRequestBuilder(p, a), (b, c) -> b.get(rc -> c.accept(rc)), ClientContext.query(new ListQuery(), options), request);
     }
 
     /**
@@ -110,7 +110,7 @@ public final class CustomFieldsDefinitionsResource {
      * Adds a custom field to an entity. The key is immutable afterwards.
      */
     public eu.tillor.sdk.generated.orgs.item.customfields.definitions.DefinitionsRequestBuilder.DefinitionsPostResponse create(eu.tillor.sdk.generated.orgs.item.customfields.definitions.DefinitionsPostRequestBody body, RequestOptions request) {
-        return ctx.send(Ops.O108, new String[] {}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.customfields.definitions.DefinitionsRequestBuilder(p, a), (b, c) -> b.post(body, rc -> c.accept(rc)), null, request);
+        return ctx.send(Ops.O110, new String[] {}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.customfields.definitions.DefinitionsRequestBuilder(p, a), (b, c) -> b.post(body, rc -> c.accept(rc)), null, request);
     }
 
     /**
@@ -128,7 +128,7 @@ public final class CustomFieldsDefinitionsResource {
      * Removes a custom field. Stored values stay in the entities' JSON but are hidden.
      */
     public eu.tillor.sdk.generated.orgs.item.customfields.definitions.item.DefinitionsDeleteResponse delete(String id, RequestOptions request) {
-        return ctx.send(Ops.O109, new String[] {id}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.customfields.definitions.item.DefinitionsItemRequestBuilder(p, a), (b, c) -> b.delete(rc -> c.accept(rc)), null, request);
+        return ctx.send(Ops.O111, new String[] {id}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.customfields.definitions.item.DefinitionsItemRequestBuilder(p, a), (b, c) -> b.delete(rc -> c.accept(rc)), null, request);
     }
 
     /**
@@ -146,7 +146,7 @@ public final class CustomFieldsDefinitionsResource {
      * Changes label, description, required flag or configuration. The key never changes; the type changes through the convert endpoint.
      */
     public eu.tillor.sdk.generated.orgs.item.customfields.definitions.item.DefinitionsItemRequestBuilder.DefinitionsPatchResponse update(String id, eu.tillor.sdk.generated.orgs.item.customfields.definitions.item.DefinitionsPatchRequestBody body, RequestOptions request) {
-        return ctx.send(Ops.O110, new String[] {id}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.customfields.definitions.item.DefinitionsItemRequestBuilder(p, a), (b, c) -> b.patch(body, rc -> c.accept(rc)), null, request);
+        return ctx.send(Ops.O112, new String[] {id}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.customfields.definitions.item.DefinitionsItemRequestBuilder(p, a), (b, c) -> b.patch(body, rc -> c.accept(rc)), null, request);
     }
 
     /**
@@ -223,7 +223,7 @@ public final class CustomFieldsDefinitionsResource {
      * Counts how the stored values would convert to another type, groups the values that would not, and lists the fields whose conditions read this one. Writes nothing.
      */
     public eu.tillor.sdk.generated.orgs.item.customfields.definitions.item.convert.preview.PreviewGetResponse previewConversion(String id, Consumer<PreviewConversionQuery> options, RequestOptions request) {
-        return ctx.send(Ops.O111, new String[] {id}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.customfields.definitions.item.convert.preview.PreviewRequestBuilder(p, a), (b, c) -> b.get(rc -> c.accept(rc)), ClientContext.query(new PreviewConversionQuery(), options), request);
+        return ctx.send(Ops.O113, new String[] {id}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.customfields.definitions.item.convert.preview.PreviewRequestBuilder(p, a), (b, c) -> b.get(rc -> c.accept(rc)), ClientContext.query(new PreviewConversionQuery(), options), request);
     }
 
     /**
@@ -250,7 +250,7 @@ public final class CustomFieldsDefinitionsResource {
      * Changes the field's type and rewrites every stored value in one transaction. Text, numbers, amounts, yes/no, dates and pick lists convert into each other; a value that does not fit refuses the change (409) unless clearUnconvertible clears it.
      */
     public eu.tillor.sdk.generated.orgs.item.customfields.definitions.item.convert.ConvertRequestBuilder.ConvertPostResponse convert(String id, eu.tillor.sdk.generated.orgs.item.customfields.definitions.item.convert.ConvertPostRequestBody body, RequestOptions request) {
-        return ctx.send(Ops.O112, new String[] {id}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.customfields.definitions.item.convert.ConvertRequestBuilder(p, a), (b, c) -> b.post(body, rc -> c.accept(rc)), null, request);
+        return ctx.send(Ops.O114, new String[] {id}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.customfields.definitions.item.convert.ConvertRequestBuilder(p, a), (b, c) -> b.post(body, rc -> c.accept(rc)), null, request);
     }
 
     /**
@@ -268,7 +268,7 @@ public final class CustomFieldsDefinitionsResource {
      * Sets the display order of an entity's custom fields.
      */
     public java.util.List<eu.tillor.sdk.generated.orgs.item.customfields.definitions.reorder.ReorderRequestBuilder.Reorder> reorder(eu.tillor.sdk.generated.orgs.item.customfields.definitions.reorder.ReorderPostRequestBody body, RequestOptions request) {
-        return ctx.send(Ops.O113, new String[] {}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.customfields.definitions.reorder.ReorderRequestBuilder(p, a), (b, c) -> b.post(body, rc -> c.accept(rc)), null, request);
+        return ctx.send(Ops.O115, new String[] {}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.customfields.definitions.reorder.ReorderRequestBuilder(p, a), (b, c) -> b.post(body, rc -> c.accept(rc)), null, request);
     }
 
     /**

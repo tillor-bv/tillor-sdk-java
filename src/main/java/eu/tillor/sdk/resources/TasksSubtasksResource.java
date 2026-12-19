@@ -20,7 +20,7 @@ public final class TasksSubtasksResource {
      * Persists the order of a task's subtasks.
      */
     public java.io.InputStream reorder(String parentId, eu.tillor.sdk.generated.orgs.item.tasks.item.subtasks.reorder.ReorderPostRequestBody body, RequestOptions request) {
-        return ctx.send(Ops.O76, new String[] {parentId}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.tasks.item.subtasks.reorder.ReorderRequestBuilder(p, a), (b, c) -> b.post(body, rc -> c.accept(rc)), null, request);
+        return ctx.send(Ops.O78, new String[] {parentId}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.tasks.item.subtasks.reorder.ReorderRequestBuilder(p, a), (b, c) -> b.post(body, rc -> c.accept(rc)), null, request);
     }
 
     /**

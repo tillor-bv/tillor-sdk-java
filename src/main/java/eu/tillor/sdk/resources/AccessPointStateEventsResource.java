@@ -160,7 +160,7 @@ public final class AccessPointStateEventsResource {
      * Lists physical open/closed history for access points (e.g. Shelly i4 contact sensors), with filtering, sorting, and pagination
      */
     public eu.tillor.sdk.Page<eu.tillor.sdk.generated.orgs.item.accesspointstateevents.AccessPointStateEventsGetResponseItems> page(Consumer<ListQuery> options, RequestOptions request) {
-        return ctx.page(Ops.O555, new String[] {}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.accesspointstateevents.AccessPointStateEventsRequestBuilder(p, a), (b, c) -> b.get(rc -> c.accept(rc)), r -> r.getItems(), r -> r.getMeta(), ClientContext.query(new ListQuery(), options), request);
+        return ctx.page(Ops.O557, new String[] {}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.accesspointstateevents.AccessPointStateEventsRequestBuilder(p, a), (b, c) -> b.get(rc -> c.accept(rc)), r -> r.getItems(), r -> r.getMeta(), ClientContext.query(new ListQuery(), options), request);
     }
 
     /**
@@ -187,7 +187,7 @@ public final class AccessPointStateEventsResource {
      * Lists physical open/closed history for access points (e.g. Shelly i4 contact sensors), with filtering, sorting, and pagination
      */
     public eu.tillor.sdk.PageIterable<eu.tillor.sdk.generated.orgs.item.accesspointstateevents.AccessPointStateEventsGetResponseItems> iterate(Consumer<ListQuery> options, RequestOptions request) {
-        return ctx.iterate(Ops.O555, new String[] {}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.accesspointstateevents.AccessPointStateEventsRequestBuilder(p, a), (b, c) -> b.get(rc -> c.accept(rc)), r -> r.getItems(), r -> r.getMeta(), ClientContext.query(new ListQuery(), options), request);
+        return ctx.iterate(Ops.O557, new String[] {}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.accesspointstateevents.AccessPointStateEventsRequestBuilder(p, a), (b, c) -> b.get(rc -> c.accept(rc)), r -> r.getItems(), r -> r.getMeta(), ClientContext.query(new ListQuery(), options), request);
     }
 
     /**

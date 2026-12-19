@@ -9,6 +9,7 @@ public enum GetSortByQueryParameterType implements ValuedEnum {
     Url("url"),
     SubscribedEventKeys("subscribedEventKeys"),
     Enabled("enabled"),
+    SigningSecretRotatedAt("signingSecretRotatedAt"),
     CreatedAt("createdAt"),
     UpdatedAt("updatedAt");
     public final String value;
@@ -25,6 +26,7 @@ public enum GetSortByQueryParameterType implements ValuedEnum {
             case "url": return Url;
             case "subscribedEventKeys": return SubscribedEventKeys;
             case "enabled": return Enabled;
+            case "signingSecretRotatedAt": return SigningSecretRotatedAt;
             case "createdAt": return CreatedAt;
             case "updatedAt": return UpdatedAt;
             default: return null;

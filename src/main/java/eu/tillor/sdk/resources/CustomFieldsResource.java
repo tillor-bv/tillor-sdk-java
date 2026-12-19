@@ -79,16 +79,16 @@ public final class CustomFieldsResource {
     /**
      * Resolve Custom Field References
      *
-     * Display names for the records a REFERENCE field points at; a deleted record yields a null label.
+     * Display names for the records a REFERENCE field points at; a deleted record yields a null label, a record the caller may not read a null label with `restricted: true`.
      */
     public java.util.List<eu.tillor.sdk.generated.orgs.item.customfields.references.References> resolveReferences(Consumer<ResolveReferencesQuery> options, RequestOptions request) {
-        return ctx.send(Ops.O106, new String[] {}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.customfields.references.ReferencesRequestBuilder(p, a), (b, c) -> b.get(rc -> c.accept(rc)), ClientContext.query(new ResolveReferencesQuery(), options), request);
+        return ctx.send(Ops.O108, new String[] {}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.customfields.references.ReferencesRequestBuilder(p, a), (b, c) -> b.get(rc -> c.accept(rc)), ClientContext.query(new ResolveReferencesQuery(), options), request);
     }
 
     /**
      * Resolve Custom Field References
      *
-     * Display names for the records a REFERENCE field points at; a deleted record yields a null label.
+     * Display names for the records a REFERENCE field points at; a deleted record yields a null label, a record the caller may not read a null label with `restricted: true`.
      */
     public java.util.List<eu.tillor.sdk.generated.orgs.item.customfields.references.References> resolveReferences(Consumer<ResolveReferencesQuery> options) {
         return resolveReferences(options, null);
@@ -97,7 +97,7 @@ public final class CustomFieldsResource {
     /**
      * Resolve Custom Field References
      *
-     * Display names for the records a REFERENCE field points at; a deleted record yields a null label.
+     * Display names for the records a REFERENCE field points at; a deleted record yields a null label, a record the caller may not read a null label with `restricted: true`.
      */
     public java.util.List<eu.tillor.sdk.generated.orgs.item.customfields.references.References> resolveReferences() {
         return resolveReferences(null, null);

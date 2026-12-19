@@ -22,6 +22,10 @@ public class References implements AdditionalDataHolder, Parsable {
      */
     private String label;
     /**
+     * The restricted property
+     */
+    private Boolean restricted;
+    /**
      * Instantiates a new {@link References} and sets the default values.
      */
     public References() {
@@ -51,9 +55,10 @@ public class References implements AdditionalDataHolder, Parsable {
      */
     @jakarta.annotation.Nonnull
     public Map<String, java.util.function.Consumer<ParseNode>> getFieldDeserializers() {
-        final HashMap<String, java.util.function.Consumer<ParseNode>> deserializerMap = new HashMap<String, java.util.function.Consumer<ParseNode>>(2);
+        final HashMap<String, java.util.function.Consumer<ParseNode>> deserializerMap = new HashMap<String, java.util.function.Consumer<ParseNode>>(3);
         deserializerMap.put("id", (n) -> { this.setId(n.getStringValue()); });
         deserializerMap.put("label", (n) -> { this.setLabel(n.getStringValue()); });
+        deserializerMap.put("restricted", (n) -> { this.setRestricted(n.getBooleanValue()); });
         return deserializerMap;
     }
     /**
@@ -73,6 +78,14 @@ public class References implements AdditionalDataHolder, Parsable {
         return this.label;
     }
     /**
+     * Gets the restricted property value. The restricted property
+     * @return a {@link Boolean}
+     */
+    @jakarta.annotation.Nullable
+    public Boolean getRestricted() {
+        return this.restricted;
+    }
+    /**
      * Serializes information the current object
      * @param writer Serialization writer to use to serialize this model
      */
@@ -80,6 +93,7 @@ public class References implements AdditionalDataHolder, Parsable {
         Objects.requireNonNull(writer);
         writer.writeStringValue("id", this.getId());
         writer.writeStringValue("label", this.getLabel());
+        writer.writeBooleanValue("restricted", this.getRestricted());
         writer.writeAdditionalData(eu.tillor.sdk.internal.Json.nodeValues(this.getAdditionalData()));
     }
     /**
@@ -102,5 +116,12 @@ public class References implements AdditionalDataHolder, Parsable {
      */
     public void setLabel(@jakarta.annotation.Nullable final String value) {
         this.label = value;
+    }
+    /**
+     * Sets the restricted property value. The restricted property
+     * @param value Value to set for the restricted property.
+     */
+    public void setRestricted(@jakarta.annotation.Nullable final Boolean value) {
+        this.restricted = value;
     }
 }

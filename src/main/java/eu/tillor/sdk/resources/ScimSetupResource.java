@@ -20,7 +20,7 @@ public final class ScimSetupResource {
      * The last setup run while it runs and for an hour after it finished, with a read-only token to follow it. Null when there is none.
      */
     public eu.tillor.sdk.generated.orgs.item.scim.setup.SetupGetResponse get(RequestOptions request) {
-        return ctx.send(Ops.O122, new String[] {}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.scim.setup.SetupRequestBuilder(p, a), (b, c) -> b.get(rc -> c.accept(rc)), null, request);
+        return ctx.send(Ops.O124, new String[] {}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.scim.setup.SetupRequestBuilder(p, a), (b, c) -> b.get(rc -> c.accept(rc)), null, request);
     }
 
     /**
@@ -38,7 +38,7 @@ public final class ScimSetupResource {
      * Starts a background run that creates the Entra enterprise app, configures provisioning and pushes groups, with the admin's delegated Microsoft Graph token. Returns the run with a read-only token to follow it over Trigger.dev realtime.
      */
     public eu.tillor.sdk.generated.orgs.item.scim.setup.SetupPostResponse start(eu.tillor.sdk.generated.orgs.item.scim.setup.SetupPostRequestBody body, RequestOptions request) {
-        return ctx.send(Ops.O123, new String[] {}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.scim.setup.SetupRequestBuilder(p, a), (b, c) -> b.post(body, rc -> c.accept(rc)), null, request);
+        return ctx.send(Ops.O125, new String[] {}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.scim.setup.SetupRequestBuilder(p, a), (b, c) -> b.post(body, rc -> c.accept(rc)), null, request);
     }
 
     /**

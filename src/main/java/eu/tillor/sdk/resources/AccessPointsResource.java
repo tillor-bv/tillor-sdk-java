@@ -20,7 +20,7 @@ public final class AccessPointsResource {
      * Opens an access point by ID
      */
     public eu.tillor.sdk.generated.orgs.item.accesspoints.item.open.OpenPostResponse open(String accessPointId, RequestOptions request) {
-        return ctx.send(Ops.O525, new String[] {accessPointId}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.accesspoints.item.open.OpenRequestBuilder(p, a), (b, c) -> b.post(rc -> c.accept(rc)), null, request);
+        return ctx.send(Ops.O527, new String[] {accessPointId}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.accesspoints.item.open.OpenRequestBuilder(p, a), (b, c) -> b.post(rc -> c.accept(rc)), null, request);
     }
 
     /**
@@ -38,7 +38,7 @@ public final class AccessPointsResource {
      * Closes an access point by ID (optional closeConfig required for CONNECTOR)
      */
     public eu.tillor.sdk.generated.orgs.item.accesspoints.item.close.ClosePostResponse close(String accessPointId, RequestOptions request) {
-        return ctx.send(Ops.O526, new String[] {accessPointId}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.accesspoints.item.close.CloseRequestBuilder(p, a), (b, c) -> b.post(rc -> c.accept(rc)), null, request);
+        return ctx.send(Ops.O528, new String[] {accessPointId}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.accesspoints.item.close.CloseRequestBuilder(p, a), (b, c) -> b.post(rc -> c.accept(rc)), null, request);
     }
 
     /**
@@ -367,7 +367,7 @@ public final class AccessPointsResource {
      * Lists all access points with filtering, sorting, and pagination
      */
     public eu.tillor.sdk.Page<eu.tillor.sdk.generated.models.AccessPointWithRelations> page(Consumer<ListQuery> options, RequestOptions request) {
-        return ctx.page(Ops.O527, new String[] {}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.accesspoints.AccessPointsRequestBuilder(p, a), (b, c) -> b.get(rc -> c.accept(rc)), r -> r.getItems(), r -> r.getMeta(), ClientContext.query(new ListQuery(), options), request);
+        return ctx.page(Ops.O529, new String[] {}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.accesspoints.AccessPointsRequestBuilder(p, a), (b, c) -> b.get(rc -> c.accept(rc)), r -> r.getItems(), r -> r.getMeta(), ClientContext.query(new ListQuery(), options), request);
     }
 
     /**
@@ -394,7 +394,7 @@ public final class AccessPointsResource {
      * Lists all access points with filtering, sorting, and pagination
      */
     public eu.tillor.sdk.PageIterable<eu.tillor.sdk.generated.models.AccessPointWithRelations> iterate(Consumer<ListQuery> options, RequestOptions request) {
-        return ctx.iterate(Ops.O527, new String[] {}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.accesspoints.AccessPointsRequestBuilder(p, a), (b, c) -> b.get(rc -> c.accept(rc)), r -> r.getItems(), r -> r.getMeta(), ClientContext.query(new ListQuery(), options), request);
+        return ctx.iterate(Ops.O529, new String[] {}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.accesspoints.AccessPointsRequestBuilder(p, a), (b, c) -> b.get(rc -> c.accept(rc)), r -> r.getItems(), r -> r.getMeta(), ClientContext.query(new ListQuery(), options), request);
     }
 
     /**
@@ -421,7 +421,7 @@ public final class AccessPointsResource {
      * Creates a new access point
      */
     public eu.tillor.sdk.generated.models.AccessPoint create(eu.tillor.sdk.generated.orgs.item.accesspoints.AccessPointsPostRequestBody body, RequestOptions request) {
-        return ctx.send(Ops.O528, new String[] {}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.accesspoints.AccessPointsRequestBuilder(p, a), (b, c) -> b.post(body, rc -> c.accept(rc)), null, request);
+        return ctx.send(Ops.O530, new String[] {}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.accesspoints.AccessPointsRequestBuilder(p, a), (b, c) -> b.post(body, rc -> c.accept(rc)), null, request);
     }
 
     /**
@@ -439,7 +439,7 @@ public final class AccessPointsResource {
      * Returns the cloud console id and access-point camera mapping used to open Protect timelapse links.
      */
     public eu.tillor.sdk.generated.orgs.item.accesspoints.unifiprotectplayback.UnifiProtectPlaybackGetResponse getUnifiProtectPlaybackContext(RequestOptions request) {
-        return ctx.send(Ops.O529, new String[] {}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.accesspoints.unifiprotectplayback.UnifiProtectPlaybackRequestBuilder(p, a), (b, c) -> b.get(rc -> c.accept(rc)), null, request);
+        return ctx.send(Ops.O531, new String[] {}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.accesspoints.unifiprotectplayback.UnifiProtectPlaybackRequestBuilder(p, a), (b, c) -> b.get(rc -> c.accept(rc)), null, request);
     }
 
     /**
@@ -494,7 +494,7 @@ public final class AccessPointsResource {
      * Gets an access point by its ID with optional includes
      */
     public eu.tillor.sdk.generated.models.AccessPointWithRelations get(String id, Consumer<GetQuery> options, RequestOptions request) {
-        return ctx.send(Ops.O530, new String[] {id}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.accesspoints.item.AccessPointItemRequestBuilder(p, a), (b, c) -> b.get(rc -> c.accept(rc)), ClientContext.query(new GetQuery(), options), request);
+        return ctx.send(Ops.O532, new String[] {id}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.accesspoints.item.AccessPointItemRequestBuilder(p, a), (b, c) -> b.get(rc -> c.accept(rc)), ClientContext.query(new GetQuery(), options), request);
     }
 
     /**
@@ -521,7 +521,7 @@ public final class AccessPointsResource {
      * Updates an access point
      */
     public eu.tillor.sdk.generated.models.AccessPoint update(String id, eu.tillor.sdk.generated.orgs.item.accesspoints.item.AccessPointPutRequestBody body, RequestOptions request) {
-        return ctx.send(Ops.O531, new String[] {id}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.accesspoints.item.AccessPointItemRequestBuilder(p, a), (b, c) -> b.put(body, rc -> c.accept(rc)), null, request);
+        return ctx.send(Ops.O533, new String[] {id}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.accesspoints.item.AccessPointItemRequestBuilder(p, a), (b, c) -> b.put(body, rc -> c.accept(rc)), null, request);
     }
 
     /**
@@ -539,7 +539,7 @@ public final class AccessPointsResource {
      * Deletes an access point
      */
     public eu.tillor.sdk.generated.models.AccessPoint delete(String id, RequestOptions request) {
-        return ctx.send(Ops.O532, new String[] {id}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.accesspoints.item.AccessPointItemRequestBuilder(p, a), (b, c) -> b.delete(rc -> c.accept(rc)), null, request);
+        return ctx.send(Ops.O534, new String[] {id}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.accesspoints.item.AccessPointItemRequestBuilder(p, a), (b, c) -> b.delete(rc -> c.accept(rc)), null, request);
     }
 
     /**

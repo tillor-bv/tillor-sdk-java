@@ -20,7 +20,7 @@ public final class CustomFieldsEnumsResource {
      * Lists the organization's reusable pick lists with their options.
      */
     public java.util.List<eu.tillor.sdk.generated.models.CustomEnumWithOptions> list(RequestOptions request) {
-        return ctx.send(Ops.O114, new String[] {}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.customfields.enums.EnumsRequestBuilder(p, a), (b, c) -> b.get(rc -> c.accept(rc)), null, request);
+        return ctx.send(Ops.O116, new String[] {}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.customfields.enums.EnumsRequestBuilder(p, a), (b, c) -> b.get(rc -> c.accept(rc)), null, request);
     }
 
     /**
@@ -38,7 +38,7 @@ public final class CustomFieldsEnumsResource {
      * Creates a reusable pick list. The key and the option values are immutable.
      */
     public eu.tillor.sdk.generated.models.CustomEnumWithOptions create(eu.tillor.sdk.generated.orgs.item.customfields.enums.EnumsPostRequestBody body, RequestOptions request) {
-        return ctx.send(Ops.O115, new String[] {}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.customfields.enums.EnumsRequestBuilder(p, a), (b, c) -> b.post(body, rc -> c.accept(rc)), null, request);
+        return ctx.send(Ops.O117, new String[] {}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.customfields.enums.EnumsRequestBuilder(p, a), (b, c) -> b.post(body, rc -> c.accept(rc)), null, request);
     }
 
     /**
@@ -56,7 +56,7 @@ public final class CustomFieldsEnumsResource {
      * Deletes a pick list. Refused (409) while a custom field still uses it.
      */
     public eu.tillor.sdk.generated.orgs.item.customfields.enums.item.EnumsDeleteResponse delete(String id, RequestOptions request) {
-        return ctx.send(Ops.O116, new String[] {id}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.customfields.enums.item.EnumsItemRequestBuilder(p, a), (b, c) -> b.delete(rc -> c.accept(rc)), null, request);
+        return ctx.send(Ops.O118, new String[] {id}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.customfields.enums.item.EnumsItemRequestBuilder(p, a), (b, c) -> b.delete(rc -> c.accept(rc)), null, request);
     }
 
     /**
@@ -74,7 +74,7 @@ public final class CustomFieldsEnumsResource {
      * Changes label, description and options. Options are matched by value; a value that is left out is removed.
      */
     public eu.tillor.sdk.generated.models.CustomEnumWithOptions update(String id, eu.tillor.sdk.generated.orgs.item.customfields.enums.item.EnumsPatchRequestBody body, RequestOptions request) {
-        return ctx.send(Ops.O117, new String[] {id}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.customfields.enums.item.EnumsItemRequestBuilder(p, a), (b, c) -> b.patch(body, rc -> c.accept(rc)), null, request);
+        return ctx.send(Ops.O119, new String[] {id}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.customfields.enums.item.EnumsItemRequestBuilder(p, a), (b, c) -> b.patch(body, rc -> c.accept(rc)), null, request);
     }
 
     /**

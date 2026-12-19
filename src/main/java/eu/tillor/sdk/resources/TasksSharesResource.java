@@ -91,4 +91,40 @@ public final class TasksSharesResource {
     public eu.tillor.sdk.generated.models.TaskShareLink revoke(String id) {
         return revoke(id, null);
     }
+
+    /**
+     * List All Task Shares
+     *
+     * Every calendar feed and public board link of the organization, with its owner and view, without the secret address.
+     */
+    public java.util.List<eu.tillor.sdk.generated.models.TaskShareSummary> listAll(RequestOptions request) {
+        return ctx.send(Ops.O72, new String[] {}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.taskshares.TaskSharesRequestBuilder(p, a), (b, c) -> b.get(rc -> c.accept(rc)), null, request);
+    }
+
+    /**
+     * List All Task Shares
+     *
+     * Every calendar feed and public board link of the organization, with its owner and view, without the secret address.
+     */
+    public java.util.List<eu.tillor.sdk.generated.models.TaskShareSummary> listAll() {
+        return listAll(null);
+    }
+
+    /**
+     * Revoke Any Task Share
+     *
+     * Invalidates a share link of any member of the organization.
+     */
+    public eu.tillor.sdk.generated.models.TaskShareSummary revokeAny(String id, RequestOptions request) {
+        return ctx.send(Ops.O73, new String[] {id}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.taskshares.item.revoke.RevokeRequestBuilder(p, a), (b, c) -> b.post(rc -> c.accept(rc)), null, request);
+    }
+
+    /**
+     * Revoke Any Task Share
+     *
+     * Invalidates a share link of any member of the organization.
+     */
+    public eu.tillor.sdk.generated.models.TaskShareSummary revokeAny(String id) {
+        return revokeAny(id, null);
+    }
 }

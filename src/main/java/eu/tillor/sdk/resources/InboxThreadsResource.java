@@ -535,7 +535,7 @@ public final class InboxThreadsResource {
      * Lists omnichannel inbox conversation threads for the organization.
      */
     public eu.tillor.sdk.Page<eu.tillor.sdk.generated.orgs.item.inbox.InboxGetResponseItems> page(Consumer<ListQuery> options, RequestOptions request) {
-        return ctx.page(Ops.O182, new String[] {}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.inbox.InboxRequestBuilder(p, a), (b, c) -> b.get(rc -> c.accept(rc)), r -> r.getItems(), r -> r.getMeta(), ClientContext.query(new ListQuery(), options), request);
+        return ctx.page(Ops.O184, new String[] {}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.inbox.InboxRequestBuilder(p, a), (b, c) -> b.get(rc -> c.accept(rc)), r -> r.getItems(), r -> r.getMeta(), ClientContext.query(new ListQuery(), options), request);
     }
 
     /**
@@ -562,7 +562,7 @@ public final class InboxThreadsResource {
      * Lists omnichannel inbox conversation threads for the organization.
      */
     public eu.tillor.sdk.PageIterable<eu.tillor.sdk.generated.orgs.item.inbox.InboxGetResponseItems> iterate(Consumer<ListQuery> options, RequestOptions request) {
-        return ctx.iterate(Ops.O182, new String[] {}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.inbox.InboxRequestBuilder(p, a), (b, c) -> b.get(rc -> c.accept(rc)), r -> r.getItems(), r -> r.getMeta(), ClientContext.query(new ListQuery(), options), request);
+        return ctx.iterate(Ops.O184, new String[] {}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.inbox.InboxRequestBuilder(p, a), (b, c) -> b.get(rc -> c.accept(rc)), r -> r.getItems(), r -> r.getMeta(), ClientContext.query(new ListQuery(), options), request);
     }
 
     /**
@@ -629,7 +629,7 @@ public final class InboxThreadsResource {
      * Returns a single inbox thread (metadata without messages).
      */
     public eu.tillor.sdk.generated.orgs.item.inbox.threads.item.GetResponse get(String id, Consumer<GetQuery> options, RequestOptions request) {
-        return ctx.send(Ops.O183, new String[] {id}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.inbox.threads.item.ItemRequestBuilder(p, a), (b, c) -> b.get(rc -> c.accept(rc)), ClientContext.query(new GetQuery(), options), request);
+        return ctx.send(Ops.O185, new String[] {id}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.inbox.threads.item.ItemRequestBuilder(p, a), (b, c) -> b.get(rc -> c.accept(rc)), ClientContext.query(new GetQuery(), options), request);
     }
 
     /**
@@ -656,7 +656,7 @@ public final class InboxThreadsResource {
      * Partially updates an inbox thread. Use `hasUnread` to mark a conversation read or unread. Use `aiAssistantMode` to force the AI assistant on, off, or back to automatic (30-minute pause after staff replies). Use `tagIds` to replace assigned inbox tags (requires inbox:write).
      */
     public eu.tillor.sdk.generated.models.InboxThreadWithRelations update(String id, eu.tillor.sdk.generated.orgs.item.inbox.threads.item.PatchRequestBody body, RequestOptions request) {
-        return ctx.send(Ops.O184, new String[] {id}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.inbox.threads.item.ItemRequestBuilder(p, a), (b, c) -> b.patch(body, rc -> c.accept(rc)), null, request);
+        return ctx.send(Ops.O186, new String[] {id}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.inbox.threads.item.ItemRequestBuilder(p, a), (b, c) -> b.patch(body, rc -> c.accept(rc)), null, request);
     }
 
     /**
@@ -714,7 +714,7 @@ public final class InboxThreadsResource {
      * Returns enriched participant profile details for the inbox context panel, including external profile links when available.
      */
     public eu.tillor.sdk.generated.orgs.item.inbox.threads.item.participantprofile.ParticipantProfileGetResponse getParticipantProfile(String id, Consumer<GetParticipantProfileQuery> options, RequestOptions request) {
-        return ctx.send(Ops.O185, new String[] {id}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.inbox.threads.item.participantprofile.ParticipantProfileRequestBuilder(p, a), (b, c) -> b.get(rc -> c.accept(rc)), ClientContext.query(new GetParticipantProfileQuery(), options), request);
+        return ctx.send(Ops.O187, new String[] {id}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.inbox.threads.item.participantprofile.ParticipantProfileRequestBuilder(p, a), (b, c) -> b.get(rc -> c.accept(rc)), ClientContext.query(new GetParticipantProfileQuery(), options), request);
     }
 
     /**
@@ -781,7 +781,7 @@ public final class InboxThreadsResource {
      * Returns the stored participant profile image for an inbox thread when one has been saved.
      */
     public java.io.InputStream getParticipantAvatar(String id, Consumer<GetParticipantAvatarQuery> options, RequestOptions request) {
-        return ctx.send(Ops.O186, new String[] {id}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.inbox.threads.item.participantavatar.ParticipantAvatarRequestBuilder(p, a), (b, c) -> b.get(rc -> c.accept(rc)), ClientContext.query(new GetParticipantAvatarQuery(), options), request);
+        return ctx.send(Ops.O188, new String[] {id}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.inbox.threads.item.participantavatar.ParticipantAvatarRequestBuilder(p, a), (b, c) -> b.get(rc -> c.accept(rc)), ClientContext.query(new GetParticipantAvatarQuery(), options), request);
     }
 
     /**
@@ -808,7 +808,7 @@ public final class InboxThreadsResource {
      * Marks every open inbox thread with unread inbound messages as read for the organization.
      */
     public eu.tillor.sdk.generated.orgs.item.inbox.threads.markallread.MarkAllReadPostResponse markAllRead(eu.tillor.sdk.generated.orgs.item.inbox.threads.markallread.MarkAllReadPostRequestBody body, RequestOptions request) {
-        return ctx.send(Ops.O187, new String[] {}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.inbox.threads.markallread.MarkAllReadRequestBuilder(p, a), (b, c) -> b.post(body, rc -> c.accept(rc)), null, request);
+        return ctx.send(Ops.O189, new String[] {}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.inbox.threads.markallread.MarkAllReadRequestBuilder(p, a), (b, c) -> b.post(body, rc -> c.accept(rc)), null, request);
     }
 
     /**
@@ -826,7 +826,7 @@ public final class InboxThreadsResource {
      * Updates staff typing state for a thread and sends typing indicators on channels that support them.
      */
     public eu.tillor.sdk.generated.orgs.item.inbox.threads.typing.TypingPostResponse signalTyping(eu.tillor.sdk.generated.orgs.item.inbox.threads.typing.TypingPostRequestBody body, RequestOptions request) {
-        return ctx.send(Ops.O188, new String[] {}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.inbox.threads.typing.TypingRequestBuilder(p, a), (b, c) -> b.post(body, rc -> c.accept(rc)), null, request);
+        return ctx.send(Ops.O190, new String[] {}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.inbox.threads.typing.TypingRequestBuilder(p, a), (b, c) -> b.post(body, rc -> c.accept(rc)), null, request);
     }
 
     /**
@@ -884,7 +884,7 @@ public final class InboxThreadsResource {
      * Returns whether the visitor or staff side (including the AI assistant) is currently typing in the thread.
      */
     public eu.tillor.sdk.generated.orgs.item.inbox.threads.item.typing.TypingGetResponse getTyping(String id, Consumer<GetTypingQuery> options, RequestOptions request) {
-        return ctx.send(Ops.O189, new String[] {id}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.inbox.threads.item.typing.TypingRequestBuilder(p, a), (b, c) -> b.get(rc -> c.accept(rc)), ClientContext.query(new GetTypingQuery(), options), request);
+        return ctx.send(Ops.O191, new String[] {id}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.inbox.threads.item.typing.TypingRequestBuilder(p, a), (b, c) -> b.get(rc -> c.accept(rc)), ClientContext.query(new GetTypingQuery(), options), request);
     }
 
     /**
@@ -911,7 +911,7 @@ public final class InboxThreadsResource {
      * Schedules a background sync for one thread: Messenger/Instagram re-import Graph history; WhatsApp retries pending image downloads.
      */
     public eu.tillor.sdk.generated.orgs.item.inbox.threads.item.sync.SyncPostResponse sync(String id, RequestOptions request) {
-        return ctx.send(Ops.O190, new String[] {id}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.inbox.threads.item.sync.SyncRequestBuilder(p, a), (b, c) -> b.post(rc -> c.accept(rc)), null, request);
+        return ctx.send(Ops.O192, new String[] {id}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.inbox.threads.item.sync.SyncRequestBuilder(p, a), (b, c) -> b.post(rc -> c.accept(rc)), null, request);
     }
 
     /**
@@ -929,7 +929,7 @@ public final class InboxThreadsResource {
      * Generates a plain-text export of an inbox thread, including messages and timeline events.
      */
     public java.io.InputStream export(String id, RequestOptions request) {
-        return ctx.send(Ops.O191, new String[] {id}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.inbox.threads.item.export.ExportRequestBuilder(p, a), (b, c) -> b.post(rc -> c.accept(rc)), null, request);
+        return ctx.send(Ops.O193, new String[] {id}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.inbox.threads.item.export.ExportRequestBuilder(p, a), (b, c) -> b.post(rc -> c.accept(rc)), null, request);
     }
 
     /**
@@ -947,7 +947,7 @@ public final class InboxThreadsResource {
      * Marks an inbox thread as archived.
      */
     public eu.tillor.sdk.generated.models.InboxThreadWithRelations archive(String id, RequestOptions request) {
-        return ctx.send(Ops.O192, new String[] {id}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.inbox.threads.item.archive.ArchiveRequestBuilder(p, a), (b, c) -> b.post(rc -> c.accept(rc)), null, request);
+        return ctx.send(Ops.O194, new String[] {id}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.inbox.threads.item.archive.ArchiveRequestBuilder(p, a), (b, c) -> b.post(rc -> c.accept(rc)), null, request);
     }
 
     /**
@@ -965,7 +965,7 @@ public final class InboxThreadsResource {
      * Restores an archived inbox thread to the open conversations list.
      */
     public eu.tillor.sdk.generated.models.InboxThreadWithRelations unarchive(String id, RequestOptions request) {
-        return ctx.send(Ops.O193, new String[] {id}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.inbox.threads.item.unarchive.UnarchiveRequestBuilder(p, a), (b, c) -> b.post(rc -> c.accept(rc)), null, request);
+        return ctx.send(Ops.O195, new String[] {id}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.inbox.threads.item.unarchive.UnarchiveRequestBuilder(p, a), (b, c) -> b.post(rc -> c.accept(rc)), null, request);
     }
 
     /**
@@ -983,7 +983,7 @@ public final class InboxThreadsResource {
      * Marks multiple open inbox threads as archived (maximum 1000).
      */
     public eu.tillor.sdk.generated.orgs.item.inbox.threads.bulkarchive.BulkArchivePostResponse archiveMany(eu.tillor.sdk.generated.orgs.item.inbox.threads.bulkarchive.BulkArchivePostRequestBody body, RequestOptions request) {
-        return ctx.send(Ops.O194, new String[] {}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.inbox.threads.bulkarchive.BulkArchiveRequestBuilder(p, a), (b, c) -> b.post(body, rc -> c.accept(rc)), null, request);
+        return ctx.send(Ops.O196, new String[] {}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.inbox.threads.bulkarchive.BulkArchiveRequestBuilder(p, a), (b, c) -> b.post(body, rc -> c.accept(rc)), null, request);
     }
 
     /**
@@ -1001,7 +1001,7 @@ public final class InboxThreadsResource {
      * Restores multiple archived inbox threads to the open conversations list (maximum 1000).
      */
     public eu.tillor.sdk.generated.orgs.item.inbox.threads.bulkunarchive.BulkUnarchivePostResponse unarchiveMany(eu.tillor.sdk.generated.orgs.item.inbox.threads.bulkunarchive.BulkUnarchivePostRequestBody body, RequestOptions request) {
-        return ctx.send(Ops.O195, new String[] {}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.inbox.threads.bulkunarchive.BulkUnarchiveRequestBuilder(p, a), (b, c) -> b.post(body, rc -> c.accept(rc)), null, request);
+        return ctx.send(Ops.O197, new String[] {}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.inbox.threads.bulkunarchive.BulkUnarchiveRequestBuilder(p, a), (b, c) -> b.post(body, rc -> c.accept(rc)), null, request);
     }
 
     /**
@@ -1019,7 +1019,7 @@ public final class InboxThreadsResource {
      * Generates an AI assistant draft reply to the latest visitor message for staff to review before sending.
      */
     public eu.tillor.sdk.generated.orgs.item.inbox.threads.item.generateaidraftreply.GenerateAiDraftReplyPostResponse generateAiDraftReply(String id, RequestOptions request) {
-        return ctx.send(Ops.O196, new String[] {id}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.inbox.threads.item.generateaidraftreply.GenerateAiDraftReplyRequestBuilder(p, a), (b, c) -> b.post(rc -> c.accept(rc)), null, request);
+        return ctx.send(Ops.O198, new String[] {id}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.inbox.threads.item.generateaidraftreply.GenerateAiDraftReplyRequestBuilder(p, a), (b, c) -> b.post(rc -> c.accept(rc)), null, request);
     }
 
     /**
@@ -1037,7 +1037,7 @@ public final class InboxThreadsResource {
      * Translates a draft reply into the contact's language so staff can review it before sending.
      */
     public eu.tillor.sdk.generated.orgs.item.inbox.threads.item.previewoutboundtranslation.PreviewOutboundTranslationPostResponse previewOutboundTranslation(String threadId, eu.tillor.sdk.generated.orgs.item.inbox.threads.item.previewoutboundtranslation.PreviewOutboundTranslationPostRequestBody body, RequestOptions request) {
-        return ctx.send(Ops.O197, new String[] {threadId}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.inbox.threads.item.previewoutboundtranslation.PreviewOutboundTranslationRequestBuilder(p, a), (b, c) -> b.post(body, rc -> c.accept(rc)), null, request);
+        return ctx.send(Ops.O199, new String[] {threadId}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.inbox.threads.item.previewoutboundtranslation.PreviewOutboundTranslationRequestBuilder(p, a), (b, c) -> b.post(body, rc -> c.accept(rc)), null, request);
     }
 
     /**
@@ -1055,7 +1055,7 @@ public final class InboxThreadsResource {
      * Translates missing inbound and AI messages in a thread into the organization language.
      */
     public eu.tillor.sdk.generated.orgs.item.inbox.threads.item.ensuretranslations.EnsureTranslationsPostResponse ensureTranslations(String id, RequestOptions request) {
-        return ctx.send(Ops.O198, new String[] {id}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.inbox.threads.item.ensuretranslations.EnsureTranslationsRequestBuilder(p, a), (b, c) -> b.post(rc -> c.accept(rc)), null, request);
+        return ctx.send(Ops.O200, new String[] {id}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.inbox.threads.item.ensuretranslations.EnsureTranslationsRequestBuilder(p, a), (b, c) -> b.post(rc -> c.accept(rc)), null, request);
     }
 
     /**
@@ -1073,7 +1073,7 @@ public final class InboxThreadsResource {
      * Clears the language stored on the thread and detects it again from the guest's recent messages, translating them into the organization language.
      */
     public eu.tillor.sdk.generated.orgs.item.inbox.threads.item.detectlanguage.DetectLanguagePostResponse detectLanguage(String id, RequestOptions request) {
-        return ctx.send(Ops.O199, new String[] {id}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.inbox.threads.item.detectlanguage.DetectLanguageRequestBuilder(p, a), (b, c) -> b.post(rc -> c.accept(rc)), null, request);
+        return ctx.send(Ops.O201, new String[] {id}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.inbox.threads.item.detectlanguage.DetectLanguageRequestBuilder(p, a), (b, c) -> b.post(rc -> c.accept(rc)), null, request);
     }
 
     /**
@@ -1091,7 +1091,7 @@ public final class InboxThreadsResource {
      * Sets delivery receipts on inbound website chat messages after staff loaded the conversation.
      */
     public eu.tillor.sdk.generated.orgs.item.inbox.threads.item.markinbounddelivered.MarkInboundDeliveredPostResponse markInboundDelivered(String id, RequestOptions request) {
-        return ctx.send(Ops.O200, new String[] {id}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.inbox.threads.item.markinbounddelivered.MarkInboundDeliveredRequestBuilder(p, a), (b, c) -> b.post(rc -> c.accept(rc)), null, request);
+        return ctx.send(Ops.O202, new String[] {id}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.inbox.threads.item.markinbounddelivered.MarkInboundDeliveredRequestBuilder(p, a), (b, c) -> b.post(rc -> c.accept(rc)), null, request);
     }
 
     /**
@@ -1109,7 +1109,7 @@ public final class InboxThreadsResource {
      * Pins an inbox thread to the top of the open conversations list.
      */
     public eu.tillor.sdk.generated.models.InboxThreadWithRelations pin(String id, RequestOptions request) {
-        return ctx.send(Ops.O201, new String[] {id}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.inbox.threads.item.pin.PinRequestBuilder(p, a), (b, c) -> b.post(rc -> c.accept(rc)), null, request);
+        return ctx.send(Ops.O203, new String[] {id}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.inbox.threads.item.pin.PinRequestBuilder(p, a), (b, c) -> b.post(rc -> c.accept(rc)), null, request);
     }
 
     /**
@@ -1127,7 +1127,7 @@ public final class InboxThreadsResource {
      * Removes the pin from an inbox thread.
      */
     public eu.tillor.sdk.generated.models.InboxThreadWithRelations unpin(String id, RequestOptions request) {
-        return ctx.send(Ops.O202, new String[] {id}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.inbox.threads.item.unpin.UnpinRequestBuilder(p, a), (b, c) -> b.post(rc -> c.accept(rc)), null, request);
+        return ctx.send(Ops.O204, new String[] {id}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.inbox.threads.item.unpin.UnpinRequestBuilder(p, a), (b, c) -> b.post(rc -> c.accept(rc)), null, request);
     }
 
     /**

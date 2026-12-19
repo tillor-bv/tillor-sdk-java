@@ -239,7 +239,7 @@ public final class VehiclePresencesResource {
      * Lists per-plate vehicle presence derived from LPR reads at barriers (inside, ghost, or left), with filtering, sorting, and pagination
      */
     public eu.tillor.sdk.Page<eu.tillor.sdk.generated.orgs.item.vehiclepresences.VehiclePresencesGetResponseItems> page(Consumer<ListQuery> options, RequestOptions request) {
-        return ctx.page(Ops.O567, new String[] {}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.vehiclepresences.VehiclePresencesRequestBuilder(p, a), (b, c) -> b.get(rc -> c.accept(rc)), r -> r.getItems(), r -> r.getMeta(), ClientContext.query(new ListQuery(), options), request);
+        return ctx.page(Ops.O569, new String[] {}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.vehiclepresences.VehiclePresencesRequestBuilder(p, a), (b, c) -> b.get(rc -> c.accept(rc)), r -> r.getItems(), r -> r.getMeta(), ClientContext.query(new ListQuery(), options), request);
     }
 
     /**
@@ -266,7 +266,7 @@ public final class VehiclePresencesResource {
      * Lists per-plate vehicle presence derived from LPR reads at barriers (inside, ghost, or left), with filtering, sorting, and pagination
      */
     public eu.tillor.sdk.PageIterable<eu.tillor.sdk.generated.orgs.item.vehiclepresences.VehiclePresencesGetResponseItems> iterate(Consumer<ListQuery> options, RequestOptions request) {
-        return ctx.iterate(Ops.O567, new String[] {}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.vehiclepresences.VehiclePresencesRequestBuilder(p, a), (b, c) -> b.get(rc -> c.accept(rc)), r -> r.getItems(), r -> r.getMeta(), ClientContext.query(new ListQuery(), options), request);
+        return ctx.iterate(Ops.O569, new String[] {}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.vehiclepresences.VehiclePresencesRequestBuilder(p, a), (b, c) -> b.get(rc -> c.accept(rc)), r -> r.getItems(), r -> r.getMeta(), ClientContext.query(new ListQuery(), options), request);
     }
 
     /**
@@ -313,7 +313,7 @@ public final class VehiclePresencesResource {
      * Returns park occupancy trends derived from LPR reads at barriers: an entries/exits/occupancy series bucketed per hour or day in the organization timezone, an hour-of-day profile for spotting popular hours, and range totals
      */
     public eu.tillor.sdk.generated.orgs.item.vehiclepresences.trends.TrendsGetResponse getTrends(Consumer<GetTrendsQuery> options, RequestOptions request) {
-        return ctx.send(Ops.O568, new String[] {}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.vehiclepresences.trends.TrendsRequestBuilder(p, a), (b, c) -> b.get(rc -> c.accept(rc)), ClientContext.query(new GetTrendsQuery(), options), request);
+        return ctx.send(Ops.O570, new String[] {}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.vehiclepresences.trends.TrendsRequestBuilder(p, a), (b, c) -> b.get(rc -> c.accept(rc)), ClientContext.query(new GetTrendsQuery(), options), request);
     }
 
     /**

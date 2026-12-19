@@ -20,7 +20,7 @@ public final class TaskViewsAllTasksResource {
      * Returns the saved filter, grouping and layout of the built-in view of every task, shared by the organization.
      */
     public eu.tillor.sdk.generated.models.GetAllTasksView get(RequestOptions request) {
-        return ctx.send(Ops.O89, new String[] {}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.taskviews.all.AllRequestBuilder(p, a), (b, c) -> b.get(rc -> c.accept(rc)), null, request);
+        return ctx.send(Ops.O91, new String[] {}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.taskviews.all.AllRequestBuilder(p, a), (b, c) -> b.get(rc -> c.accept(rc)), null, request);
     }
 
     /**
@@ -38,7 +38,7 @@ public final class TaskViewsAllTasksResource {
      * Saves the filter, grouping and layout of the built-in view of every task for the whole organization.
      */
     public eu.tillor.sdk.generated.models.GetAllTasksView update(eu.tillor.sdk.generated.orgs.item.taskviews.all.AllPutRequestBody body, RequestOptions request) {
-        return ctx.send(Ops.O90, new String[] {}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.taskviews.all.AllRequestBuilder(p, a), (b, c) -> b.put(body, rc -> c.accept(rc)), null, request);
+        return ctx.send(Ops.O92, new String[] {}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.taskviews.all.AllRequestBuilder(p, a), (b, c) -> b.put(body, rc -> c.accept(rc)), null, request);
     }
 
     /**

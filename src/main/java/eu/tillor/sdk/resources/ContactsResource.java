@@ -40,7 +40,7 @@ public final class ContactsResource {
      * Lists contacts of every customer, newest first; `search` matches name or email.
      */
     public java.util.List<eu.tillor.sdk.generated.orgs.item.contacts.Contacts> list(Consumer<ListQuery> options, RequestOptions request) {
-        return ctx.send(Ops.O246, new String[] {}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.contacts.ContactsRequestBuilder(p, a), (b, c) -> b.get(rc -> c.accept(rc)), ClientContext.query(new ListQuery(), options), request);
+        return ctx.send(Ops.O248, new String[] {}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.contacts.ContactsRequestBuilder(p, a), (b, c) -> b.get(rc -> c.accept(rc)), ClientContext.query(new ListQuery(), options), request);
     }
 
     /**
@@ -67,7 +67,7 @@ public final class ContactsResource {
      * Creates a new contact for a customer. Optional `identityDocumentScanId` links a scan to the new contact in the same atomic transaction when the scan is not already tied to another contact and, if already linked to a customer, that customer matches `customerId`.
      */
     public eu.tillor.sdk.generated.models.Contact create(eu.tillor.sdk.generated.orgs.item.contacts.ContactsPostRequestBody body, RequestOptions request) {
-        return ctx.send(Ops.O247, new String[] {}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.contacts.ContactsRequestBuilder(p, a), (b, c) -> b.post(body, rc -> c.accept(rc)), null, request);
+        return ctx.send(Ops.O249, new String[] {}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.contacts.ContactsRequestBuilder(p, a), (b, c) -> b.post(body, rc -> c.accept(rc)), null, request);
     }
 
     /**
@@ -85,7 +85,7 @@ public final class ContactsResource {
      * Retrieves a contact by their ID.
      */
     public eu.tillor.sdk.generated.orgs.item.contacts.item.ContactsGetResponse get(String id, RequestOptions request) {
-        return ctx.send(Ops.O248, new String[] {id}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.contacts.item.ContactsItemRequestBuilder(p, a), (b, c) -> b.get(rc -> c.accept(rc)), null, request);
+        return ctx.send(Ops.O250, new String[] {id}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.contacts.item.ContactsItemRequestBuilder(p, a), (b, c) -> b.get(rc -> c.accept(rc)), null, request);
     }
 
     /**
@@ -103,7 +103,7 @@ public final class ContactsResource {
      * Deletes a contact by their ID. Linked identity document scans are permanently deleted (not reassigned to the customer).
      */
     public eu.tillor.sdk.generated.models.Contact delete(String id, RequestOptions request) {
-        return ctx.send(Ops.O249, new String[] {id}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.contacts.item.ContactsItemRequestBuilder(p, a), (b, c) -> b.delete(rc -> c.accept(rc)), null, request);
+        return ctx.send(Ops.O251, new String[] {id}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.contacts.item.ContactsItemRequestBuilder(p, a), (b, c) -> b.delete(rc -> c.accept(rc)), null, request);
     }
 
     /**
@@ -121,7 +121,7 @@ public final class ContactsResource {
      * Updates an existing contact with partial data. Omitted fields stay unchanged; `null` or an empty string clears a nullable field.
      */
     public eu.tillor.sdk.generated.models.Contact update(String id, eu.tillor.sdk.generated.orgs.item.contacts.item.ContactsPatchRequestBody body, RequestOptions request) {
-        return ctx.send(Ops.O250, new String[] {id}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.contacts.item.ContactsItemRequestBuilder(p, a), (b, c) -> b.patch(body, rc -> c.accept(rc)), null, request);
+        return ctx.send(Ops.O252, new String[] {id}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.contacts.item.ContactsItemRequestBuilder(p, a), (b, c) -> b.patch(body, rc -> c.accept(rc)), null, request);
     }
 
     /**

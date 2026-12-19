@@ -60,7 +60,7 @@ public class WebhooksRequestBuilder extends BaseRequestBuilder {
      * @param requestAdapter The request adapter to use to execute the requests.
      */
     public WebhooksRequestBuilder(@jakarta.annotation.Nonnull final HashMap<String, Object> pathParameters, @jakarta.annotation.Nonnull final RequestAdapter requestAdapter) {
-        super(requestAdapter, "{+baseurl}/orgs/{organizationId}/webhooks{?auditLogId*,createdAt*,deadLetterId*,enabled*,eventLogId*,hasAuditLogs*,hasDeadLetters*,hasEventLogs*,hasNoAuditLogs*,hasNoDeadLetters*,hasNoEventLogs*,include*,limit*,page*,search*,sortBy*,sortDir*,subscribedEventKeys*,updatedAt*,url*}", pathParameters);
+        super(requestAdapter, "{+baseurl}/orgs/{organizationId}/webhooks{?auditLogId*,createdAt*,deadLetterId*,enabled*,eventLogId*,hasAuditLogs*,hasDeadLetters*,hasEventLogs*,hasNoAuditLogs*,hasNoDeadLetters*,hasNoEventLogs*,include*,limit*,page*,search*,signingSecretRotatedAt*,sortBy*,sortDir*,subscribedEventKeys*,updatedAt*,url*}", pathParameters);
     }
     /**
      * Instantiates a new {@link WebhooksRequestBuilder} and sets the default values.
@@ -68,10 +68,10 @@ public class WebhooksRequestBuilder extends BaseRequestBuilder {
      * @param requestAdapter The request adapter to use to execute the requests.
      */
     public WebhooksRequestBuilder(@jakarta.annotation.Nonnull final String rawUrl, @jakarta.annotation.Nonnull final RequestAdapter requestAdapter) {
-        super(requestAdapter, "{+baseurl}/orgs/{organizationId}/webhooks{?auditLogId*,createdAt*,deadLetterId*,enabled*,eventLogId*,hasAuditLogs*,hasDeadLetters*,hasEventLogs*,hasNoAuditLogs*,hasNoDeadLetters*,hasNoEventLogs*,include*,limit*,page*,search*,sortBy*,sortDir*,subscribedEventKeys*,updatedAt*,url*}", rawUrl);
+        super(requestAdapter, "{+baseurl}/orgs/{organizationId}/webhooks{?auditLogId*,createdAt*,deadLetterId*,enabled*,eventLogId*,hasAuditLogs*,hasDeadLetters*,hasEventLogs*,hasNoAuditLogs*,hasNoDeadLetters*,hasNoEventLogs*,include*,limit*,page*,search*,signingSecretRotatedAt*,sortBy*,sortDir*,subscribedEventKeys*,updatedAt*,url*}", rawUrl);
     }
     /**
-     * Lists webhooks for the organization.
+     * Lists webhooks for the organization. `signingSecret` holds only its last four characters; the full secret is returned by Create Webhook and Rotate Webhook Signing Secret.
      * @return a {@link WebhooksGetResponse}
      * @throws TillorError When receiving a 400 status code
      * @throws TillorError When receiving a 401 status code
@@ -90,7 +90,7 @@ public class WebhooksRequestBuilder extends BaseRequestBuilder {
         return get(null);
     }
     /**
-     * Lists webhooks for the organization.
+     * Lists webhooks for the organization. `signingSecret` holds only its last four characters; the full secret is returned by Create Webhook and Rotate Webhook Signing Secret.
      * @param requestConfiguration Configuration for the request such as headers, query parameters, and middleware options.
      * @return a {@link WebhooksGetResponse}
      * @throws TillorError When receiving a 400 status code
@@ -178,7 +178,7 @@ public class WebhooksRequestBuilder extends BaseRequestBuilder {
         return this.requestAdapter.send(requestInfo, errorMapping, Webhook::createFromDiscriminatorValue);
     }
     /**
-     * Lists webhooks for the organization.
+     * Lists webhooks for the organization. `signingSecret` holds only its last four characters; the full secret is returned by Create Webhook and Rotate Webhook Signing Secret.
      * @return a {@link RequestInformation}
      */
     @jakarta.annotation.Nonnull
@@ -186,7 +186,7 @@ public class WebhooksRequestBuilder extends BaseRequestBuilder {
         return toGetRequestInformation(null);
     }
     /**
-     * Lists webhooks for the organization.
+     * Lists webhooks for the organization. `signingSecret` holds only its last four characters; the full secret is returned by Create Webhook and Rotate Webhook Signing Secret.
      * @param requestConfiguration Configuration for the request such as headers, query parameters, and middleware options.
      * @return a {@link RequestInformation}
      */
@@ -232,7 +232,7 @@ public class WebhooksRequestBuilder extends BaseRequestBuilder {
         return new WebhooksRequestBuilder(rawUrl, requestAdapter);
     }
     /**
-     * Lists webhooks for the organization.
+     * Lists webhooks for the organization. `signingSecret` holds only its last four characters; the full secret is returned by Create Webhook and Rotate Webhook Signing Secret.
      */
     @jakarta.annotation.Generated("com.microsoft.kiota")
     public class GetQueryParameters implements QueryParameters {
@@ -267,6 +267,8 @@ public class WebhooksRequestBuilder extends BaseRequestBuilder {
         @jakarta.annotation.Nullable
         public String search;
         @jakarta.annotation.Nullable
+        public String signingSecretRotatedAt;
+        @jakarta.annotation.Nullable
         public GetSortByQueryParameterType sortBy;
         @jakarta.annotation.Nullable
         public GetSortDirQueryParameterType sortDir;
@@ -299,6 +301,7 @@ public class WebhooksRequestBuilder extends BaseRequestBuilder {
             allQueryParams.put("limit", limit);
             allQueryParams.put("page", page);
             allQueryParams.put("search", search);
+            allQueryParams.put("signingSecretRotatedAt", signingSecretRotatedAt);
             allQueryParams.put("subscribedEventKeys", subscribedEventKeys);
             allQueryParams.put("updatedAt", updatedAt);
             allQueryParams.put("url", url);

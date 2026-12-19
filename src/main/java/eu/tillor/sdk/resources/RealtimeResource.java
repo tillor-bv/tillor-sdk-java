@@ -59,7 +59,7 @@ public final class RealtimeResource {
      * Subscribe to organization realtime events via Server-Sent Events (SSE). Optionally filter by event types. Events are only delivered when the authenticated member has permission for that event type.
      */
     public java.io.InputStream subscribe(Consumer<SubscribeQuery> options, RequestOptions request) {
-        return ctx.send(Ops.O167, new String[] {}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.realtime.subscribe.SubscribeRequestBuilder(p, a), (b, c) -> b.get(rc -> c.accept(rc)), ClientContext.query(new SubscribeQuery(), options), request);
+        return ctx.send(Ops.O169, new String[] {}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.realtime.subscribe.SubscribeRequestBuilder(p, a), (b, c) -> b.get(rc -> c.accept(rc)), ClientContext.query(new SubscribeQuery(), options), request);
     }
 
     /**

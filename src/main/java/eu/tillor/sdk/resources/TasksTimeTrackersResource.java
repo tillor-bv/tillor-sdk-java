@@ -20,7 +20,7 @@ public final class TasksTimeTrackersResource {
      * Lists in-progress timers on a task, so colleagues can see who is working.
      */
     public java.util.List<eu.tillor.sdk.generated.models.TaskTimeTrackerWithUser> list(String taskId, RequestOptions request) {
-        return ctx.send(Ops.O75, new String[] {taskId}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.tasks.item.timetrackers.TimeTrackersRequestBuilder(p, a), (b, c) -> b.get(rc -> c.accept(rc)), null, request);
+        return ctx.send(Ops.O77, new String[] {taskId}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.tasks.item.timetrackers.TimeTrackersRequestBuilder(p, a), (b, c) -> b.get(rc -> c.accept(rc)), null, request);
     }
 
     /**

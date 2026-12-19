@@ -91,6 +91,7 @@ import eu.tillor.sdk.generated.orgs.item.staffgroups.StaffGroupsRequestBuilder;
 import eu.tillor.sdk.generated.orgs.item.tasklabels.TaskLabelsRequestBuilder;
 import eu.tillor.sdk.generated.orgs.item.tasklinks.TaskLinksRequestBuilder;
 import eu.tillor.sdk.generated.orgs.item.tasks.TasksRequestBuilder;
+import eu.tillor.sdk.generated.orgs.item.taskshares.TaskSharesRequestBuilder;
 import eu.tillor.sdk.generated.orgs.item.taskviews.TaskViewsRequestBuilder;
 import eu.tillor.sdk.generated.orgs.item.terminals.TerminalsRequestBuilder;
 import eu.tillor.sdk.generated.orgs.item.terrains.TerrainsRequestBuilder;
@@ -742,6 +743,14 @@ public class WithOrganizationItemRequestBuilder extends BaseRequestBuilder {
     @jakarta.annotation.Nonnull
     public TasksRequestBuilder tasks() {
         return new TasksRequestBuilder(pathParameters, requestAdapter);
+    }
+    /**
+     * The taskShares property
+     * @return a {@link TaskSharesRequestBuilder}
+     */
+    @jakarta.annotation.Nonnull
+    public TaskSharesRequestBuilder taskShares() {
+        return new TaskSharesRequestBuilder(pathParameters, requestAdapter);
     }
     /**
      * The taskViews property

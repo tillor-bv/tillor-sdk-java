@@ -20,7 +20,7 @@ public final class ReservationExtrasResource {
      * Add-ons on the reservation with their agreed price.
      */
     public java.util.List<eu.tillor.sdk.generated.models.ReservationExtra> list(String reservationId, RequestOptions request) {
-        return ctx.send(Ops.O380, new String[] {reservationId}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.reservations.item.extras.ExtrasRequestBuilder(p, a), (b, c) -> b.get(rc -> c.accept(rc)), null, request);
+        return ctx.send(Ops.O382, new String[] {reservationId}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.reservations.item.extras.ExtrasRequestBuilder(p, a), (b, c) -> b.get(rc -> c.accept(rc)), null, request);
     }
 
     /**
@@ -38,7 +38,7 @@ public final class ReservationExtrasResource {
      * From the booking catalog or typed in; a period limits per-night extras to part of the stay.
      */
     public eu.tillor.sdk.generated.models.ReservationExtra upsert(String reservationId, eu.tillor.sdk.generated.orgs.item.reservations.item.extras.ExtrasPostRequestBody body, RequestOptions request) {
-        return ctx.send(Ops.O381, new String[] {reservationId}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.reservations.item.extras.ExtrasRequestBuilder(p, a), (b, c) -> b.post(body, rc -> c.accept(rc)), null, request);
+        return ctx.send(Ops.O383, new String[] {reservationId}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.reservations.item.extras.ExtrasRequestBuilder(p, a), (b, c) -> b.post(body, rc -> c.accept(rc)), null, request);
     }
 
     /**
@@ -56,7 +56,7 @@ public final class ReservationExtrasResource {
      * Removes the add-on from the reservation.
      */
     public eu.tillor.sdk.generated.orgs.item.reservations.item.extras.item.ExtrasDeleteResponse delete(String reservationId, String id, RequestOptions request) {
-        return ctx.send(Ops.O382, new String[] {reservationId, id}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.reservations.item.extras.item.ExtrasItemRequestBuilder(p, a), (b, c) -> b.delete(rc -> c.accept(rc)), null, request);
+        return ctx.send(Ops.O384, new String[] {reservationId, id}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.reservations.item.extras.item.ExtrasItemRequestBuilder(p, a), (b, c) -> b.delete(rc -> c.accept(rc)), null, request);
     }
 
     /**

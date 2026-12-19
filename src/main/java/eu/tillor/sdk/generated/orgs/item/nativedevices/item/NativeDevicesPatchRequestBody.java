@@ -4,6 +4,7 @@ import com.microsoft.kiota.serialization.AdditionalDataHolder;
 import com.microsoft.kiota.serialization.Parsable;
 import com.microsoft.kiota.serialization.ParseNode;
 import com.microsoft.kiota.serialization.SerializationWriter;
+import java.time.OffsetDateTime;
 import java.util.HashMap;
 import java.util.Map;
 import java.util.Objects;
@@ -29,6 +30,10 @@ public class NativeDevicesPatchRequestBody implements AdditionalDataHolder, Pars
      * The label property
      */
     private String label;
+    /**
+     * The settingsPinRotatedAt property
+     */
+    private OffsetDateTime settingsPinRotatedAt;
     /**
      * Instantiates a new {@link NativeDevicesPatchRequestBody} and sets the default values.
      */
@@ -75,11 +80,12 @@ public class NativeDevicesPatchRequestBody implements AdditionalDataHolder, Pars
      */
     @jakarta.annotation.Nonnull
     public Map<String, java.util.function.Consumer<ParseNode>> getFieldDeserializers() {
-        final HashMap<String, java.util.function.Consumer<ParseNode>> deserializerMap = new HashMap<String, java.util.function.Consumer<ParseNode>>(4);
+        final HashMap<String, java.util.function.Consumer<ParseNode>> deserializerMap = new HashMap<String, java.util.function.Consumer<ParseNode>>(5);
         deserializerMap.put("alertsEnabled", (n) -> { this.setAlertsEnabled(n.getBooleanValue()); });
         deserializerMap.put("config", (n) -> { this.setConfig(n.getObjectValue(NativeDevicesPatchRequestBodyConfig::createFromDiscriminatorValue)); });
         deserializerMap.put("kind", (n) -> { this.setKind(n.getEnumValue(NativeDevicesPatchRequestBodyKind::forValue)); });
         deserializerMap.put("label", (n) -> { this.setLabel(n.getStringValue()); });
+        deserializerMap.put("settingsPinRotatedAt", (n) -> { this.setSettingsPinRotatedAt(n.getOffsetDateTimeValue()); });
         return deserializerMap;
     }
     /**
@@ -99,6 +105,14 @@ public class NativeDevicesPatchRequestBody implements AdditionalDataHolder, Pars
         return this.label;
     }
     /**
+     * Gets the settingsPinRotatedAt property value. The settingsPinRotatedAt property
+     * @return a {@link OffsetDateTime}
+     */
+    @jakarta.annotation.Nullable
+    public OffsetDateTime getSettingsPinRotatedAt() {
+        return this.settingsPinRotatedAt;
+    }
+    /**
      * Serializes information the current object
      * @param writer Serialization writer to use to serialize this model
      */
@@ -108,6 +122,7 @@ public class NativeDevicesPatchRequestBody implements AdditionalDataHolder, Pars
         writer.writeObjectValue("config", this.getConfig());
         writer.writeEnumValue("kind", this.getKind());
         writer.writeStringValue("label", this.getLabel());
+        writer.writeOffsetDateTimeValue("settingsPinRotatedAt", this.getSettingsPinRotatedAt());
         writer.writeAdditionalData(eu.tillor.sdk.internal.Json.nodeValues(this.getAdditionalData()));
     }
     /**
@@ -144,5 +159,12 @@ public class NativeDevicesPatchRequestBody implements AdditionalDataHolder, Pars
      */
     public void setLabel(@jakarta.annotation.Nullable final String value) {
         this.label = value;
+    }
+    /**
+     * Sets the settingsPinRotatedAt property value. The settingsPinRotatedAt property
+     * @param value Value to set for the settingsPinRotatedAt property.
+     */
+    public void setSettingsPinRotatedAt(@jakarta.annotation.Nullable final OffsetDateTime value) {
+        this.settingsPinRotatedAt = value;
     }
 }

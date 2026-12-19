@@ -224,7 +224,7 @@ public final class StaffGroupsResource {
      * Lists colleague groups and their members.
      */
     public eu.tillor.sdk.Page<eu.tillor.sdk.generated.orgs.item.staffgroups.StaffGroupsGetResponseItems> page(Consumer<ListQuery> options, RequestOptions request) {
-        return ctx.page(Ops.O102, new String[] {}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.staffgroups.StaffGroupsRequestBuilder(p, a), (b, c) -> b.get(rc -> c.accept(rc)), r -> r.getItems(), r -> r.getMeta(), ClientContext.query(new ListQuery(), options), request);
+        return ctx.page(Ops.O104, new String[] {}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.staffgroups.StaffGroupsRequestBuilder(p, a), (b, c) -> b.get(rc -> c.accept(rc)), r -> r.getItems(), r -> r.getMeta(), ClientContext.query(new ListQuery(), options), request);
     }
 
     /**
@@ -251,7 +251,7 @@ public final class StaffGroupsResource {
      * Lists colleague groups and their members.
      */
     public eu.tillor.sdk.PageIterable<eu.tillor.sdk.generated.orgs.item.staffgroups.StaffGroupsGetResponseItems> iterate(Consumer<ListQuery> options, RequestOptions request) {
-        return ctx.iterate(Ops.O102, new String[] {}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.staffgroups.StaffGroupsRequestBuilder(p, a), (b, c) -> b.get(rc -> c.accept(rc)), r -> r.getItems(), r -> r.getMeta(), ClientContext.query(new ListQuery(), options), request);
+        return ctx.iterate(Ops.O104, new String[] {}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.staffgroups.StaffGroupsRequestBuilder(p, a), (b, c) -> b.get(rc -> c.accept(rc)), r -> r.getItems(), r -> r.getMeta(), ClientContext.query(new ListQuery(), options), request);
     }
 
     /**
@@ -278,7 +278,7 @@ public final class StaffGroupsResource {
      * Creates a colleague group.
      */
     public eu.tillor.sdk.generated.models.StaffGroupWithMembers create(eu.tillor.sdk.generated.orgs.item.staffgroups.StaffGroupsPostRequestBody body, RequestOptions request) {
-        return ctx.send(Ops.O103, new String[] {}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.staffgroups.StaffGroupsRequestBuilder(p, a), (b, c) -> b.post(body, rc -> c.accept(rc)), null, request);
+        return ctx.send(Ops.O105, new String[] {}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.staffgroups.StaffGroupsRequestBuilder(p, a), (b, c) -> b.post(body, rc -> c.accept(rc)), null, request);
     }
 
     /**
@@ -296,7 +296,7 @@ public final class StaffGroupsResource {
      * Deletes a colleague group. Tasks keep their other assignees.
      */
     public eu.tillor.sdk.generated.orgs.item.staffgroups.item.StaffGroupsDeleteResponse delete(String id, RequestOptions request) {
-        return ctx.send(Ops.O104, new String[] {id}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.staffgroups.item.StaffGroupsItemRequestBuilder(p, a), (b, c) -> b.delete(rc -> c.accept(rc)), null, request);
+        return ctx.send(Ops.O106, new String[] {id}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.staffgroups.item.StaffGroupsItemRequestBuilder(p, a), (b, c) -> b.delete(rc -> c.accept(rc)), null, request);
     }
 
     /**
@@ -314,7 +314,7 @@ public final class StaffGroupsResource {
      * Renames a colleague group or replaces its members.
      */
     public eu.tillor.sdk.generated.models.StaffGroupWithMembers update(String id, eu.tillor.sdk.generated.orgs.item.staffgroups.item.StaffGroupsPatchRequestBody body, RequestOptions request) {
-        return ctx.send(Ops.O105, new String[] {id}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.staffgroups.item.StaffGroupsItemRequestBuilder(p, a), (b, c) -> b.patch(body, rc -> c.accept(rc)), null, request);
+        return ctx.send(Ops.O107, new String[] {id}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.staffgroups.item.StaffGroupsItemRequestBuilder(p, a), (b, c) -> b.patch(body, rc -> c.accept(rc)), null, request);
     }
 
     /**

@@ -25,7 +25,7 @@ public final class WebhooksResource {
          */
         public Integer limit;
         /**
-         * Accepts: "id" | "url" | "subscribedEventKeys" | "enabled" | "createdAt" | "updatedAt".
+         * Accepts: "id" | "url" | "subscribedEventKeys" | "enabled" | "signingSecretRotatedAt" | "createdAt" | "updatedAt".
          * The values are in {@link SortBy}.
          */
         public SortBy sortBy;
@@ -43,6 +43,11 @@ public final class WebhooksResource {
          * Accepts: boolean.
          */
         public Boolean enabled;
+        /**
+         * Accepts: {from, to}.
+         * Build it with {@link eu.tillor.sdk.Filter}.
+         */
+        public eu.tillor.sdk.Filter signingSecretRotatedAt;
         /**
          * Accepts: {from, to}.
          * Build it with {@link eu.tillor.sdk.Filter}.
@@ -113,6 +118,7 @@ public final class WebhooksResource {
             Url("url"),
             SubscribedEventKeys("subscribedEventKeys"),
             Enabled("enabled"),
+            SigningSecretRotatedAt("signingSecretRotatedAt"),
             CreatedAt("createdAt"),
             UpdatedAt("updatedAt");
 
@@ -172,6 +178,7 @@ public final class WebhooksResource {
             query.put("sortDir", sortDir);
             query.put("include", include);
             query.put("enabled", enabled);
+            query.put("signingSecretRotatedAt", signingSecretRotatedAt);
             query.put("createdAt", createdAt);
             query.put("updatedAt", updatedAt);
             query.put("url", url);
@@ -193,16 +200,16 @@ public final class WebhooksResource {
     /**
      * List Webhooks
      *
-     * Lists webhooks for the organization.
+     * Lists webhooks for the organization. `signingSecret` holds only its last four characters; the full secret is returned by Create Webhook and Rotate Webhook Signing Secret.
      */
     public eu.tillor.sdk.Page<eu.tillor.sdk.generated.models.Webhook> page(Consumer<ListQuery> options, RequestOptions request) {
-        return ctx.page(Ops.O612, new String[] {}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.webhooks.WebhooksRequestBuilder(p, a), (b, c) -> b.get(rc -> c.accept(rc)), r -> r.getItems(), r -> r.getMeta(), ClientContext.query(new ListQuery(), options), request);
+        return ctx.page(Ops.O614, new String[] {}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.webhooks.WebhooksRequestBuilder(p, a), (b, c) -> b.get(rc -> c.accept(rc)), r -> r.getItems(), r -> r.getMeta(), ClientContext.query(new ListQuery(), options), request);
     }
 
     /**
      * List Webhooks
      *
-     * Lists webhooks for the organization.
+     * Lists webhooks for the organization. `signingSecret` holds only its last four characters; the full secret is returned by Create Webhook and Rotate Webhook Signing Secret.
      */
     public eu.tillor.sdk.Page<eu.tillor.sdk.generated.models.Webhook> page(Consumer<ListQuery> options) {
         return page(options, null);
@@ -211,7 +218,7 @@ public final class WebhooksResource {
     /**
      * List Webhooks
      *
-     * Lists webhooks for the organization.
+     * Lists webhooks for the organization. `signingSecret` holds only its last four characters; the full secret is returned by Create Webhook and Rotate Webhook Signing Secret.
      */
     public eu.tillor.sdk.Page<eu.tillor.sdk.generated.models.Webhook> page() {
         return page(null, null);
@@ -220,16 +227,16 @@ public final class WebhooksResource {
     /**
      * List Webhooks
      *
-     * Lists webhooks for the organization.
+     * Lists webhooks for the organization. `signingSecret` holds only its last four characters; the full secret is returned by Create Webhook and Rotate Webhook Signing Secret.
      */
     public eu.tillor.sdk.PageIterable<eu.tillor.sdk.generated.models.Webhook> iterate(Consumer<ListQuery> options, RequestOptions request) {
-        return ctx.iterate(Ops.O612, new String[] {}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.webhooks.WebhooksRequestBuilder(p, a), (b, c) -> b.get(rc -> c.accept(rc)), r -> r.getItems(), r -> r.getMeta(), ClientContext.query(new ListQuery(), options), request);
+        return ctx.iterate(Ops.O614, new String[] {}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.webhooks.WebhooksRequestBuilder(p, a), (b, c) -> b.get(rc -> c.accept(rc)), r -> r.getItems(), r -> r.getMeta(), ClientContext.query(new ListQuery(), options), request);
     }
 
     /**
      * List Webhooks
      *
-     * Lists webhooks for the organization.
+     * Lists webhooks for the organization. `signingSecret` holds only its last four characters; the full secret is returned by Create Webhook and Rotate Webhook Signing Secret.
      */
     public eu.tillor.sdk.PageIterable<eu.tillor.sdk.generated.models.Webhook> iterate(Consumer<ListQuery> options) {
         return iterate(options, null);
@@ -238,7 +245,7 @@ public final class WebhooksResource {
     /**
      * List Webhooks
      *
-     * Lists webhooks for the organization.
+     * Lists webhooks for the organization. `signingSecret` holds only its last four characters; the full secret is returned by Create Webhook and Rotate Webhook Signing Secret.
      */
     public eu.tillor.sdk.PageIterable<eu.tillor.sdk.generated.models.Webhook> iterate() {
         return iterate(null, null);
@@ -250,7 +257,7 @@ public final class WebhooksResource {
      * Creates a new webhook. subscribedEventKeys must only include events the current member is allowed to receive (see organization permissions).
      */
     public eu.tillor.sdk.generated.models.Webhook create(eu.tillor.sdk.generated.orgs.item.webhooks.WebhooksPostRequestBody body, RequestOptions request) {
-        return ctx.send(Ops.O613, new String[] {}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.webhooks.WebhooksRequestBuilder(p, a), (b, c) -> b.post(body, rc -> c.accept(rc)), null, request);
+        return ctx.send(Ops.O615, new String[] {}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.webhooks.WebhooksRequestBuilder(p, a), (b, c) -> b.post(body, rc -> c.accept(rc)), null, request);
     }
 
     /**
@@ -268,7 +275,7 @@ public final class WebhooksResource {
      * Returns counts of webhook deliveries waiting for retry and permanently failed deliveries for the organization, grouped by webhook endpoint.
      */
     public eu.tillor.sdk.generated.orgs.item.webhooks.deliverystats.DeliveryStatsGetResponse getDeliveryStats(RequestOptions request) {
-        return ctx.send(Ops.O614, new String[] {}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.webhooks.deliverystats.DeliveryStatsRequestBuilder(p, a), (b, c) -> b.get(rc -> c.accept(rc)), null, request);
+        return ctx.send(Ops.O616, new String[] {}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.webhooks.deliverystats.DeliveryStatsRequestBuilder(p, a), (b, c) -> b.get(rc -> c.accept(rc)), null, request);
     }
 
     /**
@@ -286,7 +293,7 @@ public final class WebhooksResource {
      * Retries webhook dead-letter deliveries. Use `mode: failed` to re-queue permanently failed deliveries and attempt immediate redelivery (synchronous). Use `mode: force` to retry pending scheduled and permanently failed deliveries immediately in the background, ignoring retry wait times. Pass optional `id` to scope to one enabled webhook; omit `id` for all enabled webhooks.
      */
     public eu.tillor.sdk.generated.orgs.item.webhooks.retrydeliveries.RetryDeliveriesRequestBuilder.RetryDeliveriesPostResponse retryDeliveries(eu.tillor.sdk.generated.orgs.item.webhooks.retrydeliveries.RetryDeliveriesPostRequestBody body, RequestOptions request) {
-        return ctx.send(Ops.O615, new String[] {}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.webhooks.retrydeliveries.RetryDeliveriesRequestBuilder(p, a), (b, c) -> b.post(body, rc -> c.accept(rc)), null, request);
+        return ctx.send(Ops.O617, new String[] {}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.webhooks.retrydeliveries.RetryDeliveriesRequestBuilder(p, a), (b, c) -> b.post(body, rc -> c.accept(rc)), null, request);
     }
 
     /**
@@ -335,16 +342,16 @@ public final class WebhooksResource {
     /**
      * Get Webhook
      *
-     * Gets a webhook by ID.
+     * Gets a webhook by ID. `signingSecret` holds only its last four characters.
      */
     public eu.tillor.sdk.generated.models.Webhook get(String id, Consumer<GetQuery> options, RequestOptions request) {
-        return ctx.send(Ops.O616, new String[] {id}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.webhooks.item.WebhooksItemRequestBuilder(p, a), (b, c) -> b.get(rc -> c.accept(rc)), ClientContext.query(new GetQuery(), options), request);
+        return ctx.send(Ops.O618, new String[] {id}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.webhooks.item.WebhooksItemRequestBuilder(p, a), (b, c) -> b.get(rc -> c.accept(rc)), ClientContext.query(new GetQuery(), options), request);
     }
 
     /**
      * Get Webhook
      *
-     * Gets a webhook by ID.
+     * Gets a webhook by ID. `signingSecret` holds only its last four characters.
      */
     public eu.tillor.sdk.generated.models.Webhook get(String id, Consumer<GetQuery> options) {
         return get(id, options, null);
@@ -353,7 +360,7 @@ public final class WebhooksResource {
     /**
      * Get Webhook
      *
-     * Gets a webhook by ID.
+     * Gets a webhook by ID. `signingSecret` holds only its last four characters.
      */
     public eu.tillor.sdk.generated.models.Webhook get(String id) {
         return get(id, null, null);
@@ -365,7 +372,7 @@ public final class WebhooksResource {
      * Deletes a webhook.
      */
     public eu.tillor.sdk.generated.orgs.item.webhooks.item.WebhooksDeleteResponse delete(String id, eu.tillor.sdk.generated.orgs.item.webhooks.item.WebhooksDeleteRequestBody body, RequestOptions request) {
-        return ctx.send(Ops.O617, new String[] {id}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.webhooks.item.WebhooksItemRequestBuilder(p, a), (b, c) -> b.delete(body, rc -> c.accept(rc)), null, request);
+        return ctx.send(Ops.O619, new String[] {id}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.webhooks.item.WebhooksItemRequestBuilder(p, a), (b, c) -> b.delete(body, rc -> c.accept(rc)), null, request);
     }
 
     /**
@@ -383,7 +390,7 @@ public final class WebhooksResource {
      * Updates a webhook. When subscribedEventKeys is set, each key must be allowed for the current member's permissions.
      */
     public eu.tillor.sdk.generated.models.Webhook update(String id, eu.tillor.sdk.generated.orgs.item.webhooks.item.WebhooksPatchRequestBody body, RequestOptions request) {
-        return ctx.send(Ops.O618, new String[] {id}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.webhooks.item.WebhooksItemRequestBuilder(p, a), (b, c) -> b.patch(body, rc -> c.accept(rc)), null, request);
+        return ctx.send(Ops.O620, new String[] {id}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.webhooks.item.WebhooksItemRequestBuilder(p, a), (b, c) -> b.patch(body, rc -> c.accept(rc)), null, request);
     }
 
     /**
@@ -393,5 +400,23 @@ public final class WebhooksResource {
      */
     public eu.tillor.sdk.generated.models.Webhook update(String id, eu.tillor.sdk.generated.orgs.item.webhooks.item.WebhooksPatchRequestBody body) {
         return update(id, body, null);
+    }
+
+    /**
+     * Rotate Webhook Signing Secret
+     *
+     * Replaces the webhook's signing secret and returns the new one. This and Create Webhook are the only responses with the full secret; list, get and update return its last four characters. Deliveries are signed with the new secret right away.
+     */
+    public eu.tillor.sdk.generated.models.Webhook rotateSecret(String id, eu.tillor.sdk.generated.orgs.item.webhooks.item.rotatesecret.RotateSecretPostRequestBody body, RequestOptions request) {
+        return ctx.send(Ops.O621, new String[] {id}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.webhooks.item.rotatesecret.RotateSecretRequestBuilder(p, a), (b, c) -> b.post(body, rc -> c.accept(rc)), null, request);
+    }
+
+    /**
+     * Rotate Webhook Signing Secret
+     *
+     * Replaces the webhook's signing secret and returns the new one. This and Create Webhook are the only responses with the full secret; list, get and update return its last four characters. Deliveries are signed with the new secret right away.
+     */
+    public eu.tillor.sdk.generated.models.Webhook rotateSecret(String id, eu.tillor.sdk.generated.orgs.item.webhooks.item.rotatesecret.RotateSecretPostRequestBody body) {
+        return rotateSecret(id, body, null);
     }
 }

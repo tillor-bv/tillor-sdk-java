@@ -323,7 +323,7 @@ public final class AccessOperationsResource {
      * List Access Method Operations
      */
     public eu.tillor.sdk.Page<eu.tillor.sdk.generated.models.AccessMethodOperationWithRelations> page(Consumer<ListQuery> options, RequestOptions request) {
-        return ctx.page(Ops.O565, new String[] {}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.accessoperations.AccessOperationsRequestBuilder(p, a), (b, c) -> b.get(rc -> c.accept(rc)), r -> r.getItems(), r -> r.getMeta(), ClientContext.query(new ListQuery(), options), request);
+        return ctx.page(Ops.O567, new String[] {}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.accessoperations.AccessOperationsRequestBuilder(p, a), (b, c) -> b.get(rc -> c.accept(rc)), r -> r.getItems(), r -> r.getMeta(), ClientContext.query(new ListQuery(), options), request);
     }
 
     /**
@@ -344,7 +344,7 @@ public final class AccessOperationsResource {
      * List Access Method Operations
      */
     public eu.tillor.sdk.PageIterable<eu.tillor.sdk.generated.models.AccessMethodOperationWithRelations> iterate(Consumer<ListQuery> options, RequestOptions request) {
-        return ctx.iterate(Ops.O565, new String[] {}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.accessoperations.AccessOperationsRequestBuilder(p, a), (b, c) -> b.get(rc -> c.accept(rc)), r -> r.getItems(), r -> r.getMeta(), ClientContext.query(new ListQuery(), options), request);
+        return ctx.iterate(Ops.O567, new String[] {}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.accessoperations.AccessOperationsRequestBuilder(p, a), (b, c) -> b.get(rc -> c.accept(rc)), r -> r.getItems(), r -> r.getMeta(), ClientContext.query(new ListQuery(), options), request);
     }
 
     /**
@@ -400,7 +400,7 @@ public final class AccessOperationsResource {
      * Get Access Method Operation
      */
     public eu.tillor.sdk.generated.models.AccessMethodOperationWithRelations get(String id, Consumer<GetQuery> options, RequestOptions request) {
-        return ctx.send(Ops.O566, new String[] {id}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.accessoperations.item.AccessOperationsItemRequestBuilder(p, a), (b, c) -> b.get(rc -> c.accept(rc)), ClientContext.query(new GetQuery(), options), request);
+        return ctx.send(Ops.O568, new String[] {id}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.accessoperations.item.AccessOperationsItemRequestBuilder(p, a), (b, c) -> b.get(rc -> c.accept(rc)), ClientContext.query(new GetQuery(), options), request);
     }
 
     /**

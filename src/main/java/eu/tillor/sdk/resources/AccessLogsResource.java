@@ -369,7 +369,7 @@ public final class AccessLogsResource {
      * Lists access log entries with filtering, sorting, and pagination
      */
     public eu.tillor.sdk.Page<eu.tillor.sdk.generated.models.AccessLogEntryWithRelations> page(Consumer<ListQuery> options, RequestOptions request) {
-        return ctx.page(Ops.O518, new String[] {}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.accesslogs.AccessLogsRequestBuilder(p, a), (b, c) -> b.get(rc -> c.accept(rc)), r -> r.getItems(), r -> r.getMeta(), ClientContext.query(new ListQuery(), options), request);
+        return ctx.page(Ops.O520, new String[] {}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.accesslogs.AccessLogsRequestBuilder(p, a), (b, c) -> b.get(rc -> c.accept(rc)), r -> r.getItems(), r -> r.getMeta(), ClientContext.query(new ListQuery(), options), request);
     }
 
     /**
@@ -396,7 +396,7 @@ public final class AccessLogsResource {
      * Lists access log entries with filtering, sorting, and pagination
      */
     public eu.tillor.sdk.PageIterable<eu.tillor.sdk.generated.models.AccessLogEntryWithRelations> iterate(Consumer<ListQuery> options, RequestOptions request) {
-        return ctx.iterate(Ops.O518, new String[] {}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.accesslogs.AccessLogsRequestBuilder(p, a), (b, c) -> b.get(rc -> c.accept(rc)), r -> r.getItems(), r -> r.getMeta(), ClientContext.query(new ListQuery(), options), request);
+        return ctx.iterate(Ops.O520, new String[] {}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.accesslogs.AccessLogsRequestBuilder(p, a), (b, c) -> b.get(rc -> c.accept(rc)), r -> r.getItems(), r -> r.getMeta(), ClientContext.query(new ListQuery(), options), request);
     }
 
     /**
@@ -460,7 +460,7 @@ public final class AccessLogsResource {
      * Returns one access log entry by ID, with optional includes
      */
     public eu.tillor.sdk.generated.models.AccessLogEntryWithRelations get(String id, Consumer<GetQuery> options, RequestOptions request) {
-        return ctx.send(Ops.O519, new String[] {id}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.accesslogs.item.AccessLogsItemRequestBuilder(p, a), (b, c) -> b.get(rc -> c.accept(rc)), ClientContext.query(new GetQuery(), options), request);
+        return ctx.send(Ops.O521, new String[] {id}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.accesslogs.item.AccessLogsItemRequestBuilder(p, a), (b, c) -> b.get(rc -> c.accept(rc)), ClientContext.query(new GetQuery(), options), request);
     }
 
     /**
@@ -525,7 +525,7 @@ public final class AccessLogsResource {
      * The camera frame at the entry's detection time. Without an offset it returns imageUrl, a short-lived Tillor URL to the stored frame (kept 12 months as a 960 px WebP; NFC/QR entries use their coupled LPR entry's frame); a frame not stored yet is fetched live through the on-site connector and stored first. With offsetSeconds it returns the live recording frame inline as imageDataUrl.
      */
     public eu.tillor.sdk.generated.orgs.item.accesslogs.item.camerasnapshot.CameraSnapshotRequestBuilder.CameraSnapshotGetResponse getCameraSnapshot(String id, Consumer<GetCameraSnapshotQuery> options, RequestOptions request) {
-        return ctx.send(Ops.O520, new String[] {id}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.accesslogs.item.camerasnapshot.CameraSnapshotRequestBuilder(p, a), (b, c) -> b.get(rc -> c.accept(rc)), ClientContext.query(new GetCameraSnapshotQuery(), options), request);
+        return ctx.send(Ops.O522, new String[] {id}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.accesslogs.item.camerasnapshot.CameraSnapshotRequestBuilder(p, a), (b, c) -> b.get(rc -> c.accept(rc)), ClientContext.query(new GetCameraSnapshotQuery(), options), request);
     }
 
     /**
@@ -552,7 +552,7 @@ public final class AccessLogsResource {
      * Queues a reading of the UniFi Protect recording around an NFC/QR entry that has no coupled LPR entry. A plate found in it becomes an LPR entry at the tap time, coupled to the tap (and converts the QR when it auto-converts and the reading is unambiguous); no plate is stored on the tap as NO_PLATE or PARTIAL. Protect must still have the recording.
      */
     public eu.tillor.sdk.generated.orgs.item.accesslogs.item.readplatefromrecording.ReadPlateFromRecordingPostResponse readPlateFromRecording(String id, RequestOptions request) {
-        return ctx.send(Ops.O521, new String[] {id}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.accesslogs.item.readplatefromrecording.ReadPlateFromRecordingRequestBuilder(p, a), (b, c) -> b.post(rc -> c.accept(rc)), null, request);
+        return ctx.send(Ops.O523, new String[] {id}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.accesslogs.item.readplatefromrecording.ReadPlateFromRecordingRequestBuilder(p, a), (b, c) -> b.post(rc -> c.accept(rc)), null, request);
     }
 
     /**
@@ -570,7 +570,7 @@ public final class AccessLogsResource {
      * The second reading of the plate by the local LPR reader service: the outcome compared with the stored plate (CONFIRMED, MISMATCH, REGISTRATION_SUSPECT, PARTIAL or NO_PLATE), the plate the reader read, the reader's details and a crop of the plate. NFC/QR entries return the reading of their coupled LPR entry, or their own NO_PLATE / PARTIAL reading when the recording of a tap without a camera read had no plate. Null when the entry has not been read.
      */
     public eu.tillor.sdk.generated.orgs.item.accesslogs.item.secondreading.SecondReadingGetResponse getSecondReading(String id, RequestOptions request) {
-        return ctx.send(Ops.O522, new String[] {id}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.accesslogs.item.secondreading.SecondReadingRequestBuilder(p, a), (b, c) -> b.get(rc -> c.accept(rc)), null, request);
+        return ctx.send(Ops.O524, new String[] {id}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.accesslogs.item.secondreading.SecondReadingRequestBuilder(p, a), (b, c) -> b.get(rc -> c.accept(rc)), null, request);
     }
 
     /**
@@ -588,7 +588,7 @@ public final class AccessLogsResource {
      * Generates an XLSX export of all access log entries.
      */
     public java.io.InputStream export(eu.tillor.sdk.generated.orgs.item.accesslogs.export.ExportPostRequestBody body, RequestOptions request) {
-        return ctx.send(Ops.O523, new String[] {}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.accesslogs.export.ExportRequestBuilder(p, a), (b, c) -> b.post(body, rc -> c.accept(rc)), null, request);
+        return ctx.send(Ops.O525, new String[] {}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.accesslogs.export.ExportRequestBuilder(p, a), (b, c) -> b.post(body, rc -> c.accept(rc)), null, request);
     }
 
     /**
@@ -606,7 +606,7 @@ public final class AccessLogsResource {
      * Generates an XLSX export of access log entries for a specific customer.
      */
     public java.io.InputStream exportForCustomer(String customerId, RequestOptions request) {
-        return ctx.send(Ops.O524, new String[] {customerId}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.accesslogs.export.customer.item.WithCustomerItemRequestBuilder(p, a), (b, c) -> b.post(rc -> c.accept(rc)), null, request);
+        return ctx.send(Ops.O526, new String[] {customerId}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.accesslogs.export.customer.item.WithCustomerItemRequestBuilder(p, a), (b, c) -> b.post(rc -> c.accept(rc)), null, request);
     }
 
     /**

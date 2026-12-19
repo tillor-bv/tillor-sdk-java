@@ -34,6 +34,10 @@ public class EventLogWithRelationsWebhook implements AdditionalDataHolder, Parsa
      */
     private String signingSecret;
     /**
+     * The signingSecretRotatedAt property
+     */
+    private OffsetDateTime signingSecretRotatedAt;
+    /**
      * The subscribedEventKeys property
      */
     private java.util.List<String> subscribedEventKeys;
@@ -91,11 +95,12 @@ public class EventLogWithRelationsWebhook implements AdditionalDataHolder, Parsa
      */
     @jakarta.annotation.Nonnull
     public Map<String, java.util.function.Consumer<ParseNode>> getFieldDeserializers() {
-        final HashMap<String, java.util.function.Consumer<ParseNode>> deserializerMap = new HashMap<String, java.util.function.Consumer<ParseNode>>(7);
+        final HashMap<String, java.util.function.Consumer<ParseNode>> deserializerMap = new HashMap<String, java.util.function.Consumer<ParseNode>>(8);
         deserializerMap.put("createdAt", (n) -> { this.setCreatedAt(n.getOffsetDateTimeValue()); });
         deserializerMap.put("enabled", (n) -> { this.setEnabled(n.getBooleanValue()); });
         deserializerMap.put("id", (n) -> { this.setId(n.getStringValue()); });
         deserializerMap.put("signingSecret", (n) -> { this.setSigningSecret(n.getStringValue()); });
+        deserializerMap.put("signingSecretRotatedAt", (n) -> { this.setSigningSecretRotatedAt(n.getOffsetDateTimeValue()); });
         deserializerMap.put("subscribedEventKeys", (n) -> { this.setSubscribedEventKeys(n.getCollectionOfPrimitiveValues(String.class)); });
         deserializerMap.put("updatedAt", (n) -> { this.setUpdatedAt(n.getOffsetDateTimeValue()); });
         deserializerMap.put("url", (n) -> { this.setUrl(n.getStringValue()); });
@@ -116,6 +121,14 @@ public class EventLogWithRelationsWebhook implements AdditionalDataHolder, Parsa
     @jakarta.annotation.Nullable
     public String getSigningSecret() {
         return this.signingSecret;
+    }
+    /**
+     * Gets the signingSecretRotatedAt property value. The signingSecretRotatedAt property
+     * @return a {@link OffsetDateTime}
+     */
+    @jakarta.annotation.Nullable
+    public OffsetDateTime getSigningSecretRotatedAt() {
+        return this.signingSecretRotatedAt;
     }
     /**
      * Gets the subscribedEventKeys property value. The subscribedEventKeys property
@@ -151,6 +164,7 @@ public class EventLogWithRelationsWebhook implements AdditionalDataHolder, Parsa
         writer.writeBooleanValue("enabled", this.getEnabled());
         writer.writeStringValue("id", this.getId());
         writer.writeStringValue("signingSecret", this.getSigningSecret());
+        writer.writeOffsetDateTimeValue("signingSecretRotatedAt", this.getSigningSecretRotatedAt());
         writer.writeCollectionOfPrimitiveValues("subscribedEventKeys", this.getSubscribedEventKeys());
         writer.writeOffsetDateTimeValue("updatedAt", this.getUpdatedAt());
         writer.writeStringValue("url", this.getUrl());
@@ -190,6 +204,13 @@ public class EventLogWithRelationsWebhook implements AdditionalDataHolder, Parsa
      */
     public void setSigningSecret(@jakarta.annotation.Nullable final String value) {
         this.signingSecret = value;
+    }
+    /**
+     * Sets the signingSecretRotatedAt property value. The signingSecretRotatedAt property
+     * @param value Value to set for the signingSecretRotatedAt property.
+     */
+    public void setSigningSecretRotatedAt(@jakarta.annotation.Nullable final OffsetDateTime value) {
+        this.signingSecretRotatedAt = value;
     }
     /**
      * Sets the subscribedEventKeys property value. The subscribedEventKeys property

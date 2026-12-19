@@ -20,7 +20,7 @@ public final class AutomationVersionsResource {
      * Lists earlier versions of an automation's flow, newest first, with who saved each and how many steps changed. Needs automations:read (viewing) or automations:write (changing).
      */
     public java.util.List<eu.tillor.sdk.generated.orgs.item.automations.item.versions.Versions> list(String automationId, RequestOptions request) {
-        return ctx.send(Ops.O632, new String[] {automationId}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.automations.item.versions.VersionsRequestBuilder(p, a), (b, c) -> b.get(rc -> c.accept(rc)), null, request);
+        return ctx.send(Ops.O635, new String[] {automationId}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.automations.item.versions.VersionsRequestBuilder(p, a), (b, c) -> b.get(rc -> c.accept(rc)), null, request);
     }
 
     /**
@@ -38,7 +38,7 @@ public final class AutomationVersionsResource {
      * Gets the flow of an automation as it was saved in one earlier version. Needs automations:read (viewing) or automations:write (changing).
      */
     public eu.tillor.sdk.generated.orgs.item.automations.item.versions.item.WithVersionGetResponse get(String automationId, String versionId, RequestOptions request) {
-        return ctx.send(Ops.O633, new String[] {automationId, versionId}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.automations.item.versions.item.WithVersionItemRequestBuilder(p, a), (b, c) -> b.get(rc -> c.accept(rc)), null, request);
+        return ctx.send(Ops.O636, new String[] {automationId, versionId}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.automations.item.versions.item.WithVersionItemRequestBuilder(p, a), (b, c) -> b.get(rc -> c.accept(rc)), null, request);
     }
 
     /**

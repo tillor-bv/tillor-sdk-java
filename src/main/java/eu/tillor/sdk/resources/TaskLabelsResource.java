@@ -204,7 +204,7 @@ public final class TaskLabelsResource {
      * Lists available task labels.
      */
     public eu.tillor.sdk.Page<eu.tillor.sdk.generated.orgs.item.tasklabels.TaskLabelsGetResponseItems> page(Consumer<ListQuery> options, RequestOptions request) {
-        return ctx.page(Ops.O97, new String[] {}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.tasklabels.TaskLabelsRequestBuilder(p, a), (b, c) -> b.get(rc -> c.accept(rc)), r -> r.getItems(), r -> r.getMeta(), ClientContext.query(new ListQuery(), options), request);
+        return ctx.page(Ops.O99, new String[] {}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.tasklabels.TaskLabelsRequestBuilder(p, a), (b, c) -> b.get(rc -> c.accept(rc)), r -> r.getItems(), r -> r.getMeta(), ClientContext.query(new ListQuery(), options), request);
     }
 
     /**
@@ -231,7 +231,7 @@ public final class TaskLabelsResource {
      * Lists available task labels.
      */
     public eu.tillor.sdk.PageIterable<eu.tillor.sdk.generated.orgs.item.tasklabels.TaskLabelsGetResponseItems> iterate(Consumer<ListQuery> options, RequestOptions request) {
-        return ctx.iterate(Ops.O97, new String[] {}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.tasklabels.TaskLabelsRequestBuilder(p, a), (b, c) -> b.get(rc -> c.accept(rc)), r -> r.getItems(), r -> r.getMeta(), ClientContext.query(new ListQuery(), options), request);
+        return ctx.iterate(Ops.O99, new String[] {}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.tasklabels.TaskLabelsRequestBuilder(p, a), (b, c) -> b.get(rc -> c.accept(rc)), r -> r.getItems(), r -> r.getMeta(), ClientContext.query(new ListQuery(), options), request);
     }
 
     /**
@@ -258,7 +258,7 @@ public final class TaskLabelsResource {
      * Creates a task label.
      */
     public eu.tillor.sdk.generated.orgs.item.tasklabels.TaskLabelsPostResponse create(eu.tillor.sdk.generated.orgs.item.tasklabels.TaskLabelsPostRequestBody body, RequestOptions request) {
-        return ctx.send(Ops.O98, new String[] {}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.tasklabels.TaskLabelsRequestBuilder(p, a), (b, c) -> b.post(body, rc -> c.accept(rc)), null, request);
+        return ctx.send(Ops.O100, new String[] {}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.tasklabels.TaskLabelsRequestBuilder(p, a), (b, c) -> b.post(body, rc -> c.accept(rc)), null, request);
     }
 
     /**
@@ -276,7 +276,7 @@ public final class TaskLabelsResource {
      * Gets a task label by its ID.
      */
     public eu.tillor.sdk.generated.orgs.item.tasklabels.item.TaskLabelsGetResponse get(String id, RequestOptions request) {
-        return ctx.send(Ops.O99, new String[] {id}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.tasklabels.item.TaskLabelsItemRequestBuilder(p, a), (b, c) -> b.get(rc -> c.accept(rc)), null, request);
+        return ctx.send(Ops.O101, new String[] {id}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.tasklabels.item.TaskLabelsItemRequestBuilder(p, a), (b, c) -> b.get(rc -> c.accept(rc)), null, request);
     }
 
     /**
@@ -294,7 +294,7 @@ public final class TaskLabelsResource {
      * Deletes a task label. Tasks keep their other labels.
      */
     public eu.tillor.sdk.generated.orgs.item.tasklabels.item.TaskLabelsDeleteResponse delete(String id, RequestOptions request) {
-        return ctx.send(Ops.O100, new String[] {id}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.tasklabels.item.TaskLabelsItemRequestBuilder(p, a), (b, c) -> b.delete(rc -> c.accept(rc)), null, request);
+        return ctx.send(Ops.O102, new String[] {id}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.tasklabels.item.TaskLabelsItemRequestBuilder(p, a), (b, c) -> b.delete(rc -> c.accept(rc)), null, request);
     }
 
     /**
@@ -312,7 +312,7 @@ public final class TaskLabelsResource {
      * Updates a task label.
      */
     public eu.tillor.sdk.generated.orgs.item.tasklabels.item.TaskLabelsPatchResponse update(String id, eu.tillor.sdk.generated.orgs.item.tasklabels.item.TaskLabelsPatchRequestBody body, RequestOptions request) {
-        return ctx.send(Ops.O101, new String[] {id}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.tasklabels.item.TaskLabelsItemRequestBuilder(p, a), (b, c) -> b.patch(body, rc -> c.accept(rc)), null, request);
+        return ctx.send(Ops.O103, new String[] {id}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.tasklabels.item.TaskLabelsItemRequestBuilder(p, a), (b, c) -> b.patch(body, rc -> c.accept(rc)), null, request);
     }
 
     /**

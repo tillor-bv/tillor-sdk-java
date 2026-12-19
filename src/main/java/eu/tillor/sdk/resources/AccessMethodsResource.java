@@ -433,7 +433,7 @@ public final class AccessMethodsResource {
      * Lists all access methods with filtering, sorting, and pagination
      */
     public eu.tillor.sdk.Page<eu.tillor.sdk.generated.orgs.item.accessmethods.AccessMethodsGetResponseItems> page(Consumer<ListQuery> options, RequestOptions request) {
-        return ctx.page(Ops.O539, new String[] {}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.accessmethods.AccessMethodsRequestBuilder(p, a), (b, c) -> b.get(rc -> c.accept(rc)), r -> r.getItems(), r -> r.getMeta(), ClientContext.query(new ListQuery(), options), request);
+        return ctx.page(Ops.O541, new String[] {}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.accessmethods.AccessMethodsRequestBuilder(p, a), (b, c) -> b.get(rc -> c.accept(rc)), r -> r.getItems(), r -> r.getMeta(), ClientContext.query(new ListQuery(), options), request);
     }
 
     /**
@@ -460,7 +460,7 @@ public final class AccessMethodsResource {
      * Lists all access methods with filtering, sorting, and pagination
      */
     public eu.tillor.sdk.PageIterable<eu.tillor.sdk.generated.orgs.item.accessmethods.AccessMethodsGetResponseItems> iterate(Consumer<ListQuery> options, RequestOptions request) {
-        return ctx.iterate(Ops.O539, new String[] {}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.accessmethods.AccessMethodsRequestBuilder(p, a), (b, c) -> b.get(rc -> c.accept(rc)), r -> r.getItems(), r -> r.getMeta(), ClientContext.query(new ListQuery(), options), request);
+        return ctx.iterate(Ops.O541, new String[] {}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.accessmethods.AccessMethodsRequestBuilder(p, a), (b, c) -> b.get(rc -> c.accept(rc)), r -> r.getItems(), r -> r.getMeta(), ClientContext.query(new ListQuery(), options), request);
     }
 
     /**
@@ -487,7 +487,7 @@ public final class AccessMethodsResource {
      * Adds one or more access methods. For QR_CODE, optional quantity creates multiple distinct QR methods with generated values; optional printThermalOnCreate queues a thermal ticket print per created QR.
      */
     public eu.tillor.sdk.generated.orgs.item.accessmethods.AccessMethodsPostResponse create(eu.tillor.sdk.generated.orgs.item.accessmethods.AccessMethodsPostRequestBody body, RequestOptions request) {
-        return ctx.send(Ops.O540, new String[] {}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.accessmethods.AccessMethodsRequestBuilder(p, a), (b, c) -> b.post(body, rc -> c.accept(rc)), null, request);
+        return ctx.send(Ops.O542, new String[] {}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.accessmethods.AccessMethodsRequestBuilder(p, a), (b, c) -> b.post(body, rc -> c.accept(rc)), null, request);
     }
 
     /**
@@ -547,7 +547,7 @@ public final class AccessMethodsResource {
      * Gets an access method by its ID
      */
     public eu.tillor.sdk.generated.orgs.item.accessmethods.item.AccessMethodsGetResponse get(String id, Consumer<GetQuery> options, RequestOptions request) {
-        return ctx.send(Ops.O541, new String[] {id}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.accessmethods.item.AccessMethodsItemRequestBuilder(p, a), (b, c) -> b.get(rc -> c.accept(rc)), ClientContext.query(new GetQuery(), options), request);
+        return ctx.send(Ops.O543, new String[] {id}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.accessmethods.item.AccessMethodsItemRequestBuilder(p, a), (b, c) -> b.get(rc -> c.accept(rc)), ClientContext.query(new GetQuery(), options), request);
     }
 
     /**
@@ -574,7 +574,7 @@ public final class AccessMethodsResource {
      * Updates an access method
      */
     public eu.tillor.sdk.generated.models.AccessMethod update(String id, eu.tillor.sdk.generated.orgs.item.accessmethods.item.AccessMethodsPutRequestBody body, RequestOptions request) {
-        return ctx.send(Ops.O542, new String[] {id}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.accessmethods.item.AccessMethodsItemRequestBuilder(p, a), (b, c) -> b.put(body, rc -> c.accept(rc)), null, request);
+        return ctx.send(Ops.O544, new String[] {id}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.accessmethods.item.AccessMethodsItemRequestBuilder(p, a), (b, c) -> b.put(body, rc -> c.accept(rc)), null, request);
     }
 
     /**
@@ -592,7 +592,7 @@ public final class AccessMethodsResource {
      * Deletes an access method
      */
     public java.io.InputStream delete(String id, RequestOptions request) {
-        return ctx.send(Ops.O543, new String[] {id}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.accessmethods.item.AccessMethodsItemRequestBuilder(p, a), (b, c) -> b.delete(rc -> c.accept(rc)), null, request);
+        return ctx.send(Ops.O545, new String[] {id}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.accessmethods.item.AccessMethodsItemRequestBuilder(p, a), (b, c) -> b.delete(rc -> c.accept(rc)), null, request);
     }
 
     /**
@@ -625,7 +625,7 @@ public final class AccessMethodsResource {
      * Returns NFC tags from the card registry that are not assigned to any access method. Optionally include a specific value (e.g. current selection) in the list.
      */
     public eu.tillor.sdk.generated.orgs.item.accessmethods.unusednfctags.UnusedNfcTagsGetResponse listUnusedNfcTags(Consumer<ListUnusedNfcTagsQuery> options, RequestOptions request) {
-        return ctx.send(Ops.O544, new String[] {}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.accessmethods.unusednfctags.UnusedNfcTagsRequestBuilder(p, a), (b, c) -> b.get(rc -> c.accept(rc)), ClientContext.query(new ListUnusedNfcTagsQuery(), options), request);
+        return ctx.send(Ops.O546, new String[] {}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.accessmethods.unusednfctags.UnusedNfcTagsRequestBuilder(p, a), (b, c) -> b.get(rc -> c.accept(rc)), ClientContext.query(new ListUnusedNfcTagsQuery(), options), request);
     }
 
     /**
@@ -652,7 +652,7 @@ public final class AccessMethodsResource {
      * Deletes multiple access methods by id (maximum 100)
      */
     public eu.tillor.sdk.generated.orgs.item.accessmethods.bulkdelete.BulkDeletePostResponse deleteMany(eu.tillor.sdk.generated.orgs.item.accessmethods.bulkdelete.BulkDeletePostRequestBody body, RequestOptions request) {
-        return ctx.send(Ops.O545, new String[] {}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.accessmethods.bulkdelete.BulkDeleteRequestBuilder(p, a), (b, c) -> b.post(body, rc -> c.accept(rc)), null, request);
+        return ctx.send(Ops.O547, new String[] {}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.accessmethods.bulkdelete.BulkDeleteRequestBuilder(p, a), (b, c) -> b.post(body, rc -> c.accept(rc)), null, request);
     }
 
     /**
@@ -670,7 +670,7 @@ public final class AccessMethodsResource {
      * Returns base64 PNG of the QR code for a QR_CODE access method
      */
     public eu.tillor.sdk.generated.orgs.item.accessmethods.item.qrcodeimage.QrCodeImageGetResponse getQrCodeImage(String id, RequestOptions request) {
-        return ctx.send(Ops.O546, new String[] {id}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.accessmethods.item.qrcodeimage.QrCodeImageRequestBuilder(p, a), (b, c) -> b.get(rc -> c.accept(rc)), null, request);
+        return ctx.send(Ops.O548, new String[] {id}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.accessmethods.item.qrcodeimage.QrCodeImageRequestBuilder(p, a), (b, c) -> b.get(rc -> c.accept(rc)), null, request);
     }
 
     /**
@@ -688,7 +688,7 @@ public final class AccessMethodsResource {
      * Sends the QR code personal URL to the customer by email, SMS, and/or WhatsApp.
      */
     public eu.tillor.sdk.generated.orgs.item.accessmethods.item.sendnotification.SendNotificationPostResponse sendNotification(String id, eu.tillor.sdk.generated.orgs.item.accessmethods.item.sendnotification.SendNotificationPostRequestBody body, RequestOptions request) {
-        return ctx.send(Ops.O547, new String[] {id}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.accessmethods.item.sendnotification.SendNotificationRequestBuilder(p, a), (b, c) -> b.post(body, rc -> c.accept(rc)), null, request);
+        return ctx.send(Ops.O549, new String[] {id}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.accessmethods.item.sendnotification.SendNotificationRequestBuilder(p, a), (b, c) -> b.post(body, rc -> c.accept(rc)), null, request);
     }
 
     /**
@@ -706,7 +706,7 @@ public final class AccessMethodsResource {
      * Queues a QR code for printing as a thermal entrance ticket
      */
     public eu.tillor.sdk.generated.orgs.item.accessmethods.item.printqrlabel.PrintQrLabelPostResponse printQrCodeLabel(String id, RequestOptions request) {
-        return ctx.send(Ops.O548, new String[] {id}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.accessmethods.item.printqrlabel.PrintQrLabelRequestBuilder(p, a), (b, c) -> b.post(rc -> c.accept(rc)), null, request);
+        return ctx.send(Ops.O550, new String[] {id}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.accessmethods.item.printqrlabel.PrintQrLabelRequestBuilder(p, a), (b, c) -> b.post(rc -> c.accept(rc)), null, request);
     }
 
     /**
@@ -724,7 +724,7 @@ public final class AccessMethodsResource {
      * For NFC/QR, queues remove+add whitelist operations on matching controllers and pings the connector. For LPR, queues empty-command operations on LPR controllers when present, otherwise one controller-less history op (connector ACK), and pings the connector to refetch access methods.
      */
     public eu.tillor.sdk.generated.orgs.item.accessmethods.item.syncconnector.SyncConnectorPostResponse sync(String id, RequestOptions request) {
-        return ctx.send(Ops.O549, new String[] {id}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.accessmethods.item.syncconnector.SyncConnectorRequestBuilder(p, a), (b, c) -> b.post(rc -> c.accept(rc)), null, request);
+        return ctx.send(Ops.O551, new String[] {id}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.accessmethods.item.syncconnector.SyncConnectorRequestBuilder(p, a), (b, c) -> b.post(rc -> c.accept(rc)), null, request);
     }
 
     /**
@@ -742,7 +742,7 @@ public final class AccessMethodsResource {
      * Imports access methods from an Excel export file (e.g. Camping Vlasaard export). Matches customers by the '#' column (customer displayId).
      */
     public eu.tillor.sdk.generated.orgs.item.accessmethods.importfromaccessexport.ImportFromAccessExportPostResponse importFromAccessExport(java.util.Map<String, ?> body, RequestOptions request) {
-        return ctx.send(Ops.O550, new String[] {}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.accessmethods.importfromaccessexport.ImportFromAccessExportRequestBuilder(p, a), (b, c) -> b.post(ClientContext.multipart(body), rc -> c.accept(rc)), null, request);
+        return ctx.send(Ops.O552, new String[] {}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.accessmethods.importfromaccessexport.ImportFromAccessExportRequestBuilder(p, a), (b, c) -> b.post(ClientContext.multipart(body), rc -> c.accept(rc)), null, request);
     }
 
     /**
@@ -760,7 +760,7 @@ public final class AccessMethodsResource {
      * Returns a customer-facing URL (signed token, no expiry) to preview the QR access method; Apple Wallet download is offered on that page when configured.
      */
     public String createPersonalUrl(String id, RequestOptions request) {
-        return ctx.send(Ops.O551, new String[] {id}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.walletpass.accessmethods.item.personalurl.PersonalUrlRequestBuilder(p, a), (b, c) -> b.post(rc -> c.accept(rc)), null, request);
+        return ctx.send(Ops.O553, new String[] {id}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.walletpass.accessmethods.item.personalurl.PersonalUrlRequestBuilder(p, a), (b, c) -> b.post(rc -> c.accept(rc)), null, request);
     }
 
     /**

@@ -20,7 +20,7 @@ public final class ConnectorsResource {
      * Returns the organization's connectors (edge devices), oldest first, with their last heartbeat and label-printer availability. Used by the app to detect a live connector and whether label printing is possible.
      */
     public java.util.List<eu.tillor.sdk.generated.orgs.item.connectors.Connectors> list(RequestOptions request) {
-        return ctx.send(Ops.O491, new String[] {}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.connectors.ConnectorsRequestBuilder(p, a), (b, c) -> b.get(rc -> c.accept(rc)), null, request);
+        return ctx.send(Ops.O493, new String[] {}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.connectors.ConnectorsRequestBuilder(p, a), (b, c) -> b.get(rc -> c.accept(rc)), null, request);
     }
 
     /**

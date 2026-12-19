@@ -20,7 +20,7 @@ public final class BookingRatesResource {
      * Adds a seasonal price per night for an accommodation type.
      */
     public eu.tillor.sdk.generated.models.BookingRateWithType create(eu.tillor.sdk.generated.orgs.item.booking.rates.RatesPostRequestBody body, RequestOptions request) {
-        return ctx.send(Ops.O394, new String[] {}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.booking.rates.RatesRequestBuilder(p, a), (b, c) -> b.post(body, rc -> c.accept(rc)), null, request);
+        return ctx.send(Ops.O396, new String[] {}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.booking.rates.RatesRequestBuilder(p, a), (b, c) -> b.post(body, rc -> c.accept(rc)), null, request);
     }
 
     /**
@@ -38,7 +38,7 @@ public final class BookingRatesResource {
      * Changes a seasonal rate.
      */
     public eu.tillor.sdk.generated.models.BookingRateWithType update(String id, eu.tillor.sdk.generated.orgs.item.booking.rates.item.RatesPutRequestBody body, RequestOptions request) {
-        return ctx.send(Ops.O395, new String[] {id}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.booking.rates.item.RatesItemRequestBuilder(p, a), (b, c) -> b.put(body, rc -> c.accept(rc)), null, request);
+        return ctx.send(Ops.O397, new String[] {id}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.booking.rates.item.RatesItemRequestBuilder(p, a), (b, c) -> b.put(body, rc -> c.accept(rc)), null, request);
     }
 
     /**
@@ -56,7 +56,7 @@ public final class BookingRatesResource {
      * Removes a seasonal rate.
      */
     public eu.tillor.sdk.generated.models.BookingRateWithType delete(String id, RequestOptions request) {
-        return ctx.send(Ops.O396, new String[] {id}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.booking.rates.item.RatesItemRequestBuilder(p, a), (b, c) -> b.delete(rc -> c.accept(rc)), null, request);
+        return ctx.send(Ops.O398, new String[] {id}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.booking.rates.item.RatesItemRequestBuilder(p, a), (b, c) -> b.delete(rc -> c.accept(rc)), null, request);
     }
 
     /**

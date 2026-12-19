@@ -341,7 +341,7 @@ public final class DocumentsResource {
      * Lists documents with pagination, filtering, and sorting.
      */
     public eu.tillor.sdk.Page<eu.tillor.sdk.generated.models.DocumentWithRelations> page(Consumer<ListQuery> options, RequestOptions request) {
-        return ctx.page(Ops.O418, new String[] {}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.documents.DocumentsRequestBuilder(p, a), (b, c) -> b.get(rc -> c.accept(rc)), r -> r.getItems(), r -> r.getMeta(), ClientContext.query(new ListQuery(), options), request);
+        return ctx.page(Ops.O420, new String[] {}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.documents.DocumentsRequestBuilder(p, a), (b, c) -> b.get(rc -> c.accept(rc)), r -> r.getItems(), r -> r.getMeta(), ClientContext.query(new ListQuery(), options), request);
     }
 
     /**
@@ -368,7 +368,7 @@ public final class DocumentsResource {
      * Lists documents with pagination, filtering, and sorting.
      */
     public eu.tillor.sdk.PageIterable<eu.tillor.sdk.generated.models.DocumentWithRelations> iterate(Consumer<ListQuery> options, RequestOptions request) {
-        return ctx.iterate(Ops.O418, new String[] {}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.documents.DocumentsRequestBuilder(p, a), (b, c) -> b.get(rc -> c.accept(rc)), r -> r.getItems(), r -> r.getMeta(), ClientContext.query(new ListQuery(), options), request);
+        return ctx.iterate(Ops.O420, new String[] {}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.documents.DocumentsRequestBuilder(p, a), (b, c) -> b.get(rc -> c.accept(rc)), r -> r.getItems(), r -> r.getMeta(), ClientContext.query(new ListQuery(), options), request);
     }
 
     /**
@@ -433,7 +433,7 @@ public final class DocumentsResource {
      * Retrieves a document by its ID.
      */
     public eu.tillor.sdk.generated.models.DocumentWithRelations get(String id, Consumer<GetQuery> options, RequestOptions request) {
-        return ctx.send(Ops.O419, new String[] {id}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.documents.item.DocumentItemRequestBuilder(p, a), (b, c) -> b.get(rc -> c.accept(rc)), ClientContext.query(new GetQuery(), options), request);
+        return ctx.send(Ops.O421, new String[] {id}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.documents.item.DocumentItemRequestBuilder(p, a), (b, c) -> b.get(rc -> c.accept(rc)), ClientContext.query(new GetQuery(), options), request);
     }
 
     /**
@@ -460,7 +460,7 @@ public final class DocumentsResource {
      * Updates a document by its ID.
      */
     public eu.tillor.sdk.generated.models.Document update(String id, eu.tillor.sdk.generated.orgs.item.documents.item.DocumentPutRequestBody body, RequestOptions request) {
-        return ctx.send(Ops.O420, new String[] {id}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.documents.item.DocumentItemRequestBuilder(p, a), (b, c) -> b.put(body, rc -> c.accept(rc)), null, request);
+        return ctx.send(Ops.O422, new String[] {id}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.documents.item.DocumentItemRequestBuilder(p, a), (b, c) -> b.put(body, rc -> c.accept(rc)), null, request);
     }
 
     /**
@@ -478,7 +478,7 @@ public final class DocumentsResource {
      * Deletes a document by its ID.
      */
     public java.io.InputStream delete(String id, RequestOptions request) {
-        return ctx.send(Ops.O421, new String[] {id}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.documents.item.DocumentItemRequestBuilder(p, a), (b, c) -> b.delete(rc -> c.accept(rc)), null, request);
+        return ctx.send(Ops.O423, new String[] {id}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.documents.item.DocumentItemRequestBuilder(p, a), (b, c) -> b.delete(rc -> c.accept(rc)), null, request);
     }
 
     /**
@@ -512,7 +512,7 @@ public final class DocumentsResource {
      * &#64;return The file the API redirects to. Credentials are not sent to its host.
      */
     public java.io.InputStream getPdf(String documentId, Consumer<GetPdfQuery> options, RequestOptions request) {
-        return ctx.send(Ops.O422, new String[] {documentId}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.documents.item.pdf.PdfRequestBuilder(p, a), (b, c) -> ctx.file(b.toGetRequestInformation(rc -> c.accept(rc)), ClientContext.errors("400", (com.microsoft.kiota.serialization.ParsableFactory<?>) eu.tillor.sdk.generated.models.TillorError::createFromDiscriminatorValue, "401", (com.microsoft.kiota.serialization.ParsableFactory<?>) eu.tillor.sdk.generated.models.TillorError::createFromDiscriminatorValue, "403", (com.microsoft.kiota.serialization.ParsableFactory<?>) eu.tillor.sdk.generated.models.TillorError::createFromDiscriminatorValue, "404", (com.microsoft.kiota.serialization.ParsableFactory<?>) eu.tillor.sdk.generated.models.TillorError::createFromDiscriminatorValue, "409", (com.microsoft.kiota.serialization.ParsableFactory<?>) eu.tillor.sdk.generated.models.ConflictError::createFromDiscriminatorValue, "410", (com.microsoft.kiota.serialization.ParsableFactory<?>) eu.tillor.sdk.generated.models.TillorError::createFromDiscriminatorValue, "416", (com.microsoft.kiota.serialization.ParsableFactory<?>) eu.tillor.sdk.generated.models.TillorError::createFromDiscriminatorValue, "422", (com.microsoft.kiota.serialization.ParsableFactory<?>) eu.tillor.sdk.generated.models.UnprocessableContentError::createFromDiscriminatorValue, "429", (com.microsoft.kiota.serialization.ParsableFactory<?>) eu.tillor.sdk.generated.models.TooManyRequestsError::createFromDiscriminatorValue, "500", (com.microsoft.kiota.serialization.ParsableFactory<?>) eu.tillor.sdk.generated.models.TillorError::createFromDiscriminatorValue, "503", (com.microsoft.kiota.serialization.ParsableFactory<?>) eu.tillor.sdk.generated.models.TillorError::createFromDiscriminatorValue)), ClientContext.query(new GetPdfQuery(), options), request);
+        return ctx.send(Ops.O424, new String[] {documentId}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.documents.item.pdf.PdfRequestBuilder(p, a), (b, c) -> ctx.file(b.toGetRequestInformation(rc -> c.accept(rc)), ClientContext.errors("400", (com.microsoft.kiota.serialization.ParsableFactory<?>) eu.tillor.sdk.generated.models.TillorError::createFromDiscriminatorValue, "401", (com.microsoft.kiota.serialization.ParsableFactory<?>) eu.tillor.sdk.generated.models.TillorError::createFromDiscriminatorValue, "403", (com.microsoft.kiota.serialization.ParsableFactory<?>) eu.tillor.sdk.generated.models.TillorError::createFromDiscriminatorValue, "404", (com.microsoft.kiota.serialization.ParsableFactory<?>) eu.tillor.sdk.generated.models.TillorError::createFromDiscriminatorValue, "409", (com.microsoft.kiota.serialization.ParsableFactory<?>) eu.tillor.sdk.generated.models.ConflictError::createFromDiscriminatorValue, "410", (com.microsoft.kiota.serialization.ParsableFactory<?>) eu.tillor.sdk.generated.models.TillorError::createFromDiscriminatorValue, "416", (com.microsoft.kiota.serialization.ParsableFactory<?>) eu.tillor.sdk.generated.models.TillorError::createFromDiscriminatorValue, "422", (com.microsoft.kiota.serialization.ParsableFactory<?>) eu.tillor.sdk.generated.models.UnprocessableContentError::createFromDiscriminatorValue, "429", (com.microsoft.kiota.serialization.ParsableFactory<?>) eu.tillor.sdk.generated.models.TooManyRequestsError::createFromDiscriminatorValue, "500", (com.microsoft.kiota.serialization.ParsableFactory<?>) eu.tillor.sdk.generated.models.TillorError::createFromDiscriminatorValue, "503", (com.microsoft.kiota.serialization.ParsableFactory<?>) eu.tillor.sdk.generated.models.TillorError::createFromDiscriminatorValue)), ClientContext.query(new GetPdfQuery(), options), request);
     }
 
     /**
@@ -540,7 +540,7 @@ public final class DocumentsResource {
      * &#64;return The file the API redirects to. Credentials are not sent to its host.
      */
     public java.io.InputStream download(String documentId, RequestOptions request) {
-        return ctx.send(Ops.O423, new String[] {documentId}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.documents.item.download.DownloadRequestBuilder(p, a), (b, c) -> ctx.file(b.toGetRequestInformation(rc -> c.accept(rc)), ClientContext.errors("400", (com.microsoft.kiota.serialization.ParsableFactory<?>) eu.tillor.sdk.generated.models.TillorError::createFromDiscriminatorValue, "401", (com.microsoft.kiota.serialization.ParsableFactory<?>) eu.tillor.sdk.generated.models.TillorError::createFromDiscriminatorValue, "403", (com.microsoft.kiota.serialization.ParsableFactory<?>) eu.tillor.sdk.generated.models.TillorError::createFromDiscriminatorValue, "404", (com.microsoft.kiota.serialization.ParsableFactory<?>) eu.tillor.sdk.generated.models.TillorError::createFromDiscriminatorValue, "409", (com.microsoft.kiota.serialization.ParsableFactory<?>) eu.tillor.sdk.generated.models.ConflictError::createFromDiscriminatorValue, "410", (com.microsoft.kiota.serialization.ParsableFactory<?>) eu.tillor.sdk.generated.models.TillorError::createFromDiscriminatorValue, "416", (com.microsoft.kiota.serialization.ParsableFactory<?>) eu.tillor.sdk.generated.models.TillorError::createFromDiscriminatorValue, "422", (com.microsoft.kiota.serialization.ParsableFactory<?>) eu.tillor.sdk.generated.models.UnprocessableContentError::createFromDiscriminatorValue, "429", (com.microsoft.kiota.serialization.ParsableFactory<?>) eu.tillor.sdk.generated.models.TooManyRequestsError::createFromDiscriminatorValue, "500", (com.microsoft.kiota.serialization.ParsableFactory<?>) eu.tillor.sdk.generated.models.TillorError::createFromDiscriminatorValue, "503", (com.microsoft.kiota.serialization.ParsableFactory<?>) eu.tillor.sdk.generated.models.TillorError::createFromDiscriminatorValue)), null, request);
+        return ctx.send(Ops.O425, new String[] {documentId}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.documents.item.download.DownloadRequestBuilder(p, a), (b, c) -> ctx.file(b.toGetRequestInformation(rc -> c.accept(rc)), ClientContext.errors("400", (com.microsoft.kiota.serialization.ParsableFactory<?>) eu.tillor.sdk.generated.models.TillorError::createFromDiscriminatorValue, "401", (com.microsoft.kiota.serialization.ParsableFactory<?>) eu.tillor.sdk.generated.models.TillorError::createFromDiscriminatorValue, "403", (com.microsoft.kiota.serialization.ParsableFactory<?>) eu.tillor.sdk.generated.models.TillorError::createFromDiscriminatorValue, "404", (com.microsoft.kiota.serialization.ParsableFactory<?>) eu.tillor.sdk.generated.models.TillorError::createFromDiscriminatorValue, "409", (com.microsoft.kiota.serialization.ParsableFactory<?>) eu.tillor.sdk.generated.models.ConflictError::createFromDiscriminatorValue, "410", (com.microsoft.kiota.serialization.ParsableFactory<?>) eu.tillor.sdk.generated.models.TillorError::createFromDiscriminatorValue, "416", (com.microsoft.kiota.serialization.ParsableFactory<?>) eu.tillor.sdk.generated.models.TillorError::createFromDiscriminatorValue, "422", (com.microsoft.kiota.serialization.ParsableFactory<?>) eu.tillor.sdk.generated.models.UnprocessableContentError::createFromDiscriminatorValue, "429", (com.microsoft.kiota.serialization.ParsableFactory<?>) eu.tillor.sdk.generated.models.TooManyRequestsError::createFromDiscriminatorValue, "500", (com.microsoft.kiota.serialization.ParsableFactory<?>) eu.tillor.sdk.generated.models.TillorError::createFromDiscriminatorValue, "503", (com.microsoft.kiota.serialization.ParsableFactory<?>) eu.tillor.sdk.generated.models.TillorError::createFromDiscriminatorValue)), null, request);
     }
 
     /**
@@ -558,7 +558,7 @@ public final class DocumentsResource {
      * Returns how to show the document in a browser (image or PDF rendition). Starts PDF generation when a rendition is missing; poll while the status is `generating`.
      */
     public eu.tillor.sdk.generated.orgs.item.documents.item.preview.PreviewPostResponse ensurePreview(String documentId, RequestOptions request) {
-        return ctx.send(Ops.O424, new String[] {documentId}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.documents.item.preview.PreviewRequestBuilder(p, a), (b, c) -> b.post(rc -> c.accept(rc)), null, request);
+        return ctx.send(Ops.O426, new String[] {documentId}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.documents.item.preview.PreviewRequestBuilder(p, a), (b, c) -> b.post(rc -> c.accept(rc)), null, request);
     }
 
     /**
@@ -576,7 +576,7 @@ public final class DocumentsResource {
      * Archives a document so it is hidden from active document lists.
      */
     public eu.tillor.sdk.generated.models.Document archive(String id, RequestOptions request) {
-        return ctx.send(Ops.O425, new String[] {id}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.documents.item.archive.ArchiveRequestBuilder(p, a), (b, c) -> b.post(rc -> c.accept(rc)), null, request);
+        return ctx.send(Ops.O427, new String[] {id}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.documents.item.archive.ArchiveRequestBuilder(p, a), (b, c) -> b.post(rc -> c.accept(rc)), null, request);
     }
 
     /**
@@ -594,7 +594,7 @@ public final class DocumentsResource {
      * Restores an archived document to the active document lists.
      */
     public eu.tillor.sdk.generated.models.Document unarchive(String id, RequestOptions request) {
-        return ctx.send(Ops.O426, new String[] {id}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.documents.item.unarchive.UnarchiveRequestBuilder(p, a), (b, c) -> b.post(rc -> c.accept(rc)), null, request);
+        return ctx.send(Ops.O428, new String[] {id}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.documents.item.unarchive.UnarchiveRequestBuilder(p, a), (b, c) -> b.post(rc -> c.accept(rc)), null, request);
     }
 
     /**
@@ -612,7 +612,7 @@ public final class DocumentsResource {
      * Uploads a new document.
      */
     public eu.tillor.sdk.generated.models.Document upload(java.util.Map<String, ?> body, RequestOptions request) {
-        return ctx.send(Ops.O427, new String[] {}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.documents.upload.UploadRequestBuilder(p, a), (b, c) -> b.post(ClientContext.multipart(body), rc -> c.accept(rc)), null, request);
+        return ctx.send(Ops.O429, new String[] {}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.documents.upload.UploadRequestBuilder(p, a), (b, c) -> b.post(ClientContext.multipart(body), rc -> c.accept(rc)), null, request);
     }
 
     /**
@@ -630,7 +630,7 @@ public final class DocumentsResource {
      * Recreates a deleted document from its temp-folder copy (tempKey from the deletion notification).
      */
     public eu.tillor.sdk.generated.models.Document restoreFromTemp(eu.tillor.sdk.generated.orgs.item.documents.restorefromtemp.RestoreFromTempPostRequestBody body, RequestOptions request) {
-        return ctx.send(Ops.O428, new String[] {}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.documents.restorefromtemp.RestoreFromTempRequestBuilder(p, a), (b, c) -> b.post(body, rc -> c.accept(rc)), null, request);
+        return ctx.send(Ops.O430, new String[] {}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.documents.restorefromtemp.RestoreFromTempRequestBuilder(p, a), (b, c) -> b.post(body, rc -> c.accept(rc)), null, request);
     }
 
     /**

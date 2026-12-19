@@ -20,7 +20,7 @@ public final class BookingClosuresResource {
      * Blocks online bookings for a period, for one accommodation type or the whole park.
      */
     public eu.tillor.sdk.generated.orgs.item.booking.closures.ClosuresPostResponse create(eu.tillor.sdk.generated.orgs.item.booking.closures.ClosuresPostRequestBody body, RequestOptions request) {
-        return ctx.send(Ops.O404, new String[] {}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.booking.closures.ClosuresRequestBuilder(p, a), (b, c) -> b.post(body, rc -> c.accept(rc)), null, request);
+        return ctx.send(Ops.O406, new String[] {}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.booking.closures.ClosuresRequestBuilder(p, a), (b, c) -> b.post(body, rc -> c.accept(rc)), null, request);
     }
 
     /**
@@ -38,7 +38,7 @@ public final class BookingClosuresResource {
      * Changes a closure.
      */
     public eu.tillor.sdk.generated.orgs.item.booking.closures.item.ClosuresPutResponse update(String id, eu.tillor.sdk.generated.orgs.item.booking.closures.item.ClosuresPutRequestBody body, RequestOptions request) {
-        return ctx.send(Ops.O405, new String[] {id}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.booking.closures.item.ClosuresItemRequestBuilder(p, a), (b, c) -> b.put(body, rc -> c.accept(rc)), null, request);
+        return ctx.send(Ops.O407, new String[] {id}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.booking.closures.item.ClosuresItemRequestBuilder(p, a), (b, c) -> b.put(body, rc -> c.accept(rc)), null, request);
     }
 
     /**
@@ -56,7 +56,7 @@ public final class BookingClosuresResource {
      * Removes a closure.
      */
     public eu.tillor.sdk.generated.orgs.item.booking.closures.item.ClosuresDeleteResponse delete(String id, RequestOptions request) {
-        return ctx.send(Ops.O406, new String[] {id}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.booking.closures.item.ClosuresItemRequestBuilder(p, a), (b, c) -> b.delete(rc -> c.accept(rc)), null, request);
+        return ctx.send(Ops.O408, new String[] {id}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.booking.closures.item.ClosuresItemRequestBuilder(p, a), (b, c) -> b.delete(rc -> c.accept(rc)), null, request);
     }
 
     /**

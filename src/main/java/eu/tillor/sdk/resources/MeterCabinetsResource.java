@@ -208,7 +208,7 @@ public final class MeterCabinetsResource {
      * Lists all meter cabinets with optional filtering and sorting.
      */
     public eu.tillor.sdk.Page<eu.tillor.sdk.generated.models.MeterCabinetWithRelations> page(Consumer<ListQuery> options, RequestOptions request) {
-        return ctx.page(Ops.O360, new String[] {}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.metercabinets.MeterCabinetsRequestBuilder(p, a), (b, c) -> b.get(rc -> c.accept(rc)), r -> r.getItems(), r -> r.getMeta(), ClientContext.query(new ListQuery(), options), request);
+        return ctx.page(Ops.O362, new String[] {}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.metercabinets.MeterCabinetsRequestBuilder(p, a), (b, c) -> b.get(rc -> c.accept(rc)), r -> r.getItems(), r -> r.getMeta(), ClientContext.query(new ListQuery(), options), request);
     }
 
     /**
@@ -235,7 +235,7 @@ public final class MeterCabinetsResource {
      * Lists all meter cabinets with optional filtering and sorting.
      */
     public eu.tillor.sdk.PageIterable<eu.tillor.sdk.generated.models.MeterCabinetWithRelations> iterate(Consumer<ListQuery> options, RequestOptions request) {
-        return ctx.iterate(Ops.O360, new String[] {}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.metercabinets.MeterCabinetsRequestBuilder(p, a), (b, c) -> b.get(rc -> c.accept(rc)), r -> r.getItems(), r -> r.getMeta(), ClientContext.query(new ListQuery(), options), request);
+        return ctx.iterate(Ops.O362, new String[] {}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.metercabinets.MeterCabinetsRequestBuilder(p, a), (b, c) -> b.get(rc -> c.accept(rc)), r -> r.getItems(), r -> r.getMeta(), ClientContext.query(new ListQuery(), options), request);
     }
 
     /**
@@ -262,7 +262,7 @@ public final class MeterCabinetsResource {
      * Creates a new meter cabinet.
      */
     public eu.tillor.sdk.generated.orgs.item.metercabinets.MeterCabinetsPostResponse create(eu.tillor.sdk.generated.orgs.item.metercabinets.MeterCabinetsPostRequestBody body, RequestOptions request) {
-        return ctx.send(Ops.O361, new String[] {}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.metercabinets.MeterCabinetsRequestBuilder(p, a), (b, c) -> b.post(body, rc -> c.accept(rc)), null, request);
+        return ctx.send(Ops.O363, new String[] {}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.metercabinets.MeterCabinetsRequestBuilder(p, a), (b, c) -> b.post(body, rc -> c.accept(rc)), null, request);
     }
 
     /**
@@ -315,7 +315,7 @@ public final class MeterCabinetsResource {
      * Retrieves a meter cabinet by its ID.
      */
     public eu.tillor.sdk.generated.models.MeterCabinetWithRelations get(String id, Consumer<GetQuery> options, RequestOptions request) {
-        return ctx.send(Ops.O362, new String[] {id}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.metercabinets.item.MeterCabinetsItemRequestBuilder(p, a), (b, c) -> b.get(rc -> c.accept(rc)), ClientContext.query(new GetQuery(), options), request);
+        return ctx.send(Ops.O364, new String[] {id}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.metercabinets.item.MeterCabinetsItemRequestBuilder(p, a), (b, c) -> b.get(rc -> c.accept(rc)), ClientContext.query(new GetQuery(), options), request);
     }
 
     /**
@@ -342,7 +342,7 @@ public final class MeterCabinetsResource {
      * Updates an existing meter cabinet.
      */
     public eu.tillor.sdk.generated.orgs.item.metercabinets.item.MeterCabinetsPutResponse update(String id, eu.tillor.sdk.generated.orgs.item.metercabinets.item.MeterCabinetsPutRequestBody body, RequestOptions request) {
-        return ctx.send(Ops.O363, new String[] {id}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.metercabinets.item.MeterCabinetsItemRequestBuilder(p, a), (b, c) -> b.put(body, rc -> c.accept(rc)), null, request);
+        return ctx.send(Ops.O365, new String[] {id}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.metercabinets.item.MeterCabinetsItemRequestBuilder(p, a), (b, c) -> b.put(body, rc -> c.accept(rc)), null, request);
     }
 
     /**
@@ -360,7 +360,7 @@ public final class MeterCabinetsResource {
      * Deletes a meter cabinet by its ID.
      */
     public eu.tillor.sdk.generated.orgs.item.metercabinets.item.MeterCabinetsDeleteResponse delete(String id, RequestOptions request) {
-        return ctx.send(Ops.O364, new String[] {id}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.metercabinets.item.MeterCabinetsItemRequestBuilder(p, a), (b, c) -> b.delete(rc -> c.accept(rc)), null, request);
+        return ctx.send(Ops.O366, new String[] {id}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.metercabinets.item.MeterCabinetsItemRequestBuilder(p, a), (b, c) -> b.delete(rc -> c.accept(rc)), null, request);
     }
 
     /**

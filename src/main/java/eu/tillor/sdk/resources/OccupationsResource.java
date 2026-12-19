@@ -275,7 +275,7 @@ public final class OccupationsResource {
      * Lists occupations with pagination, filtering, sorting, and includes. Supports filtering by customer, terrain, reservation, and paidUntil date range.
      */
     public eu.tillor.sdk.Page<eu.tillor.sdk.generated.orgs.item.occupations.OccupationsGetResponseItems> page(Consumer<ListQuery> options, RequestOptions request) {
-        return ctx.page(Ops.O316, new String[] {}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.occupations.OccupationsRequestBuilder(p, a), (b, c) -> b.get(rc -> c.accept(rc)), r -> r.getItems(), r -> r.getMeta(), ClientContext.query(new ListQuery(), options), request);
+        return ctx.page(Ops.O318, new String[] {}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.occupations.OccupationsRequestBuilder(p, a), (b, c) -> b.get(rc -> c.accept(rc)), r -> r.getItems(), r -> r.getMeta(), ClientContext.query(new ListQuery(), options), request);
     }
 
     /**
@@ -302,7 +302,7 @@ public final class OccupationsResource {
      * Lists occupations with pagination, filtering, sorting, and includes. Supports filtering by customer, terrain, reservation, and paidUntil date range.
      */
     public eu.tillor.sdk.PageIterable<eu.tillor.sdk.generated.orgs.item.occupations.OccupationsGetResponseItems> iterate(Consumer<ListQuery> options, RequestOptions request) {
-        return ctx.iterate(Ops.O316, new String[] {}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.occupations.OccupationsRequestBuilder(p, a), (b, c) -> b.get(rc -> c.accept(rc)), r -> r.getItems(), r -> r.getMeta(), ClientContext.query(new ListQuery(), options), request);
+        return ctx.iterate(Ops.O318, new String[] {}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.occupations.OccupationsRequestBuilder(p, a), (b, c) -> b.get(rc -> c.accept(rc)), r -> r.getItems(), r -> r.getMeta(), ClientContext.query(new ListQuery(), options), request);
     }
 
     /**
@@ -329,7 +329,7 @@ public final class OccupationsResource {
      * Creates a new occupation (optional description, paid until and invoiced until).
      */
     public eu.tillor.sdk.generated.models.Occupation create(eu.tillor.sdk.generated.orgs.item.occupations.OccupationsPostRequestBody body, RequestOptions request) {
-        return ctx.send(Ops.O317, new String[] {}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.occupations.OccupationsRequestBuilder(p, a), (b, c) -> b.post(body, rc -> c.accept(rc)), null, request);
+        return ctx.send(Ops.O319, new String[] {}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.occupations.OccupationsRequestBuilder(p, a), (b, c) -> b.post(body, rc -> c.accept(rc)), null, request);
     }
 
     /**
@@ -385,7 +385,7 @@ public final class OccupationsResource {
      * Gets a single occupation by ID with optional includes.
      */
     public eu.tillor.sdk.generated.orgs.item.occupations.item.OccupationsGetResponse get(String id, Consumer<GetQuery> options, RequestOptions request) {
-        return ctx.send(Ops.O318, new String[] {id}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.occupations.item.OccupationsItemRequestBuilder(p, a), (b, c) -> b.get(rc -> c.accept(rc)), ClientContext.query(new GetQuery(), options), request);
+        return ctx.send(Ops.O320, new String[] {id}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.occupations.item.OccupationsItemRequestBuilder(p, a), (b, c) -> b.get(rc -> c.accept(rc)), ClientContext.query(new GetQuery(), options), request);
     }
 
     /**
@@ -412,7 +412,7 @@ public final class OccupationsResource {
      * Deletes an existing occupation.
      */
     public eu.tillor.sdk.generated.models.Occupation delete(String id, eu.tillor.sdk.generated.orgs.item.occupations.item.OccupationsDeleteRequestBody body, RequestOptions request) {
-        return ctx.send(Ops.O319, new String[] {id}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.occupations.item.OccupationsItemRequestBuilder(p, a), (b, c) -> b.delete(body, rc -> c.accept(rc)), null, request);
+        return ctx.send(Ops.O321, new String[] {id}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.occupations.item.OccupationsItemRequestBuilder(p, a), (b, c) -> b.delete(body, rc -> c.accept(rc)), null, request);
     }
 
     /**
@@ -430,7 +430,7 @@ public final class OccupationsResource {
      * Updates an existing occupation (type, rent period, price, description, paid until, invoiced until).
      */
     public eu.tillor.sdk.generated.models.Occupation update(String id, eu.tillor.sdk.generated.orgs.item.occupations.item.OccupationsPatchRequestBody body, RequestOptions request) {
-        return ctx.send(Ops.O320, new String[] {id}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.occupations.item.OccupationsItemRequestBuilder(p, a), (b, c) -> b.patch(body, rc -> c.accept(rc)), null, request);
+        return ctx.send(Ops.O322, new String[] {id}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.occupations.item.OccupationsItemRequestBuilder(p, a), (b, c) -> b.patch(body, rc -> c.accept(rc)), null, request);
     }
 
     /**
@@ -448,7 +448,7 @@ public final class OccupationsResource {
      * Gets the occupation for a specific terrain, if it exists.
      */
     public eu.tillor.sdk.generated.orgs.item.occupations.terrains.item.WithTerrainGetResponse getByTerrain(String terrainId, RequestOptions request) {
-        return ctx.send(Ops.O321, new String[] {terrainId}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.occupations.terrains.item.WithTerrainItemRequestBuilder(p, a), (b, c) -> b.get(rc -> c.accept(rc)), null, request);
+        return ctx.send(Ops.O323, new String[] {terrainId}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.occupations.terrains.item.WithTerrainItemRequestBuilder(p, a), (b, c) -> b.get(rc -> c.accept(rc)), null, request);
     }
 
     /**
@@ -466,7 +466,7 @@ public final class OccupationsResource {
      * Creates one draft invoice for the customer with the first Extend occupation period product (sorted by name) and one anchor line per occupation id (same order as the request). Invoice-bundle children are resolved server-side per anchor. When requested, appends billable meter consumption for all meters on those occupations' terrains to the same draft. All occupation ids must belong to the same customer.
      */
     public eu.tillor.sdk.generated.orgs.item.occupations.extenddraftinvoices.ExtendDraftInvoicesPostResponse createExtendDraftInvoices(eu.tillor.sdk.generated.orgs.item.occupations.extenddraftinvoices.ExtendDraftInvoicesPostRequestBody body, RequestOptions request) {
-        return ctx.send(Ops.O322, new String[] {}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.occupations.extenddraftinvoices.ExtendDraftInvoicesRequestBuilder(p, a), (b, c) -> b.post(body, rc -> c.accept(rc)), null, request);
+        return ctx.send(Ops.O324, new String[] {}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.occupations.extenddraftinvoices.ExtendDraftInvoicesRequestBuilder(p, a), (b, c) -> b.post(body, rc -> c.accept(rc)), null, request);
     }
 
     /**

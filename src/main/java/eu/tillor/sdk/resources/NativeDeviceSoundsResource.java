@@ -25,7 +25,7 @@ public final class NativeDeviceSoundsResource {
      * Sounds that replace the built-in tablet sounds for every device, unless a device sets its own.
      */
     public eu.tillor.sdk.generated.orgs.item.nativedevicesounds.NativeDeviceSoundsGetResponse get(RequestOptions request) {
-        return ctx.send(Ops.O163, new String[] {}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.nativedevicesounds.NativeDeviceSoundsRequestBuilder(p, a), (b, c) -> b.get(rc -> c.accept(rc)), null, request);
+        return ctx.send(Ops.O165, new String[] {}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.nativedevicesounds.NativeDeviceSoundsRequestBuilder(p, a), (b, c) -> b.get(rc -> c.accept(rc)), null, request);
     }
 
     /**
@@ -43,7 +43,7 @@ public final class NativeDeviceSoundsResource {
      * Sets the sounds every device plays instead of the built-in ones, and pushes them. A key left out keeps the Tillor sound. A device can still override a key.
      */
     public eu.tillor.sdk.generated.orgs.item.nativedevicesounds.NativeDeviceSoundsPutResponse update(eu.tillor.sdk.generated.orgs.item.nativedevicesounds.NativeDeviceSoundsPutRequestBody body, RequestOptions request) {
-        return ctx.send(Ops.O164, new String[] {}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.nativedevicesounds.NativeDeviceSoundsRequestBuilder(p, a), (b, c) -> b.put(body, rc -> c.accept(rc)), null, request);
+        return ctx.send(Ops.O166, new String[] {}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.nativedevicesounds.NativeDeviceSoundsRequestBuilder(p, a), (b, c) -> b.put(body, rc -> c.accept(rc)), null, request);
     }
 
     /**
@@ -61,7 +61,7 @@ public final class NativeDeviceSoundsResource {
      * Stores an MP3, WAV, M4A or AAC (at most 8 MB) and returns the public path to use as an organization or device sound.
      */
     public eu.tillor.sdk.generated.orgs.item.nativedevicesounds.upload.UploadPostResponse upload(java.util.Map<String, ?> body, RequestOptions request) {
-        return ctx.send(Ops.O165, new String[] {}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.nativedevicesounds.upload.UploadRequestBuilder(p, a), (b, c) -> b.post(ClientContext.multipart(body), rc -> c.accept(rc)), null, request);
+        return ctx.send(Ops.O167, new String[] {}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.nativedevicesounds.upload.UploadRequestBuilder(p, a), (b, c) -> b.post(ClientContext.multipart(body), rc -> c.accept(rc)), null, request);
     }
 
     /**

@@ -20,7 +20,7 @@ public final class ConnectorDeviceKeysResource {
      * The connector keys adopted in this organization, revoked ones included, oldest first. Requires organization:memberships:write.
      */
     public java.util.List<eu.tillor.sdk.generated.orgs.item.connectordevicekeys.ConnectorDeviceKeys> list(RequestOptions request) {
-        return ctx.send(Ops.O495, new String[] {}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.connectordevicekeys.ConnectorDeviceKeysRequestBuilder(p, a), (b, c) -> b.get(rc -> c.accept(rc)), null, request);
+        return ctx.send(Ops.O497, new String[] {}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.connectordevicekeys.ConnectorDeviceKeysRequestBuilder(p, a), (b, c) -> b.get(rc -> c.accept(rc)), null, request);
     }
 
     /**
@@ -38,7 +38,7 @@ public final class ConnectorDeviceKeysResource {
      * Adopts the public key a connector generated after checking it against the fingerprint the connector logged at boot and its enrollment proof: the key's ML-DSA-65 signature over `tillor-connector-enroll-v2`, this organization's id and the fingerprint, one per line (`GET /identity` on the device, or `connector.pub`). The connector then acts as its own system user with `connector:sync` in this organization only. 400 when the fingerprint does not match or the proof was not signed for this organization, 409 when the key was adopted before. Requires organization:memberships:write.
      */
     public eu.tillor.sdk.generated.orgs.item.connectordevicekeys.ConnectorDeviceKeysPostResponse create(eu.tillor.sdk.generated.orgs.item.connectordevicekeys.ConnectorDeviceKeysPostRequestBody body, RequestOptions request) {
-        return ctx.send(Ops.O496, new String[] {}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.connectordevicekeys.ConnectorDeviceKeysRequestBuilder(p, a), (b, c) -> b.post(body, rc -> c.accept(rc)), null, request);
+        return ctx.send(Ops.O498, new String[] {}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.connectordevicekeys.ConnectorDeviceKeysRequestBuilder(p, a), (b, c) -> b.post(body, rc -> c.accept(rc)), null, request);
     }
 
     /**
@@ -56,7 +56,7 @@ public final class ConnectorDeviceKeysResource {
      * Open connection requests and every connector key of this organization, with its connection (`CONNECTED` within three minutes of its last heartbeat, `OFFLINE`, `NEVER`; null once revoked). Requires organization:memberships:write.
      */
     public eu.tillor.sdk.generated.orgs.item.connectordevicekeys.overview.OverviewGetResponse getOverview(RequestOptions request) {
-        return ctx.send(Ops.O497, new String[] {}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.connectordevicekeys.overview.OverviewRequestBuilder(p, a), (b, c) -> b.get(rc -> c.accept(rc)), null, request);
+        return ctx.send(Ops.O499, new String[] {}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.connectordevicekeys.overview.OverviewRequestBuilder(p, a), (b, c) -> b.get(rc -> c.accept(rc)), null, request);
     }
 
     /**
@@ -74,7 +74,7 @@ public final class ConnectorDeviceKeysResource {
      * Revokes an adopted connector key: its sessions stop at the next request and no new session is issued. MQTT credentials already issued stay valid until they expire (at most one hour). A revoked key cannot be adopted again; the connector needs a new key. Requires organization:memberships:write.
      */
     public eu.tillor.sdk.generated.orgs.item.connectordevicekeys.item.revoke.RevokePostResponse revoke(String id, RequestOptions request) {
-        return ctx.send(Ops.O498, new String[] {id}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.connectordevicekeys.item.revoke.RevokeRequestBuilder(p, a), (b, c) -> b.post(rc -> c.accept(rc)), null, request);
+        return ctx.send(Ops.O500, new String[] {id}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.connectordevicekeys.item.revoke.RevokeRequestBuilder(p, a), (b, c) -> b.post(rc -> c.accept(rc)), null, request);
     }
 
     /**

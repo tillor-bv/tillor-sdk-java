@@ -556,7 +556,7 @@ public final class ReservationsResource {
      * Lists reservations with pagination, filtering, sorting, and includes.
      */
     public eu.tillor.sdk.Page<eu.tillor.sdk.generated.models.ReservationWithRelations> page(Consumer<ListQuery> options, RequestOptions request) {
-        return ctx.page(Ops.O365, new String[] {}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.reservations.ReservationsRequestBuilder(p, a), (b, c) -> b.get(rc -> c.accept(rc)), r -> r.getItems(), r -> r.getMeta(), ClientContext.query(new ListQuery(), options), request);
+        return ctx.page(Ops.O367, new String[] {}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.reservations.ReservationsRequestBuilder(p, a), (b, c) -> b.get(rc -> c.accept(rc)), r -> r.getItems(), r -> r.getMeta(), ClientContext.query(new ListQuery(), options), request);
     }
 
     /**
@@ -583,7 +583,7 @@ public final class ReservationsResource {
      * Lists reservations with pagination, filtering, sorting, and includes.
      */
     public eu.tillor.sdk.PageIterable<eu.tillor.sdk.generated.models.ReservationWithRelations> iterate(Consumer<ListQuery> options, RequestOptions request) {
-        return ctx.iterate(Ops.O365, new String[] {}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.reservations.ReservationsRequestBuilder(p, a), (b, c) -> b.get(rc -> c.accept(rc)), r -> r.getItems(), r -> r.getMeta(), ClientContext.query(new ListQuery(), options), request);
+        return ctx.iterate(Ops.O367, new String[] {}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.reservations.ReservationsRequestBuilder(p, a), (b, c) -> b.get(rc -> c.accept(rc)), r -> r.getItems(), r -> r.getMeta(), ClientContext.query(new ListQuery(), options), request);
     }
 
     /**
@@ -610,7 +610,7 @@ public final class ReservationsResource {
      * Creates a new reservation.
      */
     public eu.tillor.sdk.generated.models.ReservationWithCustomer create(eu.tillor.sdk.generated.orgs.item.reservations.ReservationsPostRequestBody body, RequestOptions request) {
-        return ctx.send(Ops.O366, new String[] {}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.reservations.ReservationsRequestBuilder(p, a), (b, c) -> b.post(body, rc -> c.accept(rc)), null, request);
+        return ctx.send(Ops.O368, new String[] {}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.reservations.ReservationsRequestBuilder(p, a), (b, c) -> b.post(body, rc -> c.accept(rc)), null, request);
     }
 
     /**
@@ -673,7 +673,7 @@ public final class ReservationsResource {
      * Gets a reservation by its ID.
      */
     public eu.tillor.sdk.generated.models.ReservationWithRelations get(String id, Consumer<GetQuery> options, RequestOptions request) {
-        return ctx.send(Ops.O367, new String[] {id}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.reservations.item.ItemRequestBuilder(p, a), (b, c) -> b.get(rc -> c.accept(rc)), ClientContext.query(new GetQuery(), options), request);
+        return ctx.send(Ops.O369, new String[] {id}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.reservations.item.ItemRequestBuilder(p, a), (b, c) -> b.get(rc -> c.accept(rc)), ClientContext.query(new GetQuery(), options), request);
     }
 
     /**
@@ -700,7 +700,7 @@ public final class ReservationsResource {
      * Replaces an existing reservation.
      */
     public eu.tillor.sdk.generated.models.ReservationWithCustomer update(String id, eu.tillor.sdk.generated.orgs.item.reservations.item.PutRequestBody body, RequestOptions request) {
-        return ctx.send(Ops.O368, new String[] {id}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.reservations.item.ItemRequestBuilder(p, a), (b, c) -> b.put(body, rc -> c.accept(rc)), null, request);
+        return ctx.send(Ops.O370, new String[] {id}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.reservations.item.ItemRequestBuilder(p, a), (b, c) -> b.put(body, rc -> c.accept(rc)), null, request);
     }
 
     /**
@@ -718,7 +718,7 @@ public final class ReservationsResource {
      * Records check-in (status → checked in).
      */
     public eu.tillor.sdk.generated.models.ReservationWithCustomer checkIn(String id, RequestOptions request) {
-        return ctx.send(Ops.O369, new String[] {id}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.reservations.item.checkin.CheckInRequestBuilder(p, a), (b, c) -> b.post(rc -> c.accept(rc)), null, request);
+        return ctx.send(Ops.O371, new String[] {id}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.reservations.item.checkin.CheckInRequestBuilder(p, a), (b, c) -> b.post(rc -> c.accept(rc)), null, request);
     }
 
     /**
@@ -736,7 +736,7 @@ public final class ReservationsResource {
      * Records check-out (status → checked out).
      */
     public eu.tillor.sdk.generated.models.ReservationWithCustomer checkOut(String id, RequestOptions request) {
-        return ctx.send(Ops.O370, new String[] {id}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.reservations.item.checkout.CheckOutRequestBuilder(p, a), (b, c) -> b.post(rc -> c.accept(rc)), null, request);
+        return ctx.send(Ops.O372, new String[] {id}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.reservations.item.checkout.CheckOutRequestBuilder(p, a), (b, c) -> b.post(rc -> c.accept(rc)), null, request);
     }
 
     /**
@@ -754,7 +754,7 @@ public final class ReservationsResource {
      * Clears check-out timestamp and sets status back to checked in (accidental check-out).
      */
     public eu.tillor.sdk.generated.models.ReservationWithCustomer revertCheckOut(String id, RequestOptions request) {
-        return ctx.send(Ops.O371, new String[] {id}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.reservations.item.revertcheckout.RevertCheckOutRequestBuilder(p, a), (b, c) -> b.post(rc -> c.accept(rc)), null, request);
+        return ctx.send(Ops.O373, new String[] {id}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.reservations.item.revertcheckout.RevertCheckOutRequestBuilder(p, a), (b, c) -> b.post(rc -> c.accept(rc)), null, request);
     }
 
     /**
@@ -772,7 +772,7 @@ public final class ReservationsResource {
      * Clears check-in timestamp and sets status back to booked (accidental check-in). Not allowed when already checked out.
      */
     public eu.tillor.sdk.generated.models.ReservationWithCustomer revertCheckIn(String id, RequestOptions request) {
-        return ctx.send(Ops.O372, new String[] {id}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.reservations.item.revertcheckin.RevertCheckInRequestBuilder(p, a), (b, c) -> b.post(rc -> c.accept(rc)), null, request);
+        return ctx.send(Ops.O374, new String[] {id}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.reservations.item.revertcheckin.RevertCheckInRequestBuilder(p, a), (b, c) -> b.post(rc -> c.accept(rc)), null, request);
     }
 
     /**
@@ -790,7 +790,7 @@ public final class ReservationsResource {
      * Records cancellation (status → canceled). Only allowed while the reservation is still booked (not checked in).
      */
     public eu.tillor.sdk.generated.models.ReservationWithCustomer cancel(String id, RequestOptions request) {
-        return ctx.send(Ops.O373, new String[] {id}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.reservations.item.cancel.CancelRequestBuilder(p, a), (b, c) -> b.post(rc -> c.accept(rc)), null, request);
+        return ctx.send(Ops.O375, new String[] {id}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.reservations.item.cancel.CancelRequestBuilder(p, a), (b, c) -> b.post(rc -> c.accept(rc)), null, request);
     }
 
     /**
@@ -808,7 +808,7 @@ public final class ReservationsResource {
      * Clears cancellation and sets status back to booked (accidental cancellation). Only allowed when the reservation was canceled before check-in.
      */
     public eu.tillor.sdk.generated.models.ReservationWithCustomer revertCancel(String id, RequestOptions request) {
-        return ctx.send(Ops.O374, new String[] {id}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.reservations.item.revertcancel.RevertCancelRequestBuilder(p, a), (b, c) -> b.post(rc -> c.accept(rc)), null, request);
+        return ctx.send(Ops.O376, new String[] {id}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.reservations.item.revertcancel.RevertCancelRequestBuilder(p, a), (b, c) -> b.post(rc -> c.accept(rc)), null, request);
     }
 
     /**
@@ -826,7 +826,7 @@ public final class ReservationsResource {
      * Null when the reservation is not part of a group.
      */
     public eu.tillor.sdk.generated.orgs.item.reservations.item.group.GroupGetResponse getGroup(String id, RequestOptions request) {
-        return ctx.send(Ops.O375, new String[] {id}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.reservations.item.group.GroupRequestBuilder(p, a), (b, c) -> b.get(rc -> c.accept(rc)), null, request);
+        return ctx.send(Ops.O377, new String[] {id}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.reservations.item.group.GroupRequestBuilder(p, a), (b, c) -> b.get(rc -> c.accept(rc)), null, request);
     }
 
     /**

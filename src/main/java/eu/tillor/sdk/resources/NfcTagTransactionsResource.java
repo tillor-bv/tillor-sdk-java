@@ -384,7 +384,7 @@ public final class NfcTagTransactionsResource {
      * Lists NFC tag transactions with pagination, filtering, and sorting. Use include parameter to include relations like nfcTag, controller.
      */
     public eu.tillor.sdk.Page<eu.tillor.sdk.generated.models.NfcTagTransactionWithControllerAndNfcTag> page(Consumer<ListQuery> options, RequestOptions request) {
-        return ctx.page(Ops.O153, new String[] {}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.nfctagtransactions.NfcTagTransactionsRequestBuilder(p, a), (b, c) -> b.get(rc -> c.accept(rc)), r -> r.getItems(), r -> r.getMeta(), ClientContext.query(new ListQuery(), options), request);
+        return ctx.page(Ops.O155, new String[] {}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.nfctagtransactions.NfcTagTransactionsRequestBuilder(p, a), (b, c) -> b.get(rc -> c.accept(rc)), r -> r.getItems(), r -> r.getMeta(), ClientContext.query(new ListQuery(), options), request);
     }
 
     /**
@@ -411,7 +411,7 @@ public final class NfcTagTransactionsResource {
      * Lists NFC tag transactions with pagination, filtering, and sorting. Use include parameter to include relations like nfcTag, controller.
      */
     public eu.tillor.sdk.PageIterable<eu.tillor.sdk.generated.models.NfcTagTransactionWithControllerAndNfcTag> iterate(Consumer<ListQuery> options, RequestOptions request) {
-        return ctx.iterate(Ops.O153, new String[] {}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.nfctagtransactions.NfcTagTransactionsRequestBuilder(p, a), (b, c) -> b.get(rc -> c.accept(rc)), r -> r.getItems(), r -> r.getMeta(), ClientContext.query(new ListQuery(), options), request);
+        return ctx.iterate(Ops.O155, new String[] {}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.nfctagtransactions.NfcTagTransactionsRequestBuilder(p, a), (b, c) -> b.get(rc -> c.accept(rc)), r -> r.getItems(), r -> r.getMeta(), ClientContext.query(new ListQuery(), options), request);
     }
 
     /**
@@ -471,7 +471,7 @@ public final class NfcTagTransactionsResource {
      * Gets an NFC tag transaction by its ID. Use include parameter to include relations like nfcTag, controller.
      */
     public eu.tillor.sdk.generated.models.NfcTagTransactionWithControllerAndNfcTag get(String id, Consumer<GetQuery> options, RequestOptions request) {
-        return ctx.send(Ops.O154, new String[] {id}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.nfctagtransactions.item.NfcTagTransactionsItemRequestBuilder(p, a), (b, c) -> b.get(rc -> c.accept(rc)), ClientContext.query(new GetQuery(), options), request);
+        return ctx.send(Ops.O156, new String[] {id}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.nfctagtransactions.item.NfcTagTransactionsItemRequestBuilder(p, a), (b, c) -> b.get(rc -> c.accept(rc)), ClientContext.query(new GetQuery(), options), request);
     }
 
     /**

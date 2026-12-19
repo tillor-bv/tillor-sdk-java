@@ -14,6 +14,7 @@ import eu.tillor.sdk.generated.models.TillorError;
 import eu.tillor.sdk.generated.models.TooManyRequestsError;
 import eu.tillor.sdk.generated.models.UnprocessableContentError;
 import eu.tillor.sdk.generated.models.Webhook;
+import eu.tillor.sdk.generated.orgs.item.webhooks.item.rotatesecret.RotateSecretRequestBuilder;
 import java.util.Collection;
 import java.util.HashMap;
 import java.util.Map;
@@ -23,6 +24,14 @@ import java.util.Objects;
  */
 @jakarta.annotation.Generated("com.microsoft.kiota")
 public class WebhooksItemRequestBuilder extends BaseRequestBuilder {
+    /**
+     * The rotateSecret property
+     * @return a {@link RotateSecretRequestBuilder}
+     */
+    @jakarta.annotation.Nonnull
+    public RotateSecretRequestBuilder rotateSecret() {
+        return new RotateSecretRequestBuilder(pathParameters, requestAdapter);
+    }
     /**
      * Instantiates a new {@link WebhooksItemRequestBuilder} and sets the default values.
      * @param pathParameters Path parameters for the request
@@ -95,7 +104,7 @@ public class WebhooksItemRequestBuilder extends BaseRequestBuilder {
         return this.requestAdapter.send(requestInfo, errorMapping, WebhooksDeleteResponse::createFromDiscriminatorValue);
     }
     /**
-     * Gets a webhook by ID.
+     * Gets a webhook by ID. `signingSecret` holds only its last four characters.
      * @return a {@link Webhook}
      * @throws TillorError When receiving a 400 status code
      * @throws TillorError When receiving a 401 status code
@@ -114,7 +123,7 @@ public class WebhooksItemRequestBuilder extends BaseRequestBuilder {
         return get(null);
     }
     /**
-     * Gets a webhook by ID.
+     * Gets a webhook by ID. `signingSecret` holds only its last four characters.
      * @param requestConfiguration Configuration for the request such as headers, query parameters, and middleware options.
      * @return a {@link Webhook}
      * @throws TillorError When receiving a 400 status code
@@ -226,7 +235,7 @@ public class WebhooksItemRequestBuilder extends BaseRequestBuilder {
         return requestInfo;
     }
     /**
-     * Gets a webhook by ID.
+     * Gets a webhook by ID. `signingSecret` holds only its last four characters.
      * @return a {@link RequestInformation}
      */
     @jakarta.annotation.Nonnull
@@ -234,7 +243,7 @@ public class WebhooksItemRequestBuilder extends BaseRequestBuilder {
         return toGetRequestInformation(null);
     }
     /**
-     * Gets a webhook by ID.
+     * Gets a webhook by ID. `signingSecret` holds only its last four characters.
      * @param requestConfiguration Configuration for the request such as headers, query parameters, and middleware options.
      * @return a {@link RequestInformation}
      */
@@ -286,7 +295,7 @@ public class WebhooksItemRequestBuilder extends BaseRequestBuilder {
     public class DeleteRequestConfiguration extends BaseRequestConfiguration {
     }
     /**
-     * Gets a webhook by ID.
+     * Gets a webhook by ID. `signingSecret` holds only its last four characters.
      */
     @jakarta.annotation.Generated("com.microsoft.kiota")
     public class GetQueryParameters implements QueryParameters {

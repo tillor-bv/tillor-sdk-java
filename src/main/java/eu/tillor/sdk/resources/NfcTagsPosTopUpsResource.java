@@ -20,7 +20,7 @@ public final class NfcTagsPosTopUpsResource {
      * Takes the money for a top-up of an NFC tag at the POS: cash is recorded and credited at once, a terminal payment is sent to the terminal set for the device and credited when it is paid. The invoice is made once the payment is paid. Repeating a request with the same topupId returns the first attempt.
      */
     public eu.tillor.sdk.generated.models.NfcPosTopUpState create(eu.tillor.sdk.generated.orgs.item.nfctags.postopups.PosTopUpsPostRequestBody body, RequestOptions request) {
-        return ctx.send(Ops.O144, new String[] {}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.nfctags.postopups.PosTopUpsRequestBuilder(p, a), (b, c) -> b.post(body, rc -> c.accept(rc)), null, request);
+        return ctx.send(Ops.O146, new String[] {}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.nfctags.postopups.PosTopUpsRequestBuilder(p, a), (b, c) -> b.post(body, rc -> c.accept(rc)), null, request);
     }
 
     /**
@@ -38,7 +38,7 @@ public final class NfcTagsPosTopUpsResource {
      * State of a POS top-up: the payment's status, whether the tag is credited, and the tag's balance.
      */
     public eu.tillor.sdk.generated.models.NfcPosTopUpState get(String topupId, RequestOptions request) {
-        return ctx.send(Ops.O145, new String[] {topupId}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.nfctags.postopups.item.WithTopupItemRequestBuilder(p, a), (b, c) -> b.get(rc -> c.accept(rc)), null, request);
+        return ctx.send(Ops.O147, new String[] {topupId}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.nfctags.postopups.item.WithTopupItemRequestBuilder(p, a), (b, c) -> b.get(rc -> c.accept(rc)), null, request);
     }
 
     /**
@@ -56,7 +56,7 @@ public final class NfcTagsPosTopUpsResource {
      * Cancels a terminal payment that is not paid yet. A top-up that is already paid stays as it is. A terminal payment the provider will not cancel answers 409 (NFC_POS_TOP_UP_NOT_CANCELABLE): stop it on the terminal.
      */
     public eu.tillor.sdk.generated.models.NfcPosTopUpState cancel(String topupId, RequestOptions request) {
-        return ctx.send(Ops.O146, new String[] {topupId}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.nfctags.postopups.item.WithTopupItemRequestBuilder(p, a), (b, c) -> b.delete(rc -> c.accept(rc)), null, request);
+        return ctx.send(Ops.O148, new String[] {topupId}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.nfctags.postopups.item.WithTopupItemRequestBuilder(p, a), (b, c) -> b.delete(rc -> c.accept(rc)), null, request);
     }
 
     /**

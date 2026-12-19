@@ -270,7 +270,7 @@ public final class ThermostatCommandsResource {
      * Lists a thermostat's commands and how far each is confirmed, newest first.
      */
     public eu.tillor.sdk.Page<eu.tillor.sdk.generated.orgs.item.thermostats.item.commands.CommandsGetResponseItems> page(String id, Consumer<ListQuery> options, RequestOptions request) {
-        return ctx.page(Ops.O359, new String[] {id}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.thermostats.item.commands.CommandsRequestBuilder(p, a), (b, c) -> b.get(rc -> c.accept(rc)), r -> r.getItems(), r -> r.getMeta(), ClientContext.query(new ListQuery(), options), request);
+        return ctx.page(Ops.O361, new String[] {id}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.thermostats.item.commands.CommandsRequestBuilder(p, a), (b, c) -> b.get(rc -> c.accept(rc)), r -> r.getItems(), r -> r.getMeta(), ClientContext.query(new ListQuery(), options), request);
     }
 
     /**
@@ -297,7 +297,7 @@ public final class ThermostatCommandsResource {
      * Lists a thermostat's commands and how far each is confirmed, newest first.
      */
     public eu.tillor.sdk.PageIterable<eu.tillor.sdk.generated.orgs.item.thermostats.item.commands.CommandsGetResponseItems> iterate(String id, Consumer<ListQuery> options, RequestOptions request) {
-        return ctx.iterate(Ops.O359, new String[] {id}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.thermostats.item.commands.CommandsRequestBuilder(p, a), (b, c) -> b.get(rc -> c.accept(rc)), r -> r.getItems(), r -> r.getMeta(), ClientContext.query(new ListQuery(), options), request);
+        return ctx.iterate(Ops.O361, new String[] {id}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.thermostats.item.commands.CommandsRequestBuilder(p, a), (b, c) -> b.get(rc -> c.accept(rc)), r -> r.getItems(), r -> r.getMeta(), ClientContext.query(new ListQuery(), options), request);
     }
 
     /**

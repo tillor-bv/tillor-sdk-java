@@ -150,7 +150,7 @@ public final class ControllerStartsResource {
      * Lists the starts of machines and showers that charge per start, from QR payments and NFC tag taps, newest first. Without a status filter, checkouts nobody paid (UNPAID) are left out. `summary` counts started and failed starts and their revenue over the same period, controllers and sources. Starts of a deleted controller have `controller: null` and are left out when filtering on `controllerId` or `paymentPointId`.
      */
     public eu.tillor.sdk.Page<eu.tillor.sdk.generated.orgs.item.controllerstarts.ControllerStartsGetResponseItems> page(Consumer<ListQuery> options, RequestOptions request) {
-        return ctx.page(Ops.O342, new String[] {}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.controllerstarts.ControllerStartsRequestBuilder(p, a), (b, c) -> b.get(rc -> c.accept(rc)), r -> r.getItems(), r -> r.getMeta(), ClientContext.query(new ListQuery(), options), request);
+        return ctx.page(Ops.O344, new String[] {}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.controllerstarts.ControllerStartsRequestBuilder(p, a), (b, c) -> b.get(rc -> c.accept(rc)), r -> r.getItems(), r -> r.getMeta(), ClientContext.query(new ListQuery(), options), request);
     }
 
     /**
@@ -177,7 +177,7 @@ public final class ControllerStartsResource {
      * Lists the starts of machines and showers that charge per start, from QR payments and NFC tag taps, newest first. Without a status filter, checkouts nobody paid (UNPAID) are left out. `summary` counts started and failed starts and their revenue over the same period, controllers and sources. Starts of a deleted controller have `controller: null` and are left out when filtering on `controllerId` or `paymentPointId`.
      */
     public eu.tillor.sdk.PageIterable<eu.tillor.sdk.generated.orgs.item.controllerstarts.ControllerStartsGetResponseItems> iterate(Consumer<ListQuery> options, RequestOptions request) {
-        return ctx.iterate(Ops.O342, new String[] {}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.controllerstarts.ControllerStartsRequestBuilder(p, a), (b, c) -> b.get(rc -> c.accept(rc)), r -> r.getItems(), r -> r.getMeta(), ClientContext.query(new ListQuery(), options), request);
+        return ctx.iterate(Ops.O344, new String[] {}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.controllerstarts.ControllerStartsRequestBuilder(p, a), (b, c) -> b.get(rc -> c.accept(rc)), r -> r.getItems(), r -> r.getMeta(), ClientContext.query(new ListQuery(), options), request);
     }
 
     /**

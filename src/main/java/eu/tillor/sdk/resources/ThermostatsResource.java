@@ -588,7 +588,7 @@ public final class ThermostatsResource {
      * Lists thermostats with their latest reported state and, in `pendingSettings`, the desired values the device has not confirmed yet.
      */
     public eu.tillor.sdk.Page<eu.tillor.sdk.generated.models.ThermostatWithRelations> page(Consumer<ListQuery> options, RequestOptions request) {
-        return ctx.page(Ops.O352, new String[] {}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.thermostats.ThermostatsRequestBuilder(p, a), (b, c) -> b.get(rc -> c.accept(rc)), r -> r.getItems(), r -> r.getMeta(), ClientContext.query(new ListQuery(), options), request);
+        return ctx.page(Ops.O354, new String[] {}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.thermostats.ThermostatsRequestBuilder(p, a), (b, c) -> b.get(rc -> c.accept(rc)), r -> r.getItems(), r -> r.getMeta(), ClientContext.query(new ListQuery(), options), request);
     }
 
     /**
@@ -615,7 +615,7 @@ public final class ThermostatsResource {
      * Lists thermostats with their latest reported state and, in `pendingSettings`, the desired values the device has not confirmed yet.
      */
     public eu.tillor.sdk.PageIterable<eu.tillor.sdk.generated.models.ThermostatWithRelations> iterate(Consumer<ListQuery> options, RequestOptions request) {
-        return ctx.iterate(Ops.O352, new String[] {}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.thermostats.ThermostatsRequestBuilder(p, a), (b, c) -> b.get(rc -> c.accept(rc)), r -> r.getItems(), r -> r.getMeta(), ClientContext.query(new ListQuery(), options), request);
+        return ctx.iterate(Ops.O354, new String[] {}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.thermostats.ThermostatsRequestBuilder(p, a), (b, c) -> b.get(rc -> c.accept(rc)), r -> r.getItems(), r -> r.getMeta(), ClientContext.query(new ListQuery(), options), request);
     }
 
     /**
@@ -642,7 +642,7 @@ public final class ThermostatsResource {
      * Registers a LoRaWAN thermostat by its DevEUI.
      */
     public eu.tillor.sdk.generated.models.Thermostat create(eu.tillor.sdk.generated.orgs.item.thermostats.ThermostatsPostRequestBody body, RequestOptions request) {
-        return ctx.send(Ops.O353, new String[] {}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.thermostats.ThermostatsRequestBuilder(p, a), (b, c) -> b.post(body, rc -> c.accept(rc)), null, request);
+        return ctx.send(Ops.O355, new String[] {}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.thermostats.ThermostatsRequestBuilder(p, a), (b, c) -> b.post(body, rc -> c.accept(rc)), null, request);
     }
 
     /**
@@ -695,7 +695,7 @@ public final class ThermostatsResource {
      * Retrieves a thermostat by its ID, with its latest reported state and the unconfirmed desired values in `pendingSettings`.
      */
     public eu.tillor.sdk.generated.models.ThermostatWithRelations get(String id, Consumer<GetQuery> options, RequestOptions request) {
-        return ctx.send(Ops.O354, new String[] {id}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.thermostats.item.ThermostatsItemRequestBuilder(p, a), (b, c) -> b.get(rc -> c.accept(rc)), ClientContext.query(new GetQuery(), options), request);
+        return ctx.send(Ops.O356, new String[] {id}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.thermostats.item.ThermostatsItemRequestBuilder(p, a), (b, c) -> b.get(rc -> c.accept(rc)), ClientContext.query(new GetQuery(), options), request);
     }
 
     /**
@@ -722,7 +722,7 @@ public final class ThermostatsResource {
      * Deletes a thermostat. The device itself keeps its settings.
      */
     public eu.tillor.sdk.generated.models.Thermostat delete(String id, RequestOptions request) {
-        return ctx.send(Ops.O355, new String[] {id}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.thermostats.item.ThermostatsItemRequestBuilder(p, a), (b, c) -> b.delete(rc -> c.accept(rc)), null, request);
+        return ctx.send(Ops.O357, new String[] {id}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.thermostats.item.ThermostatsItemRequestBuilder(p, a), (b, c) -> b.delete(rc -> c.accept(rc)), null, request);
     }
 
     /**
@@ -740,7 +740,7 @@ public final class ThermostatsResource {
      * Renames a thermostat, or assigns it to a terrain or removes it from one.
      */
     public eu.tillor.sdk.generated.models.Thermostat update(String id, eu.tillor.sdk.generated.orgs.item.thermostats.item.ThermostatsPatchRequestBody body, RequestOptions request) {
-        return ctx.send(Ops.O356, new String[] {id}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.thermostats.item.ThermostatsItemRequestBuilder(p, a), (b, c) -> b.patch(body, rc -> c.accept(rc)), null, request);
+        return ctx.send(Ops.O358, new String[] {id}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.thermostats.item.ThermostatsItemRequestBuilder(p, a), (b, c) -> b.patch(body, rc -> c.accept(rc)), null, request);
     }
 
     /**
@@ -758,7 +758,7 @@ public final class ThermostatsResource {
      * Saves a command and returns at once; it is sent right away, or once the previous downlink to the device is settled. A setting becomes the desired value, replaces the unconfirmed one before it and is sent again until the device confirms it; an action is sent once. Returns the saved commands: one per schedule slot, plan, button or other entry, and none when a setting is only set back to what the device reports before anything was sent. Commands that touch the installation also need `thermostats:write`.
      */
     public java.util.List<eu.tillor.sdk.generated.models.ThermostatCommand> sendCommand(String id, eu.tillor.sdk.generated.orgs.item.thermostats.item.commands.CommandsPostRequestBody body, RequestOptions request) {
-        return ctx.send(Ops.O357, new String[] {id}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.thermostats.item.commands.CommandsRequestBuilder(p, a), (b, c) -> b.post(body, rc -> c.accept(rc)), null, request);
+        return ctx.send(Ops.O359, new String[] {id}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.thermostats.item.commands.CommandsRequestBuilder(p, a), (b, c) -> b.post(body, rc -> c.accept(rc)), null, request);
     }
 
     /**
@@ -776,7 +776,7 @@ public final class ThermostatsResource {
      * Discards an unconfirmed desired value, which is then no longer sent, or an action that was not sent yet. What the device already received stays. Needs the permissions that sending the command needs.
      */
     public eu.tillor.sdk.generated.models.ThermostatCommand cancelCommand(String id, String commandId, RequestOptions request) {
-        return ctx.send(Ops.O358, new String[] {id, commandId}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.thermostats.item.commands.item.cancel.CancelRequestBuilder(p, a), (b, c) -> b.post(rc -> c.accept(rc)), null, request);
+        return ctx.send(Ops.O360, new String[] {id, commandId}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.thermostats.item.commands.item.cancel.CancelRequestBuilder(p, a), (b, c) -> b.post(rc -> c.accept(rc)), null, request);
     }
 
     /**

@@ -20,7 +20,7 @@ public final class OrganizationSettingsWalletPassBackgroundResource {
      * Returns whether a custom Apple Wallet Poster Generic background is configured.
      */
     public eu.tillor.sdk.generated.orgs.item.organizationsettings.walletpassbackground.WalletPassBackgroundGetResponse get(RequestOptions request) {
-        return ctx.send(Ops.O652, new String[] {}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.organizationsettings.walletpassbackground.WalletPassBackgroundRequestBuilder(p, a), (b, c) -> b.get(rc -> c.accept(rc)), null, request);
+        return ctx.send(Ops.O655, new String[] {}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.organizationsettings.walletpassbackground.WalletPassBackgroundRequestBuilder(p, a), (b, c) -> b.get(rc -> c.accept(rc)), null, request);
     }
 
     /**
@@ -38,7 +38,7 @@ public final class OrganizationSettingsWalletPassBackgroundResource {
      * Uploads a custom background image for Apple Wallet Poster Generic passes (JPEG, PNG, or WebP). Large images are downscaled server-side to a 4× &#64;3x master before storage.
      */
     public eu.tillor.sdk.generated.models.DeleteWalletPassBackground upload(java.util.Map<String, ?> body, RequestOptions request) {
-        return ctx.send(Ops.O653, new String[] {}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.organizationsettings.walletpassbackground.WalletPassBackgroundRequestBuilder(p, a), (b, c) -> b.post(ClientContext.multipart(body), rc -> c.accept(rc)), null, request);
+        return ctx.send(Ops.O656, new String[] {}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.organizationsettings.walletpassbackground.WalletPassBackgroundRequestBuilder(p, a), (b, c) -> b.post(ClientContext.multipart(body), rc -> c.accept(rc)), null, request);
     }
 
     /**
@@ -56,7 +56,7 @@ public final class OrganizationSettingsWalletPassBackgroundResource {
      * Removes the custom Apple Wallet background and restores the default gradient.
      */
     public eu.tillor.sdk.generated.models.DeleteWalletPassBackground delete(eu.tillor.sdk.generated.orgs.item.organizationsettings.walletpassbackground.WalletPassBackgroundDeleteRequestBody body, RequestOptions request) {
-        return ctx.send(Ops.O654, new String[] {}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.organizationsettings.walletpassbackground.WalletPassBackgroundRequestBuilder(p, a), (b, c) -> b.delete(body, rc -> c.accept(rc)), null, request);
+        return ctx.send(Ops.O657, new String[] {}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.organizationsettings.walletpassbackground.WalletPassBackgroundRequestBuilder(p, a), (b, c) -> b.delete(body, rc -> c.accept(rc)), null, request);
     }
 
     /**
@@ -74,7 +74,7 @@ public final class OrganizationSettingsWalletPassBackgroundResource {
      * Returns the uploaded Apple Wallet background image for settings preview.
      */
     public java.io.InputStream getPreview(RequestOptions request) {
-        return ctx.send(Ops.O655, new String[] {}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.organizationsettings.walletpassbackground.preview.PreviewRequestBuilder(p, a), (b, c) -> b.get(rc -> c.accept(rc)), null, request);
+        return ctx.send(Ops.O658, new String[] {}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.organizationsettings.walletpassbackground.preview.PreviewRequestBuilder(p, a), (b, c) -> b.get(rc -> c.accept(rc)), null, request);
     }
 
     /**

@@ -39,7 +39,7 @@ public class BlockedRequestBuilder extends BaseRequestBuilder {
         super(requestAdapter, "{+baseurl}/orgs/{organizationId}/nfc-tags/{%2Did}/self-service/blocked", rawUrl);
     }
     /**
-     * Sets whether an NFC tag is blocked or unblocked.
+     * Blocks an NFC tag for whoever holds its verification code (a lost card or phone). blocked=false is refused: only staff with nfc-tags:write unblock a tag.
      * @param body The request body
      * @return a {@link NfcTag}
      * @throws TillorError When receiving a 400 status code
@@ -59,7 +59,7 @@ public class BlockedRequestBuilder extends BaseRequestBuilder {
         return put(body, null);
     }
     /**
-     * Sets whether an NFC tag is blocked or unblocked.
+     * Blocks an NFC tag for whoever holds its verification code (a lost card or phone). blocked=false is refused: only staff with nfc-tags:write unblock a tag.
      * @param body The request body
      * @param requestConfiguration Configuration for the request such as headers, query parameters, and middleware options.
      * @return a {@link NfcTag}
@@ -94,7 +94,7 @@ public class BlockedRequestBuilder extends BaseRequestBuilder {
         return this.requestAdapter.send(requestInfo, errorMapping, NfcTag::createFromDiscriminatorValue);
     }
     /**
-     * Sets whether an NFC tag is blocked or unblocked.
+     * Blocks an NFC tag for whoever holds its verification code (a lost card or phone). blocked=false is refused: only staff with nfc-tags:write unblock a tag.
      * @param body The request body
      * @return a {@link RequestInformation}
      */
@@ -103,7 +103,7 @@ public class BlockedRequestBuilder extends BaseRequestBuilder {
         return toPutRequestInformation(body, null);
     }
     /**
-     * Sets whether an NFC tag is blocked or unblocked.
+     * Blocks an NFC tag for whoever holds its verification code (a lost card or phone). blocked=false is refused: only staff with nfc-tags:write unblock a tag.
      * @param body The request body
      * @param requestConfiguration Configuration for the request such as headers, query parameters, and middleware options.
      * @return a {@link RequestInformation}

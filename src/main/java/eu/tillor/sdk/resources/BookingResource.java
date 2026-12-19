@@ -55,7 +55,7 @@ public final class BookingResource {
      * Returns the public widget key, the hosted booking page URL and the script snippet that embeds the booking widget on an external site.
      */
     public eu.tillor.sdk.generated.orgs.item.booking.embed.EmbedGetResponse getEmbed(RequestOptions request) {
-        return ctx.send(Ops.O391, new String[] {}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.booking.embed.EmbedRequestBuilder(p, a), (b, c) -> b.get(rc -> c.accept(rc)), null, request);
+        return ctx.send(Ops.O393, new String[] {}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.booking.embed.EmbedRequestBuilder(p, a), (b, c) -> b.get(rc -> c.accept(rc)), null, request);
     }
 
     /**
@@ -73,7 +73,7 @@ public final class BookingResource {
      * Accommodation types with their online-booking settings, rates, extras, promo codes and closures.
      */
     public eu.tillor.sdk.generated.orgs.item.booking.catalog.CatalogGetResponse getCatalog(RequestOptions request) {
-        return ctx.send(Ops.O392, new String[] {}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.booking.catalog.CatalogRequestBuilder(p, a), (b, c) -> b.get(rc -> c.accept(rc)), null, request);
+        return ctx.send(Ops.O394, new String[] {}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.booking.catalog.CatalogRequestBuilder(p, a), (b, c) -> b.get(rc -> c.accept(rc)), null, request);
     }
 
     /**

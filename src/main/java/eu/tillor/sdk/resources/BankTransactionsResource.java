@@ -240,7 +240,7 @@ public final class BankTransactionsResource {
      * Lists bank account transactions with filtering, sorting, and pagination
      */
     public eu.tillor.sdk.Page<eu.tillor.sdk.generated.models.BankAccountTransactionWithPaymentAndPaymentReportAndTasks> page(Consumer<ListQuery> options, RequestOptions request) {
-        return ctx.page(Ops.O482, new String[] {}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.banktransactions.BankTransactionsRequestBuilder(p, a), (b, c) -> b.get(rc -> c.accept(rc)), r -> r.getItems(), r -> r.getMeta(), ClientContext.query(new ListQuery(), options), request);
+        return ctx.page(Ops.O484, new String[] {}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.banktransactions.BankTransactionsRequestBuilder(p, a), (b, c) -> b.get(rc -> c.accept(rc)), r -> r.getItems(), r -> r.getMeta(), ClientContext.query(new ListQuery(), options), request);
     }
 
     /**
@@ -267,7 +267,7 @@ public final class BankTransactionsResource {
      * Lists bank account transactions with filtering, sorting, and pagination
      */
     public eu.tillor.sdk.PageIterable<eu.tillor.sdk.generated.models.BankAccountTransactionWithPaymentAndPaymentReportAndTasks> iterate(Consumer<ListQuery> options, RequestOptions request) {
-        return ctx.iterate(Ops.O482, new String[] {}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.banktransactions.BankTransactionsRequestBuilder(p, a), (b, c) -> b.get(rc -> c.accept(rc)), r -> r.getItems(), r -> r.getMeta(), ClientContext.query(new ListQuery(), options), request);
+        return ctx.iterate(Ops.O484, new String[] {}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.banktransactions.BankTransactionsRequestBuilder(p, a), (b, c) -> b.get(rc -> c.accept(rc)), r -> r.getItems(), r -> r.getMeta(), ClientContext.query(new ListQuery(), options), request);
     }
 
     /**
@@ -328,7 +328,7 @@ public final class BankTransactionsResource {
      * Get a bank account transaction by ID
      */
     public eu.tillor.sdk.generated.models.BankAccountTransactionWithPaymentAndPaymentReportAndTasks get(String id, Consumer<GetQuery> options, RequestOptions request) {
-        return ctx.send(Ops.O483, new String[] {id}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.banktransactions.item.BankTransactionsItemRequestBuilder(p, a), (b, c) -> b.get(rc -> c.accept(rc)), ClientContext.query(new GetQuery(), options), request);
+        return ctx.send(Ops.O485, new String[] {id}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.banktransactions.item.BankTransactionsItemRequestBuilder(p, a), (b, c) -> b.get(rc -> c.accept(rc)), ClientContext.query(new GetQuery(), options), request);
     }
 
     /**
@@ -355,7 +355,7 @@ public final class BankTransactionsResource {
      * Starts a background run that requests a fresh bank synchronization for all linked accounts and imports the transactions into Tillor. Returns the run with a read-only token to follow it over Trigger.dev realtime.
      */
     public eu.tillor.sdk.generated.orgs.item.banktransactions.sync.SyncPostResponse sync(RequestOptions request) {
-        return ctx.send(Ops.O484, new String[] {}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.banktransactions.sync.SyncRequestBuilder(p, a), (b, c) -> b.post(rc -> c.accept(rc)), null, request);
+        return ctx.send(Ops.O486, new String[] {}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.banktransactions.sync.SyncRequestBuilder(p, a), (b, c) -> b.post(rc -> c.accept(rc)), null, request);
     }
 
     /**
@@ -373,7 +373,7 @@ public final class BankTransactionsResource {
      * Creates or reuses a Ponto bank-transfer payment for the transaction and assigns it to a booked invoice. Manual assignment allows later unassignment from the payment or bank transactions table.
      */
     public eu.tillor.sdk.generated.orgs.item.banktransactions.item.assigninvoice.AssignInvoicePostResponse assignToInvoice(String id, eu.tillor.sdk.generated.orgs.item.banktransactions.item.assigninvoice.AssignInvoicePostRequestBody body, RequestOptions request) {
-        return ctx.send(Ops.O485, new String[] {id}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.banktransactions.item.assigninvoice.AssignInvoiceRequestBuilder(p, a), (b, c) -> b.post(body, rc -> c.accept(rc)), null, request);
+        return ctx.send(Ops.O487, new String[] {id}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.banktransactions.item.assigninvoice.AssignInvoiceRequestBuilder(p, a), (b, c) -> b.post(body, rc -> c.accept(rc)), null, request);
     }
 
     /**

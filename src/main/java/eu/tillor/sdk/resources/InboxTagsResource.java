@@ -191,7 +191,7 @@ public final class InboxTagsResource {
      * Lists organization-wide inbox tags used to label conversation threads.
      */
     public eu.tillor.sdk.Page<eu.tillor.sdk.generated.orgs.item.inbox.tags.TagsGetResponseItems> page(Consumer<ListQuery> options, RequestOptions request) {
-        return ctx.page(Ops.O204, new String[] {}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.inbox.tags.TagsRequestBuilder(p, a), (b, c) -> b.get(rc -> c.accept(rc)), r -> r.getItems(), r -> r.getMeta(), ClientContext.query(new ListQuery(), options), request);
+        return ctx.page(Ops.O206, new String[] {}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.inbox.tags.TagsRequestBuilder(p, a), (b, c) -> b.get(rc -> c.accept(rc)), r -> r.getItems(), r -> r.getMeta(), ClientContext.query(new ListQuery(), options), request);
     }
 
     /**
@@ -218,7 +218,7 @@ public final class InboxTagsResource {
      * Lists organization-wide inbox tags used to label conversation threads.
      */
     public eu.tillor.sdk.PageIterable<eu.tillor.sdk.generated.orgs.item.inbox.tags.TagsGetResponseItems> iterate(Consumer<ListQuery> options, RequestOptions request) {
-        return ctx.iterate(Ops.O204, new String[] {}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.inbox.tags.TagsRequestBuilder(p, a), (b, c) -> b.get(rc -> c.accept(rc)), r -> r.getItems(), r -> r.getMeta(), ClientContext.query(new ListQuery(), options), request);
+        return ctx.iterate(Ops.O206, new String[] {}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.inbox.tags.TagsRequestBuilder(p, a), (b, c) -> b.get(rc -> c.accept(rc)), r -> r.getItems(), r -> r.getMeta(), ClientContext.query(new ListQuery(), options), request);
     }
 
     /**
@@ -245,7 +245,7 @@ public final class InboxTagsResource {
      * Creates an organization-wide inbox tag. Set `aiCanApply` to allow the inbox AI assistant to add this tag after replies.
      */
     public eu.tillor.sdk.generated.orgs.item.inbox.tags.TagsPostResponse create(eu.tillor.sdk.generated.orgs.item.inbox.tags.TagsPostRequestBody body, RequestOptions request) {
-        return ctx.send(Ops.O205, new String[] {}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.inbox.tags.TagsRequestBuilder(p, a), (b, c) -> b.post(body, rc -> c.accept(rc)), null, request);
+        return ctx.send(Ops.O207, new String[] {}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.inbox.tags.TagsRequestBuilder(p, a), (b, c) -> b.post(body, rc -> c.accept(rc)), null, request);
     }
 
     /**
@@ -297,7 +297,7 @@ public final class InboxTagsResource {
      * Returns a single organization-wide inbox tag by id.
      */
     public eu.tillor.sdk.generated.orgs.item.inbox.tags.item.TagsGetResponse get(String id, Consumer<GetQuery> options, RequestOptions request) {
-        return ctx.send(Ops.O206, new String[] {id}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.inbox.tags.item.TagsItemRequestBuilder(p, a), (b, c) -> b.get(rc -> c.accept(rc)), ClientContext.query(new GetQuery(), options), request);
+        return ctx.send(Ops.O208, new String[] {id}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.inbox.tags.item.TagsItemRequestBuilder(p, a), (b, c) -> b.get(rc -> c.accept(rc)), ClientContext.query(new GetQuery(), options), request);
     }
 
     /**
@@ -324,7 +324,7 @@ public final class InboxTagsResource {
      * Deletes an organization-wide inbox tag and removes it from all conversation threads.
      */
     public java.io.InputStream delete(String id, RequestOptions request) {
-        return ctx.send(Ops.O207, new String[] {id}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.inbox.tags.item.TagsItemRequestBuilder(p, a), (b, c) -> b.delete(rc -> c.accept(rc)), null, request);
+        return ctx.send(Ops.O209, new String[] {id}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.inbox.tags.item.TagsItemRequestBuilder(p, a), (b, c) -> b.delete(rc -> c.accept(rc)), null, request);
     }
 
     /**
@@ -342,7 +342,7 @@ public final class InboxTagsResource {
      * Updates an organization-wide inbox tag name, color, or AI applicability.
      */
     public eu.tillor.sdk.generated.orgs.item.inbox.tags.item.TagsPatchResponse update(String id, eu.tillor.sdk.generated.orgs.item.inbox.tags.item.TagsPatchRequestBody body, RequestOptions request) {
-        return ctx.send(Ops.O208, new String[] {id}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.inbox.tags.item.TagsItemRequestBuilder(p, a), (b, c) -> b.patch(body, rc -> c.accept(rc)), null, request);
+        return ctx.send(Ops.O210, new String[] {id}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.inbox.tags.item.TagsItemRequestBuilder(p, a), (b, c) -> b.patch(body, rc -> c.accept(rc)), null, request);
     }
 
     /**

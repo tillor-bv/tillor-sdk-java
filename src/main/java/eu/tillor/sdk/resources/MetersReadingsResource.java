@@ -55,7 +55,7 @@ public final class MetersReadingsResource {
      * Gets readings for a meter within an optional date range.
      */
     public java.util.List<eu.tillor.sdk.generated.orgs.item.meters.item.readings.Readings> list(String meterId, Consumer<ListQuery> options, RequestOptions request) {
-        return ctx.send(Ops.O308, new String[] {meterId}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.meters.item.readings.ReadingsRequestBuilder(p, a), (b, c) -> b.get(rc -> c.accept(rc)), ClientContext.query(new ListQuery(), options), request);
+        return ctx.send(Ops.O310, new String[] {meterId}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.meters.item.readings.ReadingsRequestBuilder(p, a), (b, c) -> b.get(rc -> c.accept(rc)), ClientContext.query(new ListQuery(), options), request);
     }
 
     /**
@@ -82,7 +82,7 @@ public final class MetersReadingsResource {
      * Adds readings for a meter.
      */
     public eu.tillor.sdk.generated.models.MeterWithLastReading create(String meterId, eu.tillor.sdk.generated.orgs.item.meters.item.readings.ReadingsPostRequestBody body, RequestOptions request) {
-        return ctx.send(Ops.O309, new String[] {meterId}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.meters.item.readings.ReadingsRequestBuilder(p, a), (b, c) -> b.post(body, rc -> c.accept(rc)), null, request);
+        return ctx.send(Ops.O311, new String[] {meterId}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.meters.item.readings.ReadingsRequestBuilder(p, a), (b, c) -> b.post(body, rc -> c.accept(rc)), null, request);
     }
 
     /**
@@ -100,7 +100,7 @@ public final class MetersReadingsResource {
      * Deletes a reading for a meter.
      */
     public eu.tillor.sdk.generated.models.MeterReading delete(String id, RequestOptions request) {
-        return ctx.send(Ops.O310, new String[] {id}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.meters.readings.item.ReadingsItemRequestBuilder(p, a), (b, c) -> b.delete(rc -> c.accept(rc)), null, request);
+        return ctx.send(Ops.O312, new String[] {id}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.meters.readings.item.ReadingsItemRequestBuilder(p, a), (b, c) -> b.delete(rc -> c.accept(rc)), null, request);
     }
 
     /**
@@ -118,7 +118,7 @@ public final class MetersReadingsResource {
      * Gets the last reading for a meter.
      */
     public eu.tillor.sdk.generated.orgs.item.meters.item.readings.last.LastGetResponse getLast(String meterId, RequestOptions request) {
-        return ctx.send(Ops.O311, new String[] {meterId}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.meters.item.readings.last.LastRequestBuilder(p, a), (b, c) -> b.get(rc -> c.accept(rc)), null, request);
+        return ctx.send(Ops.O313, new String[] {meterId}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.meters.item.readings.last.LastRequestBuilder(p, a), (b, c) -> b.get(rc -> c.accept(rc)), null, request);
     }
 
     /**

@@ -39,7 +39,7 @@ public class ReferencesRequestBuilder extends BaseRequestBuilder {
         super(requestAdapter, "{+baseurl}/orgs/{organizationId}/custom-fields/references?ids={ids}&target={target}", rawUrl);
     }
     /**
-     * Display names for the records a REFERENCE field points at; a deleted record yields a null label.
+     * Display names for the records a REFERENCE field points at; a deleted record yields a null label, a record the caller may not read a null label with `restricted: true`.
      * @return a {@link java.util.List<References>}
      * @throws TillorError When receiving a 400 status code
      * @throws TillorError When receiving a 401 status code
@@ -58,7 +58,7 @@ public class ReferencesRequestBuilder extends BaseRequestBuilder {
         return get(null);
     }
     /**
-     * Display names for the records a REFERENCE field points at; a deleted record yields a null label.
+     * Display names for the records a REFERENCE field points at; a deleted record yields a null label, a record the caller may not read a null label with `restricted: true`.
      * @param requestConfiguration Configuration for the request such as headers, query parameters, and middleware options.
      * @return a {@link java.util.List<References>}
      * @throws TillorError When receiving a 400 status code
@@ -91,7 +91,7 @@ public class ReferencesRequestBuilder extends BaseRequestBuilder {
         return this.requestAdapter.sendCollection(requestInfo, errorMapping, References::createFromDiscriminatorValue);
     }
     /**
-     * Display names for the records a REFERENCE field points at; a deleted record yields a null label.
+     * Display names for the records a REFERENCE field points at; a deleted record yields a null label, a record the caller may not read a null label with `restricted: true`.
      * @return a {@link RequestInformation}
      */
     @jakarta.annotation.Nonnull
@@ -99,7 +99,7 @@ public class ReferencesRequestBuilder extends BaseRequestBuilder {
         return toGetRequestInformation(null);
     }
     /**
-     * Display names for the records a REFERENCE field points at; a deleted record yields a null label.
+     * Display names for the records a REFERENCE field points at; a deleted record yields a null label, a record the caller may not read a null label with `restricted: true`.
      * @param requestConfiguration Configuration for the request such as headers, query parameters, and middleware options.
      * @return a {@link RequestInformation}
      */
@@ -121,7 +121,7 @@ public class ReferencesRequestBuilder extends BaseRequestBuilder {
         return new ReferencesRequestBuilder(rawUrl, requestAdapter);
     }
     /**
-     * Display names for the records a REFERENCE field points at; a deleted record yields a null label.
+     * Display names for the records a REFERENCE field points at; a deleted record yields a null label, a record the caller may not read a null label with `restricted: true`.
      */
     @jakarta.annotation.Generated("com.microsoft.kiota")
     public class GetQueryParameters implements QueryParameters {

@@ -80,7 +80,7 @@ public final class TaskViewsGroupsResource {
      * Resolves a saved view or an unsaved draft definition into grouped, paginated tasks.
      */
     public eu.tillor.sdk.generated.orgs.item.taskviews.groups.GroupsGetResponse list(Consumer<ListQuery> options, RequestOptions request) {
-        return ctx.send(Ops.O91, new String[] {}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.taskviews.groups.GroupsRequestBuilder(p, a), (b, c) -> b.get(rc -> c.accept(rc)), ClientContext.query(new ListQuery(), options), request);
+        return ctx.send(Ops.O93, new String[] {}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.taskviews.groups.GroupsRequestBuilder(p, a), (b, c) -> b.get(rc -> c.accept(rc)), ClientContext.query(new ListQuery(), options), request);
     }
 
     /**

@@ -20,7 +20,7 @@ public final class NfcTagTopUpResource {
      * Creates the online payment for a top-up of an NFC tag, for whoever holds the tag's verification code: the provider page to open, and a QR code or app link when the method allows finishing in place. No invoice exists until the payment is paid; then the top-up is invoiced and the tag credited. Repeating a request with the same topupId returns the first payment.
      */
     public eu.tillor.sdk.generated.orgs.item.nfctags.item.topup.TopUpPostResponse startCheckout(String nfcTagId, eu.tillor.sdk.generated.orgs.item.nfctags.item.topup.TopUpPostRequestBody body, RequestOptions request) {
-        return ctx.send(Ops.O151, new String[] {nfcTagId}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.nfctags.item.topup.TopUpRequestBuilder(p, a), (b, c) -> b.post(body, rc -> c.accept(rc)), null, request);
+        return ctx.send(Ops.O153, new String[] {nfcTagId}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.nfctags.item.topup.TopUpRequestBuilder(p, a), (b, c) -> b.post(body, rc -> c.accept(rc)), null, request);
     }
 
     /**
@@ -53,7 +53,7 @@ public final class NfcTagTopUpResource {
      * Where a top-up payment stands: open, pending at the provider, settled (paid, invoiced and credited) or failed.
      */
     public eu.tillor.sdk.generated.orgs.item.nfctags.item.topup.item.WithPaymentGetResponse getCheckoutState(String nfcTagId, String paymentId, Consumer<GetCheckoutStateQuery> options, RequestOptions request) {
-        return ctx.send(Ops.O152, new String[] {nfcTagId, paymentId}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.nfctags.item.topup.item.WithPaymentItemRequestBuilder(p, a), (b, c) -> b.get(rc -> c.accept(rc)), ClientContext.query(new GetCheckoutStateQuery(), options), request);
+        return ctx.send(Ops.O154, new String[] {nfcTagId, paymentId}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.nfctags.item.topup.item.WithPaymentItemRequestBuilder(p, a), (b, c) -> b.get(rc -> c.accept(rc)), ClientContext.query(new GetCheckoutStateQuery(), options), request);
     }
 
     /**

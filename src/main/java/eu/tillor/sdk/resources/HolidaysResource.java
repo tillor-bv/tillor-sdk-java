@@ -83,7 +83,7 @@ public final class HolidaysResource {
      * Lists public or school holidays for the organization country and locale from OpenHolidays API. Country and language default from organization settings; optional overrides apply per request.
      */
     public eu.tillor.sdk.generated.orgs.item.holidays.HolidaysGetResponse list(Consumer<ListQuery> options, RequestOptions request) {
-        return ctx.send(Ops.O390, new String[] {}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.holidays.HolidaysRequestBuilder(p, a), (b, c) -> b.get(rc -> c.accept(rc)), ClientContext.query(new ListQuery(), options), request);
+        return ctx.send(Ops.O392, new String[] {}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.holidays.HolidaysRequestBuilder(p, a), (b, c) -> b.get(rc -> c.accept(rc)), ClientContext.query(new ListQuery(), options), request);
     }
 
     /**

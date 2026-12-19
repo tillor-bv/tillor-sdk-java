@@ -20,7 +20,7 @@ public final class SignatureRequestsSignersResource {
      * Sends the signer whose turn it is a new signing link; the previous link stops working.
      */
     public java.io.InputStream remind(String signerId, RequestOptions request) {
-        return ctx.send(Ops.O438, new String[] {signerId}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.signaturerequests.signers.item.remind.RemindRequestBuilder(p, a), (b, c) -> b.post(rc -> c.accept(rc)), null, request);
+        return ctx.send(Ops.O440, new String[] {signerId}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.signaturerequests.signers.item.remind.RemindRequestBuilder(p, a), (b, c) -> b.post(rc -> c.accept(rc)), null, request);
     }
 
     /**
@@ -38,7 +38,7 @@ public final class SignatureRequestsSignersResource {
      * Opens the signing page of the signer whose turn it is on the on-site tablets of the organization. With `skipVerification` the staff member vouches for the signer's identity and no code is asked.
      */
     public java.io.InputStream sendToTablet(String signerId, eu.tillor.sdk.generated.orgs.item.signaturerequests.signers.item.sendtotablet.SendToTabletPostRequestBody body, RequestOptions request) {
-        return ctx.send(Ops.O439, new String[] {signerId}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.signaturerequests.signers.item.sendtotablet.SendToTabletRequestBuilder(p, a), (b, c) -> b.post(body, rc -> c.accept(rc)), null, request);
+        return ctx.send(Ops.O441, new String[] {signerId}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.signaturerequests.signers.item.sendtotablet.SendToTabletRequestBuilder(p, a), (b, c) -> b.post(body, rc -> c.accept(rc)), null, request);
     }
 
     /**
@@ -56,7 +56,7 @@ public final class SignatureRequestsSignersResource {
      * What the on-site tablet opens for a signer: their signing page, marked as on-site for the device user, plus the name to show. The signer still confirms with a verification code.
      */
     public eu.tillor.sdk.generated.orgs.item.signaturerequests.signers.item.tabletsession.TabletSessionPostResponse startTabletSession(String signerId, RequestOptions request) {
-        return ctx.send(Ops.O440, new String[] {signerId}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.signaturerequests.signers.item.tabletsession.TabletSessionRequestBuilder(p, a), (b, c) -> b.post(rc -> c.accept(rc)), null, request);
+        return ctx.send(Ops.O442, new String[] {signerId}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.signaturerequests.signers.item.tabletsession.TabletSessionRequestBuilder(p, a), (b, c) -> b.post(rc -> c.accept(rc)), null, request);
     }
 
     /**

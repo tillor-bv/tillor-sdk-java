@@ -250,16 +250,16 @@ public final class AutomationRunsResource {
     /**
      * List Automation Runs
      *
-     * Lists automation runs with what each step did; filter by automationId. Needs automations:read (viewing) or automations:write (changing).
+     * Lists automation runs with what each step did; filter by automationId. With automations:write the runs carry the data each step read and wrote (HTTP responses, filled-in values); with only automations:read they show which steps ran and how, with that data replaced by ••••.
      */
     public eu.tillor.sdk.Page<eu.tillor.sdk.generated.orgs.item.automationruns.AutomationRunsGetResponseItems> page(Consumer<ListQuery> options, RequestOptions request) {
-        return ctx.page(Ops.O631, new String[] {}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.automationruns.AutomationRunsRequestBuilder(p, a), (b, c) -> b.get(rc -> c.accept(rc)), r -> r.getItems(), r -> r.getMeta(), ClientContext.query(new ListQuery(), options), request);
+        return ctx.page(Ops.O634, new String[] {}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.automationruns.AutomationRunsRequestBuilder(p, a), (b, c) -> b.get(rc -> c.accept(rc)), r -> r.getItems(), r -> r.getMeta(), ClientContext.query(new ListQuery(), options), request);
     }
 
     /**
      * List Automation Runs
      *
-     * Lists automation runs with what each step did; filter by automationId. Needs automations:read (viewing) or automations:write (changing).
+     * Lists automation runs with what each step did; filter by automationId. With automations:write the runs carry the data each step read and wrote (HTTP responses, filled-in values); with only automations:read they show which steps ran and how, with that data replaced by ••••.
      */
     public eu.tillor.sdk.Page<eu.tillor.sdk.generated.orgs.item.automationruns.AutomationRunsGetResponseItems> page(Consumer<ListQuery> options) {
         return page(options, null);
@@ -268,7 +268,7 @@ public final class AutomationRunsResource {
     /**
      * List Automation Runs
      *
-     * Lists automation runs with what each step did; filter by automationId. Needs automations:read (viewing) or automations:write (changing).
+     * Lists automation runs with what each step did; filter by automationId. With automations:write the runs carry the data each step read and wrote (HTTP responses, filled-in values); with only automations:read they show which steps ran and how, with that data replaced by ••••.
      */
     public eu.tillor.sdk.Page<eu.tillor.sdk.generated.orgs.item.automationruns.AutomationRunsGetResponseItems> page() {
         return page(null, null);
@@ -277,16 +277,16 @@ public final class AutomationRunsResource {
     /**
      * List Automation Runs
      *
-     * Lists automation runs with what each step did; filter by automationId. Needs automations:read (viewing) or automations:write (changing).
+     * Lists automation runs with what each step did; filter by automationId. With automations:write the runs carry the data each step read and wrote (HTTP responses, filled-in values); with only automations:read they show which steps ran and how, with that data replaced by ••••.
      */
     public eu.tillor.sdk.PageIterable<eu.tillor.sdk.generated.orgs.item.automationruns.AutomationRunsGetResponseItems> iterate(Consumer<ListQuery> options, RequestOptions request) {
-        return ctx.iterate(Ops.O631, new String[] {}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.automationruns.AutomationRunsRequestBuilder(p, a), (b, c) -> b.get(rc -> c.accept(rc)), r -> r.getItems(), r -> r.getMeta(), ClientContext.query(new ListQuery(), options), request);
+        return ctx.iterate(Ops.O634, new String[] {}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.automationruns.AutomationRunsRequestBuilder(p, a), (b, c) -> b.get(rc -> c.accept(rc)), r -> r.getItems(), r -> r.getMeta(), ClientContext.query(new ListQuery(), options), request);
     }
 
     /**
      * List Automation Runs
      *
-     * Lists automation runs with what each step did; filter by automationId. Needs automations:read (viewing) or automations:write (changing).
+     * Lists automation runs with what each step did; filter by automationId. With automations:write the runs carry the data each step read and wrote (HTTP responses, filled-in values); with only automations:read they show which steps ran and how, with that data replaced by ••••.
      */
     public eu.tillor.sdk.PageIterable<eu.tillor.sdk.generated.orgs.item.automationruns.AutomationRunsGetResponseItems> iterate(Consumer<ListQuery> options) {
         return iterate(options, null);
@@ -295,7 +295,7 @@ public final class AutomationRunsResource {
     /**
      * List Automation Runs
      *
-     * Lists automation runs with what each step did; filter by automationId. Needs automations:read (viewing) or automations:write (changing).
+     * Lists automation runs with what each step did; filter by automationId. With automations:write the runs carry the data each step read and wrote (HTTP responses, filled-in values); with only automations:read they show which steps ran and how, with that data replaced by ••••.
      */
     public eu.tillor.sdk.PageIterable<eu.tillor.sdk.generated.orgs.item.automationruns.AutomationRunsGetResponseItems> iterate() {
         return iterate(null, null);

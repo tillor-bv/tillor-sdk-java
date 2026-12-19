@@ -20,7 +20,7 @@ public final class TasksTimeEntriesResource {
      * Lists the time logged on a task, newest day first.
      */
     public java.util.List<eu.tillor.sdk.generated.models.TaskTimeEntryWithUser> list(String taskId, RequestOptions request) {
-        return ctx.send(Ops.O72, new String[] {taskId}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.tasks.item.timeentries.TimeEntriesRequestBuilder(p, a), (b, c) -> b.get(rc -> c.accept(rc)), null, request);
+        return ctx.send(Ops.O74, new String[] {taskId}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.tasks.item.timeentries.TimeEntriesRequestBuilder(p, a), (b, c) -> b.get(rc -> c.accept(rc)), null, request);
     }
 
     /**
@@ -38,7 +38,7 @@ public final class TasksTimeEntriesResource {
      * Logs time the current user spent on a task on a given day.
      */
     public eu.tillor.sdk.generated.models.TaskTimeEntryWithUser create(String taskId, eu.tillor.sdk.generated.orgs.item.tasks.item.timeentries.TimeEntriesPostRequestBody body, RequestOptions request) {
-        return ctx.send(Ops.O73, new String[] {taskId}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.tasks.item.timeentries.TimeEntriesRequestBuilder(p, a), (b, c) -> b.post(body, rc -> c.accept(rc)), null, request);
+        return ctx.send(Ops.O75, new String[] {taskId}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.tasks.item.timeentries.TimeEntriesRequestBuilder(p, a), (b, c) -> b.post(body, rc -> c.accept(rc)), null, request);
     }
 
     /**
@@ -56,7 +56,7 @@ public final class TasksTimeEntriesResource {
      * Deletes a time entry the current user logged.
      */
     public eu.tillor.sdk.generated.models.TaskTimeEntry delete(String id, RequestOptions request) {
-        return ctx.send(Ops.O74, new String[] {id}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.tasks.timeentries.item.TimeEntriesItemRequestBuilder(p, a), (b, c) -> b.delete(rc -> c.accept(rc)), null, request);
+        return ctx.send(Ops.O76, new String[] {id}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.tasks.timeentries.item.TimeEntriesItemRequestBuilder(p, a), (b, c) -> b.delete(rc -> c.accept(rc)), null, request);
     }
 
     /**

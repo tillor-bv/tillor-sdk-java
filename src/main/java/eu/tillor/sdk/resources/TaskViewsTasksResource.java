@@ -20,7 +20,7 @@ public final class TaskViewsTasksResource {
      * Adds tasks to a manual view without changing anything else about them.
      */
     public java.io.InputStream add(String viewId, eu.tillor.sdk.generated.orgs.item.taskviews.item.tasks.TasksPostRequestBody body, RequestOptions request) {
-        return ctx.send(Ops.O92, new String[] {viewId}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.taskviews.item.tasks.TasksRequestBuilder(p, a), (b, c) -> b.post(body, rc -> c.accept(rc)), null, request);
+        return ctx.send(Ops.O94, new String[] {viewId}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.taskviews.item.tasks.TasksRequestBuilder(p, a), (b, c) -> b.post(body, rc -> c.accept(rc)), null, request);
     }
 
     /**
@@ -38,7 +38,7 @@ public final class TaskViewsTasksResource {
      * Removes tasks from a manual view. The tasks themselves are kept.
      */
     public java.io.InputStream remove(String viewId, eu.tillor.sdk.generated.orgs.item.taskviews.item.tasks.TasksDeleteRequestBody body, RequestOptions request) {
-        return ctx.send(Ops.O93, new String[] {viewId}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.taskviews.item.tasks.TasksRequestBuilder(p, a), (b, c) -> b.delete(body, rc -> c.accept(rc)), null, request);
+        return ctx.send(Ops.O95, new String[] {viewId}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.taskviews.item.tasks.TasksRequestBuilder(p, a), (b, c) -> b.delete(body, rc -> c.accept(rc)), null, request);
     }
 
     /**

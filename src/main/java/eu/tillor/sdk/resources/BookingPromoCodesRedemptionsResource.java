@@ -20,7 +20,7 @@ public final class BookingPromoCodesRedemptionsResource {
      * The reservations that used a code, newest first.
      */
     public java.util.List<eu.tillor.sdk.generated.orgs.item.booking.promocodes.item.redemptions.Redemptions> list(String id, RequestOptions request) {
-        return ctx.send(Ops.O403, new String[] {id}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.booking.promocodes.item.redemptions.RedemptionsRequestBuilder(p, a), (b, c) -> b.get(rc -> c.accept(rc)), null, request);
+        return ctx.send(Ops.O405, new String[] {id}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.booking.promocodes.item.redemptions.RedemptionsRequestBuilder(p, a), (b, c) -> b.get(rc -> c.accept(rc)), null, request);
     }
 
     /**

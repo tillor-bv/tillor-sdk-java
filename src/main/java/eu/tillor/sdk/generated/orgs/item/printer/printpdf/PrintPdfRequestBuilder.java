@@ -38,7 +38,7 @@ public class PrintPdfRequestBuilder extends BaseRequestBuilder {
         super(requestAdapter, "{+baseurl}/orgs/{organizationId}/printer/print-pdf", rawUrl);
     }
     /**
-     * Prints a PDF from a URL to the organization&apos;s printer.
+     * Prints a PDF to the organization&apos;s printer. The URL must be a Tillor preview link of this organization (`/api/storage/preview/&lt;token&gt;`, as returned by the PDF endpoints); at most 20 copies.
      * @param body The request body
      * @return a {@link PrintPdfPostResponse}
      * @throws TillorError When receiving a 400 status code
@@ -58,7 +58,7 @@ public class PrintPdfRequestBuilder extends BaseRequestBuilder {
         return post(body, null);
     }
     /**
-     * Prints a PDF from a URL to the organization&apos;s printer.
+     * Prints a PDF to the organization&apos;s printer. The URL must be a Tillor preview link of this organization (`/api/storage/preview/&lt;token&gt;`, as returned by the PDF endpoints); at most 20 copies.
      * @param body The request body
      * @param requestConfiguration Configuration for the request such as headers, query parameters, and middleware options.
      * @return a {@link PrintPdfPostResponse}
@@ -93,7 +93,7 @@ public class PrintPdfRequestBuilder extends BaseRequestBuilder {
         return this.requestAdapter.send(requestInfo, errorMapping, PrintPdfPostResponse::createFromDiscriminatorValue);
     }
     /**
-     * Prints a PDF from a URL to the organization&apos;s printer.
+     * Prints a PDF to the organization&apos;s printer. The URL must be a Tillor preview link of this organization (`/api/storage/preview/&lt;token&gt;`, as returned by the PDF endpoints); at most 20 copies.
      * @param body The request body
      * @return a {@link RequestInformation}
      */
@@ -102,7 +102,7 @@ public class PrintPdfRequestBuilder extends BaseRequestBuilder {
         return toPostRequestInformation(body, null);
     }
     /**
-     * Prints a PDF from a URL to the organization&apos;s printer.
+     * Prints a PDF to the organization&apos;s printer. The URL must be a Tillor preview link of this organization (`/api/storage/preview/&lt;token&gt;`, as returned by the PDF endpoints); at most 20 copies.
      * @param body The request body
      * @param requestConfiguration Configuration for the request such as headers, query parameters, and middleware options.
      * @return a {@link RequestInformation}

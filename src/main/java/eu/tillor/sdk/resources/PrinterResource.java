@@ -17,16 +17,16 @@ public final class PrinterResource {
     /**
      * Print PDF
      *
-     * Prints a PDF from a URL to the organization's printer.
+     * Prints a PDF to the organization's printer. The URL must be a Tillor preview link of this organization (`/api/storage/preview/&lt;token&gt;`, as returned by the PDF endpoints); at most 20 copies.
      */
     public eu.tillor.sdk.generated.orgs.item.printer.printpdf.PrintPdfPostResponse printPdf(eu.tillor.sdk.generated.orgs.item.printer.printpdf.PrintPdfPostRequestBody body, RequestOptions request) {
-        return ctx.send(Ops.O634, new String[] {}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.printer.printpdf.PrintPdfRequestBuilder(p, a), (b, c) -> b.post(body, rc -> c.accept(rc)), null, request);
+        return ctx.send(Ops.O637, new String[] {}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.printer.printpdf.PrintPdfRequestBuilder(p, a), (b, c) -> b.post(body, rc -> c.accept(rc)), null, request);
     }
 
     /**
      * Print PDF
      *
-     * Prints a PDF from a URL to the organization's printer.
+     * Prints a PDF to the organization's printer. The URL must be a Tillor preview link of this organization (`/api/storage/preview/&lt;token&gt;`, as returned by the PDF endpoints); at most 20 copies.
      */
     public eu.tillor.sdk.generated.orgs.item.printer.printpdf.PrintPdfPostResponse printPdf(eu.tillor.sdk.generated.orgs.item.printer.printpdf.PrintPdfPostRequestBody body) {
         return printPdf(body, null);

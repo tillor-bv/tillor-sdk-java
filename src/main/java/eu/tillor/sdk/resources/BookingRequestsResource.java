@@ -62,7 +62,7 @@ public final class BookingRequestsResource {
      * Reservations that came in through the website, newest first; filter by status to see open requests.
      */
     public eu.tillor.sdk.generated.orgs.item.booking.requests.RequestsGetResponse list(Consumer<ListQuery> options, RequestOptions request) {
-        return ctx.send(Ops.O407, new String[] {}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.booking.requests.RequestsRequestBuilder(p, a), (b, c) -> b.get(rc -> c.accept(rc)), ClientContext.query(new ListQuery(), options), request);
+        return ctx.send(Ops.O409, new String[] {}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.booking.requests.RequestsRequestBuilder(p, a), (b, c) -> b.get(rc -> c.accept(rc)), ClientContext.query(new ListQuery(), options), request);
     }
 
     /**
@@ -89,7 +89,7 @@ public final class BookingRequestsResource {
      * Accepts a requested stay: the terrain is checked again, the reservation is booked and the guest gets a confirmation.
      */
     public eu.tillor.sdk.generated.models.ReservationWithCustomer confirm(String id, RequestOptions request) {
-        return ctx.send(Ops.O408, new String[] {id}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.booking.requests.item.confirm.ConfirmRequestBuilder(p, a), (b, c) -> b.post(rc -> c.accept(rc)), null, request);
+        return ctx.send(Ops.O410, new String[] {id}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.booking.requests.item.confirm.ConfirmRequestBuilder(p, a), (b, c) -> b.post(rc -> c.accept(rc)), null, request);
     }
 
     /**
@@ -107,7 +107,7 @@ public final class BookingRequestsResource {
      * Cancels a requested or unpaid stay and tells the guest, with an optional message.
      */
     public eu.tillor.sdk.generated.models.ReservationWithCustomer decline(String id, eu.tillor.sdk.generated.orgs.item.booking.requests.item.decline.DeclinePostRequestBody body, RequestOptions request) {
-        return ctx.send(Ops.O409, new String[] {id}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.booking.requests.item.decline.DeclineRequestBuilder(p, a), (b, c) -> b.post(body, rc -> c.accept(rc)), null, request);
+        return ctx.send(Ops.O411, new String[] {id}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.booking.requests.item.decline.DeclineRequestBuilder(p, a), (b, c) -> b.post(body, rc -> c.accept(rc)), null, request);
     }
 
     /**
@@ -125,7 +125,7 @@ public final class BookingRequestsResource {
      * Declines the guest's cancellation request: the booking stays, the request is closed and the guest is told by e-mail (when confirmation e-mails are on), with an optional message.
      */
     public eu.tillor.sdk.generated.models.ReservationWithCustomer declineCancellation(String id, eu.tillor.sdk.generated.orgs.item.booking.requests.item.cancellationrequest.decline.DeclinePostRequestBody body, RequestOptions request) {
-        return ctx.send(Ops.O410, new String[] {id}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.booking.requests.item.cancellationrequest.decline.DeclineRequestBuilder(p, a), (b, c) -> b.post(body, rc -> c.accept(rc)), null, request);
+        return ctx.send(Ops.O412, new String[] {id}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.booking.requests.item.cancellationrequest.decline.DeclineRequestBuilder(p, a), (b, c) -> b.post(body, rc -> c.accept(rc)), null, request);
     }
 
     /**

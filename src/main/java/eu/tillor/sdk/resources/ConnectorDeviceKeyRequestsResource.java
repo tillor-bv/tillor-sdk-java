@@ -20,7 +20,7 @@ public final class ConnectorDeviceKeyRequestsResource {
      * Adopts the key of a pending connection request; `fingerprint` must be the request's. The connector gets a session at its next exchange, with a proof signed after the approval. 409 when the request was decided already or the key was adopted meanwhile, 404 for a request of another organization. Requires organization:memberships:write.
      */
     public eu.tillor.sdk.generated.orgs.item.connectordevicekeyrequests.item.approve.ApprovePostResponse approve(String id, eu.tillor.sdk.generated.orgs.item.connectordevicekeyrequests.item.approve.ApprovePostRequestBody body, RequestOptions request) {
-        return ctx.send(Ops.O499, new String[] {id}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.connectordevicekeyrequests.item.approve.ApproveRequestBuilder(p, a), (b, c) -> b.post(body, rc -> c.accept(rc)), null, request);
+        return ctx.send(Ops.O501, new String[] {id}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.connectordevicekeyrequests.item.approve.ApproveRequestBuilder(p, a), (b, c) -> b.post(body, rc -> c.accept(rc)), null, request);
     }
 
     /**
@@ -38,7 +38,7 @@ public final class ConnectorDeviceKeyRequestsResource {
      * Rejects a pending connection request; `fingerprint` must be the request's. The key gets no session and its request does not come back; the device needs a new key. 409 when the request was decided already. Requires organization:memberships:write.
      */
     public eu.tillor.sdk.generated.orgs.item.connectordevicekeyrequests.item.reject.RejectPostResponse reject(String id, eu.tillor.sdk.generated.orgs.item.connectordevicekeyrequests.item.reject.RejectPostRequestBody body, RequestOptions request) {
-        return ctx.send(Ops.O500, new String[] {id}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.connectordevicekeyrequests.item.reject.RejectRequestBuilder(p, a), (b, c) -> b.post(body, rc -> c.accept(rc)), null, request);
+        return ctx.send(Ops.O502, new String[] {id}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.connectordevicekeyrequests.item.reject.RejectRequestBuilder(p, a), (b, c) -> b.post(body, rc -> c.accept(rc)), null, request);
     }
 
     /**

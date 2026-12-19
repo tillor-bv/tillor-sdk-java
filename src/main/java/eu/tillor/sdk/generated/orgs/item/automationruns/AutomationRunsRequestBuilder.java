@@ -39,7 +39,7 @@ public class AutomationRunsRequestBuilder extends BaseRequestBuilder {
         super(requestAdapter, "{+baseurl}/orgs/{organizationId}/automation-runs{?automationId*,error*,eventKey*,finishedAt*,idempotencyKey*,include*,limit*,loopIndex*,nextNodeId*,page*,parentRunId*,resumeAt*,sortBy*,sortDir*,startedAt*,status*,subjectId*,traceId*,triggerRunId*,updatedAt*,waitEventKeys*,waitSubjectId*,wakeUpRunId*}", rawUrl);
     }
     /**
-     * Lists automation runs with what each step did; filter by automationId. Needs automations:read (viewing) or automations:write (changing).
+     * Lists automation runs with what each step did; filter by automationId. With automations:write the runs carry the data each step read and wrote (HTTP responses, filled-in values); with only automations:read they show which steps ran and how, with that data replaced by .
      * @return a {@link AutomationRunsGetResponse}
      * @throws TillorError When receiving a 400 status code
      * @throws TillorError When receiving a 401 status code
@@ -58,7 +58,7 @@ public class AutomationRunsRequestBuilder extends BaseRequestBuilder {
         return get(null);
     }
     /**
-     * Lists automation runs with what each step did; filter by automationId. Needs automations:read (viewing) or automations:write (changing).
+     * Lists automation runs with what each step did; filter by automationId. With automations:write the runs carry the data each step read and wrote (HTTP responses, filled-in values); with only automations:read they show which steps ran and how, with that data replaced by .
      * @param requestConfiguration Configuration for the request such as headers, query parameters, and middleware options.
      * @return a {@link AutomationRunsGetResponse}
      * @throws TillorError When receiving a 400 status code
@@ -91,7 +91,7 @@ public class AutomationRunsRequestBuilder extends BaseRequestBuilder {
         return this.requestAdapter.send(requestInfo, errorMapping, AutomationRunsGetResponse::createFromDiscriminatorValue);
     }
     /**
-     * Lists automation runs with what each step did; filter by automationId. Needs automations:read (viewing) or automations:write (changing).
+     * Lists automation runs with what each step did; filter by automationId. With automations:write the runs carry the data each step read and wrote (HTTP responses, filled-in values); with only automations:read they show which steps ran and how, with that data replaced by .
      * @return a {@link RequestInformation}
      */
     @jakarta.annotation.Nonnull
@@ -99,7 +99,7 @@ public class AutomationRunsRequestBuilder extends BaseRequestBuilder {
         return toGetRequestInformation(null);
     }
     /**
-     * Lists automation runs with what each step did; filter by automationId. Needs automations:read (viewing) or automations:write (changing).
+     * Lists automation runs with what each step did; filter by automationId. With automations:write the runs carry the data each step read and wrote (HTTP responses, filled-in values); with only automations:read they show which steps ran and how, with that data replaced by .
      * @param requestConfiguration Configuration for the request such as headers, query parameters, and middleware options.
      * @return a {@link RequestInformation}
      */
@@ -121,7 +121,7 @@ public class AutomationRunsRequestBuilder extends BaseRequestBuilder {
         return new AutomationRunsRequestBuilder(rawUrl, requestAdapter);
     }
     /**
-     * Lists automation runs with what each step did; filter by automationId. Needs automations:read (viewing) or automations:write (changing).
+     * Lists automation runs with what each step did; filter by automationId. With automations:write the runs carry the data each step read and wrote (HTTP responses, filled-in values); with only automations:read they show which steps ran and how, with that data replaced by .
      */
     @jakarta.annotation.Generated("com.microsoft.kiota")
     public class GetQueryParameters implements QueryParameters {

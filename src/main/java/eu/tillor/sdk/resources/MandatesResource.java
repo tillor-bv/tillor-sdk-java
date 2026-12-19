@@ -20,7 +20,7 @@ public final class MandatesResource {
      * Gets the supported mandate methods.
      */
     public java.util.List<eu.tillor.sdk.generated.orgs.item.mandates.supportedmethods.SupportedMethods> listSupportedMethods(RequestOptions request) {
-        return ctx.send(Ops.O463, new String[] {}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.mandates.supportedmethods.SupportedMethodsRequestBuilder(p, a), (b, c) -> b.get(rc -> c.accept(rc)), null, request);
+        return ctx.send(Ops.O465, new String[] {}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.mandates.supportedmethods.SupportedMethodsRequestBuilder(p, a), (b, c) -> b.get(rc -> c.accept(rc)), null, request);
     }
 
     /**
@@ -38,7 +38,7 @@ public final class MandatesResource {
      * Gets a mandate by its ID.
      */
     public eu.tillor.sdk.generated.models.Mandate get(String mandateId, RequestOptions request) {
-        return ctx.send(Ops.O464, new String[] {mandateId}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.mandates.item.WithMandateItemRequestBuilder(p, a), (b, c) -> b.get(rc -> c.accept(rc)), null, request);
+        return ctx.send(Ops.O466, new String[] {mandateId}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.mandates.item.WithMandateItemRequestBuilder(p, a), (b, c) -> b.get(rc -> c.accept(rc)), null, request);
     }
 
     /**
@@ -56,7 +56,7 @@ public final class MandatesResource {
      * Deletes a mandate for a customer.
      */
     public java.io.InputStream delete(String mandateId, RequestOptions request) {
-        return ctx.send(Ops.O465, new String[] {mandateId}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.mandates.item.WithMandateItemRequestBuilder(p, a), (b, c) -> b.delete(rc -> c.accept(rc)), null, request);
+        return ctx.send(Ops.O467, new String[] {mandateId}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.mandates.item.WithMandateItemRequestBuilder(p, a), (b, c) -> b.delete(rc -> c.accept(rc)), null, request);
     }
 
     /**
@@ -74,7 +74,7 @@ public final class MandatesResource {
      * Creates or executes a mandate payment. Pass delayDays (0-7) to wait before sending to the bank.
      */
     public eu.tillor.sdk.generated.models.Payment executePayment(String mandateId, eu.tillor.sdk.generated.orgs.item.mandates.item.payments.PaymentsPostRequestBody body, RequestOptions request) {
-        return ctx.send(Ops.O466, new String[] {mandateId}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.mandates.item.payments.PaymentsRequestBuilder(p, a), (b, c) -> b.post(body, rc -> c.accept(rc)), null, request);
+        return ctx.send(Ops.O468, new String[] {mandateId}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.mandates.item.payments.PaymentsRequestBuilder(p, a), (b, c) -> b.post(body, rc -> c.accept(rc)), null, request);
     }
 
     /**

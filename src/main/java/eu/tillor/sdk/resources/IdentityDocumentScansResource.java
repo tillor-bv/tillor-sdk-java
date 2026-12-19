@@ -286,7 +286,7 @@ public final class IdentityDocumentScansResource {
      * Lists identity document scans with pagination, filtering, and sorting.
      */
     public eu.tillor.sdk.Page<eu.tillor.sdk.generated.models.IdentityDocumentScanWithRelations> page(Consumer<ListQuery> options, RequestOptions request) {
-        return ctx.page(Ops.O501, new String[] {}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.identitydocumentscans.IdentityDocumentScansRequestBuilder(p, a), (b, c) -> b.get(rc -> c.accept(rc)), r -> r.getItems(), r -> r.getMeta(), ClientContext.query(new ListQuery(), options), request);
+        return ctx.page(Ops.O503, new String[] {}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.identitydocumentscans.IdentityDocumentScansRequestBuilder(p, a), (b, c) -> b.get(rc -> c.accept(rc)), r -> r.getItems(), r -> r.getMeta(), ClientContext.query(new ListQuery(), options), request);
     }
 
     /**
@@ -313,7 +313,7 @@ public final class IdentityDocumentScansResource {
      * Lists identity document scans with pagination, filtering, and sorting.
      */
     public eu.tillor.sdk.PageIterable<eu.tillor.sdk.generated.models.IdentityDocumentScanWithRelations> iterate(Consumer<ListQuery> options, RequestOptions request) {
-        return ctx.iterate(Ops.O501, new String[] {}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.identitydocumentscans.IdentityDocumentScansRequestBuilder(p, a), (b, c) -> b.get(rc -> c.accept(rc)), r -> r.getItems(), r -> r.getMeta(), ClientContext.query(new ListQuery(), options), request);
+        return ctx.iterate(Ops.O503, new String[] {}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.identitydocumentscans.IdentityDocumentScansRequestBuilder(p, a), (b, c) -> b.get(rc -> c.accept(rc)), r -> r.getItems(), r -> r.getMeta(), ClientContext.query(new ListQuery(), options), request);
     }
 
     /**
@@ -377,7 +377,7 @@ public final class IdentityDocumentScansResource {
      * Gets an identity document scan by its ID.
      */
     public eu.tillor.sdk.generated.models.IdentityDocumentScanWithRelations get(String id, Consumer<GetQuery> options, RequestOptions request) {
-        return ctx.send(Ops.O502, new String[] {id}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.identitydocumentscans.item.IdentityDocumentScansItemRequestBuilder(p, a), (b, c) -> b.get(rc -> c.accept(rc)), ClientContext.query(new GetQuery(), options), request);
+        return ctx.send(Ops.O504, new String[] {id}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.identitydocumentscans.item.IdentityDocumentScansItemRequestBuilder(p, a), (b, c) -> b.get(rc -> c.accept(rc)), ClientContext.query(new GetQuery(), options), request);
     }
 
     /**
@@ -404,7 +404,7 @@ public final class IdentityDocumentScansResource {
      * Permanently deletes an identity document scan and its encrypted files from storage.
      */
     public java.io.InputStream delete(String id, RequestOptions request) {
-        return ctx.send(Ops.O503, new String[] {id}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.identitydocumentscans.item.IdentityDocumentScansItemRequestBuilder(p, a), (b, c) -> b.delete(rc -> c.accept(rc)), null, request);
+        return ctx.send(Ops.O505, new String[] {id}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.identitydocumentscans.item.IdentityDocumentScansItemRequestBuilder(p, a), (b, c) -> b.delete(rc -> c.accept(rc)), null, request);
     }
 
     /**
@@ -459,7 +459,7 @@ public final class IdentityDocumentScansResource {
      * Downloads all decrypted files for an identity document scan as a ZIP archive.
      */
     public java.io.InputStream download(String id, Consumer<DownloadQuery> options, RequestOptions request) {
-        return ctx.send(Ops.O504, new String[] {id}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.identitydocumentscans.item.download.DownloadRequestBuilder(p, a), (b, c) -> b.get(rc -> c.accept(rc)), ClientContext.query(new DownloadQuery(), options), request);
+        return ctx.send(Ops.O506, new String[] {id}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.identitydocumentscans.item.download.DownloadRequestBuilder(p, a), (b, c) -> b.get(rc -> c.accept(rc)), ClientContext.query(new DownloadQuery(), options), request);
     }
 
     /**
@@ -486,7 +486,7 @@ public final class IdentityDocumentScansResource {
      * Downloads a decrypted raster image: document front, document back, or face portrait.
      */
     public java.io.InputStream getRaster(String id, String kind, RequestOptions request) {
-        return ctx.send(Ops.O505, new String[] {id, kind}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.identitydocumentscans.item.raster.item.WithKindItemRequestBuilder(p, a), (b, c) -> b.get(rc -> c.accept(rc)), null, request);
+        return ctx.send(Ops.O507, new String[] {id, kind}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.identitydocumentscans.item.raster.item.WithKindItemRequestBuilder(p, a), (b, c) -> b.get(rc -> c.accept(rc)), null, request);
     }
 
     /**
@@ -541,7 +541,7 @@ public final class IdentityDocumentScansResource {
      * Generates a PDF with organization header, extracted metadata, and embedded document images (front, back, portrait when available).
      */
     public java.io.InputStream getPdf(String id, Consumer<GetPdfQuery> options, RequestOptions request) {
-        return ctx.send(Ops.O506, new String[] {id}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.identitydocumentscans.item.pdf.PdfRequestBuilder(p, a), (b, c) -> b.get(rc -> c.accept(rc)), ClientContext.query(new GetPdfQuery(), options), request);
+        return ctx.send(Ops.O508, new String[] {id}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.identitydocumentscans.item.pdf.PdfRequestBuilder(p, a), (b, c) -> b.get(rc -> c.accept(rc)), ClientContext.query(new GetPdfQuery(), options), request);
     }
 
     /**
@@ -568,7 +568,7 @@ public final class IdentityDocumentScansResource {
      * Queues the identity document scan PDF for the organization's A4 printer.
      */
     public eu.tillor.sdk.generated.orgs.item.identitydocumentscans.item.printpdf.PrintPdfPostResponse printPdf(String id, RequestOptions request) {
-        return ctx.send(Ops.O507, new String[] {id}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.identitydocumentscans.item.printpdf.PrintPdfRequestBuilder(p, a), (b, c) -> b.post(rc -> c.accept(rc)), null, request);
+        return ctx.send(Ops.O509, new String[] {id}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.identitydocumentscans.item.printpdf.PrintPdfRequestBuilder(p, a), (b, c) -> b.post(rc -> c.accept(rc)), null, request);
     }
 
     /**
@@ -586,7 +586,7 @@ public final class IdentityDocumentScansResource {
      * Re-syncs the scan's suggested customer (`matchingCustomerId`) and returns contact link hints (exact national register and/or exact name). Customer suggestions are persisted on the scan row.
      */
     public eu.tillor.sdk.generated.orgs.item.identitydocumentscans.item.namematchsuggestions.NameMatchSuggestionsGetResponse getNameMatchSuggestions(String id, RequestOptions request) {
-        return ctx.send(Ops.O508, new String[] {id}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.identitydocumentscans.item.namematchsuggestions.NameMatchSuggestionsRequestBuilder(p, a), (b, c) -> b.get(rc -> c.accept(rc)), null, request);
+        return ctx.send(Ops.O510, new String[] {id}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.identitydocumentscans.item.namematchsuggestions.NameMatchSuggestionsRequestBuilder(p, a), (b, c) -> b.get(rc -> c.accept(rc)), null, request);
     }
 
     /**
@@ -604,7 +604,7 @@ public final class IdentityDocumentScansResource {
      * Links an identity document scan to an existing customer (primary guest). Clears any contact link.
      */
     public eu.tillor.sdk.generated.orgs.item.identitydocumentscans.item.assigncustomer.AssignCustomerPostResponse assignToCustomer(String id, eu.tillor.sdk.generated.orgs.item.identitydocumentscans.item.assigncustomer.AssignCustomerPostRequestBody body, RequestOptions request) {
-        return ctx.send(Ops.O509, new String[] {id}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.identitydocumentscans.item.assigncustomer.AssignCustomerRequestBuilder(p, a), (b, c) -> b.post(body, rc -> c.accept(rc)), null, request);
+        return ctx.send(Ops.O511, new String[] {id}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.identitydocumentscans.item.assigncustomer.AssignCustomerRequestBuilder(p, a), (b, c) -> b.post(body, rc -> c.accept(rc)), null, request);
     }
 
     /**
@@ -622,7 +622,7 @@ public final class IdentityDocumentScansResource {
      * Links an identity document scan to an existing contact and sets the scan's customer to that contact's customer.
      */
     public eu.tillor.sdk.generated.orgs.item.identitydocumentscans.item.assigncontact.AssignContactPostResponse assignToContact(String id, eu.tillor.sdk.generated.orgs.item.identitydocumentscans.item.assigncontact.AssignContactPostRequestBody body, RequestOptions request) {
-        return ctx.send(Ops.O510, new String[] {id}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.identitydocumentscans.item.assigncontact.AssignContactRequestBuilder(p, a), (b, c) -> b.post(body, rc -> c.accept(rc)), null, request);
+        return ctx.send(Ops.O512, new String[] {id}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.identitydocumentscans.item.assigncontact.AssignContactRequestBuilder(p, a), (b, c) -> b.post(body, rc -> c.accept(rc)), null, request);
     }
 
     /**
@@ -640,7 +640,7 @@ public final class IdentityDocumentScansResource {
      * Creates a customer from MRZ-derived scan fields, applies extra fields where possible, and links the scan. Returns 400 if the scan is already linked or has no given name.
      */
     public eu.tillor.sdk.generated.models.Customer createCustomer(String id, RequestOptions request) {
-        return ctx.send(Ops.O511, new String[] {id}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.identitydocumentscans.item.createcustomer.CreateCustomerRequestBuilder(p, a), (b, c) -> b.post(rc -> c.accept(rc)), null, request);
+        return ctx.send(Ops.O513, new String[] {id}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.identitydocumentscans.item.createcustomer.CreateCustomerRequestBuilder(p, a), (b, c) -> b.post(rc -> c.accept(rc)), null, request);
     }
 
     /**
@@ -658,7 +658,7 @@ public final class IdentityDocumentScansResource {
      * Creates a contact for the given customer using MRZ-derived scan fields (where present), assigns the scan to that customer if needed, and links the scan to the new contact in one step. The scan must not already be linked to another customer or to a contact. Returns 400 if data is insufficient.
      */
     public eu.tillor.sdk.generated.models.Contact createContact(String id, eu.tillor.sdk.generated.orgs.item.identitydocumentscans.item.createcontact.CreateContactPostRequestBody body, RequestOptions request) {
-        return ctx.send(Ops.O512, new String[] {id}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.identitydocumentscans.item.createcontact.CreateContactRequestBuilder(p, a), (b, c) -> b.post(body, rc -> c.accept(rc)), null, request);
+        return ctx.send(Ops.O514, new String[] {id}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.identitydocumentscans.item.createcontact.CreateContactRequestBuilder(p, a), (b, c) -> b.post(body, rc -> c.accept(rc)), null, request);
     }
 
     /**
@@ -676,7 +676,7 @@ public final class IdentityDocumentScansResource {
      * Removes the customer and contact link from an identity document scan. The scan itself is not deleted.
      */
     public eu.tillor.sdk.generated.orgs.item.identitydocumentscans.item.unlink.UnlinkPostResponse unlink(String id, RequestOptions request) {
-        return ctx.send(Ops.O513, new String[] {id}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.identitydocumentscans.item.unlink.UnlinkRequestBuilder(p, a), (b, c) -> b.post(rc -> c.accept(rc)), null, request);
+        return ctx.send(Ops.O515, new String[] {id}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.identitydocumentscans.item.unlink.UnlinkRequestBuilder(p, a), (b, c) -> b.post(rc -> c.accept(rc)), null, request);
     }
 
     /**

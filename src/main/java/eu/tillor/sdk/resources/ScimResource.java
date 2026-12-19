@@ -25,7 +25,7 @@ public final class ScimResource {
      * The tenant URL and the Entra groups waiting to be mapped onto staff groups.
      */
     public eu.tillor.sdk.generated.orgs.item.scim.ScimGetResponse getProvisioning(RequestOptions request) {
-        return ctx.send(Ops.O118, new String[] {}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.scim.ScimRequestBuilder(p, a), (b, c) -> b.get(rc -> c.accept(rc)), null, request);
+        return ctx.send(Ops.O120, new String[] {}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.scim.ScimRequestBuilder(p, a), (b, c) -> b.get(rc -> c.accept(rc)), null, request);
     }
 
     /**
@@ -43,7 +43,7 @@ public final class ScimResource {
      * Replaces the bearer token Entra uses. The new token is returned once.
      */
     public eu.tillor.sdk.generated.orgs.item.scim.token.TokenPostResponse rotateToken(RequestOptions request) {
-        return ctx.send(Ops.O119, new String[] {}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.scim.token.TokenRequestBuilder(p, a), (b, c) -> b.post(rc -> c.accept(rc)), null, request);
+        return ctx.send(Ops.O121, new String[] {}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.scim.token.TokenRequestBuilder(p, a), (b, c) -> b.post(rc -> c.accept(rc)), null, request);
     }
 
     /**
@@ -61,7 +61,7 @@ public final class ScimResource {
      * Links a pushed Entra group to a staff group, or creates one.
      */
     public eu.tillor.sdk.generated.orgs.item.scim.groups.item.GroupsPatchResponse setDirectoryGroupMapping(String id, eu.tillor.sdk.generated.orgs.item.scim.groups.item.GroupsPatchRequestBody body, RequestOptions request) {
-        return ctx.send(Ops.O120, new String[] {id}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.scim.groups.item.GroupsItemRequestBuilder(p, a), (b, c) -> b.patch(body, rc -> c.accept(rc)), null, request);
+        return ctx.send(Ops.O122, new String[] {id}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.scim.groups.item.GroupsItemRequestBuilder(p, a), (b, c) -> b.patch(body, rc -> c.accept(rc)), null, request);
     }
 
     /**
@@ -79,7 +79,7 @@ public final class ScimResource {
      * Group type, mail and Teams flag per Entra object id, read from Microsoft Graph by the guided setup.
      */
     public eu.tillor.sdk.generated.orgs.item.scim.groups.details.DetailsPostResponse setDirectoryGroupDetails(eu.tillor.sdk.generated.orgs.item.scim.groups.details.DetailsPostRequestBody body, RequestOptions request) {
-        return ctx.send(Ops.O121, new String[] {}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.scim.groups.details.DetailsRequestBuilder(p, a), (b, c) -> b.post(body, rc -> c.accept(rc)), null, request);
+        return ctx.send(Ops.O123, new String[] {}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.scim.groups.details.DetailsRequestBuilder(p, a), (b, c) -> b.post(body, rc -> c.accept(rc)), null, request);
     }
 
     /**
