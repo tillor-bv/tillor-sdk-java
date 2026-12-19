@@ -1,4 +1,4 @@
-package eu.tillor.sdk.generated.models;
+package eu.tillor.sdk.generated.orgs.item.accessmethods.item;
 
 import com.microsoft.kiota.serialization.AdditionalDataHolder;
 import com.microsoft.kiota.serialization.Parsable;
@@ -13,7 +13,7 @@ import java.util.Objects;
  * Only in the response when the request has `include=customer`.
  */
 @jakarta.annotation.Generated("com.microsoft.kiota")
-public class AccessMethodWithRelationsCustomer implements AdditionalDataHolder, Parsable {
+public class AccessMethodsGetResponseCustomer implements AdditionalDataHolder, Parsable {
     /**
      * Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.
      */
@@ -53,7 +53,7 @@ public class AccessMethodWithRelationsCustomer implements AdditionalDataHolder, 
     /**
      * The customerType property
      */
-    private AccessMethodWithRelationsCustomerCustomerType customerType;
+    private AccessMethodsGetResponseCustomerCustomerType customerType;
     /**
      * The customFields property
      */
@@ -109,7 +109,7 @@ public class AccessMethodWithRelationsCustomer implements AdditionalDataHolder, 
     /**
      * The status property
      */
-    private AccessMethodWithRelationsCustomerStatus status;
+    private AccessMethodsGetResponseCustomerStatus status;
     /**
      * The updatedAt property
      */
@@ -123,20 +123,20 @@ public class AccessMethodWithRelationsCustomer implements AdditionalDataHolder, 
      */
     private String zipCode;
     /**
-     * Instantiates a new {@link AccessMethodWithRelationsCustomer} and sets the default values.
+     * Instantiates a new {@link AccessMethodsGetResponseCustomer} and sets the default values.
      */
-    public AccessMethodWithRelationsCustomer() {
+    public AccessMethodsGetResponseCustomer() {
         this.setAdditionalData(new HashMap<>());
     }
     /**
      * Creates a new instance of the appropriate class based on discriminator value
      * @param parseNode The parse node to use to read the discriminator value and create the object
-     * @return a {@link AccessMethodWithRelationsCustomer}
+     * @return a {@link AccessMethodsGetResponseCustomer}
      */
     @jakarta.annotation.Nonnull
-    public static AccessMethodWithRelationsCustomer createFromDiscriminatorValue(@jakarta.annotation.Nonnull final ParseNode parseNode) {
+    public static AccessMethodsGetResponseCustomer createFromDiscriminatorValue(@jakarta.annotation.Nonnull final ParseNode parseNode) {
         Objects.requireNonNull(parseNode);
-        return new AccessMethodWithRelationsCustomer();
+        return new AccessMethodsGetResponseCustomer();
     }
     /**
      * Gets the AdditionalData property value. Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.
@@ -212,10 +212,10 @@ public class AccessMethodWithRelationsCustomer implements AdditionalDataHolder, 
     }
     /**
      * Gets the customerType property value. The customerType property
-     * @return a {@link AccessMethodWithRelationsCustomerCustomerType}
+     * @return a {@link AccessMethodsGetResponseCustomerCustomerType}
      */
     @jakarta.annotation.Nullable
-    public AccessMethodWithRelationsCustomerCustomerType getCustomerType() {
+    public AccessMethodsGetResponseCustomerCustomerType getCustomerType() {
         return this.customerType;
     }
     /**
@@ -258,7 +258,7 @@ public class AccessMethodWithRelationsCustomer implements AdditionalDataHolder, 
         deserializerMap.put("country", (n) -> { this.setCountry(n.getStringValue()); });
         deserializerMap.put("createdAt", (n) -> { this.setCreatedAt(n.getOffsetDateTimeValue()); });
         deserializerMap.put("customFields", (n) -> { this.setCustomFields(eu.tillor.sdk.internal.Json.toNative(n.getObjectValue(UntypedNode::createFromDiscriminatorValue))); });
-        deserializerMap.put("customerType", (n) -> { this.setCustomerType(n.getEnumValue(AccessMethodWithRelationsCustomerCustomerType::forValue)); });
+        deserializerMap.put("customerType", (n) -> { this.setCustomerType(n.getEnumValue(AccessMethodsGetResponseCustomerCustomerType::forValue)); });
         deserializerMap.put("displayId", (n) -> { this.setDisplayId(n.getDoubleValue()); });
         deserializerMap.put("email", (n) -> { this.setEmail(n.getStringValue()); });
         deserializerMap.put("firstName", (n) -> { this.setFirstName(n.getStringValue()); });
@@ -271,7 +271,7 @@ public class AccessMethodWithRelationsCustomer implements AdditionalDataHolder, 
         deserializerMap.put("phone", (n) -> { this.setPhone(n.getStringValue()); });
         deserializerMap.put("profession", (n) -> { this.setProfession(n.getStringValue()); });
         deserializerMap.put("state", (n) -> { this.setState(n.getStringValue()); });
-        deserializerMap.put("status", (n) -> { this.setStatus(n.getEnumValue(AccessMethodWithRelationsCustomerStatus::forValue)); });
+        deserializerMap.put("status", (n) -> { this.setStatus(n.getEnumValue(AccessMethodsGetResponseCustomerStatus::forValue)); });
         deserializerMap.put("updatedAt", (n) -> { this.setUpdatedAt(n.getOffsetDateTimeValue()); });
         deserializerMap.put("vatNumber", (n) -> { this.setVatNumber(n.getStringValue()); });
         deserializerMap.put("zipCode", (n) -> { this.setZipCode(n.getStringValue()); });
@@ -359,10 +359,10 @@ public class AccessMethodWithRelationsCustomer implements AdditionalDataHolder, 
     }
     /**
      * Gets the status property value. The status property
-     * @return a {@link AccessMethodWithRelationsCustomerStatus}
+     * @return a {@link AccessMethodsGetResponseCustomerStatus}
      */
     @jakarta.annotation.Nullable
-    public AccessMethodWithRelationsCustomerStatus getStatus() {
+    public AccessMethodsGetResponseCustomerStatus getStatus() {
         return this.status;
     }
     /**
@@ -490,7 +490,7 @@ public class AccessMethodWithRelationsCustomer implements AdditionalDataHolder, 
      * Sets the customerType property value. The customerType property
      * @param value Value to set for the customerType property.
      */
-    public void setCustomerType(@jakarta.annotation.Nullable final AccessMethodWithRelationsCustomerCustomerType value) {
+    public void setCustomerType(@jakarta.annotation.Nullable final AccessMethodsGetResponseCustomerCustomerType value) {
         this.customerType = value;
     }
     /**
@@ -588,7 +588,7 @@ public class AccessMethodWithRelationsCustomer implements AdditionalDataHolder, 
      * Sets the status property value. The status property
      * @param value Value to set for the status property.
      */
-    public void setStatus(@jakarta.annotation.Nullable final AccessMethodWithRelationsCustomerStatus value) {
+    public void setStatus(@jakarta.annotation.Nullable final AccessMethodsGetResponseCustomerStatus value) {
         this.status = value;
     }
     /**

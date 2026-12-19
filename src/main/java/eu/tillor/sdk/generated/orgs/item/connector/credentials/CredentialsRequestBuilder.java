@@ -39,7 +39,7 @@ public class CredentialsRequestBuilder extends BaseRequestBuilder {
         super(requestAdapter, "{+baseurl}/orgs/{organizationId}/connector/credentials{?expiresInSeconds*}", rawUrl);
     }
     /**
-     * Returns MQTT broker connection info for the Tillor connector. Authenticate with x-api-key. Revalidate before token expiry.
+     * Returns MQTT broker connection info for the adopted Tillor connector (X-Tillor-Connector-Session). The broker JWT lasts at most one hour; revalidate before it expires.
      * @return a {@link CredentialsGetResponse}
      * @throws TillorError When receiving a 400 status code
      * @throws TillorError When receiving a 401 status code
@@ -58,7 +58,7 @@ public class CredentialsRequestBuilder extends BaseRequestBuilder {
         return get(null);
     }
     /**
-     * Returns MQTT broker connection info for the Tillor connector. Authenticate with x-api-key. Revalidate before token expiry.
+     * Returns MQTT broker connection info for the adopted Tillor connector (X-Tillor-Connector-Session). The broker JWT lasts at most one hour; revalidate before it expires.
      * @param requestConfiguration Configuration for the request such as headers, query parameters, and middleware options.
      * @return a {@link CredentialsGetResponse}
      * @throws TillorError When receiving a 400 status code
@@ -91,7 +91,7 @@ public class CredentialsRequestBuilder extends BaseRequestBuilder {
         return this.requestAdapter.send(requestInfo, errorMapping, CredentialsGetResponse::createFromDiscriminatorValue);
     }
     /**
-     * Returns MQTT broker connection info for the Tillor connector. Authenticate with x-api-key. Revalidate before token expiry.
+     * Returns MQTT broker connection info for the adopted Tillor connector (X-Tillor-Connector-Session). The broker JWT lasts at most one hour; revalidate before it expires.
      * @return a {@link RequestInformation}
      */
     @jakarta.annotation.Nonnull
@@ -99,7 +99,7 @@ public class CredentialsRequestBuilder extends BaseRequestBuilder {
         return toGetRequestInformation(null);
     }
     /**
-     * Returns MQTT broker connection info for the Tillor connector. Authenticate with x-api-key. Revalidate before token expiry.
+     * Returns MQTT broker connection info for the adopted Tillor connector (X-Tillor-Connector-Session). The broker JWT lasts at most one hour; revalidate before it expires.
      * @param requestConfiguration Configuration for the request such as headers, query parameters, and middleware options.
      * @return a {@link RequestInformation}
      */
@@ -121,7 +121,7 @@ public class CredentialsRequestBuilder extends BaseRequestBuilder {
         return new CredentialsRequestBuilder(rawUrl, requestAdapter);
     }
     /**
-     * Returns MQTT broker connection info for the Tillor connector. Authenticate with x-api-key. Revalidate before token expiry.
+     * Returns MQTT broker connection info for the adopted Tillor connector (X-Tillor-Connector-Session). The broker JWT lasts at most one hour; revalidate before it expires.
      */
     @jakarta.annotation.Generated("com.microsoft.kiota")
     public class GetQueryParameters implements QueryParameters {

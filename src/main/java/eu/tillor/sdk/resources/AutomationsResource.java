@@ -246,7 +246,7 @@ public final class AutomationsResource {
      * Lists the organization's automations. Needs automations:read (viewing) or automations:write (changing).
      */
     public eu.tillor.sdk.Page<eu.tillor.sdk.generated.models.Automation> page(Consumer<ListQuery> options, RequestOptions request) {
-        return ctx.page(Ops.O613, new String[] {}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.automations.AutomationsRequestBuilder(p, a), (b, c) -> b.get(rc -> c.accept(rc)), r -> r.getItems(), r -> r.getMeta(), ClientContext.query(new ListQuery(), options), request);
+        return ctx.page(Ops.O616, new String[] {}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.automations.AutomationsRequestBuilder(p, a), (b, c) -> b.get(rc -> c.accept(rc)), r -> r.getItems(), r -> r.getMeta(), ClientContext.query(new ListQuery(), options), request);
     }
 
     /**
@@ -273,7 +273,7 @@ public final class AutomationsResource {
      * Lists the organization's automations. Needs automations:read (viewing) or automations:write (changing).
      */
     public eu.tillor.sdk.PageIterable<eu.tillor.sdk.generated.models.Automation> iterate(Consumer<ListQuery> options, RequestOptions request) {
-        return ctx.iterate(Ops.O613, new String[] {}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.automations.AutomationsRequestBuilder(p, a), (b, c) -> b.get(rc -> c.accept(rc)), r -> r.getItems(), r -> r.getMeta(), ClientContext.query(new ListQuery(), options), request);
+        return ctx.iterate(Ops.O616, new String[] {}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.automations.AutomationsRequestBuilder(p, a), (b, c) -> b.get(rc -> c.accept(rc)), r -> r.getItems(), r -> r.getMeta(), ClientContext.query(new ListQuery(), options), request);
     }
 
     /**
@@ -300,7 +300,7 @@ public final class AutomationsResource {
      * Creates an automation. It starts disabled. Needs automations:read (viewing) or automations:write (changing).
      */
     public eu.tillor.sdk.generated.models.Automation create(eu.tillor.sdk.generated.orgs.item.automations.AutomationsPostRequestBody body, RequestOptions request) {
-        return ctx.send(Ops.O614, new String[] {}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.automations.AutomationsRequestBuilder(p, a), (b, c) -> b.post(body, rc -> c.accept(rc)), null, request);
+        return ctx.send(Ops.O617, new String[] {}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.automations.AutomationsRequestBuilder(p, a), (b, c) -> b.post(body, rc -> c.accept(rc)), null, request);
     }
 
     /**
@@ -354,7 +354,7 @@ public final class AutomationsResource {
      * Gets an automation with its flow definition. Needs automations:read (viewing) or automations:write (changing).
      */
     public eu.tillor.sdk.generated.models.Automation get(String id, Consumer<GetQuery> options, RequestOptions request) {
-        return ctx.send(Ops.O615, new String[] {id}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.automations.item.AutomationItemRequestBuilder(p, a), (b, c) -> b.get(rc -> c.accept(rc)), ClientContext.query(new GetQuery(), options), request);
+        return ctx.send(Ops.O618, new String[] {id}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.automations.item.AutomationItemRequestBuilder(p, a), (b, c) -> b.get(rc -> c.accept(rc)), ClientContext.query(new GetQuery(), options), request);
     }
 
     /**
@@ -381,7 +381,7 @@ public final class AutomationsResource {
      * Deletes an automation and its run history. Needs automations:read (viewing) or automations:write (changing).
      */
     public java.io.InputStream delete(String id, RequestOptions request) {
-        return ctx.send(Ops.O616, new String[] {id}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.automations.item.AutomationItemRequestBuilder(p, a), (b, c) -> b.delete(rc -> c.accept(rc)), null, request);
+        return ctx.send(Ops.O619, new String[] {id}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.automations.item.AutomationItemRequestBuilder(p, a), (b, c) -> b.delete(rc -> c.accept(rc)), null, request);
     }
 
     /**
@@ -399,7 +399,7 @@ public final class AutomationsResource {
      * Updates an automation's name, flow, or enabled state. An automation with open issues cannot be enabled. Needs automations:read (viewing) or automations:write (changing).
      */
     public eu.tillor.sdk.generated.models.Automation update(String id, eu.tillor.sdk.generated.orgs.item.automations.item.AutomationPatchRequestBody body, RequestOptions request) {
-        return ctx.send(Ops.O617, new String[] {id}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.automations.item.AutomationItemRequestBuilder(p, a), (b, c) -> b.patch(body, rc -> c.accept(rc)), null, request);
+        return ctx.send(Ops.O620, new String[] {id}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.automations.item.AutomationItemRequestBuilder(p, a), (b, c) -> b.patch(body, rc -> c.accept(rc)), null, request);
     }
 
     /**
@@ -417,7 +417,7 @@ public final class AutomationsResource {
      * Lists Tillor API operations an automation can call, from the OpenAPI spec. Needs automations:read (viewing) or automations:write (changing).
      */
     public java.util.List<eu.tillor.sdk.generated.orgs.item.automations.apioperations.ApiOperations> listApiOperations(RequestOptions request) {
-        return ctx.send(Ops.O618, new String[] {}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.automations.apioperations.ApiOperationsRequestBuilder(p, a), (b, c) -> b.get(rc -> c.accept(rc)), null, request);
+        return ctx.send(Ops.O621, new String[] {}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.automations.apioperations.ApiOperationsRequestBuilder(p, a), (b, c) -> b.get(rc -> c.accept(rc)), null, request);
     }
 
     /**
@@ -471,7 +471,7 @@ public final class AutomationsResource {
      * Gets the secret address that starts an automation whose trigger is an incoming webhook. Null for other triggers. Needs automations:read (viewing) or automations:write (changing).
      */
     public eu.tillor.sdk.generated.orgs.item.automations.item.webhookurl.WebhookUrlGetResponse getWebhookUrl(String id, Consumer<GetWebhookUrlQuery> options, RequestOptions request) {
-        return ctx.send(Ops.O619, new String[] {id}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.automations.item.webhookurl.WebhookUrlRequestBuilder(p, a), (b, c) -> b.get(rc -> c.accept(rc)), ClientContext.query(new GetWebhookUrlQuery(), options), request);
+        return ctx.send(Ops.O622, new String[] {id}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.automations.item.webhookurl.WebhookUrlRequestBuilder(p, a), (b, c) -> b.get(rc -> c.accept(rc)), ClientContext.query(new GetWebhookUrlQuery(), options), request);
     }
 
     /**
@@ -498,7 +498,7 @@ public final class AutomationsResource {
      * Asks the Tillor team for a trigger, condition or action that automations do not offer yet. Needs automations:read (viewing) or automations:write (changing).
      */
     public java.io.InputStream requestStep(eu.tillor.sdk.generated.orgs.item.automations.steprequests.StepRequestsPostRequestBody body, RequestOptions request) {
-        return ctx.send(Ops.O620, new String[] {}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.automations.steprequests.StepRequestsRequestBuilder(p, a), (b, c) -> b.post(body, rc -> c.accept(rc)), null, request);
+        return ctx.send(Ops.O623, new String[] {}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.automations.steprequests.StepRequestsRequestBuilder(p, a), (b, c) -> b.post(body, rc -> c.accept(rc)), null, request);
     }
 
     /**
@@ -541,7 +541,7 @@ public final class AutomationsResource {
      * Finds records of one kind the trigger hands to a flow, to test the flow with. Needs automations:write.
      */
     public java.util.List<eu.tillor.sdk.generated.orgs.item.automations.testrecords.TestRecords> listTestRecords(Consumer<ListTestRecordsQuery> options, RequestOptions request) {
-        return ctx.send(Ops.O621, new String[] {}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.automations.testrecords.TestRecordsRequestBuilder(p, a), (b, c) -> b.get(rc -> c.accept(rc)), ClientContext.query(new ListTestRecordsQuery(), options), request);
+        return ctx.send(Ops.O624, new String[] {}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.automations.testrecords.TestRecordsRequestBuilder(p, a), (b, c) -> b.get(rc -> c.accept(rc)), ClientContext.query(new ListTestRecordsQuery(), options), request);
     }
 
     /**
@@ -568,7 +568,7 @@ public final class AutomationsResource {
      * Sends a request step's GET to its outside address once, so the editor can offer the fields of the answer. Nothing is stored; other methods and Tillor API requests are refused. Needs automations:write.
      */
     public eu.tillor.sdk.generated.orgs.item.automations.requestsample.RequestSamplePostResponse fetchRequestSample(eu.tillor.sdk.generated.orgs.item.automations.requestsample.RequestSamplePostRequestBody body, RequestOptions request) {
-        return ctx.send(Ops.O622, new String[] {}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.automations.requestsample.RequestSampleRequestBuilder(p, a), (b, c) -> b.post(body, rc -> c.accept(rc)), null, request);
+        return ctx.send(Ops.O625, new String[] {}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.automations.requestsample.RequestSampleRequestBuilder(p, a), (b, c) -> b.post(body, rc -> c.accept(rc)), null, request);
     }
 
     /**
@@ -586,7 +586,7 @@ public final class AutomationsResource {
      * Builds the data a run would start with for the chosen records, so a test run can use real data. Reads only; nothing is sent, created or changed. Needs automations:write.
      */
     public eu.tillor.sdk.generated.orgs.item.automations.testcontext.TestContextPostResponse loadTestContext(eu.tillor.sdk.generated.orgs.item.automations.testcontext.TestContextPostRequestBody body, RequestOptions request) {
-        return ctx.send(Ops.O623, new String[] {}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.automations.testcontext.TestContextRequestBuilder(p, a), (b, c) -> b.post(body, rc -> c.accept(rc)), null, request);
+        return ctx.send(Ops.O626, new String[] {}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.automations.testcontext.TestContextRequestBuilder(p, a), (b, c) -> b.post(body, rc -> c.accept(rc)), null, request);
     }
 
     /**

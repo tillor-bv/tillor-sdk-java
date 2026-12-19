@@ -51,6 +51,10 @@ public class ControllerWithRelationsSettings implements AdditionalDataHolder, Pa
      */
     private Boolean ioReadOnly;
     /**
+     * The localStatusConsoleWrite property
+     */
+    private Boolean localStatusConsoleWrite;
+    /**
      * The relayPort property
      */
     private Double relayPort;
@@ -140,7 +144,7 @@ public class ControllerWithRelationsSettings implements AdditionalDataHolder, Pa
      */
     @jakarta.annotation.Nonnull
     public Map<String, java.util.function.Consumer<ParseNode>> getFieldDeserializers() {
-        final HashMap<String, java.util.function.Consumer<ParseNode>> deserializerMap = new HashMap<String, java.util.function.Consumer<ParseNode>>(17);
+        final HashMap<String, java.util.function.Consumer<ParseNode>> deserializerMap = new HashMap<String, java.util.function.Consumer<ParseNode>>(18);
         deserializerMap.put("aclApiTimeout", (n) -> { this.setAclApiTimeout(n.getDoubleValue()); });
         deserializerMap.put("aclEnabled", (n) -> { this.setAclEnabled(n.getBooleanValue()); });
         deserializerMap.put("aclPriority", (n) -> { this.setAclPriority(n.getEnumValue(ControllerWithRelationsSettingsAclPriority::forValue)); });
@@ -149,6 +153,7 @@ public class ControllerWithRelationsSettings implements AdditionalDataHolder, Pa
         deserializerMap.put("internetConnectionWifiPassword", (n) -> { this.setInternetConnectionWifiPassword(n.getStringValue()); });
         deserializerMap.put("internetConnectionWifiSsid", (n) -> { this.setInternetConnectionWifiSsid(n.getStringValue()); });
         deserializerMap.put("ioReadOnly", (n) -> { this.setIoReadOnly(n.getBooleanValue()); });
+        deserializerMap.put("localStatusConsoleWrite", (n) -> { this.setLocalStatusConsoleWrite(n.getBooleanValue()); });
         deserializerMap.put("relayPort", (n) -> { this.setRelayPort(n.getDoubleValue()); });
         deserializerMap.put("relayType", (n) -> { this.setRelayType(n.getStringValue()); });
         deserializerMap.put("skipOtaUpdates", (n) -> { this.setSkipOtaUpdates(n.getBooleanValue()); });
@@ -199,6 +204,14 @@ public class ControllerWithRelationsSettings implements AdditionalDataHolder, Pa
     @jakarta.annotation.Nullable
     public Boolean getIoReadOnly() {
         return this.ioReadOnly;
+    }
+    /**
+     * Gets the localStatusConsoleWrite property value. The localStatusConsoleWrite property
+     * @return a {@link Boolean}
+     */
+    @jakarta.annotation.Nullable
+    public Boolean getLocalStatusConsoleWrite() {
+        return this.localStatusConsoleWrite;
     }
     /**
      * Gets the relayPort property value. The relayPort property
@@ -286,6 +299,7 @@ public class ControllerWithRelationsSettings implements AdditionalDataHolder, Pa
         writer.writeStringValue("internetConnectionWifiPassword", this.getInternetConnectionWifiPassword());
         writer.writeStringValue("internetConnectionWifiSsid", this.getInternetConnectionWifiSsid());
         writer.writeBooleanValue("ioReadOnly", this.getIoReadOnly());
+        writer.writeBooleanValue("localStatusConsoleWrite", this.getLocalStatusConsoleWrite());
         writer.writeDoubleValue("relayPort", this.getRelayPort());
         writer.writeStringValue("relayType", this.getRelayType());
         writer.writeBooleanValue("skipOtaUpdates", this.getSkipOtaUpdates());
@@ -359,6 +373,13 @@ public class ControllerWithRelationsSettings implements AdditionalDataHolder, Pa
      */
     public void setIoReadOnly(@jakarta.annotation.Nullable final Boolean value) {
         this.ioReadOnly = value;
+    }
+    /**
+     * Sets the localStatusConsoleWrite property value. The localStatusConsoleWrite property
+     * @param value Value to set for the localStatusConsoleWrite property.
+     */
+    public void setLocalStatusConsoleWrite(@jakarta.annotation.Nullable final Boolean value) {
+        this.localStatusConsoleWrite = value;
     }
     /**
      * Sets the relayPort property value. The relayPort property

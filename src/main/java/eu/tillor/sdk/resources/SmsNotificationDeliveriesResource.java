@@ -178,7 +178,7 @@ public final class SmsNotificationDeliveriesResource {
      * Lists SMS notification deliveries with pagination, filtering, sorting, and includes. Use include for relations.
      */
     public eu.tillor.sdk.Page<eu.tillor.sdk.generated.models.SmsNotificationDeliveryWithNotificationDelivery> page(Consumer<ListQuery> options, RequestOptions request) {
-        return ctx.page(Ops.O664, new String[] {}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.smsnotificationdeliveries.SmsNotificationDeliveriesRequestBuilder(p, a), (b, c) -> b.get(rc -> c.accept(rc)), r -> r.getItems(), r -> r.getMeta(), ClientContext.query(new ListQuery(), options), request);
+        return ctx.page(Ops.O667, new String[] {}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.smsnotificationdeliveries.SmsNotificationDeliveriesRequestBuilder(p, a), (b, c) -> b.get(rc -> c.accept(rc)), r -> r.getItems(), r -> r.getMeta(), ClientContext.query(new ListQuery(), options), request);
     }
 
     /**
@@ -205,7 +205,7 @@ public final class SmsNotificationDeliveriesResource {
      * Lists SMS notification deliveries with pagination, filtering, sorting, and includes. Use include for relations.
      */
     public eu.tillor.sdk.PageIterable<eu.tillor.sdk.generated.models.SmsNotificationDeliveryWithNotificationDelivery> iterate(Consumer<ListQuery> options, RequestOptions request) {
-        return ctx.iterate(Ops.O664, new String[] {}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.smsnotificationdeliveries.SmsNotificationDeliveriesRequestBuilder(p, a), (b, c) -> b.get(rc -> c.accept(rc)), r -> r.getItems(), r -> r.getMeta(), ClientContext.query(new ListQuery(), options), request);
+        return ctx.iterate(Ops.O667, new String[] {}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.smsnotificationdeliveries.SmsNotificationDeliveriesRequestBuilder(p, a), (b, c) -> b.get(rc -> c.accept(rc)), r -> r.getItems(), r -> r.getMeta(), ClientContext.query(new ListQuery(), options), request);
     }
 
     /**
@@ -264,7 +264,7 @@ public final class SmsNotificationDeliveriesResource {
      * Retrieves an SMS notification delivery by its ID. Use include for relations.
      */
     public eu.tillor.sdk.generated.models.SmsNotificationDeliveryWithNotificationDelivery get(String id, Consumer<GetQuery> options, RequestOptions request) {
-        return ctx.send(Ops.O665, new String[] {id}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.smsnotificationdeliveries.item.SmsNotificationDeliveriesItemRequestBuilder(p, a), (b, c) -> b.get(rc -> c.accept(rc)), ClientContext.query(new GetQuery(), options), request);
+        return ctx.send(Ops.O668, new String[] {id}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.smsnotificationdeliveries.item.SmsNotificationDeliveriesItemRequestBuilder(p, a), (b, c) -> b.get(rc -> c.accept(rc)), ClientContext.query(new GetQuery(), options), request);
     }
 
     /**

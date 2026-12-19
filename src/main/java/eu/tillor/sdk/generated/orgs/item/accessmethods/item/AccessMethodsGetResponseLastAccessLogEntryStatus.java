@@ -1,10 +1,10 @@
-package eu.tillor.sdk.generated.models;
+package eu.tillor.sdk.generated.orgs.item.accessmethods.item;
 
 import com.microsoft.kiota.serialization.ValuedEnum;
 import java.util.Objects;
 
 @jakarta.annotation.Generated("com.microsoft.kiota")
-public enum AccessMethodWithRelationsLastAccessLogEntryStatus implements ValuedEnum {
+public enum AccessMethodsGetResponseLastAccessLogEntryStatus implements ValuedEnum {
     ALLOWED_ENTRY("ALLOWED_ENTRY"),
     ALLOWED_ENTRY_OPEN_FAILED("ALLOWED_ENTRY_OPEN_FAILED"),
     BLOCKED_ENTRY("BLOCKED_ENTRY"),
@@ -19,13 +19,13 @@ public enum AccessMethodWithRelationsLastAccessLogEntryStatus implements ValuedE
     SYSTEM_MESSAGE("SYSTEM_MESSAGE"),
     UNKNOWN("UNKNOWN");
     public final String value;
-    AccessMethodWithRelationsLastAccessLogEntryStatus(final String value) {
+    AccessMethodsGetResponseLastAccessLogEntryStatus(final String value) {
         this.value = value;
     }
     @jakarta.annotation.Nonnull
     public String getValue() { return this.value; }
     @jakarta.annotation.Nullable
-    public static AccessMethodWithRelationsLastAccessLogEntryStatus forValue(@jakarta.annotation.Nonnull final String searchValue) {
+    public static AccessMethodsGetResponseLastAccessLogEntryStatus forValue(@jakarta.annotation.Nonnull final String searchValue) {
         Objects.requireNonNull(searchValue);
         switch(searchValue) {
             case "ALLOWED_ENTRY": return ALLOWED_ENTRY;

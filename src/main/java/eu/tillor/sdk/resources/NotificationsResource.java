@@ -534,7 +534,7 @@ public final class NotificationsResource {
      * Lists notification deliveries with pagination, filtering, sorting, and includes. Use overviewAttemptFilter for card-specific status scopes, deliveryChannel to filter by channel (EMAIL, SMS, POST, WHATSAPP, PUSH), and include for relations.
      */
     public eu.tillor.sdk.Page<eu.tillor.sdk.generated.models.NotificationDeliveryWithRelations> page(Consumer<ListQuery> options, RequestOptions request) {
-        return ctx.page(Ops.O651, new String[] {}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.notifications.NotificationsRequestBuilder(p, a), (b, c) -> b.get(rc -> c.accept(rc)), r -> r.getItems(), r -> r.getMeta(), ClientContext.query(new ListQuery(), options), request);
+        return ctx.page(Ops.O654, new String[] {}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.notifications.NotificationsRequestBuilder(p, a), (b, c) -> b.get(rc -> c.accept(rc)), r -> r.getItems(), r -> r.getMeta(), ClientContext.query(new ListQuery(), options), request);
     }
 
     /**
@@ -561,7 +561,7 @@ public final class NotificationsResource {
      * Lists notification deliveries with pagination, filtering, sorting, and includes. Use overviewAttemptFilter for card-specific status scopes, deliveryChannel to filter by channel (EMAIL, SMS, POST, WHATSAPP, PUSH), and include for relations.
      */
     public eu.tillor.sdk.PageIterable<eu.tillor.sdk.generated.models.NotificationDeliveryWithRelations> iterate(Consumer<ListQuery> options, RequestOptions request) {
-        return ctx.iterate(Ops.O651, new String[] {}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.notifications.NotificationsRequestBuilder(p, a), (b, c) -> b.get(rc -> c.accept(rc)), r -> r.getItems(), r -> r.getMeta(), ClientContext.query(new ListQuery(), options), request);
+        return ctx.iterate(Ops.O654, new String[] {}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.notifications.NotificationsRequestBuilder(p, a), (b, c) -> b.get(rc -> c.accept(rc)), r -> r.getItems(), r -> r.getMeta(), ClientContext.query(new ListQuery(), options), request);
     }
 
     /**
@@ -629,7 +629,7 @@ public final class NotificationsResource {
      * Retrieves a notification delivery by its ID. Use include for relations.
      */
     public eu.tillor.sdk.generated.models.NotificationDeliveryWithRelations get(String id, Consumer<GetQuery> options, RequestOptions request) {
-        return ctx.send(Ops.O652, new String[] {id}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.notifications.item.NotificationsItemRequestBuilder(p, a), (b, c) -> b.get(rc -> c.accept(rc)), ClientContext.query(new GetQuery(), options), request);
+        return ctx.send(Ops.O655, new String[] {id}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.notifications.item.NotificationsItemRequestBuilder(p, a), (b, c) -> b.get(rc -> c.accept(rc)), ClientContext.query(new GetQuery(), options), request);
     }
 
     /**
@@ -656,7 +656,7 @@ public final class NotificationsResource {
      * Registers a notification that your own system already sent (e.g. an email to a customer) so staff can see it in Tillor. Tillor does not send anything. Idempotent on externalSource + externalReference: repeating the call returns the existing notification. Read registered notifications with GET /notifications?source=EXTERNAL. Requires the notifications:external:write permission.
      */
     public eu.tillor.sdk.generated.models.NotificationDeliveryWithRelationsForCreateExternalNotification createExternal(eu.tillor.sdk.generated.orgs.item.notifications.external.ExternalPostRequestBody body, RequestOptions request) {
-        return ctx.send(Ops.O653, new String[] {}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.notifications.external.ExternalRequestBuilder(p, a), (b, c) -> b.post(body, rc -> c.accept(rc)), null, request);
+        return ctx.send(Ops.O656, new String[] {}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.notifications.external.ExternalRequestBuilder(p, a), (b, c) -> b.post(body, rc -> c.accept(rc)), null, request);
     }
 
     /**
@@ -674,7 +674,7 @@ public final class NotificationsResource {
      * Permanently deletes an externally registered notification. Only notifications you registered yourself, unless you hold notifications:external:manage-others. Notifications sent by Tillor cannot be deleted.
      */
     public java.io.InputStream deleteExternal(String id, RequestOptions request) {
-        return ctx.send(Ops.O654, new String[] {id}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.notifications.external.item.ExternalItemRequestBuilder(p, a), (b, c) -> b.delete(rc -> c.accept(rc)), null, request);
+        return ctx.send(Ops.O657, new String[] {id}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.notifications.external.item.ExternalItemRequestBuilder(p, a), (b, c) -> b.delete(rc -> c.accept(rc)), null, request);
     }
 
     /**
@@ -692,7 +692,7 @@ public final class NotificationsResource {
      * Updates the status, timestamps or content of an externally registered notification. Only notifications you registered yourself, unless you hold notifications:external:manage-others. Notifications sent by Tillor cannot be changed.
      */
     public eu.tillor.sdk.generated.models.NotificationDeliveryWithRelationsForCreateExternalNotification updateExternal(String id, eu.tillor.sdk.generated.orgs.item.notifications.external.item.ExternalPatchRequestBody body, RequestOptions request) {
-        return ctx.send(Ops.O655, new String[] {id}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.notifications.external.item.ExternalItemRequestBuilder(p, a), (b, c) -> b.patch(body, rc -> c.accept(rc)), null, request);
+        return ctx.send(Ops.O658, new String[] {id}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.notifications.external.item.ExternalItemRequestBuilder(p, a), (b, c) -> b.patch(body, rc -> c.accept(rc)), null, request);
     }
 
     /**

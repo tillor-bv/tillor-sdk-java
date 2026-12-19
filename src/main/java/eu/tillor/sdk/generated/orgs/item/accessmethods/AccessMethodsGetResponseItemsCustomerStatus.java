@@ -1,23 +1,23 @@
-package eu.tillor.sdk.generated.models;
+package eu.tillor.sdk.generated.orgs.item.accessmethods;
 
 import com.microsoft.kiota.serialization.ValuedEnum;
 import java.util.Objects;
 
 @jakarta.annotation.Generated("com.microsoft.kiota")
-public enum AccessMethodWithRelationsCustomerStatus implements ValuedEnum {
+public enum AccessMethodsGetResponseItemsCustomerStatus implements ValuedEnum {
     BLACKLISTED("BLACKLISTED"),
     DEFAULT("DEFAULT"),
     PREFERRED("PREFERRED"),
     VIP("VIP"),
     WARNING("WARNING");
     public final String value;
-    AccessMethodWithRelationsCustomerStatus(final String value) {
+    AccessMethodsGetResponseItemsCustomerStatus(final String value) {
         this.value = value;
     }
     @jakarta.annotation.Nonnull
     public String getValue() { return this.value; }
     @jakarta.annotation.Nullable
-    public static AccessMethodWithRelationsCustomerStatus forValue(@jakarta.annotation.Nonnull final String searchValue) {
+    public static AccessMethodsGetResponseItemsCustomerStatus forValue(@jakarta.annotation.Nonnull final String searchValue) {
         Objects.requireNonNull(searchValue);
         switch(searchValue) {
             case "BLACKLISTED": return BLACKLISTED;

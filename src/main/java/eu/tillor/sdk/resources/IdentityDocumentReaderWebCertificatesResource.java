@@ -20,7 +20,7 @@ public final class IdentityDocumentReaderWebCertificatesResource {
      * Issues an HTTPS server certificate for the web interface of one ID-card reader, for the given host names and IP addresses (the first is the common name), signed by the organization's reader certificate authority. Returns a zip with `&lt;host&gt;.ssl.pem` (certificate followed by its unencrypted private key, the format the reader's Web server page takes) and the authority certificate to trust in the browser. The private key is not stored.
      */
     public java.io.InputStream create(eu.tillor.sdk.generated.orgs.item.identitydocumentreader.webcertificates.WebCertificatesPostRequestBody body, RequestOptions request) {
-        return ctx.send(Ops.O511, new String[] {}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.identitydocumentreader.webcertificates.WebCertificatesRequestBuilder(p, a), (b, c) -> b.post(body, rc -> c.accept(rc)), null, request);
+        return ctx.send(Ops.O514, new String[] {}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.identitydocumentreader.webcertificates.WebCertificatesRequestBuilder(p, a), (b, c) -> b.post(body, rc -> c.accept(rc)), null, request);
     }
 
     /**

@@ -31,6 +31,7 @@ import eu.tillor.sdk.generated.orgs.item.booking.BookingRequestBuilder;
 import eu.tillor.sdk.generated.orgs.item.calls.CallsRequestBuilder;
 import eu.tillor.sdk.generated.orgs.item.comments.CommentsRequestBuilder;
 import eu.tillor.sdk.generated.orgs.item.connector.ConnectorRequestBuilder;
+import eu.tillor.sdk.generated.orgs.item.connectordevicekeys.ConnectorDeviceKeysRequestBuilder;
 import eu.tillor.sdk.generated.orgs.item.connectors.ConnectorsRequestBuilder;
 import eu.tillor.sdk.generated.orgs.item.consumption.ConsumptionRequestBuilder;
 import eu.tillor.sdk.generated.orgs.item.contacts.ContactsRequestBuilder;
@@ -260,6 +261,14 @@ public class WithOrganizationItemRequestBuilder extends BaseRequestBuilder {
     @jakarta.annotation.Nonnull
     public ConnectorRequestBuilder connector() {
         return new ConnectorRequestBuilder(pathParameters, requestAdapter);
+    }
+    /**
+     * The connectorDeviceKeys property
+     * @return a {@link ConnectorDeviceKeysRequestBuilder}
+     */
+    @jakarta.annotation.Nonnull
+    public ConnectorDeviceKeysRequestBuilder connectorDeviceKeys() {
+        return new ConnectorDeviceKeysRequestBuilder(pathParameters, requestAdapter);
     }
     /**
      * The connectors property

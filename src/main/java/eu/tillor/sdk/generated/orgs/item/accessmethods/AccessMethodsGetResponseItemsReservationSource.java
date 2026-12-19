@@ -1,21 +1,21 @@
-package eu.tillor.sdk.generated.models;
+package eu.tillor.sdk.generated.orgs.item.accessmethods;
 
 import com.microsoft.kiota.serialization.ValuedEnum;
 import java.util.Objects;
 
 @jakarta.annotation.Generated("com.microsoft.kiota")
-public enum AccessMethodWithRelationsReservationSource implements ValuedEnum {
+public enum AccessMethodsGetResponseItemsReservationSource implements ValuedEnum {
     API("API"),
     STAFF("STAFF"),
     WEBSITE("WEBSITE");
     public final String value;
-    AccessMethodWithRelationsReservationSource(final String value) {
+    AccessMethodsGetResponseItemsReservationSource(final String value) {
         this.value = value;
     }
     @jakarta.annotation.Nonnull
     public String getValue() { return this.value; }
     @jakarta.annotation.Nullable
-    public static AccessMethodWithRelationsReservationSource forValue(@jakarta.annotation.Nonnull final String searchValue) {
+    public static AccessMethodsGetResponseItemsReservationSource forValue(@jakarta.annotation.Nonnull final String searchValue) {
         Objects.requireNonNull(searchValue);
         switch(searchValue) {
             case "API": return API;

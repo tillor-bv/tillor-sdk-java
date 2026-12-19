@@ -1,10 +1,10 @@
-package eu.tillor.sdk.generated.models;
+package eu.tillor.sdk.generated.orgs.item.accessmethods;
 
 import com.microsoft.kiota.serialization.ValuedEnum;
 import java.util.Objects;
 
 @jakarta.annotation.Generated("com.microsoft.kiota")
-public enum AccessMethodWithRelationsLastAccessLogEntrySecondReadingOutcome implements ValuedEnum {
+public enum AccessMethodsGetResponseItemsLastAccessLogEntrySecondReadingOutcome implements ValuedEnum {
     CONFIRMED("CONFIRMED"),
     MISMATCH("MISMATCH"),
     NO_PLATE("NO_PLATE"),
@@ -12,13 +12,13 @@ public enum AccessMethodWithRelationsLastAccessLogEntrySecondReadingOutcome impl
     REGISTRATION_SUSPECT("REGISTRATION_SUSPECT"),
     OpenapiJsonNullSentinelValue2BF936000FE44250987AE5DDB203E464("openapi-json-null-sentinel-value-2BF93600-0FE4-4250-987A-E5DDB203E464");
     public final String value;
-    AccessMethodWithRelationsLastAccessLogEntrySecondReadingOutcome(final String value) {
+    AccessMethodsGetResponseItemsLastAccessLogEntrySecondReadingOutcome(final String value) {
         this.value = value;
     }
     @jakarta.annotation.Nonnull
     public String getValue() { return this.value; }
     @jakarta.annotation.Nullable
-    public static AccessMethodWithRelationsLastAccessLogEntrySecondReadingOutcome forValue(@jakarta.annotation.Nonnull final String searchValue) {
+    public static AccessMethodsGetResponseItemsLastAccessLogEntrySecondReadingOutcome forValue(@jakarta.annotation.Nonnull final String searchValue) {
         Objects.requireNonNull(searchValue);
         switch(searchValue) {
             case "CONFIRMED": return CONFIRMED;

@@ -10,7 +10,6 @@ import com.microsoft.kiota.RequestOption;
 import com.microsoft.kiota.serialization.Parsable;
 import com.microsoft.kiota.serialization.ParsableFactory;
 import eu.tillor.sdk.generated.models.AccessMethod;
-import eu.tillor.sdk.generated.models.AccessMethodWithRelations;
 import eu.tillor.sdk.generated.models.ConflictError;
 import eu.tillor.sdk.generated.models.TillorError;
 import eu.tillor.sdk.generated.models.TooManyRequestsError;
@@ -131,7 +130,7 @@ public class AccessMethodsItemRequestBuilder extends BaseRequestBuilder {
     }
     /**
      * Gets an access method by its ID
-     * @return a {@link AccessMethodWithRelations}
+     * @return a {@link AccessMethodsGetResponse}
      * @throws TillorError When receiving a 400 status code
      * @throws TillorError When receiving a 401 status code
      * @throws TillorError When receiving a 403 status code
@@ -145,13 +144,13 @@ public class AccessMethodsItemRequestBuilder extends BaseRequestBuilder {
      * @throws TillorError When receiving a 503 status code
      */
     @jakarta.annotation.Nullable
-    public AccessMethodWithRelations get() {
+    public AccessMethodsGetResponse get() {
         return get(null);
     }
     /**
      * Gets an access method by its ID
      * @param requestConfiguration Configuration for the request such as headers, query parameters, and middleware options.
-     * @return a {@link AccessMethodWithRelations}
+     * @return a {@link AccessMethodsGetResponse}
      * @throws TillorError When receiving a 400 status code
      * @throws TillorError When receiving a 401 status code
      * @throws TillorError When receiving a 403 status code
@@ -165,7 +164,7 @@ public class AccessMethodsItemRequestBuilder extends BaseRequestBuilder {
      * @throws TillorError When receiving a 503 status code
      */
     @jakarta.annotation.Nullable
-    public AccessMethodWithRelations get(@jakarta.annotation.Nullable final java.util.function.Consumer<GetRequestConfiguration> requestConfiguration) {
+    public AccessMethodsGetResponse get(@jakarta.annotation.Nullable final java.util.function.Consumer<GetRequestConfiguration> requestConfiguration) {
         final RequestInformation requestInfo = toGetRequestInformation(requestConfiguration);
         final HashMap<String, ParsableFactory<? extends Parsable>> errorMapping = new HashMap<String, ParsableFactory<? extends Parsable>>();
         errorMapping.put("400", TillorError::createFromDiscriminatorValue);
@@ -179,7 +178,7 @@ public class AccessMethodsItemRequestBuilder extends BaseRequestBuilder {
         errorMapping.put("429", TooManyRequestsError::createFromDiscriminatorValue);
         errorMapping.put("500", TillorError::createFromDiscriminatorValue);
         errorMapping.put("503", TillorError::createFromDiscriminatorValue);
-        return this.requestAdapter.send(requestInfo, errorMapping, AccessMethodWithRelations::createFromDiscriminatorValue);
+        return this.requestAdapter.send(requestInfo, errorMapping, AccessMethodsGetResponse::createFromDiscriminatorValue);
     }
     /**
      * Updates an access method

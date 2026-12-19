@@ -30,7 +30,7 @@ public final class IdentityDocumentReaderResource {
      * Returns the organization's ID-card reader certificate authority (fingerprint and validity), the last secure handshake a reader made with the connector, and whether the unencrypted reader port is still open.
      */
     public eu.tillor.sdk.generated.orgs.item.identitydocumentreader.connection.ConnectionGetResponse getConnection(RequestOptions request) {
-        return ctx.send(Ops.O508, new String[] {}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.identitydocumentreader.connection.ConnectionRequestBuilder(p, a), (b, c) -> b.get(rc -> c.accept(rc)), null, request);
+        return ctx.send(Ops.O511, new String[] {}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.identitydocumentreader.connection.ConnectionRequestBuilder(p, a), (b, c) -> b.get(rc -> c.accept(rc)), null, request);
     }
 
     /**
@@ -48,7 +48,7 @@ public final class IdentityDocumentReaderResource {
      * Creates a new reader certificate authority. Every certificate the old one issued stops working: the connector fetches a new server certificate on its next heartbeat, and every reader needs a new client certificate.
      */
     public eu.tillor.sdk.generated.orgs.item.identitydocumentreader.authority.replace.ReplacePostResponse replaceAuthority(RequestOptions request) {
-        return ctx.send(Ops.O509, new String[] {}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.identitydocumentreader.authority.replace.ReplaceRequestBuilder(p, a), (b, c) -> b.post(rc -> c.accept(rc)), null, request);
+        return ctx.send(Ops.O512, new String[] {}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.identitydocumentreader.authority.replace.ReplaceRequestBuilder(p, a), (b, c) -> b.post(rc -> c.accept(rc)), null, request);
     }
 
     /**

@@ -1,10 +1,10 @@
-package eu.tillor.sdk.generated.models;
+package eu.tillor.sdk.generated.orgs.item.accessmethods.item;
 
 import com.microsoft.kiota.serialization.ValuedEnum;
 import java.util.Objects;
 
 @jakarta.annotation.Generated("com.microsoft.kiota")
-public enum AccessMethodWithRelationsReservationStatus implements ValuedEnum {
+public enum AccessMethodsGetResponseReservationStatus implements ValuedEnum {
     BOOKED("BOOKED"),
     CANCELED("CANCELED"),
     CHECKED_IN("CHECKED_IN"),
@@ -12,13 +12,13 @@ public enum AccessMethodWithRelationsReservationStatus implements ValuedEnum {
     PENDING_PAYMENT("PENDING_PAYMENT"),
     REQUESTED("REQUESTED");
     public final String value;
-    AccessMethodWithRelationsReservationStatus(final String value) {
+    AccessMethodsGetResponseReservationStatus(final String value) {
         this.value = value;
     }
     @jakarta.annotation.Nonnull
     public String getValue() { return this.value; }
     @jakarta.annotation.Nullable
-    public static AccessMethodWithRelationsReservationStatus forValue(@jakarta.annotation.Nonnull final String searchValue) {
+    public static AccessMethodsGetResponseReservationStatus forValue(@jakarta.annotation.Nonnull final String searchValue) {
         Objects.requireNonNull(searchValue);
         switch(searchValue) {
             case "BOOKED": return BOOKED;

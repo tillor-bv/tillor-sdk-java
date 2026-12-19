@@ -10,6 +10,7 @@ import com.microsoft.kiota.RequestOption;
 import com.microsoft.kiota.serialization.Parsable;
 import com.microsoft.kiota.serialization.ParsableFactory;
 import eu.tillor.sdk.generated.models.AccessPoint;
+import eu.tillor.sdk.generated.models.AccessPointWithRelationsPage;
 import eu.tillor.sdk.generated.models.ConflictError;
 import eu.tillor.sdk.generated.models.TillorError;
 import eu.tillor.sdk.generated.models.TooManyRequestsError;
@@ -63,7 +64,7 @@ public class AccessPointsRequestBuilder extends BaseRequestBuilder {
     }
     /**
      * Lists all access points with filtering, sorting, and pagination
-     * @return a {@link AccessPointsGetResponse}
+     * @return a {@link AccessPointWithRelationsPage}
      * @throws TillorError When receiving a 400 status code
      * @throws TillorError When receiving a 401 status code
      * @throws TillorError When receiving a 403 status code
@@ -77,13 +78,13 @@ public class AccessPointsRequestBuilder extends BaseRequestBuilder {
      * @throws TillorError When receiving a 503 status code
      */
     @jakarta.annotation.Nullable
-    public AccessPointsGetResponse get() {
+    public AccessPointWithRelationsPage get() {
         return get(null);
     }
     /**
      * Lists all access points with filtering, sorting, and pagination
      * @param requestConfiguration Configuration for the request such as headers, query parameters, and middleware options.
-     * @return a {@link AccessPointsGetResponse}
+     * @return a {@link AccessPointWithRelationsPage}
      * @throws TillorError When receiving a 400 status code
      * @throws TillorError When receiving a 401 status code
      * @throws TillorError When receiving a 403 status code
@@ -97,7 +98,7 @@ public class AccessPointsRequestBuilder extends BaseRequestBuilder {
      * @throws TillorError When receiving a 503 status code
      */
     @jakarta.annotation.Nullable
-    public AccessPointsGetResponse get(@jakarta.annotation.Nullable final java.util.function.Consumer<GetRequestConfiguration> requestConfiguration) {
+    public AccessPointWithRelationsPage get(@jakarta.annotation.Nullable final java.util.function.Consumer<GetRequestConfiguration> requestConfiguration) {
         final RequestInformation requestInfo = toGetRequestInformation(requestConfiguration);
         final HashMap<String, ParsableFactory<? extends Parsable>> errorMapping = new HashMap<String, ParsableFactory<? extends Parsable>>();
         errorMapping.put("400", TillorError::createFromDiscriminatorValue);
@@ -111,7 +112,7 @@ public class AccessPointsRequestBuilder extends BaseRequestBuilder {
         errorMapping.put("429", TooManyRequestsError::createFromDiscriminatorValue);
         errorMapping.put("500", TillorError::createFromDiscriminatorValue);
         errorMapping.put("503", TillorError::createFromDiscriminatorValue);
-        return this.requestAdapter.send(requestInfo, errorMapping, AccessPointsGetResponse::createFromDiscriminatorValue);
+        return this.requestAdapter.send(requestInfo, errorMapping, AccessPointWithRelationsPage::createFromDiscriminatorValue);
     }
     /**
      * Creates a new access point

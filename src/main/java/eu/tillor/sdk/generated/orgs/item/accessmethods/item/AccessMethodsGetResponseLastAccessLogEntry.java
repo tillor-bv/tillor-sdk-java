@@ -1,4 +1,4 @@
-package eu.tillor.sdk.generated.models;
+package eu.tillor.sdk.generated.orgs.item.accessmethods.item;
 
 import com.microsoft.kiota.serialization.AdditionalDataHolder;
 import com.microsoft.kiota.serialization.Parsable;
@@ -13,7 +13,7 @@ import java.util.Objects;
  * Only in the response when the request has `include=lastAccessLogEntry`.
  */
 @jakarta.annotation.Generated("com.microsoft.kiota")
-public class AccessMethodWithRelationsLastAccessLogEntry implements AdditionalDataHolder, Parsable {
+public class AccessMethodsGetResponseLastAccessLogEntry implements AdditionalDataHolder, Parsable {
     /**
      * The accessMethodId property
      */
@@ -21,11 +21,11 @@ public class AccessMethodWithRelationsLastAccessLogEntry implements AdditionalDa
     /**
      * The accessMethodStatus property
      */
-    private AccessMethodWithRelationsLastAccessLogEntryAccessMethodStatus accessMethodStatus;
+    private AccessMethodsGetResponseLastAccessLogEntryAccessMethodStatus accessMethodStatus;
     /**
      * The accessMethodType property
      */
-    private AccessMethodWithRelationsLastAccessLogEntryAccessMethodType accessMethodType;
+    private AccessMethodsGetResponseLastAccessLogEntryAccessMethodType accessMethodType;
     /**
      * The accessPointId property
      */
@@ -69,7 +69,7 @@ public class AccessMethodWithRelationsLastAccessLogEntry implements AdditionalDa
     /**
      * The secondReadingOutcome property
      */
-    private AccessMethodWithRelationsLastAccessLogEntrySecondReadingOutcome secondReadingOutcome;
+    private AccessMethodsGetResponseLastAccessLogEntrySecondReadingOutcome secondReadingOutcome;
     /**
      * The secondReadingPlate property
      */
@@ -77,7 +77,7 @@ public class AccessMethodWithRelationsLastAccessLogEntry implements AdditionalDa
     /**
      * The status property
      */
-    private AccessMethodWithRelationsLastAccessLogEntryStatus status;
+    private AccessMethodsGetResponseLastAccessLogEntryStatus status;
     /**
      * The updatedAt property
      */
@@ -87,20 +87,20 @@ public class AccessMethodWithRelationsLastAccessLogEntry implements AdditionalDa
      */
     private String value;
     /**
-     * Instantiates a new {@link AccessMethodWithRelationsLastAccessLogEntry} and sets the default values.
+     * Instantiates a new {@link AccessMethodsGetResponseLastAccessLogEntry} and sets the default values.
      */
-    public AccessMethodWithRelationsLastAccessLogEntry() {
+    public AccessMethodsGetResponseLastAccessLogEntry() {
         this.setAdditionalData(new HashMap<>());
     }
     /**
      * Creates a new instance of the appropriate class based on discriminator value
      * @param parseNode The parse node to use to read the discriminator value and create the object
-     * @return a {@link AccessMethodWithRelationsLastAccessLogEntry}
+     * @return a {@link AccessMethodsGetResponseLastAccessLogEntry}
      */
     @jakarta.annotation.Nonnull
-    public static AccessMethodWithRelationsLastAccessLogEntry createFromDiscriminatorValue(@jakarta.annotation.Nonnull final ParseNode parseNode) {
+    public static AccessMethodsGetResponseLastAccessLogEntry createFromDiscriminatorValue(@jakarta.annotation.Nonnull final ParseNode parseNode) {
         Objects.requireNonNull(parseNode);
-        return new AccessMethodWithRelationsLastAccessLogEntry();
+        return new AccessMethodsGetResponseLastAccessLogEntry();
     }
     /**
      * Gets the accessMethodId property value. The accessMethodId property
@@ -112,18 +112,18 @@ public class AccessMethodWithRelationsLastAccessLogEntry implements AdditionalDa
     }
     /**
      * Gets the accessMethodStatus property value. The accessMethodStatus property
-     * @return a {@link AccessMethodWithRelationsLastAccessLogEntryAccessMethodStatus}
+     * @return a {@link AccessMethodsGetResponseLastAccessLogEntryAccessMethodStatus}
      */
     @jakarta.annotation.Nullable
-    public AccessMethodWithRelationsLastAccessLogEntryAccessMethodStatus getAccessMethodStatus() {
+    public AccessMethodsGetResponseLastAccessLogEntryAccessMethodStatus getAccessMethodStatus() {
         return this.accessMethodStatus;
     }
     /**
      * Gets the accessMethodType property value. The accessMethodType property
-     * @return a {@link AccessMethodWithRelationsLastAccessLogEntryAccessMethodType}
+     * @return a {@link AccessMethodsGetResponseLastAccessLogEntryAccessMethodType}
      */
     @jakarta.annotation.Nullable
-    public AccessMethodWithRelationsLastAccessLogEntryAccessMethodType getAccessMethodType() {
+    public AccessMethodsGetResponseLastAccessLogEntryAccessMethodType getAccessMethodType() {
         return this.accessMethodType;
     }
     /**
@@ -174,8 +174,8 @@ public class AccessMethodWithRelationsLastAccessLogEntry implements AdditionalDa
     public Map<String, java.util.function.Consumer<ParseNode>> getFieldDeserializers() {
         final HashMap<String, java.util.function.Consumer<ParseNode>> deserializerMap = new HashMap<String, java.util.function.Consumer<ParseNode>>(17);
         deserializerMap.put("accessMethodId", (n) -> { this.setAccessMethodId(n.getStringValue()); });
-        deserializerMap.put("accessMethodStatus", (n) -> { this.setAccessMethodStatus(n.getEnumValue(AccessMethodWithRelationsLastAccessLogEntryAccessMethodStatus::forValue)); });
-        deserializerMap.put("accessMethodType", (n) -> { this.setAccessMethodType(n.getEnumValue(AccessMethodWithRelationsLastAccessLogEntryAccessMethodType::forValue)); });
+        deserializerMap.put("accessMethodStatus", (n) -> { this.setAccessMethodStatus(n.getEnumValue(AccessMethodsGetResponseLastAccessLogEntryAccessMethodStatus::forValue)); });
+        deserializerMap.put("accessMethodType", (n) -> { this.setAccessMethodType(n.getEnumValue(AccessMethodsGetResponseLastAccessLogEntryAccessMethodType::forValue)); });
         deserializerMap.put("accessPointId", (n) -> { this.setAccessPointId(n.getStringValue()); });
         deserializerMap.put("createdAt", (n) -> { this.setCreatedAt(n.getOffsetDateTimeValue()); });
         deserializerMap.put("customerId", (n) -> { this.setCustomerId(n.getStringValue()); });
@@ -185,9 +185,9 @@ public class AccessMethodWithRelationsLastAccessLogEntry implements AdditionalDa
         deserializerMap.put("metadata", (n) -> { this.setMetadata(eu.tillor.sdk.internal.Json.toNative(n.getObjectValue(UntypedNode::createFromDiscriminatorValue))); });
         deserializerMap.put("secondReading", (n) -> { this.setSecondReading(eu.tillor.sdk.internal.Json.toNative(n.getObjectValue(UntypedNode::createFromDiscriminatorValue))); });
         deserializerMap.put("secondReadingAt", (n) -> { this.setSecondReadingAt(n.getOffsetDateTimeValue()); });
-        deserializerMap.put("secondReadingOutcome", (n) -> { this.setSecondReadingOutcome(n.getEnumValue(AccessMethodWithRelationsLastAccessLogEntrySecondReadingOutcome::forValue)); });
+        deserializerMap.put("secondReadingOutcome", (n) -> { this.setSecondReadingOutcome(n.getEnumValue(AccessMethodsGetResponseLastAccessLogEntrySecondReadingOutcome::forValue)); });
         deserializerMap.put("secondReadingPlate", (n) -> { this.setSecondReadingPlate(n.getStringValue()); });
-        deserializerMap.put("status", (n) -> { this.setStatus(n.getEnumValue(AccessMethodWithRelationsLastAccessLogEntryStatus::forValue)); });
+        deserializerMap.put("status", (n) -> { this.setStatus(n.getEnumValue(AccessMethodsGetResponseLastAccessLogEntryStatus::forValue)); });
         deserializerMap.put("updatedAt", (n) -> { this.setUpdatedAt(n.getOffsetDateTimeValue()); });
         deserializerMap.put("value", (n) -> { this.setValue(n.getStringValue()); });
         return deserializerMap;
@@ -234,10 +234,10 @@ public class AccessMethodWithRelationsLastAccessLogEntry implements AdditionalDa
     }
     /**
      * Gets the secondReadingOutcome property value. The secondReadingOutcome property
-     * @return a {@link AccessMethodWithRelationsLastAccessLogEntrySecondReadingOutcome}
+     * @return a {@link AccessMethodsGetResponseLastAccessLogEntrySecondReadingOutcome}
      */
     @jakarta.annotation.Nullable
-    public AccessMethodWithRelationsLastAccessLogEntrySecondReadingOutcome getSecondReadingOutcome() {
+    public AccessMethodsGetResponseLastAccessLogEntrySecondReadingOutcome getSecondReadingOutcome() {
         return this.secondReadingOutcome;
     }
     /**
@@ -250,10 +250,10 @@ public class AccessMethodWithRelationsLastAccessLogEntry implements AdditionalDa
     }
     /**
      * Gets the status property value. The status property
-     * @return a {@link AccessMethodWithRelationsLastAccessLogEntryStatus}
+     * @return a {@link AccessMethodsGetResponseLastAccessLogEntryStatus}
      */
     @jakarta.annotation.Nullable
-    public AccessMethodWithRelationsLastAccessLogEntryStatus getStatus() {
+    public AccessMethodsGetResponseLastAccessLogEntryStatus getStatus() {
         return this.status;
     }
     /**
@@ -308,14 +308,14 @@ public class AccessMethodWithRelationsLastAccessLogEntry implements AdditionalDa
      * Sets the accessMethodStatus property value. The accessMethodStatus property
      * @param value Value to set for the accessMethodStatus property.
      */
-    public void setAccessMethodStatus(@jakarta.annotation.Nullable final AccessMethodWithRelationsLastAccessLogEntryAccessMethodStatus value) {
+    public void setAccessMethodStatus(@jakarta.annotation.Nullable final AccessMethodsGetResponseLastAccessLogEntryAccessMethodStatus value) {
         this.accessMethodStatus = value;
     }
     /**
      * Sets the accessMethodType property value. The accessMethodType property
      * @param value Value to set for the accessMethodType property.
      */
-    public void setAccessMethodType(@jakarta.annotation.Nullable final AccessMethodWithRelationsLastAccessLogEntryAccessMethodType value) {
+    public void setAccessMethodType(@jakarta.annotation.Nullable final AccessMethodsGetResponseLastAccessLogEntryAccessMethodType value) {
         this.accessMethodType = value;
     }
     /**
@@ -392,7 +392,7 @@ public class AccessMethodWithRelationsLastAccessLogEntry implements AdditionalDa
      * Sets the secondReadingOutcome property value. The secondReadingOutcome property
      * @param value Value to set for the secondReadingOutcome property.
      */
-    public void setSecondReadingOutcome(@jakarta.annotation.Nullable final AccessMethodWithRelationsLastAccessLogEntrySecondReadingOutcome value) {
+    public void setSecondReadingOutcome(@jakarta.annotation.Nullable final AccessMethodsGetResponseLastAccessLogEntrySecondReadingOutcome value) {
         this.secondReadingOutcome = value;
     }
     /**
@@ -406,7 +406,7 @@ public class AccessMethodWithRelationsLastAccessLogEntry implements AdditionalDa
      * Sets the status property value. The status property
      * @param value Value to set for the status property.
      */
-    public void setStatus(@jakarta.annotation.Nullable final AccessMethodWithRelationsLastAccessLogEntryStatus value) {
+    public void setStatus(@jakarta.annotation.Nullable final AccessMethodsGetResponseLastAccessLogEntryStatus value) {
         this.status = value;
     }
     /**

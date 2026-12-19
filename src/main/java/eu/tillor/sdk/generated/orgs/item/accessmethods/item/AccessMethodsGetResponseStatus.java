@@ -1,22 +1,22 @@
-package eu.tillor.sdk.generated.models;
+package eu.tillor.sdk.generated.orgs.item.accessmethods.item;
 
 import com.microsoft.kiota.serialization.ValuedEnum;
 import java.util.Objects;
 
 @jakarta.annotation.Generated("com.microsoft.kiota")
-public enum AccessMethodWithRelationsStatus implements ValuedEnum {
+public enum AccessMethodsGetResponseStatus implements ValuedEnum {
     ACTIVE("ACTIVE"),
     BLOCKED("BLOCKED"),
     INACTIVE("INACTIVE"),
     SOFT_BLOCKED("SOFT_BLOCKED");
     public final String value;
-    AccessMethodWithRelationsStatus(final String value) {
+    AccessMethodsGetResponseStatus(final String value) {
         this.value = value;
     }
     @jakarta.annotation.Nonnull
     public String getValue() { return this.value; }
     @jakarta.annotation.Nullable
-    public static AccessMethodWithRelationsStatus forValue(@jakarta.annotation.Nonnull final String searchValue) {
+    public static AccessMethodsGetResponseStatus forValue(@jakarta.annotation.Nonnull final String searchValue) {
         Objects.requireNonNull(searchValue);
         switch(searchValue) {
             case "ACTIVE": return ACTIVE;

@@ -1,16 +1,23 @@
-package eu.tillor.sdk.generated.models;
+package eu.tillor.sdk.generated.orgs.item.accessmethods.item;
 
 import com.microsoft.kiota.serialization.AdditionalDataHolder;
 import com.microsoft.kiota.serialization.Parsable;
 import com.microsoft.kiota.serialization.ParseNode;
 import com.microsoft.kiota.serialization.SerializationWriter;
 import com.microsoft.kiota.serialization.UntypedNode;
+import eu.tillor.sdk.generated.models.AccessLogEntry;
+import eu.tillor.sdk.generated.models.AccessMethodOperation;
+import eu.tillor.sdk.generated.models.AuditLog;
+import eu.tillor.sdk.generated.models.EventLog;
+import eu.tillor.sdk.generated.models.PrintQueueJob;
+import eu.tillor.sdk.generated.models.VehiclePresence;
+import eu.tillor.sdk.generated.models.WalletPass;
 import java.time.OffsetDateTime;
 import java.util.HashMap;
 import java.util.Map;
 import java.util.Objects;
 @jakarta.annotation.Generated("com.microsoft.kiota")
-public class AccessMethodWithRelations implements AdditionalDataHolder, Parsable {
+public class AccessMethodsGetResponse implements AdditionalDataHolder, Parsable {
     /**
      * Only in the response when the request has `include=accessLogEntries`.
      */
@@ -50,7 +57,7 @@ public class AccessMethodWithRelations implements AdditionalDataHolder, Parsable
     /**
      * Only in the response when the request has `include=customer`.
      */
-    private AccessMethodWithRelationsCustomer customer;
+    private AccessMethodsGetResponseCustomer customer;
     /**
      * The customerId property
      */
@@ -78,7 +85,7 @@ public class AccessMethodWithRelations implements AdditionalDataHolder, Parsable
     /**
      * Only in the response when the request has `include=lastAccessLogEntry`.
      */
-    private AccessMethodWithRelationsLastAccessLogEntry lastAccessLogEntry;
+    private AccessMethodsGetResponseLastAccessLogEntry lastAccessLogEntry;
     /**
      * The lastAccessLogEntryId property
      */
@@ -114,7 +121,7 @@ public class AccessMethodWithRelations implements AdditionalDataHolder, Parsable
     /**
      * Only in the response when the request has `include=reservation`.
      */
-    private AccessMethodWithRelationsReservation reservation;
+    private AccessMethodsGetResponseReservation reservation;
     /**
      * The reservationId property
      */
@@ -122,11 +129,11 @@ public class AccessMethodWithRelations implements AdditionalDataHolder, Parsable
     /**
      * The status property
      */
-    private AccessMethodWithRelationsStatus status;
+    private AccessMethodsGetResponseStatus status;
     /**
      * The type property
      */
-    private AccessMethodWithRelationsType type;
+    private AccessMethodsGetResponseType type;
     /**
      * The updatedAt property
      */
@@ -144,20 +151,20 @@ public class AccessMethodWithRelations implements AdditionalDataHolder, Parsable
      */
     private java.util.List<WalletPass> walletPasses;
     /**
-     * Instantiates a new {@link AccessMethodWithRelations} and sets the default values.
+     * Instantiates a new {@link AccessMethodsGetResponse} and sets the default values.
      */
-    public AccessMethodWithRelations() {
+    public AccessMethodsGetResponse() {
         this.setAdditionalData(new HashMap<>());
     }
     /**
      * Creates a new instance of the appropriate class based on discriminator value
      * @param parseNode The parse node to use to read the discriminator value and create the object
-     * @return a {@link AccessMethodWithRelations}
+     * @return a {@link AccessMethodsGetResponse}
      */
     @jakarta.annotation.Nonnull
-    public static AccessMethodWithRelations createFromDiscriminatorValue(@jakarta.annotation.Nonnull final ParseNode parseNode) {
+    public static AccessMethodsGetResponse createFromDiscriminatorValue(@jakarta.annotation.Nonnull final ParseNode parseNode) {
         Objects.requireNonNull(parseNode);
-        return new AccessMethodWithRelations();
+        return new AccessMethodsGetResponse();
     }
     /**
      * Gets the accessLogEntries property value. Only in the response when the request has `include=accessLogEntries`.
@@ -233,10 +240,10 @@ public class AccessMethodWithRelations implements AdditionalDataHolder, Parsable
     }
     /**
      * Gets the customer property value. Only in the response when the request has `include=customer`.
-     * @return a {@link AccessMethodWithRelationsCustomer}
+     * @return a {@link AccessMethodsGetResponseCustomer}
      */
     @jakarta.annotation.Nullable
-    public AccessMethodWithRelationsCustomer getCustomer() {
+    public AccessMethodsGetResponseCustomer getCustomer() {
         return this.customer;
     }
     /**
@@ -287,13 +294,13 @@ public class AccessMethodWithRelations implements AdditionalDataHolder, Parsable
         deserializerMap.put("comments", (n) -> { this.setComments(n.getStringValue()); });
         deserializerMap.put("createdAt", (n) -> { this.setCreatedAt(n.getOffsetDateTimeValue()); });
         deserializerMap.put("customFields", (n) -> { this.setCustomFields(eu.tillor.sdk.internal.Json.toNative(n.getObjectValue(UntypedNode::createFromDiscriminatorValue))); });
-        deserializerMap.put("customer", (n) -> { this.setCustomer(n.getObjectValue(AccessMethodWithRelationsCustomer::createFromDiscriminatorValue)); });
+        deserializerMap.put("customer", (n) -> { this.setCustomer(n.getObjectValue(AccessMethodsGetResponseCustomer::createFromDiscriminatorValue)); });
         deserializerMap.put("customerId", (n) -> { this.setCustomerId(n.getStringValue()); });
         deserializerMap.put("doNotAutoExtend", (n) -> { this.setDoNotAutoExtend(n.getBooleanValue()); });
         deserializerMap.put("eventLogs", (n) -> { this.setEventLogs(n.getCollectionOfObjectValues(EventLog::createFromDiscriminatorValue)); });
         deserializerMap.put("id", (n) -> { this.setId(n.getStringValue()); });
         deserializerMap.put("lastAccessLogAt", (n) -> { this.setLastAccessLogAt(n.getOffsetDateTimeValue()); });
-        deserializerMap.put("lastAccessLogEntry", (n) -> { this.setLastAccessLogEntry(n.getObjectValue(AccessMethodWithRelationsLastAccessLogEntry::createFromDiscriminatorValue)); });
+        deserializerMap.put("lastAccessLogEntry", (n) -> { this.setLastAccessLogEntry(n.getObjectValue(AccessMethodsGetResponseLastAccessLogEntry::createFromDiscriminatorValue)); });
         deserializerMap.put("lastAccessLogEntryId", (n) -> { this.setLastAccessLogEntryId(n.getStringValue()); });
         deserializerMap.put("lastSyncedAt", (n) -> { this.setLastSyncedAt(n.getOffsetDateTimeValue()); });
         deserializerMap.put("metadata", (n) -> { this.setMetadata(eu.tillor.sdk.internal.Json.toNative(n.getObjectValue(UntypedNode::createFromDiscriminatorValue))); });
@@ -302,10 +309,10 @@ public class AccessMethodWithRelations implements AdditionalDataHolder, Parsable
         deserializerMap.put("periodFrom", (n) -> { this.setPeriodFrom(n.getOffsetDateTimeValue()); });
         deserializerMap.put("periodTo", (n) -> { this.setPeriodTo(n.getOffsetDateTimeValue()); });
         deserializerMap.put("printQueueJobs", (n) -> { this.setPrintQueueJobs(n.getCollectionOfObjectValues(PrintQueueJob::createFromDiscriminatorValue)); });
-        deserializerMap.put("reservation", (n) -> { this.setReservation(n.getObjectValue(AccessMethodWithRelationsReservation::createFromDiscriminatorValue)); });
+        deserializerMap.put("reservation", (n) -> { this.setReservation(n.getObjectValue(AccessMethodsGetResponseReservation::createFromDiscriminatorValue)); });
         deserializerMap.put("reservationId", (n) -> { this.setReservationId(n.getStringValue()); });
-        deserializerMap.put("status", (n) -> { this.setStatus(n.getEnumValue(AccessMethodWithRelationsStatus::forValue)); });
-        deserializerMap.put("type", (n) -> { this.setType(n.getEnumValue(AccessMethodWithRelationsType::forValue)); });
+        deserializerMap.put("status", (n) -> { this.setStatus(n.getEnumValue(AccessMethodsGetResponseStatus::forValue)); });
+        deserializerMap.put("type", (n) -> { this.setType(n.getEnumValue(AccessMethodsGetResponseType::forValue)); });
         deserializerMap.put("updatedAt", (n) -> { this.setUpdatedAt(n.getOffsetDateTimeValue()); });
         deserializerMap.put("value", (n) -> { this.setValue(n.getStringValue()); });
         deserializerMap.put("vehiclePresences", (n) -> { this.setVehiclePresences(n.getCollectionOfObjectValues(VehiclePresence::createFromDiscriminatorValue)); });
@@ -330,10 +337,10 @@ public class AccessMethodWithRelations implements AdditionalDataHolder, Parsable
     }
     /**
      * Gets the lastAccessLogEntry property value. Only in the response when the request has `include=lastAccessLogEntry`.
-     * @return a {@link AccessMethodWithRelationsLastAccessLogEntry}
+     * @return a {@link AccessMethodsGetResponseLastAccessLogEntry}
      */
     @jakarta.annotation.Nullable
-    public AccessMethodWithRelationsLastAccessLogEntry getLastAccessLogEntry() {
+    public AccessMethodsGetResponseLastAccessLogEntry getLastAccessLogEntry() {
         return this.lastAccessLogEntry;
     }
     /**
@@ -402,10 +409,10 @@ public class AccessMethodWithRelations implements AdditionalDataHolder, Parsable
     }
     /**
      * Gets the reservation property value. Only in the response when the request has `include=reservation`.
-     * @return a {@link AccessMethodWithRelationsReservation}
+     * @return a {@link AccessMethodsGetResponseReservation}
      */
     @jakarta.annotation.Nullable
-    public AccessMethodWithRelationsReservation getReservation() {
+    public AccessMethodsGetResponseReservation getReservation() {
         return this.reservation;
     }
     /**
@@ -418,18 +425,18 @@ public class AccessMethodWithRelations implements AdditionalDataHolder, Parsable
     }
     /**
      * Gets the status property value. The status property
-     * @return a {@link AccessMethodWithRelationsStatus}
+     * @return a {@link AccessMethodsGetResponseStatus}
      */
     @jakarta.annotation.Nullable
-    public AccessMethodWithRelationsStatus getStatus() {
+    public AccessMethodsGetResponseStatus getStatus() {
         return this.status;
     }
     /**
      * Gets the type property value. The type property
-     * @return a {@link AccessMethodWithRelationsType}
+     * @return a {@link AccessMethodsGetResponseType}
      */
     @jakarta.annotation.Nullable
-    public AccessMethodWithRelationsType getType() {
+    public AccessMethodsGetResponseType getType() {
         return this.type;
     }
     /**
@@ -571,7 +578,7 @@ public class AccessMethodWithRelations implements AdditionalDataHolder, Parsable
      * Sets the customer property value. Only in the response when the request has `include=customer`.
      * @param value Value to set for the customer property.
      */
-    public void setCustomer(@jakarta.annotation.Nullable final AccessMethodWithRelationsCustomer value) {
+    public void setCustomer(@jakarta.annotation.Nullable final AccessMethodsGetResponseCustomer value) {
         this.customer = value;
     }
     /**
@@ -620,7 +627,7 @@ public class AccessMethodWithRelations implements AdditionalDataHolder, Parsable
      * Sets the lastAccessLogEntry property value. Only in the response when the request has `include=lastAccessLogEntry`.
      * @param value Value to set for the lastAccessLogEntry property.
      */
-    public void setLastAccessLogEntry(@jakarta.annotation.Nullable final AccessMethodWithRelationsLastAccessLogEntry value) {
+    public void setLastAccessLogEntry(@jakarta.annotation.Nullable final AccessMethodsGetResponseLastAccessLogEntry value) {
         this.lastAccessLogEntry = value;
     }
     /**
@@ -683,7 +690,7 @@ public class AccessMethodWithRelations implements AdditionalDataHolder, Parsable
      * Sets the reservation property value. Only in the response when the request has `include=reservation`.
      * @param value Value to set for the reservation property.
      */
-    public void setReservation(@jakarta.annotation.Nullable final AccessMethodWithRelationsReservation value) {
+    public void setReservation(@jakarta.annotation.Nullable final AccessMethodsGetResponseReservation value) {
         this.reservation = value;
     }
     /**
@@ -697,14 +704,14 @@ public class AccessMethodWithRelations implements AdditionalDataHolder, Parsable
      * Sets the status property value. The status property
      * @param value Value to set for the status property.
      */
-    public void setStatus(@jakarta.annotation.Nullable final AccessMethodWithRelationsStatus value) {
+    public void setStatus(@jakarta.annotation.Nullable final AccessMethodsGetResponseStatus value) {
         this.status = value;
     }
     /**
      * Sets the type property value. The type property
      * @param value Value to set for the type property.
      */
-    public void setType(@jakarta.annotation.Nullable final AccessMethodWithRelationsType value) {
+    public void setType(@jakarta.annotation.Nullable final AccessMethodsGetResponseType value) {
         this.type = value;
     }
     /**

@@ -4,7 +4,6 @@ import com.microsoft.kiota.serialization.AdditionalDataHolder;
 import com.microsoft.kiota.serialization.Parsable;
 import com.microsoft.kiota.serialization.ParseNode;
 import com.microsoft.kiota.serialization.SerializationWriter;
-import eu.tillor.sdk.generated.models.AccessMethodWithRelations;
 import eu.tillor.sdk.generated.models.PaginationMeta;
 import java.util.HashMap;
 import java.util.Map;
@@ -18,7 +17,7 @@ public class AccessMethodsGetResponse implements AdditionalDataHolder, Parsable 
     /**
      * The items property
      */
-    private java.util.List<AccessMethodWithRelations> items;
+    private java.util.List<AccessMethodsGetResponseItems> items;
     /**
      * The meta property
      */
@@ -54,16 +53,16 @@ public class AccessMethodsGetResponse implements AdditionalDataHolder, Parsable 
     @jakarta.annotation.Nonnull
     public Map<String, java.util.function.Consumer<ParseNode>> getFieldDeserializers() {
         final HashMap<String, java.util.function.Consumer<ParseNode>> deserializerMap = new HashMap<String, java.util.function.Consumer<ParseNode>>(2);
-        deserializerMap.put("items", (n) -> { this.setItems(n.getCollectionOfObjectValues(AccessMethodWithRelations::createFromDiscriminatorValue)); });
+        deserializerMap.put("items", (n) -> { this.setItems(n.getCollectionOfObjectValues(AccessMethodsGetResponseItems::createFromDiscriminatorValue)); });
         deserializerMap.put("meta", (n) -> { this.setMeta(n.getObjectValue(PaginationMeta::createFromDiscriminatorValue)); });
         return deserializerMap;
     }
     /**
      * Gets the items property value. The items property
-     * @return a {@link java.util.List<AccessMethodWithRelations>}
+     * @return a {@link java.util.List<AccessMethodsGetResponseItems>}
      */
     @jakarta.annotation.Nullable
-    public java.util.List<AccessMethodWithRelations> getItems() {
+    public java.util.List<AccessMethodsGetResponseItems> getItems() {
         return this.items;
     }
     /**
@@ -95,7 +94,7 @@ public class AccessMethodsGetResponse implements AdditionalDataHolder, Parsable 
      * Sets the items property value. The items property
      * @param value Value to set for the items property.
      */
-    public void setItems(@jakarta.annotation.Nullable final java.util.List<AccessMethodWithRelations> value) {
+    public void setItems(@jakarta.annotation.Nullable final java.util.List<AccessMethodsGetResponseItems> value) {
         this.items = value;
     }
     /**

@@ -1,4 +1,4 @@
-package eu.tillor.sdk.generated.models;
+package eu.tillor.sdk.generated.orgs.item.accessmethods;
 
 import com.microsoft.kiota.serialization.AdditionalDataHolder;
 import com.microsoft.kiota.serialization.Parsable;
@@ -13,7 +13,7 @@ import java.util.Objects;
  * Only in the response when the request has `include=reservation`.
  */
 @jakarta.annotation.Generated("com.microsoft.kiota")
-public class AccessMethodWithRelationsReservation implements AdditionalDataHolder, Parsable {
+public class AccessMethodsGetResponseItemsReservation implements AdditionalDataHolder, Parsable {
     /**
      * Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.
      */
@@ -137,30 +137,30 @@ public class AccessMethodWithRelationsReservation implements AdditionalDataHolde
     /**
      * The source property
      */
-    private AccessMethodWithRelationsReservationSource source;
+    private AccessMethodsGetResponseItemsReservationSource source;
     /**
      * The status property
      */
-    private AccessMethodWithRelationsReservationStatus status;
+    private AccessMethodsGetResponseItemsReservationStatus status;
     /**
      * The updatedAt property
      */
     private OffsetDateTime updatedAt;
     /**
-     * Instantiates a new {@link AccessMethodWithRelationsReservation} and sets the default values.
+     * Instantiates a new {@link AccessMethodsGetResponseItemsReservation} and sets the default values.
      */
-    public AccessMethodWithRelationsReservation() {
+    public AccessMethodsGetResponseItemsReservation() {
         this.setAdditionalData(new HashMap<>());
     }
     /**
      * Creates a new instance of the appropriate class based on discriminator value
      * @param parseNode The parse node to use to read the discriminator value and create the object
-     * @return a {@link AccessMethodWithRelationsReservation}
+     * @return a {@link AccessMethodsGetResponseItemsReservation}
      */
     @jakarta.annotation.Nonnull
-    public static AccessMethodWithRelationsReservation createFromDiscriminatorValue(@jakarta.annotation.Nonnull final ParseNode parseNode) {
+    public static AccessMethodsGetResponseItemsReservation createFromDiscriminatorValue(@jakarta.annotation.Nonnull final ParseNode parseNode) {
         Objects.requireNonNull(parseNode);
-        return new AccessMethodWithRelationsReservation();
+        return new AccessMethodsGetResponseItemsReservation();
     }
     /**
      * Gets the AdditionalData property value. Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.
@@ -326,8 +326,8 @@ public class AccessMethodWithRelationsReservation implements AdditionalDataHolde
         deserializerMap.put("preferredTerrainId", (n) -> { this.setPreferredTerrainId(n.getStringValue()); });
         deserializerMap.put("reservationGroupId", (n) -> { this.setReservationGroupId(n.getStringValue()); });
         deserializerMap.put("sendConfirmationEmails", (n) -> { this.setSendConfirmationEmails(n.getBooleanValue()); });
-        deserializerMap.put("source", (n) -> { this.setSource(n.getEnumValue(AccessMethodWithRelationsReservationSource::forValue)); });
-        deserializerMap.put("status", (n) -> { this.setStatus(n.getEnumValue(AccessMethodWithRelationsReservationStatus::forValue)); });
+        deserializerMap.put("source", (n) -> { this.setSource(n.getEnumValue(AccessMethodsGetResponseItemsReservationSource::forValue)); });
+        deserializerMap.put("status", (n) -> { this.setStatus(n.getEnumValue(AccessMethodsGetResponseItemsReservationStatus::forValue)); });
         deserializerMap.put("updatedAt", (n) -> { this.setUpdatedAt(n.getOffsetDateTimeValue()); });
         return deserializerMap;
     }
@@ -445,18 +445,18 @@ public class AccessMethodWithRelationsReservation implements AdditionalDataHolde
     }
     /**
      * Gets the source property value. The source property
-     * @return a {@link AccessMethodWithRelationsReservationSource}
+     * @return a {@link AccessMethodsGetResponseItemsReservationSource}
      */
     @jakarta.annotation.Nullable
-    public AccessMethodWithRelationsReservationSource getSource() {
+    public AccessMethodsGetResponseItemsReservationSource getSource() {
         return this.source;
     }
     /**
      * Gets the status property value. The status property
-     * @return a {@link AccessMethodWithRelationsReservationStatus}
+     * @return a {@link AccessMethodsGetResponseItemsReservationStatus}
      */
     @jakarta.annotation.Nullable
-    public AccessMethodWithRelationsReservationStatus getStatus() {
+    public AccessMethodsGetResponseItemsReservationStatus getStatus() {
         return this.status;
     }
     /**
@@ -721,14 +721,14 @@ public class AccessMethodWithRelationsReservation implements AdditionalDataHolde
      * Sets the source property value. The source property
      * @param value Value to set for the source property.
      */
-    public void setSource(@jakarta.annotation.Nullable final AccessMethodWithRelationsReservationSource value) {
+    public void setSource(@jakarta.annotation.Nullable final AccessMethodsGetResponseItemsReservationSource value) {
         this.source = value;
     }
     /**
      * Sets the status property value. The status property
      * @param value Value to set for the status property.
      */
-    public void setStatus(@jakarta.annotation.Nullable final AccessMethodWithRelationsReservationStatus value) {
+    public void setStatus(@jakarta.annotation.Nullable final AccessMethodsGetResponseItemsReservationStatus value) {
         this.status = value;
     }
     /**

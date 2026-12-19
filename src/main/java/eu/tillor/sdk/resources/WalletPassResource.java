@@ -25,7 +25,7 @@ public final class WalletPassResource {
      * Returns which wallet pass providers are configured for this environment (Apple Wallet today; Google Wallet when enabled).
      */
     public eu.tillor.sdk.generated.orgs.item.walletpass.status.StatusGetResponse getStatus(RequestOptions request) {
-        return ctx.send(Ops.O550, new String[] {}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.walletpass.status.StatusRequestBuilder(p, a), (b, c) -> b.get(rc -> c.accept(rc)), null, request);
+        return ctx.send(Ops.O553, new String[] {}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.walletpass.status.StatusRequestBuilder(p, a), (b, c) -> b.get(rc -> c.accept(rc)), null, request);
     }
 
     /**
@@ -43,7 +43,7 @@ public final class WalletPassResource {
      * Public PNG logo for Google Wallet passes (org mark on theme background). Fetched by Google when a pass is saved.
      */
     public java.io.InputStream getGoogleBrandingLogo(RequestOptions request) {
-        return ctx.send(Ops.O551, new String[] {}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.walletpass.branding.logopng.LogoPngRequestBuilder(p, a), (b, c) -> b.get(rc -> c.accept(rc)), null, request);
+        return ctx.send(Ops.O554, new String[] {}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.walletpass.branding.logopng.LogoPngRequestBuilder(p, a), (b, c) -> b.get(rc -> c.accept(rc)), null, request);
     }
 
     /**
@@ -61,7 +61,7 @@ public final class WalletPassResource {
      * Public wide gradient banner for Google Wallet passes, matching the Apple Wallet background theme.
      */
     public java.io.InputStream getGoogleBrandingHero(RequestOptions request) {
-        return ctx.send(Ops.O552, new String[] {}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.walletpass.branding.heropng.HeroPngRequestBuilder(p, a), (b, c) -> b.get(rc -> c.accept(rc)), null, request);
+        return ctx.send(Ops.O555, new String[] {}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.walletpass.branding.heropng.HeroPngRequestBuilder(p, a), (b, c) -> b.get(rc -> c.accept(rc)), null, request);
     }
 
     /**
@@ -79,7 +79,7 @@ public final class WalletPassResource {
      * Public 1032×812 hero for virtual NFC tag passes: the organization's Wallet pass background, else the theme gradient. Fetched by Google when a pass is saved or updated.
      */
     public java.io.InputStream getGoogleWalletNfcTagPassBrandingHero(RequestOptions request) {
-        return ctx.send(Ops.O553, new String[] {}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.walletpass.branding.nfctagheropng.NfcTagHeroPngRequestBuilder(p, a), (b, c) -> b.get(rc -> c.accept(rc)), null, request);
+        return ctx.send(Ops.O556, new String[] {}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.walletpass.branding.nfctagheropng.NfcTagHeroPngRequestBuilder(p, a), (b, c) -> b.get(rc -> c.accept(rc)), null, request);
     }
 
     /**

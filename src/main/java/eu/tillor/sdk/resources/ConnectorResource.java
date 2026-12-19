@@ -32,7 +32,7 @@ public final class ConnectorResource {
     /**
      * Get Connector MQTT Credentials
      *
-     * Returns MQTT broker connection info for the Tillor connector. Authenticate with x-api-key. Revalidate before token expiry.
+     * Returns MQTT broker connection info for the adopted Tillor connector (X-Tillor-Connector-Session). The broker JWT lasts at most one hour; revalidate before it expires.
      */
     public eu.tillor.sdk.generated.orgs.item.connector.credentials.CredentialsGetResponse getCredentials(Consumer<GetCredentialsQuery> options, RequestOptions request) {
         return ctx.send(Ops.O492, new String[] {}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.connector.credentials.CredentialsRequestBuilder(p, a), (b, c) -> b.get(rc -> c.accept(rc)), ClientContext.query(new GetCredentialsQuery(), options), request);
@@ -41,7 +41,7 @@ public final class ConnectorResource {
     /**
      * Get Connector MQTT Credentials
      *
-     * Returns MQTT broker connection info for the Tillor connector. Authenticate with x-api-key. Revalidate before token expiry.
+     * Returns MQTT broker connection info for the adopted Tillor connector (X-Tillor-Connector-Session). The broker JWT lasts at most one hour; revalidate before it expires.
      */
     public eu.tillor.sdk.generated.orgs.item.connector.credentials.CredentialsGetResponse getCredentials(Consumer<GetCredentialsQuery> options) {
         return getCredentials(options, null);
@@ -50,7 +50,7 @@ public final class ConnectorResource {
     /**
      * Get Connector MQTT Credentials
      *
-     * Returns MQTT broker connection info for the Tillor connector. Authenticate with x-api-key. Revalidate before token expiry.
+     * Returns MQTT broker connection info for the adopted Tillor connector (X-Tillor-Connector-Session). The broker JWT lasts at most one hour; revalidate before it expires.
      */
     public eu.tillor.sdk.generated.orgs.item.connector.credentials.CredentialsGetResponse getCredentials() {
         return getCredentials(null, null);

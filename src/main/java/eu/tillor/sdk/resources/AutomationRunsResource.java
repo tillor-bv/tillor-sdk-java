@@ -253,7 +253,7 @@ public final class AutomationRunsResource {
      * Lists automation runs with what each step did; filter by automationId. Needs automations:read (viewing) or automations:write (changing).
      */
     public eu.tillor.sdk.Page<eu.tillor.sdk.generated.orgs.item.automationruns.AutomationRunsGetResponseItems> page(Consumer<ListQuery> options, RequestOptions request) {
-        return ctx.page(Ops.O625, new String[] {}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.automationruns.AutomationRunsRequestBuilder(p, a), (b, c) -> b.get(rc -> c.accept(rc)), r -> r.getItems(), r -> r.getMeta(), ClientContext.query(new ListQuery(), options), request);
+        return ctx.page(Ops.O628, new String[] {}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.automationruns.AutomationRunsRequestBuilder(p, a), (b, c) -> b.get(rc -> c.accept(rc)), r -> r.getItems(), r -> r.getMeta(), ClientContext.query(new ListQuery(), options), request);
     }
 
     /**
@@ -280,7 +280,7 @@ public final class AutomationRunsResource {
      * Lists automation runs with what each step did; filter by automationId. Needs automations:read (viewing) or automations:write (changing).
      */
     public eu.tillor.sdk.PageIterable<eu.tillor.sdk.generated.orgs.item.automationruns.AutomationRunsGetResponseItems> iterate(Consumer<ListQuery> options, RequestOptions request) {
-        return ctx.iterate(Ops.O625, new String[] {}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.automationruns.AutomationRunsRequestBuilder(p, a), (b, c) -> b.get(rc -> c.accept(rc)), r -> r.getItems(), r -> r.getMeta(), ClientContext.query(new ListQuery(), options), request);
+        return ctx.iterate(Ops.O628, new String[] {}, (a, p) -> new eu.tillor.sdk.generated.orgs.item.automationruns.AutomationRunsRequestBuilder(p, a), (b, c) -> b.get(rc -> c.accept(rc)), r -> r.getItems(), r -> r.getMeta(), ClientContext.query(new ListQuery(), options), request);
     }
 
     /**
