@@ -104,6 +104,10 @@ public class OrganizationSettingsPatchRequestBody implements Parsable {
      */
     private OrganizationSettingsPatchRequestBodyOpeningHoursSchedule openingHoursSchedule;
     /**
+     * The pausePrintQueueDuringSchoolHolidays property
+     */
+    private Boolean pausePrintQueueDuringSchoolHolidays;
+    /**
      * The pdfPrintingEnabled property
      */
     private Boolean pdfPrintingEnabled;
@@ -251,7 +255,7 @@ public class OrganizationSettingsPatchRequestBody implements Parsable {
      */
     @jakarta.annotation.Nonnull
     public Map<String, java.util.function.Consumer<ParseNode>> getFieldDeserializers() {
-        final HashMap<String, java.util.function.Consumer<ParseNode>> deserializerMap = new HashMap<String, java.util.function.Consumer<ParseNode>>(38);
+        final HashMap<String, java.util.function.Consumer<ParseNode>> deserializerMap = new HashMap<String, java.util.function.Consumer<ParseNode>>(39);
         deserializerMap.put("accessPointLocation", (n) -> { this.setAccessPointLocation(eu.tillor.sdk.internal.Json.toNative(n.getObjectValue(UntypedNode::createFromDiscriminatorValue))); });
         deserializerMap.put("autoGenerateUtilityInvoicesMinimumAmount", (n) -> { this.setAutoGenerateUtilityInvoicesMinimumAmount(n.getDoubleValue()); });
         deserializerMap.put("autoPrintIdentityDocumentScanOnLink", (n) -> { this.setAutoPrintIdentityDocumentScanOnLink(n.getBooleanValue()); });
@@ -275,6 +279,7 @@ public class OrganizationSettingsPatchRequestBody implements Parsable {
         deserializerMap.put("nfcTopUpProductId", (n) -> { this.setNfcTopUpProductId(n.getStringValue()); });
         deserializerMap.put("occupationRentPeriods", (n) -> { this.setOccupationRentPeriods(n.getCollectionOfObjectValues(OrganizationSettingsPatchRequestBodyOccupationRentPeriods::createFromDiscriminatorValue)); });
         deserializerMap.put("openingHoursSchedule", (n) -> { this.setOpeningHoursSchedule(n.getObjectValue(OrganizationSettingsPatchRequestBodyOpeningHoursSchedule::createFromDiscriminatorValue)); });
+        deserializerMap.put("pausePrintQueueDuringSchoolHolidays", (n) -> { this.setPausePrintQueueDuringSchoolHolidays(n.getBooleanValue()); });
         deserializerMap.put("pdfPrintingEnabled", (n) -> { this.setPdfPrintingEnabled(n.getBooleanValue()); });
         deserializerMap.put("posTopUpMaxAmount", (n) -> { this.setPosTopUpMaxAmount(n.getIntegerValue()); });
         deserializerMap.put("primaryColor", (n) -> { this.setPrimaryColor(n.getStringValue()); });
@@ -403,6 +408,14 @@ public class OrganizationSettingsPatchRequestBody implements Parsable {
     @jakarta.annotation.Nullable
     public OrganizationSettingsPatchRequestBodyOpeningHoursSchedule getOpeningHoursSchedule() {
         return this.openingHoursSchedule;
+    }
+    /**
+     * Gets the pausePrintQueueDuringSchoolHolidays property value. The pausePrintQueueDuringSchoolHolidays property
+     * @return a {@link Boolean}
+     */
+    @jakarta.annotation.Nullable
+    public Boolean getPausePrintQueueDuringSchoolHolidays() {
+        return this.pausePrintQueueDuringSchoolHolidays;
     }
     /**
      * Gets the pdfPrintingEnabled property value. The pdfPrintingEnabled property
@@ -553,6 +566,7 @@ public class OrganizationSettingsPatchRequestBody implements Parsable {
         writer.writeStringValue("nfcTopUpProductId", this.getNfcTopUpProductId());
         writer.writeCollectionOfObjectValues("occupationRentPeriods", this.getOccupationRentPeriods());
         writer.writeObjectValue("openingHoursSchedule", this.getOpeningHoursSchedule());
+        writer.writeBooleanValue("pausePrintQueueDuringSchoolHolidays", this.getPausePrintQueueDuringSchoolHolidays());
         writer.writeBooleanValue("pdfPrintingEnabled", this.getPdfPrintingEnabled());
         writer.writeIntegerValue("posTopUpMaxAmount", this.getPosTopUpMaxAmount());
         writer.writeStringValue("primaryColor", this.getPrimaryColor());
@@ -729,6 +743,13 @@ public class OrganizationSettingsPatchRequestBody implements Parsable {
      */
     public void setOpeningHoursSchedule(@jakarta.annotation.Nullable final OrganizationSettingsPatchRequestBodyOpeningHoursSchedule value) {
         this.openingHoursSchedule = value;
+    }
+    /**
+     * Sets the pausePrintQueueDuringSchoolHolidays property value. The pausePrintQueueDuringSchoolHolidays property
+     * @param value Value to set for the pausePrintQueueDuringSchoolHolidays property.
+     */
+    public void setPausePrintQueueDuringSchoolHolidays(@jakarta.annotation.Nullable final Boolean value) {
+        this.pausePrintQueueDuringSchoolHolidays = value;
     }
     /**
      * Sets the pdfPrintingEnabled property value. The pdfPrintingEnabled property

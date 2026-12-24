@@ -19,6 +19,10 @@ public class PausePostResponse implements AdditionalDataHolder, Parsable {
      */
     private OffsetDateTime pausedUntil;
     /**
+     * The schoolHolidayPause property
+     */
+    private Boolean schoolHolidayPause;
+    /**
      * Instantiates a new {@link PausePostResponse} and sets the default values.
      */
     public PausePostResponse() {
@@ -48,8 +52,9 @@ public class PausePostResponse implements AdditionalDataHolder, Parsable {
      */
     @jakarta.annotation.Nonnull
     public Map<String, java.util.function.Consumer<ParseNode>> getFieldDeserializers() {
-        final HashMap<String, java.util.function.Consumer<ParseNode>> deserializerMap = new HashMap<String, java.util.function.Consumer<ParseNode>>(1);
+        final HashMap<String, java.util.function.Consumer<ParseNode>> deserializerMap = new HashMap<String, java.util.function.Consumer<ParseNode>>(2);
         deserializerMap.put("pausedUntil", (n) -> { this.setPausedUntil(n.getOffsetDateTimeValue()); });
+        deserializerMap.put("schoolHolidayPause", (n) -> { this.setSchoolHolidayPause(n.getBooleanValue()); });
         return deserializerMap;
     }
     /**
@@ -61,12 +66,21 @@ public class PausePostResponse implements AdditionalDataHolder, Parsable {
         return this.pausedUntil;
     }
     /**
+     * Gets the schoolHolidayPause property value. The schoolHolidayPause property
+     * @return a {@link Boolean}
+     */
+    @jakarta.annotation.Nullable
+    public Boolean getSchoolHolidayPause() {
+        return this.schoolHolidayPause;
+    }
+    /**
      * Serializes information the current object
      * @param writer Serialization writer to use to serialize this model
      */
     public void serialize(@jakarta.annotation.Nonnull final SerializationWriter writer) {
         Objects.requireNonNull(writer);
         writer.writeOffsetDateTimeValue("pausedUntil", this.getPausedUntil());
+        writer.writeBooleanValue("schoolHolidayPause", this.getSchoolHolidayPause());
         writer.writeAdditionalData(eu.tillor.sdk.internal.Json.nodeValues(this.getAdditionalData()));
     }
     /**
@@ -82,5 +96,12 @@ public class PausePostResponse implements AdditionalDataHolder, Parsable {
      */
     public void setPausedUntil(@jakarta.annotation.Nullable final OffsetDateTime value) {
         this.pausedUntil = value;
+    }
+    /**
+     * Sets the schoolHolidayPause property value. The schoolHolidayPause property
+     * @param value Value to set for the schoolHolidayPause property.
+     */
+    public void setSchoolHolidayPause(@jakarta.annotation.Nullable final Boolean value) {
+        this.schoolHolidayPause = value;
     }
 }

@@ -120,6 +120,10 @@ public class DeleteWalletPassBackground implements AdditionalDataHolder, Parsabl
      */
     private DeleteWalletPassBackgroundOpeningHoursSchedule openingHoursSchedule;
     /**
+     * The pausePrintQueueDuringSchoolHolidays property
+     */
+    private Boolean pausePrintQueueDuringSchoolHolidays;
+    /**
      * The pdfPrintingEnabled property
      */
     private Boolean pdfPrintingEnabled;
@@ -313,7 +317,7 @@ public class DeleteWalletPassBackground implements AdditionalDataHolder, Parsabl
      */
     @jakarta.annotation.Nonnull
     public Map<String, java.util.function.Consumer<ParseNode>> getFieldDeserializers() {
-        final HashMap<String, java.util.function.Consumer<ParseNode>> deserializerMap = new HashMap<String, java.util.function.Consumer<ParseNode>>(45);
+        final HashMap<String, java.util.function.Consumer<ParseNode>> deserializerMap = new HashMap<String, java.util.function.Consumer<ParseNode>>(46);
         deserializerMap.put("accessPointLocation", (n) -> { this.setAccessPointLocation(eu.tillor.sdk.internal.Json.toNative(n.getObjectValue(UntypedNode::createFromDiscriminatorValue))); });
         deserializerMap.put("allTasksViewDefinition", (n) -> { this.setAllTasksViewDefinition(n.getObjectValue(DeleteWalletPassBackgroundAllTasksViewDefinition::createFromDiscriminatorValue)); });
         deserializerMap.put("autoGenerateUtilityInvoicesMinimumAmount", (n) -> { this.setAutoGenerateUtilityInvoicesMinimumAmount(n.getDoubleValue()); });
@@ -340,6 +344,7 @@ public class DeleteWalletPassBackground implements AdditionalDataHolder, Parsabl
         deserializerMap.put("nfcTopUpProductId", (n) -> { this.setNfcTopUpProductId(n.getStringValue()); });
         deserializerMap.put("occupationRentPeriods", (n) -> { this.setOccupationRentPeriods(n.getCollectionOfObjectValues(DeleteWalletPassBackgroundOccupationRentPeriods::createFromDiscriminatorValue)); });
         deserializerMap.put("openingHoursSchedule", (n) -> { this.setOpeningHoursSchedule(n.getObjectValue(DeleteWalletPassBackgroundOpeningHoursSchedule::createFromDiscriminatorValue)); });
+        deserializerMap.put("pausePrintQueueDuringSchoolHolidays", (n) -> { this.setPausePrintQueueDuringSchoolHolidays(n.getBooleanValue()); });
         deserializerMap.put("pdfPrintingEnabled", (n) -> { this.setPdfPrintingEnabled(n.getBooleanValue()); });
         deserializerMap.put("posTopUpMaxAmount", (n) -> { this.setPosTopUpMaxAmount(n.getDoubleValue()); });
         deserializerMap.put("primaryColor", (n) -> { this.setPrimaryColor(n.getStringValue()); });
@@ -480,6 +485,14 @@ public class DeleteWalletPassBackground implements AdditionalDataHolder, Parsabl
     @jakarta.annotation.Nullable
     public DeleteWalletPassBackgroundOpeningHoursSchedule getOpeningHoursSchedule() {
         return this.openingHoursSchedule;
+    }
+    /**
+     * Gets the pausePrintQueueDuringSchoolHolidays property value. The pausePrintQueueDuringSchoolHolidays property
+     * @return a {@link Boolean}
+     */
+    @jakarta.annotation.Nullable
+    public Boolean getPausePrintQueueDuringSchoolHolidays() {
+        return this.pausePrintQueueDuringSchoolHolidays;
     }
     /**
      * Gets the pdfPrintingEnabled property value. The pdfPrintingEnabled property
@@ -665,6 +678,7 @@ public class DeleteWalletPassBackground implements AdditionalDataHolder, Parsabl
         writer.writeStringValue("nfcTopUpProductId", this.getNfcTopUpProductId());
         writer.writeCollectionOfObjectValues("occupationRentPeriods", this.getOccupationRentPeriods());
         writer.writeObjectValue("openingHoursSchedule", this.getOpeningHoursSchedule());
+        writer.writeBooleanValue("pausePrintQueueDuringSchoolHolidays", this.getPausePrintQueueDuringSchoolHolidays());
         writer.writeBooleanValue("pdfPrintingEnabled", this.getPdfPrintingEnabled());
         writer.writeDoubleValue("posTopUpMaxAmount", this.getPosTopUpMaxAmount());
         writer.writeStringValue("primaryColor", this.getPrimaryColor());
@@ -874,6 +888,13 @@ public class DeleteWalletPassBackground implements AdditionalDataHolder, Parsabl
      */
     public void setOpeningHoursSchedule(@jakarta.annotation.Nullable final DeleteWalletPassBackgroundOpeningHoursSchedule value) {
         this.openingHoursSchedule = value;
+    }
+    /**
+     * Sets the pausePrintQueueDuringSchoolHolidays property value. The pausePrintQueueDuringSchoolHolidays property
+     * @param value Value to set for the pausePrintQueueDuringSchoolHolidays property.
+     */
+    public void setPausePrintQueueDuringSchoolHolidays(@jakarta.annotation.Nullable final Boolean value) {
+        this.pausePrintQueueDuringSchoolHolidays = value;
     }
     /**
      * Sets the pdfPrintingEnabled property value. The pdfPrintingEnabled property
